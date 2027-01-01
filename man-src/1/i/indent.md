@@ -8,579 +8,455 @@ url: "/docs/linux/man/1-indent/"
 description: "indent – changes the appearance of a C program by inserting or deleting whitespace."
 ---
 
-<p> indent - changes the appearance of a C program by inserting or deleting whitespace.  </p>
-<h2>SYNOPSIS</h2>
-<p> <code>indent </code> [options] [input-files] </p>
-<p> <code>indent </code> [options] [single-input-file] [-o output-file] </p>
-<p> <code>indent </code> --version  </p>
-<h2>DESCRIPTION</h2>
-<p> This man page is generated from the file <i>indent.texinfo</i>. This is Edition of &quot;The <code>indent</code> Manual&quot;, for Indent Version , last updated . </p>
-<p> The <code>indent</code> program can be used to make code easier to read. It can also convert from one style of writing C to another. </p>
-<p> <code>indent</code> understands a substantial amount about the syntax of C, but it also attempts to cope with incomplete and misformed syntax. </p>
-<p> In version 1.2 and more recent versions, the GNU style of indenting is the default.  </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-bad</code>, <code>--blank-lines-after-declarations</code></dt>
-<dd> <p> Force blank lines after the declarations. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-bap</code>, <code>--blank-lines-after-procedures</code></dt>
-<dd> <p> Force blank lines after procedure bodies. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-bbb</code>, <code>--blank-lines-before-block-comments</code></dt>
-<dd> <p> Force blank lines before block comments. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-bbo</code>, <code>--break-before-boolean-operator</code></dt>
-<dd> <p> Prefer to break long lines before boolean operators. <br/>
- See <code>&nbsp;BREAKING LONG LINES</code>. </p>
- </dd>
-<dt><code>-bc</code>, <code>--blank-lines-after-commas</code></dt>
-<dd> <p> Force newline after comma in declaration. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-bl</code>, <code>--braces-after-if-line</code></dt>
-<dd> <p> Put braces on line after <code>if</code>, etc. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-blf</code>, <code>--braces-after-func-def-line</code></dt>
-<dd> <p> Put braces on line following function definition line. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-bli</code><i>n</i>, <code>--brace-indent</code><i>n</i></dt>
-<dd> <p> Indent braces <i>n</i> spaces. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-bls</code>, <code>--braces-after-struct-decl-line</code></dt>
-<dd> <p> Put braces on the line after <code>struct</code> declaration lines. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-br</code>, <code>--braces-on-if-line</code></dt>
-<dd> <p> Put braces on line with <code>if</code>, etc. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-brf</code>, <code>--braces-on-func-def-line</code></dt>
-<dd> <p> Put braces on function definition line. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-brs</code>, <code>--braces-on-struct-decl-line</code></dt>
-<dd> <p> Put braces on <code>struct</code> declaration line. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-bs</code>, <code>--Bill-Shannon</code>, <code>--blank-before-sizeof</code></dt>
-<dd> <p> Put a space between <code>sizeof</code> and its argument. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-c</code><i>n</i>, <code>--comment-indentation</code><i>n</i></dt>
-<dd> <p> Put comments to the right of code in column <i>n</i>. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-cbi</code><i>n</i>, <code>--case-brace-indentation</code><i>n</i></dt>
-<dd> <p> Indent braces after a case label N spaces. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-cd</code><i>n</i>, <code>--declaration-comment-column</code><i>n</i></dt>
-<dd> <p> Put comments to the right of the declarations in column <i>n</i>. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-cdb</code>, <code>--comment-delimiters-on-blank-lines</code></dt>
-<dd> <p> Put comment delimiters on blank lines. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-cdw</code>, <code>--cuddle-do-while</code></dt>
-<dd> <p> Cuddle while of <code>do {} while;</code> and preceding &#8216;}&#8216;. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-ce</code>, <code>--cuddle-else</code></dt>
-<dd> <p> Cuddle else and preceding &#8216;}&#8216;. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-ci</code><i>n</i>, <code>--continuation-indentation</code><i>n</i></dt>
-<dd> <p> Continuation indent of <i>n</i> spaces. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-cli</code><i>n</i>, <code>--case-indentation</code><i>n</i></dt>
-<dd> <p> Case label indent of <i>n</i> spaces. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-cp</code><i>n</i>, <code>--else-endif-column</code><i>n</i></dt>
-<dd> <p> Put comments to the right of <code>#else</code> and <code> #endif</code> statements in column <i>n</i>. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-cs</code>, <code>--space-after-cast</code></dt>
-<dd> <p> Put a space after a cast operator. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-d</code><i>n</i>, <code>--line-comments-indentation</code><i>n</i></dt>
-<dd> <p> Set indentation of comments not to the right of code to <i>n</i> spaces. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-bfda</code>, <code>--break-function-decl-args</code></dt>
-<dd> <p> Break the line before all arguments in a declaration. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-bfde</code>, <code>--break-function-decl-args-end</code></dt>
-<dd> <p> Break the line after the last argument in a declaration. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-dj</code><i>n</i>, <code>--left-justify-declarations</code></dt>
-<dd> <p> If -cd 0 is used then comments after declarations are left justified behind the declaration. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-di</code><i>n</i>, <code>--declaration-indentation</code><i>n</i></dt>
-<dd> <p> Put variables in column <i>n</i>. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-fc1</code>, <code>--format-first-column-comments</code></dt>
-<dd> <p> Format comments in the first column. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-fca</code>, <code>--format-all-comments</code></dt>
-<dd> <p> Do not disable all formatting of comments. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-gnu</code>, <code>--gnu-style</code></dt>
-<dd> <p> Use GNU coding style. This is the default. <br/>
- See <code>&nbsp;COMMON STYLES</code>. </p>
- </dd>
-<dt><code>-hnl</code>, <code>--honour-newlines</code></dt>
-<dd> <p> Prefer to break long lines at the position of newlines in the input. <br/>
- See <code>&nbsp;BREAKING LONG LINES</code>. </p>
- </dd>
-<dt><code>-i</code><i>n</i>, <code>--indent-level</code><i>n</i></dt>
-<dd> <p> Set indentation level to <i>n</i> spaces. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-il</code><i>n</i>, <code>--indent-label</code><i>n</i></dt>
-<dd> <p> Set offset for labels to column <i>n</i>. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-ip</code><i>n</i>, <code>--parameter-indentation</code><i>n</i></dt>
-<dd> <p> Indent parameter types in old-style function definitions by <i>n</i> spaces. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-kr</code>, <code>--k-and-r-style</code></dt>
-<dd> <p> Use Kernighan &amp; Ritchie coding style. <br/>
- See <code>&nbsp;COMMON STYLES</code>. </p>
- </dd>
-<dt><code>-l</code><i>n</i>, <code>--line-length</code><i>n</i></dt>
-<dd> <p> Set maximum line length for non-comment lines to <i>n</i>. <br/>
- See <code>&nbsp;BREAKING LONG LINES</code>. </p>
- </dd>
-<dt><code>-lc</code><i>n</i>, <code>--comment-line-length</code><i>n</i></dt>
-<dd> <p> Set maximum line length for comment formatting to <i>n</i>. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-linux</code>, <code>--linux-style</code></dt>
-<dd> <p> Use Linux coding style. <br/>
- See <code>&nbsp;COMMON STYLES</code>. </p>
- </dd>
-<dt><code>-lp</code>, <code>--continue-at-parentheses</code></dt>
-<dd> <p> Line up continued lines at parentheses. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-lps</code>, <code>--leave-preprocessor-space</code></dt>
-<dd> <p> Leave space between &#8216;#&#8216; and preprocessor directive. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-nlps</code>, <code>--remove-preprocessor-space</code></dt>
-<dd> <p> Remove space between &#8216;#&#8216; and preprocessor directive. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-nbad</code>, <code>--no-blank-lines-after-declarations</code></dt>
-<dd> <p> Do not force blank lines after declarations. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-nbap</code>, <code>--no-blank-lines-after-procedures</code></dt>
-<dd> <p> Do not force blank lines after procedure bodies. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-nbbo</code>, <code>--break-after-boolean-operator</code></dt>
-<dd> <p> Do not prefer to break long lines before boolean operators. <br/>
- See <code>&nbsp;BREAKING LONG LINES</code>. </p>
- </dd>
-<dt><code>-nbc</code>, <code>--no-blank-lines-after-commas</code></dt>
-<dd> <p> Do not force newlines after commas in declarations. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-nbfda</code>, <code>--dont-break-function-decl-args</code></dt>
-<dd> <p> Don&#8217;t put each argument in a function declaration on a separate line. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-ncdb</code>, <code>--no-comment-delimiters-on-blank-lines</code></dt>
-<dd> <p> Do not put comment delimiters on blank lines. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-ncdw</code>, <code>--dont-cuddle-do-while</code></dt>
-<dd> <p> Do not cuddle <code>}</code> and the <code>while</code> of a <code>do {} while;</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-nce</code>, <code>--dont-cuddle-else</code></dt>
-<dd> <p> Do not cuddle <code>}</code> and <code>else</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-ncs</code>, <code>--no-space-after-casts</code></dt>
-<dd> <p> Do not put a space after cast operators. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-ndj</code><i>n</i>, <code>--dont-left-justify-declarations</code></dt>
-<dd> <p> Comments after declarations are treated the same as comments after other statements. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-nfc1</code>, <code>--dont-format-first-column-comments</code></dt>
-<dd> <p> Do not format comments in the first column as normal. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-nfca</code>, <code>--dont-format-comments</code></dt>
-<dd> <p> Do not format any comments. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-nhnl</code>, <code>--ignore-newlines</code></dt>
-<dd> <p> Do not prefer to break long lines at the position of newlines in the input. <br/>
- See <code>&nbsp;BREAKING LONG LINES</code>. </p>
- </dd>
-<dt><code>-nip</code>, <code>--no-parameter-indentation</code></dt>
-<dd> <p> Zero width indentation for parameters. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-nlp</code>, <code>--dont-line-up-parentheses</code></dt>
-<dd> <p> Do not line up parentheses. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-npcs</code>, <code>--no-space-after-function-call-names</code></dt>
-<dd> <p> Do not put space after the function in function calls. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-nprs</code>, <code>--no-space-after-parentheses</code></dt>
-<dd> <p> Do not put a space after every &#8216;(&#8216; and before every &#8216;)&#8216;. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-npsl</code>, <code>--dont-break-procedure-type</code></dt>
-<dd> <p> Put the type of a procedure on the same line as its name. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-nsaf</code>, <code>--no-space-after-for</code></dt>
-<dd> <p> Do not put a space after every <code>for</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-nsai</code>, <code>--no-space-after-if</code></dt>
-<dd> <p> Do not put a space after every <code>if</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-nsaw</code>, <code>--no-space-after-while</code></dt>
-<dd> <p> Do not put a space after every <code>while</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-nsc</code>, <code>--dont-star-comments</code></dt>
-<dd> <p> Do not put the &#8216;*&#8216; character at the left of comments. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-nsob</code>, <code>--leave-optional-blank-lines</code></dt>
-<dd> <p> Do not swallow optional blank lines. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-nss</code>, <code>--dont-space-special-semicolon</code></dt>
-<dd> <p> Do not force a space before the semicolon after certain statements. Disables &#8216;-ss&#8217;. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-nut</code>, <code>--no-tabs</code></dt>
-<dd> <p> Use spaces instead of tabs. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-nv</code>, <code>--no-verbosity</code></dt>
-<dd> <p> Disable verbose mode. <br/>
- See <code>&nbsp;MISCELLANEOUS OPTIONS</code>. </p>
- </dd>
-<dt><code>-orig</code>, <code>--original</code></dt>
-<dd> <p> Use the original Berkeley coding style. <br/>
- See <code>&nbsp;COMMON STYLES</code>. </p>
- </dd>
-<dt><code>-npro</code>, <code>--ignore-profile</code></dt>
-<dd> <p> Do not read &#8216;.indent.pro&#8217; files. <br/>
- See <code>&nbsp;INVOKING INDENT</code>. </p>
- </dd>
-<dt><code>-pcs</code>, <code>--space-after-procedure-calls</code></dt>
-<dd> <p> Insert a space between the name of the procedure being called and the &#8216;(&#8216;. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-pi</code><i>n</i>, <code>--paren-indentation</code><i>n</i></dt>
-<dd> <p> Specify the extra indentation per open parentheses &#8216;(&#8216; when a statement is broken.See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-pmt</code>, <code>--preserve-mtime</code></dt>
-<dd> <p> Preserve access and modification times on output files.See <code>&nbsp;MISCELLANEOUS OPTIONS</code>. </p>
- </dd>
-<dt><code>-ppi</code><i>n</i>, <code>--preprocessor-indentation</code><i>n</i></dt>
-<dd> <p> Specify the indentation for preprocessor conditional statements.See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-prs</code>, <code>--space-after-parentheses</code></dt>
-<dd> <p> Put a space after every &#8216;(&#8216; and before every &#8216;)&#8216;. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-psl</code>, <code>--procnames-start-lines</code></dt>
-<dd> <p> Put the type of a procedure on the line before its name. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-saf</code>, <code>--space-after-for</code></dt>
-<dd> <p> Put a space after each <code>for</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-sai</code>, <code>--space-after-if</code></dt>
-<dd> <p> Put a space after each <code>if</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-saw</code>, <code>--space-after-while</code></dt>
-<dd> <p> Put a space after each <code>while</code>. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-sbi</code><i>n</i>, <code>--struct-brace-indentation</code><i>n</i></dt>
-<dd> <p> Indent braces of a struct, union or enum N spaces. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-sc</code>, <code>--start-left-side-of-comments</code></dt>
-<dd> <p> Put the &#8216;*&#8216; character at the left of comments. <br/>
- See <code>&nbsp;COMMENTS</code>. </p>
- </dd>
-<dt><code>-sob</code>, <code>--swallow-optional-blank-lines</code></dt>
-<dd> <p> Swallow optional blank lines. <br/>
- See <code>&nbsp;BLANK LINES</code>. </p>
- </dd>
-<dt><code>-ss</code>, <code>--space-special-semicolon</code></dt>
-<dd> <p> On one-line <code>for</code> and <code>while</code> statements, force a blank before the semicolon. <br/>
- See <code>&nbsp;STATEMENTS</code>. </p>
- </dd>
-<dt><code>-st</code>, <code>--standard-output</code></dt>
-<dd> <p> Write to standard output. <br/>
- See <code>&nbsp;INVOKING INDENT</code>. </p>
- </dd>
-<dt><code>-T</code></dt>
-<dd> <p> Tell <code>indent</code> the name of typenames. <br/>
- See <code>&nbsp;DECLARATIONS</code>. </p>
- </dd>
-<dt><code>-ts</code><i>n</i>, <code>--tab-size</code><i>n</i></dt>
-<dd> <p> Set tab size to <i>n</i> spaces. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-ut</code>, <code>--use-tabs</code></dt>
-<dd> <p> Use tabs. This is the default. <br/>
- See <code>&nbsp;INDENTATION</code>. </p>
- </dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> <p> Enable verbose mode. <br/>
- See <code>&nbsp;MISCELLANEOUS OPTIONS</code>. </p>
- </dd>
-<dt><code>-version</code></dt>
-<dd> <p> Output the version number of <code>indent</code>. <br/>
- See <code>&nbsp;MISCELLANEOUS OPTIONS</code>. </p>
- </dd></dl>
-<h2>INVOKING INDENT</h2>
-<p> As of version 1.3, the format of the <code>indent</code> command is: </p>
-<pre><code>indent [ options ] [ input-files ]
-indent [ options ] [ single-input-file ] [-o output-file ]
-</code></pre>
-<p> This format is different from earlier versions and other versions of <code>indent</code>. </p>
-<p> In the first form, one or more input files are specified. <code>indent</code> makes a backup copy of each file, and the original file is replaced with its indented version. See <code>BACKUP FILES</code>, for an explanation of how backups are made. </p>
-<p> In the second form, only one input file is specified. In this case, or when the standard input is used, you may specify an output file after the &#8216;-o&#8217; option. </p>
-<p> To cause <code>indent</code> to write to standard output, use the &#8216;-st&#8217; option. This is only allowed when there is only one input file, or when the standard input is used. </p>
-<p> If no input files are named, the standard input is read for input. Also, if a filename named &#8216;-&#8216; is specified, then the standard input is read. </p>
-<p> As an example, each of the following commands will input the program &#8216;slithy_toves.c&#8217; and write its indented text to &#8216;slithy_toves.out&#8217;: </p>
-<pre><code>indent slithy_toves.c -o slithy_toves.out
+<p>indent – changes the appearance of a C program by inserting or deleting whitespace.</p> <h2>SYNOPSIS</h2>
+<p>indent [options] [input-files]</p><p>indent [options] [single-input-file] [-o output-file]</p><p>indent --version</p><h2>DESCRIPTION</h2>
+<p>This man page is generated from the file <i>indent.texinfo</i>. This is Edition of &quot;The <b>indent</b> Manual&quot;, for Indent Version , last updated .</p>
+<p>The <b>indent</b> program can be used to make code easier to read. It can also convert from one style of writing C to another.</p>
+<p><b>indent understands a substantial amount about the syntax of C,</b> but it also attempts to cope with incomplete and misformed syntax.</p>
+<p>In version 1.2 and more recent versions, the GNU style of indenting is the default.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-as, <b>--align-with-spaces</b></b></dt> 
+<dd>If using tabs for indentation, use spaces for alignment. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-bad, <b>--blank-lines-after-declarations</b></b></dt> 
+<dd>Force blank lines after the declarations. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-bap, <b>--blank-lines-after-procedures</b></b></dt> 
+<dd>Force blank lines after procedure bodies. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-bbb, <b>--blank-lines-before-block-comments</b></b></dt> 
+<dd>Force blank lines before block comments. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-bbo, <b>--break-before-boolean-operator</b></b></dt> 
+<dd>Prefer to break long lines before boolean operators. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-bc, <b>--blank-lines-after-commas</b></b></dt> 
+<dd>Force newline after comma in declaration. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-bl, <b>--braces-after-if-line</b></b></dt> 
+<dd>Put braces on line after <b>if</b>, etc. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-blf, <b>--braces-after-func-def-line</b></b></dt> 
+<dd>Put braces on line following function definition line. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-bli<i>n</i><b></b>, <b>--brace-indent</b><i>n</i><b></b></b></dt> 
+<dd>Indent braces <i>n</i> spaces. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-bls, <b>--braces-after-struct-decl-line</b></b></dt> 
+<dd>Put braces on the line after <b>struct</b> declaration lines. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-br, <b>--braces-on-if-line</b></b></dt> 
+<dd>Put braces on line with <b>if</b>, etc. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-brf, <b>--braces-on-func-def-line</b></b></dt> 
+<dd>Put braces on function definition line. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-brs, <b>--braces-on-struct-decl-line</b></b></dt> 
+<dd>Put braces on <b>struct</b> declaration line. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-bs, <b>--Bill-Shannon</b>, <b>--blank-before-sizeof</b></b></dt> 
+<dd>Put a space between <b>sizeof</b> and its argument. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-c<i>n</i><b></b>, <b>--comment-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Put comments to the right of code in column <i>n</i>. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-cbi<i>n</i><b></b>, <b>--case-brace-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Indent braces after a case label N spaces. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-cd<i>n</i><b></b>, <b>--declaration-comment-column</b><i>n</i><b></b></b></dt> 
+<dd>Put comments to the right of the declarations in column <i>n</i>. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-cdb, <b>--comment-delimiters-on-blank-lines</b></b></dt> 
+<dd>Put comment delimiters on blank lines. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-cdw, <b>--cuddle-do-while</b></b></dt> 
+<dd>Cuddle while of <b>do {} while;</b> and preceding ‘}’. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-ce, <b>--cuddle-else</b></b></dt> 
+<dd>Cuddle else and preceding ‘}’. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-ci<i>n</i><b></b>, <b>--continuation-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Continuation indent of <i>n</i> spaces. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-cli<i>n</i><b></b>, <b>--case-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Case label indent of <i>n</i> spaces. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-cp<i>n</i><b></b>, <b>--else-endif-column</b><i>n</i><b></b></b></dt> 
+<dd>Put comments to the right of <b>#else</b> and <b></b> <b>#endif</b> statements in column <i>n</i>. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-cs, <b>--space-after-cast</b></b></dt> 
+<dd>Put a space after a cast operator. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-d<i>n</i><b></b>, <b>--line-comments-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Set indentation of comments not to the right of code to <i>n</i> spaces. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-bfda, <b>--break-function-decl-args</b></b></dt> 
+<dd>Break the line before all arguments in a declaration. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-bfde, <b>--break-function-decl-args-end</b></b></dt> 
+<dd>Break the line after the last argument in a declaration. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-dj, <b>--left-justify-declarations</b></b></dt> 
+<dd>If -cd 0 is used then comments after declarations are left justified behind the declaration. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-di<i>n</i><b></b>, <b>--declaration-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Put variables in column <i>n</i>. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-fc1, <b>--format-first-column-comments</b></b></dt> 
+<dd>Format comments in the first column. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-fca, <b>--format-all-comments</b></b></dt> 
+<dd>Do not disable all formatting of comments. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-fnc, <b>--fix-nested-comments</b></b></dt> 
+<dd>Fix nested comments. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-gnu, <b>--gnu-style</b></b></dt> 
+<dd>Use GNU coding style. This is the default. <br/> See <b> COMMON STYLES</b>.</dd> 
+<dt><b>-gts, <b>--gettext-strings</b></b></dt> 
+<dd>Treat gettext <b>_(&quot;...&quot;)</b> and <b>N_(&quot;...&quot;)</b> as strings rather than as functions. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-hnl, <b>--honour-newlines</b></b></dt> 
+<dd>Prefer to break long lines at the position of newlines in the input. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-i<i>n</i><b></b>, <b>--indent-level</b><i>n</i><b></b></b></dt> 
+<dd>Set indentation level to <i>n</i> spaces. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-il<i>n</i><b></b>, <b>--indent-label</b><i>n</i><b></b></b></dt> 
+<dd>Set offset for labels to column <i>n</i>. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-ip<i>n</i><b></b>, <b>--parameter-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Indent parameter types in old-style function definitions by <i>n</i> spaces. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-kr, <b>--k-and-r-style</b></b></dt> 
+<dd>Use Kernighan &amp; Ritchie coding style. <br/> See <b> COMMON STYLES</b>.</dd> 
+<dt><b>-l<i>n</i><b></b>, <b>--line-length</b><i>n</i><b></b></b></dt> 
+<dd>Set maximum line length for non-comment lines to <i>n</i>. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-lc<i>n</i><b></b>, <b>--comment-line-length</b><i>n</i><b></b></b></dt> 
+<dd>Set maximum line length for comment formatting to <i>n</i>. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-linux, <b>--linux-style</b></b></dt> 
+<dd>Use Linux coding style. <br/> See <b> COMMON STYLES</b>.</dd> 
+<dt><b>-lp, <b>--continue-at-parentheses</b></b></dt> 
+<dd>Line up continued lines at parentheses. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-lps, <b>--leave-preprocessor-space</b></b></dt> 
+<dd>Leave space between ‘#’ and preprocessor directive. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-nlps, <b>--remove-preprocessor-space</b></b></dt> 
+<dd>Remove space between ‘#’ and preprocessor directive. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-nbad, <b>--no-blank-lines-after-declarations</b></b></dt> 
+<dd>Do not force blank lines after declarations. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-nbap, <b>--no-blank-lines-after-procedures</b></b></dt> 
+<dd>Do not force blank lines after procedure bodies. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-nbbo, <b>--break-after-boolean-operator</b></b></dt> 
+<dd>Do not prefer to break long lines before boolean operators. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-nbc, <b>--no-blank-lines-after-commas</b></b></dt> 
+<dd>Do not force newlines after commas in declarations. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-nbfda, <b>--dont-break-function-decl-args</b></b></dt> 
+<dd>Don’t put each argument in a function declaration on a separate line. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-ncdb, <b>--no-comment-delimiters-on-blank-lines</b></b></dt> 
+<dd>Do not put comment delimiters on blank lines. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-ncdw, <b>--dont-cuddle-do-while</b></b></dt> 
+<dd>Do not cuddle <b>}</b> and the <b>while</b> of a <b>do {} while;</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-nce, <b>--dont-cuddle-else</b></b></dt> 
+<dd>Do not cuddle <b>}</b> and <b>else</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-ncs, <b>--no-space-after-casts</b></b></dt> 
+<dd>Do not put a space after cast operators. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-ndj<i>n</i><b></b>, <b>--dont-left-justify-declarations</b></b></dt> 
+<dd>Comments after declarations are treated the same as comments after other statements. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-nfc1, <b>--dont-format-first-column-comments</b></b></dt> 
+<dd>Do not format comments in the first column as normal. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-nfca, <b>--dont-format-comments</b></b></dt> 
+<dd>Do not format any comments. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-ngts, <b>--no-gettext-strings</b></b></dt> 
+<dd>Treat gettext <b>_(&quot;...&quot;)</b> and <b>N_(&quot;...&quot;)</b> as normal functions. This is the default. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-nhnl, <b>--ignore-newlines</b></b></dt> 
+<dd>Do not prefer to break long lines at the position of newlines in the input. <br/> See <b> BREAKING LONG LINES</b>.</dd> 
+<dt><b>-nip, <b>--no-parameter-indentation</b></b></dt> 
+<dd>Zero width indentation for parameters. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-nlp, <b>--dont-line-up-parentheses</b></b></dt> 
+<dd>Do not line up parentheses. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-npcs, <b>--no-space-after-function-call-names</b></b></dt> 
+<dd>Do not put space after the function in function calls. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-nprs, <b>--no-space-after-parentheses</b></b></dt> 
+<dd>Do not put a space after every ’(’ and before every ’)’. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-npsl, <b>--dont-break-procedure-type</b></b></dt> 
+<dd>Put the type of a procedure on the same line as its name. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-nsaf, <b>--no-space-after-for</b></b></dt> 
+<dd>Do not put a space after every <b>for</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-nsai, <b>--no-space-after-if</b></b></dt> 
+<dd>Do not put a space after every <b>if</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-nsaw, <b>--no-space-after-while</b></b></dt> 
+<dd>Do not put a space after every <b>while</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-nsc, <b>--dont-star-comments</b></b></dt> 
+<dd>Do not put the ‘*’ character at the left of comments. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-nsob, <b>--leave-optional-blank-lines</b></b></dt> 
+<dd>Do not swallow optional blank lines. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-nss, <b>--dont-space-special-semicolon</b></b></dt> 
+<dd>Do not force a space before the semicolon after certain statements. Disables ‘-ss’. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-ntac, <b>--dont-tab-align-comments</b></b></dt> 
+<dd>Do not pad comments out to the nearest tabstop. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-nut, <b>--no-tabs</b></b></dt> 
+<dd>Use spaces instead of tabs. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-nv, <b>--no-verbosity</b></b></dt> 
+<dd>Disable verbose mode. <br/> See <b> MISCELLANEOUS OPTIONS</b>.</dd> 
+<dt><b>-orig, <b>--original</b></b></dt> 
+<dd>Use the original Berkeley coding style. <br/> See <b> COMMON STYLES</b>.</dd> 
+<dt><b>-npro, <b>--ignore-profile</b></b></dt> 
+<dd>Do not read ‘.indent.pro’ files. <br/> See <b> INVOKING INDENT</b>.</dd> 
+<dt><b>-pal, <b>--pointer-align-left</b></b></dt> 
+<dd>Put asterisks in pointer declarations on the left of spaces, next to types: ‘‘char* p’’.</dd> 
+<dt><b>-par, <b>--pointer-align-right</b></b></dt> 
+<dd>Put asterisks in pointer declarations on the right of spaces, next to variable names: ‘‘char *p’’. This is the default behavior.</dd> 
+<dt><b>-pcs, <b>--space-after-procedure-calls</b></b></dt> 
+<dd>Insert a space between the name of the procedure being called and the ‘(’. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-pi<i>n</i><b></b>, <b>--paren-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Specify the extra indentation per open parentheses ’(’ when a statement is broken.See <b> STATEMENTS</b>.</dd> 
+<dt><b>-pmt, <b>--preserve-mtime</b></b></dt> 
+<dd>Preserve access and modification times on output files.See <b> MISCELLANEOUS OPTIONS</b>.</dd> 
+<dt><b>-ppi<i>n</i><b></b>, <b>--preprocessor-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Specify the indentation for preprocessor conditional statements.See <b> INDENTATION</b>.</dd> 
+<dt><b>-prs, <b>--space-after-parentheses</b></b></dt> 
+<dd>Put a space after every ’(’ and before every ’)’. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-psl, <b>--procnames-start-lines</b></b></dt> 
+<dd>Put the type of a procedure on the line before its name. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-saf, <b>--space-after-for</b></b></dt> 
+<dd>Put a space after each <b>for</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-sai, <b>--space-after-if</b></b></dt> 
+<dd>Put a space after each <b>if</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-sar, <b>--spaces-around-initializers</b></b></dt> 
+<dd>Put a space after the ‘{’ and before the ‘}’ in initializers. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-saw, <b>--space-after-while</b></b></dt> 
+<dd>Put a space after each <b>while</b>. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-sbi<i>n</i><b></b>, <b>--struct-brace-indentation</b><i>n</i><b></b></b></dt> 
+<dd>Indent braces of a struct, union or enum N spaces. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-sc, <b>--start-left-side-of-comments</b></b></dt> 
+<dd>Put the ‘*’ character at the left of comments. <br/> See <b> COMMENTS</b>.</dd> 
+<dt><b>-slc, <b>--single-line-conditionals</b></b></dt> 
+<dd>Allow for unbraced conditionals (<b>if</b>, <b>else</b>, etc.) to have their inner statement on the same line. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-sob, <b>--swallow-optional-blank-lines</b></b></dt> 
+<dd>Swallow optional blank lines. <br/> See <b> BLANK LINES</b>.</dd> 
+<dt><b>-ss, <b>--space-special-semicolon</b></b></dt> 
+<dd>On one-line <b>for</b> and <b>while</b> statements, force a blank before the semicolon. <br/> See <b> STATEMENTS</b>.</dd> 
+<dt><b>-st, <b>--standard-output</b></b></dt> 
+<dd>Write to standard output. <br/> See <b> INVOKING INDENT</b>.</dd> 
+<dt><b>-T</b></dt> 
+<dd>Tell <b>indent</b> the name of typenames. <br/> See <b> DECLARATIONS</b>.</dd> 
+<dt><b>-ts<i>n</i><b></b>, <b>--tab-size</b><i>n</i><b></b></b></dt> 
+<dd>Set tab size to <i>n</i> spaces. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-ut, <b>--use-tabs</b></b></dt> 
+<dd>Use tabs. This is the default. <br/> See <b> INDENTATION</b>.</dd> 
+<dt><b>-v, <b>--verbose</b></b></dt> 
+<dd>Enable verbose mode. <br/> See <b> MISCELLANEOUS OPTIONS</b>.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Output the version number of <b>indent</b>. <br/> See <b> MISCELLANEOUS OPTIONS</b>.  </dd>
+</dl> <h2>INVOKING INDENT</h2>
+<p>As of version 1.3, the format of the <b>indent</b> command is:</p>
+
+<pre>indent [<i>options</i>] [<i>input-files</i>]
+indent [<i>options</i>] [<i>single-input-file</i>] [-o <i>output-file</i>]
+</pre>
+<p>This format is different from earlier versions and other versions of <b>indent.</b></p>
+<p>In the first form, one or more input files are specified. <b>indent</b> makes a backup copy of each file, and the original file is replaced with its indented version. See <b>BACKUP FILES</b>, for an explanation of how backups are made.</p>
+<p>In the second form, only one input file is specified. In this case, or when the standard input is used, you may specify an output file after the ‘-o’ option.</p>
+<p>To cause <b>indent</b> to write to standard output, use the ‘-st’ option. This is only allowed when there is only one input file, or when the standard input is used.</p>
+<p>If no input files are named, the standard input is read for input. Also, if a filename named ‘-’ is specified, then the standard input is read.</p>
+<p>As an example, each of the following commands will input the program ‘slithy_toves.c’ and write its indented text to ‘slithy_toves.out’:</p>
+
+<pre>indent slithy_toves.c -o slithy_toves.out
 indent -st slithy_toves.c &gt; slithy_toves.out
 cat slithy_toves.c | indent -o slithy_toves.out
-</code></pre>
-<p> Most other options to <code>indent</code> control how programs are formatted. As of version 1.2, <code>indent</code> also recognizes a long name for each option name. Long options are prefixed by either &#8216;--&#8216; or &#8216;+&#8216;. [ &#8216;+&#8216; is being superseded by &#8216;--&#8216; to maintain consistency with the POSIX standard.] <br/>
-&nbsp;In most of this document, the traditional, short names are used for the sake of brevity. See <code>OPTION SUMMARY</code>, for a list of options, including both long and short names. </p>
-<p> Here is another example: </p>
-<pre><code>indent -br test/metabolism.c -l85
-</code></pre>
-<p> This will indent the program &#8216;test/metabolism.c&#8217; using the &#8216;-br&#8217; and &#8216;-l85&#8217; options, write the output back to &#8216;test/metabolism.c&#8217;, and write the original contents of &#8216;test/metabolism.c&#8217; to a backup file in the directory &#8216;test&#8217;. </p>
-<p> Equivalent invocations using long option names for this example would be: </p>
-<pre><code>indent --braces-on-if-line --line-length185 test/metabolism.c
+</pre>
+<p>Most other options to <b>indent</b> control how programs are formatted. As of version 1.2, <b>indent</b> also recognizes a long name for each option name. Long options are prefixed by either ‘--’ or ‘+’. [ ‘+’ is being superseded by ‘--’ to maintain consistency with the POSIX standard.] <br/> In most of this document, the traditional, short names are used for the sake of brevity. See <b>OPTION SUMMARY</b>, for a list of options, including both long and short names.</p>
+<p>Here is another example:</p>
+
+<pre>indent -br test/metabolism.c -l85
+</pre>
+<p>This will indent the program ‘test/metabolism.c’ using the ‘-br’ and ‘-l85’ options, write the output back to ‘test/metabolism.c’, and write the original contents of ‘test/metabolism.c’ to a backup file in the directory ‘test’.</p>
+<p>Equivalent invocations using long option names for this example would be:</p>
+
+<pre>indent --braces-on-if-line --line-length185 test/metabolism.c
 indent +braces-on-if-line +line-length185 test/metabolism.c
-</code></pre>
-<p> If you find that you often use <code>indent</code> with the same options, you may put those options into a file named &#8216;.indent.pro&#8217;. <code>indent</code> will look for a profile file in three places. First it will check the environment variable <code>INDENT_PROFILE</code>. If that exists its value is expected to name the file that is to be used. If the environment variable does not exist, indent looks for &#8216;.indent.pro&#8217; in the current directory <br/>
-&nbsp;and use that if found.&nbsp;&nbsp;Finally&nbsp;<code>indent</code>&nbsp;will search your home directory for &#8216;.indent.pro&#8217; and use that file if it is found. This behaviour is different from that of other versions of <code>indent</code>, which load both files if they both exist. </p>
-<p> The format of &#8216;.indent.pro&#8217; is simply a list of options, just as they would appear on the command line, separated by white space (tabs, spaces, and newlines). Options in &#8216;.indent.pro&#8217; may be surrounded by C or C++ comments, in which case they are ignored. </p>
-<p> Command line switches are handled <i>after</i> processing &#8216; .indent.pro&#8217;. Options specified later override arguments specified earlier, with one exception: Explicitly specified options always override background options (See <code>COMMON STYLES</code>). You can prevent <code>indent</code> from reading an &#8216;.indent.pro&#8217; file by specifying the &#8216;-npro&#8217; option. </p>
-<h2>BACKUP FILES</h2>
-<p> As of version 1.3, GNU <code>indent</code> makes GNU-style backup files, the same way GNU Emacs does. This means that either <i>simple</i> or <i>numbered</i> backup filenames may be made. </p>
-<p> Simple backup file names are generated by appending a suffix to the original file name. The default for this suffix is the one-character string &#8216;~&#8216; (tilde). Thus, the backup file for &#8216;python.c&#8217; would be &#8216;python.c~&#8216;. </p>
-<p> Instead of the default, you may specify any string as a suffix by setting the environment variable <code>SIMPLE_BACKUP_SUFFIX</code> to your preferred suffix. </p>
-<p> Numbered backup versions of a file &#8216;momeraths.c&#8217; look like &#8216;momeraths.c.~23~&#8216;, where 23 is the version of this particular backup. When making a numbered backup of the file &#8216;src/momeraths.c&#8217;, the backup file will be named &#8216;src/momeraths.c.~<i>V</i>~&#8216;, where <i>V</i> is one greater than the highest version currently existing in the directory &#8216;src&#8217;. The environment variable <code>VERSION_WIDTH</code> controls the number of digits, using left zero padding when necessary. For instance, setting this variable to &quot;2&quot; will lead to the backup file being named &#8216;momeraths.c.~04~&#8216;. </p>
-<p> The type of backup file made is controlled by the value of the environment variable <code>VERSION_CONTROL</code>. If it is the string &#8216;simple&#8217;, then only simple backups will be made. If its value is the string &#8216;numbered&#8217;, then numbered backups will be made. If its value is &#8216;numbered-existing&#8217;, then numbered backups will be made if there <i>already exist</i> numbered backups for the file being indented; otherwise, a simple backup is made. If <code>VERSION_CONTROL</code> is not set, then <code>indent</code> assumes the behaviour of &#8216;numbered-existing&#8217;. </p>
-<p> Other versions of <code>indent</code> use the suffix &#8216;.BAK&#8217; in naming backup files. This behaviour can be emulated by setting <code>SIMPLE_BACKUP_SUFFIX</code> to &#8216;.BAK&#8217;. </p>
-<p> Note also that other versions of <code>indent</code> make backups in the current directory, rather than in the directory of the source file as GNU <code>indent</code> now does. </p>
-<h2>COMMON STYLES</h2>
-<p> There are several common styles of C code, including the GNU style, the Kernighan &amp; Ritchie style, and the original Berkeley style. A style may be selected with a single <i>background</i> option, which specifies a set of values for all other options. However, explicitly specified options always override options implied by a background option. </p>
-<p> As of version 1.2, the default style of GNU <code>indent</code> is the GNU style. Thus, it is no longer necessary to specify the option &#8216;-gnu&#8217; to obtain this format, although doing so will not cause an error. Option settings which correspond to the GNU style are: </p>
-<pre><code>-nbad -bap -nbc -bbo -bl -bli2 -bls -ncdb -nce -cp1 -cs -di2
+</pre>
+<p>If you find that you often use <b>indent</b> with the same options, you may put those options into a file named ‘.indent.pro’. <b>indent will look for a profile file in three places. First it will check</b> the environment variable <b>INDENT_PROFILE</b>. If that exists its value is expected to name the file that is to be used. If the environment variable does not exist, indent looks for ‘.indent.pro’ in the current directory <br/> and use that if found. Finally <b>indent</b> will search your home directory for ‘.indent.pro’ and use that file if it is found. This behaviour is different from that of other versions of <b>indent, which load both files if they both exist.</b></p>
+<p>The format of ‘.indent.pro’ is simply a list of options, just as they would appear on the command line, separated by white space (tabs, spaces, and newlines). Options in ‘.indent.pro’ may be surrounded by C or C++ comments, in which case they are ignored.</p>
+<p>Command line switches are handled <i>after</i> processing ‘ ?.indent.pro’. Options specified later override arguments specified earlier, with one exception: Explicitly specified options always override background options (See <b>COMMON STYLES</b>). You can prevent <b>indent</b> from reading an ‘.indent.pro’ file by specifying the ‘-npro’ option.</p>
+ <h2>BACKUP FILES</h2>
+<p>As of version 1.3, GNU <b>indent</b> makes GNU-style backup files, the same way GNU Emacs does. This means that either <i>simple</i> or <i>numbered backup filenames may be made.</i></p>
+<p>Simple backup file names are generated by appending a suffix to the original file name. The default for this suffix is the one-character string ‘~’ (tilde). Thus, the backup file for ‘python.c’ would be ‘python.c~’.</p>
+<p>Instead of the default, you may specify any string as a suffix by setting the environment variable <b>SIMPLE_BACKUP_SUFFIX</b> to your preferred suffix.</p>
+<p>Numbered backup versions of a file ‘momeraths.c’ look like ‘momeraths.c.~23~’, where 23 is the version of this particular backup. When making a numbered backup of the file ‘src/momeraths.c’, the backup file will be named ‘src/momeraths.c.~<i>V</i>~’, where <i>V is one greater than the highest version currently existing in</i> the directory ‘src’. The environment variable <b>VERSION_WIDTH</b> controls the number of digits, using left zero padding when necessary. For instance, setting this variable to &quot;2&quot; will lead to the backup file being named ‘momeraths.c.~04~’.</p>
+<p>The type of backup file made is controlled by the value of the environment variable <b>VERSION_CONTROL</b>. If it is the string ‘simple’, then only simple backups will be made. If its value is the string ‘numbered’, then numbered backups will be made. If its value is ‘numbered-existing’, then numbered backups will be made if there <i>already exist</i> numbered backups for the file being indented; otherwise, a simple backup is made. If <b>VERSION_CONTROL</b> is not set, then <b>indent</b> assumes the behaviour of ‘numbered-existing’.</p>
+<p>Other versions of <b>indent</b> use the suffix ‘.BAK’ in naming backup files. This behaviour can be emulated by setting <b>SIMPLE_BACKUP_SUFFIX to ‘.BAK’.</b></p>
+<p>Note also that other versions of <b>indent</b> make backups in the current directory, rather than in the directory of the source file as GNU <b>indent</b> now does.</p>
+ <h2>COMMON STYLES</h2>
+<p>There are several common styles of C code, including the GNU style, the Kernighan &amp; Ritchie style, and the original Berkeley style. A style may be selected with a single <i>background</i> option, which specifies a set of values for all other options. However, explicitly specified options always override options implied by a background option.</p>
+<p>As of version 1.2, the default style of GNU <b>indent</b> is the GNU style. Thus, it is no longer necessary to specify the option ‘-gnu’ to obtain this format, although doing so will not cause an error. Option settings which correspond to the GNU style are:</p>
+
+<pre>-nbad -bap -nbc -bbo -bl -bli2 -bls -ncdb -nce -cp1 -cs -di2
 -ndj -nfc1 -nfca -hnl -i2 -ip5 -lp -pcs -nprs -psl -saf -sai
 -saw -nsc -nsob
-</code></pre>
-<p> The GNU coding style is that preferred by the GNU project. It is the style that the GNU Emacs C mode encourages and which is used in the C portions of GNU Emacs. (People interested in writing programs for Project GNU should get a copy of &quot;The GNU Coding Standards&quot;, which also covers semantic and portability issues such as memory usage, the size of integers, etc.) </p>
-<p> The Kernighan &amp; Ritchie style is used throughout their well-known book &quot;The C Programming Language&quot;. It is enabled with the &#8216;-kr&#8217; option. The Kernighan &amp; Ritchie style corresponds to the following set of options: </p>
-<pre><code>-nbad -bap -bbo -nbc -br -brs -c33 -cd33 -ncdb -ce -ci4 -cli0
+</pre>
+<p>The GNU coding style is that preferred by the GNU project. It is the style that the GNU Emacs C mode encourages and which is used in the C portions of GNU Emacs. (People interested in writing programs for Project GNU should get a copy of &quot;The GNU Coding Standards&quot;, which also covers semantic and portability issues such as memory usage, the size of integers, etc.)</p>
+<p>The Kernighan &amp; Ritchie style is used throughout their well-known book &quot;The C Programming Language&quot;. It is enabled with the ‘-kr’ option. The Kernighan &amp; Ritchie style corresponds to the following set of options:</p>
+
+<pre>-nbad -bap -bbo -nbc -br -brs -c33 -cd33 -ncdb -ce -ci4 -cli0
 -cp33 -cs -d0 -di1 -nfc1 -nfca -hnl -i4 -ip0 -l75 -lp -npcs
--nprs -npsl -saf -sai -saw -nsc -nsob -nss
-</code></pre>
-<p> Kernighan &amp; Ritchie style does not put comments to the right of code in the same column at all times (nor does it use only one space to the right of the code), so for this style <code>indent</code> has arbitrarily chosen column 33. </p>
-<p> The style of the original Berkeley <code>indent</code> may be obtained by specifying &#8216;-orig&#8217; (or by specifying &#8216;--original&#8217;, using the long option name). This style is equivalent to the following settings: </p>
-<pre><code>-nbad -nbap -bbo -bc -br -brs -c33 -cd33 -cdb -ce -ci4 -cli0
+-nprs -npsl -saf -sai -saw -nsc -nsob -nss -par
+</pre>
+<p>Kernighan &amp; Ritchie style does not put comments to the right of code in the same column at all times (nor does it use only one space to the right of the code), so for this style <b>indent</b> has arbitrarily chosen column 33.</p>
+<p>The style of the original Berkeley <b>indent</b> may be obtained by specifying ‘-orig’ (or by specifying ‘--original’, using the long option name). This style is equivalent to the following settings:</p>
+
+<pre>-nbad -nbap -bbo -bc -br -brs -c33 -cd33 -cdb -ce -ci4 -cli0
 -cp33 -di16 -fc1 -fca -hnl -i4 -ip4 -l75 -lp -npcs -nprs -psl
 -saf -sai -saw -sc -nsob -nss -ts8
-</code></pre>
-<p> The Linux style is used in the linux kernel code and drivers. Code generally has to follow the Linux coding style to be accepted. This style is equivalent to the following settings: </p>
-<pre><code>-nbad -bap -nbc -bbo -hnl -br -brs -c33 -cd33 -ncdb -ce -ci4
+</pre>
+<p>The Linux style is used in the linux kernel code and drivers. Code generally has to follow the Linux coding style to be accepted. This style is equivalent to the following settings:</p>
+
+<pre>-nbad -bap -nbc -bbo -hnl -br -brs -c33 -cd33 -ncdb -ce -ci4 
 -cli0 -d0 -di1 -nfc1 -i8 -ip0 -l80 -lp -npcs -nprs -npsl -sai
 -saf -saw -ncs -nsc -sob -nfca -cp33 -ss -ts8 -il1
-</code></pre>
-<h2>BLANK LINES</h2>
-<p> Various programming styles use blank lines in different places. <code>indent</code> has a number of options to insert or delete blank lines in specific places. </p>
-<p> The &#8216;-bad&#8217; option causes <code>indent</code> to force a blank line after every block of declarations. The &#8216;-nbad&#8217; option causes <code>indent</code> not to force such blank lines. </p>
-<p> The &#8216;-bap&#8217; option forces a blank line after every procedure body. The &#8216;-nbap&#8217; option forces no such blank line. </p>
-<p> The &#8216;-bbb&#8217; option forces a blank line before every boxed comment (See <code>COMMENTS</code>.) The &#8216;-nbbb&#8217; option does not force such blank lines. </p>
-<p> The &#8216;-sob&#8217; option causes <code>indent</code> to swallow optional blank lines (that is, any optional blank lines present in the input will be removed from the output). If the &#8216;-nsob&#8217; is specified, any blank lines present in the input file will be copied to the output file. </p>
-<h2>--blank-lines-after-declarations</h2>
-<p> The &#8216;-bad&#8217; option forces a blank line after every block of declarations. The &#8216;-nbad&#8217; option does not add any such blank lines. </p>
-<p> For example, given the input </p>
-<pre><code>char *foo;
+</pre>
+ <h2>BLANK LINES</h2>
+<p>Various programming styles use blank lines in different places. <b>indent has a number of options to insert or delete blank lines in</b> specific places.</p>
+<p>The ‘-bad’ option causes <b>indent</b> to force a blank line after every block of declarations. The ‘-nbad’ option causes <b>indent not to force such blank lines.</b></p>
+<p>The ‘-bap’ option forces a blank line after every procedure body. The ‘-nbap’ option forces no such blank line.</p>
+<p>The ‘-bbb’ option forces a blank line before every boxed comment (See <b>COMMENTS</b>.) The ‘-nbbb’ option does not force such blank lines.</p>
+<p>The ‘-sob’ option causes <b>indent</b> to swallow optional blank lines (that is, any optional blank lines present in the input will be removed from the output). If the ‘-nsob’ is specified, any blank lines present in the input file will be copied to the output file.</p>
+
+ <h2>--blank-lines-after-declarations</h2>
+<p>The ‘-bad’ option forces a blank line after every block of declarations. The ‘-nbad’ option does not add any such blank lines.</p>
+<p>For example, given the input <br/>
+</p>
+<pre>char *foo;
 char *bar;
-/* This separates blocks of declarations. */
+/* This separates blocks of declarations.  */
 int baz;
-</code></pre>
-<p> <code>indent -bad</code> produces </p>
-<pre><code>char *foo;
+</pre>
+<p><b>indent -bad produces</b></p>
+
+<pre>char *foo;
 char *bar;
-/* This separates blocks of declarations. */
+/* This separates blocks of declarations.  */
 int baz;
-</code></pre>
-<p> and <code>indent -nbad</code> produces </p>
-<pre><code>char *foo;
+</pre>
+<p>and <b>indent -nbad</b> produces</p>
+
+<pre>char *foo;
 char *bar;
-/* This separates blocks of declarations. */
+/* This separates blocks of declarations.  */
 int baz;
-</code></pre>
-<h2>--blank-lines-after-procedures</h2>
-<p> The &#8216;-bap&#8217; option forces a blank line after every procedure body. </p>
-<p> For example, given the input </p>
-<pre><code>int
+</pre>
+ <h2>--blank-lines-after-procedures</h2>
+<p>The ‘-bap’ option forces a blank line after every procedure body.</p>
+<p>For example, given the input</p>
+
+<pre>int
 foo ()
 {
   puts(&quot;Hi&quot;);
 }
-/* The procedure bar is even less interesting. */
+/* The procedure bar is even less interesting.  */
 char *
 bar ()
 {
   puts(&quot;Hello&quot;);
 }
-</code></pre>
-<p> <code>indent -bap</code> produces </p>
-<pre><code>int
+</pre>
+<p><b>indent -bap produces</b></p>
+
+<pre>int
 foo ()
 {
   puts (&quot;Hi&quot;);
 }
-/* The procedure bar is even less interesting. */
+/* The procedure bar is even less interesting.  */
 char *
 bar ()
 {
   puts (&quot;Hello&quot;);
 }
-</code></pre>
-<p> and <code>indent -nbap</code> produces </p>
-<pre><code>int
+</pre>
+<p>and <b>indent -nbap</b> produces</p>
+
+<pre>int
 foo ()
 {
   puts (&quot;Hi&quot;);
 }
-/* The procedure bar is even less interesting. */
+/* The procedure bar is even less interesting.  */
 char *
 bar ()
 {
   puts (&quot;Hello&quot;);
 }
-</code></pre>
-<p> No blank line will be added after the procedure <code>foo</code>. </p>
-<h2>COMMENTS</h2>
-<p> <code>indent</code> formats both C and C++ comments. C comments are begun with &#8216;/*&#8216;, terminated with &#8216;*/&#8216; and may contain newline characters. C++ comments begin with the delimiter &#8216;//&#8216; and end at the newline. </p>
-<p> <code>indent</code> handles comments differently depending upon their context. <code>indent</code> attempts to distinguish between comments which follow statements, comments which follow declarations, comments following preprocessor directives, and comments which are not preceded by code of any sort, i.e., they begin the text of the line (although not necessarily in column 1). </p>
-<p> <code>indent</code> further distinguishes between comments found outside of procedures and aggregates, and those found within them. In particular, comments beginning a line found within a procedure will be indented to the column at which code is currently indented. The exception to this is a comment beginning in the leftmost column; such a comment is output at that column. </p>
-<p> <code>indent</code> attempts to leave <i>boxed comments</i> unmodified. The general idea of such a comment is that it is enclosed in a rectangle or &#8216;&#8216;box&#8217;&#8216; of stars or dashes to visually set it apart. More precisely, boxed comments are defined as those in which the initial &#8216;/*&#8216; is followed immediately by the character &#8216;*&#8216;, &#8216;=&#8216;, &#8216;_&#8216;, or &#8216;-&#8216;, or those in which the beginning comment delimiter (&#8216;/*&#8216;) is on a line by itself, and the following line begins with a &#8216;*&#8216; in the same column as the star of the opening delimiter. </p>
-<p> Examples of boxed comments are: </p>
-<pre><code>/**********************
+</pre>
+<p>No blank line will be added after the procedure <b>foo</b>.</p>
+ <h2>COMMENTS</h2>
+<p><b>indent formats both C and C++ comments. C comments are begun with</b> ‘/*’, terminated with ‘*/’ and may contain newline characters. C++ comments begin with the delimiter ‘//’ and end at the newline.</p>
+<p><b>indent handles comments differently depending upon their context.</b> <b>indent attempts to distinguish between comments which follow</b> statements, comments which follow declarations, comments following preprocessor directives, and comments which are not preceded by code of any sort, i.e., they begin the text of the line (although not necessarily in column 1).</p>
+<p><b>indent further distinguishes between comments found outside of</b> procedures and aggregates, and those found within them. In particular, comments beginning a line found within a procedure will be indented to the column at which code is currently indented. The exception to this is a comment beginning in the leftmost column; such a comment is output at that column.</p>
+<p><b>indent attempts to leave <i>boxed comments</i> unmodified. The</b> general idea of such a comment is that it is enclosed in a rectangle or ‘‘box’’ of stars or dashes to visually set it apart. More precisely, boxed comments are defined as those in which the initial ‘/*’ is followed immediately by the character ‘*’, ‘=’, ‘_’, or ‘-’, or those in which the beginning comment delimiter (‘/*’) is on a line by itself, and the following line begins with a ‘*’ in the same column as the star of the opening delimiter.</p>
+<p>Examples of boxed comments are:</p>
+
+<pre>/**********************
  * Comment in a box!! *
  **********************/
        /*
         * A different kind of scent,
         * for a different kind of comment.
         */
-</code></pre>
-<p> <code>indent</code> attempts to leave boxed comments exactly as they are found in the source file. Thus the indentation of the comment is unchanged, and its length is not checked in any way. The only alteration made is that an embedded tab character may be converted into the appropriate number of spaces. </p>
-<p> If the &#8216;-bbb&#8217; option is specified, all such boxed comments will be preceded by a blank line, unless such a comment is preceded by code. </p>
-<p> Comments which are not boxed comments may be formatted, which means that the line is broken to fit within a right margin and left-filled with whitespace. Single newlines are equivalent to a space, but blank lines (two or more newlines in a row) are taken to mean a paragraph break. Formatting of comments which begin after the first column is enabled with the &#8216;-fca&#8217; option. To format those beginning in column one, specify &#8216;-fc1&#8217;. Such formatting is disabled by default. </p>
-<p> The right margin for formatting defaults to 78, but may be changed with the &#8216;-lc&#8217; option. If the margin specified does not allow the comment to be printed, the margin will be automatically extended for the duration of that comment. The margin is not respected if the comment is not being formatted. </p>
-<p> If the comment begins a line (i.e., there is no program text to its left), it will be indented to the column it was found in unless the comment is within a block of code. In that case, such a comment will be aligned with the indented code of that block (unless the comment began in the first column). This alignment may be affected by the &#8216;-d&#8217; option, which specifies an amount by which such comments are moved to the <i>left</i>, or unindented. For example, &#8216;-d2&#8217; places comments two spaces to the left of code. By default, comments are aligned with code, unless they begin in the first column, in which case they are left there by default --- to get them aligned with the code, specify &#8216;-fc1&#8217;. </p>
-<p> Comments to the right of code will appear by default in column 33. This may be changed with one of three options. &#8216;-c&#8217; will specify the column for comments following code, &#8216;-cd&#8217; specifies the column for comments following declarations, and &#8216;-cp&#8217; specifies the column for comments following preprocessor directives <code>#else</code> and <code>#endif</code>. &#8216;-dj&#8217; together with &#8216;-cd0&#8217; can be used to suppress alignment of comments to the right of declarations, causing the comment to follow one tabstop from the end of the declaration. Normally &#8216;-cd0&#8217; causes &#8216;-c&#8217; to become effective. </p>
-<p> If the code to the left of the comment exceeds the beginning column, the comment column will be extended to the next tabstop column past the end of the code, or in the case of preprocessor directives, to one space past the end of the directive. This extension lasts only for the output of that particular comment. </p>
-<p> The &#8216;-cdb&#8217; option places the comment delimiters on blank lines. Thus, a single line comment like <code>/* Loving hug */</code> can be transformed into: </p>
-<pre><code>/*
+</pre>
+<p><b>indent attempts to leave boxed comments exactly as they are found</b> in the source file. Thus the indentation of the comment is unchanged, and its length is not checked in any way. The only alteration made is that an embedded tab character may be converted into the appropriate number of spaces.</p>
+<p>If the ‘-bbb’ option is specified, all such boxed comments will be preceded by a blank line, unless such a comment is preceded by code.</p>
+<p>Comments which are not boxed comments may be formatted, which means that the line is broken to fit within a right margin and left-filled with whitespace. Single newlines are equivalent to a space, but blank lines (two or more newlines in a row) are taken to mean a paragraph break. Formatting of comments which begin after the first column is enabled with the ‘-fca’ option. To format those beginning in column one, specify ‘-fc1’. Such formatting is disabled by default.</p>
+<p>The right margin for formatting defaults to 78, but may be changed with the ‘-lc’ option. If the margin specified does not allow the comment to be printed, the margin will be automatically extended for the duration of that comment. The margin is not respected if the comment is not being formatted.</p>
+<p>If the ‘-fnc’ option is specified, all comments with ‘/*’ embedded will have that character sequence replaced by a space followed by the character ‘*’ thus eliminating nesting.</p>
+<p>If the comment begins a line (i.e., there is no program text to its left), it will be indented to the column it was found in unless the comment is within a block of code. In that case, such a comment will be aligned with the indented code of that block (unless the comment began in the first column). This alignment may be affected by the ‘-d’ option, which specifies an amount by which such comments are moved to the <i>left</i>, or unindented. For example, ‘-d2’ places comments two spaces to the left of code. By default, comments are aligned with code, unless they begin in the first column, in which case they are left there by default --- to get them aligned with the code, specify ‘-fc1’.</p>
+<p>Comments to the right of code will appear by default in column 33. This may be changed with one of three options. ‘-c’ will specify the column for comments following code, ‘-cd’ specifies the column for comments following declarations, and ‘-cp’ specifies the column for comments following preprocessor directives <b>#else</b> and <b>#endif</b>. ‘-dj’ together with ‘-cd0’ can be used to suppress alignment of comments to the right of declarations, causing the comment to follow one tabstop from the end of the declaration. Normally ‘-cd0’ causes ‘-c’ to become effective.</p>
+<p>If the code to the left of the comment exceeds the beginning column, the comment column will be extended to the next tabstop column past the end of the code, unless the ‘-ntac’ option is specified. In the case of preprocessor directives,comments are extended to to one space past the end of the directive. This extension lasts only for the output of that particular comment.</p>
+<p>The ‘-cdb’ option places the comment delimiters on blank lines. Thus, a single line comment like <b>/* Loving hug */</b> can be transformed into:</p>
+
+<pre>/*
    Loving hug
  */
-</code></pre>
-<p> Stars can be placed at the beginning of multi-line comments with the &#8216;-sc&#8217; option. Thus, the single-line comment above can be transformed (with &#8216;-cdb -sc&#8217;) into: </p>
-<pre><code>/*
+</pre>
+<p>Stars can be placed at the beginning of multi-line comments with the ‘-sc’ option. Thus, the single-line comment above can be transformed (with ‘-cdb -sc’) into:</p>
+
+<pre>/*
  * Loving hug
  */
-</code></pre>
-<h2>STATEMENTS</h2>
-<p> The &#8216;-br&#8217; or &#8216;-bl&#8217; option specifies how to format braces. </p>
-<p> The &#8216;-br&#8217; option formats statement braces like this: </p>
-<pre><code>if (x &gt; 0) {
+</pre>
+ <h2>STATEMENTS</h2>
+<p>The ‘-br’ or ‘-bl’ option specifies how to format braces.</p>
+<p>The ‘-br’ option formats statement braces like this:</p>
+
+<pre>if (x &gt; 0) {
   x--;
 }
-</code></pre>
-<p> The &#8216;-bl&#8217; option formats them like this: </p>
-<pre><code>if (x &gt; 0)
+</pre>
+<p>The ‘-bl’ option formats them like this:</p>
+
+<pre>if (x &gt; 0)
   {
     x--;
   }
-</code></pre>
-<p> If you use the &#8216;-bl&#8217; option, you may also want to specify the &#8216;-bli&#8217; option. This option specifies the number of spaces by which braces are indented. &#8216;-bli2&#8217;, the default, gives the result shown above. &#8216;-bli0&#8217; results in the following: </p>
-<pre><code>if (x &gt; 0)
+</pre>
+<p>If you use the ‘-bl’ option, you may also want to specify the ‘-bli’ option. This option specifies the number of spaces by which braces are indented. ‘-bli2’, the default, gives the result shown above. ‘-bli0’ results in the following:</p>
+
+<pre>if (x &gt; 0)
 {
   x--;
 }
-</code></pre>
-<p> If you are using the &#8216;-br&#8217; option, you probably want to also use the &#8216;-ce&#8217; option. This causes the <code>else</code> in an if-then-else construct to cuddle up to the immediately preceding &#8216;}&#8216;. For example, with &#8216;-br -ce&#8217; you get the following: </p>
-<pre><code>if (x &gt; 0) {
+</pre>
+<p>If you are using the ‘-br’ option, you probably want to also use the ‘-ce’ option. This causes the <b>else</b> in an if-then-else construct to cuddle up to the immediately preceding ‘}’. For example, with ‘-br -ce’ you get the following:</p>
+
+<pre>if (x &gt; 0) {
   x--;
 } else {
   fprintf (stderr, &quot;...something wrong?\n&quot;);
 }
-</code></pre>
-<p> With &#8216;-br -nce&#8217; that code would appear as </p>
-<pre><code>if (x &gt; 0) {
+</pre>
+<p>With ‘-br -nce’ that code would appear as</p>
+
+<pre>if (x &gt; 0) {
   x--;
 }
 else {
   fprintf (stderr, &quot;...something wrong?\n&quot;);
 }
-</code></pre>
-<p> This causes the <code>while</code> in a do-while loop to cuddle up to the immediately preceding &#8216;}&#8216;. For example, with &#8216;-cdw&#8217; you get the following: </p>
-<pre><code>do {
+</pre>
+<p>An exception to the behavior occurs when there is a comment between the right brace and the subsequent else statement. While the ‘-br’ option will cause a left brace to jump over the comment, the else does not jump over the comment to cuddle because it has a strong likelihood of changing the meaning of the comment.</p>
+<p>The ‘-cdw’ option causes the <b>while</b> in a do-while loop to cuddle up to the immediately preceding ‘}’. For example, with ‘-cdw’ you get the following:</p>
+
+<pre>do {
   x--;
 } while (x);
-</code></pre>
-<p> With &#8216;-ncdw&#8217; that code would appear as </p>
-<pre><code>do {
+</pre>
+<p>With ‘-ncdw’ that code would appear as</p>
+
+<pre>do {
   x--;
 }
 while (x);
-</code></pre>
-<p> The &#8216;-cli&#8217; option specifies the number of spaces that case labels should be indented to the right of the containing <code>switch</code> statement. </p>
-<p> The default gives code like: </p>
-<pre><code>switch (i)
+</pre>
+<p>The ‘-slc’ option allows for an unbraced conditional and its inner statement to appear on the same line. For example:</p>
+
+<pre>if (x) x--;
+else x++;
+</pre>
+<p>Without ‘-slc’ that code would appear as</p>
+
+<pre>if (x)
+  x--;
+else
+  x++;
+</pre>
+<p>The ‘-cli’ option specifies the number of spaces that case labels should be indented to the right of the containing <b>switch</b> statement.</p>
+<p>The default gives code like:</p>
+
+<pre>switch (i)
   {
   case 0:
     break;
@@ -591,9 +467,10 @@ while (x);
   default:
     break;
   }
-</code></pre>
-<p> Using the &#8216;-cli2&#8217; that would become: </p>
-<pre><code>switch (i)
+</pre>
+<p>Using the ‘-cli2’ that would become:</p>
+
+<pre>switch (i)
   {
     case 0:
       break;
@@ -604,9 +481,10 @@ while (x);
     default:
       break;
   }
-</code></pre>
-<p> The indentation of the braces below a case statement can be controlled with the &#8216;-cbi <i>n</i>&#8216; option. For example, using &#8216;-cli2 -cbi0&#8217; results in: </p>
-<pre><code>switch (i)
+</pre>
+<p>The indentation of the braces below a case statement can be controlled with the ‘-cbi<i>n</i>’ option. For example, using ‘-cli2 -cbi0’ results in:</p>
+
+<pre>switch (i)
   {
     case 0:
       break;
@@ -617,116 +495,216 @@ while (x);
     default:
       break;
   }
-</code></pre>
-<p> If a semicolon is on the same line as a <code>for</code> or <code>while</code> statement, the &#8216;-ss&#8217; option will cause a space to be placed before the semicolon. This emphasizes the semicolon, making it clear that the body of the <code>for</code> or <code>while</code> statement is an empty statement. &#8216;-nss&#8217; disables this feature. </p>
-<p> The &#8216;-pcs&#8217; option causes a space to be placed between the name of the procedure being called and the &#8216;(&#8216; (for example, <code>puts&nbsp;(&quot;Hi&quot;);</code>. The &#8216;-npcs&#8217; option would give <code>puts(&quot;Hi&quot;);</code>). </p>
-<p> If the &#8216;-cs&#8217; option is specified, <code>indent</code> puts a space between a cast operator and the object to be cast. The &#8216;-ncs&#8217; ensures that there is no space between the cast operator and the object. Remember that <code>indent</code> only knows about the standard C data types and so cannot recognise user-defined types in casts. Thus <code>(mytype)thing</code> is not treated as a cast. </p>
-<p> The &#8216;-bs&#8217; option ensures that there is a space between the keyword <code>sizeof</code> and its argument. In some versions, this is known as the &#8216;Bill_Shannon&#8217; option. </p>
-<p> The &#8216;-saf&#8217; option forces a space between a <code>for</code> and the following parenthesis. This is the default. </p>
-<p> The &#8216;-sai&#8217; option forces a space between a <code>if</code> and the following parenthesis. This is the default. </p>
-<p> The &#8216;-saw&#8217; option forces a space between a <code>while</code> and the following parenthesis. This is the default. </p>
-<p> The &#8216;-prs&#8217; option causes all parentheses to be separated with a space from whatever is between them. For example, using &#8216;-prs&#8217; results in code like: </p>
-<pre><code>  while ( ( e_code - s_code ) &lt; ( dec_ind - 1 ) )
+</pre>
+<p>If a semicolon is on the same line as a <b>for</b> or <b>while</b> statement, the ‘-ss’ option will cause a space to be placed before the semicolon. This emphasizes the semicolon, making it clear that the body of the <b>for</b> or <b>while</b> statement is an empty statement. ‘-nss’ disables this feature.</p>
+<p>The ‘-pcs’ option causes a space to be placed between the name of the procedure being called and the ‘(’ (for example, <b>puts (&quot;Hi&quot;);</b>. The ‘-npcs’ option would give <b>puts(&quot;Hi&quot;);</b>).</p>
+
+<p>If the ‘-cs’ option is specified, <b>indent</b> puts a space between a cast operator and the object to be cast. The ‘-ncs’ ensures that there is no space between the cast operator and the object. Remember that <b>indent</b> only knows about the standard C data types and so cannot recognise user-defined types in casts. Thus <b>(mytype)thing</b> is not treated as a cast.</p>
+<p>The ‘-bs’ option ensures that there is a space between the keyword <b>sizeof</b> and its argument. In some versions, this is known as the ‘Bill_Shannon’ option.</p>
+<p>The ‘-saf’ option forces a space between a <b>for</b> and the following parenthesis. This is the default.</p>
+<p>The ‘-sai’ option forces a space between a <b>if</b> and the following parenthesis. This is the default.</p>
+<p>The ‘-saw’ option forces a space between a <b>while</b> and the following parenthesis. This is the default.</p>
+<p>The ‘-prs’ option causes all parentheses to be separated with a space from whatever is between them. For example, using ‘-prs’ results in code like:</p>
+
+<pre>  while ( ( e_code - s_code ) &lt; ( dec_ind - 1 ) )
     {
       set_buf_break ( bb_dec_ind );
-      *e_code++ = ' ';
+      *e_code++ = ’ ’;
     }
-</code></pre>
-<h2>DECLARATIONS</h2>
-<p> By default <code>indent</code> will line up identifiers, in the column specified by the &#8216;-di&#8217; option. For example, &#8216;-di16&#8217; makes things look like: </p>
-<pre><code>int foo;
+</pre>
+ <h2>DECLARATIONS</h2>
+<p>By default <b>indent</b> will line up identifiers, in the column specified by the ‘-di’ option. For example, ‘-di16’ makes things look like:</p>
+
+<pre>int             foo;
+char           *bar;
+</pre>
+<p>Using a small value (such as one or two) for the ‘-di’ option can be used to cause the identifiers to be placed in the first available position; for example:</p>
+
+<pre>int foo;
 char *bar;
-</code></pre>
-<p> Using a small value (such as one or two) for the &#8216;-di&#8217; option can be used to cause the identifiers to be placed in the first available position; for example: </p>
-<pre><code>int foo;
-char *bar;
-</code></pre>
-<p> The value given to the &#8216;-di&#8217; option will still affect variables which are put on separate lines from their types, for example &#8216;-di2&#8217; will lead to: </p>
-<pre><code>int
+</pre>
+<p>The value given to the ‘-di’ option will still affect variables which are put on separate lines from their types, for example ‘-di2’ will lead to:</p>
+
+<pre>int
   foo;
-</code></pre>
-<p> If the &#8216;-bc&#8217; option is specified, a newline is forced after each comma in a declaration. For example, </p>
-<pre><code>int a,
+</pre>
+<p>If the ‘-bc’ option is specified, a newline is forced after each comma in a declaration. For example,</p>
+
+<pre>int a,
   b,
   c;
-</code></pre>
-<p> With the &#8216;-nbc&#8217; option this would look like </p>
-<pre><code>int a, b, c;
-</code></pre>
-<p> The &#8216;-bfda&#8217; option causes a newline to be forced after the comma separating the arguments of a function declaration. The arguments will appear at one indention level deeper than the function declaration. This is particularly helpful for functions with long argument lists. The option &#8216;-bfde&#8217; causes a newline to be forced before the closing bracket of the function declaration. For both options the &#8216;n&#8217; setting is the default: -nbdfa and -nbdfe. </p>
-<p> For example, </p>
-<pre><code>void foo (int arg1, char arg2, int *arg3, long arg4, char arg5);
-</code></pre>
-<p> With the &#8216;-bfda&#8217; option this would look like </p>
-<pre><code>void foo (
+</pre>
+<p>With the ‘-nbc’ option this would look like</p>
+
+<pre>int a, b, c;
+</pre>
+<p>The ‘-bfda’ option causes a newline to be forced after the comma separating the arguments of a function declaration. The arguments will appear at one indention level deeper than the function declaration. This is particularly helpful for functions with long argument lists. The option ‘-bfde’ causes a newline to be forced before the closing bracket of the function declaration. For both options the ’n’ setting is the default: -nbfda and -nbfde.</p>
+
+<p>For example,</p>
+
+<pre>void foo (int arg1, char arg2, int *arg3, long arg4, char arg5);
+</pre><p>With the ‘-bfda’ option this would look like</p>
+<pre>void foo (
     int arg1,
     char arg2,
     int *arg3,
     long arg4,
     char arg5);
-</code></pre>
-<p> With, in addition, the &#8216;-bfde&#8217; option this would look like </p>
-<pre><code>void foo (
+</pre>
+<p>With, in addition, the ‘-bfde’ option this would look like</p>
+
+<pre>void foo (
     int arg1,
     char arg2,
     int *arg3,
     long arg4,
     char arg5
     );
-</code></pre>
-<p> The &#8216;-psl&#8217; option causes the type of a procedure being defined to be placed on the line before the name of the procedure. This style is required for the <code>etags</code> program to work correctly, as well as some of the <code>c-mode</code> functions of Emacs. </p>
-<p> You must use the &#8216;-T&#8217; option to tell <code>indent</code> the name of all the typenames in your program that are defined by <code>typedef</code>. &#8216;-T&#8217; can be specified more than once, and all names specified are used. For example, if your program contains </p>
-<pre><code>typedef unsigned long CODE_ADDR;
+</pre>
+<p>The ‘-psl’ option causes the type of a procedure being defined to be placed on the line before the name of the procedure. This style is required for the <b>etags</b> program to work correctly, as well as some of the <b>c-mode</b> functions of Emacs.</p>
+<p>You must use the ‘-T’ option to tell <b>indent</b> the name of all the typenames in your program that are defined by <b>typedef</b>. ‘-T’ can be specified more than once, and all names specified are used. For example, if your program contains</p>
+
+<pre>typedef unsigned long CODE_ADDR;
 typedef enum {red, blue, green} COLOR;
-</code></pre>
-<p> you would use the options &#8216;-T CODE_ADDR -T COLOR&#8217;. </p>
-<p> The &#8216;-brs&#8217; or &#8216;-bls&#8217; option specifies how to format braces in struct declarations. The &#8216;-brs&#8217; option formats braces like this: </p>
-<pre><code>struct foo {
+</pre>
+<p>you would use the options ‘-T CODE_ADDR -T COLOR’.</p>
+
+<p>The ‘-brs’ or ‘-bls’ option specifies how to format braces in struct declarations. The ‘-brs’ option formats braces like this:</p>
+
+<pre>struct foo {
   int x;
 };
-</code></pre>
-<p> The &#8216;-bls&#8217; option formats them like this: </p>
-<pre><code>struct foo
+</pre>
+<p>The ‘-bls’ option formats them like this:</p>
+
+<pre>struct foo
 {
   int x;
 };
-</code></pre>
-<p> Similarly to the structure brace &#8216;-brs&#8217; and &#8216;-bls&#8217; options, <br/>
-&nbsp;the function brace options&nbsp;&#8216;-brf&#8217;&nbsp;or&nbsp;&#8216;-blf&#8217;&nbsp;specify how to format the braces in function definitions. The &#8216;-brf&#8217; option formats braces like this: </p>
-<pre><code>int one(void) {
+</pre>
+
+<p>Similarly to the structure brace ‘-brs’ and ‘-bls’ options, <br/> the function brace options ‘-brf’ or ‘-blf’ specify how to format the braces in function definitions. The ‘-brf’ option formats braces like this:</p>
+
+<pre>int one(void) {
   return 1;
 };
-</code></pre>
-<p> The &#8216;-blf&#8217; option formats them like this: </p>
-<pre><code>int one(void)
+</pre>
+<p>The ‘-blf’ option formats them like this:</p>
+
+<pre>int one(void)
 {
   return 1;
 };
-</code></pre>
-<h2>INDENTATION</h2>
-<p> One issue in the formatting of code is how far each line should be indented from the left margin. When the beginning of a statement such as <code>if</code> or <code>for</code> is encountered, the indentation level is increased by the value specified by the &#8216;-i&#8217; option. For example, use &#8216;-i8&#8217; to specify an eight character indentation for each level. When a statement is broken across two lines, the second line is indented by a number of additional spaces specified by the &#8216;-ci&#8217; option. &#8216;-ci&#8217; defaults to 0. However, if the &#8216;-lp&#8217; option is specified, and a line has a left parenthesis which is not closed on that line, then continuation lines will be lined up to start at the character position just after the left parenthesis. This processing also applies to &#8216;[&#8216; and applies to &#8216;{&#8216; when it occurs in initialization lists. For example, a piece of continued code might look like this with &#8216;-nlp -ci3&#8217; in effect: </p>
-<pre><code>  p1 = first_procedure (second_procedure (p2, p3),
+</pre>
+
+<p>The ‘-sar’ option affects how <b>indent</b> will render initializer lists. Without ‘-sar’ they are formatted like this:</p>
+
+<pre>int a[] = {1, 2, 3, 4};
+struct s {
+  const char *name;
+  int x;
+} a[] = {
+  {&quot;name&quot;, 0},
+  {&quot;a&quot;, 1}
+};
+</pre>
+<p>With ‘-sar’ they are formatted like this, with spaces inside the braces:</p>
+
+<pre>int a[] = { 1, 2, 3, 4 };
+struct s {
+  const char *name;
+  int x;
+} a[] = {
+  { &quot;name&quot;, 0 },
+  { &quot;a&quot;, 1 }
+};
+</pre>
+ <h2>INDENTATION</h2>
+<p>The most basic, and most controversial issues with regard to code formatting is precisely how indentation should be acoomplished. Fortunately, <b>indent</b> supports several different styles of identation. The default is to use tabs for indentation, which is specified by the ‘-ut’ option. Assuming the default tab size of 8, the code would look like this:</p>
+
+<pre>int a(int b)
+{
+        return b;
+|------|
+ 1 tab
+}
+</pre>
+<p>For those that prefer spaces to tabs, ‘indent’ provides the ‘-nut’ option. The same code would look like this:</p>
+
+<pre>int a(int b)
+{
+        return b;
+|------|
+8 spaces
+}
+</pre>
+<p>Another issue in the formatting of code is how far each line should be indented from the left margin. When the beginning of a statement such as <b>if</b> or <b>for</b> is encountered, the indentation level is increased by the value specified by the ‘-i’ option. For example, use ‘-i8’ to specify an eight character indentation for each level. When a statement is broken across two lines, the second line is indented by a number of additional spaces specified by the ‘-ci’ option. ‘-ci’ defaults to 0. However, if the ‘-lp’ option is specified, and a line has a left parenthesis which is not closed on that line, then continuation lines will be lined up to start at the character position just after the left parenthesis. This processing also applies to ‘[’ and applies to ‘{’ when it occurs in initialization lists. For example, a piece of continued code might look like this with ‘-nlp -ci3’ in effect:</p>
+
+<pre>  p1 = first_procedure (second_procedure (p2, p3),
      third_procedure (p4, p5));
-</code></pre>
-<p> With &#8216;-lp&#8217; in effect the code looks somewhat clearer: </p>
-<pre><code>  p1 = first_procedure (second_procedure (p2, p3),
+</pre>
+<p>With ‘-lp’ in effect the code looks somewhat clearer:</p>
+
+<pre>  p1 = first_procedure (second_procedure (p2, p3),
                         third_procedure (p4, p5));
-</code></pre>
-<p> When a statement is broken in between two or more paren pairs (...), each extra pair causes the indentation level extra indentation: </p>
-<pre><code>if ((((i &lt; 2 &amp;&amp;
+</pre>
+<p>When a statement is broken in between two or more paren pairs (...), each extra pair causes the indentation level extra indentation:</p>
+
+<pre>if ((((i &lt; 2 &amp;&amp;
         k &gt; 0) || p == 0) &amp;&amp;
     q == 1) ||
   n = 0)
-</code></pre>
-<p> The option &#8216;-ip <i>N</i>&#8216; can be used to set the extra offset per paren. For instance, &#8216;-ip0&#8217; would format the above as: </p>
-<pre><code>if ((((i &lt; 2 &amp;&amp;
+</pre>
+<p>The option ‘-ip<i>N</i>’ can be used to set the extra offset per paren. For instance, ‘-ip0’ would format the above as:</p>
+
+<pre>if ((((i &lt; 2 &amp;&amp;
   k &gt; 0) || p == 0) &amp;&amp;
   q == 1) ||
   n = 0)
-</code></pre>
-<p> <code>indent</code> assumes that tabs are placed at regular intervals of both input and output character streams. These intervals are by default 8 columns wide, but (as of version 1.2) may be changed by the &#8216;-ts&#8217; option. Tabs are treated as the equivalent number of spaces. </p>
-<p> The indentation of type declarations in old-style function definitions is controlled by the &#8216;-ip&#8217; parameter. This is a numeric parameter specifying how many spaces to indent type declarations. For example, the default &#8216;-ip5&#8217; makes definitions look like this: </p>
-<pre><code>char *
+</pre>
+<p><b>indent assumes that tabs are placed at regular intervals of both</b> input and output character streams. These intervals are by default 8 columns wide, but (as of version 1.2) may be changed by the ‘-ts’ option. Tabs are treated as the equivalent number of spaces.</p>
+<p>By default, <b>indent</b> will use tabs to indent as far as possible, and then pad with spaces until the desired position is reached. However, with the ‘-as’ option, spaces will be used for alignment beyond the current indentation level. By default, assuming ‘-lp’ is enabled, the code would be indented like so (‘t’ represents tabs, ‘s’ represents spaces):</p>
+
+<pre>unsigned long really_long_proc_name(unsigned long x, unsigned long y,
+                                    int a)
+|------||-------||------||-------|__
+   t        t       t       t     ss
+{
+        p1 = first_procedure (second_procedure (p2, p3),
+                              third_procedure (p4, p5));
+|------||------||------|_____
+   t       t       t    sssss
+}
+</pre>
+<p>This is fine, if you assume that whoever is reading the code will honor your assumption of 8-space tabs. If the reader was using 4-space tabs, it would look like this:</p>
+
+<pre>unsigned long really_long_proc_name(unsigned long x, unsigned long y,
+                      int a)
+|---||---||---||---|__
+  t    t    t    t  ss
+{
+        p1 = first_procedure (second_procedure (p2, p3),
+                     third_procedure (p4, p5));
+|---||---||---|______
+  t    t    t  ssssss
+}
+</pre>
+<p>The ‘-as’ option fixes this so that the code will appear consistent regardless of what tab size the user users to read the code. This looks like:</p>
+
+<pre>unsigned long really_long_proc_name(unsigned long x, unsigned long y,
+                                    int a)
+____________________________________
+ssssssssssssssssssssssssssssssssssss
+{
+        p1 = first_procedure (second_procedure (p2, p3),
+                              third_procedure (p4, p5));
+|------|______________________
+   t    ssssssssssssssssssssss
+}
+</pre>
+<p>The indentation of type declarations in old-style function definitions is controlled by the ‘-ip’ parameter. This is a numeric parameter specifying how many spaces to indent type declarations. For example, the default ‘-ip5’ makes definitions look like this:</p>
+
+<pre>char *
 create_world (x, y, scale)
      int x;
      int y;
@@ -734,29 +712,30 @@ create_world (x, y, scale)
 {
   . . .
 }
-</code></pre>
-<p> For compatibility with other versions of indent, the option &#8216;-nip&#8217; is provided, which is equivalent to &#8216;-ip0&#8217;. </p>
-<p> ANSI C allows white space to be placed on preprocessor command lines between the character &#8216;#&#8216; and the command name. By default, <code>indent</code> removes this space, but specifying the &#8216;-lps&#8217; option directs <code>indent</code> to leave this space unmodified. The option &#8216;-ppi&#8217; overrides &#8216;-nlps&#8217; and &#8216;-lps&#8217;. </p>
-<p> This option can be used to request that preprocessor conditional statements can be indented by to given number of spaces, for example with the option &#8216;-ppi 3&#8217; </p>
-<pre><code>#if X
+</pre>
+<p>For compatibility with other versions of indent, the option ‘-nip’ is provided, which is equivalent to ‘-ip0’.</p>
+<p>ANSI C allows white space to be placed on preprocessor command lines between the character ‘#’ and the command name. By default, <b>indent removes this space, but specifying the ‘-lps’ option</b> directs <b>indent</b> to leave this space unmodified. The option ‘-ppi’ overrides ‘-nlps’ and ‘-lps’.</p>
+<p>This option can be used to request that preprocessor conditional statements can be indented by to given number of spaces, for example with the option ‘-ppi 3’</p>
+
+<pre>#if X
 #if Y
 #define Z 1
 #else
 #define Z 0
 #endif
 #endif
-</code></pre>
-<p> becomes </p>
-<pre><code>#if X
-# if Y
-# define Z 1
-# else
-# define Z 0
-# endif
+</pre><p>becomes
+</p><pre>#if X
+#   if Y
+#      define Z 1
+#   else
+#      define Z 0
+#   endif
 #endif
-</code></pre>
-<p> This option sets the offset at which a label (except case labels) will be positioned. If it is set to zero or a positive number, this indicates how far from the left margin to indent a label. If it is set to a negative number, this indicates how far back from the current indent level to place the label. The default setting is -2 which matches the behaviour of earlier versions of indent. Note that this parameter does not affect the placing of case labels; see the &#8216;-cli&#8217; parameter for that. For example with the option &#8216;-il 1&#8217; </p>
-<pre><code>group
+</pre>
+<p>This option sets the offset at which a label (except case labels) will be positioned. If it is set to zero or a positive number, this indicates how far from the left margin to indent a label. If it is set to a negative number, this indicates how far back from the current indent level to place the label. The default setting is -2 which matches the behaviour of earlier versions of indent. Note that this parameter does not affect the placing of case labels; see the ‘-cli’ parameter for that. For example with the option ‘-il 1’</p>
+
+<pre>group
 function()
 {
     if (do_stuff1() == ERROR)
@@ -770,9 +749,8 @@ function()
     do_cleanup1();
     return ERROR;
 }
-</code></pre>
-<p> becomes </p>
-<pre><code>group
+</pre><p>becomes
+</p><pre>group
 function()
 {
     if (do_stuff1() == ERROR)
@@ -786,59 +764,81 @@ function()
     do_cleanup1();
     return ERROR;
 }
-</code></pre>
-<h2>BREAKING LONG LINES</h2>
-<p> With the option &#8216;-l <i>n</i>&#8216;, or &#8216;--line-length <i>n</i>&#8216;, it is possible to specify the maximum length of a line of C code, not including possible comments that follow it. </p>
-<p> When lines become longer than the specified line length, GNU <code>indent</code> tries to break the line at a logical place. This is new as of version 2.1 however and not very intelligent or flexible yet. </p>
-<p> Currently there are two options that allow one to interfere with the algorithm that determines where to break a line. </p>
-<p> The &#8216;-bbo&#8217; option causes GNU <code>indent</code> to prefer to break long lines before the boolean operators <code>&amp;&amp;</code> and <code>||</code>. The &#8216;-nbbo&#8217; option causes GNU <code>indent</code> not have that preference. For example, the default option &#8216;-bbo&#8217; (together with &#8216;--line-length60&#8217; and &#8216;--ignore-newlines&#8217;) makes code look like this: </p>
-<pre><code>  if (mask
-      &amp;&amp; ((mask[0] == '\0')
-          || (mask[1] == '\0'
-              &amp;&amp; ((mask[0] == '0') || (mask[0] == '*')))))
-</code></pre>
-<p> Using the option &#8216;-nbbo&#8217; will make it look like this: </p>
-<pre><code>  if (mask &amp;&amp;
-      ((mask[0] == '\0') ||
-       (mask[1] == '\0' &amp;&amp;
-        ((mask[0] == '0') || (mask[0] == '*')))))
-</code></pre>
-<p> The default &#8216;-hnl&#8217;, however, honours newlines in the input file by giving them the highest possible priority to break lines at. For example, when the input file looks like this: </p>
-<pre><code>  if (mask
-      &amp;&amp; ((mask[0] == '\0')
-      || (mask[1] == '\0' &amp;&amp; ((mask[0] == '0') || (mask[0] == '*')))))
-</code></pre>
-<p> then using the option &#8216;-hnl&#8217;, or &#8216;--honour-newlines&#8217;, together with the previously mentioned &#8216;-nbbo&#8217; and &#8216;--line-length60&#8217;, will cause the output not to be what is given in the last example but instead will prefer to break at the positions where the code was broken in the input file: </p>
-<pre><code>  if (mask
-      &amp;&amp; ((mask[0] == '\0')
-          || (mask[1] == '\0' &amp;&amp;
-              ((mask[0] == '0') || (mask[0] == '*')))))
-</code></pre>
-<p> The idea behind this option is that lines which are too long, but are already broken up, will not be touched by GNU <code>indent</code>. Really messy code should be run through <code>indent</code> at least once using the &#8216;--ignore-newlines&#8217; option though. </p>
-<h2>DISABLING FORMATTING</h2>
-<p> Formatting of C code may be disabled for portions of a program by embedding special <i>control comments</i> in the program. To turn off formatting for a section of a program, place the disabling control comment <code>/* *INDENT-OFF* */</code> on a line by itself just before that section. Program text scanned after this control comment is output precisely as input with no modifications until the corresponding enabling comment is scanned on a line by itself. The disabling control comment is <code>/* *INDENT-ON* */</code>, and any text following the comment on the line is also output unformatted. Formatting begins again with the input line following the enabling control comment. </p>
-<p> More precisely, <code>indent</code> does not attempt to verify the closing delimiter (<code>*/</code>) for these C comments, and any whitespace on the line is totally transparent. </p>
-<p> These control comments also function in their C++ formats, namely <code>// *INDENT-OFF*</code> and <code>// *INDENT-ON*</code>. </p>
-<p> It should be noted that the internal state of <code>indent</code> remains unchanged over the course of the unformatted section. Thus, for example, turning off formatting in the middle of a function and continuing it after the end of the function may lead to bizarre results. It is therefore wise to be somewhat modular in selecting code to be left unformatted. </p>
-<p> As a historical note, some earlier versions of <code>indent</code> produced error messages beginning with <code>*INDENT**</code>. These versions of <code>indent</code> were written to ignore any input text lines which began with such error messages. I have removed this incestuous feature from GNU <code>indent</code>. </p>
-<h2>MISCELLANEOUS OPTIONS</h2>
-<p> To find out what version of <code>indent</code> you have, use the command <code>indent -version</code>. This will report the version number of <code>indent</code>, without doing any of the normal processing. </p>
-<p> The &#8216;-v&#8217; option can be used to turn on verbose mode. When in verbose mode, <code>indent</code> reports when it splits one line of input into two more more lines of output, and gives some size statistics at completion. </p>
-<p> The &#8216;-pmt&#8217; option causes <code>indent</code> to preserve the access and modification times on the output files. Using this option has the advantage that running indent on all source and header files in a project won&#8217;t cause <code>make</code> to rebuild all targets. This option is only available on Operating Systems that have the POSIX <code><a href="/docs/linux/man/2-utime/">utime</a>(2)</code> function. </p>
-<h2>BUGS</h2>
-<p> Please report any bugs to bug-indent [at] gnu.org. </p>
-<p> When <code>indent</code> is run twice on a file, with the same profile, it should <i>never</i> change that file the second time. With the current design of <code>indent</code>, this can not be guaranteed, and it has not been extensively tested. </p>
-<p> <code>indent</code> does not understand C. In some cases this leads to the inability to join lines. The result is that running a file through <code>indent</code> is <i>irreversible</i>, even if the used input file was the result of running <code>indent</code> with a given profile (&#8216;.indent.pro&#8217;). </p>
-<p> While an attempt was made to get <code>indent</code> working for C++, it will not do a good job on any C++ source except the very simplest. </p>
-<p> <code>indent</code> does not look at the given &#8216;--line-length&#8217; option when writing comments to the output file. This results often in comments being put far to the right. In order to prohibit <code>indent</code> from joining a broken line that has a comment at the end, make sure that the comments start on the first line of the break. </p>
-<p> <code>indent</code> does not count lines and comments (see the &#8216;-v&#8217; option) when <code>indent</code> is turned off with <code>/* *INDENT-OFF* */</code>. </p>
-<p> Comments of the form <code>/*UPPERCASE*/</code> are not treated as comment but as an identifier, causing them to be joined with the next line. This renders comments of this type useless, unless they are embedded in the code to begin with. </p>
-<h2>COPYRIGHT</h2>
-<p> The following copyright notice applies to the <code>indent</code> program. The copyright and copying permissions for this manual appear near the beginning of &#8216;indent.texinfo&#8217; and &#8216;indent.info&#8217;, and near the end of &#8216;indent.1&#8217;. </p>
-<pre><code>Copyright (c) 2001 David Ingamells.
+</pre>
+ <h2>BREAKING LONG LINES</h2>
+<p>With the option ‘-l<i>n</i>’, or ‘--line-length<i>n</i>’, it is possible to specify the maximum length of a line of C code, not including possible comments that follow it.</p>
+<p>When lines become longer than the specified line length, GNU <b>indent</b> tries to break the line at a logical place. This is new as of version 2.1 however and not very intelligent or flexible yet.</p>
+<p>Currently there are three options that allow one to interfere with the algorithm that determines where to break a line.</p>
+<p>The ‘-bbo’ option causes GNU <b>indent</b> to prefer to break long lines before the boolean operators <b>&amp;&amp;</b> and <b>||</b>. The ‘-nbbo’ option causes GNU <b>indent</b> not have that preference. For example, the default option ‘-bbo’ (together with ‘--line-length60’ and ‘--ignore-newlines’) makes code look like this:</p>
+
+<pre>  if (mask
+      &amp;&amp; ((mask[0] == ’\0’)
+          || (mask[1] == ’\0’
+              &amp;&amp; ((mask[0] == ’0’) || (mask[0] == ’*’)))))
+</pre>
+<p>Using the option ‘-nbbo’ will make it look like this:</p>
+
+<pre>  if (mask &amp;&amp;
+      ((mask[0] == ’\0’) ||
+       (mask[1] == ’\0’ &amp;&amp;
+        ((mask[0] == ’0’) || (mask[0] == ’*’)))))
+</pre>
+<p>The default ‘-hnl’, however, honours newlines in the input file by giving them the highest possible priority to break lines at. For example, when the input file looks like this:</p>
+
+<pre>  if (mask
+      &amp;&amp; ((mask[0] == ’\0’)
+      || (mask[1] == ’\0’ &amp;&amp; ((mask[0] == ’0’) || (mask[0] == ’*’)))))
+</pre>
+<p>then using the option ‘-hnl’, or ‘--honour-newlines’, together with the previously mentioned ‘-nbbo’ and ‘--line-length60’, will cause the output not to be what is given in the last example but instead will prefer to break at the positions where the code was broken in the input file:</p>
+
+<pre>  if (mask
+      &amp;&amp; ((mask[0] == ’\0’)
+          || (mask[1] == ’\0’ &amp;&amp;
+              ((mask[0] == ’0’) || (mask[0] == ’*’)))))
+</pre>
+<p>The idea behind this option is that lines which are too long, but are already broken up, will not be touched by GNU <b>indent</b>. Really messy code should be run through <b>indent</b> at least once using the ‘--ignore-newlines’ option though.</p>
+<p>The ‘-gts’ option affects how the gettext standard macros <b>_()</b> and <b>N_()</b> are treated. The default behavior (or the use of ‘-ngts’) causes indent to treat them as it does other functions, so that a long string is broken like the following example.</p>
+
+<pre>  if (mask)
+    {
+      warning (_
+               (&quot;This is a long string that stays together.&quot;));
+    }
+</pre>
+<p>With the ‘-gts’ option, the underscore is treated as a part of the string, keeping it tied to the string, and respecting the fact that gettext is unobtrusively providing a localized string. This only works if <b>_(&quot;</b> is together as a unit at the beginning of the string and <b>&quot;)</b> is together as a unit at the end.</p>
+
+<pre>  if (mask)
+    {
+      warning 
+        (_(&quot;This is a long string that stays together.&quot;));
+    }
+</pre>
+ <h2>DISABLING FORMATTING</h2>
+<p>Formatting of C code may be disabled for portions of a program by embedding special <i>control comments</i> in the program. To turn off formatting for a section of a program, place the disabling control comment <b>/* *INDENT-OFF* */</b> on a line by itself just before that section. Program text scanned after this control comment is output precisely as input with no modifications until the corresponding enabling comment is scanned on a line by itself. The enabling control comment is <b>/* *INDENT-ON* */</b>, and any text following the comment on the line is also output unformatted. Formatting begins again with the input line following the enabling control comment.</p>
+<p>More precisely, <b>indent</b> does not attempt to verify the closing delimiter (<b>*/</b>) for these C comments, and any whitespace on the line is totally transparent.</p>
+<p>These control comments also function in their C++ formats, namely <b>// *INDENT-OFF* and <b>// *INDENT-ON*</b>.</b></p>
+<p>It should be noted that the internal state of <b>indent</b> remains unchanged over the course of the unformatted section. Thus, for example, turning off formatting in the middle of a function and continuing it after the end of the function may lead to bizarre results. It is therefore wise to be somewhat modular in selecting code to be left unformatted.</p>
+<p>As a historical note, some earlier versions of <b>indent</b> produced error messages beginning with <b>*INDENT**</b>. These versions of <b>indent were written to ignore any input text lines which began</b> with such error messages. I have removed this incestuous feature from GNU <b>indent</b>.</p>
+ <h2>MISCELLANEOUS OPTIONS</h2>
+<p>To find out what version of <b>indent</b> you have, use the command <b>indent -version. This will report the version number of</b> <b>indent, without doing any of the normal processing.</b></p>
+<p>The ‘-v’ option can be used to turn on verbose mode. When in verbose mode, <b>indent</b> reports when it splits one line of input into two more more lines of output, and gives some size statistics at completion.</p>
+<p>The ‘-pmt’ option causes <b>indent</b> to preserve the access and modification times on the output files. Using this option has the advantage that running indent on all source and header files in a project won’t cause <b>make</b> to rebuild all targets. This option is only available on Operating Systems that have the POSIX <b><a href="/docs/linux/man/2-utime/">utime</a>(2)</b> function.</p>
+ <h2>BUGS</h2>
+<p>Please report any bugs to bug-indent@gnu.org.</p>
+<p>When <b>indent</b> is run twice on a file, with the same profile, it should <i>never</i> change that file the second time. With the current design of <b>indent</b>, this can not be guaranteed, and it has not been extensively tested.</p>
+<p><b>indent does not understand C. In some cases this leads to</b> the inability to join lines. The result is that running a file through <b>indent</b> is <i>irreversible</i>, even if the used input file was the result of running <b>indent</b> with a given profile (‘.indent.pro’).</p>
+<p>While an attempt was made to get <b>indent</b> working for C++, it will not do a good job on any C++ source except the very simplest.</p>
+<p><b>indent does not look at the given ‘--line-length’ option</b> when writing comments to the output file. This results often in comments being put far to the right. In order to prohibit <b>indent</b> from joining a broken line that has a comment at the end, make sure that the comments start on the first line of the break.</p>
+<p><b>indent does not count lines and comments (see the ‘-v’</b> option) when <b>indent</b> is turned off with <b>/* *INDENT-OFF* */.</b></p>
+<p>Comments of the form <b>/*UPPERCASE*/</b> are not treated as comment but as an identifier, causing them to be joined with the next line. This renders comments of this type useless, unless they are embedded in the code to begin with.</p>
+ <h2>COPYRIGHT</h2>
+<p>The following copyright notice applies to the <b>indent</b> program. The copyright and copying permissions for this manual appear near the beginning of ‘indent.texinfo’ and ‘indent.info’, and near the end of ‘indent.1’.</p>
+
+<pre>Copyright (c) 2015 Tim Hentenaar.
+Copyright (c) 2001 David Ingamells.
 Copyright (c) 1999 Carlo Wood.
 Copyright (c) 1995, 1996 Joseph Arceneaux.
-Copyright (c) 1989, 1992, 1993, 1994, 1995, 1996 Free Software Foundation
+Copyright (c) 1989, 1992, 1993, 1994, 1995, 1996, 2014 Free Software Foundation
 Copyright (c) 1985 Sun Microsystems, Inc.
 Copyright (c) 1980 The Regents of the University of California.
 Copyright (c) 1976 Board of Trustees of the University of Illinois.
@@ -849,104 +849,113 @@ duplicated in all such forms and that any documentation,
 advertising materials, and other materials related to such
 distribution and use acknowledge that the software was developed
 by the University of California, Berkeley, the University of Illinois,
-Urbana, and Sun Microsystems, Inc. The name of either University
+Urbana, and Sun Microsystems, Inc.  The name of either University
 or Sun Microsystems may not be used to endorse or promote products
 derived from this software without specific prior written permission.
-THIS SOFTWARE IS PROVIDED ''AS IS'' AND WITHOUT ANY EXPRESS OR
+THIS SOFTWARE IS PROVIDED ‘‘AS IS’’ AND WITHOUT ANY EXPRESS OR
 IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
 WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR
-PURPOSE.
-</code></pre>
-<h2>Options' Cross Key</h2>
-<p> Here is a list of options alphabetized by long option, to help you find the corresponding short option. </p>
-<pre><code>--blank-lines-after-commas -bc
---blank-lines-after-declarations -bad
---blank-lines-after-procedures -bap
---blank-lines-before-block-comments -bbb
---braces-after-if-line -bl
---braces-after-func-def-line -blf
---brace-indent -bli
---braces-after-struct-decl-line -bls
---braces-on-if-line -br
---braces-on-func-def-line -brf
---braces-on-struct-decl-line -brs
---break-after-boolean-operator -nbbo
---break-before-boolean-operator -bbo
---break-function-decl-args -bfda
---break-function-decl-args-end -bfde
---case-indentation -cli n --case-brace-indentation -cbi n --comment-delimiters-on-blank-lines -cdb
---comment-indentation -c n --continuation-indentation -ci n --continue-at-parentheses -lp
---cuddle-do-while -cdw
---cuddle-else -ce
---declaration-comment-column -cd n --declaration-indentation -di n --dont-break-function-decl-args -nbfda
---dont-break-function-decl-args-end -nbfde
---dont-break-procedure-type -npsl
---dont-cuddle-do-while -ncdw
---dont-cuddle-else -nce
---dont-format-comments -nfca
---dont-format-first-column-comments -nfc1
---dont-line-up-parentheses -nlp
---dont-left-justify-declarations -ndj
---dont-space-special-semicolon -nss
---dont-star-comments -nsc
---else-endif-column -cp n --format-all-comments -fca
---format-first-column-comments -fc1
---gnu-style -gnu
---honour-newlines -hnl
---ignore-newlines -nhnl
---ignore-profile -npro
---indent-label -il n --indent-level -i n --k-and-r-style -kr
---leave-optional-blank-lines -nsob
---leave-preprocessor-space -lps
---left-justify-declarations -dj
---line-comments-indentation -d n --line-length -l n --linux-style -linux
---no-blank-lines-after-commas -nbc
---no-blank-lines-after-declarations -nbad
---no-blank-lines-after-procedures -nbap
---no-blank-lines-before-block-comments -nbbb
---no-comment-delimiters-on-blank-lines -ncdb
---no-space-after-casts -ncs
---no-parameter-indentation -nip
---no-space-after-for -nsaf
---no-space-after-function-call-names -npcs
---no-space-after-if -nsai
---no-space-after-parentheses -nprs
---no-space-after-while -nsaw
---no-tabs -nut
---no-verbosity -nv
---original -orig
---parameter-indentation -ip n --paren-indentation -pi n --preserve-mtime -pmt
---preprocessor-indentation -ppi n --procnames-start-lines -psl
---remove-preprocessor-space -nlps
---space-after-cast -cs
---space-after-for -saf
---space-after-if -sai
---space-after-parentheses -prs
---space-after-procedure-calls -pcs
---space-after-while -saw
---space-special-semicolon -ss
---standard-output -st
---start-left-side-of-comments -sc
---struct-brace-indentation -sbi n --swallow-optional-blank-lines -sob
---tab-size -ts n --use-tabs -ut
---verbose -v
-</code></pre>
-<h2>RETURN VALUE</h2>
-<p> Unknown  </p>
-<h2>FILES</h2>
-<p> <br/>
- </p>
-<pre><code>
- $HOME/.indent.pro    holds default options for indent.
-</code></pre>
-<h2>AUTHORS</h2>
-<p> <br/>
- Carlo Wood <br/>
- Joseph Arceneaux <br/>
- Jim Kingdon <br/>
- David Ingamells  </p>
-<h2>HISTORY</h2>
-<p> Derived from the UCB program &quot;indent&quot;.  </p>
-<h2>COPYING</h2>
-<p> Copyright (C) 1989, 1992, 1993, 1994, 1995, 1996 Free Software Foundation, Inc. Copyright (C) 1995, 1996 Joseph Arceneaux. Copyright (C) 1999 Carlo Wood. Copyright (C) 2001 David Ingamells. </p>
-<p> Permission is granted to make and distribute verbatim copies of this manual provided the copyright notice and this permission notice are preserved on all copies. </p>
+PURPOSE.</pre>
+ <h2>Options’ Cross Key</h2>
+<p>Here is a list of options alphabetized by long option, to help you find the corresponding short option.</p>
+
+<pre>--align-with-spaces                             -as
+--blank-lines-after-commas                      -bc             
+--blank-lines-after-declarations                -bad            
+--blank-lines-after-procedures                  -bap            
+--blank-lines-before-block-comments             -bbb            
+--braces-after-if-line                          -bl             
+--braces-after-func-def-line                    -blf
+--brace-indent                                  -bli
+--braces-after-struct-decl-line                 -bls
+--braces-on-if-line                             -br             
+--braces-on-func-def-line                       -brf
+--braces-on-struct-decl-line                    -brs
+--break-after-boolean-operator                  -nbbo
+--break-before-boolean-operator                 -bbo
+--break-function-decl-args                      -bfda
+--break-function-decl-args-end                  -bfde
+--case-indentation                              -cli<i>n</i>     
+--case-brace-indentation                        -cbi<i>n</i>
+--comment-delimiters-on-blank-lines             -cdb            
+--comment-indentation                           -c<i>n</i>       
+--continuation-indentation                      -ci<i>n</i>      
+--continue-at-parentheses                       -lp             
+--cuddle-do-while                               -cdw
+--cuddle-else                                   -ce             
+--declaration-comment-column                    -cd<i>n</i>      
+--declaration-indentation                       -di<i>n</i>      
+--dont-break-function-decl-args                 -nbfda
+--dont-break-function-decl-args-end             -nbfde
+--dont-break-procedure-type                     -npsl           
+--dont-cuddle-do-while                          -ncdw
+--dont-cuddle-else                              -nce            
+--dont-format-comments                          -nfca           
+--dont-format-first-column-comments             -nfc1           
+--dont-line-up-parentheses                      -nlp            
+--dont-left-justify-declarations                -ndj  
+--dont-space-special-semicolon                  -nss
+--dont-star-comments                            -nsc            
+--dont-tab-align-comments                       -ntac
+--else-endif-column                             -cp<i>n</i>
+--format-all-comments                           -fca            
+--format-first-column-comments                  -fc1            
+--gnu-style                                     -gnu            
+--honour-newlines                               -hnl
+--ignore-newlines                               -nhnl
+--ignore-profile                                -npro           
+--indent-label                                  -il<i>n</i>       
+--indent-level                                  -i<i>n</i>       
+--k-and-r-style                                 -kr             
+--leave-optional-blank-lines                    -nsob           
+--leave-preprocessor-space                      -lps
+--left-justify-declarations                     -dj 
+--line-comments-indentation                     -d<i>n</i>       
+--line-length                                   -l<i>n</i>       
+--linux-style                                   -linux             
+--no-blank-lines-after-commas                   -nbc            
+--no-blank-lines-after-declarations             -nbad           
+--no-blank-lines-after-procedures               -nbap           
+--no-blank-lines-before-block-comments          -nbbb           
+--no-comment-delimiters-on-blank-lines          -ncdb           
+--no-space-after-casts                          -ncs            
+--no-parameter-indentation                      -nip            
+--no-space-after-for				-nsaf
+--no-space-after-function-call-names            -npcs           
+--no-space-after-if				-nsai
+--no-space-after-parentheses                    -nprs
+--no-space-after-while				-nsaw
+--no-tabs                                       -nut
+--no-verbosity                                  -nv             
+--original                                      -orig
+--parameter-indentation                         -ip<i>n</i>      
+--paren-indentation                             -pi<i>n</i>
+--preserve-mtime				-pmt
+--preprocessor-indentation                      -ppi<i>n</i>
+--procnames-start-lines                         -psl            
+--remove-preprocessor-space                     -nlps
+--single-line-conditionals                      -slc
+--space-after-cast                              -cs             
+--space-after-for				-saf
+--space-after-if				-sai
+--space-after-parentheses                       -prs
+--space-after-procedure-calls                   -pcs            
+--space-after-while				-saw
+--space-special-semicolon                       -ss             
+--spaces-around-initializers                    -sar
+--standard-output                               -st             
+--start-left-side-of-comments                   -sc             
+--struct-brace-indentation                      -sbi<i>n</i>
+--swallow-optional-blank-lines                  -sob            
+--tab-size                                      -ts<i>n</i>      
+--use-tabs                                      -ut
+--verbose                                       -v              
+</pre>
+ <h2>RETURN VALUE</h2>
+<ul> <li>0 means no errors or warnings were found during a successful invocation of the program.</li> <li>2 is returned if errors occur during formatting which do not prevent completion of the formatting, but which appear to be manifested by incorrect code (i.e. code which wouldn't compile).</li> <li>3 is returned if formatting of a file is halted because of an error with the file which prevents completion of formatting. If more than one input file was specified, indent continues to the next file.</li> <li>4 is returned if a serious internal problem occurs and the entire indent process is terminated, even if all specified files have not been processed.</li> <li>64 is returned if an invocation problem (like an incorrect option) prevents any formatting to occur.</li>
+</ul> <h2>FILES</h2>
+<pre><i>$HOME/.indent.pro</i>	holds default options for indent.</pre> <h2>AUTHORS</h2>
+<p>Tim Hentenaar <br/> Carlo Wood <br/> Joseph Arceneaux <br/> Jim Kingdon <br/> David Ingamells</p> <h2>HISTORY</h2>
+<p>Derived from the UCB program &quot;indent&quot;.</p> <h2>COPYING</h2>
+<p>Copyright (C) 1989, 1992, 1993, 1994, 1995, 1996, 2014, 2015 Free Software Foundation, Inc. Copyright (C) 1995, 1996 Joseph Arceneaux. Copyright (C) 1999 Carlo Wood. Copyright (C) 2001 David Ingamells. Copyright (C) 2013 Łukasz Stelmach. Copyright (C) 2015 Tim Hentenaar.</p>
+<p>Permission is granted to make and distribute verbatim copies of this manual provided the copyright notice and this permission notice are preserved on all copies.</p>
