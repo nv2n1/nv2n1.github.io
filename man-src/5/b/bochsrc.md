@@ -7,386 +7,112 @@ url: "/docs/linux/man/5-bochsrc/"
 description: "bochsrc – Configuration file for Bochs."
 ---
 
-<p>bochsrc &#8211; Configuration file for Bochs.</p>
-<h2>Description</h2>
-<p>Bochsrc is the configuration file that specifies where Bochs should look for disk images, how the Bochs emulation layer should work, etc. The syntax used for bochsrc can also be used as command line arguments for Bochs. The .bochsrc file should be placed either in the current directory before running Bochs or in your home directory. Starting with Bochs 1.3, you can use environment variables in the bochsrc file, for example: </p>
-<pre><code>floppya: 1_44=&quot;$IMAGES/bootdisk.img&quot;, status=inserted</code></pre>
-<p> Starting with version 2.0, two environment variables have a built-in default value which is set at compile time. $BXSHARE points to the &quot;share&quot; directory which is typically /usr/share/bochs on UNIX machines. See the $(sharedir) variable in the Makefile for the exact value. $BXSHARE is used by disk images to locate the directory where the BIOS images and keymaps can be found. If $BXSHARE is not defined, Bochs will supply the default value. Also, $LTDL_LIBRARY_PATH points to a list of directories (separated by colons if more than one) to search in for Bochs plugins. A compile-time default is provided if this variable is not defined by the user.</p>
-<h2>Options</h2>
-<dl>
-<dt><i>#include</i></dt>
-<dd>This option includes another configuration file. It is possible to put installation defaults in a global config file (e.g. location of rom images). </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;#include&nbsp;/etc/bochsrc </p>
-<dt><i>config_interface:</i></dt>
-<dd>The configuration interface is a series of menus or dialog boxes that allows you to change all the settings that control Bochs&#8217;s behavior. There are two choices of configuration interface: a text mode version called &quot;textconfig&quot; and a graphical version called &quot;wx&quot;. The text mode version uses stdin/stdout and is always compiled in. The graphical version is only available when you use &quot;&#8211;with-wx&quot; on the configure command. If you do not write a config_interface line, Bochs will choose a default for you. </dd>
-<p> <code>NOTE:</code> if you use the &quot;wx&quot; configuration interface, you must also use the &quot;wx&quot; display library. </p>
-<p> Example:<br/>
-&nbsp;&nbsp;config_interface: textconfig </p>
-<dt><i>display_library:</i></dt>
-<dd>The display library is the code that displays the Bochs VGA screen. Bochs has a selection of about 10 different display library implementations for different platforms. If you run configure with multiple --with-* options, the display_library command lets you choose which one you want to run with. If you do not write a display_library line, Bochs will choose a default for you. </dd>
-<p> The choices are:<br/>
-&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X windows interface, cross platform<br/>
-&nbsp;&nbsp;win32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native win32 libraries<br/>
-&nbsp;&nbsp;carbon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Carbon library&nbsp;(for MacOS X)<br/>
-&nbsp;&nbsp;beos&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native BeOS libraries<br/>
-&nbsp;&nbsp;macintosh&nbsp;&nbsp;&nbsp;MacOS pre-10<br/>
-&nbsp;&nbsp;amigaos&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;native AmigaOS libraries<br/>
-&nbsp;&nbsp;sdl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SDL library, cross platform<br/>
-&nbsp;&nbsp;term&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text only, uses curses/ncurses library, cross platform<br/>
-&nbsp;&nbsp;rfb&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;provides an interface to AT&amp;T&#8217;s VNC viewer, cross platform<br/>
-&nbsp;&nbsp;wx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wxWidgets library, cross platform<br/>
-&nbsp;&nbsp;nogui&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no display at all </p>
-<p> Some display libraries now support specific option to control their behaviour. See the examples below for currently supported options. </p>
-<p> <code>NOTE:</code> if you use the &quot;wx&quot; configuration interface, you must also use the &quot;wx&quot; display library. </p>
-<p> Examples:<br/>
-&nbsp;&nbsp;display_library: x<br/>
-&nbsp;&nbsp;display_library: rfb, options=&quot;timeout=60&quot;&nbsp;&nbsp;#&nbsp;time to wait for client<br/>
-&nbsp;&nbsp;display_library: sdl, options=&quot;fullscreen&quot;&nbsp;&nbsp;#&nbsp;startup in fullscreen mode<br/>
-&nbsp;&nbsp;display_library: x, options=&quot;hideIPS&quot;&nbsp;#&nbsp;disable IPS output in status bar </p>
-<dt><i>romimage:</i></dt>
-<dd>The ROM BIOS controls what the PC does when it first powers on. Normally, you can use a precompiled BIOS in the source or binary distribution called <code>BIOS-bochs-latest.</code> The default ROM BIOS is usually loaded starting at address 0xe0000, and it is exactly 128k long. The legacy version of the Bochs BIOS is usually loaded starting at address 0xf0000, and it is exactly 64k long. You can also use the environment variable $BXSHARE to specify the location of the BIOS. The usage of external large BIOS images (up to 512k) at memory top is now supported, but we still recommend to use the BIOS distributed with Bochs. The start address is optional, since it can be calculated from image size. </dd>
-<p> Examples:<br/>
-&nbsp;&nbsp;romimage: file=bios/BIOS-bochs-latest<br/>
-&nbsp;&nbsp;romimage: file=$BXSHARE/BIOS-bochs-legacy<br/>
-&nbsp;&nbsp;romimage: file=mybios.bin, address=0xfff80000<br/>
-&nbsp;&nbsp;romimage: file=mybios.bin </p>
-<dt><i>cpu:</i></dt>
-<dd>This defines cpu-related parameters inside Bochs: </dd>
-<p> count: </p>
-<p> Set the number of processors:cores per processor:threads per core when Bochs is compiled for SMP emulation. Bochs currently supports up to 8 processors. If Bochs is compiled without SMP support, it won&#8217;t accept values different from 1. </p>
-<p> quantum: </p>
-<p> Maximum amount of instructions allowed to execute by processor before returning control to another cpu. This option exists only in Bochs binary compiled with SMP support. </p>
-<p> reset_on_triple_fault: </p>
-<p> Reset the CPU when triple fault occur (highly recommended) rather than PANIC. Remember that if you trying to continue after triple fault the simulation will be completely bogus ! </p>
-<p> cpuid_limit_winnt: </p>
-<p> Determine whether to limit maximum CPUID function to 3. This mode is required to workaround WinNT installation and boot issues. </p>
-<p> msrs: </p>
-<p> Define path to user CPU Model Specific Registers (MSRs) specification. See example in msrs.def. </p>
-<p> vendor_string: </p>
-<p> Set the CPUID vendor string returned by CPUID(0x0). This should be a twelve-character ASCII string. </p>
-<p> brand_string: </p>
-<p> Set the CPUID vendor string returned by CPUID(0x80000002 .. 0x80000004). This should be at most a forty-eight-character ASCII string. </p>
-<p> ips: </p>
-<p> Emulated Instructions Per Second. This is the number of IPS that Bochs is capable of running on your machine. You can recompile Bochs with --enable-show-ips option enabled, to find your workstation&#8217;s capability. Measured IPS value will then be logged into your log file or status bar (if supported by the gui). </p>
-<p> IPS is used to calibrate many time-dependent events within the bochs simulation. For example, changing IPS affects the frequency of VGA updates, the duration of time before a key starts to autorepeat, and the measurement of BogoMips and other benchmarks. </p>
-<p> Example Specifications[1]<br/>
-&nbsp;Bochs Machine/Compiler&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mips<br/>
-&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-<br/>
-&nbsp;2.3.7 3.2Ghz Intel Core 2 Q9770 with WinXP/g++&nbsp;3.4&nbsp;&nbsp;&nbsp;&nbsp;50 to 55 Mips<br/>
-&nbsp;2.3.7 2.6Ghz Intel Core 2 Duo with WinXP/g++&nbsp;3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;38 to 43 Mips<br/>
-&nbsp;2.2.6 2.6Ghz Intel Core 2 Duo with WinXP/g++&nbsp;3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21 to 25 Mips<br/>
-&nbsp;2.2.6 2.1Ghz Athlon XP with Linux 2.6/g++&nbsp;3.4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12 to 15 Mips<br/>
-&nbsp;2.0.1 1.6Ghz Intel P4 with Win2000/g++&nbsp;3.3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5 to&nbsp;&nbsp;7 Mips </p>
-<p>&nbsp;[1]&nbsp;&nbsp;IPS measurements depend on OS and compiler configuration in addition to processor clock speed. </p>
-<p> Example:<br/>
-&nbsp;&nbsp;cpu: count=2, ips=10000000 </p>
-<dt><i>megs:</i></dt>
-<dd>Set the number of Megabytes of physical memory you want to emulate. The default is 32MB, most OS&#8217;s won&#8217;t need more than that. The maximum amount of memory supported is 2048Mb. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;megs: 32 </p>
-<dt><i>optromimage1: </i>, <i>optromimage2: </i>, <i>optromimage3: </i>or <i>optromimage4:</i></dt>
-<dd>You may now load up to 4 optional ROM images. Be sure to use a read-only area, typically between C8000 and EFFFF. These optional ROM images should not overwrite the rombios (located at F0000-FFFFF) and the videobios (located at C0000-C7FFF). Those ROM images will be initialized by the bios if they contain the right signature (0x55AA). It can also be a convenient way to upload some arbitrary code/data in the simulation, that can be retrieved by the boot loader </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;optromimage1: file=optionalrom.bin, address=0xd0000 </p>
-<dt><i>vgaromimage:</i></dt>
-<dd>You also need to load a VGA ROM BIOS into 0xC0000. </dd>
-<p> Examples:<br/>
-&nbsp;&nbsp;vgaromimage: file=bios/VGABIOS-elpin-2.40<br/>
-&nbsp;&nbsp;vgaromimage: file=bios/VGABIOS-lgpl-latest<br/>
-&nbsp;&nbsp;vgaromimage: file=$BXSHARE/VGABIOS-lgpl-latest </p>
-<dt><i>vga:</i></dt>
-<dd>Here you can specify the display extension to be used. With the value &#8216;none&#8217; you can use standard VGA with no extension. Other supported values are &#8216;vbe&#8217; for Bochs VBE and &#8216;cirrus&#8217; for Cirrus SVGA support. </dd>
-<p> Examples:<br/>
-&nbsp;&nbsp;vga: extension=cirrus<br/>
-&nbsp;&nbsp;vga: extension=vbe </p>
-<dt><i>floppya: </i>or <i>floppyb:</i></dt>
-<dd>Point this to the pathname of a floppy image file or device. Floppya is the first drive, and floppyb is the second drive. If you&#8217;re booting from a floppy, floppya should point to a bootable disk. </dd>
-<p> You can set the initial status of the media to &#8216;ejected&#8217; or &#8216;inserted&#8217;. Usually you will want to use &#8216;inserted&#8217;. </p>
-<p> Example: </p>
-<p> 2.88M 3.5&quot; Floppy:<br/>
-&nbsp;&nbsp;floppya: 2_88=path, status=ejected </p>
-<p> 1.44M 3.5&quot; Floppy:<br/>
-&nbsp;&nbsp;floppya: 1_44=path, status=inserted </p>
-<p> 1.2M 5.25&quot; Floppy:<br/>
-&nbsp;&nbsp;floppyb: 1_2=path, status=ejected </p>
-<p> 720K 3.5&quot; Floppy:<br/>
-&nbsp;&nbsp;floppya: 720k=path, status=inserted </p>
-<p> 360K 5.25&quot; Floppy:<br/>
-&nbsp;&nbsp;floppya: 360k=path, status=inserted </p>
-<p> Autodetect Floppy type:<br/>
-&nbsp;&nbsp;floppya: image=path, status=inserted </p>
-<dt><i>ata0: </i>, <i>ata1: </i>, <i>ata2: </i>or <i>ata3:</i></dt>
-<dd>These options enables up to 4 ata channels. For each channel the two base io addresses and the irq must be specified. ata0 and ata1 are enabled by default, with the values shown below. </dd>
-<p> Examples:<br/>
-ata0: enabled=1, ioaddr1=0x1f0, ioaddr2=0x3f0, irq=14<br/>
-ata1: enabled=1, ioaddr1=0x170, ioaddr2=0x370, irq=15<br/>
-ata2: enabled=1, ioaddr1=0x1e8, ioaddr2=0x3e0, irq=11<br/>
-ata3: enabled=1, ioaddr1=0x168, ioaddr2=0x360, irq=9 </p>
-<dt><i>ata</i>[<code>0-3</code>]<i>-master: </i>or <i>ata</i>[<code>0-3</code>]<i>-slave:</i></dt>
-<dd>This defines the type and characteristics of all attached ata devices:<br/>
-type=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type of attached device&nbsp;[disk|cdrom]<br/>
-path=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path of the image<br/>
-mode=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;image mode&nbsp;[flat|concat|external|dll|sparse|vmware3|undoable|growing|volatile], only valid for disks<br/>
-cylinders=&nbsp;&nbsp;only valid for disks<br/>
-heads=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only valid for disks<br/>
-spt=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only valid for disks<br/>
-status=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only valid for cdroms&nbsp;[inserted|ejected]<br/>
-biosdetect=&nbsp;type of biosdetection&nbsp;[none|auto], only for disks on ata0&nbsp;[cmos]<br/>
-translation=type of translation of the bios, only for disks&nbsp;[none|lba|large|rechs|auto]<br/>
-model=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string returned by identify device command<br/>
-journal=&nbsp;&nbsp;&nbsp;&nbsp;optional filename of the redolog for undoable and volatile disks </dd>
-<p> Point this at a hard disk image file, cdrom iso file, or a physical cdrom device. To create a hard disk image, try running bximage. It will help you choose the size and then suggest a line that works with it. </p>
-<p> In UNIX it is possible to use a raw device as a Bochs hard disk, but WE DON&#8217;T RECOMMEND IT. </p>
-<p> The path is always mandatory. Disk geometry autodetection works with images created by bximage if CHS is set to 0/0/0 (cylinders are calculated using heads=16 and spt=63). For other hard disk images and modes the cylinders, heads, and spt are mandatory. </p>
-<p> The mode option defines how the disk image is handled. Disks can be defined as:<br/>
-&nbsp;&nbsp;&#8211; flat : one file flat layout<br/>
-&nbsp;&nbsp;&#8211; concat : multiple files layout<br/>
-&nbsp;&nbsp;&#8211; external : developer&#8217;s specific, through a C++&nbsp;class<br/>
-&nbsp;&nbsp;&#8211; dll : developer&#8217;s specific, through a DLL<br/>
-&nbsp;&nbsp;&#8211; sparse : stackable, commitable, rollbackable<br/>
-&nbsp;&nbsp;&#8211; vmware3 : vmware3 disk support<br/>
-&nbsp;&nbsp;&#8211; undoable : flat file with commitable redolog<br/>
-&nbsp;&nbsp;&#8211; growing : growing file<br/>
-&nbsp;&nbsp;&#8211; volatile : flat file with volatile redolog </p>
-<p> The disk translation scheme (implemented in legacy int13 bios functions, and used by older operating systems like MS-DOS), can be defined as:<br/>
-&nbsp;&nbsp;&#8211; none : no translation, for disks up to 528MB&nbsp;(1032192 sectors)<br/>
-&nbsp;&nbsp;&#8211; large : a standard bitshift algorithm, for disks up to 4.2GB&nbsp;(8257536 sectors)<br/>
-&nbsp;&nbsp;&#8211; rechs : a revised bitshift algorithm, using a 15 heads fake physical geometry, for disks up to 7.9GB&nbsp;(15482880 sectors).&nbsp;(don&#8217;t use this unless you understand what you&#8217;re doing)<br/>
-&nbsp;&nbsp;&#8211; lba : a standard lba-assisted algorithm, for disks up to 8.4GB&nbsp;(16450560 sectors)<br/>
-&nbsp;&nbsp;&#8211; auto : autoselection of best translation scheme.&nbsp;(it should be changed if system does not boot) </p>
-<p> Default values are:<br/>
-mode=flat, biosdetect=auto, translation=auto, model=&quot;Generic 1234&quot; </p>
-<p> The biosdetect option has currently no effect on the bios </p>
-<p> Examples:<br/>
-ata0-master: type=disk, path=10M.sample, cylinders=306, heads=4, spt=17<br/>
-ata0-slave:&nbsp;&nbsp;type=disk, path=20M.sample, cylinders=615, heads=4, spt=17<br/>
-ata1-master: type=disk, path=30M.sample, cylinders=615, heads=6, spt=17<br/>
-ata1-slave:&nbsp;&nbsp;type=disk, path=46M.sample, cylinders=940, heads=6, spt=17<br/>
-ata2-master: type=disk, path=62M.sample, cylinders=940, heads=8, spt=17<br/>
-ata2-slave:&nbsp;&nbsp;type=disk, path=112M.sample, cylinders=900, heads=15, spt=17<br/>
-ata3-master: type=disk, path=483M.sample, cylinders=1024, heads=15, spt=63<br/>
-ata3-slave:&nbsp;&nbsp;type=cdrom, path=iso.sample, status=inserted </p>
-<dt><i>com1: </i>, <i>com2: </i>, <i>com3: </i>or <i>com4:</i></dt>
-<dd>This defines a serial port (UART type 16550A). In the &#8216;term&#8217; you can specify a device to use as com1. This can be a real serial line, or a pty. To use a pty (under X/Unix), create two windows (xterms, usually). One of them will run bochs, and the other will act as com1. Find out the tty the com1 window using the `tty&#8217; command, and use that as the `dev&#8217; parameter. Then do `sleep 1000000&#8242; in the com1 window to keep the shell from messing with things, and run bochs in the other window. Serial I/O to com1 (port 0x3f8) will all go to the other window. </dd>
-<p> Other serial modes are &#8216;null&#8217; (no input/output), &#8216;file&#8217; (output to a file specified as the &#8216;dev&#8217; parameter), &#8216;raw&#8217; (use the real serial port &#8211; under construction for win32) and &#8216;mouse&#8217; (standard serial mouse &#8211; requires mouse option setting &#8216;type=serial&#8217; or &#8216;type=serial_wheel&#8217;) </p>
-<p> Examples:<br/>
-&nbsp;&nbsp;com1: enabled=term, dev=/dev/ttyp7<br/>
-&nbsp;&nbsp;com2: enabled=1, mode=file, dev=serial.out<br/>
-&nbsp;&nbsp;com1: enabled=1, mode=mouse </p>
-<dt><i>parport1: </i>or <i>parport2:</i></dt>
-<dd>This defines a parallel (printer) port. When turned on and an output file is defined the emulated printer port sends characters printed by the guest OS into the output file. On some platforms a device filename can be used to send the data to the real parallel port (e.g. &quot;/dev/lp0&quot; on Linux). </dd>
-<p> Examples:<br/>
-&nbsp;&nbsp;parport1: enabled=1, file=parport.out<br/>
-&nbsp;&nbsp;parport2: enabled=1, file=&quot;/dev/lp0&quot;<br/>
-&nbsp;&nbsp;parport1: enabled=0 </p>
-<dt><i>boot:</i></dt>
-<dd>This defines the boot sequence. Now you can specify up to 3 boot drives, which can be &#8216;floppy&#8217;, &#8216;disk&#8217;, &#8216;cdrom&#8217; or &#8216;network&#8217; (boot ROM). Legacy &#8216;a&#8217; and &#8216;c&#8217; are also supported. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;boot: cdrom, floppy, disk </p>
-<dt><i>floppy_bootsig_check:</i></dt>
-<dd>This disables the 0xaa55 signature check on boot floppies The check is enabled by default. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;floppy_bootsig_check: disabled=1 </p>
-<dt><i>log:</i></dt>
-<dd>Give the path of the log file you&#8217;d like Bochs debug and misc. verbiage to be written to. If you really don&#8217;t want it, make it /dev/null. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;log: bochs.out<br/>
-&nbsp;&nbsp;log:&nbsp;/dev/tty&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(unix only)<br/>
-&nbsp;&nbsp;log:&nbsp;/dev/null&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(unix only) </p>
-<dt><i>logprefix:</i></dt>
-<dd>This handles the format of the string prepended to each log line : You may use those special tokens :<br/>
-&nbsp;&nbsp;%t : 11 decimal digits timer tick<br/>
-&nbsp;&nbsp;%i : 8 hexadecimal digits of cpu0 current eip<br/>
-&nbsp;&nbsp;%e : 1 character event type&nbsp;(&#8216;i&#8217;nfo,&nbsp;&#8216;d&#8217;ebug,&nbsp;&#8216;p&#8217;anic,&nbsp;&#8216;e&#8217;rror)<br/>
-&nbsp;&nbsp;%d : 5 characters string of the device, between brackets </dd>
-<p> Default : %t%e%d </p>
-<p> Examples:<br/>
-&nbsp;&nbsp;logprefix:&nbsp;%t-%e-@%i-%d<br/>
-&nbsp;&nbsp;logprefix:&nbsp;%i%e%d </p>
-<dt><i>panic:</i></dt>
-<dd>If Bochs reaches a condition where it cannot emulate correctly, it does a panic. This can be a configuration problem (like a misspelled bochsrc line) or an emulation problem (like an unsupported video mode). The &quot;panic&quot; setting in bochsrc tells Bochs how to respond to a panic. You can set this to fatal (terminate the session), report (print information to the console), or ignore (do nothing). </dd>
-<p> The safest setting is action=fatal. If you are getting panics, you can try action=report instead. If you allow Bochs to continue after a panic, don&#8217;t be surprised if you get strange behavior or crashes if a panic occurs. Please report panic messages unless it is just a configuration problem like &quot;could not find hard drive image.&quot; </p>
-<p> Example:<br/>
-&nbsp;&nbsp;panic: action=fatal </p>
-<dt><i>error:</i></dt>
-<dd>Bochs produces an error message when it finds a condition that really shouldn&#8217;t happen, but doesn&#8217;t endanger the simulation. An example of an error might be if the emulated software produces an illegal disk command. </dd>
-<p> The &quot;error&quot; setting tells Bochs how to respond to an error condition. You can set this to fatal (terminate the session), report (print information to the console), or ignore (do nothing). </p>
-<p> Example:<br/>
-&nbsp;&nbsp;error: action=report </p>
-<dt><i>info:</i></dt>
-<dd>This setting tells Bochs what to do when an event occurs that generates informational messages. You can set this to fatal (that would not be very smart though), report (print information to the console), or ignore (do nothing). For general usage, the &quot;report&quot; option is probably a good choice. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;info: action=report </p>
-<dt><i>debug:</i></dt>
-<dd>This setting tells Bochs what to do with messages intended to assist in debugging. You can set this to fatal (but you shouldn&#8217;t), report (print information to the console), or ignore (do nothing). You should generally set this to ignore, unless you are trying to diagnose a particular problem. </dd>
-<p> <code>NOTE:</code> When action=report, Bochs may spit out thousands of debug messages per second, which can impact performance and fill up your disk. </p>
-<p> Example:<br/>
-&nbsp;&nbsp;debug: action=ignore </p>
-<dt><i>debugger_log:</i></dt>
-<dd>Give the path of the log file you&#8217;d like Bochs to log debugger output. If you really don&#8217;t want it, make it &#8216;/dev/null&#8217;, or &#8216;-&#8216;. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;log: debugger.out<br/>
-&nbsp;&nbsp;log:&nbsp;/dev/null&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(unix only)<br/>
-&nbsp;&nbsp;log: &#8211; </p>
-<dt><i>sb16:</i></dt>
-<dd>This defines the SB16 sound emulation. It can have several of the following properties. All properties are in this format:<br/>
-&nbsp;&nbsp;sb16: property=value </dd>
-<p> <code>PROPERTIES FOR sb16:</code> </p>
-<p> midi: </p>
-<p> The filename is where the midi data is sent. This can be a device or just a file if you want to record the midi data. </p>
-<p> midimode: </p>
-<p>&nbsp;0&nbsp;=&nbsp;No data should be output.<br/>
-&nbsp;1&nbsp;=&nbsp;output to device&nbsp;(system dependent &#8211; midi<br/>
-&nbsp;denotes the device driver).<br/>
-&nbsp;2&nbsp;=&nbsp;SMF file output, including headers.<br/>
-&nbsp;3&nbsp;=&nbsp;Output&nbsp;&nbsp;the midi&nbsp;&nbsp;data stream to the file<br/>
-&nbsp;(no&nbsp;&nbsp;midi headers&nbsp;&nbsp;and&nbsp;&nbsp;no delta&nbsp;&nbsp;times, just<br/>
-&nbsp;command and data bytes). </p>
-<p> wave: </p>
-<p> This is the device/file where wave output is stored. </p>
-<p> wavemode: </p>
-<p>&nbsp;0&nbsp;=&nbsp;no data<br/>
-&nbsp;1&nbsp;=&nbsp;output to device&nbsp;(system dependent &#8211; wave<br/>
-&nbsp;denotes the device driver).<br/>
-&nbsp;2&nbsp;=&nbsp;VOC file output, including headers.<br/>
-&nbsp;3&nbsp;=&nbsp;Output the raw wave stream to the file. </p>
-<p> log: </p>
-<p> The file to write the sb16 emulator messages to. </p>
-<p> loglevel: </p>
-<p>&nbsp;0&nbsp;=&nbsp;No log.<br/>
-&nbsp;1&nbsp;=&nbsp;Resource changes, midi program and bank changes.<br/>
-&nbsp;2&nbsp;=&nbsp;Severe errors.<br/>
-&nbsp;3&nbsp;=&nbsp;All errors.<br/>
-&nbsp;4&nbsp;=&nbsp;All errors plus all port accesses.<br/>
-&nbsp;5&nbsp;=&nbsp;All&nbsp;&nbsp;errors and port&nbsp;&nbsp;accesses plus a lot<br/>
-&nbsp;of extra information. </p>
-<p> It is possible to change the loglevel at runtime. </p>
-<p> dmatimer: </p>
-<p> Microseconds per second for a DMA cycle. Make it smaller to fix non-continuous sound. 750000 is usually a good value. This needs a reasonably correct setting for the IPS parameter of the CPU option. It is possible to adjust the dmatimer at runtime. </p>
-<p> Example for output to OSS:<br/>
-&nbsp;&nbsp;sb16: midimode=1, midi=/dev/midi00,<br/>
-&nbsp;&nbsp;wavemode=1, wave=/dev/dsp, loglevel=2,<br/>
-&nbsp;&nbsp;log=sb16.log, dmatimer=600000 </p>
-<p> Example for output to ALSA:<br/>
-&nbsp;&nbsp;sb16: midimode=1, midi=alsa:128:0,<br/>
-&nbsp;&nbsp;wavemode=1, wave=alsa,<br/>
-&nbsp;&nbsp;log=sb16.log, dmatimer=600000 </p>
-<p> <code>NOTE:</code> The examples are wrapped onto three lines for formatting reasons, but it should all be on one line in the actual bochsrc file. </p>
-<dt><i>vga_update_interval:</i></dt>
-<dd>Video memory is scanned for updates and screen updated every so many virtual seconds. The default value is 40000, about 25Hz. Keep in mind that you must tweak the &#8216;cpu: ips=N&#8217; directive to be as close to the number of emulated instructions-per-second your workstation can do, for this to be accurate. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;vga_update_interval: 250000 </p>
-<dt><i>keyboard_serial_delay:</i></dt>
-<dd>Approximate time in microseconds that it takes one character to be transfered from the keyboard to controller over the serial path. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;keyboard_serial_delay: 200 </p>
-<dt><i>keyboard_paste_delay:</i></dt>
-<dd>Approximate time in microseconds between attempts to paste characters to the keyboard controller. This leaves time for the guest os to deal with the flow of characters. The ideal setting depends on how your operating system processes characters. The default of 100000 usec (.1 seconds) was chosen because it works consistently in Windows. </dd>
-<p> If your OS is losing characters during a paste, increase the paste delay until it stops losing characters. </p>
-<p> Example:<br/>
-&nbsp;&nbsp;keyboard_paste_delay: 100000 </p>
-<dt><i>clock:</i></dt>
-<dd>This defines the parameters of the clock inside Bochs. </dd>
-<p> sync </p>
-<p> TO BE COMPLETED (see Greg explanation in feature request #536329) </p>
-<p> time0 </p>
-<p> Specifies the start (boot) time of the virtual machine. Use a time value as returned by the <a href="/docs/linux/man/2-time/">time</a>(2) system call. If no time0 value is set or if time0 equal to 1 (special case) or if time0 equal &#8216;local&#8217;, the simulation will be started at the current local host time. If time0 equal to 2 (special case) or if time0 equal &#8216;utc&#8217;, the simulation will be started at the current utc time. </p>
-<p> Syntax:<br/>
-&nbsp;&nbsp;clock: sync=[none|slowdown|realtime|both], time0=[timeValue|local|utc] </p>
-<p> Default value are sync=none, time0=local </p>
-<p> Example:<br/>
-&nbsp;&nbsp;clock: sync=realtime, time0=938581955&nbsp;&nbsp;&nbsp;#&nbsp;Wed Sep 29 07:12:35 1999 </p>
-<dt><i>mouse:</i></dt>
-<dd>This option prevents Bochs from creating mouse &quot;events&quot; unless a mouse is enabled. The hardware emulation itself is not disabled by this. You can turn the mouse on by setting enabled to 1, or turn it off by setting enabled to 0. Unless you have a particular reason for enabling the mouse by default, it is recommended that you leave it off. You can also toggle the mouse usage at runtime (control key + middle mouse button). With the mouse type option you can select the type of mouse to emulate. The default value is &#8216;ps2&#8217;. The other choices are &#8216;imps2&#8217; (wheel mouse on PS/2), &#8216;serial&#8217;, &#8216;serial_wheel&#8217; (one com port requires setting &#8216;mode=mouse&#8217;) and &#8216;usb&#8217; (3-button mouse &#8211; one of the USB ports must be connected with the &#8216;mouse&#8217; device &#8211; requires PCI and USB support). </dd>
-<p> Examples:<br/>
-&nbsp;&nbsp;mouse: enabled=0<br/>
-&nbsp;&nbsp;mouse: enabled=1, type=imps2 </p>
-<dt><i>private_colormap:</i></dt>
-<dd>Requests that the GUI create and use it&#8217;s own non-shared colormap. This colormap will be used when in the bochs window. If not enabled, a shared colormap scheme may be used. Once again, enabled=1 turns on this feature and 0 turns it off. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;private_colormap: enabled=1 </p>
-<dt><i>i440fxsupport:</i></dt>
-<dd>This option controls the presence of the i440FX PCI chipset. You can also specify the devices connected to PCI slots. Up to 5 slots are available now. These devices are currently supported: ne2k, pcivga, pcidev and pcipnic. If Bochs is compiled with Cirrus SVGA support you&#8217;ll have the additional choice &#8216;cirrus&#8217;. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;i440fxsupport: enabled=1, slot1=pcivga, slot2=ne2k </p>
-<dt><i>pcidev:</i></dt>
-<dd>Enables the mapping of a host PCI hardware device within the PCI subsystem of the Bochs x86 emulator. This feature requires Linux as a host OS. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;pcidev: vendor=0x1234, device=0x5678 </p>
-<p> The vendor and device arguments should contain the vendor ID respectively the device ID of the PCI device you want to map within Bochs. <code>The PCI mapping is still very experimental.</code> </p>
-<dt><i>ne2k:</i></dt>
-<dd>Defines the characteristics of an attached ne2000 isa card :<br/>
-ioaddr=IOADDR,<br/>
-irq=IRQ,<br/>
-mac=MACADDR,<br/>
-ethmod=MODULE,<br/>
-ethdev=DEVICE,<br/>
-script=SCRIPT </dd>
-<p> <code>PROPERTIES FOR ne2k:</code> </p>
-<p> ioaddr, irq: You probably won&#8217;t need to change ioaddr and irq, unless there are IRQ conflicts. These parameters are ignored if the NE2000 is assigned to a PCI slot. </p>
-<p> mac: The MAC address MUST NOT match the address of any machine on the net. Also, the first byte must be an even number (bit 0 set means a multicast address), and you cannot use ff:ff:ff:ff:ff:ff because that&#8217;s the broadcast address. For the ethertap module, you must use fe:fd:00:00:00:01. There may be other restrictions too. To be safe, just use the b0:c4&#8230; address. </p>
-<p> ethmod: The ethmod value defines which low level OS specific module to be used to access physical ethernet interface. Current implemented values include<br/>
-&nbsp;&#8211; fbsd&nbsp;&nbsp;&nbsp;: ethernet on freebsd and openbsd<br/>
-&nbsp;&#8211; linux&nbsp;&nbsp;: ethernet on linux<br/>
-&nbsp;&#8211; win32&nbsp;&nbsp;: ethernet on win32<br/>
-&nbsp;&#8211; tap&nbsp;&nbsp;&nbsp;&nbsp;: ethernet through a linux tap interface<br/>
-&nbsp;&#8211; tuntap : ethernet through a linux tuntap interface </p>
-<p> If you don&#8217;t want to make connections to any physical networks, you can use the following &#8216;ethmod&#8217;s to simulate a virtual network.<br/>
-&nbsp;&#8211; null&nbsp;&nbsp;&nbsp;: All packets are discarded, but logged to a few files<br/>
-&nbsp;&#8211; arpback: ARP is simulated&nbsp;(disabled by default)<br/>
-&nbsp;&#8211; vde&nbsp;&nbsp;&nbsp;&nbsp;: Virtual Distributed Ethernet<br/>
-&nbsp;&#8211; vnet&nbsp;&nbsp;&nbsp;: ARP, ICMP-echo(ping), DHCP and TFTP are simulated<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The virtual host uses 192.168.10.1<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DHCP assigns 192.168.10.2 to the guest<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The TFTP server use ethdev for the root directory and doesn&#8217;t<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite files </p>
-<p> ethdev: The ethdev value is the name of the network interface on your host platform. On UNIX machines, you can get the name by running ifconfig. On Windows machines, you must run niclist to get the name of the ethdev. Niclist source code is in misc/niclist.c and it is included in Windows binary releases. </p>
-<p> script: The script value is optional, and is the name of a script that is executed after bochs initialize the network interface. You can use this script to configure this network interface, or enable masquerading. This is mainly useful for the tun/tap devices that only exist during Bochs execution. The network interface name is supplied to the script as first parameter </p>
-<p> Examples:<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:00, ethmod=fbsd, ethdev=xlo<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:00, ethmod=linux, ethdev=eth0<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:01, ethmod=win32, ethdev=MYCARD<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=fe:fd:00:00:00:01, ethmod=tap, ethdev=tap0<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=fe:fd:00:00:00:01, ethmod=tuntap, ethdev=/dev/net/tun0, script=./tunconfig<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:01, ethmod=vde, ethdev=&quot;/tmp/vde.ctl&quot;<br/>
-&nbsp;&nbsp;ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:01, ethmod=vnet, ethdev=&quot;c:/temp&quot; </p>
-<dt><i>keyboard_mapping:</i></dt>
-<dd>This enables a remap of a physical localized keyboard to a virtualized us keyboard, as the PC architecture expects. If enabled, the keymap file must be specified. </dd>
-<p>&nbsp;Examples:<br/>
-keyboard_mapping: enabled=1, map=gui/keymaps/x11-pc-de.map </p>
-<dt><i>keyboard_type:</i></dt>
-<dd>Type of emulated keyboard sent back to the OS to a &quot;keyboard identify&quot; command. It must be one of &quot;xt&quot;, &quot;at&quot; or &quot;mf&quot;. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;keyboard_type: mf </p>
-<dt><i>user_shortcut:</i></dt>
-<dd>This defines the keyboard shortcut to be sent when you press the &quot;user&quot; button in the header bar. The shortcut string is a combination of maximum 3 key names (listed below) separated with a &#8216;-&#8216; character. </dd>
-<p> Valid key names: </p>
-<p> &quot;alt&quot;, &quot;bksl&quot;, &quot;bksp&quot;, &quot;ctrl&quot;, &quot;del&quot;, &quot;down&quot;, &quot;end&quot;, &quot;enter&quot;, &quot;esc&quot;, &quot;f1&quot;, &#8230; &quot;f12&quot;, &quot;home&quot;, &quot;ins&quot;, &quot;left&quot;, &quot;menu&quot;, &quot;minus&quot;, &quot;pgdwn&quot;, &quot;pgup&quot;, &quot;plus&quot;, &quot;right&quot;, &quot;shift&quot;, &quot;space&quot;, &quot;tab&quot;, &quot;up&quot;, &quot;win&quot;, &quot;print&quot; and &quot;power&quot;. </p>
-<p> Example:<br/>
-&nbsp;&nbsp;user_shortcut: keys=ctrl-alt-del </p>
-<dt><i>cmosimage:</i></dt>
-<dd>This defines image file that can be loaded into the CMOS RAM at startup. The rtc_init parameter controls whether initialize the RTC with values stored in the image. By default the time0 argument given to the clock option is used. With &#8216;rtc_init=image&#8217; the image is the source for the initial time. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;cmosimage: file=cmos.img, rtc_init=time0 </p>
-<dt><i>usb1:</i></dt>
-<dd>This option controls the presence of the USB root hub which is a part of the i440FX PCI chipset. With the portX option you can connect devices to the hub (currently supported: &#8216;mouse&#8217; and &#8216;keypad&#8217;). If you connect the mouse to one of the ports and use the mouse option &#8216;type=usb&#8217; you&#8217;ll have a 3-button USB mouse. </dd>
-<p> Example:<br/>
-&nbsp;&nbsp;usb1: enabled=1, port1=mouse, port2=keypad </p>
-</dl>
-<h2>License</h2>
-<p>This program is distributed under the terms of the GNU Lesser General Public License as published by the Free Software Foundation. See the COPYING file located in /usr/share/doc/bochs-2.3.8/ for details on the license and the lack of warranty.</p>
-<h2>Availability</h2>
-<p>The latest version of this program can be found at:<br/>
-&nbsp;&nbsp;<a rel="nofollow" href="http://bochs.sourceforge.net/getcurrent.html">http://bochs.sourceforge.net/getcurrent.html</a></p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/1-bochs/">bochs</a>(1), bochs-dlx(1), <a href="/docs/linux/man/1-bximage/">bximage</a>(1), <a href="/docs/linux/man/1-bxcommit/">bxcommit</a>(1) </p>
+<p>bochsrc – Configuration file for Bochs.</p> <h2>DESCRIPTION</h2>
+<p>Bochsrc is the configuration file that specifies where Bochs should look for disk images, how the Bochs emulation layer should work, etc. The syntax used for bochsrc can also be used as command line arguments for Bochs. The .bochsrc file should be placed either in the current directory before running Bochs or in your home directory.</p>
+<p>Starting with Bochs 1.3, you can use environment variables in the bochsrc file, for example:</p>
+<p> <br/> floppya: 1_44=&quot;$IMAGES/bootdisk.img&quot;, status=inserted</p>
+<p>Starting with version 2.0, two environment variables have a built-in default value which is set at compile time. $BXSHARE points to the &quot;share&quot; directory which is typically /usr/local/share/bochs on UNIX machines. See the $(sharedir) variable in the Makefile for the exact value. $BXSHARE is used by disk images to locate the directory where the BIOS images and keymaps can be found. If $BXSHARE is not defined, Bochs will supply the default value. Also, $LTDL_LIBRARY_PATH points to a list of directories (separated by colons if more than one) to search in for Bochs plugins. A compile-time default is provided if this variable is not defined by the user.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><i>#include</i></dt> 
+<dd>This option includes another configuration file. It is possible to put installation defaults in a global config file (e.g. location of rom images). <p>Example: <br/> #include /etc/bochsrc</p>  </dd> 
+<dt><i>plugin_ctrl:</i></dt> 
+<dd>Controls the presence of optional device plugins. These plugins are loaded directly with this option and some of them install a config option that is only available when the plugin device is loaded. The value &quot;1&quot; means to load the plugin and &quot;0&quot; will unload it (if loaded before). <p>These plugins will be loaded by default (if present): 'biosdev', 'extfpuirq', 'gameport', 'iodebug','parallel', 'serial', 'speaker' and 'unmapped'.</p> <p>These plugins are also supported, but they are usually loaded directly with their bochsrc option: 'e1000', 'es1370', 'ne2k', 'pcidev', 'pcipnic', 'sb16', 'usb_ehci', 'usb_ohci', 'usb_uhci', 'usb_xhci' and 'voodoo'.</p> <p>Example: <br/> plugin_ctrl: unmapped=0, e1000=1 # unload 'unmapped' and load 'e1000'</p>  </dd> 
+<dt><i>config_interface:</i></dt> 
+<dd>The configuration interface is a series of menus or dialog boxes that allows you to change all the settings that control Bochs's behavior. Depending on the platform there are up to 3 choices of configuration interface: a text mode version called &quot;textconfig&quot; and two graphical versions called &quot;win32config&quot; and &quot;wx&quot;. The text mode version uses stdin/stdout or gui console (if available / runtime config) and is always compiled in, unless Bochs is compiled for wx only. The choice &quot;win32config&quot; is only available on win32/win64 and it is the default on these platforms. The choice &quot;wx&quot; is only available when Bochs is compiled with wxWidgets support. If you do not write a config_interface line, Bochs will choose a default for you. <p><b>NOTE:</b> if you use the &quot;wx&quot; configuration interface, you must also use the &quot;wx&quot; display library.</p> <p>Example: <br/> config_interface: textconfig</p>  </dd> 
+<dt><i>display_library:</i></dt> 
+<dd>The display library is the code that displays the Bochs VGA screen. Bochs has a selection of about 10 different display library implementations for different platforms. If you run configure with multiple --with-* options, the display_library command lets you choose which one you want to run with. If you do not write a display_library line, Bochs will choose a default for you. <p>The choices are: <br/> x X windows interface, cross platform <br/> win32 native win32 libraries <br/> carbon Carbon library (for MacOS X) <br/> macintosh MacOS pre-10 <br/> amigaos native AmigaOS libraries <br/> sdl SDL 1.2.x library, cross platform <br/> sdl2 SDL 2.x library, cross platform <br/> term text only, uses curses/ncurses library, cross platform <br/> rfb provides an interface to AT&amp;T's VNC viewer, cross platform <br/> vncsrv use LibVNCServer for extended RFB(VNC) support <br/> wx wxWidgets library, cross platform <br/> nogui no display at all</p> <p><b>NOTE:</b> If you use the &quot;wx&quot; configuration interface, you must also use the &quot;wx&quot; display library.</p> <p><b>Specific options:</b> Some display libraries now support specific options to control their behaviour. These options are supported by more than one display library:</p> <p> <br/> &quot;cmdmode&quot; - call a headerbar button handler after pressing F7 (x, sdl, sdl2) <br/> &quot;fullscreen&quot; - startup in fullscreen mode (sdl, sdl2) <br/> &quot;gui_debug&quot; - use GTK debugger gui (sdl, sdl2, x) <br/> &quot;hideIPS&quot; - disable IPS output in status bar (rfb, sdl, sdl2, term, vncsrv, wx, x) <br/> &quot;nokeyrepeat&quot; - turn off host keyboard repeat (sdl, sdl2, x) <br/> &quot;no_gui_console&quot; - use system console instead of builtin gui console (rfb, sdl, sdl2, vncsrv, x) <br/> &quot;timeout&quot; - time (in seconds) to wait for client (rfb, vncsrv)</p> <p><b>NOTE:</b> Setting up options without specifying display library is also supported.</p> <p>Examples: <br/> display_library: x <br/> display_library: sdl2, options=fullscreen,hideIPS <br/> display_library: options=cmdmode</p>  </dd> 
+<dt><i>cpu:</i></dt> 
+<dd>This defines cpu-related parameters inside Bochs: <p>model:</p> <p>Selects CPU configuration to emulate from pre-defined list of all supported configurations. When this option is used and the value is different from 'bx_generic', the parameters of the CPUID option have no effect anymore. See the bochsrc sample for supported values.</p> <p>count:</p> <p>Set the number of processors:cores per processor:threads per core when Bochs is compiled for SMP emulation. Bochs currently supports up to 14 threads (legacy APIC) or 254 threads (xAPIC or higher) running simultaniosly. If Bochs is compiled without SMP support, it won't accept values different from 1.</p> <p>quantum:</p> <p>Maximum amount of instructions allowed to execute by processor before returning control to another cpu. This option exists only in Bochs binary compiled with SMP support.</p> <p>reset_on_triple_fault:</p> <p>Reset the CPU when triple fault occur (highly recommended) rather than PANIC. Remember that if you trying to continue after triple fault the simulation will be completely bogus !</p> <p>cpuid_limit_winnt:</p> <p>Determine whether to limit maximum CPUID function to 2. This mode is required to workaround WinNT installation and boot issues.</p> <p>mwait_is_nop:</p> <p>When this option is enabled MWAIT will not put the CPU into a sleep state. This option exists only if Bochs compiled with --enable-monitor-mwait.</p> <p>msrs:</p> <p>Define path to user CPU Model Specific Registers (MSRs) specification. See example in msrs.def.</p> <p>ignore_bad_msrs:</p> <p>Ignore MSR references that Bochs does not understand; print a warning message instead of generating #GP exception. This option is enabled by default but will not be available if configurable MSRs are enabled.</p> <p>ips:</p> <p>Emulated Instructions Per Second. This is the number of IPS that Bochs is capable of running on your machine. You can recompile Bochs with --enable-show-ips option enabled, to find your workstation's capability. Measured IPS value will then be logged into your log file or status bar (if supported by the gui).</p> <p>IPS is used to calibrate many time-dependent events within the bochs simulation. For example, changing IPS affects the frequency of VGA updates, the duration of time before a key starts to autorepeat, and the measurement of BogoMips and other benchmarks.</p> <p>Example Specifications[1]</p> <table> <tr style="border-bottom-style: solid;"> <td>Bochs</td> <td>Machine/Compiler</td> <td>Mips</td> </tr> <tr> <td>2.4.6</td> <td>3.4Ghz Core i7 2600 w/ Win7x64/g++ 4.5.2</td> <td>85-95 Mips</td> </tr> <tr> <td>2.3.7</td> <td>3.2Ghz Core 2 Q9770 w/ WinXP/g++ 3.4</td> <td>50-55 Mips</td> </tr> <tr> <td>2.3.7</td> <td>2.6Ghz Core 2 Duo w/ WinXP/g++ 3.4</td> <td>38-43 Mips</td> </tr> <tr> <td>2.2.6</td> <td>2.6Ghz Core 2 Duo w/ WinXP/g++ 3.4</td> <td>21-25 Mips</td> </tr> <tr> <td>2.2.6</td> <td>2.1Ghz Athlon XP w/ Linux 2.6/g++ 3.4</td> <td>12-15 Mips</td> </tr> </table> <p> <br/> [1] IPS measurements depend on OS and compiler configuration in addition to processor clock speed.</p> <p>Example: <br/> cpu: count=2, ips=10000000, msrs=&quot;msrs.def&quot;</p>  </dd> 
+<dt><i>cpuid:</i></dt> 
+<dd>This defines features and functionality supported by Bochs emulated CPU: <p>level:</p> <p>Set emulated CPU level information returned by CPUID. Default value is determined by configure option --enable-cpu-level. Currently supported values are 5 (for Pentium and similar processors) and 6 (for P6 and later processors).</p> <p>family:</p> <p>Set family information returned by CPUID. Default family value determined by configure option --enable-cpu-level.</p> <p>model:</p> <p>Set model information returned by CPUID. Default model value is 3.</p> <p>stepping:</p> <p>Set stepping information returned by CPUID. Default stepping value is 3.</p> <p>vendor_string:</p> <p>Set the CPUID vendor string returned by CPUID(0x0). This should be a twelve-character ASCII string.</p> <p>brand_string:</p> <p>Set the CPUID vendor string returned by CPUID(0x80000002 .. 0x80000004). This should be at most a forty-eight-character ASCII string.</p> <p>mmx:</p> <p>Select MMX instruction set support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 5.</p> <p>apic:</p> <p>Select APIC configuration (LEGACY/XAPIC/XAPIC_EXT/X2APIC). This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 5.</p> <p>sep:</p> <p>Select SYSENTER/SYSEXIT instruction set support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>simd:</p> <p>Select SIMD instructions support. Any of NONE/SSE/SSE2/SSE3/SSSE3/SSE4_1/SSE4_2/AVX/AVX2/AVX512 could be selected.</p> <p>This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6. The AVX choises exists only if Bochs compiled with --enable-avx option.</p> <p>sse4a:</p> <p>Select AMD SSE4A instructions support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>misaligned_sse:</p> <p>Select AMD Misaligned SSE mode support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>aes:</p> <p>Select AES instruction set support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>sha:</p> <p>Select SHA instruction set support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>movbe:</p> <p>Select MOVBE Intel(R) Atom instruction support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>adx:</p> <p>Select ADCX/ADOX instructions support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>xsave:</p> <p>Select XSAVE extensions support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>xsaveopt:</p> <p>Select XSAVEOPT instruction support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>avx_f16c:</p> <p>Select AVX float16 convert instructions support. This option exists only if Bochs compiled with --enable-avx option.</p> <p>avx_fma:</p> <p>Select AVX fused multiply add (FMA) instructions support. This option exists only if Bochs compiled with --enable-avx option.</p> <p>bmi:</p> <p>Select BMI1/BMI2 instructions support. This option exists only if Bochs compiled with --enable-avx option.</p> <p>fma4:</p> <p>Select AMD four operand FMA instructions support. This option exists only if Bochs compiled with --enable-avx option.</p> <p>xop:</p> <p>Select AMD XOP instructions support. This option exists only if Bochs compiled with --enable-avx option.</p> <p>tbm:</p> <p>Select AMD TBM instructions support. This option exists only if Bochs compiled with --enable-avx option.</p> <p>x86_64:</p> <p>Enable x85-64 and long mode support. This option exists only if Bochs compiled with x86-64 support.</p> <p>1g_pages:</p> <p>Enable 1G page size support in long mode. This option exists only if Bochs compiled with x86-64 support.</p> <p>pcid:</p> <p>Enable Process-Context Identifiers (PCID) support in long mode. This option exists only if Bochs compiled with x86-64 support.</p> <p>smep:</p> <p>Enable Supervisor Mode Execution Protection (SMEP) support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>smap:</p> <p>Enable Supervisor Mode Access Prevention (SMAP) support. This option exists only if Bochs compiled with BX_CPU_LEVEL &gt;= 6.</p> <p>mwait:</p> <p>Select MONITOR/MWAIT instructions support. This option exists only if Bochs compiled with --enable-monitor-mwait.</p> <p>vmx:</p> <p>Select VMX extensions emulation support. This option exists only if Bochs compiled with --enable-vmx option.</p> <p>svm:</p> <p>Select AMD SVM (Secure Virtual Machine) extensions emulation support. This option exists only if Bochs compiled with --enable-svm option.</p> <p>Example: <br/> cpuid: mmx=1, sep=1, sse=sse4_2, xapic=1, aes=1, movbe=1, xsave=1</p>  </dd> 
+<dt><i>memory:</i></dt> 
+<dd>Set the amount of physical memory you want to emulate. <p>guest:</p> <p>Set amount of guest physical memory to emulate. The default is 32MB, the maximum amount limited only by physical address space limitations.</p> <p>host:</p> <p>Set amount of host memory you want to allocate for guest RAM emulation. It is possible to allocate less memory than you want to emulate in guest system. This will fake guest to see the non-existing memory. Once guest system touches new memory block it will be dynamically taken from the memory pool. You will be warned (by FATAL PANIC) in case guest already used all allocated host memory and wants more.</p> <p>Example: <br/> memory: guest=512, host=256</p>  </dd> 
+<dt><i>megs:</i></dt> 
+<dd>The 'megs:' option sets the 'guest' and 'host' memory parameters to the same value. In all other cases the 'memory' option should be used instead. <p>Example: <br/> megs: 32</p>  </dd> 
+<dt><i>romimage:</i></dt> 
+<dd>The ROM BIOS controls what the PC does when it first powers on. Normally, you can use a precompiled BIOS in the source or binary distribution called <b>BIOS-bochs-latest.</b> The default ROM BIOS is usually loaded starting at address 0xfffe0000, and it is exactly 128k long. The legacy version of the Bochs BIOS is usually loaded starting at address 0xffff0000, and it is exactly 64k long. The usage of external large BIOS images (up to 512k) at memory top is now supported, but we still recommend to use the BIOS distributed with Bochs. <p>file:</p> <p>Name of the BIOS image file. You can use the environment variable $BXSHARE to specify the location of the BIOS.</p> <p>address:</p> <p>The start address is optional, since it can be calculated from image size.</p> <p>options:</p> <p>The Bochs BIOS currently only supports the option &quot;fastboot&quot; to skip the boot menu delay.</p> <p>flash_data:</p> <p>This parameter defines the file name for the flash BIOS config space loaded at startup if existing and saved on exit if modified. The Bochs BIOS doesn't use this feature yet.</p> <p><b>NOTE:</b> If you use the BIOS-bochs-legacy romimage BIOS option, you cannot use a PCI enabled VGA ROM BIOS.</p> <p>Examples: <br/> romimage: file=bios/BIOS-bochs-latest, options=fastboot <br/> romimage: file=$BXSHARE/BIOS-bochs-legacy <br/> romimage: file=asus_p6np5.bin, flash_data=escd.bin <br/> romimage: file=mybios.bin, address=0xfff80000</p>  </dd> 
+<dt><i>vgaromimage:</i></dt> 
+<dd>You also need to load a VGA ROM BIOS into 0xC0000. <p>Examples: <br/> vgaromimage: file=bios/VGABIOS-elpin-2.40 <br/> vgaromimage: file=bios/VGABIOS-lgpl-latest <br/> vgaromimage: file=$BXSHARE/VGABIOS-lgpl-latest</p>  </dd> 
+<dt><i>optromimage1: , <i>optromimage2: </i>, <i>optromimage3: </i>or <i>optromimage4:</i></i></dt> 
+<dd>You may now load up to 4 optional ROM images. Be sure to use a read-only area, typically between C8000 and EFFFF. These optional ROM images should not overwrite the rombios (located at F0000-FFFFF) and the videobios (located at C0000-C7FFF). Those ROM images will be initialized by the bios if they contain the right signature (0x55AA). It can also be a convenient way to upload some arbitrary code/data in the simulation, that can be retrieved by the boot loader <p>Example: <br/> optromimage1: file=optionalrom.bin, address=0xd0000</p>  </dd> 
+<dt><i>vga:</i></dt> 
+<dd>This defines parameters related to the VGA display. <p>extension:</p> <p>Here you can specify the display extension to be used. With the value 'none' you can use standard VGA with no extension. Other supported values are 'vbe' for Bochs VBE, 'cirrus' for Cirrus SVGA support and 'voodoo' for Voodoo Graphics support (see 'voodoo' option).</p> <p>update_freq:</p> <p>This parameter specifies the number of display updates per second. The VGA update timer by default uses the realtime engine with a value of 10 (valid: 1 to 75). This parameter can be changed at runtime. The special value 0 enables support for using the frame rate of the emulated graphics device.</p> <p>realtime:</p> <p>If set to 1 (default), the VGA timer is based on realtime, otherwise it is driven by the cpu and depends on the ips setting. If the host is slow (low ips, update_freq) and the guest uses HLT appropriately, setting this to 0 and &quot;clock: sync=none&quot; may improve the responsiveness of the guest GUI when the guest is otherwise idle.</p> <p>ddc:</p> <p>This parameter defines the behaviour of the DDC emulation that returns the monitor EDID data. By default the 'builtin' values for 'Bochs Screen' are used. Other choices are 'disabled' (no DDC emulation) and 'file' (read monitor EDID from file / path name separated with a colon).</p> <p>Examples: <br/> vga: extension=none, update_freq=10, realtime=0, ddc=disabled <br/> vga: extension=cirrus, update_freq=30, ddc=file:monitor.bin <br/> vga: extension=vbe</p>  </dd> 
+<dt><i>voodoo:</i></dt> 
+<dd>This defines the Voodoo Graphics emulation (experimental). Currently supported models are 'voodoo1', 'voodoo2', 'banshee' and 'voodoo3'. The Voodoo2 support is not yet complete, but almost usable. The Banshee / Voodoo3 support is under construction, but basically usable. The 2D/3D cards require an external VGA BIOS the vga extension option to be set to 'voodoo'. If the i440BX PCI chipset is selected, they can be assigned to AGP (slot #5). The gui screen update timing for all models is controlled by the related 'vga' options. <p>Example: <br/> voodoo: enabled=1, model=voodoo1</p>  </dd> 
+<dt><i>keyboard:</i></dt> 
+<dd>This defines parameters related to the emulated keyboard: <p>type:</p> <p>Type of keyboard return by a &quot;identify keyboard&quot; command to the keyboard controller. It must be one of &quot;xt&quot;, &quot;at&quot; or &quot;mf&quot;. Defaults to &quot;mf&quot;. It should be ok for almost everybody. A known exception is french macs, that do have a &quot;at&quot;-like keyboard.</p> <p>serial_delay:</p> <p>Approximate time in microseconds that it takes one character to be transferred from the keyboard to controller over the serial path.</p> <p>paste_delay:</p> <p>Approximate time in microseconds between attempts to paste characters to the keyboard controller. This leaves time for the guest os to deal with the flow of characters. The ideal setting depends on how your operating system processes characters. The default of 100000 usec (.1 seconds) was chosen because it works consistently in Windows.</p> <p>If your OS is losing characters during a paste, increase the paste delay until it stops losing characters.</p> <p>keymap:</p> <p>This enables a remap of a physical localized keyboard to a virtualized us keyboard, as the PC architecture expects.</p> <p>user_shortcut:</p> <p>This defines the keyboard shortcut to be sent when you press the &quot;user&quot; button in the header bar. The shortcut string is a combination of maximum 3 key names (listed below) separated with a '-' character.</p> <p>Valid key names:</p> <p>&quot;alt&quot;, &quot;bksl&quot;, &quot;bksp&quot;, &quot;ctrl&quot;, &quot;del&quot;, &quot;down&quot;, &quot;end&quot;, &quot;enter&quot;, &quot;esc&quot;, &quot;f1&quot;, ... &quot;f12&quot;, &quot;home&quot;, &quot;ins&quot;, &quot;left&quot;, &quot;menu&quot;, &quot;minus&quot;, &quot;pgdwn&quot;, &quot;pgup&quot;, &quot;plus&quot;, &quot;power&quot;, &quot;print&quot;, &quot;right&quot;, &quot;scrlck&quot;, &quot;shift&quot;, &quot;space&quot;, &quot;tab&quot;, &quot;up&quot; and &quot;win&quot;.</p> <p>Examples: <br/> keyboard: type=mf, serial_delay=150, paste_delay=100000 <br/> keyboard: keymap=gui/keymaps/x11-pc-de.map <br/> keyboard: user_shortcut=ctrl-alt-del</p>  </dd> 
+<dt><i>mouse:</i></dt> 
+<dd>This defines parameters for the emulated mouse type, the initial status of the mouse capture and the runtime method to toggle it. <p>type</p> <p>With the mouse type option you can select the type of mouse to emulate. The default value is 'ps2'. The other choices are 'imps2' (wheel mouse on PS/2), 'serial', 'serial_wheel', 'serial_msys' (one com port requires setting 'mode=mouse') 'inport' and 'bus' (if present). To connect a mouse to a USB port, see the 'usb_uhci', 'usb_ohci', 'usb_ehci' or 'usb_xhci' option (requires PCI and USB support).</p> <p>enabled</p> <p>The Bochs gui creates mouse &quot;events&quot; unless the 'enabled' option is set to 0. The hardware emulation itself is not disabled by this. Unless you have a particular reason for enabling the mouse by default, it is recommended that you leave it off. You can also toggle the mouse usage at runtime (RFB, SDL, Win32, wxWidgets and X11 - see below).</p> <p>toggle</p> <p>The default method to toggle the mouse capture at runtime is to press the CTRL key and the middle mouse button ('ctrl+mbutton'). This option allows to change the method to 'ctrl+f10' (like DOSBox), 'ctrl+alt' (like QEMU) or 'f12'.</p> <p>Examples: <br/> mouse: enabled=1 <br/> mouse: type=imps2, enabled=1 <br/> mouse: type=serial, enabled=1 <br/> mouse: enabled=0, toggle=ctrl+f10</p>  </dd> 
+<dt><i>pci:</i></dt> 
+<dd>This defines the parameters to set up the Bochs PCI emulation: <p>enabled</p> <p>If Bochs is compiled with PCI support, it is enabled by default.</p> <p>chipset</p> <p>Currently the chipsets i430FX, i440FX and i440BX (limited) are supported and the default is i440FX.</p> <p>slotX</p> <p>It is possible to specify the devices connected to PCI slots. Up to 5 slots are available. For combined PCI/ISA devices assigning to slot is mandatory if the PCI model should be emulated (cirrus, ne2k and pcivga). Setting up slot for PCI-only devices is also supported, but they are auto-assigned if not specified (e1000, es1370, pcidev, pcipnic, usb_ehci, usb_ohci, usb_xhci, voodoo). All device models except the network devices ne2k and e1000 can be used only once in the slot configuration. In case of the i440BX chipset, the slot #5 is the AGP slot. Currently only the 'voodoo' device can be assigned to AGP.</p> <p>advopts</p> <p>With the advanced PCI options it is possible to control the behaviour of the PCI chipset. These options can be specified as comma-separated values. By default the &quot;Bochs i440FX&quot; chipset enables the ACPI and HPET devices, but original i440FX doesn't support them. The options 'noacpi' and 'nohpet' make it possible to disable them. The option 'noagp' disables the incomplete AGP subsystem of the i440BX chipset.</p> <p>Example: <br/> pci: enabled=1, chipset=i440fx, slot1=pcivga, slot2=ne2k, advopts=noacpi</p>  </dd> 
+<dt><i>clock:</i></dt> 
+<dd>This defines the parameters of the clock inside Bochs. <p>sync</p> <p>This defines the method how to synchronize the Bochs internal time with realtime. With the value 'none' the Bochs time relies on the IPS value and no host time synchronization is used. The 'slowdown' method sacrifices performance to preserve reproducibility while allowing host time correlation. The 'realtime' method sacrifices reproducibility to preserve performance and host-time correlation. It is possible to enable both synchronization methods.</p> <p>rtc_sync</p> <p>If this option is enabled together with the realtime synchronization, the RTC runs at realtime speed. This feature is disabled by default.</p> <p>time0</p> <p>Specifies the start (boot) time of the virtual machine. Use a time value as returned by the <a href="/docs/linux/man/2-time/">time</a>(2) system call or a string as returned by the <a href="/docs/linux/man/3-ctime/">ctime</a>(3) system call. If no time0 value is set or if time0 equal to 1 (special case) or if time0 equal 'local', the simulation will be started at the current local host time. If time0 equal to 2 (special case) or if time0 equal 'utc', the simulation will be started at the current utc time.</p> <p>Syntax: <br/> clock: sync=[none|slowdown|realtime|both], time0=[timeValue|local|utc]</p> <p>Default value are sync=none, rtc_sync=0, time0=local</p> <p>Example: <br/> clock: sync=realtime, time0=938581955 # Wed Sep 29 07:12:35 1999 <br/> clock: sync=realtime, time0=&quot;Sat Jan 1 00:00:00 2000&quot; # 946681200</p>  </dd> 
+<dt><i>cmosimage:</i></dt> 
+<dd>This defines a binary image file with size 128 bytes that can be loaded into the CMOS RAM at startup. The rtc_init parameter controls whether initialize the RTC with values stored in the image. By default the time0 argument given to the clock option is used. With 'rtc_init=image' the image is the source for the initial time. <p>Example: <br/> cmosimage: file=cmos.img, rtc_init=time0</p>  </dd> 
+<dt><i>private_colormap:</i></dt> 
+<dd>Requests that the GUI create and use it's own non-shared colormap. This colormap will be used when in the bochs window. If not enabled, a shared colormap scheme may be used. Once again, enabled=1 turns on this feature and 0 turns it off. <p>Example: <br/> private_colormap: enabled=1</p>  </dd> 
+<dt><i>floppya: <i>or </i><i>floppyb:</i></i></dt> 
+<dd> <p>Point this to the pathname of a floppy image file or device. Floppya is the first drive, and floppyb is the second drive. If you're booting from a floppy, floppya should point to a bootable disk.</p> <p>You can set the initial status of the media to 'ejected' or 'inserted'. Usually you will want to use 'inserted'.</p> <p>The parameter 'type' can be used to enable the floppy drive without media and status specified. Usually the drive type is set up based on the media type.</p> <p>The optional parameter 'write_protected' can be used to control the media write protect switch. By default it is turned off.</p> <p>Example:</p> <p>2.88M 3.5&quot; media: <br/> floppya: 2_88=path, status=ejected</p> <p>1.44M 3.5&quot; media (write protected): <br/> floppya: 1_44=path, status=inserted, write_protected=1</p> <p>1.2M 5.25&quot; media: <br/> floppyb: 1_2=path, status=ejected</p> <p>720K 3.5&quot; media: <br/> floppya: 720k=path, status=inserted</p> <p>360K 5.25&quot; media: <br/> floppya: 360k=path, status=inserted</p> <p>Autodetect floppy media type: <br/> floppya: image=path, status=inserted</p> <p>Use directory as 1.44M VFAT media: <br/> floppya: 1_44=vvfat:path, status=inserted</p> <p>1.44M 3.5&quot; floppy drive, no media: <br/> floppya: type=1_44</p>  </dd> 
+<dt><i>ata0: <i>, </i><i>ata1: </i><i>, </i><i>ata2: </i><i>or </i><i>ata3:</i></i></dt> 
+<dd> <p>These options enables up to 4 ata channels. For each channel the two base io addresses and the irq must be specified. ata0 and ata1 are enabled by default, with the values shown below.</p> <p>Examples: <br/> ata0: enabled=1, ioaddr1=0x1f0, ioaddr2=0x3f0, irq=14 <br/> ata1: enabled=1, ioaddr1=0x170, ioaddr2=0x370, irq=15 <br/> ata2: enabled=1, ioaddr1=0x1e8, ioaddr2=0x3e0, irq=11 <br/> ata3: enabled=1, ioaddr1=0x168, ioaddr2=0x360, irq=9</p>  </dd> 
+<dt><i>ata[<b>0-3</b>]<i>-master: </i>or <i>ata</i>[<b>0-3</b>]<i>-slave:</i></i></dt> 
+<dd> <p>This defines the type and characteristics of all attached ata devices: <br/> type= type of attached device [disk|cdrom] <br/> path= path of the image <br/> mode= image mode [flat|concat|sparse|vmware3|vmware4|undoable|growing|volatile|vpc|vbox|vvfat], only valid for disks <br/> cylinders= only valid for disks <br/> heads= only valid for disks <br/> spt= only valid for disks <br/> status= only valid for cdroms [inserted|ejected] <br/> biosdetect= type of biosdetection [auto|cmos|none] <br/> translation=type of translation of the bios, only for disks [none|lba|large|rechs|auto] <br/> model= string returned by identify device command <br/> journal= optional filename of the redolog for undoable, volatile and vvfat disks</p> <p>Point this at a hard disk image file, cdrom iso file, or a physical cdrom device. To create a hard disk image, try running bximage. It will help you choose the size and then suggest a line that works with it.</p> <p>In UNIX it is possible to use a raw device as a Bochs hard disk, but WE DON'T RECOMMEND IT.</p> <p>The path is mandatory for hard disks. Disk geometry autodetection works with images created by bximage if CHS is set to 0/0/0 (cylinders are calculated using heads=16 and spt=63). For other hard disk images and modes the cylinders, heads, and spt are mandatory. In all cases the disk size reported from the image must be exactly C*H*S*512.</p> <p>The mode option defines how the disk image is handled. Disks can be defined as: <br/> - flat : one file flat layout <br/> - concat : multiple files layout <br/> - sparse : stackable, commitable, rollbackable <br/> - vmware3 : vmware3 disk support <br/> - vmware4 : vmware4 disk support (aka VMDK) <br/> - undoable : flat file with commitable redolog <br/> - growing : growing file <br/> - volatile : flat file with volatile redolog <br/> - vpc : fixed / dynamic size VirtualPC image <br/> - vbox : fixed / dynamic size Oracle(tm) VM VirtualBox image (VDI version 1.1) <br/> - vvfat: local directory appears as read-only VFAT disk (with volatile redolog)</p> <p>The disk translation scheme (implemented in legacy int13 bios functions, and used by older operating systems like MS-DOS), can be defined as: <br/> - none : no translation, for disks up to 528MB (1032192 sectors) <br/> - large : a standard bitshift algorithm, for disks up to 4.2GB (8257536 sectors) <br/> - rechs : a revised bitshift algorithm, using a 15 heads fake physical geometry, for disks up to 7.9GB (15482880 sectors). (don't use this unless you understand what you're doing) <br/> - lba : a standard lba-assisted algorithm, for disks up to 8.4GB (16450560 sectors) <br/> - auto : autoselection of best translation scheme. (it should be changed if system does not boot)</p> <p>Default values are: <br/> mode=flat, biosdetect=auto, translation=auto, model=&quot;Generic 1234&quot;</p> <p>The biosdetect option has currently no effect on the bios</p> <p>Examples: <br/> ata0-master: type=disk, path=10M.sample, cylinders=306, heads=4, spt=17 <br/> ata0-slave: type=disk, path=20M.sample, cylinders=615, heads=4, spt=17 <br/> ata1-master: type=disk, path=30M.sample, cylinders=615, heads=6, spt=17 <br/> ata1-slave: type=disk, path=46M.sample, cylinders=940, heads=6, spt=17 <br/> ata2-master: type=disk, path=62M.sample, cylinders=940, heads=8, spt=17 <br/> ata2-slave: type=disk, path=112M.sample, cylinders=900, heads=15, spt=17 <br/> ata3-master: type=disk, path=483M.sample, cylinders=1024, heads=15, spt=63 <br/> ata3-slave: type=cdrom, path=iso.sample, status=inserted</p>  </dd> 
+<dt><i>boot:</i></dt> 
+<dd>This defines the boot sequence. Now you can specify up to 3 boot drives, which can be 'floppy', 'disk', 'cdrom' or 'network' (boot ROM). Legacy 'a' and 'c' are also supported. <p>Example: <br/> boot: cdrom, floppy, disk</p>  </dd> 
+<dt><i>floppy_bootsig_check:</i></dt> 
+<dd>This disables the 0xaa55 signature check on boot floppies The check is enabled by default. <p>Example: <br/> floppy_bootsig_check: disabled=1</p>  </dd> 
+<dt><i>log:</i></dt> 
+<dd>Give the path of the log file you'd like Bochs debug and misc. verbiage to be written to. If you really don't want it, make it /dev/null. <p>Example: <br/> log: bochs.out <br/> log: /dev/tty (unix only) <br/> log: /dev/null (unix only)</p>  </dd> 
+<dt><i>logprefix:</i></dt> 
+<dd>This handles the format of the string prepended to each log line : You may use those special tokens : <br/> %t : 11 decimal digits timer tick <br/> %i : 8 hexadecimal digits of cpu0 current eip <br/> %e : 1 character event type ('i'nfo, 'd'ebug, 'p'anic, 'e'rror) <br/> %d : 5 characters string of the device, between brackets <p>Default : %t%e%d</p> <p>Examples: <br/> logprefix: %t-%e-@%i-%d <br/> logprefix: %i%e%d</p>  </dd> 
+<dt><i>panic:</i></dt> 
+<dd>If Bochs reaches a condition where it cannot emulate correctly, it does a panic. This can be a configuration problem (like a misspelled bochsrc line) or an emulation problem (like an unsupported video mode). The &quot;panic&quot; setting in bochsrc tells Bochs how to respond to a panic. You can set this to fatal (terminate the session), ask (ask user how to proceed) or report (print information to the log file). <p>The safest setting is action=fatal or action=ask. If you are getting panics, you can try action=report instead. If you allow Bochs to continue after a panic, don't be surprised if you get strange behavior or crashes if a panic occurs. Please report panic messages unless it is just a configuration problem like &quot;could not find hard drive image.&quot;</p> <p>Examples: <br/> panic: action=fatal <br/> panic: action=ask</p>   </dd> 
+<dt><i>error:</i></dt> 
+<dd>Bochs produces an error message when it finds a condition that really shouldn't happen, but doesn't endanger the simulation. An example of an error might be if the emulated software produces an illegal disk command. <p>The &quot;error&quot; setting tells Bochs how to respond to an error condition. You can set this to fatal (terminate the session), ask (ask user how to proceed), warn (show dialog with message and continue), report (print information to the log file), or ignore (do nothing).</p> <p>Example: <br/> error: action=report <br/> error: action=warn</p>  </dd> 
+<dt><i>info:</i></dt> 
+<dd>This setting tells Bochs what to do when an event occurs that generates informational messages. You can set this to report (print information to the log file), or ignore (do nothing). For general usage, the &quot;report&quot; option is probably a good choice. <p>Example: <br/> info: action=report</p>  </dd> 
+<dt><i>debug:</i></dt> 
+<dd>This setting tells Bochs what to do with messages intended to assist in debugging. You can set this to report (print information to the log file), or ignore (do nothing). You should generally set this to ignore, unless you are trying to diagnose a particular problem. <p><b>NOTE:</b> When action=report, Bochs may spit out thousands of debug messages per second, which can impact performance and fill up your disk.</p> <p>Example: <br/> debug: action=ignore</p>  </dd> 
+<dt><i>debugger_log:</i></dt> 
+<dd>Give the path of the log file you'd like Bochs to log debugger output. If you really don't want it, make it '/dev/null', or '-'. <p>Example: <br/> log: debugger.out <br/> log: /dev/null (unix only) <br/> log: -</p>  </dd> 
+<dt><i>com1: <i>, </i><i>com2: </i><i>, </i><i>com3: </i><i>or </i><i>com4:</i></i></dt> 
+<dd>This defines a serial port (UART type 16550A). In the 'term' mode you can specify a device to use as com1. This can be a real serial line, or a pty. To use a pty (under X/Unix), create two windows (xterms, usually). One of them will run bochs, and the other will act as com1. Find out the tty the com1 window using the `tty' command, and use that as the `dev' parameter. Then do `sleep 1000000' in the com1 window to keep the shell from messing with things, and run bochs in the other window. Serial I/O to com1 (port 0x3f8) will all go to the other window. <p>In socket* and pipe* (win32 only) modes Bochs becomes either socket/named pipe client or server. In client mode it connects to an already running server (if connection fails Bochs treats com port as not connected). In server mode it opens socket/named pipe and waits until a client application connects to it before starting simulation. This mode is useful for remote debugging (e.g. with gdb's &quot;target remote host:port&quot; command or windbg's command line option -k com:pipe,port=\.ipeipename). <br/>
+Socket modes use simple TCP communication, pipe modes use duplex byte mode pipes.</p> <p>Other serial modes are 'null' (no input/output), 'file' (output to a file specified as the 'dev' parameter and changeable at runtime), 'raw' (use the real serial port - partly implemented on win32) and 'mouse' (standard serial mouse - requires mouse option setting 'type=serial', 'type=serial_wheel' or 'type=serial_msys')</p> <p>Examples: <br/> com1: enabled=1, mode=term, dev=/dev/ttyp7 <br/> com2: enabled=1, mode=file, dev=serial.out <br/> com1: enabled=1, mode=mouse</p>  </dd> 
+<dt><i>parport1: <i>or </i><i>parport2:</i></i></dt> 
+<dd>This defines a parallel (printer) port. When turned on and an output file is defined the emulated printer port sends characters printed by the guest OS into the output file. On some platforms a device filename can be used to send the data to the real parallel port (e.g. &quot;/dev/lp0&quot; on Linux). The output file can be changed at runtime. <p>Examples: <br/> parport1: enabled=1, file=parport.out <br/> parport2: enabled=1, file=&quot;/dev/lp0&quot; <br/> parport1: enabled=0</p>  </dd> 
+<dt><i>sound:</i></dt> 
+<dd>This defines the lowlevel sound driver(s) for the wave (PCM) input / output and the MIDI output feature and (if necessary) the devices to be used. It can have several of the following properties. All properties are in the format sound: property=value <p>waveoutdrv: <br/> This defines the driver to be used for the waveout feature. <br/> Possible values are 'file' (all wave data sent to file), 'dummy' (no <br/> output) and the platform-dependant drivers 'alsa', 'oss', 'osx', 'sdl' <br/> and 'win'.</p> <p>waveout: <br/> This defines the device to be used for wave output (if necessary) or <br/> the output file for the 'file' driver.</p> <p>waveindrv: <br/> This defines the driver to be used for the wavein feature. <br/> Possible values are 'dummy' (recording silence) and platform-dependent <br/> drivers 'alsa', 'oss', 'sdl' and 'win'.</p> <p>wavein: <br/> This defines the device to be used for wave input (if necessary).</p> <p>midioutdrv: <br/> This defines the driver to be used for the MIDI output feature. <br/> Possible values are 'file' (all MIDI data sent to file), 'dummy' (no <br/> output) and platform-dependent drivers 'alsa', 'oss', 'osx' and 'win'.</p> <p>midiout: <br/> This defines the device to be used for MIDI output (if necessary).</p> <p>driver: <br/> This defines the driver to be used for all sound features with one <br/> property. Possible values are 'default' (platform default) and all <br/> other choices described above. Overriding one or more settings with <br/> the specific driver parameter is possible.</p> <p>Example for one driver (uses platform-default): <br/> sound: driver=default, waveout=/dev/dsp Example for different drivers: <br/> sound: waveoutdrv=sdl, waveindrv=alsa, midioutdrv=dummy</p>  </dd> 
+<dt><i>speaker:</i></dt> 
+<dd>This defines the PC speaker output mode. In the 'sound' mode the beep is generated by the square wave generator which is a part of the lowlevel sound support. In this mode the 'volume' parameter can be used to set the output volume (0 - 15). The 'system' mode is only available on Linux and Windows. On Linux /dev/console is used for output and on Windows the Beep() function. The 'gui' mode forwards the beep to the related gui methods (currently only used by the Carbon gui). <p>Example: <br/> speaker: enabled=1, mode=sound, volume=15</p>  </dd> 
+<dt><i>sb16:</i></dt> 
+<dd>This defines the SB16 sound emulation. It can have several of the following properties. All properties are in this format: <br/> sb16: property=value  <p><b>PROPERTIES FOR sb16:</b></p> <p>enabled:</p> <p> <br/> This optional property controls the presence of the SB16 emulation. <br/> The emulation is turned on unless this property is used and set to 0.</p> <p>midimode:</p> <p> <br/> This parameter specifies what to do with the MIDI output.</p> <p> <br/> 0 = no output <br/> 1 = output to device specified with the sound option (system dependent) <br/> 2 = MIDI or raw data output to file (depends on file name extension) <br/> 3 = dual output (mode 1 and 2 at the same time)</p> <p>midifile:</p> <p> <br/> This is the file where the midi output is stored (midimode 2 or 3).</p> <p>wavemode:</p> <p> <br/> This parameter specifies what to do with the PCM output.</p> <p> <br/> 0 = no output <br/> 1 = output to device specified with the sound option (system dependent) <br/> 2 = VOC, WAV or raw data output to file (depends on file name extension) <br/> 3 = dual output (mode 1 and 2 at the same time)</p> <p>wavefile:</p> <p> <br/> This is the file where the wave output is stored (wavemode 2 or 3).</p> <p>log:</p> <p> <br/> The file to write the sb16 emulator messages to.</p> <p>loglevel:</p> <p> <br/> 0 = No log. <br/> 1 = Resource changes, midi program and bank changes. <br/> 2 = Severe errors. <br/> 3 = All errors. <br/> 4 = All errors plus all port accesses. <br/> 5 = All errors and port accesses plus a lot <br/> of extra information.</p> <p> <br/> It is possible to change the loglevel at runtime.</p> <p>dmatimer:</p> <p>Microseconds per second for a DMA cycle. Make it smaller to fix non-continuous sound. 1000000 is usually a good value. This needs a reasonably correct setting for the IPS parameter of the CPU option and also depends on the clock sync setting. It is possible to adjust the dmatimer value at runtime.</p> <p>Examples for output modes: <br/> sb16: midimode=2, midifile=&quot;output.mid&quot;, wavemode=1 # MIDI to file <br/> sb16: midimode=1, wavemode=3, wavefile=&quot;output.wav&quot; # wave to file and device</p>  </dd> 
+<dt><i>es1370:</i></dt> 
+<dd>This defines the ES1370 sound emulation (recording and playback - except DAC1+DAC2 output at the same time). The parameter 'enabled' controls the presence of the device. The wave and MIDI output can be sent to device, file or both using the parameters 'wavemode', 'wavefile', 'midimode' and 'midifile'. See the description of these parameters at the SB16 directive. <p>Example for using 'sound' parameters: <br/> es1370: enabled=1, wavemode=1 Example for sending output to file: <br/> es1370: enabled=1, wavemode=2, wavefile=output.voc</p>  </dd> 
+<dt><i>ne2k:</i></dt> 
+<dd>Defines the characteristics of an attached ne2000 isa card : <br/> card=CARD, <br/> type=TYPE, <br/> ioaddr=IOADDR, <br/> irq=IRQ, <br/> mac=MACADDR, <br/> ethmod=MODULE, <br/> ethdev=DEVICE, <br/> script=SCRIPT, <br/> bootrom=BOOTROM <p><b>PROPERTIES FOR ne2k:</b></p> <p>CARD: This is the zero-based card number to configure with this ne2k config line. Up to 4 devices are supported now (0...3). If not specified, the following parameters apply to card #0.</p> <p>TYPE: This is the card type to emulate ('isa' or 'pci'). If not specified, card #0 defaults to 'pci' if assigned to a pci slot. For the additional cards the type parameter should be set up.</p> <p>IOADDR, IRQ: You probably won't need to change ioaddr and irq, unless there are IRQ conflicts. These parameters are ignored if the NE2000 is assigned to a PCI slot.</p> <p>MAC: The MAC address MUST NOT match the address of any machine on the net. Also, the first byte must be an even number (bit 0 set means a multicast address), and you cannot use ff:ff:ff:ff:ff:ff because that's the broadcast address. For the ethertap module, you must use fe:fd:00:00:00:01. There may be other restrictions too. To be safe, just use the b0:c4... address.</p> <p>ETHMOD: The ethmod value defines which low level OS specific module to be used to access physical ethernet interface. Current implemented values include <br/> - fbsd : ethernet on freebsd and openbsd <br/> - linux : ethernet on linux <br/> - win32 : ethernet on win32 <br/> - tap : ethernet through a linux tap interface <br/> - tuntap : ethernet through a linux tuntap interface <br/> - slirp : built-in Slirp support with DHCP / TFTP servers</p> <p>If you don't want to make connections to any physical networks, you can use the following 'ethmod's to simulate a virtual network. <br/> - null : All packets are discarded, but logged to a few files <br/> - vde : Virtual Distributed Ethernet <br/> - vnet : ARP, ICMP-echo(ping), DHCP, DNS, FTP and TFTP are simulated <br/> The virtual host uses 192.168.10.1 <br/> DHCP assigns 192.168.10.15 to the guest <br/> The FTP and TFTP servers use 'ethdev' for the root directory <br/> TFTP doesn't overwrite files, DNS for server and client only <br/> - socket : Connect up to 6 Bochs instances with external program 'bxhub' <br/> (simulating an ethernet hub). It provides the same services as the <br/> 'vnet' module and assigns IP addresses like 'slirp' (10.0.2.x).</p> <p>ETHDEV: The ethdev value is the name of the network interface on your host platform. On UNIX machines, you can get the name by running ifconfig. On Windows machines, you must run niclist to get the name of the ethdev. Niclist source code is in misc/niclist.c and it is included in Windows binary releases. The 'socket' module uses this parameter to specify the UDP port for receiving packets and (optional) the host to connect.</p> <p>SCRIPT: The script value is optional, and is the name of a script that is executed after bochs initialize the network interface. You can use this script to configure this network interface, or enable masquerading. This is mainly useful for the tun/tap devices that only exist during Bochs execution. The network interface name is supplied to the script as first parameter. The 'slirp' module uses this parameter to specify a config file for setting up an alternative IP configuration or additional features. The 'vnet' module also uses this parameter to specify a config file similar to slirp, but with only a few settings.</p> <p>BOOTROM: The bootrom value is optional, and is the name of the ROM image to load. Note that this feature is only implemented for the PCI version of the NE2000. For the ISA version using one of the 'optromimage[1-4]' options must be used instead of this one.</p> <p>Examples: <br/> ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:00, ethmod=fbsd, ethdev=xlo <br/> ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:00, ethmod=linux, ethdev=eth0 <br/> ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:01, ethmod=win32, ethdev=MYCARD <br/> ne2k: ioaddr=0x300, irq=9, mac=fe:fd:00:00:00:01, ethmod=tap, ethdev=tap0 <br/> ne2k: ioaddr=0x300, irq=9, mac=fe:fd:00:00:00:01, ethmod=tuntap, ethdev=/dev/net/tun0, script=./tunconfig <br/> ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:01, ethmod=vde, ethdev=&quot;/tmp/vde.ctl&quot; <br/> ne2k: ioaddr=0x300, irq=9, mac=b0:c4:20:00:00:01, ethmod=vnet, ethdev=&quot;c:/temp&quot; <br/> ne2k: mac=b0:c4:20:00:00:01, ethmod=socket, ethdev=40000 # use localhost <br/> ne2k: card=0, mac=b0:c4:20:00:00:01, ethmod=socket, ethdev=mymachine:40000 <br/> ne2k: mac=b0:c4:20:00:00:01, ethmod=slirp, script=slirp.conf, bootrom=ne2k_pci.rom</p>  </dd> 
+<dt><i>pcipnic:</i></dt> 
+<dd>To support the Bochs/Etherboot pseudo-NIC, Bochs must be compiled with the --enable-pnic configure option. It accepts the same syntax (for mac, ethmod, ethdev, script, bootrom) and supports the same networking modules as the NE2000 adapter. <p>Example: <br/> pnic: enabled=1, mac=b0:c4:20:00:00:00, ethmod=vnet</p>  </dd> 
+<dt><i>e1000:</i></dt> 
+<dd>To support the Intel(R) 82540EM Gigabit Ethernet adapter, Bochs must be compiled with the --eanble-e1000 configure option. The E1000 accepts the same syntax (for card, mac, ethmod, ethdev, script, bootrom) and supports the same networking modules as the NE2000 adapter. <p>Example: <br/> e1000: card=0, enabled=1, mac=52:54:00:12:34:56, ethmod=slirp, script=slirp.conf</p>  </dd> 
+<dt><i>usb_uhci:</i></dt> 
+<dd>This option controls the presence of the USB root hub which is a part of the i440FX PCI chipset. With the portX parameter you can connect devices to the hub (currently supported: 'mouse', 'tablet', 'keypad', 'keyboard', 'disk', 'cdrom', 'floppy', 'hub' and 'printer'). <p>If you connect the mouse or tablet to one of the ports, Bochs forwards the mouse movement data to the USB device instead of the selected mouse type. When connecting the keypad to one of the ports, Bochs forwards the input of the numeric keypad to the USB device instead of the PS/2 keyboard. If the keyboard is selected, all key events are sent to the USB device.</p> <p>To connect a disk image as a USB hardisk you can use the 'disk' device. Use the 'path' option in the optionsX parameter to specify the path to the image separated with a colon. To use other disk image modes similar to ATA disks the syntax 'path:mode:filename' must be used (see below).</p> <p>To emulate a USB cdrom you can use the 'cdrom' device and the path to an ISO image or raw device name can be set with the 'path' option in the optionsX parameter also separated with a colon. An option to insert/eject media is available in the runtime configuration.</p> <p>To emulate a USB floppy you can use the 'floppy' device and the path to a floppy image can be set with the 'path' option in the optionsX parameter separated with a colon. To use the VVFAT image mode similar to the legacy floppy the syntax 'path:vvfat:directory' must be used (see below). An option to insert/eject media is available in the runtime configuration.</p> <p>The device name 'hub' connects an external hub with max. 8 ports (default: 4) to the root hub. To specify the number of ports you have to use the 'ports' option in the optionsX parameter with the value separated with a colon. Connecting devices to the external hub ports is only available in the runtime configuration.</p> <p>The device 'printer' emulates the HP Deskjet 920C printer. The PCL data is sent to a file specified in the 'file' option with the optionsX parameter. The current code appends the PCL code to the file if the file already existed. The output file can be changed at runtime.</p> <p>The optionsX parameter can be used to assign specific options to the device connected to the corresponding USB port. The option 'speed' can be used to set the speed reported by device ('low', 'full', 'high' or 'super'). The available speed choices depend on both HC and device. The option 'debug' turns on debug output for the device at connection time. The option 'pcap' turns on packet logging in PCAP format. For the USB 'disk' device the optionsX parameter can be used to specify an alternative redolog file (journal) of some image modes. For 'vvfat' mode USB disks the optionsX parameter can be used to specify the disk size (range 128M ... 128G). If the size is not specified, it defaults to 504M. For the USB 'floppy' device the optionsX parameter can be used to specify an alternative device ID to be reported. Currently only the model &quot;teac&quot; is supported (can fix hw detection in some guest OS). The USB floppy also accepts the parameter &quot;write_protected&quot; with valid values 0 and 1 to select the access mode (default is 0).</p> <p>Examples: <br/> usb_uhci: port1=mouse, port2=disk, options2=&quot;path:usbstick.img&quot; <br/> usb_uhci: port1=hub, options1=&quot;ports:6&quot; <br/> usb_uhci: port2=disk, options2=&quot;path:undoable:usbdisk.img, journal:u.redolog&quot; <br/> usb_uhci: port2=disk, options2=&quot;&quot;path:usbdisk2.img, sect_size:1024&quot; <br/> usb_uhci: port2=disk, options2=&quot;path:vvfat:vvfat, debug, speed:full&quot; <br/> usb_uhci: port2=cdrom, options2=&quot;path:image.iso&quot; <br/> usb_uhci: port1=printer, options1=&quot;file:printdata.bin&quot; <br/> usb_uhci: port2=floppy, options2=&quot;path:vvfat:diskette, model:teac&quot;</p>  </dd> 
+<dt><i>usb_ohci:</i></dt> 
+<dd>This option controls the presence of the USB OHCI host controller with a 2-port hub. The portX parameter accepts the same device types with the same syntax as the UHCI controller (see above). The optionsX parameter is also available on OHCI. <p>Example: <br/> usb_ohci: enabled=1</p>  </dd> 
+<dt><i>usb_ehci:</i></dt> 
+<dd>This option controls the presence of the USB EHCI host controller with a 6-port hub. The portX parameter accepts the same device types with the same syntax as the UHCI controller (see above). The optionsX parameter is also available on EHCI. <p>Example: <br/> usb_ehci: enabled=1, port1=tablet, options1=&quot;speed:high&quot;</p>  </dd> 
+<dt><i>usb_xhci:</i></dt> 
+<dd>This option controls the presence of the USB xHCI host controller with a 4-port hub. The portX parameter accepts the same device types with the same syntax as the UHCI controller (see above). The optionsX parameter is also available on xHCI. NOTE: port 1 and 2 are USB3 and only support super-speed devices, but port 3 and 4 are USB2 and support speed settings low, full and high. <p>Example: <br/> usb_xhci: enabled=1</p>  </dd> 
+<dt><i>pcidev:</i></dt> 
+<dd>Enables the mapping of a host PCI hardware device within the PCI subsystem of the Bochs x86 emulator. This feature requires Linux as a host OS. <p>Example: <br/> pcidev: vendor=0x1234, device=0x5678</p> <p>The vendor and device arguments should contain the vendor ID respectively the device ID of the PCI device you want to map within Bochs. <b>The PCI mapping is still very experimental and not maintained yet.</b></p>  </dd>
+</dl> <h2>LICENSE</h2>
+<p>This program is distributed under the terms of the GNU Lesser General Public License as published by the Free Software Foundation. See the LICENSE and COPYING files located in /usr/share/doc/bochs/ for details on the license and the lack of warranty.</p> <h2>AVAILABILITY</h2>
+<p>The latest version of this program can be found at: <br/> http://bochs.sourceforge.net/getcurrent.html</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-bochs/">bochs</a>(1), bochs-dlx(1), <a href="/docs/linux/man/1-bximage/">bximage</a>(1)</p>
+
 <pre>The Bochs IA-32 Emulator site on the World Wide Web:
- <a rel="nofollow" href="http://bochs.sourceforge.net">http://bochs.sourceforge.net</a>
+        http://bochs.sourceforge.net
 Online Bochs Documentation
- <a rel="nofollow" href="http://bochs.sourceforge.net/doc/docbook">http://bochs.sourceforge.net/doc/docbook</a></pre>
-<h2>Authors</h2>
-<p>The Bochs emulator was created by Kevin Lawton (kevin [at] mandrakesoft.com), and is currently maintained by the members of the Bochs x86 Emulator Project. You can see a current roster of members at:<br/>
-&nbsp;&nbsp;<a rel="nofollow" href="http://bochs.sourceforge.net/getinvolved.html">http://bochs.sourceforge.net/getinvolved.html</a></p>
-<h2>Bugs</h2>
-<p>Please report all bugs to the bug tracker on our web site. Just go to <a rel="nofollow" href="http://bochs.sourceforge.net,">http://bochs.sourceforge.net,</a> and click &quot;Bug Reports&quot; on the sidebar under &quot;Feedback&quot;. Provide a detailed description of the bug, the version of the program you are running, the operating system you are running the program on and the operating system you are running in the emulator. </p>
+	http://bochs.sourceforge.net/doc/docbook</pre> <h2>AUTHORS</h2>
+<p>The Bochs emulator was created by Kevin Lawton (kevin@mandrakesoft.com), and is currently maintained by the members of the Bochs x86 Emulator Project. You can see a current roster of members at: <br/> http://bochs.sourceforge.net/getinvolved.html</p> <h2>BUGS</h2>
+<p>Please report all bugs to the bug tracker on our web site. Just go to http://bochs.sourceforge.net, and click &quot;Bug Reports&quot; on the sidebar under &quot;Feedback&quot;.</p>
+<p>Provide a detailed description of the bug, the version of the program you are running, the operating system you are running the program on and the operating system you are running in the emulator.</p>
