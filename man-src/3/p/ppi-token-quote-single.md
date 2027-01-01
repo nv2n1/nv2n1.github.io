@@ -1,0 +1,25 @@
+---
+title: "PPI::Token::Quote::Single(3)"
+name: "ppi-token-quote-single"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-ppi-token-quote-single/"
+description: "PPI::Token::Quote::Single – A 'single quote' token"
+---
+
+<p>PPI::Token::Quote::Single – A 'single quote' token</p> <h2>INHERITANCE</h2>
+<pre>  PPI::Token::Quote::Single
+  isa PPI::Token::Quote
+      isa PPI::Token
+          isa PPI::Element
+</pre> <h2>SYNOPSIS</h2>
+<pre><code>  'This is a single quote'
+  
+  q{This is a literal, but NOT a single quote}</code></pre><h2>DESCRIPTION</h2>
+<p>A &quot;PPI::Token::Quote::Single&quot; object represents a single quoted string literal.</p> <h2>METHODS</h2>
+<p>There are no methods available for &quot;PPI::Token::Quote::Single&quot; beyond those provided by the parent PPI::Token::Quote, PPI::Token and PPI::Element classes.</p> <h2>SUPPORT</h2>
+<p>See the support section in the main module.</p> <h2>AUTHOR</h2>
+<p>Adam Kennedy &lt;adamk@cpan.org&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2001 - 2011 Adam Kennedy.</p>
+<p>This program is free software; you can redistribute it and/or modify it under the same terms as Perl itself.</p>
+<p>The full text of the license can be found in the LICENSE file included with this module.</p>
