@@ -1,0 +1,96 @@
+---
+title: "Template::Parser(3)"
+name: "template-parser"
+section: "3"
+letter: "t"
+url: "/docs/linux/man/3-template-parser/"
+description: "Template::Parser – LALR(1) parser for compiling template documents"
+---
+
+<p>Template::Parser – LALR(1) parser for compiling template documents</p> <h2>SYNOPSIS</h2>
+<pre><code>    use Template::Parser;
+    $parser   = Template::Parser-&gt;new(\%config);
+    $template = $parser-&gt;parse($text)
+        || die $parser-&gt;error(), "\n";</code></pre><h2>DESCRIPTION</h2>
+<p>The &quot;Template::Parser&quot; module implements a <b>LALR</b>(1) parser and associated methods for parsing template documents into Perl code.</p> <h2>PUBLIC METHODS</h2> <h3>new(\%params)</h3>
+<p>The new() constructor creates and returns a reference to a new &quot;Template::Parser&quot; object.</p>
+<p>A reference to a hash may be supplied as a parameter to provide configuration values. See &quot;CONFIGURATION OPTIONS&quot; below for a summary of these options and Template::Manual::Config for full details.</p>
+
+<pre>    my $parser = Template::Parser-&gt;new({
+        START_TAG =&gt; quotemeta('&lt;+'),
+        END_TAG   =&gt; quotemeta('+&gt;'),
+    });
+</pre> <h3>parse($text)</h3>
+<p>The parse() method parses the text passed in the first parameter and returns a reference to a hash array of data defining the compiled representation of the template text, suitable for passing to the Template::Document <b>new()</b> constructor method. On error, undef is returned.</p>
+
+<pre>    $data = $parser-&gt;parse($text)
+        || die $parser-&gt;error();
+</pre>
+<p>The $data hash reference returned contains a &quot;BLOCK&quot; item containing the compiled Perl code for the template, a &quot;DEFBLOCKS&quot; item containing a reference to a hash array of sub-template &quot;BLOCK&quot;s defined within in the template, and a &quot;METADATA&quot; item containing a reference to a hash array of metadata values defined in &quot;META&quot; tags.</p> <h2>CONFIGURATION OPTIONS</h2>
+<p>The &quot;Template::Parser&quot; module accepts the following configuration options. Please see Template::Manual::Config for further details on each option.</p> <h3>START_TAG, END_TAG</h3>
+<p>The START_TAG and END_TAG options are used to specify character sequences or regular expressions that mark the start and end of a template directive.</p>
+
+<pre>    my $parser = Template::Parser-&gt;new({
+        START_TAG =&gt; quotemeta('&lt;+'),
+        END_TAG   =&gt; quotemeta('+&gt;'),
+    });
+</pre> <h3>TAG_STYLE</h3>
+<p>The TAG_STYLE option can be used to set both START_TAG and END_TAG according to pre-defined tag styles.</p>
+
+<pre>    my $parser = Template::Parser-&gt;new({
+        TAG_STYLE =&gt; 'star',     # [* ... *]
+    });
+</pre> <h3>PRE_CHOMP, POST_CHOMP</h3>
+<p>The PRE_CHOMP and POST_CHOMP can be set to remove any whitespace before or after a directive tag, respectively.</p>
+
+<pre>    my $parser = Template::Parser-E&lt;gt&gt;new({
+        PRE_CHOMP  =&gt; 1,
+        POST_CHOMP =&gt; 1,
+    });
+</pre> <h3>INTERPOLATE</h3>
+<p>The INTERPOLATE flag can be set to allow variables to be embedded in plain text blocks.</p>
+
+<pre>    my $parser = Template::Parser-&gt;new({
+        INTERPOLATE =&gt; 1,
+    });
+</pre>
+<p>Variables should be prefixed by a &quot;$&quot; to identify them, using curly braces to explicitly scope the variable name where necessary.</p>
+
+<pre>    Hello ${name},
+    The day today is ${day.today}.
+</pre> <h3>ANYCASE</h3>
+<p>The ANYCASE option can be set to allow directive keywords to be specified in any case.</p>
+
+<pre>    # with ANYCASE set to 1
+    [% INCLUDE foobar %]    # OK
+    [% include foobar %]    # OK
+    [% include = 10   %]    # ERROR, 'include' is a reserved word
+</pre> <h3>GRAMMAR</h3>
+<p>The GRAMMAR configuration item can be used to specify an alternate grammar for the parser. This allows a modified or entirely new template language to be constructed and used by the Template Toolkit.</p>
+
+<pre>    use MyOrg::Template::Grammar;
+    my $parser = Template::Parser-&gt;new({
+        GRAMMAR = MyOrg::Template::Grammar-&gt;new();
+    });
+</pre>
+<p>By default, an instance of the default Template::Grammar will be created and used automatically if a &quot;GRAMMAR&quot; item isn't specified.</p> <h3>DEBUG</h3>
+<p>The DEBUG option can be used to enable various debugging features of the &quot;Template::Parser&quot; module.</p>
+
+<pre>    use Template::Constants qw( :debug );
+    my $template = Template-&gt;new({
+        DEBUG =&gt; DEBUG_PARSER | DEBUG_DIRS,
+    });
+</pre> <h2>AUTHOR</h2>
+<p>Andy Wardley &lt;abw@wardley.org&gt; &lt;http://wardley.org/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 1996-2022 Andy Wardley. All Rights Reserved.</p>
+<p>This module is free software; you can redistribute it and/or modify it under the same terms as Perl itself.</p>
+<p>The main parsing loop of the &quot;Template::Parser&quot; module was derived from a standalone parser generated by version 0.16 of the &quot;Parse::Yapp&quot; module. The following copyright notice appears in the &quot;Parse::Yapp&quot; documentation.</p>
+
+<pre>    The Parse::Yapp module and its related modules and shell
+    scripts are copyright (c) 1998 Francois Desarmenien,
+    France. All rights reserved.
+    You may use and distribute them under the terms of either
+    the GNU General Public License or the Artistic License, as
+    specified in the Perl README file.
+</pre> <h2>SEE ALSO</h2>
+<p>Template, Template::Grammar, Template::Directive</p>
