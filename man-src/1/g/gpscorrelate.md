@@ -8,82 +8,84 @@ url: "/docs/linux/man/1-gpscorrelate/"
 description: "gpscorrelate – correlates digital images with GPS data filling EXIF fields"
 ---
 
-<p> gpscorrelate &#8211; correlates digital images with GPS data filling EXIF fields </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gpscorrelate</code> [-z | --timeadd&nbsp;+/-<i>HH</i>[:<i>MM</i>]] [-O | --photooffset&nbsp;<i>seconds</i>] [-i | --no-interpolation] [-v | --verbose] [-d | --datum&nbsp;<i>datum</i>] [-n | --no-write] [-m | --max-dist&nbsp;<i>time</i>] [-t | --ignore-tracksegs] [-M | --no-mtime] [-f | --fix-timestamps] [-p | --degmins] -g&nbsp;<i>file.gpx</i> <i>image.jpg</i>&#8230;</dt>
-<dt> <code>gpscorrelate</code> -s | --show | -o | --machine <i>image.jpg</i>&#8230;</dt>
-<dt> <code>gpscorrelate</code> [-M | --no-mtime] {-r | --remove} <i>image.jpg</i>&#8230;</dt>
-<dt> <code>gpscorrelate</code> -V | --version | -h | --help</dt>
-<dt> <code>gpscorrelate-gui</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>This manual page documents briefly the <code>gpscorrelate</code> and <code>gpscorrelate-gui</code> commands. </dd>
-<p> There is an extended documenation available in HTML format; see below. </p>
-<p> <code>gpscorrelate</code> is a program that acts on digital images in JPEG format filling EXIF (Exchangeable Image File Format) fields related to GPS (Global Positioning System) information. Source for the GPS data is a record of GPS information encoded in GPX (GPS Exchange Format) Format. The act of filling those fields is referred to as <i>correlation</i>. </p>
-<p> If GPS data are available at the precise moment the image was taken (with a 1-second granularity) the GPS data are stored unmodified in EXIF fields. If they are not linear interpolation of GPS data available at moments before and after the image was taken can be used. </p>
-<p> <code>gpscorrelate</code> is a command line tool implementing correlation whereas <code>gpscorrelate-gui</code> is the corresponding GTK+ graphical user interface.</p>
-<h2>OPTIONS</h2>
-<p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. For a complete description, see the HTML documentation. </p>
-<p> <code>-g</code>, <code>--gps</code> <i>file.gpx</i></p>
-<dl>
-<dd> correlate using the specified GPX file with GPS data</dd></dl>
-<p> <code>-s</code>, <code>--show</code></p>
-<dl>
-<dd> only show the GPS data of the given images</dd></dl>
-<p> <code>-o</code>, <code>--machine</code></p>
-<dl>
-<dd> only show the GPS data of the given images in a machine readable output, if there is any</dd></dl>
-<p> <code>-r</code>, <code>--remove</code></p>
-<dl>
-<dd> only remove GPS EXIF data from the given images</dd></dl>
-<p> <code>-z</code>, <code>--timeadd</code> <code>+/-</code><i>XX</i>[<code>:</code><i>XX</i>]</p>
-<dl>
-<dd> time to add to GPS data to make it match the timestamps of the images. GPS data is in UTC; images are not likely to be in UTC. Enter the timezone used when taking the images: eg, <code>+8</code> for Perth</dd></dl>
-<p> <code>-O</code>, <code>--photooffset</code> <i>seconds</i></p>
-<dl>
-<dd> time in seconds to add to the photo timestamp to make it match the GPS timestamp. To determine the amount of seconds needed, just create a picture of your GPS device showing the current time and compare it with the timestamp of your photo file.</dd></dl>
-<p> <code>-i</code>, <code>--no-interpolation</code></p>
-<dl>
-<dd> disable interpolation between points. Interpolation is linear, points are rounded if disabled</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> show which GPS data has been selected for each image</dd></dl>
-<p> <code>-d</code>, <code>--datum</code> <i>datum</i></p>
-<dl>
-<dd> specify measurement datum. If not set, WGS-84 used</dd></dl>
-<p> <code>-n</code>, <code>--no-write</code></p>
-<dl>
-<dd> do not write the exif data. Useful with <code>--verbose</code></dd></dl>
-<p> <code>-m</code>, <code>--max-dist</code> <i>time</i></p>
-<dl>
-<dd> max time outside points that image will be matched. Time is in seconds</dd></dl>
-<p> <code>-t</code>, <code>--ignore-tracksegs</code></p>
-<dl>
-<dd> Interpolate between track segments, too</dd></dl>
-<p> <code>-M</code>, <code>--no-mtime</code></p>
-<dl>
-<dd> Do not change mtime of modified files</dd></dl>
-<p> <code>-f</code>, <code>--fix-timestamps</code></p>
-<dl>
-<dd> Fix broken GPS datestamps written with versions &lt; 1.5.2</dd></dl>
-<p> <code>-p</code>, <code>--degmins</code></p>
-<dl>
-<dd> Write location as DD MM.MM as was default before &lt; 1.5.3</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Only show summary of options</dd></dl>
-<p> <code>-V</code>, <code>--version</code></p>
-<dl>
-<dd> Only print the version</dd></dl>
-<h2>SEE ALSO</h2>
-<p> gpsd (1), gpsbabel (1), gpxlogger (1), cgpxlogger (1). </p>
-<p> The documentation of gpscorrelate and gpscorrelate-gui in HTML format are available on the filesystem at /usr/share/doc/gpscorrelate-1.6.0.</p>
-<h2>AUTHOR</h2>
-<p> This manual page was initially written by Stefano Zacchiroli zack [at] debian.org for the Debian(TM) system. It was extended by Till Maas opensource [at] till.name. Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation. </p>
-<p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>
-<h2>AUTHOR</h2>
-<p> <code>Stefano Zacchiroli</code></p>
-<dl>
-<dd> Author.</dd></dl>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2006, 2008 Stefano Zacchiroli zack [at] debian.org, Till Maas </p>
+<p>gpscorrelate – correlates digital images with GPS data filling EXIF fields</p> <h2>SYNOPSIS</h2>
+<p>gpscorrelate [{-g file.gpx} | {[-l | --latlong latitude,longitude[,elevation] ]}] [-z | --timeadd +/-HH[:MM]] [--no-photo-tz] [-O | --photooffset seconds] [-i | --no-interpolation] [-v | --verbose] [-d | --datum datum] [-n | --no-write] [-R | --replace] [-m | --max-dist time] [-t | --ignore-tracksegs] [--heading] [-B | --max-heading degrees] [-b | --direction degrees] [-M | --no-mtime] [--degmins] image.jpg...</p><p>gpscorrelate {-s | --show | -o | --machine} image.jpg...</p><p>gpscorrelate {-x | --show-gpx} [-z | --timeadd +/-HH[:MM]] [--no-photo-tz] [-O | --photooffset seconds] image.jpg...</p><p>gpscorrelate {-r | --remove} [-M | --no-mtime] image.jpg...</p><p>gpscorrelate {-f | --fix-datestamps} {-z | --timeadd +/-HH[:MM]} image.jpg...</p><p>gpscorrelate -V | --version | -h | --help</p><h2>DESCRIPTION</h2>
+<p>This manual page documents the <b>gpscorrelate</b> command. There is extended documentation available in HTML format; see below.</p>
+<p><b>gpscorrelate</b> is a program that acts on digital images in JPEG format, filling in the EXIF (Exchangeable Image File Format) fields related to GPS (Global Positioning System) information. Source for the GPS data is a GPX (GPS Exchange Format) file, which records GPS location information in an XML-based format. The act of filling those fields is referred to as <i>correlation</i>.</p>
+<p>If GPS data are available at the precise moment the image was taken (with a 1-second granularity) the GPS data are stored unmodified in EXIF fields. If they are not, linear interpolation of GPS data available at moments before and after the image was taken can be used. If the image contains sub-second time resolution, it is used to obtain a more accurate estimate of the position between the two points. Linear interpolation gives good results when points are close together, but if they are several kilometres apart (such as on an infrequently-sampled airplane track), it will introduce some error versus the great circle route an airplane normally flies. A measure of the approximate accuracy of the GPS location reading (based on the number of digits recorded in the track point) is preserved when written into the image through the denominator of rational value fields. A <b>GPSDOP</b> tag is also written for exact point matches when satellite HDOP information is available, providing a more dependable estimate of location accuracy.</p>
+<p>The interpolation algorithm assumes that time values in GPX files are strictly increasing, which is normally the case. If a GPX file is found to violate this assumption, the message <b>Warning: track points are not ordered by time</b> is written so stderr along with the first backwards-going time value. Any location values written to images using such a file may not be using the best GPS coordinate points available if the images were taken around the time of the time incongruity. No warning is given if time between track segments goes backwards, which would only affect correlations when <b>--ignore-tracksegs</b> is used. The <b>--max-dist</b> option can be used to place a limit on how large a time gap is accepted, which can limit the effect if this occurs.</p> <h2>OPTIONS</h2>
+<p>These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.</p>
+<p><b>-g</b>, <b>--gps</b> <i>file.gpx</i></p>
+<p>Correlate images using the specified GPX file containing GPS track points. This option can be given many times to specify multiple GPX files. For each photo being correlated, the first file containing a track covering the time the photo was taken will be the one used. All <b>&lt;trk&gt;</b> segments in each file are used.</p>
+<p><b>-l</b>, <b>--latlong</b> <i>latitude,longitude[,elevation]</i></p>
+<p>Provide a specific geographic coordinate to use for all images instead correlating along a path in a GPX file. The format must be of the general form <b>latitude,longitude,elevation</b> where latitude and longitude must each be in either decimal form, such as <b>-123.45678</b> or in degrees/minutes/seconds form, such as <b>-123°45'67.8&quot;</b> or <b>-123d45m67s</b>. Providing an elevation is optional. Each component can be separated by commas, spaces or tabs.</p><p>Note that this option has a known limitation in that it does not honour the locale's decimal place character in locales that use other than &quot;.&quot;.</p> <p><b>-s</b>, <b>--show</b></p>
+<p>Only show the GPS data already in the given image's EXIF tags instead of correlating them. The time shown comes directly from the image without adjustments.</p>
+<p><b>-x</b>, <b>--show-gpx</b></p>
+<p>Only show the GPS data in the given images in GPX format. Note that the points are written in the order in which the images are found on the command-line, so be sure to give them in the order in which they were photographed. The <b>-z</b>/<b>--timeadd</b> and <b>-O</b>/<b>--photooffset</b> options are honoured just as in correlation to determine the correct time zone of the images. Images that can't be read or aren't GPS tagged are ignored. If the times of the photos given on the command-line are not strictly increasing, the message <b>Warning: image files are not ordered by time.</b> is written to stderr.</p>
+<p><b>-o</b>, <b>--machine</b></p>
+<p>Only show the GPS data of the given images in a machine-readable CSV format. The time shown comes directly from the image without adjustments. Images without GPS tags are ignored. The fields output are file name, date and time, latitude, longitude, elevation, where the first value is the filename, as passed, the second is the timestamp, and the last three are floating point values with an optional leading plus or minus.</p>
+<p><b>-r</b>, <b>--remove</b></p>
+<p>Remove all GPS EXIF data from the given images. Note that this only removes the GPS tags that the program could add; it does not delete all possible GPS EXIF tags. All other tags are left alone.</p>
+<p><b>-z</b>, <b>--timeadd</b> <b>+/-</b><i>HH</i>[<b>:</b><i>MM</i>]</p>
+<p>Time to add to GPS points to make them match the timestamps of the images. GPS timestamps are in UTC; image timestamps are generally in local time. Enter the timezone used when taking the images; e.g., <b>+8</b> for Perth, Western Australia or <b>-2:30</b> for St. John's, Newfoundland. This defaults to the time zone embedded in the image, or if that is not available (or when <b>--no-photo-tz</b> is given), the UTC offset of the local time zone as of the time of the first image processed (versions before 1.7 defaulted to 00:00).</p>
+<p><b>--no-photo-tz</b></p>
+<p>Ignore any <b>OffsetTimeOriginal</b> EXIF tags in photos that specify the time zone in which the photo was taken. If the tag is wrong, such as if the user forgot to update the time zone manually when travelling, then this will prevent it from being used. If this option is given, then <b>gpscorrelate</b> reverts to using automatic time zone detection for the photo, or a manually-specified one (if <b>--timeadd</b> is given).</p>
+<p><b>-O</b>, <b>--photooffset</b> <i>seconds</i></p>
+<p>Time in seconds (fractional seconds are allowed) to add to the photo timestamp to make it match the GPS timestamp. To determine the number of seconds needed, just create a photograph of your GPS device showing the current time and compare it with the timestamp of your photo file. The EXIF time tags in the image are not modified based on this value.</p>
+<p><b>-i</b>, <b>--no-interpolation</b></p>
+<p>Disable linear interpolation between points. With this flag, the nearest exact point (within <b>--max-dist</b>) is used. Without this flag, photos taken between the time of two recorded GPS coordinates are correlated based on linear interpolation between those two points.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Show slightly more information during the image correlation process, such as the GPS data selected for each image.</p>
+<p><b>-d</b>, <b>--datum</b> <i>datum</i></p>
+<p>Specify GPS measurement datum. If not set, <b>WGS-84</b> is used (<b>TOKYO</b> is another possibility). However, GPX is not supposed to store anything but WGS-84, so this should only ever be needed with the <b>--latlong</b> option.</p>
+<p><b>-n</b>, <b>--no-write</b></p>
+<p>Do not write the correlated EXIF data back into the image. Useful with <b>--verbose</b> to see what would happen during image correlation.</p>
+<p><b>-R</b>, <b>--replace</b></p>
+<p>Overwrite any existing GPS tags in the file. Without this option, any file that already contains GPS tags will be skipped.</p>
+<p><b>-m</b>, <b>--max-dist</b> <i>time</i></p>
+<p>Maximum time in seconds from the photo time which a logged GPS point can refer and still be used for correlation. This defaults to 0, which means to disable this check. Only one of the two points need be within this range for correlation to take place.</p><p>If a clear view of sufficient GPS satellites is lost while recording a track, then there may be location gaps in the GPX file. If the accuracy of the recorded location is paramount and you would rather not correlate a position at all for a photo if the available GPS coordinates were recorded too long ago in the past or too far into the future (relative to when the photo was taken), then set this to a nonzero value.</p>
+<p>This option will also prevent recording heading and direction under the same circumstances (see <b>--max-heading</b> for a discussion of when this may be needed).</p> <p><b>-t</b>, <b>--ignore-tracksegs</b></p>
+<p>Interpolate between track segments, too. Generally, track segments show multiple sessions of GPS logging; between them is generally when the GPS was not logging. Since interpolation honours the <b>--max-dist</b> flag, even track segments with wide time gaps can safely be used if both flags are set. Without this flag, photos taken within the time gap between two <b>&lt;trkseg&gt;</b> tracks in the GPX file are not correlated.</p>
+<p><b>--heading</b></p>
+<p>Write an EXIF tag showing the direction of movement at the time of image capture. This is only possible if the direction is written in an appropriate tag within a <b>&lt;trkpt&gt;</b> entry in the GPX file. Supported tags are <b>course</b> (from GPX 1.0), <b>extensions/TrackPointExtension/course</b> (a Garmin® <b>TrackPointExtension</b>), and <b>extensions/compass</b> (written by OSMTracker).</p><p><b>gpscorrelate</b> treats each of these tags as holding the true direction of movement, but they aren't very well defined and might not hold exactly what's expected. For example, a phone might store the direction it's facing rather than the direction of movement, or the direction might be the magnetic heading instead of true heading. Or, a device might estimate the heading from GPS movement which will be inaccurate at slow speeds. Use your knowledge of the recording application to determine how much faith you can place in the resulting tags.</p>
+<p>If this is used with <b>--latlong</b> instead of with <b>--gps</b>, then a fixed heading of 0 is written (this is subject to change in the future).</p> <p><b>-B</b>, <b>--max-heading</b> <i>degrees</i></p>
+<p>Don't write the tags for <b>--heading</b> and <b>--direction</b> for images where the heading has changed by more than the specified number of degrees between the GPX points being used. This prevents writing a value that is likely to be inaccurate because the image was taken during a sharp turn. This is off by default.</p><p>This option won't prevent writing an incorrect heading or direction in the case where GPS points are sparser than the time it takes the recording vehicle to make a nearly 360° turn. For example, if the vehicle takes 8 seconds to turn completely around but GPS tags are written every 10 seconds, then the two points written at either end of the turn could have headings that are very close (within <b>--max-heading</b>) yet a picture taken in the middle of the turn, 4 seconds after the first tag, would have an interpolated heading that is around 180° off the correct value. Prevent this kind of bad value from being written by setting a <b>--max-dist</b> that is much less than the time it takes to turn around, such as 4 in this example.</p> <p><b>-b</b>, <b>--direction</b> <i>degrees</i></p>
+<p>write an EXIF tag showing the direction the camera was pointing when the image was taken. The degrees argument gives the offset between the direction of travel (the value that would be written if <b>--heading</b> were given) and the camera direction. For example, if the camera is mounted pointing out the right side window of a car then this would be specified as <b>--direction</b> <i>90</i>. If <b>--heading</b> is also given, then the two tags will always be this number of degrees apart. If accuracy is important, use the <b>--max-heading</b> and <b>--max-dist</b> options to limit writing these tags to times when there is a good fix on the position and not during a sharp turn. Since this option applies along the entire track, it's only generally useful when the camera is fixed in the vehicle during the trip.</p><p>This may be used with <b>--latlong</b> in which case the argument is used as the camera direction without alteration.</p> <p><b>-M</b>, <b>--no-mtime</b></p>
+<p>Do not change the last modification time of changed files.</p>
+<p><b>-f</b>, <b>--fix-datestamps</b></p>
+<p>Fix broken GPS datestamps written with <b>gpscorrelate</b> versions &lt; 1.5.2 by replacing them with the photo's time stamp. Prior to 1.5.2, two bugs wrote the wrong value for the GPSDateStamp and GPSTimeStamp tags. This option will check each supplied filename for the problem and correct it. Use with <b>--no-write</b> to prevent writing these changes (useful for checking for the issue). This option also implies <b>--no-mtime</b>. You will also need to use <b>--timeadd</b> to specify the difference between localtime and UTC time for the supplied photos.</p>
+<p><b>--degmins</b></p>
+<p>Write location as DD MM.MM (instead of the more accurate DD MM SS.SS) as was the default in <b>gpscorrelate</b> versions &lt; 1.5.3. There is no good reason to use this option unless some broken program expects this style.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Only show a summary of options.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Only print the <b>gpscorrelate</b> version number and copyright information.</p> <h2>EXAMPLES</h2>
+<p>Correlate all photos in a directory taken in western Europe in the summer (i.e., UTC-2):</p>
+<p><b>gpscorrelate -g Test.gpx -z 2 *.jpg</b></p>
+<p>Correlate all photos in a directory taken in Italy, switching to UTC-2 or UTC-1 depending on the daylight savings time in effect when the first picture in the list was taken:</p>
+<p><b>env TZ=Europe/Rome gpscorrelate -g Test.gpx *.jpg</b></p>
+<p>Correlate all photos in a directory from a track spread out over two different track files and taken in the computer's current time zone, interpolating between segments and between files while ignoring photos taken too far away from a recorded point, without changing the file time stamp of the files, while showing details of the process:</p>
+<p><b>gpscorrelate -g track1.gpx -g track2.gpx -m 120 -t -M -v *.jpg</b></p>
+<p>Correlate images taken from a dashcam, adding direction tags from the GPX file:</p>
+<p><b>gpscorrelate --heading --max-heading 90 --direction 0 -g Test.gpx *.jpg</b></p>
+<p>Correlate a set of photos taken with a camera aimed straight out of the right-hand passenger side window of a car (90° from straight ahead), using a GPX file containing direction tags, skipping direction tagging during fast turns and all tags when a GPS lock is lost for more than 6 seconds (to avoid writing inaccurate tags):</p>
+<p><b>gpscorrelate -g car_trip.gpx --heading --max-heading 45 --direction 90 --max-dist 6 --ignore-tracksegs *.jpg</b></p>
+<p>Correlate a photo taken from a camera with a fast clock (i.e., the clock was 77.5 seconds ahead of GPS time) and with incorrectly-specified time zone tags:</p>
+<p><b>gpscorrelate -g Test.gpx -O -77.5 --no-photo-tz photo.jpg</b></p>
+<p>Show existing GPS tags in a photo:</p>
+<p><b>gpscorrelate --show photo.jpg</b></p>
+<p>Show existing GPS tags in a photo and output in CSV format:</p>
+<p><b>gpscorrelate --show --machine photo.jpg</b></p>
+<p>Create a GPX track from a set of images taken in the UK in winter that are already GPS tagged (e.g., as might come from a cell phone camera), which can be used to correlate other photos taken on another nearby camera:</p>
+<p><b>gpscorrelate --show-gpx -z 0 IMG*.JPG</b></p>
+<p>Remove GPS tags from photos:</p>
+<p><b>gpscorrelate --remove *.jpg</b></p>
+<p>Add a GPS location tag to a photo taken to the southeast at Ulmer Münster:</p>
+<p><b>gpscorrelate -l 48.398620,9.991417,522 --direction 135 -z 2 ulm.jpg</b></p> <h2>EXIT STATUS</h2>
+<p><b>gpscorrelate</b> returns <b>0</b> in case of success, <b>1</b> in case of major error (such as a read or write error) and <b>2</b> in case of minor error (such as the given GPS track not covering the time of an image).</p> <h2>SEE ALSO</h2>
+<p><b>gpsd</b>(1), <b>gpsbabel</b>(1), <b><a href="/docs/linux/man/1-gpxlogger/">gpxlogger</a></b>(1), <b><a href="/docs/linux/man/1-cgpxlogger/">cgpxlogger</a></b>(1).</p>
+<p>The documentation of gpscorrelate in HTML format is available on the filesystem at /usr/share/doc/gpscorrelate.</p> <h2>LICENSE</h2>
+<p>This manual page was initially written by Stefano Zacchiroli &lt;zack@debian.org&gt; for the Debian(TM) system. It was extended by Till Maas &lt;opensource@till.name&gt; and Dan Fandrich &lt;dan@coneharvesters.com&gt;. Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 or any later version published by the Free Software Foundation.</p> <h2>AUTHOR</h2>
+<p><b>Stefano Zacchiroli</b></p>
+<p>Author.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2006-2025 Stefano Zacchiroli &lt;zack@debian.org&gt;, Till Maas, Dan Fandrich</p>

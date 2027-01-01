@@ -8,19 +8,15 @@ url: "/docs/linux/man/1-gsl-histogram/"
 description: "gsl-histogram – compute histogram of data on stdin"
 ---
 
-<p> gsl-histogram &#8211; compute histogram of data on stdin</p>
-<h2>SYNOPSYS</h2>
-<p> <code>gsl-histogram xmin xmax [n]</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>gsl-histogram </code> is a demonstration program for the GNU Scientific Library. It takes three arguments, specifying the upper and lower bounds of the histogram and the number of bins. It then reads numbers from `stdin&#8217;, one line at a time, and adds them to the histogram. When there is no more data to read it prints out the accumulated histogram using gsl_histogram_fprintf. If n is unspecified then bins of integer width are used.</p>
-<h2>EXAMPLE</h2>
-<p> Here is an example. We generate 10000 random samples from a Cauchy distribution with a width of 30 and histogram them over the range -100 to 100, using 200 bins.<br/>
-&nbsp;<br/>
-&nbsp;&nbsp;gsl-randist 0 10000 cauchy 30 | gsl-histogram -100 100 200&nbsp;&gt;&nbsp;histogram.dat<br/>
-&nbsp; A plot of the resulting histogram will show the familiar shape of the Cauchy distribution with fluctuations caused by the finite sample size. </p>
-<p>&nbsp;&nbsp;awk&nbsp;&#8216;{print&nbsp;$1,&nbsp;$3&nbsp;;&nbsp;print&nbsp;$2,&nbsp;$3}&#8217;&nbsp;histogram.dat | graph -T X </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-gsl/">gsl</a>(3)</code>, <code><a href="/docs/linux/man/1-gsl-randist/">gsl-randist</a>(1)</code>. </p>
-<h2>AUTHOR</h2>
-<p> <code>gsl-histogram </code> was written by Brian Gough. Copyright 1996-2000; for copying conditions see the GNU General Public Licence. </p>
-<p> This manual page was added by the Dirk Eddelbuettel &lt;edd [at] debian.org&gt;, the Debian GNU/Linux maintainer for <code>GSL</code>. </p>
+<p>gsl-histogram – compute histogram of data on stdin</p> <h2>SYNOPSYS</h2>
+<p><b>gsl-histogram xmin xmax [n]</b></p> <h2>DESCRIPTION</h2>
+<p><b>gsl-histogram</b> is a demonstration program for the GNU Scientific Library. It takes three arguments, specifying the upper and lower bounds of the histogram and the number of bins. It then reads numbers from `stdin', one line at a time, and adds them to the histogram. When there is no more data to read it prints out the accumulated histogram using gsl_histogram_fprintf. If n is unspecified then bins of integer width are used.</p> <h2>EXAMPLE</h2>
+<p>Here is an example. We generate 10000 random samples from a Cauchy distribution with a width of 30 and histogram them over the range -100 to 100, using 200 bins.</p>
+<p> <br/> gsl-randist 0 10000 cauchy 30 | gsl-histogram -100 100 200 &gt; histogram.dat</p>
+<p>A plot of the resulting histogram will show the familiar shape of the Cauchy distribution with fluctuations caused by the finite sample size.</p>
+<p> <br/> awk '{print $1, $3 ; print $2, $3}' histogram.dat | graph -T X</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-gsl/">gsl</a>(3)</b>, <b><a href="/docs/linux/man/1-gsl-randist/">gsl-randist</a>(1)</b>.</p>
+ <h2>AUTHOR</h2>
+<p><b>gsl-histogram</b> was written by Brian Gough. Copyright 1996-2000; for copying conditions see the GNU General Public Licence.</p>
+<p>This manual page was added by the Dirk Eddelbuettel &lt;edd@debian.org&gt;, the Debian GNU/Linux maintainer for <b>GSL</b>.</p>

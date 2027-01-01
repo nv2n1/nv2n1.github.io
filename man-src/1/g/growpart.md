@@ -8,48 +8,35 @@ url: "/docs/linux/man/1-growpart/"
 description: "growpart – extend a partition in a partition table to fill available space"
 ---
 
-<p> growpart &#8211; extend a partition in a partition table to fill available space </p>
-<h2>SYNOPSIS</h2>
-<p> <code>growpart [OPTIONS] DISK PARTITION-NUMBER</code> </p>
-<p> growpart partition<br/>
-rewrite partition table so that partition takes up all the space it can<br/>
-options:<br/>
-&nbsp;-h | --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print Usage an exit<br/>
-&nbsp;&nbsp;&nbsp;&#8211;fudge F&nbsp;&nbsp;&nbsp;if part could be resized, but change would be<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;less than&nbsp;&#8216;F&#8217;, do not resize&nbsp;(default: 20480)<br/>
-&nbsp;-N | --dry-run&nbsp;&nbsp;&nbsp;only report what would be done, show new&nbsp;&#8216;sfdisk -d&#8217;<br/>
-&nbsp;-v | --verbose&nbsp;&nbsp;&nbsp;increase verbosity&nbsp;/&nbsp;debug </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h | --help</code></dt>
-<dd> Show usage and exit</dd>
-<dt><code>-N | --dry-run</code></dt>
-<dd> Only report what would be done</dd>
-<dt><code>--fudge COUNT</code></dt>
-<dd> Only modify partition table if the given partition would grow more than COUNT sectors (512 bytes). The default value is 20480 indicating that no change will be made unless more than 10M of space would be gained.</dd>
-<dt><code>-v | --verbose</code></dt>
-<dd> Give more information to stderr. </dd>
-</dl>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt><code>DISK</code></dt>
-<dd> The device or disk image to operate on</dd>
-<dt><code>PARTITION-NUMBER</code></dt>
-<dd> The number of the partition to resize (counting from 1) </dd>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> Rewrite a the partition table in a disk or disk image so that the given partition takes up as much space as it can. After running, the partition will end at the end of the disk, or at the beginning of the next partition. </p>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>Extend partition 1 in /dev/sda to fill empty space until end of disk or next partitiong</dt>
-<dd>
-growpart&nbsp;/dev/sda 1</dd>
-<dt>Extend partition 2 in disk image my.image.</dt>
-<dd>
-growpart my.image 2 </dd>
-</dl>
-<h2>EXIT STATUS</h2>
-<p> The exit status is 0 if the partition was sucessfully grown or if --dry-run was specified and it could be grown. The exit status is 1 if the partition could not be grown due to lack of available space. The exit status is 2 if an error occured. </p>
-<h2>AUTHOR</h2>
-<p> This manpage was written by Scott Moser &lt;smoser [at] canonical.com&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation. </p>
-<p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL. </p>
+<p>growpart – extend a partition in a partition table to fill available space</p>
+ <h2>SYNOPSIS</h2>
+<p>growpart [OPTIONS] DISK PARTITION-NUMBER</p><p>growpart partition rewrite partition table so that partition takes up all the space it can options: -h | --help print Usage an exit --fudge F if part could be resized, but change would be less than 'F', do not resize (default: 20480) -N | --dry-run only report what would be done, show new 'sfdisk -d' -v | --verbose increase verbosity / debug</p><h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h | --help</b></dt> 
+<dd>Show usage and exit</dd> 
+<dt><b>-N | --dry-run</b></dt> 
+<dd>Only report what would be done</dd> 
+<dt><b>--fudge COUNT</b></dt> 
+<dd>Only modify partition table if the given partition would grow more than COUNT sectors (512 bytes). The default value is 20480 indicating that no change will be made unless more than 10M of space would be gained.</dd> 
+<dt><b>-v | --verbose</b></dt> 
+<dd>Give more information to stderr.  </dd>
+</dl> <h2>ARGUMENTS</h2>
+<dl> 
+<dt><b>DISK</b></dt> 
+<dd>The device or disk image to operate on</dd> 
+<dt><b>PARTITION-NUMBER</b></dt> 
+<dd>The number of the partition to resize (counting from 1)  </dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>Rewrite a partition table in a disk or disk image so that the given partition takes up as much space as it can. After running, the partition will end at the end of the disk, or at the beginning of the next partition.</p>
+ <h2>EXAMPLES</h2>
+<dl> 
+<dt>Extend partition 1 in /dev/sda to fill empty space until end of disk or next partition</dt> 
+<dd>growpart /dev/sda 1</dd> 
+<dt>Extend partition 2 in disk image my.image.</dt> 
+<dd>growpart my.image 2  </dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>The exit status is 0 if the partition was successfully grown or if --dry-run was specified and it could be grown. The exit status is 1 if the partition could not be grown due to lack of available space. The exit status is 2 if an error occurred.</p>
+
+ <h2>AUTHOR</h2>
+<p>This manpage was written by Scott Moser &lt;smoser@canonical.com&gt; for Ubuntu systems (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation.</p>
+<p>On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>

@@ -4798,13 +4798,13 @@
 {"id": 295826, "section": "1", "name": "gpm-root", "url": "/docs/linux/man/1-gpm-root/", "title": "gpm-root(1)", "description": "gpm-root – a default handler for gpm, used to draw menus on the root window"}
 {"id": 295827, "section": "1", "name": "gpmetis", "url": "/docs/linux/man/1-gpmetis/", "title": "gpmetis(1)", "description": "gpmetis – manual page for gpmetis 5.1.0"}
 {"id": 295828, "section": "1", "name": "gpodder-backup", "url": "/docs/linux/man/1-gpodder-backup/", "title": "gpodder-backup(1)", "description": "gpodder-backup – Backup and restore utility for gPodder user data"}
-{"id": 295829, "section": "1", "name": "gpodder", "url": "/docs/linux/man/1-gpodder/", "title": "gpodder(1)", "description": "gpodder – A Media aggregator and Podcast catcher"}
+{"id": 295829, "section": "1", "name": "gpodder", "url": "/docs/linux/man/1-gpodder/", "title": "gpodder(1)", "description": "gpodder – Media aggregator and podcast client"}
 {"id": 295830, "section": "1", "name": "gpointing-device-settings", "url": "/docs/linux/man/1-gpointing-device-settings/", "title": "gpointing-device-settings(1)", "description": "gpointing-device-settings – program to configure pointing devices"}
 {"id": 295831, "section": "1", "name": "gpre", "url": "/docs/linux/man/1-gpre/", "title": "gpre(1)", "description": "gpre – Firebird source pre-processor"}
 {"id": 295832, "section": "1", "name": "gpredict", "url": "/docs/linux/man/1-gpredict/", "title": "gpredict(1)", "description": "gpredict – real-time satellite tracking and orbit prediction program"}
 {"id": 295833, "section": "1", "name": "gprocessor", "url": "/docs/linux/man/1-gprocessor/", "title": "gprocessor(1)", "description": ""}
 {"id": 295834, "section": "1", "name": "gprof", "url": "/docs/linux/man/1-gprof/", "title": "gprof(1)", "description": "gprof – display call graph profile data"}
-{"id": 295835, "section": "1", "name": "gps", "url": "/docs/linux/man/1-gps/", "title": "gps(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"}
+{"id": 295835, "section": "1", "name": "gps", "url": "/docs/linux/man/1-gps/", "title": "gps(1)", "description": "gps – Overview of gpsd clients and helpers"}
 {"id": 295836, "section": "1", "name": "gps2udp", "url": "/docs/linux/man/1-gps2udp/", "title": "gps2udp(1)", "description": "gps2udp – feed the take from gpsd to one or more aggregation sites"}
 {"id": 295837, "section": "1", "name": "gpscat", "url": "/docs/linux/man/1-gpscat/", "title": "gpscat(1)", "description": "gpscat – dump the output from a GPS"}
 {"id": 295838, "section": "1", "name": "gpscorrelate", "url": "/docs/linux/man/1-gpscorrelate/", "title": "gpscorrelate(1)", "description": "gpscorrelate – correlates digital images with GPS data filling EXIF fields"}
@@ -4812,7 +4812,7 @@
 {"id": 295840, "section": "1", "name": "gpsd_nmea", "url": "/docs/linux/man/1-gpsd_nmea/", "title": "gpsd_nmea(1)", "description": "gpsd_nmea.sh – switches your gpsd to NMEA mode"}
 {"id": 295841, "section": "1", "name": "gpsdecode", "url": "/docs/linux/man/1-gpsdecode/", "title": "gpsdecode(1)", "description": "gpsdecode – decode GPS, RTCM or AIS streams into a readable format"}
 {"id": 295842, "section": "1", "name": "gpsdrive", "url": "/docs/linux/man/1-gpsdrive/", "title": "gpsdrive(1)", "description": "gpsdrive – displays GPS position on a map"}
-{"id": 295843, "section": "1", "name": "gpsfake", "url": "/docs/linux/man/1-gpsfake/", "title": "gpsfake(1)", "description": "gpsfake – test harness for gpsd, simulating a GPS"}
+{"id": 295843, "section": "1", "name": "gpsfake", "url": "/docs/linux/man/1-gpsfake/", "title": "gpsfake(1)", "description": "gpsfake – test harness for gpsd, simulating a GNSS receiver"}
 {"id": 295844, "section": "1", "name": "gpsflash", "url": "/docs/linux/man/1-gpsflash/", "title": "gpsflash(1)", "description": "gpsflash – 2-stage firmware loader for GPS chipsets"}
 {"id": 295845, "section": "1", "name": "gpsman", "url": "/docs/linux/man/1-gpsman/", "title": "gpsman(1)", "description": "gpsman – a (graphical) manager of GPS data"}
 {"id": 295846, "section": "1", "name": "gpsmon", "url": "/docs/linux/man/1-gpsmon/", "title": "gpsmon(1)", "description": "gpsmon – real-time GPS packet monitor and control utility"}
@@ -4822,7 +4822,7 @@
 {"id": 295850, "section": "1", "name": "gputils", "url": "/docs/linux/man/1-gputils/", "title": "gputils(1)", "description": "gputils – GNU PIC utilities"}
 {"id": 295851, "section": "1", "name": "gpvc", "url": "/docs/linux/man/1-gpvc/", "title": "gpvc(1)", "description": "gpvc – GNU PIC COD file viewer"}
 {"id": 295852, "section": "1", "name": "gpvo", "url": "/docs/linux/man/1-gpvo/", "title": "gpvo(1)", "description": "gpvo – GNU PIC object file viewer"}
-{"id": 295853, "section": "1", "name": "gpxlogger", "url": "/docs/linux/man/1-gpxlogger/", "title": "gpxlogger(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, cgpxlogger – test clients for gpsd"}
+{"id": 295853, "section": "1", "name": "gpxlogger", "url": "/docs/linux/man/1-gpxlogger/", "title": "gpxlogger(1)", "description": "gpxlogger – Tool to connect to gpsd and generate a GPX file"}
 {"id": 295854, "section": "1", "name": "gqview", "url": "/docs/linux/man/1-gqview/", "title": "gqview(1)", "description": "GQview – GTK based multiformat image viewer"}
 {"id": 295855, "section": "1", "name": "grab_vcsa", "url": "/docs/linux/man/1-grab_vcsa/", "title": "grab_vcsa(1)", "description": "grab_vcsa – Linux console vcsa grabber"}
 {"id": 295856, "section": "1", "name": "grace", "url": "/docs/linux/man/1-grace/", "title": "grace(1)", "description": "grace – command line interface xmgrace - full-featured GUI mode gracebat - batch mode - print and exit"}
@@ -5001,7 +5001,7 @@
 {"id": 296034, "section": "1", "name": "gshhs", "url": "/docs/linux/man/1-gshhs/", "title": "gshhs(1)", "description": "gshhs – Extract ASCII listings from binary GSHHS or WDBII data files"}
 {"id": 296035, "section": "1", "name": "gshhs_dp", "url": "/docs/linux/man/1-gshhs_dp/", "title": "gshhs_dp(1)", "description": "gshhs_dp – Line reduction using the Douglas-Peucker algorithm"}
 {"id": 296036, "section": "1", "name": "gshhstograss", "url": "/docs/linux/man/1-gshhstograss/", "title": "gshhstograss(1)", "description": "gshhs2grass – Extracting GSHHS and WDBII data in GRASS-compatible ASCII format"}
-{"id": 296037, "section": "1", "name": "gsi", "url": "/docs/linux/man/1-gsi/", "title": "gsi(1)", "description": "gsi – Gambit-C Scheme Interpreter and Compiler"}
+{"id": 296037, "section": "1", "name": "gsi", "url": "/docs/linux/man/1-gsi/", "title": "gsi(1)", "description": "gsi – Gambit Scheme Interpreter and Compiler"}
 {"id": 296038, "section": "1", "name": "gsiscp", "url": "/docs/linux/man/1-gsiscp/", "title": "gsiscp(1)", "description": "scp – secure copy (remote file copy program)"}
 {"id": 296039, "section": "1", "name": "gsisftp", "url": "/docs/linux/man/1-gsisftp/", "title": "gsisftp(1)", "description": "sftp – secure file transfer program"}
 {"id": 296040, "section": "1", "name": "gsislogin", "url": "/docs/linux/man/1-gsislogin/", "title": "gsislogin(1)", "description": "ssh – OpenSSH SSH client (remote login program)"}
@@ -5012,7 +5012,7 @@
 {"id": 296045, "section": "1", "name": "gsl-randist", "url": "/docs/linux/man/1-gsl-randist/", "title": "gsl-randist(1)", "description": "gsl-randist – generate random samples from various distributions"}
 {"id": 296046, "section": "1", "name": "gslj", "url": "/docs/linux/man/1-gslj/", "title": "gslj(1)", "description": "gslp – Format and print text using ghostscript gsbj – Format and print text for BubbleJet printer using ghostscript gsdj – Format and print text for DeskJet printer using ghostscript gsdj500 – Form..."}
 {"id": 296047, "section": "1", "name": "gslp", "url": "/docs/linux/man/1-gslp/", "title": "gslp(1)", "description": "gslp – Format and print text using ghostscript gsbj – Format and print text for BubbleJet printer using ghostscript gsdj – Format and print text for DeskJet printer using ghostscript gsdj500 – Form..."}
-{"id": 296048, "section": "1", "name": "gsmartcontrol", "url": "/docs/linux/man/1-gsmartcontrol/", "title": "gsmartcontrol(1)", "description": "GSmartControl – Hard disk drive health inspection tool"}
+{"id": 296048, "section": "1", "name": "gsmartcontrol", "url": "/docs/linux/man/1-gsmartcontrol/", "title": "gsmartcontrol(1)", "description": "GSmartControl – Hard disk drive and SSD health inspection tool"}
 {"id": 296049, "section": "1", "name": "gsnd", "url": "/docs/linux/man/1-gsnd/", "title": "gsnd(1)", "description": "gsnd – Run ghostscript (PostScript and PDF engine) without display"}
 {"id": 296050, "section": "1", "name": "gspath", "url": "/docs/linux/man/1-gspath/", "title": "gspath(1)", "description": "gspath – Utility to display standard directory/path information"}
 {"id": 296051, "section": "1", "name": "gspectrum", "url": "/docs/linux/man/1-gspectrum/", "title": "gspectrum(1)", "description": "gspectrum – a small spectrum viewer application"}
@@ -5065,7 +5065,7 @@
 {"id": 296105, "section": "1", "name": "gtester-report", "url": "/docs/linux/man/1-gtester-report/", "title": "gtester-report(1)", "description": "gtester-report – test report formatting utility"}
 {"id": 296106, "section": "1", "name": "gtester", "url": "/docs/linux/man/1-gtester/", "title": "gtester(1)", "description": "gtester – test running utility"}
 {"id": 296107, "section": "1", "name": "gtf", "url": "/docs/linux/man/1-gtf/", "title": "gtf(1)", "description": "gtf – calculate VESA GTF mode lines"}
-{"id": 296108, "section": "1", "name": "gtg", "url": "/docs/linux/man/1-gtg/", "title": "gtg(1)", "description": "gtg – Getting Things Gnome!, an organizer for the GNOME desktop"}
+{"id": 296108, "section": "1", "name": "gtg", "url": "/docs/linux/man/1-gtg/", "title": "gtg(1)", "description": "gtg – Getting Things GNOME!, a personal tasks and ToDo list organizer for the GNOME desktop environment"}
 {"id": 296109, "section": "1", "name": "gtg_new_task", "url": "/docs/linux/man/1-gtg_new_task/", "title": "gtg_new_task(1)", "description": "gtg_new_task – Adds a task to the Getting Things GNOME! organizer"}
 {"id": 296110, "section": "1", "name": "gthumb", "url": "/docs/linux/man/1-gthumb/", "title": "gthumb(1)", "description": "gThumb – an image viewer and browser for GNOME"}
 {"id": 296111, "section": "1", "name": "gtk-builder-convert", "url": "/docs/linux/man/1-gtk-builder-convert/", "title": "gtk-builder-convert(1)", "description": "gtk-builder-convert – Glade file conversion utility"}
