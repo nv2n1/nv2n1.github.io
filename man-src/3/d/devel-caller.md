@@ -19,7 +19,8 @@ description: "Devel::Caller – meatier versions of \"caller\""
 <dd>&quot;caller_cv&quot; gives you the coderef of the subroutine being invoked at the call frame indicated by the value of $level</dd> 
 <dt>caller_args($level)</dt> 
 <dd>Returns the arguments passed into the caller at level $level</dd> 
-<dt>caller_vars( $level, $names ) =item called_with($level, $names)</dt> 
+<dt>caller_vars( $level, $names )</dt>
+<dt>called_with($level, $names)</dt> 
 <dd>&quot;called_with&quot; returns a list of references to the original arguments to the subroutine at $level. if $names is true, the names of the variables will be returned instead <p>constants are returned as &quot;undef&quot; in both cases</p> </dd> 
 <dt>called_as_method($level)</dt> 
 <dd>&quot;called_as_method&quot; returns true if the subroutine at $level was called as a method.</dd>
