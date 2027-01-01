@@ -5,93 +5,97 @@ name: "uuid"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-uuid/"
-description: "uuid – Universally Unique Identifier Command-Line Tool"
+description: "uuid – generate, convert, and decode Universally Unique IDentifiers"
 ---
 
-<p> uuid &#8211; Universally Unique Identifier Command-Line Tool </p>
-<h2>VERSION</h2>
-<p> OSSP uuid 1.6.2 (04-Jul-2008)</p>
-<h2>SYNOPSIS</h2>
-<p> <code>uuid</code> [<code>-v</code> <i>version</i>] [<code>-m</code>] [<code>-n</code> <i>count</i>] [<code>-1</code>] [<code>-F</code> <i>format</i>] [<code>-o</code> <i>filename</i>] [<i>namespace</i> <i>name</i>] </p>
-<p> <code>uuid</code> <code>-d</code> [<code>-r</code>] [<code>-o</code> <i>filename</i>] <i>uuid</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>OSSP</code><code> uuid</code> is a ISO-C:1999 application programming interface (API) and corresponding command line interface (CLI) for the generation of DCE 1.1, ISO/IEC 11578:1996 and IETF RFC-4122 compliant <i>Universally Unique Identifier</i> (UUID). It supports DCE 1.1 variant UUIDs of version 1 (time and node based), version 3 (name based, MD5), version 4 (random number based) and version 5 (name based, SHA-1). Additional API bindings are provided for the languages ISO-C++:1998, Perl:5 and PHP:4/5. Optional backward compatibility exists for the ISO-C DCE-1.1 and Perl Data::UUID APIs. </p>
-<p> UUIDs are 128 bit numbers which are intended to have a high likelihood of uniqueness over space and time and are computationally difficult to guess. They are globally unique identifiers which can be locally generated without contacting a global registration authority. UUIDs are intended as unique identifiers for both mass tagging objects with an extremely short lifetime and to reliably identifying very persistent objects across a network. </p>
-<p> This is the command line interface (CLI) of <code>OSSP</code><code> uuid</code>. For a detailed description of UUIDs see the documentation of the application programming interface (API) in <i><a href="/docs/linux/man/3-uuid/">uuid</a></i>(3).</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-v</code> <i>version</i></dt>
-<dd> Sets the version of the generated DCE 1.1 variant UUID. Supported are <i>version</i> &quot;<tt>1</tt>&#8220;, &#8221;<tt>3</tt>&#8220;, &#8221;<tt>4</tt>&#8220; and &#8221;<tt>5</tt>&#8220;. The default is &#8221;<tt>1</tt>&quot;. </dd>
-<p> For version 3 and version 5 UUIDs the additional command line arguments <i>namespace</i> and <i>name</i> have to be given. The <i>namespace</i> is either a UUID in string representation or an identifier for internally pre-defined namespace UUIDs (currently known are &quot;<tt> ns:DNS<br/>
- </tt>&#8220;, &#8221;<tt> ns:URL<br/>
- </tt>&#8220;, &#8221;<tt> ns:OID<br/>
- </tt>&#8220;, and &#8221;<tt> ns:X500<br/>
- </tt>&quot;). The <i>name</i> is a string of arbitrary length.</p>
-<dt><code>-m</code></dt>
-<dd> Forces the use of a random multi-cast MAC address when generating version 1 UUIDs. By default the real physical MAC address of the system is used.</dd>
-<dt><code>-n</code> <i>count</i></dt>
-<dd> Generate <i>count</i> UUIDs instead of just a single one (the default).</dd>
-<dt><code>-1</code></dt>
-<dd> If option <code>-n</code> is used with a <i>count</i> greater than <tt>1</tt>, then this option can enforce the reset the UUID context for each generated UUID. This makes no difference for <i>version</i> <tt>3</tt>, <tt>4</tt> and <tt>5</tt> UUIDs. But version <tt>1</tt> UUIDs are based on the previously generated UUID which is remembered in the UUID context of the API. Option <code>-1</code> deletes the remembered UUID on each iteration.</dd>
-<dt><code>-F</code> <i>format</i></dt>
-<dd> Representation format for importing or exporting an UUID. The following (case insensitive) format identifiers are currently recognized:</dd>
-<dl>
-<dl>
-<dt> BIN<br/>
- (binary representation)</dt>
-<dd> This is the raw 128 bit network byte order binary representation of a UUID. Example is the octet stream <tt> 0xF8 0x1D 0x4F 0xAE 0x7D 0xEC 0x11 0xD0 0xA7 0x65 0x00 0xA0 0xC9 0x1E 0x6B 0xF6<br/>
- </tt>.</dd>
-<dt> STR<br/>
- (string representation)</dt>
-<dd> This is the 36 character hexadecimal ASCII string representation of a UUID. Example is the string &quot;<tt> f81d4fae-7dec-11d0-a765-00a0c91e6bf6<br/>
- </tt>&quot;.</dd>
-<dt> SIV<br/>
- (single integer value representation)</dt>
-<dd> This is the maximum 39 character long single integer value representation of a UUID. Example is the string &quot;<tt>329800735698586629295641978511506172918</tt>&quot;.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-o</code> <i>filename</i></dt>
-<dd> Write output to <i>filename</i> instead of to <i>stdout</i>.</dd>
-<dt><code>-d</code></dt>
-<dd> Decode a given UUID (given as a command line argument or if the command line argument is &quot;<tt> -<br/>
- </tt>&quot; the UUID is read from <i>stdin</i>) and dump textual information about the UUID.</dd></dl>
-<h2>EXAMPLES</h2>
-<pre>
- # generate DCE 1.1 v1 UUID (time and node based)
- $ uuid -v1
- 01c47915-4777-11d8-bc70-0090272ff725
- # decode and dump DCE 1.1 v1 UUID (time and node based)
- $ uuid -d 01c47915-4777-11d8-bc70-0090272ff725
- encode: STR:     01c47915-4777-11d8-bc70-0090272ff725
-         SIV:     2349374037528578887923094374772111141
- decode: variant: DCE 1.1, ISO/IEC 11578:1996
-         version: 1 (time and node based)
-         content: time:  2004-01-15 16:22:26.376322.1 UTC
-                  clock: 15472 (usually random)
-                  node:  00:90:27:2f:f7:25 (global unicast)
- # generate DCE 1.1 v3 UUID (name based)
- $ uuid -v3 ns:URL <a rel="nofollow" href="http://www.ossp.org/">http://www.ossp.org/</a>
- 02d9e6d5-9467-382e-8f9b-9300a64ac3cd
- # decode and dump DCE 1.1 v3 UUID (name based)
- $ uuid -d 02d9e6d5-9467-382e-8f9b-9300a64ac3cd
- encode: STR:     02d9e6d5-9467-382e-8f9b-9300a64ac3cd
-         SIV:     3789866285607910888100818383505376205
- decode: variant: DCE 1.1, ISO/IEC 11578:1996
-         version: 3 (name based, MD5)
-         content: 02:D9:E6:D5:94:67:08:2E:0F:9B:93:00:A6:4A:C3:CD
-                  (not decipherable: MD5 message digest only)
- # generate DCE 1.1 v4 UUID 4 (random data based)
- $ uuid -v4
- eb424026-6f54-4ef8-a4d0-bb658a1fc6cf
- # decode and dump DCE 1.1 v4 UUID 4 (random data based)
- $ uuid -d eb424026-6f54-4ef8-a4d0-bb658a1fc6cf
- encode: STR:     eb424026-6f54-4ef8-a4d0-bb658a1fc6cf
-         SIV:     312712571721458096795100956955942831823
- decode: variant: DCE 1.1, ISO/IEC 11578:1996
-         version: 4 (random data based)
-         content: EB:42:40:26:6F:54:0E:F8:24:D0:BB:65:8A:1F:C6:CF
-                  (no semantics: random data only)
-</pre>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/3-uuid/">uuid</a></i>(3), <i>OSSP::uuid</i>(3). </p>
+<p><code>uuid</code> – generate, convert, and decode Universally Unique IDentifiers</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>uuid</code></td> <td>[<code>-n</code> <var>count</var>] [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] [<code>-v</code> <code>1</code>] [<code>-m1</code>]</td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td>[<code>-n</code> <var>count</var>] [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] <code>-v</code> <code>3</code> <var>uuid</var>|<code>nil</code>|<code>max</code>|<code>ns:</code>{<code>DNS</code>|<code>URL</code>|<code>OID</code>|<code>X500</code>} <var>data</var></td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td>[<code>-n</code> <var>count</var>] [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] <code>-v</code> <code>4</code></td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td>[<code>-n</code> <var>count</var>] [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] <code>-v</code> <code>5</code> <var>uuid</var>|<code>nil</code>|<code>max</code>|<code>ns:</code>{<code>DNS</code>|<code>URL</code>|<code>OID</code>|<code>X500</code>} <var>data</var></td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td>[<code>-n</code> <var>count</var>] [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] <code>-v</code> <code>6</code></td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td>[<code>-n</code> <var>count</var>] [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] <code>-v</code> <code>7</code></td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td><code>-d</code> [<code>-o</code> <var>outfile</var>] [<code></code><code>-F</code> <code>STR</code>|<code>SIV</code>] <var>uuid</var></td> </tr>
+</table><table> <tr> <td><code>uuid</code></td> <td><code>-d</code> [<code>-o</code> <var>outfile</var>] [<code>-r</code>|<code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code>] <b>-</b></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>By default, generates a UUID (Universally Unique Identifier), of a version specified by <code>-v</code> (default <b>1</b>) in the canonical <code>STR</code>ing format. <br/> With <code>-d</code>, decodes <var>uuid</var> (or reads it in from the standard input stream if &quot;<b>-</b>&quot;), yielding something akin to</p> <pre>encode: STR:     92a3d3de-6bbf-11ef-9f5b-774ebb537938
+        SIV:     194917928982963228599463962120788605240
+decode: variant: DCE 1.1, ISO/IEC 11578:1996
+        version: 1 (time and node based)
+        content: time:  2024-09-05 19:46:41.491043.0 UTC
+                 clock: 8027 (usually random)
+                 node:  77:4e:bb:53:79:38 (local multicast)</pre><p>or</p><pre>encode: STR:     7e017d98-cecc-41f6-8030-552d23cd38e6
+        SIV:     167490467173639937831846401373276813542
+decode: variant: DCE 1.1, ISO/IEC 11578:1996
+        version: 4 (random data based)
+        content: 7E:01:7D:98:CE:CC:01:F6:00:30:55:2D:23:CD:38:E6
+                 (no semantics: random data only)</pre> <p>A UUID is a 128-bit (16-byte) number whose format (method of generation) makes it very likely that it will be unique, both spatially and temporally. This makes them well-suited for identifying anything from ephemera like database queries to databases themselves.</p>
+<p>The three principal <code>-F</code>ormats are:</p> <dl> 
+<dt><code>STR</code>ing</dt> 
+<dd><code>01234567-890a-bcde-f012-3456789abcde</code> (hexadecimal string broken up by dashes)</dd> 
+<dt><code>SIV</code> (Single Integer Value)</dt> 
+<dd>128-bit decimal integer</dd> 
+<dt><code>BIN</code>ary or &quot;raw&quot;</dt> 
+<dd>the 16 bytes of the UUID in big endian order (most significant first)</dd>
+</dl> <p>UUIDs come in a few <code>-v</code>ersions:</p> <dl> 
+<dt><b>1</b></dt> 
+<dd>based on the current time (to the precision of 100ns), and the host's MAC address (this implementation uses the MAC address of the first NIC it finds, unless <code>-m</code>, in which case random data is substituted for the MAC)</dd> 
+<dt><b>6</b></dt> 
+<dd>very similar, but the most significant (slowest-changing) parts of the timestamp are stored first, which improves locality in some database applications  </dd> 
+<dt><b>7</b></dt> 
+<dd>contains the current <i>UNIX</i> time — versions <b>1</b> and <b>6</b> encode a UUID time which is off by like 400 years — (to the precision of 1ms), then 10 bytes of random data. <br/> <i>This version should be preferred to 1 and 6.</i>  </dd> 
+<dt><b>3</b></dt> 
+<dd>hashes the &quot;namespace&quot; (first argument, either a <code>STR</code>ing-format UUID or a well-known name (see below)) and the &quot;name&quot; (second argument, arbitrary data) with the <a href="/docs/linux/man/3-md5/">MD5</a>(3) digest, and uses that directly (a few branding bytes are replaced to identify the format)</dd> 
+<dt><b>5</b></dt> 
+<dd>the same as version <b>3</b>, but uses the first 16 bytes of the <a href="/docs/linux/man/3-sha1/">SHA1</a>(3) digest  </dd> 
+<dt><b>4</b></dt> 
+<dd>just random data</dd>
+</dl> <p>The namespaces understood when generating version 3 and 5 UUIDs are:</p> <dl> 
+<dt><var>uuid</var></dt> 
+<dd>(any valid <code>STR</code>ingified UUID)</dd> 
+<dt><code>nil</code></dt> 
+<dd><code>00000000-0000-0000-0000-000000000000</code> — the special all-zero UUID</dd> 
+<dt><code>max</code></dt> 
+<dd><code>ffffffff-ffff-ffff-ffff-ffffffffffff</code> — the special all-bits-set/sorts-after-everything sentinel UUID</dd> 
+<dt><code>ns:DNS</code></dt> 
+<dd><code>6ba7b810-9dad-11d1-80b4-00c04fd430c8</code> — for fully-qualified domain names</dd> 
+<dt><code>ns:URL</code></dt> 
+<dd><code>6ba7b811-9dad-11d1-80b4-00c04fd430c8</code> — for URLs</dd> 
+<dt><code>ns:OID</code></dt> 
+<dd><code>6ba7b812-9dad-11d1-80b4-00c04fd430c8</code> — for ISO OIDs</dd> 
+<dt><code>ns:X500</code></dt> 
+<dd><code>6ba7b814-9dad-11d1-80b4-00c04fd430c8</code> — for X.500 Distinguished Names</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><code>-n</code> <var>count</var></dt> 
+<dd>Generate <var>count</var> UUIDs. Defaults to <b>1</b>.</dd> 
+<dt><code>-o</code> <var>outfile</var></dt> 
+<dd>Write to <var>outfile</var>.</dd> 
+<dt><code>-F</code> <code>BIN</code>|<code>STR</code>|<code>SIV</code></dt> 
+<dd>Produce output in the given format. Defaults to <code>STR</code>.</dd> 
+<dt><code>-r</code></dt> 
+<dd><code>-F</code> <code>BIN</code></dd> 
+<dt><code>-v</code> <code>1</code>|<code>3</code>|<code>4</code>|<code>5</code>|<code>6</code>|<code>7</code></dt> 
+<dd>Version to generate. Defaults to <code>1</code>.</dd> 
+<dt><code>-m</code></dt> 
+<dd><code>-v</code> <code>1</code>|<code>6</code> only: ignore the current host's MAC addresses, use random data instead (this may still happen if the if a MAC can't be determined or all MACs are multicast).</dd> 
+<dt><code>-1</code></dt> 
+<dd><code>-v</code> <code>1</code> only, <var>count</var> &gt;1 only: generate each UUID independently. Version 1 UUIDs have a field that increases monotonically within a session; thus, for example, in <pre><code>$</code> <code></code></pre><p>uuid <code>-n</code> <var>4</var> 366ab5a3-6bc4-11ef-a31a-0026b986fdd4 366ab5ce-6bc4-11ef-a31b-0026b986fdd4 366ab5f8-6bc4-11ef-a31c-0026b986fdd4 366ab621-6bc4-11ef-a31d-0026b986fdd4 ^^^^</p> the highlighted column <i>starts</i> random, but then increments. <code>-1</code> generates each UUID de novo.  </dd> 
+<dt><code>-d</code></dt> 
+<dd>Decode and parse <var>uuid</var>. <code>-F</code> sets which format to <i>read</i>. <code>-F</code> <code>BIN</code> is only available when reading from the standard input stream (&quot;<b>-</b>&quot;).</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>A web site can be uniquely identified with a version 5 (SHA-1), namespace <code>ns:DNS</code> UUID, and a web-page — <code>ns:URL</code> (note that this information cannot be extracted, and only serves as a way to avoid collisions for otherwise-identical names):</p> <pre><code>$</code> <code></code></pre><p>uuid <code>-v</code> <code>5 ns:DNS</code> <var>hinfo.network.</var>
+f50b485f-ac66-591d-b95f-2c946c5a5668
+<code>$</code> <code></code>uuid <code>-v</code> <code>5 ns:URL</code> <var>https://hinfo.network</var>
+8cebc56f-51d0-5323-a031-1b9258de14f8
+<code>$</code> <code></code>uuid <code>-d</code> <var>8cebc56f-51d0-5323-a031-1b9258de14f8</var>
+encode: STR: f50b485f-ac66-591d-b95f-2c946c5a5668 SIV: 325719442146270326702531202385345926760
+decode: variant: DCE 1.1, ISO/IEC 11578:1996 version: 5 (name based, SHA-1) content: F5:0B:48:5F:AC:66:09:1D:39:5F:2C:94:6C:5A:56:68 (not decipherable: truncated SHA-1 message digest only)</p>
+ <pre><code>$</code> <code></code></pre><p>uuid <code>-v</code> <code>7</code>
+0191c41a-9de1-7f96-b8cb-88e4348ee74c
+<code>$</code> <code></code>uuid <code>-d</code> <var>0191c41a-9de1-7f96-b8cb-88e4348ee74c</var>
+encode: STR: 0191c41a-9de1-7f96-b8cb-88e4348ee74c SIV: 2086088501348764349551890213853128524
+decode: variant: DCE 1.1, ISO/IEC 11578:1996 version: 7 (UNIX time + random data) content: time: 2024-09-05 21:32:44.385 UTC random: 0F:96:38:CB:88:E4:34:8E:E7:4C</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-uuid/">uuid</a>(3), OSSP::<a href="/docs/linux/man/3-uuid/">uuid</a>(3)</p> <h2>STANDARDS</h2>
+<p><a href="https://datatracker.ietf.org/doc/html/rfc9562">RFC 9562: Universally Unique IDentifiers (UUIDs)</a> supersedes all previous standards with an unbecoming brevity.</p>
+<p>There are many Versions, but only one useful Variant.</p>

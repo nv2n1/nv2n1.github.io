@@ -5,47 +5,87 @@ name: "urlview"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urlview/"
-description: "urlview – URL extractor/launcher"
+description: "urlview – extract URLs, launch associated program"
 ---
 
-<p> urlview &#8211; URL extractor/launcher</p>
-<h2>SYNOPSIS</h2>
-<p> <code>urlview </code> <i>filename</i> [ <i>filename</i> &#8230; ]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>urlview</code> is a screen oriented program for extracting URLs from text files and displaying a menu from which you may launch a command to view a specific item.</p>
-<h2>CONFIGURATION</h2>
-<p> <code>urlview</code> attempts to read <i>~/.urlview</i> upon startup. If this file doesn&#8217;t exist, it will try to read a system wide file in <i>/etc/urlview.conf</i>. There are two configuration commands (order does not matter):</p>
-<dl>
-<dt>REGEXP <i>regexp</i></dt>
-<dd> <code>urlview</code> uses a regular expression to extract URLs from the specified text files. 
-, 	, 
- and  are all converted to their normal <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) meanings. The default REGEXP is:</dd></dl>
-<pre><code>
-(((http|https|ftp|gopher)|mailto):(//)?[^ &lt;&gt;"	]*|(www|ftp)[0-9]?\.[-a-z0-9.]+)[^ .,;	
-&lt;"&gt;\):]?[^, &lt;&gt;"	]*[^ .,;	
-&lt;"&gt;\):]
-</code></pre>
-<dl>
-<dt>COMMAND <i>command</i></dt>
-<dd> If the specified command contains a <code>%s</code>, it will be subsituted with the URL that was requested, otherwise the URL is appended to the COMMAND string. The default COMMAND is: </dd>
-<p> /usr/bin/url_handler.sh</dl>
-<p> <code>Note:</code> You should <i>never</i> put single quotes around the <code>%s</code>. <code>urlview</code> does this for you, and also makes sure that single quotes eventually showing up inside the URL are handled properly. (Note that this shouldn&#8217;t happen with the default regular expression, which explicitly excludes single quotes.)</p>
-<dl>
-<dt>WRAP <i>choice</i></dt>
-<dd> Enable or disable URL wrapping. Valid values for <i>choice</i> are: yes, no (case insensitive). If this option is not supplied, the default behaviour is to disable wrapping.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt>/etc/urlview.conf</dt>
-<dd> system-wide urlview configuration file</dd>
-<dt>~/.urlview</dt>
-<dd> urlview configuration file</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> If the environment variable BROWSER is set to a browser command, or a colon-delimited list of commands to try, then the specified browser is used. %s is replaced with the quoted url to view. If %s is not part of a command, the url is appended to the command. </p>
-<p> The BROWSER environment variable is honored only if the rc-file doesn&#8217;t contain the COMMAND option. The rc-file provided by the Debian package contains a COMMAND option.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3), <code><a href="/docs/linux/man/3-regcomp/">regcomp</a></code>(3), <code><a href="/docs/linux/man/7-regex/">regex</a></code>(7), <code><a href="/docs/linux/man/7-environ/">environ</a></code>(7)</p>
-<h2>AUTHOR</h2>
-<p> Michael Elkins &lt;me [at] sigpipe.org&gt; </p>
-<p> Modified for Debian by Luis Francisco Gonzalez &lt;luisgh [at] debian.org&gt; and Emanuele Rocca &lt;ema [at] debian.org&gt;. </p>
-<p> Modified for SuSE by Dr. Werner Fink &lt;werner [at] suse.de&gt; and Stepan Kasal &lt;kasal [at] suse.cz&gt;. </p>
-<p> Changes put together by Thomas Roessler &lt;roessler [at] does-not-exist.org&gt;. </p>
+<p><code>urlview</code> – extract URLs, launch associated program</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>urlview</code></td> <td>[<code>-</code><var>line</var>] [<var>file</var>]…</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>Scans each <var>file</var> (standard input stream if &quot;<b>-</b>&quot;, the default) for URLs, then shows them in a <a href="/docs/linux/man/3-curses/">curses</a>(3) menu. (If the standard output stream is not a teletype: writes them, one per line, thereto.)</p>
+<p>The menu allows viewing, searching, editing, and opening the URLs in the appropriate program. <br/> URLs are shown in order, but multiple instances of the same URL are deduplicated case-insensitively!</p>
+<p>If <code>-</code><var>line</var> is given, where <var>line</var> is a decimal integer, then the first URL at or following that line is selected automatically, instead of the first.</p> <h3>Bindings</h3>
+<dl> 
+<dt>↓, <b>j</b>, Scroll down</dt> 
+<dd>Select next URL.</dd> 
+<dt>↑, <b>k</b>, Scroll up</dt> 
+<dd>Select previous URL.</dd> 
+<dt><b>e</b></dt> 
+<dd>Edit selected URL, confirm with ↵.</dd> 
+<dt><b>↵</b>, <b>␣</b></dt> 
+<dd>If <var>EDIT</var> is <b>yes</b>: run <b>e</b>. Then open selected URL with <var>COMMAND</var> or $<code>BROWSER</code>.</dd> 
+<dt>Mouse button 1</dt> 
+<dd>Select the URL under the cursor, then <b>↵</b>.</dd> 
+<dt>[<b>0</b>-<b>9</b>]…</dt> 
+<dd>Jump to numbered URL, confirm with ↵. URLs are numbered from <i>1</i>.</dd> 
+<dt><b>y</b></dt> 
+<dd>Copy selected URL to <var>XSELECTION</var> with <a href="/docs/linux/man/1-xclip/">xclip</a>(1)/xsel(1)/wl-copy(1).</dd> 
+<dt>Mouse button 3</dt> 
+<dd>Select the URL under the cursor, then <b>y</b>.</dd> 
+<dt>Home, <b>=</b></dt> 
+<dd>Select first URL.</dd> 
+<dt>End, <b>*</b>, <b>G</b></dt> 
+<dd>Select last URL.</dd> 
+<dt>Page Down, <b>^F</b></dt> 
+<dd>Next page.</dd> 
+<dt>Page Up, <b>^B</b></dt> 
+<dd>Previous page.</dd> 
+<dt><b>/</b></dt> 
+<dd>Enter regex to search URLs forward by; confirm with ↵.</dd> 
+<dt><b>?</b></dt> 
+<dd>Enter regex to search URLs backward by; confirm with ↵.</dd> 
+<dt><b>n</b></dt> 
+<dd>Search URLs forward with saved search (prompt if none).</dd> 
+<dt><b>N</b></dt> 
+<dd>Search URLs backward with saved search (prompt if none).</dd> 
+<dt><b>^L</b>, <b>^G</b></dt> 
+<dd>Redraw screen.</dd> 
+<dt><b>q</b>, <b>x</b>, <b>h</b></dt> 
+<dd>Exit.</dd>
+</dl>
+<p>Full <a href="/docs/linux/man/1-mutt/">mutt</a>(1)-style line editing is supported (incl. <b>^I</b> (Tab) to erase to end of line). During entry, <b>^G</b> cancels.</p> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><code>BROWSER</code></dt> 
+<dd>Overrides the built-in default for <var>COMMAND</var> if not specified in Configuration,</dd> 
+<dt><code>URLVIEW_DEBUG</code></dt> 
+<dd>Behave as-if the standard output stream weren't a teletype.</dd>
+</dl> <h2>FILES</h2>
+<p>The first extant of ~/.urlview, /etc/urlview/system.urlview is read. In this case, the defaults may be overridden through a simple line-based &quot;<var>setting</var> whitespace <var>value</var>&quot; format. Empty lines and lines starting with ‘<b>#</b>’es are ignored.</p> <h3>Configuration</h3>
+<dl> 
+<dt><code>REGEXP</code> <var>ere</var></dt> 
+<dd>Use the specified case-insensitive extended regular expression to match URLs. &quot;<b>\n</b>&quot;, &quot;<b>\r</b>&quot;, &quot;<b>\t</b>&quot;, and &quot;<b>\f</b>&quot; are replaced with the new-line, the carriage return, the horizontal tab, and the form feed, respectively. The default is: <pre>((http|https|ftp|gopher|gemini|mailto):(//)?[^ &lt;&gt;&quot;\t]*|(www|ftp)[0-9]?\.[-a-z0-9.]+)[^ .,;\t\n\r&lt;&quot;&gt;\):]?[^, &lt;&gt;&quot;\t]*[^ .,;\t\n\r&lt;&quot;&gt;\):]
+    </pre>  </dd> 
+<dt><code>COMMAND</code> <var>prog</var></dt> 
+<dd>Run shell <var>prog</var>ram, subject to <code>VIA</code>, when an URL is opened. <br/> <var>prog</var> may contain multiple programs, delimited by ‘<b>:</b>’s; they are tried in order until one exits <b>0</b>. <br/> Shadows $<code>BROWSER</code>. Defaults to &quot;<code>/etc/urlview/url_handler.sh</code>&quot;.</dd> 
+<dt><code>VIA</code> <b>argument</b></dt> 
+<dd>Run <var>prog</var>, followed by a space and the quoted URL. If <var>prog</var> contains &quot;<b>%s</b>&quot;, that is instead replaced with the quoted URL. <br/> This may leave the URL visible in to other users in /proc. This is the default.</dd> 
+<dt><code>VIA</code> <b>environment</b></dt> 
+<dd>Set the <code>URL</code> environment variable to the URL, then run <var>prog</var> verbatim.</dd> 
+<dt><code>VIA</code> <b>pipe</b></dt> 
+<dd>Run <var>prog</var> verbatim with a line containing the URL piped via the standard input stream.  </dd> 
+<dt>These two are only useful with <var>VIA</var>=<b>argument</b>:</dt> <dd style="width: auto;"> </dd> 
+<dt><code>BROWSER</code></dt> 
+<dd>Unshadows $<code>BROWSER</code> even if <var>COMMAND</var> is set.</dd> 
+<dt><code>EXPERT</code></dt> 
+<dd>Allows <code>'</code>s in <var>COMMAND</var>: the URL to be opened is substituted as a quoted word using <code>'</code>. If <var>prog</var> is, for example &quot;<code>w3m</code> <code>'%s'</code> <code>-N</code>&quot;, this would defeat this quoting, and <i>run the URL as code</i>. If you're sure your <var>prog</var>s don't quote the URL — for example &quot;<code>lynx</code> <code>%s</code> <code>-cookie_file</code><code>='/tmp/lynx cookies'</code>&quot; — it's safe to enable <var>EXPERT</var>.  </dd> 
+<dt><code>EDIT</code> <b>no</b>|<b>yes</b></dt> 
+<dd>Edit the selected URL before opening it. The default is <b>no</b>.</dd> 
+<dt><code>WRAP</code> <b>no</b>|<b>yes</b></dt> 
+<dd>When at the last URL, allow ↓ to go to the first, and vice versa. The default is <b>no</b>.</dd> 
+<dt><code>MOUSE</code> <b>yes</b>|<b>no</b></dt> 
+<dd>Enable mouse support. The default is <b>yes</b>.</dd> 
+<dt><code>XSELECTION</code> <var>buf</var></dt> 
+<dd><b>y</b>ank (copy) to <var>buf</var>. If $<code>WAYLAND_DISPLAY</code> is set, selects between <code>wl-copy</code> <code>-p</code> if &quot;<b>primary</b>&quot; and <code>wl-copy</code> (clipboard) if anything else. If $<code>DISPLAY</code> is set, given to <code>xclip</code> <code>-selection</code> <var>buf</var> or <code>xsel</code> <code>--</code><var>buf</var> directly (so the domain is likely <b>primary</b>|<b>secondary</b>|<b>clipboard</b>). The default is <b>primary</b>.</dd>
+</dl>
+<p><b>yes</b>, <b>no</b>, <b>argument</b>, <b>environment</b>, and <b>pipe</b> are case-insensitive.</p> <h2>EXIT STATUS</h2>
+<p><b>1</b> if no URLs were found, the effective <var>COMMAND</var> contained a <code>'</code> and <var>EXPERT</var> wasn't enabled with <var>VIA</var>=<b>argument</b>. <var>WRAP</var>/<var>EDIT</var>/<var>MOUSE</var>/<var>VIA</var> received an invalid value, <var>ere</var> isn't a valid ERE, an unknown <var>setting</var> was specified, or a <var>file</var> couldn't be opened.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-mutt/">mutt</a>(1), wl-copy(1), <a href="/docs/linux/man/1-xclip/">xclip</a>(1), xsel(1), <a href="/docs/linux/man/3-curses/">curses</a>(3), <a href="/docs/linux/man/7-regex/">regex</a>(7), <a href="/docs/linux/man/7-url/">url</a>(7)</p>

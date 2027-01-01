@@ -8,12 +8,8 @@ url: "/docs/linux/man/1-vanessa_logger_sample/"
 description: "vanessa_logger_sample – demonstrate some of the functionality of libvanessa"
 ---
 
-<p> vanessa_logger_sample &#8211; demonstrate some of the functionality of libvanessa</p>
-<h2>SYNOPSIS</h2>
-<p> <code>vanessa_logger_sample</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>vanessa_logger_sample</code> Sample programme with source that demonstrates various features of vanessa_logger.</p>
-<h2>OPTIONS</h2>
-<p> None</p>
-<h2>AUTHORS</h2>
-<p> Simon Horman &lt;horms [at] verge.net.au&gt; </p>
+<p>vanessa_logger_sample – demonstrate some of the functionality of libvanessa</p> <h2>SYNOPSIS</h2>
+<pre><code>vanessa_logger_sample</code></pre><h2>DESCRIPTION</h2>
+<p><b>vanessa_logger_sample</b> Sample programme with source that demonstrates various features of vanessa_logger.</p> <h2>OPTIONS</h2>
+<p>None</p> <h2>AUTHORS</h2>
+<p>Simon Horman &lt;horms@verge.net.au&gt;</p>
