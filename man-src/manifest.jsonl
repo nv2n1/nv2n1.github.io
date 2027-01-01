@@ -1890,7 +1890,7 @@
 {"id": 292897, "section": "1", "name": "dc_snoop", "url": "/docs/linux/man/1-dc_snoop/", "title": "dc_snoop(1)", "description": "dc_snoop – Distributed session cache traffic analysis"}
 {"id": 292898, "section": "1", "name": "dc_test", "url": "/docs/linux/man/1-dc_test/", "title": "dc_test(1)", "description": "dc_test – Distributed session cache testing and benchmarking tool"}
 {"id": 292899, "section": "1", "name": "dccp", "url": "/docs/linux/man/1-dccp/", "title": "dccp(1)", "description": "dccp – Copy a file from or to a dCache server."}
-{"id": 292900, "section": "1", "name": "dcfldd", "url": "/docs/linux/man/1-dcfldd/", "title": "dcfldd(1)", "description": "dcfldd – manual page for dcfldd (dcfldd) 1.3.4"}
+{"id": 292900, "section": "1", "name": "dcfldd", "url": "/docs/linux/man/1-dcfldd/", "title": "dcfldd(1)", "description": "dcfldd – enhanced version of dd for forensics and security"}
 {"id": 292901, "section": "1", "name": "dchroot", "url": "/docs/linux/man/1-dchroot/", "title": "dchroot(1)", "description": "dchroot – enter a chroot environment"}
 {"id": 292902, "section": "1", "name": "dcl2inc", "url": "/docs/linux/man/1-dcl2inc/", "title": "dcl2inc(1)", "description": "dcl2inc – postprocess ftnchek .dcl files to create separate INCLUDE files"}
 {"id": 292903, "section": "1", "name": "dcm2pdf", "url": "/docs/linux/man/1-dcm2pdf/", "title": "dcm2pdf(1)", "description": "dcm2pdf – Extract PDF file from DICOM encapsulated PDF"}
@@ -1974,11 +1974,11 @@
 {"id": 292981, "section": "1", "name": "deliver", "url": "/docs/linux/man/1-deliver/", "title": "deliver(1)", "description": "dovecot-lda – Dovecot's local mail delivery agent dovecot-lda - Dovecot's local mail delivery agent"}
 {"id": 292982, "section": "1", "name": "delp", "url": "/docs/linux/man/1-delp/", "title": "delp(1)", "description": "delp – The Free Pascal file deletion tool."}
 {"id": 292983, "section": "1", "name": "deltainfoxml2solv", "url": "/docs/linux/man/1-deltainfoxml2solv/", "title": "deltainfoxml2solv(1)", "description": "deltainfoxml2solv – convert rpm-md's deltainfo format into a solv file"}
-{"id": 292984, "section": "1", "name": "deluge-console", "url": "/docs/linux/man/1-deluge-console/", "title": "deluge-console(1)", "description": "deluge-console – a bittorrent client curses interface"}
-{"id": 292985, "section": "1", "name": "deluge-gtk", "url": "/docs/linux/man/1-deluge-gtk/", "title": "deluge-gtk(1)", "description": "deluge-gtk – a bittorrent client gtk interface"}
-{"id": 292986, "section": "1", "name": "deluge-web", "url": "/docs/linux/man/1-deluge-web/", "title": "deluge-web(1)", "description": "deluge-web – a bittorrent client ajax web interface"}
-{"id": 292987, "section": "1", "name": "deluge", "url": "/docs/linux/man/1-deluge/", "title": "deluge(1)", "description": "deluge – a bittorrent client"}
-{"id": 292988, "section": "1", "name": "deluged", "url": "/docs/linux/man/1-deluged/", "title": "deluged(1)", "description": "deluged – a bittorrent client daemon"}
+{"id": 292984, "section": "1", "name": "deluge-console", "url": "/docs/linux/man/1-deluge-console/", "title": "deluge-console(1)", "description": "deluge-console – A BitTorrent client console interface"}
+{"id": 292985, "section": "1", "name": "deluge-gtk", "url": "/docs/linux/man/1-deluge-gtk/", "title": "deluge-gtk(1)", "description": "deluge-gtk – A BitTorrent client Gtk interface"}
+{"id": 292986, "section": "1", "name": "deluge-web", "url": "/docs/linux/man/1-deluge-web/", "title": "deluge-web(1)", "description": "deluge-web – A BitTorrent client web interface"}
+{"id": 292987, "section": "1", "name": "deluge", "url": "/docs/linux/man/1-deluge/", "title": "deluge(1)", "description": "deluge – A BitTorrent client"}
+{"id": 292988, "section": "1", "name": "deluged", "url": "/docs/linux/man/1-deluged/", "title": "deluged(1)", "description": "deluged – A BitTorrent client daemon"}
 {"id": 292989, "section": "1", "name": "delv", "url": "/docs/linux/man/1-delv/", "title": "delv(1)", "description": "delv – DNS lookup and validation utility"}
 {"id": 292990, "section": "1", "name": "delve", "url": "/docs/linux/man/1-delve/", "title": "delve(1)", "description": "delve – Inspect the contents of a Xapian database"}
 {"id": 292991, "section": "1", "name": "delwcs", "url": "/docs/linux/man/1-delwcs/", "title": "delwcs(1)", "description": "delwcs – Delete WCS in FITS and IRAF image files"}
@@ -2136,7 +2136,7 @@
 {"id": 293143, "section": "1", "name": "distccd", "url": "/docs/linux/man/1-distccd/", "title": "distccd(1)", "description": "distccd – distributed C/C++ compiler server"}
 {"id": 293144, "section": "1", "name": "distccmon-text", "url": "/docs/linux/man/1-distccmon-text/", "title": "distccmon-text(1)", "description": "distccmon-text – Displays current compilation jobs in text form."}
 {"id": 293145, "section": "1", "name": "distro-info", "url": "/docs/linux/man/1-distro-info/", "title": "distro-info(1)", "description": "distro-info – provides information about the distributions' releases"}
-{"id": 293146, "section": "1", "name": "django-admin", "url": "/docs/linux/man/1-django-admin/", "title": "django-admin(1)", "description": "django-admin – Utility script for the Django Web framework"}
+{"id": 293146, "section": "1", "name": "django-admin", "url": "/docs/linux/man/1-django-admin/", "title": "django-admin(1)", "description": "django-admin – Utility script for the Django web framework"}
 {"id": 293147, "section": "1", "name": "djbdns", "url": "/docs/linux/man/1-djbdns/", "title": "djbdns(1)", "description": "djbdns – djbdns DNS tools"}
 {"id": 293148, "section": "1", "name": "djpeg", "url": "/docs/linux/man/1-djpeg/", "title": "djpeg(1)", "description": "djpeg – decompress a JPEG file to an image file"}
 {"id": 293149, "section": "1", "name": "djview", "url": "/docs/linux/man/1-djview/", "title": "djview(1)", "description": "djview3 – Standalone DjVu viewer"}
@@ -2170,7 +2170,7 @@
 {"id": 293177, "section": "1", "name": "dmtxread", "url": "/docs/linux/man/1-dmtxread/", "title": "dmtxread(1)", "description": "dmtxread – scan Data Matrix barcodes"}
 {"id": 293178, "section": "1", "name": "dmtxwrite", "url": "/docs/linux/man/1-dmtxwrite/", "title": "dmtxwrite(1)", "description": "dmtxwrite – create Data Matrix barcodes"}
 {"id": 293179, "section": "1", "name": "dmxtodmx", "url": "/docs/linux/man/1-dmxtodmx/", "title": "dmxtodmx(1)", "description": "dmxtodmx – dmx configuration file parser and printer"}
-{"id": 293180, "section": "1", "name": "dnsdist", "url": "/docs/linux/man/1-dnsdist/", "title": "dnsdist(1)", "description": "dnsdist – tool to balance DNS queries over downstream servers"}
+{"id": 293180, "section": "1", "name": "dnsdist", "url": "/docs/linux/man/1-dnsdist/", "title": "dnsdist(1)", "description": "dnsdist – A DNS and DoS aware, scriptable loadbalancer"}
 {"id": 293181, "section": "1", "name": "dnsdomainname", "url": "/docs/linux/man/1-dnsdomainname/", "title": "dnsdomainname(1)", "description": "hostname – show or set the system's host name domainname – show or set the system's NIS/YP domain name ypdomainname – show or set the system's NIS/YP domain name nisdomainname – show or set the sys..."}
 {"id": 293182, "section": "1", "name": "dnsfilter", "url": "/docs/linux/man/1-dnsfilter/", "title": "dnsfilter(1)", "description": "dnsfilter – reverse-resolves IP addresses, converting them to host names."}
 {"id": 293183, "section": "1", "name": "dnsget", "url": "/docs/linux/man/1-dnsget/", "title": "dnsget(1)", "description": "dnsget – DNS lookup utility"}
@@ -2486,7 +2486,7 @@
 {"id": 293493, "section": "1", "name": "doxysearch-cgi", "url": "/docs/linux/man/1-doxysearch-cgi/", "title": "doxysearch-cgi(1)", "description": "doxysearch.cgi – search engine used for searching in doxygen documentation."}
 {"id": 293494, "section": "1", "name": "doxysearch", "url": "/docs/linux/man/1-doxysearch/", "title": "doxysearch(1)", "description": "doxysearch.cgi – search engine for Doxygen documentation"}
 {"id": 293495, "section": "1", "name": "doxytag", "url": "/docs/linux/man/1-doxytag/", "title": "doxytag(1)", "description": "doxytag – generates a tag file and/or a search index for a set of HTML files"}
-{"id": 293496, "section": "1", "name": "doxywizard", "url": "/docs/linux/man/1-doxywizard/", "title": "doxywizard(1)", "description": "doxywizard – a tool to configure and run doxygen on your source files"}
+{"id": 293496, "section": "1", "name": "doxywizard", "url": "/docs/linux/man/1-doxywizard/", "title": "doxywizard(1)", "description": "Doxywizard – a tool to configure and run Doxygen on your source files"}
 {"id": 293497, "section": "1", "name": "dpbindic", "url": "/docs/linux/man/1-dpbindic/", "title": "dpbindic(1)", "description": "dpbindic – Convert a binary-form dictionary into a text-form dictionary"}
 {"id": 293498, "section": "1", "name": "dpkg-architecture", "url": "/docs/linux/man/1-dpkg-architecture/", "title": "dpkg-architecture(1)", "description": "dpkg-architecture – set and determine the architecture for package building"}
 {"id": 293499, "section": "1", "name": "dpkg-buildflags", "url": "/docs/linux/man/1-dpkg-buildflags/", "title": "dpkg-buildflags(1)", "description": "dpkg-buildflags – returns build flags to use during package build"}
@@ -2552,7 +2552,7 @@
 {"id": 293559, "section": "1", "name": "dssi_list_plugins", "url": "/docs/linux/man/1-dssi_list_plugins/", "title": "dssi_list_plugins(1)", "description": "dssi_list_plugins – list available DSSI plugins"}
 {"id": 293560, "section": "1", "name": "dssi_osc_send", "url": "/docs/linux/man/1-dssi_osc_send/", "title": "dssi_osc_send(1)", "description": "dssi_osc_send – send OSC messages to DSSI applications."}
 {"id": 293561, "section": "1", "name": "dssi_osc_update", "url": "/docs/linux/man/1-dssi_osc_update/", "title": "dssi_osc_update(1)", "description": "dssi_osc_update – send a DSSI `update' OSC request"}
-{"id": 293562, "section": "1", "name": "dstat", "url": "/docs/linux/man/1-dstat/", "title": "dstat(1)", "description": "dstat – versatile tool for generating system resource statistics"}
+{"id": 293562, "section": "1", "name": "dstat", "url": "/docs/linux/man/1-dstat/", "title": "dstat(1)", "description": "pcp-dstat – versatile tool for generating system resource statistics"}
 {"id": 293563, "section": "1", "name": "dsymutil-14", "url": "/docs/linux/man/1-dsymutil-14/", "title": "dsymutil-14(1)", "description": "dsymutil – manipulate archived DWARF debug symbol files"}
 {"id": 293564, "section": "1", "name": "dsync", "url": "/docs/linux/man/1-dsync/", "title": "dsync(1)", "description": "dsync – Dovecot's mailbox synchronization utility"}
 {"id": 293565, "section": "1", "name": "dt2dv", "url": "/docs/linux/man/1-dt2dv/", "title": "dt2dv(1)", "description": "dt2dv – convert a DTL text representation of a TeX DVI file to a binary DVI file"}
@@ -2572,7 +2572,7 @@
 {"id": 293579, "section": "1", "name": "dumpsolv", "url": "/docs/linux/man/1-dumpsolv/", "title": "dumpsolv(1)", "description": "dumpsolv – print a solv file into a human readable format"}
 {"id": 293580, "section": "1", "name": "dund", "url": "/docs/linux/man/1-dund/", "title": "dund(1)", "description": "dund – BlueZ Bluetooth dial-up networking daemon"}
 {"id": 293581, "section": "1", "name": "duplicity", "url": "/docs/linux/man/1-duplicity/", "title": "duplicity(1)", "description": "duplicity – Encrypted incremental backup to local or remote storage."}
-{"id": 293582, "section": "1", "name": "duply", "url": "/docs/linux/man/1-duply/", "title": "duply(1)", "description": ""}
+{"id": 293582, "section": "1", "name": "duply", "url": "/docs/linux/man/1-duply/", "title": "duply(1)", "description": "duply – a shell frontend to duplicity for simplified backups"}
 {"id": 293583, "section": "1", "name": "dv2dt", "url": "/docs/linux/man/1-dv2dt/", "title": "dv2dt(1)", "description": "dv2dt – convert a binary TeX DVI file to DTL text representation"}
 {"id": 293584, "section": "1", "name": "dvconnect", "url": "/docs/linux/man/1-dvconnect/", "title": "dvconnect(1)", "description": "dvconnect – receive or transmit raw DV using the video1394 device"}
 {"id": 293585, "section": "1", "name": "dvcont", "url": "/docs/linux/man/1-dvcont/", "title": "dvcont(1)", "description": "dvcont – send control commands to DV cameras"}

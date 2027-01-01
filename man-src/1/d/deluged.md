@@ -5,51 +5,55 @@ name: "deluged"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-deluged/"
-description: "deluged – a bittorrent client daemon"
+description: "deluged – A BitTorrent client daemon"
 ---
 
-<p> deluged &#8211; a bittorrent client daemon</p>
-<h2>SYNOPSIS</h2>
-<p> <code>deluged [options]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Deluge utilizes a client/server model, with &#8216;deluged&#8217; being the daemon process and &#8216;deluge&#8217; being used to launch a user-interface. </p>
-<p> By default, &#8216;deluged&#8217; will run as a daemon, to prevent this you can run deluged with the -d option. This option is useful for running deluged with the start-stop-daemon. </p>
-<h2>OPTIONS</h2>
-<h3>General Options</h3>
-<dl>
-<dt><code>-c&nbsp;</code><i>path</i>,&nbsp;<code>--config=</code><i>path</i></dt>
-<dd> Set the config directory location. </dd>
-</dl>
-<h3>Daemon Options</h3>
-<dl>
-<dt><code>-p&nbsp;</code><i>port</i>,&nbsp;<code>--port=</code><i>port</i></dt>
-<dd> Port daemon will listen on, default is 58846</dd>
-<dt><code>-i&nbsp;</code><i>ip_address</i>,&nbsp;<code>--interface=</code><i>ip_address</i></dt>
-<dd> Interface daemon will listen for bittorrent connections on, this should be an IP address</dd>
-<dt><code>-u&nbsp;</code><i>ip_address</i>,&nbsp;<code>--ui-interface=</code><i>ip_address</i></dt>
-<dd> Interface daemon will listen for UI connections on, this should be an IP address</dd>
-<dt><code>-d, --do-not-daemonize</code></dt>
-<dd> Do not daemonize</dd>
-<dt><code>-P&nbsp;</code><i>file</i>,&nbsp;<code>--pidfile=</code><i>file</i></dt>
-<dd> Use pidfile to store process id </dd>
-</dl>
-<h3>Logging Options</h3>
-<dl>
-<dt><code>-l&nbsp;</code><i>file</i>,&nbsp;<code>--logfile=</code><i>file</i></dt>
-<dd> Output to designated logfile instead of stdout</dd>
-<dt><code>-L&nbsp;</code><i>loglevel</i>,&nbsp;<code>--loglevel=</code><i>loglevel</i></dt>
-<dd> Set the log level (default is error): <code>none, info, warning, error, critical, debug</code></dd>
-<dt><code>-q, --quiet</code></dt>
-<dd> Sets the log level to &#8216;none&#8217;, same as `-L none` </dd>
-</dl>
-<h3>Help Options</h3>
-<dl>
-<dt><code>-v, --version</code></dt>
-<dd> Show program&#8217;s version number and exit.</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Show help message and exit. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-deluge/">deluge</a>(1),</code> <code><a href="/docs/linux/man/1-deluge-web/">deluge-web</a>(1),</code> <code><a href="/docs/linux/man/1-deluge-console/">deluge-console</a>(1)</code> </p>
-<h2>AUTHORS</h2>
-<p> <code>Deluge Team: <a rel="nofollow" href="http://www.deluge-torrent.org">http://www.deluge-torrent.org</a></code> </p>
+<p>deluged – A BitTorrent client daemon</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>deluged [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Deluge utilizes a client/server model, with <b>deluged</b> being the daemon process and <b>deluge</b> being used to launch a user-interface.</p>
+<p>By default <b>deluged</b> will run as a background daemon, use the <b>-d</b> option to run process in foreground.</p>
+ <h2>OPTIONS</h2> <h3>Config Options</h3>
+<dl> 
+<dt><b>-c </b><i>path</i><b>, <b>--config=</b></b><i><b>path</b></i></dt> 
+<dd>Set the config directory location.  </dd>
+</dl> <h3>Daemon Options</h3>
+<dl> 
+<dt><b>-p </b><i>port</i><b>, <b>--port=</b></b><i><b>port</b></i></dt> 
+<dd>Port daemon will listen on, default is 58846</dd> 
+<dt><b>-i </b><i>ip_address</i><b>, <b>--interface=</b></b><i><b>ip_address</b></i></dt> 
+<dd>Interface daemon will listen for bittorrent connections on, this should be an IP address</dd> 
+<dt><b>-u </b><i>ip_address</i><b>, <b>--ui-interface=</b></b><i><b>ip_address</b></i></dt> 
+<dd>Interface daemon will listen for UI connections on, this should be an IP address  </dd>
+</dl> <h3>Logging Options</h3>
+<dl> 
+<dt><b>-l </b><i>file</i><b>, <b>--logfile=</b></b><i><b>file</b></i></dt> 
+<dd>Output to specified logfile instead of stdout</dd> 
+<dt><b>-L </b><i>loglevel</i><b>, <b>--loglevel=</b></b><i><b>loglevel</b></i></dt> 
+<dd>Set the log level (default is error): <b>none, info, warning, error, debug</b></dd> 
+<dt><b>-q, <b>--quiet</b></b></dt> 
+<dd>Sets the log level to <b>none</b>, same as <b>-L none</b></dd> 
+<dt><b>--logrotate[<b>=</b><i>max-size</i>]</b></dt> 
+<dd>Enable logfile rotation, with optional maximum logfile size, default: 2M (Logfile rotation count is 5)</dd> 
+<dt><b>--profile[<b>=</b><i>file</i>]</b></dt> 
+<dd>Profile with cProfile. Outputs to stdout unless a filename is specified  </dd>
+</dl> <h3>Process Control Options:</h3>
+<dl> 
+<dt><b>-P </b><i>file</i><b>, <b>--pidfile=</b></b><i><b>file</b></i></dt> 
+<dd>Pidfile to store the process id</dd> 
+<dt><b>-d, <b>--do-not-daemonize</b></b></dt> 
+<dd>Do not daemonize (fork) this process</dd> 
+<dt><b>-U, <b>--user=</b></b><i><b>user</b></i></dt> 
+<dd>Change to this user on startup (Requires root)</dd> 
+<dt><b>-g, <b>--group=</b></b><i><b>group</b></i></dt> 
+<dd>Change to this group on startup (Requires root)  </dd>
+</dl> <h3>Help Options</h3>
+<dl> 
+<dt><b>-V, <b>--version</b></b></dt> 
+<dd>Show program's version number and exit.</dd> 
+<dt><b>-h, <b>--help</b></b></dt> 
+<dd>Show help message and exit.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-deluge/">deluge</a></b>(1), <b><a href="/docs/linux/man/1-deluge-web/">deluge-web</a></b>(1), <b><a href="/docs/linux/man/1-deluge-console/">deluge-console</a></b>(1)</p>
+ <h2>AUTHORS</h2>
+<p><b>Deluge Team: http://www.deluge-torrent.org</b></p>

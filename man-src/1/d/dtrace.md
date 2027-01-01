@@ -8,71 +8,56 @@ url: "/docs/linux/man/1-dtrace/"
 description: "dtrace – Dtrace compatible user application static probe generation tool."
 ---
 
-<p> dtrace &#8211; Dtrace compatible user application static probe generation tool. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>dtrace -s </code><i>file</i> [<code>OPTIONS</code>] </p>
-<h2>DESCRIPTION</h2>
-<p> The dtrace command converts probe descriptions defined in <i>file.d</i> into a probe header file via the <code>-h</code> option or a probe description file via the <code>-G</code> option. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code></dt>
-<dd> generate a systemtap header file. </dd>
-<dt><code>-G</code></dt>
-<dd> generate a systemtap probe definition object file. </dd>
-<dt><code>-o </code><i>file</i></dt>
-<dd> is the name of the output file. If the <code>-G</code> option is given then the output file will be called <i>file.o</i>; if the <code>-h</code> option is given then the output file will be called <i>file.h</i>. </dd>
-<dt><code>-C</code></dt>
-<dd> run the cpp preprocessor on the input file when the <code>-h</code> option is given. </dd>
-<dt><code>-I </code><i>file</i></dt>
-<dd> give this include path to cpp when the <code>-C</code> option is given. </dd>
-<dt><code>-k</code></dt>
-<dd> keep temporary files, for example the C language source for the <code>-G</code> option. </dd>
-</dl>
-<h2>EXAMPLES</h2>
-<p> Systemtap is source compatible with dtrace user application static probe support. Given a file <i>test.d</i> containing: </p>
-<dl>
-<dd>
-<pre><code>
-provider sdt_probes
+<p>dtrace – Dtrace compatible user application static probe generation tool.</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>dtrace -s file [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>The dtrace command converts probe descriptions defined in <i>file.d</i> into a probe header file via the <b>-h</b> option or a probe description file via the <b>-G</b> option.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b></dt> 
+<dd>generate a systemtap header file.  </dd> 
+<dt><b>-G</b></dt> 
+<dd>generate a systemtap probe definition object file. This invokes the C compiler with a sensible set of compiler flags. If you need to add more, flags found in the <b>CFLAGS</b> environment variable will be transcribed to the compiler. If this is not enough control, use the -k option to capture the generated C file and compile as needed.  </dd> 
+<dt><b>-o <i>file</i></b></dt> 
+<dd>is the name of the output file. If the <b>-G</b> option is given then the output file will be called <i>file.o</i>; if the <b>-h</b> option is given then the output file will be called <i>file.h</i>.  </dd> 
+<dt><b>-C</b></dt> 
+<dd>run the cpp preprocessor on the input file when the <b>-h</b> option is given.  </dd> 
+<dt><b>-I <i>file</i></b></dt> 
+<dd>give this include path to cpp when the <b>-C</b> option is given.  </dd> 
+<dt><b>-k</b></dt> 
+<dd>keep temporary files, for example the C language source for the <b>-G</b> option.  </dd>
+</dl> <h2>EXAMPLES</h2>
+<p>Systemtap is source compatible with dtrace user application static probe support. Given a file <i>test.d</i> containing:</p>
+ <pre>provider sdt_probes 
 {
-    probe test_0(int type);
-    probe test_1(struct astruct node);
+  probe test_0 (int type);
+  probe test_1 (struct astruct node);
 };
-struct astruct {
-    int a;
-    int b;
-};
-</code></pre>
-</dd></dl>
-<p> Then the command <i>&quot;dtrace -s test.d -G&quot;</i> will create the probe definition file <i>test.o</i> and the command <i>&quot;dtrace -stest.d -h&quot;</i> will create the probe header file <i>test.h</i> Subsequently the application can use the generated macros this way: </p>
-<dl>
-<dd>
-#include &#8220;test.h&#8221;<br/>
-&#8230; struct astruct s;<br/>
-&#8230; SDT_PROBES_TEST_0(value);<br/>
-&#8230; if (SDT_PROBES_TEST_1_ENABLED())<br/>
-    SDT_PROBES_TEST_1(expensive_function(s));
-</dd></dl>
-<h2>SEMAPHORES</h2>
-<p> Semaphores are flag variables used by probes as a way of bypassing potentially costly processing to prepare arguments for probes that may not even be active. They are automatically set/cleared by systemtap when a relevant script is running, so the argument setup cost is only paid when necessary. These semaphore variables are defined within the the <i>&quot;test.o&quot;</i> object file, which must therefore be linked into an application. </p>
-<p> Sometimes, semaphore variables are not necessary nor helpful. Skipping them can simplify the build process, by omitting the extra <i>&quot;test.o&quot;</i> file. To skip dependence upon semaphore variables, include <i>&quot;&lt;sys/sdt.h&gt;&quot;</i> within the application before <i>&quot;test.h&quot;</i>: </p>
-<dl>
-<dd>
-<pre><code>
-#include "test.h"
-#include &lt;sys/sdt.h&gt;
-... struct astruct s;
-... SDT_PROBES_TEST_0(value);
-... if (SDT_PROBES_TEST_1_ENABLED())
-    SDT_PROBES_TEST_1(cheap_function(s));
-</code></pre>
-</dd></dl>
-<p> In this mode, the ENABLED() test is fixed at 1. </p>
-<h2>SEE ALSO</h2>
-<pre>
-<i><a href="//www.systutorials.com/docs/linux/man/1-stap/">stap</a></i>(1),
-<i><a href="//www.systutorials.com/docs/linux/man/7-stappaths/">stappaths</a></i>(7)
-</pre>
-<h2>BUGS</h2>
-<p> Use the Bugzilla link of the project web page or our mailing list. <code><a rel="nofollow" href="http://sourceware.org/systemtap/">http://sourceware.org/systemtap/</a></code>, <code>&lt;systemtap [at] sourceware.org&gt;</code>. </p>
-<p> <i>error::reporting</i>(7stap), <code><a rel="nofollow" href="https://sourceware.org/systemtap/wiki/HowToReportBugs">https://sourceware.org/systemtap/wiki/HowToReportBugs</a></code> </p>
+struct astruct {int a; int b;};</pre><p>Then the command <i>&quot;dtrace -s test.d -G&quot;</i> will create the probe definition file <i>test.o</i> and the command <i>&quot;dtrace -stest.d -h&quot;</i> will create the probe header file <i>test.h</i> Subsequently the application can use the generated macros this way:</p>
+ <pre>#include &quot;test.h&quot;
+ ...
+struct astruct s;
+ ...
+SDT_PROBES_TEST_0(value);
+ ...
+if (SDT_PROBES_TEST_1_ENABLED())
+    SDT_PROBES_TEST_1(expensive_function(s));</pre>
+ <h2>SEMAPHORES</h2>
+<p>Semaphores are flag variables used by probes as a way of bypassing potentially costly processing to prepare arguments for probes that may not even be active. They are automatically set/cleared by systemtap when a relevant script is running, so the argument setup cost is only paid when necessary. These semaphore variables are defined within the the <i>&quot;test.o&quot;</i> object file, which must therefore be linked into an application.</p>
+<p>Sometimes, semaphore variables are not necessary nor helpful. Skipping them can simplify the build process, by omitting the extra <i>&quot;test.o&quot;</i> file. To skip dependence upon semaphore variables, include <i>&quot;&lt;sys/sdt.h&gt;&quot;</i> within the application before <i>&quot;test.h&quot;</i>:</p>
+ <pre>#include &lt;sys/sdt.h&gt;
+#include &quot;test.h&quot;
+ ...
+struct astruct s;
+ ...
+SDT_PROBES_TEST_0(value);
+ ...
+if (SDT_PROBES_TEST_1_ENABLED())
+   SDT_PROBES_TEST_1(cheap_function(s));</pre><p>In this mode, the ENABLED() test is fixed at 1.</p>
+ <h2>SEE ALSO</h2>
+<pre><i>stap</i>(1),
+<i>stappaths</i>(7)
+</pre> <h2>BUGS</h2>
+<p>Use the Bugzilla link of the project web page or our mailing list. <b>http://sourceware.org/systemtap/</b>, <b>&lt;systemtap@sourceware.org&gt;</b>.</p>
+<p><i>error::reporting</i>(7stap), <b>https://sourceware.org/systemtap/wiki/HowToReportBugs</b></p>

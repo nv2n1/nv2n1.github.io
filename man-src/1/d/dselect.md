@@ -8,176 +8,221 @@ url: "/docs/linux/man/1-dselect/"
 description: "dselect – Debian package management frontend"
 ---
 
-<p> dselect &#8211; Debian package management frontend</p>
-<h2>SYNOPSIS</h2>
-<p> <code>dselect</code> [<i>option</i>&#8230;] [<i>action</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>dselect</code> is one of the primary user interfaces for managing packages on a Debian system. At the <code>dselect</code> main menu, the system administrator can:<br/>
-&nbsp;&#8211; Update the list of available package versions,<br/>
-&nbsp;&#8211; View the status of installed and available packages,<br/>
-&nbsp;&#8211; Alter package selections and manage dependencies,<br/>
-&nbsp;&#8211; Install new packages or upgrade to newer versions. </p>
-<p> <code>dselect</code> operates as a front-end to <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1), the low-level debian package handling tool. It features a full-screen package selections manager with package depends and conflicts resolver. When run with administrator privileges, packages can be installed, upgraded and removed. Various access methods can be configured to retrieve available package version information and installable packages from package repositories. Depending on the used access method, these repositories can be public archive servers on the internet, local archive servers or cdroms. The recommended access method is <i>apt</i>, which is provided by the package <code>apt</code>. </p>
-<p> Normally <code>dselect</code> is invoked without parameters. An interactive menu is presented, offering the user a list of actions. If an action is given as argument, then that action is started immediately. Several command line parameters are still available to modify the running behaviour of <code>dselect</code> or show additional information about the program.</p>
-<h2>OPTIONS</h2>
-<p> All options can be specified both on the command line and in the <code>dselect</code> configuration file <i>/etc/dpkg/dselect.cfg</i> or the files on the configuration directory <i>/etc/dpkg/dselect.cfg.d/</i>. Each line in the configuration file is either an option (exactly the same as the command line option but without leading hyphens) or a comment (if it starts with a <code>#</code>). </p>
-<dl>
-<dt><code>--admindir</code><i> directory</i></dt>
-<dd> Changes the directory where the dpkg `<i>status</i>&#8216;, `<i>available</i>&#8216; and similar files are located. This defaults to <i>/var/lib/dpkg</i> and normally there shouldn&#8217;t be any need to change it.</dd>
-<dt><code>--debug</code><i> file </i>| <code>-D</code><i>file</i></dt>
-<dd> Turn on debugging. Debugging information is sent to <i>file</i>.</dd>
-<dt><code>--expert</code></dt>
-<dd> Turns on expert mode, i.e. doesn&#8217;t display possibly annoying help messages.</dd>
-<dt><code>--colour</code>|<code>--color</code> <i>screenpart:</i>[<i>foreground</i>],[<i>background</i>][<i>:attr</i>[<i>+attr+&#8230;</i>]]</dt>
-<dd> Configures screen colors. This works only if your display supports colors. This option may be used multiple times (and is best used in <i>dselect.cfg</i>). Each use changes the color (and optionally, other attributes) of one part of the screen. The parts of the screen (from top to bottom) are:</dd>
-<dl>
-<dl>
-<dt><code>title</code></dt>
-<dd> The screen title.</dd>
-<dt><code>listhead</code></dt>
-<dd> The header line above the list of packages.</dd>
-<dt><code>list</code></dt>
-<dd> The scrolling list of packages (and also some help text).</dd>
-<dt><code>listsel</code></dt>
-<dd> The selected item in the list.</dd>
-<dt><code>pkgstate</code></dt>
-<dd> In the list of packages, the text indicating the current state of each package.</dd>
-<dt><code>pkgstatesel</code></dt>
-<dd> In the list of packages, the text indicating the current state of the currently selected package.</dd>
-<dt><code>infohead</code></dt>
-<dd> The header line that displays the state of the currently selected package.</dd>
-<dt><code>infodesc</code></dt>
-<dd> The package&#8217;s short description.</dd>
-<dt><code>info</code></dt>
-<dd> Used to display package info such as the package&#8217;s description.</dd>
-<dt><code>infofoot</code></dt>
-<dd> The last line of the screen when selecting packages.</dd>
-<dt><code>query</code></dt>
-<dd> Used to display query lines</dd>
-<dt><code>helpscreen</code></dt>
-<dd> Color of help screens.</dd></dl>
-</dl>
-<dd> After the part of the screen comes a colon and the color specification. You can specify either the foreground color, the background color, or both, overriding the compiled-in colors. Use standard curses color names.</dd>
-<dd> Optionally, after the color specification is another colon, and an attribute specification. This is a list of one or more attributes, separated by plus (&quot;+&quot;) characters. Available attributes include (not all of these will work on all terminals): normal, standout, underline, reverse, blink, bright, dim, bold</dd>
-<dt><code>--help</code></dt>
-<dd> Print a brief help text and exit successfully.</dd>
-<dt><code>--version</code></dt>
-<dd> Print version information and exit successfully.</dd></dl>
-<h2>ACTIONS</h2>
-<p> When <code>dselect</code> is started it can perform the following actions, either directly if it was specified on the command line or by prompting the user with a menu of available actions if running interactively:</p>
-<h3>access</h3>
-<p> Choose and configure an access method to access package repositories. </p>
-<p> By default, <code>dselect</code> provides several methods such as <i>cdrom</i>, <i>multi_cd</i>, <i>nfs</i>, <i>multi_nfs</i>, <i>harddisk</i>, <i>mounted</i>, <i>multi_mount</i>, <i>floppy</i> or <i>ftp</i>, but other packages may provide additional methods, eg. the <i>apt</i> access method provided by the <code>apt</code> package. </p>
-<p> The use of the <i>apt</i> access method is strongly recommended. </p>
-<h3>update</h3>
-<p> Refresh the available packages database. </p>
-<p> Retrieves a list of available package versions from the package repository, configured for the current access method, and update the dpkg database. The package lists are commonly provided by the repository as files named <i>Packages</i> or <i>Packages.gz</i>. These files can be generated by repository maintainers, using the program <code><a href="/docs/linux/man/1-dpkg-scanpackages/">dpkg-scanpackages</a></code>(1). </p>
-<p> Details of the update action depend on the access method&#8217;s implementation. Normally the process is straightforward and requires no user interaction. </p>
-<h3>select</h3>
-<p> View or manage package selections and dependencies. </p>
-<p> This is the main function of <code>dselect</code>. In the select screen, the user can review a list of all available and installed packages. When run with administrator privileges, it is also possible to interactively change packages selection state. <code>dselect</code> tracks the implications of these changes to other depending or conflicting packages. </p>
-<p> When a conflict or failed depends is detected, a dependency resolution subscreen is prompted to the user. In this screen, a list of conflicting or depending packages is shown, and for each package listed, the reason for its listing is shown. The user may apply the suggestions proposed by <code>dselect</code>, override them, or back out all the changes, including the ones that created the unresolved depends or conflicts. </p>
-<p> The use of the interactive package selections management screen is explained in more detail below. </p>
-<h3>install</h3>
-<p> Installs selected packages. </p>
-<p> The configured access method will fetch installable or upgradable packages from the relevant repositories and install these using <code>dpkg</code>. Depending on the implementation of the access method, all packages can be prefetched before installation, or fetched when needed. Some access methods may also remove packages that were marked for removal. </p>
-<p> If an error occurred during install, it is usually advisable to run install again. In most cases, the problems will disappear or be solved. If problems persist or the installation performed was incorrect, please investigate into the causes and circumstances, and file a bug in the Debian bug tracking system. Instructions on how to do this can be found at <a rel="nofollow" href="https://bugs.debian.org/">https://bugs.debian.org/</a> or by reading the documentation for <code>bug</code>(1) or <code>reportbug</code>(1), if these are installed. </p>
-<p> Details of the install action depend on the access method&#8217;s implementation. The user&#8217;s attention and input may be required during installation, configuration or removal of packages. This depends on the maintainer scripts in the package. Some packages make use of the <code><a href="/docs/linux/man/1-debconf/">debconf</a></code>(1) library, allowing for more flexible or even automated installation setups. </p>
-<h3>config</h3>
-<p> Configures any previously installed, but not fully configured packages. </p>
-<h3>remove</h3>
-<p> Removes or purges installed packages, that are marked for removal. </p>
-<h3>quit</h3>
-<p> Quit <code>dselect</code> </p>
-<p> Exits the program with zero (successful) errorcode. </p>
-<h2>PACKAGE SELECTIONS MANAGEMENT</h2>
-<h3>Introduction</h3>
-<p> <code>dselect</code> directly exposes the administrator to some of the complexities involved with managing large sets of packages with many interdependencies. For a user who is unfamiliar with the concepts and the ways of the debian package management system, it can be quite overwhelming. Although <code>dselect</code> is aimed at easing package management and administration, it is only instrumental in doing so and can not be assumed to be a sufficient substitute for administrator skill and understanding. The user is required to be familiar with the concepts underlying the Debian packaging system. In case of doubt, consult the <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) manpage and the Debian Policy manual, contained in the <code>debian-policy</code> package. </p>
-<p> Unless <code>dselect</code> is run in expert or immediate mode, a help screen is first displayed when choosing this action from the menu. The user is <i>strongly</i> advised to study all of the information presented in the online help screens, when one pops up. The online help screens can at any time be invoked with the <code>&#8216;?&#8217;</code> key. </p>
-<h3>Screen layout</h3>
-<p> The select screen is by default split in a top and a bottom half. The top half shows a list of packages. A cursor bar can select an individual package, or a group of packages, if applicable, by selecting the group header. The bottom half of the screen shows some details about the package currently selected in the top half of the screen. The type of detail that is displayed can be varied. </p>
-<p> Pressing the <code>&#8216;I&#8217;</code> key toggles a full-screen display of the packages list, an enlarged view of the package details, or the equally split screen. </p>
-<h3>Package details view</h3>
-<p> The package details view by default shows the extended package description for the package that is currently selected in the packages status list. The type of detail can be toggled by pressing the <code>&#8216;i&#8217;</code> key. This alternates between:<br/>
-&nbsp;&#8211; the extended description<br/>
-&nbsp;&#8211; the control information for the installed version<br/>
-&nbsp;&#8211; the control information for the available version </p>
-<p> In a dependency resolution screen, there is also the possibility of viewing the specific unresolved depends or conflicts related to the package and causing it to be listed. </p>
-<h3>Packages status list</h3>
-<p> The main select screen displays a list of all packages known to the debian package management system. This includes packages installed on the system and packages known from the available packages database. </p>
-<p> For every package, the list shows the package&#8217;s status, priority, section, installed and available architecture, installed and available versions, the package name and its short description, all in one line. By pressing the <code>&#8216;A&#8217;</code> key, the display of the installed and available architecture can be toggled between on an off. By pressing the <code>&#8216;V&#8217;</code> key, the display of the installed and available version can be toggled between on an off. By pressing the <code>&#8216;v&#8217;</code> key, the package status display is toggled between verbose and shorthand. Shorthand display is the default. </p>
-<p> The shorthand status indication consists of four parts: an error flag, which should normally be clear, the current status, the last selection state and the current selection state. The first two relate to the actual state of the package, the second pair are about the selections set by the user. </p>
-<p> These are the meanings of the shorthand package status indicator codes:<br/>
-&nbsp;Error flag:<br/>
-&nbsp;&nbsp;<i>empty</i>&nbsp;&nbsp;&nbsp;no error<br/>
-&nbsp;&nbsp;<code>R</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serious error, needs reinstallation;<br/>
-&nbsp;Installed state:<br/>
-&nbsp;&nbsp;<i>empty</i>&nbsp;&nbsp;&nbsp;not installed;<br/>
-&nbsp;&nbsp;<code>*</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fully installed and configured;<br/>
-&nbsp;&nbsp;<code>--</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;not installed but some config files may remain;<br/>
-&nbsp;&nbsp;<code>U</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unpacked but not yet configured;<br/>
-&nbsp;&nbsp;<code>C</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;half-configured&nbsp;(an error happened);<br/>
-&nbsp;&nbsp;<code>I</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;half-installed&nbsp;(an error happened).<br/>
-&nbsp;Current and requested selections:<br/>
-&nbsp;&nbsp;<code>*</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;marked for installation or upgrade;<br/>
-&nbsp;&nbsp;<code>--</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;marked for removal, configuration files remain;<br/>
-&nbsp;&nbsp;<code>=</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on hold: package will not be processed at all;<br/>
-&nbsp;&nbsp;<code>_</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;marked for purge, also remove configuration;<br/>
-&nbsp;&nbsp;<code>n</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;package is new and has yet to be marked. </p>
-<h3>Cursor and screen movement</h3>
-<p> The package selection list and the dependency conflict resolution screens can be navigated using motion commands mapped to the following keys: </p>
-<p>&nbsp;&nbsp;<code>p, Up, k</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;move cursor bar up<br/>
-&nbsp;&nbsp;<code>n, Down, j</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;move cursor bar down<br/>
-&nbsp;&nbsp;<code>P, Pgup, Backspace</code>&nbsp;scroll list 1 page up<br/>
-&nbsp;&nbsp;<code>N, Pgdn, Space</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll list 1 page down<br/>
-&nbsp;&nbsp;<code>^p</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll list 1 line up<br/>
-&nbsp;&nbsp;<code>^n</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll list 1 line down<br/>
-&nbsp;&nbsp;<code>t, Home</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jump to top of list<br/>
-&nbsp;&nbsp;<code>e, End</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;jump to end of list<br/>
-&nbsp;&nbsp;<code>u</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll info 1 page up<br/>
-&nbsp;&nbsp;<code>d</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll info 1 page down<br/>
-&nbsp;&nbsp;<code>^u</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll info 1 line up<br/>
-&nbsp;&nbsp;<code>^d</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scroll info 1 line down<br/>
-&nbsp;&nbsp;<code>B, Left-arrow</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pan display 1/3 screen left<br/>
-&nbsp;&nbsp;<code>F, Right-arrow</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pan display 1/3 screen right<br/>
-&nbsp;&nbsp;<code>^b</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pan display 1 character left<br/>
-&nbsp;&nbsp;<code>^f</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pan display 1 character right </p>
-<h3>Searching and sorting</h3>
-<p> The list of packages can be searched by package name. This is done by pressing <code>&#8216;/&#8217;</code>, and typing a simple search string. The string is interpreted as a <code><a href="/docs/linux/man/7-regex/">regex</a></code>(7) regular expression. If you add <code>&#8216;/d&#8217;</code> to the search expression, dselect will also search in descriptions. If you add <code>&#8216;/i&#8217;</code> the search will be case insensitive. You may combine these two suffixes like this: <code>&#8216;/id&#8217;</code>. Repeated searching is accomplished by repeatedly pressing the <code>&#8216;n&#8217;</code> or <code>&#8216;\&#8217;</code> keys, until the wanted package is found. If the search reaches the bottom of the list, it wraps to the top and continues searching from there. </p>
-<p> The list sort order can be varied by pressing the <code>&#8216;o&#8217;</code> and <code>&#8216;O&#8217;</code> keys repeatedly. The following nine sort orderings can be selected:<br/>
-&nbsp;alphabet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;available&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;status<br/>
-&nbsp;priority+section&nbsp;&nbsp;available+priority&nbsp;&nbsp;status+priority<br/>
-&nbsp;section+priority&nbsp;&nbsp;available+section&nbsp;&nbsp;&nbsp;status+section<br/>
- Where not listed above explicitly, alphabetic order is used as the final subordering sort key. </p>
-<h3>Altering selections</h3>
-<p> The requested selection state of individual packages may be altered with the following commands:<br/>
-&nbsp;&nbsp;<code>+, Insert</code>&nbsp;&nbsp;&nbsp;&nbsp;install or upgrade<br/>
-&nbsp;&nbsp;<code>=, H</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hold in present state and version<br/>
-&nbsp;&nbsp;<code>:, G</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unhold: upgrade or leave uninstalled<br/>
-&nbsp;&nbsp;<code>-, Delete</code>&nbsp;&nbsp;&nbsp;&nbsp;remove, but leave configuration<br/>
-&nbsp;&nbsp;<code>_</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remove&nbsp;&amp;&nbsp;purge configuration </p>
-<p> When the change request results in one or more unsatisfied depends or conflicts, <code>dselect</code> prompts the user with a dependency resolution screen. This will be further explained below. </p>
-<p> It is also possible to apply these commands to groups of package selections, by pointing the cursor bar onto a group header. The exact grouping of packages is dependent on the current list ordering settings. </p>
-<p> Proper care should be taken when altering large groups of selections, because this can instantaneously create large numbers of unresolved depends or conflicts, all of which will be listed in one dependency resolution screen, making them very hard to handle. In practice, only hold and unhold operations are useful when applied to groups. </p>
-<h3>Resolving depends and conflicts</h3>
-<p> When the change request results in one or more unsatisfied depends or conflicts, <code>dselect</code> prompts the user with a dependency resolution screen. First however, an informative help screen is displayed. </p>
-<p> The top half of this screen lists all the packages that will have unresolved depends or conflicts, as a result of the requested change, and all the packages whose installation can resolve any of these depends or whose removal can resolve any of the conflicts. The bottom half defaults to show the depends or conflicts that cause the currently selected package to be listed. </p>
-<p> When the sublist of packages is displayed initially, <code>dselect</code> may have already set the requested selection status of some of the listed packages, in order to resolve the depends or conflicts that caused the dependency resolution screen to be displayed. Usually, it is best to follow up the suggestions made by <code>dselect</code>. </p>
-<p> The listed packages&#8217; selection state may be reverted to the original settings, as they were before the unresolved depends or conflicts were created, by pressing the <code>&#8216;R&#8217;</code> key. By pressing the <code>&#8216;D&#8217;</code> key, the automatic suggestions are reset, but the change that caused the dependency resolution screen to be prompted is kept as requested. Finally, by pressing <code>&#8216;U&#8217;</code>, the selections are again set to the automatic suggestion values. </p>
-<h3>Establishing the requested selections</h3>
-<p> By pressing <code>enter</code>, the currently displayed set of selections is accepted. If <code>dselect</code> detects no unresolved depends as a result of the requested selections, the new selections will be set. However, if there are any unresolved depends, <code>dselect</code> will again prompt the user with a dependency resolution screen. </p>
-<p> To alter a set of selections that creates unresolved depends or conflicts and forcing <code>dselect</code> to accept it, press the <code>&#8216;Q&#8217;</code> key. This sets the selections as specified by the user, unconditionally. Generally, don&#8217;t do this unless you&#8217;ve read the fine print. </p>
-<p> The opposite effect, to back out any selections change requests and go back to the previous list of selections, is attained by pressing the <code>&#8216;X&#8217;</code> or <code>escape</code> keys. By repeatedly pressing these keys, any possibly detrimental changes to the requested package selections can be backed out completely to the last established settings. </p>
-<p> If you mistakenly establish some settings and wish to revert all the selections to what is currently installed on the system, press the <code>&#8216;C&#8217;</code> key. This is somewhat similar to using the unhold command on all packages, but provides a more obvious panic button in cases where the user pressed <code>enter</code> by accident. </p>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>HOME</code></dt>
-<dd> If set, <code>dselect</code> will use it as the directory from which to read the user specific configuration file.</dd></dl>
-<h2>BUGS</h2>
-<p> The <code>dselect</code> package selection interface is confusing to some new users. Reportedly, it even makes seasoned kernel developers cry. </p>
-<p> The documentation is lacking. </p>
-<p> There is no help option in the main menu. </p>
-<p> The visible list of available packages cannot be reduced. </p>
-<p> The built in access methods can no longer stand up to current quality standards. Use the access method provided by apt, it is not only not broken, it is also much more flexible than the built in access methods.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1), <code><a href="/docs/linux/man/8-apt-get/">apt-get</a></code>(8), <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5), <code><a href="/docs/linux/man/5-deb/">deb</a></code>(5). </p>
+<p>dselect – Debian package management frontend</p> <h2>SYNOPSIS</h2>
+<pre><code>dselect [option...] [command...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dselect</b> is one of the primary user interfaces for managing packages on a Debian system. At the <b>dselect</b> main menu, the system administrator can:</p>
+<ul> <li>Update the list of available package versions,</li> <li>View the status of installed and available packages,</li> <li>Alter package selections and manage dependencies,</li> <li>Install new packages or upgrade to newer versions.</li>
+</ul>
+<p><b>dselect</b> operates as a front-end to <b><a href="/docs/linux/man/1-dpkg/">dpkg</a></b>(1), the low-level Debian package handling tool. It features a full-screen package selections manager with package depends and conflicts resolver. When run with administrator privileges, packages can be installed, upgraded and removed. Various access methods can be configured to retrieve available package version information and installable packages from package repositories. Depending on the used access method, these repositories can be public archive servers on the internet, local archive servers or media discs. The recommended access method is <i>apt</i>, which is provided by the package <b><a href="/docs/linux/man/8-apt/">apt</a></b>(8).</p>
+<p>Normally <b>dselect</b> is invoked without parameters. An interactive menu is presented, offering the user a list of commands. If a command is given as argument, then that command is started immediately. Several command line parameters are still available to modify the running behaviour of <b>dselect</b> or show additional information about the program.</p> <h2>OPTIONS</h2>
+<p>All options can be specified both on the command line and in the <b>dselect</b> configuration file <i>/etc/dpkg/dselect.cfg</i> or the files on the configuration directory <i>/etc/dpkg/dselect.cfg.d/</i>. Each line in the configuration file is either an option (exactly the same as the command line option but without leading hyphens) or a comment (if it starts with a ‘<b>#</b>’).</p>
+<dl> 
+<dt><b>--admindir</b> <i>directory</i></dt> 
+<dd>Changes the directory where the dpkg ‘<i>status</i>’, ‘<i>available</i>’ and similar files are located. Defaults to <i>/var/lib/dpkg</i> if <b>DPKG_ADMINDIR</b> has not been set.</dd> 
+<dt><b>--instdir</b> <i>directory</i></dt> 
+<dd>Set the installation directory, which refers to the directory where packages get installed (since dpkg 1.21.2). Defaults to «<i>/</i>» if <b>DPKG_ROOT</b> has not been set.</dd> 
+<dt><b>--root</b> <i>directory</i></dt> 
+<dd>Set the root directory to <i>directory</i>, which sets the installation directory to «<i>directory</i>» and the administrative directory to «<i>directory</i>/var/lib/dpkg» (since dpkg 1.21.0).</dd> 
+<dt><b>-D</b><i>file</i>, <b>--debug</b> <i>file</i></dt> 
+<dd>Turn on debugging. Debugging information is sent to <i>file</i>.</dd> 
+<dt><b>--expert</b></dt> 
+<dd>Turns on expert mode, i.e. doesn't display possibly annoying help messages.</dd> 
+<dt><b>--color</b> <i>screenpart</i>:[<i>foreground</i>],[<i>background</i>][:<i>attr</i>[<i>+attr</i>]...]</dt> 
+ 
+<dt><b>--colour</b> <i>screenpart</i>:[<i>foreground</i>],[<i>background</i>][:<i>attr</i>[<i>+attr</i>]...]</dt> 
+<dd>Configures screen colors. This works only if your display supports colors. This option may be used multiple times (and is best used in <i>dselect.cfg</i>). Each use changes the color (and optionally, other attributes) of one part of the screen. The parts of the screen (from top to bottom) are:</dd>
+</dl> <dl> 
+<dt><b>title</b></dt> 
+<dd>The screen title.</dd> 
+<dt><b>listhead</b></dt> 
+<dd>The header line above the list of packages.</dd> 
+<dt><b>list</b></dt> 
+<dd>The scrolling list of packages (and also some help text).</dd> 
+<dt><b>listsel</b></dt> 
+<dd>The selected item in the list.</dd> 
+<dt><b>pkgstate</b></dt> 
+<dd>In the list of packages, the text indicating the current state of each package.</dd> 
+<dt><b>pkgstatesel</b></dt> 
+<dd>In the list of packages, the text indicating the current state of the currently selected package.</dd> 
+<dt><b>infohead</b></dt> 
+<dd>The header line that displays the state of the currently selected package.</dd> 
+<dt><b>infodesc</b></dt> 
+<dd>The package's short description.</dd> 
+<dt><b>info</b></dt> 
+<dd>Used to display package info such as the package's description.</dd> 
+<dt><b>infofoot</b></dt> 
+<dd>The last line of the screen when selecting packages.</dd> 
+<dt><b>query</b></dt> 
+<dd>Used to display query lines</dd> 
+<dt><b>helpscreen</b></dt> 
+<dd>Color of help screens.</dd>
+</dl> <p>After the part of the screen comes a colon and the color specification. You can specify either the foreground color, the background color, or both, overriding the compiled-in colors. Use standard curses color names.</p>
+<p>Optionally, after the color specification is another colon, and an attribute specification. This is a list of one or more attributes, separated by plus (‘+’) characters. Available attributes include (not all of these will work on all terminals): <b>normal</b>, <b>standout</b>, <b>underline</b>, <b>reverse</b>, <b>blink</b>, <b>bright</b>, <b>dim</b>, <b>bold</b></p> <dl> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Print a brief help text and exit successfully.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print version information and exit successfully.</dd>
+</dl> <h2>COMMANDS</h2>
+<p>When <b>dselect</b> is started it can perform the following commands, either directly if it was specified on the command line or by prompting the user with a menu of available commands if running interactively:</p> <h3>access</h3>
+<p>Choose and configure an access method to access package repositories.</p>
+<p>By default, <b>dselect</b> provides several methods such as <i>media</i>, <i>file</i> or <i>ftp</i>, but other packages may provide additional methods, for example the <i>apt</i> access method provided by the <b><a href="/docs/linux/man/8-apt/">apt</a></b>(8) package.</p>
+<p>The use of the <i>apt</i> access method is strongly recommended.</p> <h3>update</h3>
+<p>Refresh the available packages database.</p>
+<p>Retrieves a list of available package versions from the package repository, configured for the current access method, and update the dpkg database. The package lists are commonly provided by the repository as files named <i>Packages</i> or <i>Packages.gz</i>. These files can be generated by repository maintainers, using the program <b><a href="/docs/linux/man/1-dpkg-scanpackages/">dpkg-scanpackages</a></b>(1).</p>
+<p>Details of the update command depend on the access method's implementation. Normally the process is straightforward and requires no user interaction.</p> <h3>select</h3>
+<p>View or manage package selections and dependencies.</p>
+<p>This is the main function of <b>dselect</b>. In the select screen, the user can review a list of all available and installed packages. When run with administrator privileges, it is also possible to interactively change packages selection state. <b>dselect</b> tracks the implications of these changes to other depending or conflicting packages.</p>
+<p>When a conflict or failed depends is detected, a dependency resolution subscreen is prompted to the user. In this screen, a list of conflicting or depending packages is shown, and for each package listed, the reason for its listing is shown. The user may apply the suggestions proposed by <b>dselect</b>, override them, or back out all the changes, including the ones that created the unresolved depends or conflicts.</p>
+<p>The use of the interactive package selections management screen is explained in more detail below.</p> <h3>install</h3>
+<p>Installs selected packages.</p>
+<p>The configured access method will fetch installable or upgradable packages from the relevant repositories and install these using <b>dpkg</b>. Depending on the implementation of the access method, all packages can be prefetched before installation, or fetched when needed. Some access methods may also remove packages that were marked for removal.</p>
+<p>If an error occurred during install, it is usually advisable to run install again. In most cases, the problems will disappear or be solved. If problems persist or the installation performed was incorrect, please investigate into the causes and circumstances, and file a bug in the Debian bug tracking system. Instructions on how to do this can be found at &lt;https://bugs.debian.org/&gt; or by reading the documentation for <b>bug</b>(1) or <b>reportbug</b>(1), if these are installed.</p>
+<p>Details of the install command depend on the access method's implementation. The user's attention and input may be required during installation, configuration or removal of packages. This depends on the maintainer scripts in the package. Some packages make use of the <b><a href="/docs/linux/man/1-debconf/">debconf</a></b>(1) library, allowing for more flexible or even automated installation setups.</p> <h3>config</h3>
+<p>Configures any previously installed, but not fully configured packages.</p> <h3>remove</h3>
+<p>Removes or purges installed packages, that are marked for removal.</p> <h3>quit</h3>
+<p>Quit <b>dselect</b>.</p>
+<p>Exits the program with zero (successful) error code.</p> <h2>PACKAGE SELECTIONS MANAGEMENT</h2> <h3>Introduction</h3>
+<p><b>dselect</b> directly exposes the administrator to some of the complexities involved with managing large sets of packages with many interdependencies. For a user who is unfamiliar with the concepts and the ways of the Debian package management system, it can be quite overwhelming. Although <b>dselect</b> is aimed at easing package management and administration, it is only instrumental in doing so and cannot be assumed to be a sufficient substitute for administrator skill and understanding. The user is required to be familiar with the concepts underlying the Debian packaging system. In case of doubt, consult the <b><a href="/docs/linux/man/1-dpkg/">dpkg</a></b>(1) manual page and the distribution policy.</p>
+<p>Unless <b>dselect</b> is run in expert or immediate mode, a help screen is first displayed when choosing this command from the menu. The user is <i>strongly</i> advised to study all of the information presented in the online help screens, when one pops up. The online help screens can at any time be invoked with the ‘<b>?</b>’ key.</p> <h3>Screen layout</h3>
+<p>The select screen is by default split in a top and a bottom half. The top half shows a list of packages. A cursor bar can select an individual package, or a group of packages, if applicable, by selecting the group header. The bottom half of the screen shows some details about the package currently selected in the top half of the screen. The type of detail that is displayed can be varied.</p>
+<p>Pressing the ‘<b>I</b>’ key toggles a full-screen display of the packages list, an enlarged view of the package details, or the equally split screen.</p> <h3>Package details view</h3>
+<p>The package details view by default shows the extended package description for the package that is currently selected in the packages status list. The type of detail can be toggled by pressing the ‘<b>i</b>’ key. This alternates between:</p>
+<ul> <li>the extended description</li> <li>the control information for the installed version</li> <li>the control information for the available version</li>
+</ul>
+<p>In a dependency resolution screen, there is also the possibility of viewing the specific unresolved depends or conflicts related to the package and causing it to be listed.</p> <h3>Packages status list</h3>
+<p>The main select screen displays a list of all packages known to the Debian package management system. This includes packages installed on the system and packages known from the available packages database.</p>
+<p>For every package, the list shows the package's status, priority, section, installed and available architecture, installed and available versions, the package name and its short description, all in one line. By pressing the ‘<b>A</b>’ key, the display of the installed and available architecture can be toggled between on an off. By pressing the ‘<b>V</b>’ key, the display of the installed and available version can be toggled between on an off. By pressing the ‘<b>v</b>’ key, the package status display is toggled between verbose and shorthand. Shorthand display is the default.</p>
+<p>The shorthand status indication consists of four parts: an error flag, which should normally be clear, the current status, the last selection state and the current selection state. The first two relate to the actual state of the package, the second pair are about the selections set by the user.</p>
+<p>These are the meanings of the shorthand package status indicator codes:</p>
+
+<p>Error flag:</p><dl> 
+<dt><i>empty</i> no error</dt> 
+ 
+<dt><b>R</b> serious error, needs reinstallation;</dt> 
+
+</dl> <p>Installed state:</p>
+<dl> 
+<dt><i>empty</i> not installed;</dt> 
+ 
+<dt><b>*</b> fully installed and configured;</dt> 
+ 
+<dt><b>-</b> not installed but some config files may remain;</dt> 
+ 
+<dt><b>U</b> unpacked but not yet configured;</dt> 
+ 
+<dt><b>C</b> half-configured (an error happened);</dt> 
+ 
+<dt><b>I</b> half-installed (an error happened).</dt> 
+
+</dl> <p>Current and requested selections:</p>
+<dl> 
+<dt><b>*</b> marked for installation or upgrade;</dt> 
+ 
+<dt><b>-</b> marked for removal, configuration files remain;</dt> 
+ 
+<dt><b>=</b> on hold: package will not be processed at all;</dt> 
+ 
+<dt><b>_</b> marked for purge, also remove configuration;</dt> 
+ 
+<dt><b>n</b> package is new and has yet to be marked.</dt> 
+
+</dl>  <h3>Cursor and screen movement</h3>
+<p>The package selection list and the dependency conflict resolution screens can be navigated using motion commands mapped to the following keys:</p> <dl> 
+<dt><b>p, Up, k</b> move cursor bar up</dt> 
+ 
+<dt><b>n, Down, j</b> move cursor bar down</dt> 
+ 
+<dt><b>P, Pgup, Backspace</b> scroll list 1 page up</dt> 
+ 
+<dt><b>N, Pgdn, Space</b> scroll list 1 page down</dt> 
+ 
+<dt><b>^p</b> scroll list 1 line up</dt> 
+ 
+<dt><b>^n</b> scroll list 1 line down</dt> 
+ 
+<dt><b>t, Home</b> jump to top of list</dt> 
+ 
+<dt><b>e, End</b> jump to end of list</dt> 
+ 
+<dt><b>u</b> scroll info 1 page up</dt> 
+ 
+<dt><b>d</b> scroll info 1 page down</dt> 
+ 
+<dt><b>^u</b> scroll info 1 line up</dt> 
+ 
+<dt><b>^d</b> scroll info 1 line down</dt> 
+ 
+<dt><b>B, Left-arrow</b> pan display 1/3 screen left</dt> 
+ 
+<dt><b>F, Right-arrow</b> pan display 1/3 screen right</dt> 
+ 
+<dt><b>^b</b> pan display 1 character left</dt> 
+ 
+<dt><b>^f</b> pan display 1 character right</dt> 
+
+</dl>  <h3>Searching and sorting</h3>
+<p>The list of packages can be searched by package name. This is done by pressing ‘<b>/</b>’, and typing a simple search string. The string is interpreted as a <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7) regular expression. If you add ‘<b>/d</b>’ to the search expression, dselect will also search in descriptions. If you add ‘<b>/i</b>’ the search will be case insensitive. You may combine these two suffixes like this: ‘<b>/id</b>’. Repeated searching is accomplished by repeatedly pressing the ‘<b>n</b>’ or ‘<b>\</b>’ keys, until the wanted package is found. If the search reaches the bottom of the list, it wraps to the top and continues searching from there.</p>
+<p>The list sort order can be varied by pressing the ‘<b>o</b>’ and ‘<b>O</b>’ keys repeatedly. The following nine sort orderings can be selected:</p> <dl> 
+<dt><b>alphabet</b></dt> 
+ 
+<dt><b>priority+section</b></dt> 
+ 
+<dt><b>section+priority</b></dt> 
+ 
+<dt><b>available</b></dt> 
+ 
+<dt><b>available+priority</b></dt> 
+ 
+<dt><b>available+section</b></dt> 
+ 
+<dt><b>status</b></dt> 
+ 
+<dt><b>status+priority</b></dt> 
+ 
+<dt><b>status+section</b></dt> 
+
+</dl> 
+<p>Where not listed above explicitly, alphabetic order is used as the final subordering sort key.</p> <h3>Altering selections</h3>
+<p>The requested selection state of individual packages may be altered with the following commands:</p> <dl> 
+<dt><b>+, Insert</b> install or upgrade</dt> 
+ 
+<dt><b>=, H</b> hold in present state and version</dt> 
+ 
+<dt><b>:, G</b> unhold: upgrade or leave uninstalled</dt> 
+ 
+<dt><b>-, Delete</b> remove, but leave configuration</dt> 
+ 
+<dt><b>_</b> remove &amp; purge configuration</dt> 
+
+</dl> 
+<p>When the change request results in one or more unsatisfied depends or conflicts, <b>dselect</b> prompts the user with a dependency resolution screen. This will be further explained below.</p>
+<p>It is also possible to apply these commands to groups of package selections, by pointing the cursor bar onto a group header. The exact grouping of packages is dependent on the current list ordering settings.</p>
+<p>Proper care should be taken when altering large groups of selections, because this can instantaneously create large numbers of unresolved depends or conflicts, all of which will be listed in one dependency resolution screen, making them very hard to handle. In practice, only hold and unhold operations are useful when applied to groups.</p> <h3>Resolving depends and conflicts</h3>
+<p>When the change request results in one or more unsatisfied depends or conflicts, <b>dselect</b> prompts the user with a dependency resolution screen. First however, an informative help screen is displayed.</p>
+<p>The top half of this screen lists all the packages that will have unresolved depends or conflicts, as a result of the requested change, and all the packages whose installation can resolve any of these depends or whose removal can resolve any of the conflicts. The bottom half defaults to show the depends or conflicts that cause the currently selected package to be listed.</p>
+<p>When the sublist of packages is displayed initially, <b>dselect</b> may have already set the requested selection status of some of the listed packages, in order to resolve the depends or conflicts that caused the dependency resolution screen to be displayed. Usually, it is best to follow up the suggestions made by <b>dselect</b>.</p>
+<p>The listed packages' selection state may be reverted to the original settings, as they were before the unresolved depends or conflicts were created, by pressing the ‘<b>R</b>’ key. By pressing the ‘<b>D</b>’ key, the automatic suggestions are reset, but the change that caused the dependency resolution screen to be prompted is kept as requested. Finally, by pressing ‘<b>U</b>’, the selections are again set to the automatic suggestion values.</p> <h3>Establishing the requested selections</h3>
+<p>By pressing <b>enter</b>, the currently displayed set of selections is accepted. If <b>dselect</b> detects no unresolved depends as a result of the requested selections, the new selections will be set. However, if there are any unresolved depends, <b>dselect</b> will again prompt the user with a dependency resolution screen.</p>
+<p>To alter a set of selections that creates unresolved depends or conflicts and forcing <b>dselect</b> to accept it, press the ‘<b>Q</b>’ key. This sets the selections as specified by the user, unconditionally. Generally, don't do this unless you've read the fine print.</p>
+<p>The opposite effect, to back out any selections change requests and go back to the previous list of selections, is attained by pressing the ‘<b>X</b>’ or <b>escape</b> keys. By repeatedly pressing these keys, any possibly detrimental changes to the requested package selections can be backed out completely to the last established settings.</p>
+<p>If you mistakenly establish some settings and wish to revert all the selections to what is currently installed on the system, press the ‘<b>C</b>’ key. This is somewhat similar to using the unhold command on all packages, but provides a more obvious panic button in cases where the user pressed <b>enter</b> by accident.</p> <h2>EXIT STATUS</h2>
+<dl> 
+<dt><b>0</b></dt> 
+<dd>The requested command was successfully performed.</dd> 
+<dt><b>2</b></dt> 
+<dd>Fatal or unrecoverable error due to invalid command-line usage, or interactions with the system, such as accesses to the database, memory allocations, etc.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>DPKG_ROOT</b></dt> 
+<dd>If set and the <b>--instdir</b> or <b>--root</b> options have not been specified, it will be used as the filesystem root directory (since dpkg 1.21.0).</dd> 
+<dt><b>DPKG_ADMINDIR</b></dt> 
+<dd>If set and the <b>--admindir</b> or <b>--root</b> option have not been specified, it will be used as the <b>dpkg</b> database directory (since dpkg 1.21.0).</dd> 
+<dt><b>HOME</b></dt> 
+<dd>If set, <b>dselect</b> will use it as the directory from which to read the user specific configuration file.</dd>
+</dl> <h2>BUGS</h2>
+<p>The <b>dselect</b> package selection interface is confusing to some new users. Reportedly, it even makes seasoned kernel developers cry.</p>
+<p>The documentation is lacking.</p>
+<p>There is no help option in the main menu.</p>
+<p>The visible list of available packages cannot be reduced.</p>
+<p>The built in access methods can no longer stand up to current quality standards. Use the access method provided by <b><a href="/docs/linux/man/8-apt/">apt</a></b>(8), it is not only not broken, it is also much more flexible than the built in access methods.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-dpkg/">dpkg</a></b>(1), <b><a href="/docs/linux/man/8-apt/">apt</a></b>(8), <b><a href="/docs/linux/man/5-sources-list/">sources.list</a></b>(5), <b><a href="/docs/linux/man/5-deb/">deb</a></b>(5).</p>

@@ -5,332 +5,320 @@ name: "dstat"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dstat/"
-description: "dstat – versatile tool for generating system resource statistics"
+description: "pcp-dstat – versatile tool for generating system resource statistics"
 ---
 
-<p> dstat &#8211; versatile tool for generating system resource statistics </p>
-<h2>SYNOPSIS</h2>
-<p> dstat [-afv] [options..] [delay [count]] </p>
-<h2>DESCRIPTION</h2>
-<p> Dstat is a versatile replacement for vmstat, iostat and ifstat. Dstat overcomes some of the limitations and adds some extra features. </p>
-<p> Dstat allows you to view all of your system resources instantly, you can eg. compare disk usage in combination with interrupts from your IDE controller, or compare the network bandwidth numbers directly with the disk throughput (in the same interval). </p>
-<p> Dstat also cleverly gives you the most detailed information in columns and clearly indicates in what magnitude and unit the output is displayed. Less confusion, less mistakes, more efficient. </p>
-<p> Dstat is unique in letting you aggregate block device throughput for a certain diskset or network bandwidth for a group of interfaces, ie. you can see the throughput for all the block devices that make up a single filesystem or storage system. </p>
-<p> Dstat allows its data to be directly written to a CSV file to be imported and used by OpenOffice, Gnumeric or Excel to create graphs. </p>
-<p> <code>Note</code> Users of Sleuthkit might find Sleuthkit&#8217;s dstat being renamed to datastat to avoid a name conflict. See Debian bug #283709 for more information. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>-c, --cpu</dt>
-<dd> enable cpu stats (system, user, idle, wait, hardware interrupt, software interrupt)</dd>
-<dt>-C 0,3,total</dt>
-<dd> include cpu0, cpu3 and total (when using -c/&#8211;cpu)</dd>
-<dt>-d, --disk</dt>
-<dd> enable disk stats (read, write)</dd>
-<dt>-D total,hda</dt>
-<dd> include total and hda (when using -d/&#8211;disk)</dd>
-<dt>-g, --page</dt>
-<dd> enable page stats (page in, page out)</dd>
-<dt>-i, --int</dt>
-<dd> enable interrupt stats</dd>
-<dt>-I 5,10</dt>
-<dd> include interrupt 5 and 10 (when using -i/&#8211;int)</dd>
-<dt>-l, --load</dt>
-<dd> enable load average stats (1 min, 5 mins, 15mins)</dd>
-<dt>-m, --mem</dt>
-<dd> enable memory stats (used, buffers, cache, free)</dd>
-<dt>-n, --net</dt>
-<dd> enable network stats (receive, send)</dd>
-<dt>-N eth1,total</dt>
-<dd> include eth1 and total (when using -n/&#8211;net)</dd>
-<dt>-p, --proc</dt>
-<dd> enable process stats (runnable, uninterruptible, new)</dd>
-<dt>-r, --io</dt>
-<dd> enable I/O request stats (read, write requests)</dd>
-<dt>-s, --swap</dt>
-<dd> enable swap stats (used, free)</dd>
-<dt>-S swap1,total</dt>
-<dd> include swap1 and total (when using -s/&#8211;swap)</dd>
-<dt>-t, --time</dt>
-<dd> enable time/date output</dd>
-<dt>-T, --epoch</dt>
-<dd> enable time counter (seconds since epoch)</dd>
-<dt>-y, --sys</dt>
-<dd> enable system stats (interrupts, context switches)</dd>
-<dt>--aio</dt>
-<dd> enable aio stats (asynchronous I/O)</dd>
-<dt>--fs, --filesystem</dt>
-<dd> enable filesystem stats (open files, inodes)</dd>
-<dt>--ipc</dt>
-<dd> enable ipc stats (message queue, semaphores, shared memory)</dd>
-<dt>--lock</dt>
-<dd> enable file lock stats (posix, flock, read, write)</dd>
-<dt>--raw</dt>
-<dd> enable raw stats (raw sockets)</dd>
-<dt>--socket</dt>
-<dd> enable socket stats (total, tcp, udp, raw, ip-fragments)</dd>
-<dt>--tcp</dt>
-<dd> enable tcp stats (listen, established, syn, time_wait, close)</dd>
-<dt>--udp</dt>
-<dd> enable udp stats (listen, active)</dd>
-<dt>--unix</dt>
-<dd> enable unix stats (datagram, stream, listen, active)</dd>
-<dt>--vm</dt>
-<dd> enable vm stats (hard pagefaults, soft pagefaults, allocated, free)</dd>
-<dt>--plugin-name</dt>
-<dd> enable (external) plugins by plugin name, see <code>PLUGINS</code> for options</dd>
-<dt>Possible internal stats are</dt>
-<dd> aio, cpu, cpu24, disk, disk24, disk24old, epoch, fs, int, int24, io, ipc, load, lock, mem, net, page, page24, proc, raw, socket, swap, swapold, sys, tcp, time, udp, unix, vm</dd>
-<dt>--list</dt>
-<dd> list the internal and external plugin names</dd>
-<dt>-a, --all</dt>
-<dd> equals -cdngy (default)</dd>
-<dt>-f, --full</dt>
-<dd> expand -C, -D, -I, -N and -S discovery lists</dd>
-<dt>-v, --vmstat</dt>
-<dd> equals -pmgdsc -D total</dd>
-<dt>--bits</dt>
-<dd> force bits for values expressed in bytes</dd>
-<dt>--float</dt>
-<dd> force float values on screen (mutual exclusive with <code>--integer</code>)</dd>
-<dt>--integer</dt>
-<dd> force integer values on screen (mutual exclusive with <code>--float</code>)</dd>
-<dt>--bw, --blackonwhite</dt>
-<dd> change colors for white background terminal</dd>
-<dt>--nocolor</dt>
-<dd> disable colors (implies <code>--noupdate</code>)</dd>
-<dt>--noheaders</dt>
-<dd> disable repetitive headers</dd>
-<dt>--noupdate</dt>
-<dd> disable intermediate updates when delay &gt; 1</dd>
-<dt>--output file</dt>
-<dd> write CSV output to file</dd>
-<dt>--profile</dt>
-<dd> show profiling statistics when exiting dstat</dd></dl>
-<h2>PLUGINS</h2>
-<p> While anyone can create their own dstat plugins (and contribute them) dstat ships with a number of plugins already that extend its capabilities greatly. Here is an overview of the plugins dstat ships with: </p>
-<dl>
-<dt>--battery</dt>
-<dd> battery in percentage (needs ACPI)</dd>
-<dt>--battery-remain</dt>
-<dd> battery remaining in hours, minutes (needs ACPI)</dd>
-<dt>--cpufreq</dt>
-<dd> CPU frequency in percentage (needs ACPI)</dd>
-<dt>--dbus</dt>
-<dd> number of dbus connections (needs python-dbus)</dd>
-<dt>--disk-tps</dt>
-<dd> per disk transactions per second (tps) stats</dd>
-<dt>--disk-util</dt>
-<dd> per disk utilization in percentage</dd>
-<dt>--dstat</dt>
-<dd> show dstat cputime consumption and latency</dd>
-<dt>--dstat-cpu</dt>
-<dd> show dstat advanced cpu usage</dd>
-<dt>--dstat-ctxt</dt>
-<dd> show dstat context switches</dd>
-<dt>--dstat-mem</dt>
-<dd> show dstat advanced memory usage</dd>
-<dt>--fan</dt>
-<dd> fan speed (needs ACPI)</dd>
-<dt>--freespace</dt>
-<dd> per filesystem disk usage</dd>
-<dt>--gpfs</dt>
-<dd> GPFS read/write I/O (needs mmpmon)</dd>
-<dt>--gpfs-ops</dt>
-<dd> GPFS filesystem operations (needs mmpmon)</dd>
-<dt>--helloworld</dt>
-<dd> Hello world example dstat plugin</dd>
-<dt>--innodb-buffer</dt>
-<dd> show innodb buffer stats</dd>
-<dt>--innodb-io</dt>
-<dd> show innodb I/O stats</dd>
-<dt>--innodb-ops</dt>
-<dd> show innodb operations counters</dd>
-<dt>--lustre</dt>
-<dd> show lustre I/O throughput</dd>
-<dt>--memcache-hits</dt>
-<dd> show the number of hits and misses from memcache</dd>
-<dt>--mysql5-cmds</dt>
-<dd> show the MySQL5 command stats</dd>
-<dt>--mysql5-conn</dt>
-<dd> show the MySQL5 connection stats</dd>
-<dt>--mysql5-io</dt>
-<dd> show the MySQL5 I/O stats</dd>
-<dt>--mysql5-keys</dt>
-<dd> show the MySQL5 keys stats</dd>
-<dt>--mysql-io</dt>
-<dd> show the MySQL I/O stats</dd>
-<dt>--mysql-keys</dt>
-<dd> show the MySQL keys stats</dd>
-<dt>--net-packets</dt>
-<dd> show the number of packets received and transmitted</dd>
-<dt>--nfs3</dt>
-<dd> show NFS v3 client operations</dd>
-<dt>--nfs3-ops</dt>
-<dd> show extended NFS v3 client operations</dd>
-<dt>--nfsd3</dt>
-<dd> show NFS v3 server operations</dd>
-<dt>--nfsd3-ops</dt>
-<dd> show extended NFS v3 server operations</dd>
-<dt>--ntp</dt>
-<dd> show NTP time from an NTP server</dd>
-<dt>--postfix</dt>
-<dd> show postfix queue sizes (needs postfix)</dd>
-<dt>--power</dt>
-<dd> show power usage</dd>
-<dt>--proc-count</dt>
-<dd> show total number of processes</dd>
-<dt>--qmail</dt>
-<dd> show qmail queue sizes (needs qmail)</dd>
-<dt>--rpc</dt>
-<dd> show RPC client calls stats</dd>
-<dt>--rpcd</dt>
-<dd> show RPC server calls stats</dd>
-<dt>--sendmail</dt>
-<dd> show sendmail queue size (needs sendmail)</dd>
-<dt>--snooze</dt>
-<dd> show number of ticks per second</dd>
-<dt>--squid</dt>
-<dd> show squid usage statistics</dd>
-<dt>--test</dt>
-<dd> show test plugin output</dd>
-<dt>--thermal</dt>
-<dd> system temperature sensors</dd>
-<dt>--top-bio</dt>
-<dd> show most expensive block I/O process</dd>
-<dt>--top-bio-adv</dt>
-<dd> show most expensive block I/O process (incl. pid and other stats)</dd>
-<dt>--top-childwait</dt>
-<dd> show process waiting for child the most</dd>
-<dt>--top-cpu</dt>
-<dd> show most expensive CPU process</dd>
-<dt>--top-cpu-adv</dt>
-<dd> show most expensive CPU process (incl. pid and other stats)</dd>
-<dt>--top-cputime</dt>
-<dd> show process using the most CPU time (in ms)</dd>
-<dt>--top-cputime-avg</dt>
-<dd> show process with the highest average timeslice (in ms)</dd>
-<dt>--top-int</dt>
-<dd> show most frequent interrupt</dd>
-<dt>--top-io</dt>
-<dd> show most expensive I/O process</dd>
-<dt>--top-io-adv</dt>
-<dd> show most expensive I/O process (incl. pid and other stats)</dd>
-<dt>--top-latency</dt>
-<dd> show process with highest total latency (in ms)</dd>
-<dt>--top-latency-avg</dt>
-<dd> show process with the highest average latency (in ms)</dd>
-<dt>--top-mem</dt>
-<dd> show process using the most memory</dd>
-<dt>--top-oom</dt>
-<dd> show process that will be killed by OOM the first</dd>
-<dt>--utmp</dt>
-<dd> show number of utmp connections (needs python-utmp)</dd>
-<dt>--vmk-hba</dt>
-<dd> show VMware ESX kernel vmhba stats</dd>
-<dt>--vmk-int</dt>
-<dd> show VMware ESX kernel interrupt stats</dd>
-<dt>--vmk-nic</dt>
-<dd> show VMware ESX kernel port stats</dd>
-<dt>--vm-memctl</dt>
-<dd> show ballooning status inside VMware guests</dd>
-<dt>--vz-cpu</dt>
-<dd> show CPU usage per OpenVZ guest</dd>
-<dt>--vz-io</dt>
-<dd> show I/O usage per OpenVZ guest</dd>
-<dt>--vz-ubc</dt>
-<dd> show OpenVZ user beancounters</dd>
-<dt>--wifi</dt>
-<dd> wireless link quality and signal to noise ratio</dd></dl>
-<h2>ARGUMENTS</h2>
-<p> <code>delay</code> is the delay in seconds between each update </p>
-<p> <code>count</code> is the number of updates to display before exiting </p>
-<p> The default delay is 1 and count is unspecified (unlimited) </p>
-<h2>INTERMEDIATE UPDATES</h2>
-<p> When invoking dstat with a <code>delay</code> greater than 1 and without the <code>--noupdate</code> option, it will show intermediate updates, ie. the first time a 1 sec average, the second update a 2 second average, etc. until the delay has been reached. </p>
-<p> So in case you specified a delay of 10, <code>the 9 intermediate updates are NOT snapshots</code>, they are averages over the time that passed since the last final update. The end result is that you get a 10 second average on a new line, just like with vmstat. </p>
-<h2>EXAMPLES</h2>
-<p> Using dstat to relate disk-throughput with network-usage (eth0), total CPU-usage and system counters: </p>
-<pre>
-dstat -dnyc -N eth0 -C total -f 5
-</pre>
-<p> Checking dstat&#8217;s behaviour and the system impact of dstat: </p>
-<pre>
-dstat -taf --debug
-</pre>
-<p> Using the time plugin together with cpu, net, disk, system, load, proc and top_cpu plugins: </p>
-<pre>
-dstat -tcndylp --top-cpu
-</pre>
-<p> this is identical to </p>
-<pre><code>
-dstat-- time-- cpu-- net-- disk-- sys-- load-- proc-- top - cpu
-</code></pre>
-<p> Using dstat to relate cpu stats with interrupts per device: </p>
-<pre>
-dstat -tcyif
-</pre>
-<h2>BUGS</h2>
-<p> Since it is practically impossible to test dstat on every possible permutation of kernel, python or distribution version, I need your help and your feedback to fix the remaining problems. If you have improvements or bugreports, please send them to: [1]<i>dag [at] wieers.com</i> </p>
-<p> <code>Note</code> Please see the TODO file for known bugs and future plans. </p>
-<h2>FILES</h2>
-<p> Paths that may contain external dstat_*.py plugins: </p>
-<pre>
-~/.dstat/
-(path of binary)/plugins/
-/usr/share/dstat/
-/usr/local/share/dstat/
-</pre>
-<h2>SEE ALSO</h2>
-<h3>Performance tools</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-ifstat/">ifstat</a>(1), <a href="//www.systutorials.com/docs/linux/man/8-iftop/">iftop</a>(8), <a href="//www.systutorials.com/docs/linux/man/1-iostat/">iostat</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-mpstat/">mpstat</a>(1), netstat(1), nfsstat(1), nstat, vmstat(1), xosview(1)
-</pre>
-<h3>Debugging tools</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-htop/">htop</a>(1), lslk(1), <a href="//www.systutorials.com/docs/linux/man/8-lsof/">lsof</a>(8), <a href="//www.systutorials.com/docs/linux/man/1-top/">top</a>(1)
-</pre>
-<h3>Process tracing</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-ltrace/">ltrace</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-pmap/">pmap</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-ps/">ps</a>(1), pstack(1), <a href="//www.systutorials.com/docs/linux/man/1-strace/">strace</a>(1)
-</pre>
-<h3>Binary debugging</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-ldd/">ldd</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-file/">file</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-nm/">nm</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-objdump/">objdump</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-readelf/">readelf</a>(1)
-</pre>
-<h3>Memory usage tools</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-free/">free</a>(1), memusage, memusagestat, <a href="//www.systutorials.com/docs/linux/man/1-slabtop/">slabtop</a>(1)
-</pre>
-<h3>Accounting tools</h3>
-<pre>
-dump-acct, dump-utmp, <a href="//www.systutorials.com/docs/linux/man/8-sa/">sa</a>(8)
-</pre>
-<h3>Hardware debugging tools</h3>
-<pre>
-dmidecode, ifinfo(1), lsdev(1), <a href="//www.systutorials.com/docs/linux/man/1-lshal/">lshal</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-lshw/">lshw</a>(1), <a href="//www.systutorials.com/docs/linux/man/8-lsmod/">lsmod</a>(8), <a href="//www.systutorials.com/docs/linux/man/8-lspci/">lspci</a>(8), <a href="//www.systutorials.com/docs/linux/man/8-lsusb/">lsusb</a>(8), <a href="//www.systutorials.com/docs/linux/man/8-smartctl/">smartctl</a>(8), x86info(1)
-</pre>
-<h3>Application debugging</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/8-mailstats/">mailstats</a>(8), <a href="//www.systutorials.com/docs/linux/man/1-qshape/">qshape</a>(1)
-</pre>
-<h3>Xorg related tools</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-xdpyinfo/">xdpyinfo</a>(1), <a href="//www.systutorials.com/docs/linux/man/1-xrestop/">xrestop</a>(1)
-</pre>
-<h3>Other useful info</h3>
-<pre>
-<a href="//www.systutorials.com/docs/linux/man/1-collectl/">collectl</a>(1), <a href="//www.systutorials.com/docs/linux/man/5-proc/">proc</a>(5), procinfo(8)
-</pre>
-<h2>AUTHOR</h2>
-<p> Written by Dag Wieers [1]<i>dag [at] wieers.com</i> </p>
-<p> Homepage at [2]<i><a rel="nofollow" href="http://dag.wieers.com/home-made/dstat/">http://dag.wieers.com/home-made/dstat/</a></i> </p>
-<p> This manpage was initially written by Andrew Pollock [3]<i>apollock [at] debian.org</i> for the Debian GNU/Linux system. </p>
-<h2>REFERENCES</h2>
-<dl>
-<dt>1. dag [at] wieers.com</dt>
-<dd> mailto:dag [at] wieers.com</dd>
-<dt>2.&nbsp;<a rel="nofollow" href="http://dag.wieers.com/home-made/dstat/">http://dag.wieers.com/home-made/dstat/</a></dt>
-<dd> <a rel="nofollow" href="http://dag.wieers.com/home-made/dstat/">http://dag.wieers.com/home-made/dstat/</a></dd>
-<dt>3. apollock [at] debian.org</dt>
-<dd> mailto:apollock [at] debian.org </dd>
+<p><b>pcp-dstat</b> - versatile tool for generating system resource statistics</p> <h2>SYNOPSIS</h2>
+<pre><code>pcp [pcp options] dstat [-acdfghilmnpqrstuvVy?] [-C cpus] [-G gpus] [-D disks] [-L DM devices] [-M MD devices] [-P partitions] [-I interrupts] [-N interfaces] [-o output-file] [-S swap-devices] [--bits] [--bw] [--color] [--float] [--integer] [--nocolor] [--noheaders] [--nomissed] [--noupdate] [--list] [--pidfile pid-file] [--plugin] [--all-plugins] [delay [count]]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pcp-dstat</b> is a general performance analysis tool allowing you to view multiple system resources instantly, for example you can compare disk usage in combination with interrupts from a disk controller, or compare the network bandwidth numbers directly with the disk throughput (in the same interval).</p>
+<p>It also cleverly gives you the most detailed information in columns and clearly indicates in what magnitude and unit the output is being displayed. Less confusion, fewer mistakes, more efficient.</p>
+<p>The <i>delay</i> is the delay in seconds between each update, and the <i>count</i> is the number of updates to display before exiting. The default <i>delay</i> is 1 second and <i>count</i> is unspecified (run until interrupted or end of archive is reached).</p>
+<p>This latest generation of Dstat, <b>pcp-dstat</b>, allows for analysis of historical performance data (in the PCP archive format created by <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1)), as well as distributed systems analysis of live performance data from remote hosts running the <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) process.</p>
+<p>The original Dstat notion of ``plugins'' is replaced by use of named metrics in a Performance Metric Name Space (<b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5)) supplied by Performance Metric Domain Agents (PMDAs). Metrics and other formatting information is now specified as plugin configuration files in <b>pcp-dstat</b>(5) format. This new style of plugin is either built-in (time-related reporting only), or sourced from the system-wide location (<b>$PCP_SYSCONF_DIR/dstat</b>) and/or sourced from an individual users set of personal plugins (<b>$HOME/.pcp/dstat</b>).</p>
+<p>The list of all available plugins can be seen using the <b>--list</b> dstat command line option.</p> <h2>OPTIONS</h2>
+<p>When invoked via the <b><a href="/docs/linux/man/1-pcp/">pcp</a></b>(1) command, the <b>-h</b>/<b>--host</b>, <b>-a</b>/<b>--archive</b>, <b>-O</b>/<b>--origin</b>, <b>-Z</b>/<b>--timezone</b> and several other <i>pcp options</i> become indirectly available; refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of these options.</p>
+<p>The additional command line options available for <b>pcp-dstat</b> are:</p>
+<dl> 
+<dt><b>--list</b></dt> 
+<dd>list all available plugin names</dd> 
+<dt><b>--plugin-name</b></dt> 
+<dd>enable any plugin by name</dd> 
+<dt><b>-a</b>, <b>--all</b></dt> 
+<dd>equals <b>-cdngy</b> (default plugin set)</dd> 
+<dt><b>-c</b>, <b>--cpu</b></dt> 
+<dd>enable CPU stats (system, user, idle, wait); for more CPU related stats also see <b>--cpu-adv</b> and <b>--cpu-use</b></dd> 
+<dt><b>-C</b> <i>0,3,total</i></dt> 
+<dd>include CPU0, CPU3 and total (when using <b>-c</b>/<b>--cpu</b>); use <i>all</i> to show all CPUs</dd> 
+<dt><b>--amd-gpu</b>, <b>--nvidia-gpu</b></dt> 
+<dd>enable stats for the specific GPU architecture (utilization, memory use)</dd> 
+<dt><b>-G</b> <i>0,3</i></dt> 
+<dd>include GPU0 and GPU3 (when using <b>--amd-gpu</b> or <b>--nvidia-gpu</b>)</dd> 
+<dt><b>-d</b>, <b>--disk</b></dt> 
+<dd>enable disk stats (read, write); for more disk related stats look into the other <b>--disk</b> plugins</dd> 
+<dt><b>-D</b> <i>total,hda</i></dt> 
+<dd>include <i>total</i> and <i>hda</i> (when using <b>-d</b>/<b>--disk</b> or <b>--disk-tps</b> plugin)</dd> 
+<dt><b>--dm</b>, <b>--device-mapper</b></dt> 
+<dd>enable device mapper stats (read, write); for more device-mapper related stats look into the other <b>--dm</b> plugins</dd> 
+<dt><b>--L</b> <i>total,root,home</i></dt> 
+<dd>include <i>total</i>, <i>root</i> and <i>home</i> (when using <b>--dm</b>/<b>--device-mapper</b> or <b>--dm-tps</b> plugin)</dd> 
+<dt><b>--md</b>, <b>--multi-device</b></dt> 
+<dd>enable multi-device driver stats (read, write); for more multi-device driver related stats look into the other <b>--md</b> plugins</dd> 
+<dt><b>--M</b> <i>total,md-0</i></dt> 
+<dd>include <i>total</i> and <i>md-0</i> (when using <b>--md</b>/<b>--multi-device</b> or <b>--md-tps</b> plugin)</dd> 
+<dt><b>--part</b>, <b>--partition</b></dt> 
+<dd>enable disk partition stats (read, write); for more partition related stats look into the other <b>--part</b> plugins</dd> 
+<dt><b>--P</b> <i>total,sda2</i></dt> 
+<dd>include <i>total</i> and <i>sda2</i> (when using <b>--part</b>/<b>--partition</b> or <b>--part-tps</b> plugin)</dd> 
+<dt><b>-g</b>, <b>--page</b></dt> 
+<dd>enable page stats (page in, page out)</dd> 
+<dt><b>-i</b>, <b>--int</b></dt> 
+<dd>enable interrupt stats</dd> 
+<dt><b>-I</b> <i>5,10</i></dt> 
+<dd>include interrupt 5 and 10 (when using <b>-i</b>/<b>--int</b>)</dd> 
+<dt><b>-l</b>, <b>--load</b></dt> 
+<dd>enable load average stats (1 min, 5 mins, 15 mins)</dd> 
+<dt><b>-m</b>, <b>--mem</b></dt> 
+<dd>enable memory stats (used, buffers, cache, free); for more memory related stats also try <b>--mem-adv</b> and <b>--swap</b></dd> 
+<dt><b>-n</b>, <b>--net</b></dt> 
+<dd>enable network stats (receive, send)</dd> 
+<dt><b>-N</b> <i>eth1,total</i></dt> 
+<dd>include <i>eth1</i> and <i>total</i> (when using <b>-n</b>/<b>--net</b>)</dd> 
+<dt><b>--net-packets</b></dt> 
+<dd>show the number of packets received and transmitted</dd> 
+<dt><b>-p</b>, <b>--proc</b></dt> 
+<dd>enable process stats (runnable, uninterruptible, new)</dd> 
+<dt><b>--proc-count</b></dt> 
+<dd>show total number of processes</dd> 
+<dt><b>-r</b>, <b>--io</b></dt> 
+<dd>enable I/O request stats (read, write requests)</dd> 
+<dt><b>-s</b>, <b>--swap</b></dt> 
+<dd>enable swap stats (used, free)</dd> 
+<dt><b>-S</b> <i>swap1,total</i></dt> 
+<dd>include swap1 and total (when using <b>-s</b>/<b>--swap</b>)</dd>
 </dl>
+<p><b>--snooze</b> show time spent between updates in seconds</p>
+<dl> 
+<dt><b>-t</b>, <b>--time</b></dt> 
+<dd>enable time/date output (try <b>--time-adv</b> for millisecond precision, or <b>--times</b> for a minimal hours:minutes:seconds form)</dd> 
+<dt><b>-T</b>, <b>--epoch</b></dt> 
+<dd>enable time counter (seconds since epoch, or millisecond precision from the <b>--epoch-adv</b> plugin)</dd> 
+<dt><b>-u</b>, <b>--times</b></dt> 
+<dd>enable a short-format system time reporting column (hours:minutes:seconds)</dd> 
+<dt><b>-y</b>, <b>--sys</b></dt> 
+<dd>enable system stats (interrupts, context switches)</dd> 
+<dt><b>--aio</b></dt> 
+<dd>enable aio stats (asynchronous I/O)</dd> 
+<dt><b>--cpu-adv</b></dt> 
+<dd>enable advanced CPU stats</dd> 
+<dt><b>--cpu-use</b></dt> 
+<dd>enable only CPU usage stats</dd> 
+<dt><b>--disk-avgqu</b></dt> 
+<dd>average queue length of the requests that were issued to the device</dd> 
+<dt><b>--disk-avgrq</b></dt> 
+<dd>average size (in sectors) of the requests that were issued to the device</dd> 
+<dt><b>--disk-svctm</b></dt> 
+<dd>average service time (in milliseconds) for I/O requests that were issued to the device</dd> 
+<dt><b>--disk-tps</b></dt> 
+<dd>number of transfers per second that were issued to the device</dd> 
+<dt><b>--disk-util</b></dt> 
+<dd>percentage of CPU time during which I/O requests were issued to the device (bandwidth utilization for the device)</dd> 
+<dt><b>--disk-wait</b></dt> 
+<dd>average time (in milliseconds) for I/O requests issued to the device to be served</dd> 
+<dt><b>--fs</b>, <b>--filesystem</b></dt> 
+<dd>enable filesystem stats (open files, inodes)</dd> 
+<dt><b>--freespace</b></dt> 
+<dd>per filesystem used and available space</dd> 
+<dt><b>--ipc</b></dt> 
+<dd>enable ipc stats (message queue, semaphores, shared memory)</dd> 
+<dt><b>--lock</b></dt> 
+<dd>enable file lock stats (posix, flock, read, write)</dd> 
+<dt><b>--mem-adv</b></dt> 
+<dd>enable advanced memory stats</dd> 
+<dt><b>--raw</b></dt> 
+<dd>enable raw stats (raw sockets)</dd> 
+<dt><b>--socket</b></dt> 
+<dd>enable socket stats (total, tcp, udp, raw, ip-fragments)</dd> 
+<dt><b>--tcp</b></dt> 
+<dd>enable tcp stats (listen, established, syn, time_wait, close)</dd> 
+<dt><b>--udp</b></dt> 
+<dd>enable udp stats (listen, active)</dd> 
+<dt><b>--unix</b></dt> 
+<dd>enable unix stats (datagram, stream, listen, active)</dd> 
+<dt><b>--utmp</b></dt> 
+<dd>shows login information from <b><a href="/docs/linux/man/5-utmp/">utmp</a></b>(5)</dd> 
+<dt><b>--vm</b></dt> 
+<dd>enable virtual memory stats (hard pagefaults, soft pagefaults, allocated, free)</dd> 
+<dt><b>--vm-adv</b></dt> 
+<dd>enable advance virtual memory stats (steal, scanK, scanD, pgoru, astll)</dd> 
+<dt><b>--nfs3</b></dt> 
+<dd>show NFS v3 client operations</dd> 
+<dt><b>--nfs3-ops</b></dt> 
+<dd>show extended NFS v3 client operations</dd> 
+<dt><b>--nfsd3</b></dt> 
+<dd>show NFS v3 server operations</dd> 
+<dt><b>--nfsd3-ops</b></dt> 
+<dd>show extended NFS v3 server operations</dd> 
+<dt><b>--nfsd4-ops</b></dt> 
+<dd>show extended NFS v4 server operations</dd> 
+<dt><b>--nfsstat4</b></dt> 
+<dd>show NFS v4 stats</dd> 
+<dt><b>--rpc</b></dt> 
+<dd>show remote procedure call (RPC) client calls stats</dd> 
+<dt><b>--rpcd</b></dt> 
+<dd>show remote procedure call (RPC) server calls stats</dd> 
+<dt><b>--top-bio</b></dt> 
+<dd>show most expensive block I/O process</dd> 
+<dt><b>--top-bio-adv</b></dt> 
+<dd>show most expensive block I/O process (incl. PID and other stats)</dd> 
+<dt><b>--top-childwait</b></dt> 
+<dd>show process waiting for child the most</dd> 
+<dt><b>--top-cpu</b></dt> 
+<dd>show most expensive CPU process</dd> 
+<dt><b>--top-cpu-adv</b></dt> 
+<dd>show most expensive CPU process (incl. PID and other stats)</dd> 
+<dt><b>--top-cputime</b></dt> 
+<dd>show process using the most CPU time (in milliseconds)</dd> 
+<dt><b>--top-cputime-avg</b></dt> 
+<dd>show process with the highest average timeslice (in milliseconds)</dd> 
+<dt><b>--top-io</b></dt> 
+<dd>show most expensive I/O process</dd> 
+<dt><b>--top-io-adv</b></dt> 
+<dd>show most expensive I/O process (incl. PID and other stats)</dd> 
+<dt><b>--top-latency</b></dt> 
+<dd>show process with highest total latency (in milliseconds)</dd> 
+<dt><b>--top-latency-avg</b></dt> 
+<dd>show process with the highest average latency (in milliseconds)</dd> 
+<dt><b>--top-mem</b></dt> 
+<dd>show process using the most memory</dd> 
+<dt><b>--top-oom</b></dt> 
+<dd>show process that will be killed by the out-of-memory (OOM) killer the first</dd> 
+<dt><b>-f</b>, <b>--full</b></dt> 
+<dd>expand <b>-C</b>, <b>-D</b>, <b>-I</b>, <b>-N</b> and <b>-S</b> discovery lists</dd> 
+<dt><b>-v</b>, <b>--vmstat</b></dt> 
+<dd>equals <b>-pmgdsc -D</b> <i>total</i></dd> 
+<dt><b>--bits</b></dt> 
+<dd>force bits for values expressed in bytes</dd> 
+<dt><b>--float</b></dt> 
+<dd>force float values on screen (mutually exclusive with <b>--integer</b>)</dd> 
+<dt><b>--integer</b></dt> 
+<dd>force integer values on screen (mutually exclusive with <b>--float</b>)</dd> 
+<dt><b>--bw</b>, <b>--blackonwhite</b></dt> 
+<dd>change colors for white background terminal</dd> 
+<dt><b>--nocolor</b></dt> 
+<dd>disable colors</dd> 
+<dt><b>--noheaders</b></dt> 
+<dd>disable repetitive headers</dd> 
+<dt><b>--nomissed</b></dt> 
+<dd>disable missed ticks warnings for intermediate samples.</dd> 
+<dt><b>--noupdate</b></dt> 
+<dd>disable intermediate updates when <i>delay</i> greater than 1.</dd> 
+<dt><b>-o</b> <i>file</i>, <b>--output</b>=<i>file</i></dt> 
+<dd>write CSV (Comma-Separated Value) format output to a <i>file</i>.</dd> 
+<dt><b>-p</b> <i>file</i>, <b>--pidfile</b>=<i>file</i></dt> 
+<dd>write the process identifier to a given <i>file</i>.</dd>
+</dl> <h2>OPTIONAL METRICS PLUGINS</h2>
+<p>Some <b>pcp-dstat</b> configuration files require the installation of optional Performance Metric Domain Agents, above and beyond the default installed set.</p>
+<dl> 
+<dt><b>--battery</b></dt> 
+<dd>remaining battery charge in percentage (needs the Denki PMDA)</dd> 
+<dt><b>--gpfs</b></dt> 
+<dd>GPFS read/write I/O (needs the GPFS PMDA)</dd> 
+<dt><b>--gpfs-ops</b></dt> 
+<dd>GPFS filesystem operations (needs the GPFS PMDA)</dd> 
+<dt><b>--innodb-buffer</b></dt> 
+<dd>show innodb buffer stats (needs the MySQL PMDA)</dd> 
+<dt><b>--innodb-io</b></dt> 
+<dd>show innodb I/O stats (needs the MySQL PMDA)</dd> 
+<dt><b>--innodb-ops</b></dt> 
+<dd>show innodb operations counters (needs the MySQL PMDA)</dd> 
+<dt><b>--lustre</b></dt> 
+<dd>show lustre I/O throughput (needs the Lustre PMDA)</dd> 
+<dt><b>--memcache-hits</b></dt> 
+<dd>show the number of hits and misses from memcache (needs the Memcached PMDA)</dd> 
+<dt><b>--mysql5-cmds</b></dt> 
+<dd>show the MySQL5 command stats (needs the MySQL PMDA)</dd> 
+<dt><b>--mysql5-conn</b></dt> 
+<dd>show the MySQL5 connection stats (needs the MySQL PMDA)</dd> 
+<dt><b>--mysql5-innodb</b></dt> 
+<dd>show the MySQL5 innodb stats (needs the MySQL PMDA)</dd> 
+<dt><b>--mysql5-io</b></dt> 
+<dd>show the MySQL5 I/O stats (needs the MySQL PMDA)</dd> 
+<dt><b>--mysql5-keys</b></dt> 
+<dd>show the MySQL5 keys stats (needs the MySQL PMDA)</dd> 
+<dt><b>--mysql-io</b></dt> 
+<dd>show the MySQL I/O stats (needs the MySQL PMDA)</dd> 
+<dt><b>--mysql-keys</b></dt> 
+<dd>show the MySQL keys stats (needs the MySQL PMDA)</dd> 
+<dt><b>--postfix</b></dt> 
+<dd>show postfix queue sizes (needs the Postfix PMDA)</dd> 
+<dt><b>--redis</b></dt> 
+<dd>show Redis stats (needs the Redis PMDA)</dd> 
+<dt><b>--sendmail</b></dt> 
+<dd>show sendmail queue size (needs the Sendmail PMDA)</dd> 
+<dt><b>--zfs-arc</b></dt> 
+<dd>show ZFS arc stats (needs the ZFS PMDA)</dd> 
+<dt><b>--zfs-l2arc</b></dt> 
+<dd>show ZFS l2arc stats (needs the ZFS PMDA)</dd> 
+<dt><b>--zfs-zil</b></dt> 
+<dd>show ZFS zil stats (needs the ZFS PMDA)</dd>
+</dl> <h2>HISTORICAL METRICS PLUGINS</h2>
+<p>Anyone can create additional, custom <b>pcp-dstat</b> plugin configuration files, for any metrics - the list of available metrics can be produced by either the <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) or <b><a href="/docs/linux/man/1-pmprobe/">pmprobe</a></b>(1) command.</p>
+<p>The following do not yet have metrics backing them, but have been included from the original Dstat utility. Please contact <i>&lt;pcp@groups.io&gt;</i> if you need or implement any of these, and we'll work with you to get them included.</p>
+<dl> 
+<dt><b>--battery-remain</b></dt> 
+<dd>battery remaining in hours, minutes (needs an ACPI PMDA)</dd> 
+<dt><b>--cpufreq</b></dt> 
+<dd>CPU frequency in percentage (needs an ACPI PMDA)</dd> 
+<dt><b>--dbus</b></dt> 
+<dd>number of dbus connections (needs a python-dbus PMDA)</dd> 
+<dt><b>--fan</b></dt> 
+<dd>fan speed (needs an ACPI PMDA)</dd> 
+<dt><b>--md-status</b></dt> 
+<dd>show software raid (MD driver) progress and speed (needs new <i>disk.md</i> metrics)</dd> 
+<dt><b>--power</b></dt> 
+<dd>show power usage (needs an ACPI PMDA)</dd> 
+<dt><b>--qmail</b></dt> 
+<dd>show qmail queue sizes (needs qmail)</dd> 
+<dt><b>--squid</b></dt> 
+<dd>show squid usage statistics (needs a Squid PMDA)</dd> 
+<dt><b>--thermal</b></dt> 
+<dd>system temperature sensors (needs an ACPI PMDA)</dd> 
+<dt><b>--vm-cpu</b></dt> 
+<dd>show VMware CPU stats from hypervisor (needs a VMware PMDA)</dd> 
+<dt><b>--vm-mem</b></dt> 
+<dd>show VMware memory stats from hypervisor (needs a VMware PMDA)</dd> 
+<dt><b>--vm-mem-adv</b></dt> 
+<dd>show advanced VMware memory stats from hypervisor (needs a VMware PMDA)</dd> 
+<dt><b>--vmk-hba</b></dt> 
+<dd>show VMware ESX kernel vmhba stats (needs a VMware PMDA)</dd> 
+<dt><b>--vmk-int</b></dt> 
+<dd>show VMware ESX kernel interrupt stats (needs a VMware PMDA)</dd> 
+<dt><b>--vmk-nic</b></dt> 
+<dd>show VMware ESX kernel port stats (needs a VMware PMDA)</dd> 
+<dt><b>--vz-cpu</b></dt> 
+<dd>show CPU usage per OpenVZ guest (needs an OpenVZ PMDA)</dd> 
+<dt><b>--vz-io</b></dt> 
+<dd>show I/O usage per OpenVZ guest (needs an OpenVZ PMDA)</dd> 
+<dt><b>--vz-ubc</b></dt> 
+<dd>show OpenVZ user beancounters (needs an OpenVZ PMDA)</dd> 
+<dt><b>--wifi</b></dt> 
+<dd>wireless link quality and signal to noise ratio (needs Linux PMDA metrics)</dd>
+</dl> <h2>INTERMEDIATE UPDATES</h2>
+<p>When invoking <b>pcp-dstat</b> with a <i>delay</i> greater than 1 second and without the <b>--noupdate</b> option, it will show intermediate updates, i.e., the first time a 1 second average, the second update a 2 second average, etc. until the <i>delay</i> has been reached.</p>
+<p>So in case you specified a delay of 10, <b>the 9 intermediate updates are NOT snapshots</b>, they are averages over the time that passed since the last final update. The end result is that you get a 10 second average on a new line, just like with <b>vmstat</b>(1).</p> <h2>EXAMPLES</h2>
+<p>Using <b>pcp-dstat</b> to relate disk-throughput with network-usage (eth0), total CPU-usage and system counters: <br/>
+</p>
+
+<pre>$ pcp dstat -dnyc -N eth0 -C total -f 5</pre>
+<p> <br/> Using the time plugin together with cpu, net, disk, system, load and proc plugins: <br/>
+</p>
+
+<pre>$ pcp dstat -tcndylp</pre>
+<p> <br/> This is identical to: <br/>
+</p>
+
+<pre>$ pcp dstat --time --cpu --net --disk --sys --load --proc</pre>
+<p> <br/> Using <b>pcp-dstat</b> to report 10 samples from metrics recorded in a PCP archive <i>20180729</i> from 2:30 AM:</p> <pre>$ pcp --origin '@02:30' -a 20180729 dstat --time --cpu-adv --sys 1 10</pre> <p>Examine the same metrics live from a remote host: <br/>
+</p>
+
+<pre>$ pcp --host www.acme.com dstat --time --cpu-adv --sys 1 10</pre>
+ <h2>FILES</h2>
+<dl> 
+<dt><i>$HOME/.pcp/dstat/</i></dt> 
+<dd>private per-user configuration files</dd> 
+<dt><i>$PCP_SYSCONF_DIR/dstat/</i></dt> 
+<dd>system-wide configuration files</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>Internal plugins behaviour can be changed through environment variables.</p>
+<dl> 
+<dt><i>DSTAT_TIMEFMT</i></dt> 
+<dd><b><a href="/docs/linux/man/3-strftime/">strftime</a></b>(3) format string for reporting time (see <b>--time</b>)</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <b>/etc/pcp.conf</b> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>
+<p>For environment variables affecting PCP tools, see <b>pmGetOptions</b>(3).</p> <h2>AUTHORS</h2>
+<p>The Dstat utility was initially written by Dag Wieers <i>&lt;dag@wieers.com&gt;</i>.</p>
+<p>The Dstat homepage is at <b>http://dag.wieers.com/home-made/dstat/</b>.</p>
+<p>This manpage was initially written by Andrew Pollock <i>&lt;apollock@debian.org&gt;</i> for the Debian GNU/Linux system.</p>
+<p>The <b>pcp-dstat</b> utility is written and maintained by the PCP developers <i>&lt;pcp@groups.io&gt;</i>.</p>
+<p>The PCP homepage is at <b>https://pcp.io/</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pcp/">pcp</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/1-pmprobe/">pmprobe</a></b>(1), <b>vmstat</b>(1), <b>pmGetOptions</b>(3), <b><a href="/docs/linux/man/3-strftime/">strftime</a></b>(3), <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5), <b>pcp-dstat</b>(5) and <b><a href="/docs/linux/man/5-utmp/">utmp</a></b>(5).</p>
