@@ -1,0 +1,172 @@
+---
+title: "sx(1)"
+name: "sx"
+section: "1"
+letter: "s"
+url: "/docs/linux/man/1-sx/"
+description: "sx, sb, sz – XMODEM, YMODEM, ZMODEM file send"
+---
+
+<p>sx, sb, sz – XMODEM, YMODEM, ZMODEM file send</p> <h2>SYNOPSIS</h2>
+<pre><code>sz [-+8abdefkLlNnopqTtuvyY] file ...
+sb [-adfkqtuv] file ...
+sx [-akqtuv] file
+sz [-oqtv] -c COMMAND
+sz [-oqtv] -i COMMAND</code></pre><h2>DESCRIPTION</h2>
+<p><b>Sz</b> uses the ZMODEM, YMODEM or XMODEM error correcting protocol to send one or more files over a dial-in serial port to a variety of programs running under PC-DOS, CP/M, Unix, VMS, and other operating systems.</p>
+<p>While <i>rz</i> is smart enough to be called from <i><a href="/docs/linux/man/1-cu/">cu</a>(1),</i> very few versions of <i><a href="/docs/linux/man/1-cu/">cu</a>(1)</i> are smart enough to allow <i>sz</i> to work properly. Unix flavors of Professional-YAM are available for such dial-out application.</p>
+
+<p><b>Sz</b> sends one or more files with ZMODEM protocol.</p>
+<p>ZMODEM greatly simplifies file transfers compared to XMODEM. In addition to a friendly user interface, ZMODEM provides Personal Computer and other users an efficient, accurate, and robust file transfer method.</p>
+<p>ZMODEM provides complete <b>END-TO-END</b> data integrity between application programs. ZMODEM's 32 bit CRC catches errors that sneak into even the most advanced networks.</p>
+<p>Advanced file management features include AutoDownload (Automatic file Download initiated without user intervention), Display of individual and total file lengths and transmission time estimates, Crash Recovery, selective file transfers, and preservation of exact file date and length.</p>
+<p>Output from another program may be piped to <b>sz</b> for transmission by denoting standard input with &quot;-&quot;: <br/> ls -l | sz - <br/> The program output is transmitted with the filename sPID.sz where PID is the process ID of the <b>sz</b> program. If the environment variable <b>ONAME</b> is set, that is used instead. In this case, the Unix command: <br/> ls -l | ONAME=con sz -ay - <br/> will send a &quot;file&quot; to the PC-DOS console display. The <b>-y</b> option instructs the receiver to open the file for writing unconditionally. The <b>-a</b> option causes the receiver to convert Unix newlines to PC-DOS carriage returns and linefeeds.</p>
+
+<p><b>Sb</b> batch sends one or more files with YMODEM or ZMODEM protocol. The initial ZMODEM initialization is not sent. When requested by the receiver, <b>sb</b> supports <b>YMODEM-g</b> with &quot;cbreak&quot; tty mode, XON/XOFF flow control, and interrupt character set to CAN (^X). <b>YMODEM-g</b> (Professional-YAM <b>g</b> option) increases throughput over error free channels (direct connection, X.PC, etc.) by not acknowledging each transmitted sector. Note that <b>sb</b> never enables YMODEM-g on its own; the receiving program must request it by sending <b>g</b> instead of the usual start character. The receiver included in this package (<b>rb</b>) does not request YMODEM-g, so a separate receiving program is required to use it.</p>
+<p>On <small>Unix</small> systems, additional information about the file is transmitted. If the receiving program uses this information, the transmitted file length controls the exact number of bytes written to the output dataset, and the modify time and file mode are set accordingly.</p>
+
+<p><b>Sx</b> sends a single <i>file</i> with <b>XMODEM</b> or <b>XMODEM-1k</b> protocol (sometimes incorrectly called &quot;ymodem&quot;). The user must supply the file name to both sending and receiving programs.</p>
+<p>If <b>sz</b> is invoked with $SHELL set and iff that variable contains the string <i>rsh</i> , <i>rbash</i> or <i>rksh</i> (restricted shell), <b>sz</b> operates in restricted mode. Restricted mode restricts pathnames to the current directory and PUBDIR (usually /usr/spool/uucppublic) and/or subdirectories thereof.</p>
+
+<p>The fourth form sends a single COMMAND to a ZMODEM receiver for execution. <b>Sz</b> exits with the COMMAND return value. If COMMAND includes spaces or characters special to the shell, it must be quoted.</p>
+
+<p>The fifth form sends a single COMMAND to a ZMODEM receiver for execution. <b>Sz</b> exits as soon as the receiver has correctly received the command, before it is executed.</p>
+
+<p>If <b>sz</b> is invoked with stdout and stderr to different datasets, Verbose is set to 2, causing frame by frame progress reports to stderr. This may be disabled with the <b>q</b> option.</p>
+<p>The meanings of the available options are:</p>
+
+<dl> 
+<dt><b>-+, --append</b></dt> 
+<dd>Instruct the receiver to append transmitted data to an existing file (ZMODEM only).</dd> 
+<dt><b>-2, --twostop</b></dt> 
+<dd>use two stop bits (if possible). Do not use this unless you know what you are doing.</dd> 
+<dt><b>-8, --try-8k</b></dt> 
+<dd>Try to go up to 8KB blocksize. This is incompatible with standard zmodem, but a common extension in the bbs world. (ZMODEM only).</dd> 
+<dt><b>--start-8k</b></dt> 
+<dd>Start with 8KB blocksize. Like --try-8k.</dd> 
+<dt><b>-a, --ascii</b></dt> 
+<dd>Convert NL characters in the transmitted file to CR/LF. This is done by the sender for XMODEM and YMODEM, by the receiver for ZMODEM.</dd> 
+<dt><b>-b, --binary</b></dt> 
+<dd>(ZMODEM) Binary override: transfer file without any translation.</dd> 
+<dt><b>-B NUMBER, --bufsize NUMBER</b></dt> 
+<dd>Use a readbuffer of <b>NUMBER</b> bytes. Default ist 16384, which should be enough for most situations. If you have a slow machine or a bad disk interface or suffer from other hardware problems you might want to increase the buffersize. <b>-1</b> or <b>auto</b> use a buffer large enough to buffer the whole file. Be careful with this option - things normally get worse, not better, if the machine starts to swap. <p>Using this option turns of memory mapping of the input file. This increases memory and cpu usage.</p> </dd> 
+<dt><b>-c COMMAND, --command COMMAND</b></dt> 
+<dd>Send COMMAND to the receiver for execution, return with COMMAND´s exit status.</dd> 
+<dt><b>-C N, --command-tries N</b></dt> 
+<dd>Retry to send command N times (default: 11).</dd> 
+<dt><b>-d, --dot-to-slash</b></dt> 
+<dd>Change all instances of &quot;.&quot; to &quot;/&quot; in the transmitted pathname. Thus, C.omenB0000 (which is unacceptable to MSDOS or CP/M) is transmitted as C/omenB0000. If the resultant filename has more than 8 characters in the stem, a &quot;.&quot; is inserted to allow a total of eleven. <p>This option enables the <b>--full-path</b> option.</p> </dd> 
+<dt><b>--delay-startup N</b></dt> 
+<dd>Wait <b>N</b> seconds before doing anything.</dd> 
+<dt><b>-e, --escape</b></dt> 
+<dd>Escape all control characters; normally XON, XOFF, DLE, CR-@-CR, and Ctrl-X are escaped.</dd> 
+<dt><b>-E, --rename</b></dt> 
+<dd>Force the sender to rename the new file if a file with the same name already exists.</dd> 
+<dt><b>-f, --full-path</b></dt> 
+<dd>Send Full pathname. Normally directory prefixes are stripped from the transmitted filename. <p>This is also turned on with to <b>--dot-to-slash</b> option.</p> </dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>give help.</dd> 
+<dt><b>-i COMMAND, --immediate-command COMMAND</b></dt> 
+<dd>Send COMMAND to the receiver for execution, return immediately upon the receiving program's successful reception of the command.</dd> 
+<dt><b>-k, --1k</b></dt> 
+<dd>(XMODEM/YMODEM) Send files using 1024 byte blocks rather than the default 128 byte blocks. 1024 byte packets speed file transfers at high bit rates. (ZMODEM streams the data for the best possible throughput.)</dd> 
+<dt><b>-L N, --packetlen N</b></dt> 
+<dd>Use ZMODEM sub-packets of length N. A larger N (32 &lt;= N &lt;= 1024) gives slightly higher throughput, a smaller N speeds error recovery. The default is 128 below 300 baud, 256 above 300 baud, or 1024 above 2400 baud.</dd> 
+<dt><b>-m N, --min-bps N</b></dt> 
+<dd>Stop transmission if BPS-Rate (Bytes Per Second) falls below N for a certain time (see --min-bps-time option).</dd> 
+<dt><b>-M N, --min-bps-time</b></dt> 
+<dd>Used together with --min-bps. Default is 120 (seconds).</dd> 
+<dt><b>-l N, --framelen N</b></dt> 
+<dd>Wait for the receiver to acknowledge correct data every <b>N</b> (32 &lt;= N &lt;= 1024) characters. This may be used to avoid network overrun when XOFF flow control is lacking.</dd> 
+<dt><b>-n, --newer</b></dt> 
+<dd>(ZMODEM) Send each file if destination file does not exist. Overwrite destination file if source file is newer than the destination file.</dd> 
+<dt><b>-N, --newer-or-longer</b></dt> 
+<dd>(ZMODEM) Send each file if destination file does not exist. Overwrite destination file if source file is newer or longer than the destination file.</dd> 
+<dt><b>-o, --16-bit-crc</b></dt> 
+<dd>(ZMODEM) Disable automatic selection of 32 bit CRC.</dd> 
+<dt><b>-O, --disable-timeouts</b></dt> 
+<dd>Disable read timeout handling. This makes lsz hang if the other side doesn't send anything, but increases performance (not much) and decreases system load (reduces number of system calls by about 50 percent). <p>Use this option with care.</p> </dd> 
+<dt><b>-p, --protect</b></dt> 
+<dd>(ZMODEM) Protect existing destination files by skipping transfer if the destination file exists.</dd> 
+<dt><b>-q, --quiet</b></dt> 
+<dd>Quiet suppresses verbosity.</dd> 
+<dt><b>-R, --restricted</b></dt> 
+<dd>Restricted mode: restricts pathnames to the current directory and PUBDIR (usually /usr/spool/uucppublic) and/or subdirectories thereof.</dd> 
+<dt><b>-r, --resume</b></dt> 
+<dd>(ZMODEM) Resume interrupted file transfer. If the source file is longer than the destination file, the transfer commences at the offset in the source file that equals the length of the destination file.</dd> 
+<dt><b>-s HH:MM, --stop-at HH:MM</b></dt> 
+<dd>Stop transmission at <b>HH</b> hours, <b>MM</b> minutes. Another variant, using <b>+N</b> instead of <b>HH:MM,</b> stops transmission in <b>N</b> seconds.</dd> 
+<dt><b>-S, --timesync</b></dt> 
+<dd>enable timesync protocol support. See timesync.doc for further information. <p>This option is incompatible with standard zmodem. Use it with care.</p> </dd> 
+<dt><b>--syslog[=off]</b></dt> 
+<dd>turn syslogging on or off. the default is set at configure time. This option is ignored if no syslog support is compiled in.</dd> 
+<dt><b>-t TIM, --timeout TIM</b></dt> 
+<dd>Change timeout to <i>TIM</i> tenths of seconds.</dd> 
+<dt><b>-T, --turbo</b></dt> 
+<dd>Do not escape certain characters (^P, ^P|0x80, telenet escape sequence [CR + @]). This improves performance by about 1 percent and shouldn't hurt in the normal case (but be careful - ^P might be useful if connected through a terminal server).</dd> 
+<dt><b>--tcp</b></dt> 
+<dd>Try to initiate a TCP/IP connection. lsz will ask the receiving zmodem to open a TCP/IP connection. All handshaking (which address / port to use) will be done by the zmodem programs. <p>You will normally not want to use this option as lrzsz is the only zmodem which understands what to do (private extension). You might want to use this option if the two programs are connected (stdin/out) over a slow or bad (not 8bit clean) network connection.</p> <p>Use of this option imposes a security risk, somebody else could connect to the port in between. See <b>SECURITY</b> for details.</p> </dd> 
+<dt><b>--tcp-client ADDRESS:PORT</b></dt> 
+<dd>Act as a tcp/ip client: Connect to the given port. <p>See <b>--tcp-server</b> for more information.</p>  </dd> 
+<dt><b>--tcp-server</b></dt> 
+<dd>Act as a server: Open a socket, print out what to do, wait for connection. <p>You will normally not want to use this option as lrzsz is the only zmodem which understands what to do (private extension). You might want to use this if you have to use zmodem (for which reason whatever), and cannot use the <b>--tcp</b> option of <i>lsz</i> (perhaps because your telnet doesn't allow to spawn a local program with stdin/stdout connected to the remote side).</p> <p>If you use this option you have to start <i>lsz</i> with the <b>--tcp-client ADDRESS:PORT</b> option. <i>lrz will print the address and port on startup.</i></p> <p>Use of this option imposes a security risk, somebody else could connect to the port in between. See <b>SECURITY</b> for details.</p>  </dd> 
+<dt><b>-u</b></dt> 
+<dd>Unlink the file after successful transmission.</dd> 
+<dt><b>-U, --unrestrict</b></dt> 
+<dd>Turn off restricted mode (this is not possible if running under a restricted shell).</dd> 
+<dt><b>-w N, --windowsize N</b></dt> 
+<dd>Limit the transmit window size to N bytes (ZMODEM).</dd> 
+<dt><b>-v, --verbose</b></dt> 
+<dd>Verbose output to stderr. More v's generate more output.</dd> 
+<dt><b>-X, --xmodem</b></dt> 
+<dd>use XMODEM protocol.</dd> 
+<dt><b>-y, --overwrite</b></dt> 
+<dd>Instruct a ZMODEM receiving program to overwrite any existing file with the same name.</dd> 
+<dt><b>-Y, --overwrite-or-skip</b></dt> 
+<dd>Instruct a ZMODEM receiving program to overwrite any existing file with the same name, and to skip any source files that do have a file with the same pathname on the destination system.</dd> 
+<dt><b>--ymodem</b></dt> 
+<dd>use ZMODEM protocol.</dd> 
+<dt><b>-Z, --zmodem</b></dt> 
+<dd>use ZMODEM protocol.</dd>
+</dl> <h2>SECURITY</h2>
+<p>Restricted mode restricts pathnames to the current directory and PUBDIR (usually /var/spool/uucppublic) and/or subdirectories thereof, and disables remote command execution.</p>
+<p>Restricted mode is entered if the <b>R</b> option is given or if lsz detects that it runs under a restricted shell or if the environment variable ZMODEM_RESTRICTED is found.</p>
+<p>Restricted mode can be turned of with the <b>U</b> option if not running under a restricted shell.</p>
+
+<dl> 
+<dt>Use of the</dt> 
+<dd><b>--tcp-client</b> or <b>--tcp-server</b> options imposes a security risk, as somebody else could connect to the port before you do it, and grab your data. If there's strong demand for a more secure mode i might introduce some sort of password challenge.   </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>ZNULLS</b></dt> 
+<dd>may be used to specify the number of nulls to send before a ZDATA frame.</dd> 
+<dt><b>SHELL</b></dt> 
+<dd>lsz recognizes a restricted shell if this variable includes <i>rsh</i> or <i>rksh</i></dd> 
+<dt><b>ZMODEM_RESTRICTED</b></dt> 
+<dd>lrz enters restricted mode if the variable is set.</dd> 
+<dt><b>TMPDIR</b></dt> 
+<dd>If this environment variable is set its content is used as the directory to place in the answer file to a <b>timesync</b> request. <b>TMP</b> Used instead of TMPDIR if TMPDIR is not set. If neither TMPDIR nor TMP is set /tmp will be used.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p><b>ZMODEM File Transfer</b> (Unix to DSZ/ZCOMM/Professional-YAM) <br/> <b>% sz -a *.c</b> <br/> This single command transfers all .c files in the current Unix directory with conversion (<b>-a</b>) to end of line conventions appropriate to the receiving environment. With ZMODEM AutoDownload enabled, Professional-YAM and ZCOMM will automatically receive the files after performing a security check.</p>
+<p><b>% sz -Yan *.c *.h</b> <br/> Send only the .c and .h files that exist on both systems, and are newer on the sending system than the corresponding version on the receiving system, converting Unix to DOS text format. <br/> <b>$ sz -\Yan file1.c file2.c file3.c foo.h baz.h</b> (for VMS)</p>
+<p><b>ZMODEM Command Download</b> (Unix to Professional-YAM) <br/> cpszall:all <br/> sz -c &quot;c:;cd /yam/dist&quot; <br/> sz -ya $(YD)/*.me <br/> sz -yqb y*.exe <br/> sz -c &quot;cd /yam&quot; <br/> sz -i &quot;!insms&quot; <br/> This Makefile fragment uses <b>sz</b> to issue commands to Professional-YAM to change current disk and directory. Next, <b>sz</b> transfers the <i>.me</i> files from the $YD directory, commanding the receiver to overwrite the old files and to convert from Unix end of line conventions to PC-DOS conventions. The third line transfers some <i>.exe</i> files. The fourth and fifth lines command Pro-YAM to change directory and execute a PC-DOS batch file <i>insms .</i> Since the batch file takes considerable time, the <b>-i</b> form is used to allow <b>sz</b> to exit immediately.</p>
+<p><b>XMODEM File Transfer</b> (Unix to Crosstalk) <br/> % <b>sx -a foo.c</b> <br/> <b>ESC</b> <br/> <b>rx foo.c</b> <br/> The above three commands transfer a single file from Unix to a PC and Crosstalk with <i>sz</i> translating Unix newlines to DOS CR/LF. This combination is much slower and far less reliable than ZMODEM.</p> <h2>ERROR MESSAGES</h2>
+<p>&quot;Caught signal 99&quot; indicates the program was not properly compiled, refer to &quot;bibi(99)&quot; in rbsb.c for details.</p> <h2>SEE ALSO</h2>
+<p>rz(omen), ZMODEM.DOC, YMODEM.DOC, Professional-YAM, crc(omen), sq(omen), todos(omen), tocpm(omen), tomac(omen), yam(omen)</p>
+<p>Compile time options required for various operating systems are described in the source file.</p> <h2>VMS VERSION</h2>
+<p>The VMS version does not support wild cards. Because of VMS DCL, upper case option letters must be represented by \ preceding the letter.</p>
+<p>The current VMS version does not support XMODEM, XMODEM-1k, or YMODEM.</p>
+<p>VMS C Standard I/O and RMS may interact to modify the file contents.</p> <h2>FILES</h2>
+<p>32 bit CRC code courtesy Gary S. Brown.</p>
+<p>sz.c, crctab.c, rbsb.c, zm.c, zmodem.h Unix source files</p>
+<p>sz.c, crctab.c, vrzsz.c, zm.c, zmodem.h, vmodem.h, vvmodem.c, VMS source files.</p>
+<p>/tmp/szlog stores debugging output (sz -vv) (szlog on VMS).</p> <h2>BUGS</h2>
+<p>Calling <i>sz</i> from most versions of <a href="/docs/linux/man/1-cu/">cu</a>(1) doesn't work because cu's receive process fights <i>sz</i> for characters from the modem.</p>
+<p>On at least one BSD system, sz would hang or exit when it got within a few kilobytes of the end of file. Using the &quot;-w 8192&quot; flag fixed the problem. The real cause is unknown, perhaps a bug in the kernel TTY output routines.</p>
+<p>Programs that do not properly implement the specified file transfer protocol may cause <i>sz</i> to &quot;hang&quot; the port for a minute or two. This problem is corrected by using ZCOMM, Pro-YAM, or other program with a correct implementation of the specified protocol.</p>
+<p>Many programs claiming to support YMODEM only support XMODEM with 1k blocks, and they often don't get that quite right.</p>
+<p>XMODEM transfers add up to 127 garbage bytes per file. XMODEM-1k and YMODEM-1k transfers use 128 byte blocks to avoid extra padding.</p>
+<p>YMODEM programs use the file length transmitted at the beginning of the transfer to prune the file to the correct length; this may cause problems with source files that grow during the course of the transfer. This problem does not pertain to ZMODEM transfers, which preserve the exact file length unconditionally.</p>
+<p>Most ZMODEM options are merely passed to the receiving program; some do not implement all these options.</p>
+<p>Circular buffering and a ZMODEM sliding window should be used when input is from pipes instead of acknowledging frames each 1024 bytes. If no files can be opened, <b>sz</b> sends a ZMODEM command to echo a suitable complaint; perhaps it should check for the presence of at least one accessible file before getting hot and bothered.</p>
+<p>A few high speed modems have a firmware bug that drops characters when the direction of high speed transmission is reversed. The environment variable ZNULLS may be used to specify the number of nulls to send before a ZDATA frame. Values of 101 for a 4.77 mHz PC and 124 for an AT are typical.</p>
