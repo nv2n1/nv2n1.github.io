@@ -1,0 +1,26 @@
+---
+title: "al_draw_filled_rectangle(3)"
+name: "al_draw_filled_rectangle"
+section: "3"
+letter: "a"
+url: "/docs/linux/man/3-al_draw_filled_rectangle/"
+description: "al_draw_filled_rectangle – Allegro 5 API"
+---
+
+<p>al_draw_filled_rectangle – Allegro 5 API</p> <h2>SYNOPSIS</h2>
+<dl> 
+ 
+<dd> <pre>#include &lt;allegro5/allegro_primitives.h&gt;
+void al_draw_filled_rectangle(float x1, float y1, float x2, float y2,
+   ALLEGRO_COLOR color)
+    </pre> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Draws a filled rectangle.</p>
+<p><i>Parameters:</i></p>
+<dl> 
+<dt>•</dt> 
+<dd>x1, y1, x2, y2 - Upper left and lower right points of the rectangle</dd> 
+<dt>•</dt> 
+<dd>color - Color of the rectangle</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>al_draw_rectangle(3alleg5), al_draw_filled_rounded_rectangle(3alleg5)</p>
