@@ -1,7 +1,7 @@
 ---
-title: "mrcc – A Distributed C Compiler System on MapReduce (Archived 2010)"
+title: "mrcc: A Distributed C Compiler System on MapReduce"
 date: 2010-01-17 07:18:29 +0000
-modified: 2026-04-12 04:37:39 +0000
+modified: 2027-01-01 07:14:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,173 +10,224 @@ canonical: /mrcc-a-distributed-c-compiler-system-on-mapreduce/
 url: /mrcc-a-distributed-c-compiler-system-on-mapreduce/
 ---
 
-> **Archived Content (2010):** This post describes a research project from 2010. The tools and versions mentioned (Hadoop 0.20, MapReduce Streaming) are historically significant but have been largely superseded by modern distributed build systems like Bazel Remote Execution and cloud-native CI/CD pipelines.
+> **Historical Project, Revised Code (2010 / 2026):** `mrcc` began in January 2010 as a research project targeting Hadoop 0.20 MapReduce Streaming. While modern distributed builds have moved beyond Hadoop MapReduce, the C codebase on [GitHub (`zma/mrcc`)](https://github.com/zma/mrcc) was revised in December 2026 (`3abc5c8`) to add a CMake build with smoke tests, support modern Linux and macOS toolchains, eliminate shell injection via `fork`/`execvp`, fix crash and memory bugs, and properly propagate compiler exit statuses.
 
+This post documents the design, implementation, revised code, and usage of **mrcc**, an open-source distributed C compiler system built on MapReduce.
 
-**Original Project Date:** January 2010
+## Modern context (as of January 2027)
 
-This post details the design and implementation of **mrcc**, an open-source compilation system that used MapReduce to distribute C code compilation across a cloud computing cluster. While the specific technologies have evolved, the core concept of distributed compilation remains a cornerstone of modern software engineering.
+Distributing C/C++ compilation in 2010 meant wiring a compiler front end into Hadoop Streaming and HDFS. Today, dedicated remote execution and caching tools handle the same problem with far less operational overhead:
 
-### Modern Context: Where are we in 2026?
-
-In 2010, distributing compilation was a complex manual process involving Hadoop Streaming. Today, developers use tools like:
-
-- **Bazel Remote Execution:** A standard for distributed builds used by Google, TikTok, and many others.
+- **Bazel Remote Execution:** The standard protocol for distributed builds and remote caching across large monorepos.
 - **Buildbarn & Buildfarm:** Open-source implementations of the Remote Execution API.
-- **Incredibuild & distcc:** Specialized tools for C/C++ distributed compilation that are much easier to set up than a Hadoop cluster.
+- **sccache & ccache:** Shared compilation caches that avoid recompiling unchanged translation units across machines and CI runs.
+- **distcc & Incredibuild:** Specialized C/C++ distributed compilation tools that are much simpler to deploy than a Hadoop cluster.
 
-Despite the age, the principles of parallelizing independent tasks (like compiling source files) across a network remain the same. Below is the original technical documentation for historical reference.
+Even so, `mrcc` remains a useful architectural case study and a clean, working C reference for how to wrap a compiler front end and distribute independent compilation tasks over a MapReduce interface.
 
-------------------------------------------------------------------------
+## Abstract
 
-The mrcc project's homepage is here: **<a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">mrcc project</a>**.
+[mrcc](https://github.com/zma/mrcc) is an open-source compilation system that uses MapReduce to distribute C code compilation across servers in a cloud computing cluster. By default, `mrcc` targets Hadoop, and it can be ported to other MapReduce platforms, such as MRlite, by replacing only the platform interface (`src/netfsutils.c` and `src/mrutils.c`). The source code is publicly available on GitHub at [https://github.com/zma/mrcc](https://github.com/zma/mrcc).
 
-### Abstract
+## Introduction
 
-<a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">mrcc</a> is an open source compilation system that uses MapReduce to distribute C code compilation across the servers of the cloud computing platform. mrcc is built to use Hadoop by default, but it is easy to port it to other cloud computing platforms, such as MRlite, by only changing the interface to the platform. The mrcc project homepage is <a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">http://www.ericzma.com/projects/mrcc/</a> and the source code is publicly available.
+Compiling a large project such as the Linux kernel can take a long time on a single machine. Because large C projects consist of many independent source files, those files can be compiled simultaneously. Parallel compilation across distributed servers accelerates the build, and this project implements that approach on top of MapReduce.
 
-### Introduction
+## Design and architecture
 
-Compiling a big project such as Linux may cost much time. Usually, a big project consists of many small source code files and many of these source files can be compiled simultaneously. Parallel compilation on distributed servers is a way to accelerate the compilation.
-
-In this project, we build a compilation system on top of MapReduce for distributed compilation.
-
-### Design and architecture
-
-The system of mrcc consists of one master server that controls the job and many slave servers that do the compilation work as shown in Figure 1. The master and the slaves can be one of the jobtracker or the tasktracker of the MapReduce system.
+The `mrcc` system consists of one master server that drives the build and many slave servers that perform compilation work, as shown in Figure 1. The master and slaves correspond to the JobTracker and TaskTracker roles of the MapReduce system.
 
 <img src="/files/2010/01/mrcc_f1.png" alt="Architecture diagram of mrcc showing master and slave nodes" decoding="async" />
 
 Figure 1: The architecture of mrcc
 
-*mrcc* runs as a front end of *cc*. When compiling one project, the user only needs to add *"-jN"* parameter and *"CC=mrcc"* at the end of the normal *"make"* arguments and make the project on the master server. make will build a dependency tree of the project source files and then fork multiple *mrcc* instances when several source files can be compiled in parallel.
+`mrcc` runs as a front end to `cc` (or another compiler passed as the first argument). To build a project on the master server, pass `-jN` and `CC=mrcc` to `make`. `make` builds the dependency graph and spawns multiple `mrcc` instances whenever independent source files can be compiled in parallel.
 
-*mrcc* will first do preprocessing such as expanding the options and inserting the header files into the source file. Then *mrcc* will determine whether the job can be done on MapReduce depending on the compiler's options. For ensuring the correctness of the compilation, mrcc only distributes the jobs to slaves when they are safe. The other jobs are done on the master server locally.
+`mrcc` first expands preprocessor options and scans compiler arguments to decide whether the invocation can safely run on MapReduce. To preserve correctness, only safe single-file compilation jobs are distributed; other tasks (such as linking or unsupported flag combinations) run locally on the master server.
 
-When doing remote compilation, *mrcc* first put the preprocessed source file into the network file system which is HDFS when using Hadoop, then it runs the job on MapReduce. Only the mapper which is called *mrcc-map* is used in this system. *mrcc-map* first gets the source file from the network file system, and then it calls the compiler locally on the slave. After the compilation finished, *mrcc-map* puts the object file which is the result of the compilation back into the network file system. After *mrcc-map* finished, *mrcc* on the master server get the object file from network file system and puts it into the local file system on the master node. By now, the compilation of one source file is finished. *make* can go on to compile the other files that depend on the completed one.
+For remote compilation, `mrcc` preprocesses the source file locally (inserting headers so slave nodes do not need matching headers or identical compiler front-end state), uploads the preprocessed `.i` file to the network file system (HDFS on Hadoop), and launches a map-only MapReduce job running `mrcc-map`. `mrcc-map` downloads the preprocessed source file from HDFS, compiles it with the local compiler on the slave, and uploads the resulting `.o` object file back to HDFS. After the MapReduce job finishes, `mrcc` on the master downloads the object file to the requested output path so `make` can proceed with dependent targets.
 
-### Implementation
+## Implementation
 
-The mrcc compilation system consists of two core parts: the main program *mrcc* and the mapper for MapReduce called *mrcc-map*.
+The codebase is organized into seven parts:
 
-The overall system consists of seven parts:
+- Main client `mrcc`: `src/mrcc.c`, `src/compile.c`, `src/remote.c`, `src/safeguard.c`, `src/exec.c`
+- MapReduce mapper `mrcc-map`: `src/mrcc-map.c`
+- Compiler option processing: `src/args.c`
+- Logging and environment configuration: `src/trace.c`, `src/traceenv.c`
+- Network file system and MapReduce interface: `src/netfsutils.c`, `src/mrutils.c`
+- Temporary file tracking and cleanup: `src/tempfile.c`, `src/cleanup.c`
+- String, file path, and I/O utilities: `src/utils.c`, `src/files.c`, `src/io.c`, `src/stringutils.c`
 
-- The main program *mrcc* (mrcc.c, compile.c, remote.c, safeguard.c, exec.c);
-- The mapper *mrcc-map* (mrcc-map.c);
-- The compiler options processing part (args.c);
-- The logging part (trace.c, traceenv.c);
-- The network file system and MapReduce interface part (netfsutils.c, mrutils.c);
-- The temporary files cleaning up part (tempfile.c, cleanup.c);
-- Some other utilities for processing string, file path and name, and I/O operation (utils.c, files.c, io.c).
+The two core executables are `mrcc` and `mrcc-map`.
 
-In this report, we only introduce the two core parts of this system: *mrcc* and *mrcc-map*.
+### mrcc (client)
 
-#### mrcc
-
-The work flow is shown as Figure 2. There are five time lines in the process: mrcc is called, begins to compile locally or remotely while source file is being preprocessed, the preprocessing finishes, mrcc returns and mrcc finishes. During this process one or two new processes are created by mrcc for source preprocessing or compiling. And some other works such as logging are done which we will not introduce. In the work flow graph, only the core functions are shown.
+Figure 2 shows the workflow of `mrcc` across five phases: invocation, starting local or remote compilation while preprocessing runs, completion of preprocessing, returning control to `make`, and final cleanup.
 
 <img src="/files/2010/01/mrcc_f2.png" alt="Workflow diagram of mrcc preprocessing and remote compilation" decoding="async" />
 
 Figure 2: Work flow of mrcc
 
-When mrcc is called, it first preprocesses the compiler options by functions such as *expand_preprocessor_options()* which expands the arguments passed to preprocessor. Then\* make_tmpnam()\* is called to create a temporary file inside the temporary directory and registers it for later cleanup. In *make_tmpnam()* a random number is generated for the temporary file. We use this random number as the id of the job and the object file name. The temporary output directory of the MapReduce job will be generated from this id to avoid name conflict ion. For example, if the temporary file name for storing a preprocessed source file is "/tmp/mrcc_36994a30.i", the object file name and the output directory name are "/tmp/mrcc_36994a30.o" and "/tmp/mrcc_36994a30.odir" on the network file system.
+When `mrcc` starts, it expands preprocessor options with `expand_preprocessor_options()`, creates a uniquely named temporary file with `make_tmpnam()` and registers it for cleanup, and scans arguments with `scan_args()` to determine the default output path and whether remote execution is safe. It then calls `cpp_maybe()` to fork a background process for preprocessing (unless the input is already preprocessed).
 
-mrcc then scans the options to determine whether this job can be done on remote server by calling scan_args*()*. While scanning the arguments, mrcc should also determine the default output file name according to the input source name. It is a little hard because the cc option rules are pretty complex. After that, mrcc calls the *cpp_maybe()* function to fork another process to run the preprocessor. The preprocessor inserts header files into the source file. So the compiler version on the master and slaves needn't be identical since the remote server needn't do preprocessing.
+In `src/netfsutils.c`, `name_local_cpp_to_local_outfile()` and `name_local_cpp_to_local_outdir()` append `.o` and `.odir` to the preprocessed filename, while `name_local_to_fs()` prepends `fs_top_dir` (`"mrcc"`). For example, if the local preprocessed source file is `/tmp/mrcc_36994a30.i`, the corresponding HDFS paths are:
 
-Then *mrcc* compiles the source remotely or locally depending on the compiler options. Local compilation is straight forward. mrcc waits for the preprocessor process to complete and fork another process to do the compilation.
+- Preprocessed input: `mrcc/tmp/mrcc_36994a30.i`
+- Object output: `mrcc/tmp/mrcc_36994a30.i.o`
+- MapReduce output directory: `mrcc/tmp/mrcc_36994a30.i.odir`
 
-If the source file can be compiled on remote server, mrcc calls the function *compile_remote()*. mrcc should first wait for preprocessor to complete. Then mrcc put the preprocessed file into the network file system. After that, mrcc calls *call_mapper()* to generate relevant options and arguments from the id of the temporary file and the options and arguments of the compiler. Then it runs the job on MapReduce. In this project, we use Hadoop Streaming to run the mrcc-map on the slaves. The options for mrcc-map are passed with the streaming job options.
+For remote builds, `compile_remote()` waits for preprocessing to finish, uploads the preprocessed file to HDFS, calls `call_mapper()` to rewrite the input and output paths in a copy of the compiler command line, and invokes `mr_exec()` in `src/mrutils.c` to launch the map-only Hadoop Streaming job (`-numReduceTasks 0`). When the job completes, `get_result_fs()` downloads the compiled object file to the master node.
 
-After mrcc-map successfully finishes the job, the object file now exists on the network file system. mrcc generates the output file name from the id of the temporary file and calls *get_result_fs()* to retrieve the object file from the network file system.
+Failure handling and exit statuses in the revised codebase follow these rules:
 
-As soon as mrcc gets the object file, it returns so that *make* can continue to compile other source files that may depend on the completed one. But there are still several temporary files and directories on the network file system and local disk that needed to be cleaned up. We use a tricky function *atexit()* to do the cleaning up work after mrcc returns. By using *atexit()* some of the clean up I/O operations are done while the next compilation is running to improve the overall performance.
+- **Preprocessing failure:** If local `cpp` fails, `compile_remote()` stops before uploading or submitting a MapReduce job, and `mrcc` returns `cpp`'s exit status directly without retrying locally (avoiding duplicate diagnostics).
+- **Distribution failure:** If uploading to HDFS, launching Hadoop, or downloading the object file fails, `mrcc` falls back to local compilation unless `MRCC_FALLBACK=0` is set.
+- **Compiler exit status:** `critique_status()` maps the child wait status to `mrcc`'s exit code (returning the compiler's own exit code, or `EXIT_COMPILER_CRASHED` / `104` if killed by a signal) so `make` stops on build errors.
+- **Cleanup:** `atexit(cleanup_tempfiles)` (and signal handlers) removes both local temporary files and HDFS paths prefixed with `#` in the cleanup list unless `MRCC_SAVE_TEMPS=1` is set.
 
-#### mrcc-map
+### mrcc-map (mapper)
 
-mrcc-map is put in local directories on all the slave servers. We do this to avoid distributing the mrcc-map when the job is called because the mrcc-map does not change during compiling one project. The flow of mrcc-map is simpler than mrcc as shown in Figure 3.
-
-mrcc-map first parses its arguments and finds out the file id generated by mrcc and the compilation options and arguments. Then mrcc-map gets the preprocessed file from net file system according to the id. After getting the preprocessed file, mrcc-map calls the local gcc/cc compiler and passes the compilation options and arguments to it. Then mrcc-map puts the object file to the network file system and returns immediately. The clean up work is done after mrcc-map finishes to parallel I/O operation and the compilation in the same way that mrcc does.
+`mrcc-map` is installed locally on every worker node so the mapper binary does not need to be shipped with each compilation job. Its workflow is shown in Figure 3.
 
 <img src="/files/2010/01/mrcc_f31.png" alt="Workflow diagram of mrcc-map running on slave nodes" decoding="async" />
 
 Figure 3: mrcc-map work flow
 
-### Evaluation
+The mapper expects the following invocation (returning `EXIT_BAD_ARGUMENTS` if fewer than 4 arguments are supplied):
 
-Please refer to this paper for the evaluation experiments and results:
+```text
+mrcc-map CPP_FILE OUTPUT_FILE COMPILER [COMPILER_OPTIONS]
+```
 
-**Z. Ma** and L. Gu.*The Limitation of MapReduce: A Probing Case and a Lightweight Solution*. In Proc. of the 1st Intl. Conf. on Cloud Computing, GRIDs, and Virtualization (CLOUD COMPUTING 2010). Nov. 21-26, 2010, Lisbon, Portugal. (<a href="https://www.ericzma.com/homepage/publication/ma2010mrlite.pdf" rel="nofollow noopener" target="_blank">PDF</a> from one author's homepage)
+`mrcc-map` downloads `CPP_FILE` from HDFS with `get_file_fs()`, runs the local compiler directly via `run_command()` (`fork`/`execvp`, without invoking a shell), and uploads `OUTPUT_FILE` back to HDFS with `put_file_fs()`. If uploading the output file fails, it logs an error and sets `EXIT_PUT_OUT_FS_FAILED` (`125`); any nonzero error exits with `EXIT_MAPPER_FAILED` (`124`). Temporary local and HDFS files are registered for cleanup via `atexit(cleanup_tempfiles)`.
 
-### Installation and configuration
+### Code revisions (December 2026)
 
-#### Install hadoop
+The December 2026 revision in [`zma/mrcc` PR #1](https://github.com/zma/mrcc/pull/1) modernized the build and fixed several security and correctness issues from the original 2010 code:
 
-Install Hadoop into a directory, such as /lhome/zma/hadoop and start Hadoop.
+- **Shell-free execution and quoting (CWE-78):** Replaced `system()` calls in `src/netfsutils.c`, `src/mrutils.c`, and `src/mrcc-map.c` with `run_command()` (`fork`/`execvp` in `src/exec.c`). Added `argv_to_shell_str()` in `src/args.c` to single-quote escape the `-mapper` string that Hadoop Streaming passes to a remote shell.
+- **Exit status propagation:** Implemented `critique_status()` (previously stubbed to return `0`), initialized `status` in `main()` for already-preprocessed inputs, skipped MapReduce submission when local `cpp` fails, preserved Hadoop's exit status in `mr_exec()`, and added `EXIT_PUT_OUT_FS_FAILED` (`125`) in `mrcc-map`.
+- **Stability and portability:** Fixed NULL dereferences (trailing `-o` in `mrcc`, too few arguments in `mrcc-map`, extensionless filenames in `get_basename_no_ext()`), an off-by-one overflow in `mrcc_job_summary_append()`, a file descriptor leak and uninitialized return in `copy_file_to_fd()`, an uninitialized return in `put_cpp_fs()`, silent download failures in `get_result_fs()`, and added `printf` format checking on log functions. Guarded bundled `vsnprintf`/`asprintf`/`strlcpy` replacements behind `HAVE_C99_VSNPRINTF`, `HAVE_ASPRINTF`, and `HAVE_STRLCPY` so both Linux and macOS build cleanly against fortified libc headers.
+- **Modern build and CI:** Added `CMakeLists.txt` (with `-Wall -Wextra`, `-fstack-protector-strong`, `_FORTIFY_SOURCE=2` in optimized builds, `install()`, and `ctest` smoke tests) plus GitHub Actions CI on Linux and macOS while keeping the legacy `Makefile` working.
 
-Please refer to this tutorial for how to install and start Hadoop:
+## Installation and configuration
 
-#### Configuration
+### Install Hadoop
 
-**In netfsutils.c:**
+Install and start Hadoop on your cluster. For historical setup references matching the era `mrcc` was originally written for, see [Installing Hadoop 1.x](/hadoop-installation-tutorial/) and [Setting Up a Hadoop 2.x Cluster](/hadoop-installation-tutorial-hadoop-2-x/). For current releases, refer to the [Apache Hadoop documentation](https://hadoop.apache.org/docs/stable/).
 
-As an example, we assume hadoop command's full path is: /lhome/zma/hadoop/bin/hadoop
+### Configure cluster paths
 
-Set the variables as follows (We use the full path to avoid bad PATH environment).
+Before compiling, update the hardcoded cluster paths in `src/netfsutils.c` and `src/mrutils.c` to match your Hadoop installation.
 
-const char\* put_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -put";
-const char\* get_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -get";
-const char\* del_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -rm";
-const char\* del_dir_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -rmr";
+In `src/netfsutils.c`:
 
-**In mrutils.c**
+```c
+// Hadoop client used to operate on the net fs
+const char* hadoop_cmd = "/lhome/mr/hadoop-0.20.2/bin/hadoop";
 
-Set the variables and We also use the full path.
+// top dir of temp files in net fs
+const char* fs_top_dir = "mrcc";
+```
 
-const char\* mr_exec_cmd_prefix = "/lhome/zma/hadoop/bin/hadoop jar /lhome/zma/hadoop/contrib/streaming/hadoop-0.20.2-streaming.jar -mapper ";
-const char\* mr_exec_cmd_mapper = "/home/zma/bin/mrcc-map ";
-const char\* mr_exec_cmd_parameter = "-numReduceTasks 0 -input null -output ";
+`hadoop_dfs()` invokes `hadoop_cmd` directly with `fork`/`execvp` (`dfs -put`, `dfs -get`, `dfs -rmr`) so filenames reach Hadoop verbatim without shell interpretation. This replaces the old `put_file_fs_cmd`, `get_file_fs_cmd`, `del_file_fs_cmd`, and `del_dir_fs_cmd` command strings.
 
-#### Compile and install:
+In `src/mrutils.c`:
 
-    $ make
-    # make install
+```c
+// MapReduce operation command
+const char* mr_exec_cmd_streaming_jar = "/lhome/mr/hadoop-0.20.2/contrib/streaming/hadoop-0.20.2-streaming.jar";
+const char* mr_exec_cmd_mapper = "/usr/bin/mrcc-map";
+```
 
-### How to use it
+`mr_exec()` reuses `hadoop_cmd` from `src/netfsutils.c` and passes the single-quote-escaped mapper command to Hadoop Streaming. Make sure `mr_exec_cmd_mapper` matches the installed path of `mrcc-map` on every worker node (`/usr/bin/mrcc-map` for `make install`, or `/usr/local/bin/mrcc-map` for a default CMake install).
 
-#### Compile the project using mrcc on MapReduce
+### Build, test, and install
 
-As building a project:
+Clone the repository:
 
-\$ make -j16 CC=mrcc
+```bash
+git clone https://github.com/zma/mrcc.git
+cd mrcc
+```
 
--jN: N is the maximum parallel compilation number. N may be set to the number of CPUs in the cluster.
+**With CMake (recommended, Linux and macOS):**
 
-#### Enable detailed logging if needed
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+sudo cmake --install build
+```
 
-On master node in the same shell where mrcc runs:
+Out-of-source builds are enforced (`cmake .` in the source root is refused to protect the legacy `Makefile`). `ctest` runs three smoke tests (`mrcc-version`, `mrcc-map-version`, and `mrcc-local-compile`, which also verifies that a failing compile exits with the compiler's status). By default `CMAKE_INSTALL_PREFIX` is `/usr/local`; pass `-DCMAKE_INSTALL_PREFIX=/usr` to install into `/usr/bin` to match the default `mr_exec_cmd_mapper`.
 
-\$ . docs/mrcc.export
+**With the legacy Makefile (Linux and macOS):**
 
-Or set environment variables:
+```bash
+make
+sudo make install
+```
 
-MRCC_LOG=./mrcc.log
-MRCC_VERBOSE=1
-export MRCC_LOG
-export MRCC_VERBOSE
+This installs `mrcc` and `mrcc-map` into `/usr/bin/`. Ensure `mrcc-map` is installed at the configured path on all worker nodes.
 
-### Related work
+## How to use mrcc
 
-GNU make can execute many commands simultaneously by using "-j" option. But make can only execute many commands on local machine. mrcc makes use of this feature of make and distributes these commands (compilation) across servers on MapReduce.
+### Compile a project with make
 
-distcc is a program to distribute compilation of C/C++/Objective code between several machines on a network. distcc must use a daemon on every slave and the master must control all the jobs details such as load balance and failure tolerance. distcc is easy to set up and fast in a cluster with a small number of machines, but it will be hard to manage this system when distcc is running on a computing platform with thousands of machines.
+On the master node, invoke `make` with `-jN` and `CC=mrcc`:
 
-### References
+```bash
+make -j16 CC=mrcc
+```
 
-- Dean, J. and Ghemawat, S. 2004. MapReduce: simplified data processing on large clusters. In Proceedings of the 6th Conference on Symposium on Operating Systems Design & Implementation: Volume 6 (San Francisco, CA, December 06 – 08, 2004).
-- Hadoop project. <a href="http://hadoop.apache.org" rel="nofollow noopener" target="_blank">http://hadoop.apache.org</a>
-- mrcc project. <a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">http://www.ericzma.com/projects/mrcc/</a>
-- Hadoop 0.20.1. <a href="https://hadoop.apache.org/releases.html" rel="nofollow noopener" target="_blank">http://hadoop.apache.org/common/releases.html#Download</a>
-- Linux. <a href="http://www.kernel.org/" rel="nofollow noopener" target="_blank">http://www.kernel.org/</a>
-- distcc project. <a href="https://github.com/distcc/distcc" rel="nofollow noopener" target="_blank">https://github.com/distcc/distcc</a>
-- GNU make. <a href="http://www.gnu.org/software/make/" rel="nofollow noopener" target="_blank">http://www.gnu.org/software/make/</a>
-- Zhiqiang Ma and Lin Gu.*The Limitation of MapReduce: A Probing Case and a Lightweight Solution*. In Proc. of the 1st Intl. Conf. on Cloud Computing, GRIDs, and Virtualization (CLOUD COMPUTING 2010). Nov. 21-26, 2010, Lisbon, Portugal.
+Set `N` near the number of CPU cores available across the cluster. You can also wrap a specific compiler directly (for example, `mrcc gcc -c hello.c -o hello.o`); if no compiler is specified, `mrcc` defaults to `cc`.
+
+### Logging and environment variables
+
+To enable detailed logging in the shell where `mrcc` runs, source the helper script:
+
+```bash
+. docs/mrcc.export
+```
+
+Or export the variables directly:
+
+```bash
+export MRCC_LOG=./mrcc.log
+export MRCC_VERBOSE=1
+```
+
+Supported environment variables:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `MRCC_LOG` | unset (`stderr`) | Path to a log file; enables `INFO` level and above when set (otherwise logs warnings only). |
+| `MRCC_VERBOSE` | `0` | Set to `1` to enable `DEBUG`-level tracing. |
+| `MRCC_FALLBACK` | `1` | Set to `0` to disable falling back to local compilation when remote execution fails. |
+| `MRCC_SAVE_TEMPS` | `0` | Set to `1` to keep local and HDFS temporary files for debugging. |
+| `TMPDIR` | `/tmp` | Directory used for temporary preprocessed source files. |
+
+## Evaluation
+
+For evaluation experiments and results, please refer to the paper:
+
+**Z. Ma** and L. Gu. *The Limitation of MapReduce: A Probing Case and a Lightweight Solution*. In Proc. of the 1st Intl. Conf. on Cloud Computing, GRIDs, and Virtualization (CLOUD COMPUTING 2010), Nov. 21-26, 2010, Lisbon, Portugal. ([PDF](https://www.ericzma.com/homepage/publication/ma2010mrlite.pdf))
+
+## Related work
+
+GNU `make` can execute many commands simultaneously using the `-j` option, but only on the local machine. `mrcc` builds on that feature and distributes the resulting compilation commands across servers using MapReduce.
+
+`distcc` distributes compilation of C/C++/Objective-C code across machines on a network. It runs a daemon on every worker node, and the client coordinates load balancing and failure handling. `distcc` is simple to set up and fast on small clusters, whereas MapReduce handles scheduling and fault tolerance across large, shared clusters.
+
+## References
+
+- Dean, J. and Ghemawat, S. 2004. MapReduce: Simplified Data Processing on Large Clusters. In Proceedings of the 6th Symposium on Operating Systems Design and Implementation (OSDI 2004), San Francisco, CA, December 6-8, 2004.
+- mrcc source repository on GitHub: [https://github.com/zma/mrcc](https://github.com/zma/mrcc)
+- Apache Hadoop project: [https://hadoop.apache.org/](https://hadoop.apache.org/)
+- Apache Hadoop releases: [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html)
+- Linux kernel: [https://www.kernel.org/](https://www.kernel.org/)
+- distcc project: [https://github.com/distcc/distcc](https://github.com/distcc/distcc)
+- GNU Make: [https://www.gnu.org/software/make/](https://www.gnu.org/software/make/)
+- Zhiqiang Ma and Lin Gu. *The Limitation of MapReduce: A Probing Case and a Lightweight Solution*. In Proc. of the 1st Intl. Conf. on Cloud Computing, GRIDs, and Virtualization (CLOUD COMPUTING 2010), Nov. 21-26, 2010, Lisbon, Portugal.
