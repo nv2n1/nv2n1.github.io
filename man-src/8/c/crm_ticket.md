@@ -7,107 +7,148 @@ url: "/docs/linux/man/8-crm_ticket/"
 description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 ---
 
-<p>Pacemaker &#8211; Part of the Pacemaker cluster resource manager</p>
-<h2>Synopsis</h2>
-<p><code>crm_ticket</code> <i>(query|command) </i>[<i>options</i>]</p>
-<h2>Description</h2>
-<p>crm_ticket &#8211; Perform tasks related to cluster tickets. Allows ticket attributes to be queried, modified and deleted.</p>
-<h2>Options</h2>
-<dl>
-<dt>-?, <code>--help</code></dt>
-<dd>This text</dd>
-<dt>-$, <code>--version</code></dt>
-<dd>Version information</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd>Increase debug output</dd>
-<dt><code>-Q</code>, <code>--quiet</code></dt>
+<p>Pacemaker – Part of the Pacemaker cluster resource manager</p> <h2>SYNOPSIS</h2>
+<pre><code>crm_ticket &lt;query&gt;|&lt;command&gt; [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Perform tasks related to cluster tickets</p>
+<p>Allows ticket attributes to be queried, modified and deleted.</p> <h2>OPTIONS</h2> <h3>Help Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>--help-all</b></dt> 
+<dd>Show all help options</dd> 
+<dt><b>--help-output</b></dt> 
+<dd>Show output help</dd> 
+<dt><b>--help-queries</b></dt> 
+<dd>Show queries</dd> 
+<dt><b>--help-commands</b></dt> 
+<dd>Show command options</dd> 
+<dt><b>--help-advanced</b></dt> 
+<dd>Show advanced options</dd> 
+<dt><b>--help-additional</b></dt> 
+<dd>Show additional options</dd> 
+<dt><b>--help-deprecated</b></dt> 
+<dd>Show deprecated options</dd>
+</dl> <h3>Output Options:</h3>
+<dl> 
+<dt><b>--output-as</b>=<i>FORMAT</i></dt> 
+<dd>Specify output format as one of: text (default), xml</dd> 
+<dt><b>--output-to</b>=<i>DEST</i></dt> 
+<dd>Specify file name for output (or &quot;-&quot; for stdout)</dd>
+</dl> <h3>Queries:</h3>
+<dl> 
+<dt><b>-l</b>, <b>--info</b></dt> 
+<dd>Display the information of ticket(s)</dd> 
+<dt><b>-L</b>, <b>--details</b></dt> 
+<dd>Display the details of ticket(s)</dd> 
+<dt><b>-w</b>, <b>--raw</b></dt> 
+<dd>Display the IDs of ticket(s)</dd> 
+<dt><b>-q</b>, <b>--query-xml</b></dt> 
+<dd>Query the XML of ticket(s)</dd> 
+<dt><b>-c</b>, <b>--constraints</b></dt> 
+<dd>Display the rsc_ticket constraints that apply to ticket(s)</dd>
+</dl> <h3>Commands:</h3>
+<dl> 
+<dt><b>-g</b>, <b>--grant</b></dt> 
+<dd>Grant a ticket to this cluster site</dd> 
+<dt><b>-r</b>, <b>--revoke</b></dt> 
+<dd>Revoke a ticket from this cluster site</dd> 
+<dt><b>-s</b>, <b>--standby</b></dt> 
+<dd>Tell this cluster site this ticket is standby</dd> 
+<dt><b>-a</b>, <b>--activate</b></dt> 
+<dd>Tell this cluster site this ticket is active</dd>
+</dl> <h3>Advanced Options:</h3>
+<dl> 
+<dt><b>-G</b>, <b>--get-attr</b>=<i>ATTRIBUTE</i></dt> 
+<dd>Display the named attribute for a ticket</dd> 
+<dt><b>-S</b>, <b>--set-attr</b>=<i>ATTRIBUTE</i></dt> 
+<dd>Set the named attribute for a ticket</dd> 
+<dt><b>-D</b>, <b>--delete-attr</b>=<i>ATTRIBUTE</i></dt> 
+<dd>Delete the named attribute for a ticket</dd> 
+<dt><b>-C</b>, <b>--cleanup</b></dt> 
+<dd>Delete all state of a ticket at this cluster site</dd>
+</dl> <h3>Additional Options:</h3>
+<dl> 
+<dt><b>-v</b>, <b>--attr-value</b>=<i>VALUE</i></dt> 
+<dd>Attribute value to use with <b>-S</b></dd> 
+<dt><b>-d</b>, <b>--default</b>=<i>VALUE</i></dt> 
+<dd>(Advanced) Default attribute value to display if none is found (for use with <b>-G</b>)</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>(Advanced) Force the action to be performed</dd> 
+<dt><b>-t</b>, <b>--ticket</b>=<i>ID</i></dt> 
+<dd>Ticket ID</dd>
+</dl> <h3>Deprecated Options:</h3>
+<dl> 
+<dt><b>-n</b>, <b>--set-name</b>=<i>ID</i></dt> 
+<dd>(Advanced) ID of the instance_attributes object to change</dd> 
+<dt><b>-i</b>, <b>--nvpair</b>=<i>ID</i></dt> 
+<dd>(Advanced) ID of the nvpair object to change/delete</dd> 
+<dt><b>-Q</b>, <b>--quiet</b></dt> 
 <dd>Print only the value on stdout</dd>
-<dt><code>-t</code>, <code>--ticket</code>=<i>value</i></dt>
-<dd>Ticket ID</dd></dl>
-<h3>Queries:</h3>
-<dl>
-<dt><code>-l</code>, <code>--info</code></dt>
-<dd>Display the information of ticket(s)</dd>
-<dt><code>-L</code>, <code>--details</code></dt>
-<dd>Display the details of ticket(s)</dd>
-<dt><code>-w</code>, <code>--raw</code></dt>
-<dd>Display the IDs of ticket(s)</dd>
-<dt><code>-q</code>, <code>--query-xml</code></dt>
-<dd>Query the XML of ticket(s)</dd>
-<dt><code>-c</code>, <code>--constraints</code></dt>
-<dd>Display the rsc_ticket constraints that apply to ticket(s)</dd></dl>
-<h3>Commands:</h3>
-<dl>
-<dt><code>-g</code>, <code>--grant</code></dt>
-<dd>Grant a ticket to this cluster site</dd>
-<dt><code>-r</code>, <code>--revoke</code></dt>
-<dd>Revoke a ticket from this cluster site</dd>
-<dt><code>-s</code>, <code>--standby</code></dt>
-<dd>Tell this cluster site this ticket is standby</dd>
-<dt><code>-a</code>, <code>--activate</code></dt>
-<dd>Tell this cluster site this ticket is active</dd></dl>
-<h3>Advanced Commands:</h3>
-<dl>
-<dt><code>-G</code>, <code>--get-attr</code>=<i>value</i></dt>
-<dd>Display the named attribute for a ticket</dd>
-<dt><code>-S</code>, <code>--set-attr</code>=<i>value</i></dt>
-<dd>Set the named attribtue for a ticket</dd>
-<dt><code>-D</code>, <code>--delete-attr</code>=<i>value</i></dt>
-<dd>Delete the named attribute for a ticket</dd>
-<dt><code>-C</code>, <code>--cleanup</code></dt>
-<dd>Delete all state of a ticket at this cluster site</dd></dl>
-<h3>Additional Options:</h3>
-<dl>
-<dt><code>-v</code>, <code>--attr-value</code>=<i>value</i></dt>
-<dd>Attribute value to use with <code>-S</code></dd>
-<dt><code>-d</code>, <code>--default</code>=<i>value</i></dt>
-<dd>(Advanced) The default attribute value to display if none is found. For use with <code>-G</code></dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd>(Advanced) Force the action to be performed</dd>
-<dt><code>-n</code>, <code>--set-name</code>=<i>value</i></dt>
-<dd>(Advanced) ID of the instance_attributes object to change</dd>
-<dt><code>-i</code>, <code>--nvpair</code>=<i>value</i></dt>
-<dd>(Advanced) ID of the nvpair object to change/delete</dd></dl>
-<h2>Examples</h2>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt>-$, <b>--version</b></dt> 
+<dd>Display software version and exit</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Increase debug output (may be specified multiple times)</dd>
+</dl> <h2>EXAMPLES</h2>
 <p>Display the info of tickets:</p>
-<dl>
-<dd># crm_ticket --info</dd></dl>
-<p> Display the detailed info of tickets:</p>
-<dl>
-<dd># crm_ticket --details</dd></dl>
-<p> Display the XML of &#8216;ticketA&#8217;:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --query-xml</dd></dl>
-<p> Display the rsc_ticket constraints that apply to &#8216;ticketA&#8217;:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --constraints</dd></dl>
-<p> Grant &#8216;ticketA&#8217; to this cluster site:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --grant</dd></dl>
-<p> Revoke &#8216;ticketA&#8217; from this cluster site:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --revoke</dd></dl>
-<p> Make &#8216;ticketA&#8217; standby: </p>
-<p> The cluster site will treat a granted &#8216;ticketA&#8217; as &#8216;standby&#8217;. The dependent resources will be stopped or demoted gracefully without triggering loss-policies</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --standby</dd></dl>
-<p> Activate &#8216;ticketA&#8217; from being standby:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --activate</dd></dl>
-<p> Get the value of the &#8216;granted&#8217; attribute for &#8216;ticketA&#8217;:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --get-attr granted</dd></dl>
-<p> Set the value of the &#8216;standby&#8217; attribute for &#8216;ticketA&#8217;:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --set-attr standby --attr-value true</dd></dl>
-<p> Delete the &#8216;granted&#8217; attribute for &#8216;ticketA&#8217;:</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --delete-attr granted</dd></dl>
-<p> Erase the operation history of &#8216;ticketA&#8217; at this cluster site: </p>
-<p> The cluster site will &#8216;forget&#8217; the existing ticket state.</p>
-<dl>
-<dd># crm_ticket --ticket ticketA --cleanup</dd></dl>
-<h2>Author</h2>
-<p>Written by Andrew Beekhof</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to pacemaker [at] oss.clusterlabs.org</p>
+<dl> 
+ 
+<dd>crm_ticket --info</dd>
+</dl>
+<p>Display the detailed info of tickets:</p>
+<dl> 
+ 
+<dd>crm_ticket --details</dd>
+</dl>
+<p>Display the XML of 'ticketA':</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --query-xml</dd>
+</dl>
+<p>Display the rsc_ticket constraints that apply to 'ticketA':</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --constraints</dd>
+</dl>
+<p>Grant 'ticketA' to this cluster site:</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --grant</dd>
+</dl>
+<p>Revoke 'ticketA' from this cluster site:</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --revoke</dd>
+</dl>
+<p>Make 'ticketA' standby (the cluster site will treat a granted 'ticketA' as 'standby', and the dependent resources will be stopped or demoted gracefully without triggering loss-policies):</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --standby</dd>
+</dl>
+<p>Activate 'ticketA' from being standby:</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --activate</dd>
+</dl>
+<p>Get the value of the 'granted' attribute for 'ticketA':</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --get-attr granted</dd>
+</dl>
+<p>Set the value of the 'standby' attribute for 'ticketA':</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --set-attr standby --attr-value true</dd>
+</dl>
+<p>Delete the 'granted' attribute for 'ticketA':</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --delete-attr granted</dd>
+</dl>
+<p>Erase the operation history of 'ticketA' at this cluster site, causing the cluster site to 'forget' the existing ticket state:</p>
+<dl> 
+ 
+<dd>crm_ticket --ticket ticketA --cleanup</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Andrew Beekhof and the Pacemaker project contributors</p>

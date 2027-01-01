@@ -7,22 +7,30 @@ url: "/docs/linux/man/8-do-release-upgrade/"
 description: "do-release-upgrade – upgrade operating system to latest release"
 ---
 
-<p>do-release-upgrade &#8211; upgrade operating system to latest release</p>
-<h2>Synopsis</h2>
-<p><code>do-release-upgrade</code> [<i>options</i>]</p>
-<h2>Description</h2>
-<p>Upgrade the operating system to the latest release from the command-line. This is the preferred command if the machine has no graphic environment or if the machine is to be upgraded over a remote connection.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>show help message and exit</dd>
-<dt><code>-d</code>, <code>--devel-release</code></dt>
-<dd>If using the latest supported release, upgrade to the development release</dd>
-<dt><code>-p</code>, <code>--proposed</code></dt>
-<dd>Try upgrading to the latest release using the upgrader from Ubuntu-proposed</dd>
-<dt><code>-m</code> MODE, <code>--mode</code>=<i>MODE</i></dt>
-<dd>Run in a special upgrade mode. Currently &quot;desktop&quot; for regular upgrades of a desktop system and &quot;server&quot; for server systems are supported.</dd>
-<dt><code>-f</code> FRONTEND, <code>--frontend</code>=<i>FRONTEND</i></dt>
-<dd>Run the specified frontend</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-update-manager/">update-manager</a></code>(8), <code><a href="/docs/linux/man/8-apt-get/">apt-get</a></code>(8) </p>
+<p>do-release-upgrade – upgrade operating system to latest release</p> <h2>SYNOPSIS</h2>
+<pre><code>do-release-upgrade [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Upgrade the operating system to the latest release from the command-line. This is the preferred command if the machine has no graphic environment or if the machine is to be upgraded over a remote connection.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>show this help message and exit</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Show version and exit</dd> 
+<dt><b>-d</b>, <b>--devel-release</b></dt> 
+<dd>If using the latest supported release, upgrade to the development release</dd> 
+<dt><b>--data-dir</b>=<i>DATA_DIR</i></dt> 
+<dd>Directory that contains the data files</dd> 
+<dt><b>-p</b>, <b>--proposed</b></dt> 
+<dd>Try upgrading to the latest release using the upgrader from Ubuntu-proposed</dd> 
+<dt><b>-f</b> FRONTEND, <b>--frontend</b>=<i>FRONTEND</i></dt> 
+<dd>Run the specified frontend</dd> 
+<dt><b>-c</b>, <b>--check-dist-upgrade-only</b></dt> 
+<dd>Check only if a new distribution release is available and report the result via the exit code</dd> 
+<dt><b>--allow-third-party</b></dt> 
+<dd>Try the upgrade with third party mirrors and repositories enabled instead of commenting them out.</dd>
+</dl>
+<p><b>-q</b>, <b>--quiet</b></p>
+<dl> 
+<dt><b>-e</b> ENV, <b>--env</b>=<i>ENV</i></dt> 
+<dd>A comma-seprated list of environment variables (e.g. VAR1=VALUE1,VAR2=VALUE2) that should be set during the upgrade.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-update-manager/">update-manager</a></b>(8), <b><a href="/docs/linux/man/8-apt-get/">apt-get</a></b>(8)</p>
