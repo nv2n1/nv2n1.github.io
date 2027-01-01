@@ -214,7 +214,7 @@ description: "lfs-find – Lustre client utility to list files with specific att
 <dt><b>-c</b>, <b>--stripe-count</b></dt> 
 <dd>File has <i>N</i> stripes allocated. For composite files, this matches the stripe count of the last initialized component.</dd> 
 <dt><b>-i</b>, <b>--stripe-index</b></dt> 
-<dd>File has stripe on OST index <i>N</i>. Multiple OST indices can be specified in a comma-separated list, which indicates that the file has a stripe on .B any of the specified OSTs. This allows a single namespace scan for files on multiple different OSTs, if there are multiple OSTs that are being replaced.</dd> 
+<dd>File has stripe on OST index <i>N</i>. Multiple OST indices can be specified in a comma-separated list, which indicates that the file has a stripe on <b>any</b> of the specified OSTs. This allows a single namespace scan for files on multiple different OSTs, if there are multiple OSTs that are being replaced.</dd> 
 <dt><b>-S</b>, <b>--stripe-size</b></dt> 
 <dd>Stripe size is <i>N</i> bytes, or <b>K</b>ibi-, <b>M</b>ebi-, <b>G</b>ibi-, <b>T</b>ebi-, <b>P</b>ebi-, or <b>E</b>bi-abytes if a suffix is given. For composite files, this matches the stripe size of the last initialized non-extension component.</dd> 
 <dt><b>-z</b>, <b>--extension-size</b>, <b>--ext-size</b></dt> 
