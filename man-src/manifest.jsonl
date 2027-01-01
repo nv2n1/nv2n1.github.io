@@ -93400,3 +93400,139 @@
 {"id": 388592, "section": "5", "name": "setrans-conf", "url": "/docs/linux/man/5-setrans-conf/", "title": "setrans.conf(5)", "description": "setrans.conf – translation configuration file for MCS/MLS SELinux systems"}
 {"id": 388593, "section": "5", "name": "setup-types", "url": "/docs/linux/man/5-setup-types/", "title": "setup.types(5)", "description": "setup.types – epm gui setup types file format."}
 {"id": 388594, "section": "5", "name": "shorewall-addresses", "url": "/docs/linux/man/5-shorewall-addresses/", "title": "shorewall-addresses(5)", "description": "addresses – Specifying addresses within a Shorewall configuration"}
+{"id": 388595, "section": "5", "name": "shorewall-files", "url": "/docs/linux/man/5-shorewall-files/", "title": "shorewall-files(5)", "description": "files – Shorewall Configuration Files"}
+{"id": 388596, "section": "5", "name": "shorewall-logging", "url": "/docs/linux/man/5-shorewall-logging/", "title": "shorewall-logging(5)", "description": "logging – Shorewall logging"}
+{"id": 388597, "section": "5", "name": "shorewall-names", "url": "/docs/linux/man/5-shorewall-names/", "title": "shorewall-names(5)", "description": "names – Shorewall object names"}
+{"id": 388598, "section": "5", "name": "shorewall-proxyndp", "url": "/docs/linux/man/5-shorewall-proxyndp/", "title": "shorewall-proxyndp(5)", "description": "proxyndp – Shorewall6 Proxy NDP file"}
+{"id": 388599, "section": "5", "name": "slapd-collations-conf", "url": "/docs/linux/man/5-slapd-collations-conf/", "title": "slapd-collations.conf(5)", "description": "/etc/dirsrv/config/slapd-collations.conf – Contains the language tags and OID's used in 389 Directory Server."}
+{"id": 388600, "section": "5", "name": "sniproxy-conf", "url": "/docs/linux/man/5-sniproxy-conf/", "title": "sniproxy.conf(5)", "description": "sniproxy.conf – sniproxy configuration file"}
+{"id": 388601, "section": "5", "name": "sslsplit-conf", "url": "/docs/linux/man/5-sslsplit-conf/", "title": "sslsplit.conf(5)", "description": "sslsplit.conf – Configuration file for SSLsplit"}
+{"id": 388602, "section": "5", "name": "sssd-idp", "url": "/docs/linux/man/5-sssd-idp/", "title": "sssd-idp(5)", "description": "sssd-idp – SSSD IdP provider"}
+{"id": 388603, "section": "5", "name": "sssd-ldap-attributes", "url": "/docs/linux/man/5-sssd-ldap-attributes/", "title": "sssd-ldap-attributes(5)", "description": "sssd-ldap-attributes – SSSD LDAP Provider: Mapping Attributes"}
+{"id": 388604, "section": "5", "name": "sssd-session-recording", "url": "/docs/linux/man/5-sssd-session-recording/", "title": "sssd-session-recording(5)", "description": "sssd-session-recording – Configuring session recording with SSSD"}
+{"id": 388605, "section": "5", "name": "sssd-systemtap", "url": "/docs/linux/man/5-sssd-systemtap/", "title": "sssd-systemtap(5)", "description": "sssd-systemtap – SSSD systemtap information"}
+{"id": 388606, "section": "5", "name": "strength-conf", "url": "/docs/linux/man/5-strength-conf/", "title": "strength.conf(5)", "description": "strength.conf – Configuration file for openCryptoki strength configuration."}
+{"id": 388607, "section": "5", "name": "sysfs-conf", "url": "/docs/linux/man/5-sysfs-conf/", "title": "sysfs.conf(5)", "description": "sysfs.conf, sysfs.d/*.conf – Linux sysfs attributes setting configuration files"}
+{"id": 388608, "section": "5", "name": "topydo-conf", "url": "/docs/linux/man/5-topydo-conf/", "title": "topydo.conf(5)", "description": "topydo.conf – Configuration files for topydo"}
+{"id": 388609, "section": "5", "name": "trace-cmd-dat-v6", "url": "/docs/linux/man/5-trace-cmd-dat-v6/", "title": "trace-cmd.dat.v6(5)", "description": "trace-cmd.dat.v6 – trace-cmd version 6 file format"}
+{"id": 388610, "section": "5", "name": "trace-cmd-dat-v7", "url": "/docs/linux/man/5-trace-cmd-dat-v7/", "title": "trace-cmd.dat.v7(5)", "description": "trace-cmd.dat.v7 – trace-cmd version 7 file format"}
+{"id": 388611, "section": "5", "name": "transpec", "url": "/docs/linux/man/5-transpec/", "title": "transpec(5)", "description": "transpec – translation specification for instant"}
+{"id": 388612, "section": "5", "name": "ts-conf", "url": "/docs/linux/man/5-ts-conf/", "title": "ts.conf(5)", "description": "ts.conf – Configuration file for tslib, controlling touch screens for embedded devices."}
+{"id": 388613, "section": "5", "name": "tsocks-conf", "url": "/docs/linux/man/5-tsocks-conf/", "title": "tsocks.conf(5)", "description": "tsocks.conf – configuration file for tsocks(8)"}
+{"id": 388614, "section": "5", "name": "ttylinkd-conf", "url": "/docs/linux/man/5-ttylinkd-conf/", "title": "ttylinkd.conf(5)", "description": "ttylinkd.conf – ttylinkd configuration file."}
+{"id": 388615, "section": "5", "name": "uronode-conf", "url": "/docs/linux/man/5-uronode-conf/", "title": "uronode.conf(5)", "description": "uronode.conf – URONode configuration file."}
+{"id": 388616, "section": "5", "name": "uronode-perms", "url": "/docs/linux/man/5-uronode-perms/", "title": "uronode.perms(5)", "description": "uronode.perms – URONode permissions file."}
+{"id": 388617, "section": "5", "name": "uscan-templates", "url": "/docs/linux/man/5-uscan-templates/", "title": "uscan-templates(5)", "description": "uscan-templates – Available templates for uscan(1)."}
+{"id": 388618, "section": "5", "name": "xdm-options", "url": "/docs/linux/man/5-xdm-options/", "title": "xdm.options(5)", "description": "xdm.options – configuration options for the X display manager"}
+{"id": 388619, "section": "5", "name": "xl-cfg", "url": "/docs/linux/man/5-xl-cfg/", "title": "xl.cfg(5)", "description": "xl.cfg – xl domain configuration file syntax"}
+{"id": 388620, "section": "5", "name": "xl-conf", "url": "/docs/linux/man/5-xl-conf/", "title": "xl.conf(5)", "description": "/etc/xen/xl.conf – XL Global/Host Configuration"}
+{"id": 388621, "section": "5", "name": "xl-disk-configuration", "url": "/docs/linux/man/5-xl-disk-configuration/", "title": "xl-disk-configuration(5)", "description": "xl-disk-configuration – XL Disk Configuration Syntax"}
+{"id": 388622, "section": "5", "name": "xl-network-configuration", "url": "/docs/linux/man/5-xl-network-configuration/", "title": "xl-network-configuration(5)", "description": "xl-network-configuration – XL Network Configuration Syntax"}
+{"id": 388623, "section": "5", "name": "xl-pci-configuration", "url": "/docs/linux/man/5-xl-pci-configuration/", "title": "xl-pci-configuration(5)", "description": "xl-pci-configuration – XL PCI Configuration Syntax"}
+{"id": 388624, "section": "5", "name": "xlcpupool-cfg", "url": "/docs/linux/man/5-xlcpupool-cfg/", "title": "xlcpupool.cfg(5)", "description": "xlcpupool.cfg – XL Cpupool Configuration File Syntax"}
+{"id": 388625, "section": "5", "name": "yadifa-conf", "url": "/docs/linux/man/5-yadifa-conf/", "title": "yadifa.conf(5)", "description": "yadifa.conf – configuration file for yadifa(8)."}
+{"id": 388626, "section": "5", "name": "yakeyrolld-conf", "url": "/docs/linux/man/5-yakeyrolld-conf/", "title": "yakeyrolld.conf(5)", "description": "yakeyrolld.conf – configuration file for yakeyrolld(8)."}
+{"id": 388627, "section": "5", "name": "yaws_soap_lib", "url": "/docs/linux/man/5-yaws_soap_lib/", "title": "yaws_soap_lib(5)", "description": "yaws_soap_lib – api for the yaws soap-functionality"}
+{"id": 388628, "section": "5", "name": "zbackup", "url": "/docs/linux/man/5-zbackup/", "title": "zbackup(5)", "description": "zbackup – versatile deduplicating backup tool"}
+{"id": 388629, "section": "5", "name": "zypp-conf", "url": "/docs/linux/man/5-zypp-conf/", "title": "zypp.conf(5)", "description": "zypp.conf – General configuration for libzypp based package management tools"}
+{"id": 388630, "section": "6", "name": "abstractile", "url": "/docs/linux/man/6-abstractile/", "title": "abstractile(6)", "description": "abstractile – draw abstract mosaic patterns of interlocking tiles"}
+{"id": 388631, "section": "6", "name": "binaryhorizon", "url": "/docs/linux/man/6-binaryhorizon/", "title": "binaryhorizon(6)", "description": "binaryhorizon – A system of path tracing particles evolves continuously."}
+{"id": 388632, "section": "6", "name": "binaryring", "url": "/docs/linux/man/6-binaryring/", "title": "binaryring(6)", "description": "binaryring – A system of path tracing particles evolves continuously from an initial creation."}
+{"id": 388633, "section": "6", "name": "bzadmin", "url": "/docs/linux/man/6-bzadmin/", "title": "bzadmin(6)", "description": "bzadmin – a text based client for BZFlag"}
+{"id": 388634, "section": "6", "name": "bzfquery", "url": "/docs/linux/man/6-bzfquery/", "title": "bzfquery(6)", "description": "bzfquery – Contact a bzflag server and print the game status"}
+{"id": 388635, "section": "6", "name": "bzfs", "url": "/docs/linux/man/6-bzfs/", "title": "bzfs(6)", "description": "bzfs – BZFlag game server"}
+{"id": 388636, "section": "6", "name": "cwaves", "url": "/docs/linux/man/6-cwaves/", "title": "cwaves(6)", "description": "cwaves – languid sinusoidal colors"}
+{"id": 388637, "section": "6", "name": "deco", "url": "/docs/linux/man/6-deco/", "title": "deco(6)", "description": "deco – draw tacky 70s basement wall panelling"}
+{"id": 388638, "section": "6", "name": "distort", "url": "/docs/linux/man/6-distort/", "title": "distort(6)", "description": "distort – distort the content of the screen in interesting ways"}
+{"id": 388639, "section": "6", "name": "droste", "url": "/docs/linux/man/6-droste/", "title": "droste(6)", "description": "droste – screen saver."}
+{"id": 388640, "section": "6", "name": "fiberlamp", "url": "/docs/linux/man/6-fiberlamp/", "title": "fiberlamp(6)", "description": "fiberlamp – Fiber Optic Lamp"}
+{"id": 388641, "section": "6", "name": "fortune", "url": "/docs/linux/man/6-fortune/", "title": "fortune(6)", "description": "fortune – print a random, hopefully interesting, adage"}
+{"id": 388642, "section": "6", "name": "fuzzyflakes", "url": "/docs/linux/man/6-fuzzyflakes/", "title": "fuzzyflakes(6)", "description": "fuzzyflakes – falling snowflakes/flower shapes"}
+{"id": 388643, "section": "6", "name": "galaxy", "url": "/docs/linux/man/6-galaxy/", "title": "galaxy(6)", "description": "galaxy – draws spinning galaxies"}
+{"id": 388644, "section": "6", "name": "hexadrop", "url": "/docs/linux/man/6-hexadrop/", "title": "hexadrop(6)", "description": "hexadrop – shrinking hexagons."}
+{"id": 388645, "section": "6", "name": "marbling", "url": "/docs/linux/man/6-marbling/", "title": "marbling(6)", "description": "marbling – Marble-like or cloud-like patterns."}
+{"id": 388646, "section": "6", "name": "metaballs", "url": "/docs/linux/man/6-metaballs/", "title": "metaballs(6)", "description": "MetaBalls – draws 2D metaballs"}
+{"id": 388647, "section": "6", "name": "penrose", "url": "/docs/linux/man/6-penrose/", "title": "penrose(6)", "description": "penrose – draws quasiperiodic tilings"}
+{"id": 388648, "section": "6", "name": "ripples", "url": "/docs/linux/man/6-ripples/", "title": "ripples(6)", "description": "ripples – interference patterns."}
+{"id": 388649, "section": "6", "name": "scooter", "url": "/docs/linux/man/6-scooter/", "title": "scooter(6)", "description": "scooter – shows a journey through space tunnel and stars"}
+{"id": 388650, "section": "6", "name": "shadebobs", "url": "/docs/linux/man/6-shadebobs/", "title": "shadebobs(6)", "description": "shadebobs – oscillating vapor trails."}
+{"id": 388651, "section": "6", "name": "slidescreen", "url": "/docs/linux/man/6-slidescreen/", "title": "slidescreen(6)", "description": "slidescreen – permute the screen image like an 8-puzzle"}
+{"id": 388652, "section": "6", "name": "swirl", "url": "/docs/linux/man/6-swirl/", "title": "swirl(6)", "description": "swirl – draws swirly color-cycling patterns"}
+{"id": 388653, "section": "6", "name": "tessellimage", "url": "/docs/linux/man/6-tessellimage/", "title": "tessellimage(6)", "description": "tessellimage – Converts an image to triangles using Delaunay tessellation."}
+{"id": 388654, "section": "6", "name": "xlyap", "url": "/docs/linux/man/6-xlyap/", "title": "xlyap(6)", "description": "xlyap – display an array of Lyapunov exponents graphically"}
+{"id": 388655, "section": "7", "name": "afterstep_faq", "url": "/docs/linux/man/7-afterstep_faq/", "title": "afterstep_faq(7)", "description": "afterstep_faq – This document is an ever growing set of questions, statements, ideas and complaints about AfterStep version 2.0"}
+{"id": 388656, "section": "7", "name": "align", "url": "/docs/linux/man/7-align/", "title": "Align(7)", "description": "Align – Afterstep Align"}
+{"id": 388657, "section": "7", "name": "amanda-auth-ssl", "url": "/docs/linux/man/7-amanda-auth-ssl/", "title": "amanda-auth-ssl(7)", "description": "amanda-auth-ssl – SSL Communication/Authentication methods between Amanda server and client"}
+{"id": 388658, "section": "7", "name": "animatetypes", "url": "/docs/linux/man/7-animatetypes/", "title": "AnimateTypes(7)", "description": "AnimateTypes – animation modes used in the Animate module's config"}
+{"id": 388659, "section": "7", "name": "asdatabase", "url": "/docs/linux/man/7-asdatabase/", "title": "ASDatabase(7)", "description": "ASDatabase – defines how windows should be treated by AfterStep depending on its name"}
+{"id": 388660, "section": "7", "name": "asdatabaseentry", "url": "/docs/linux/man/7-asdatabaseentry/", "title": "ASDatabaseEntry(7)", "description": "ASDatabaseEntry – to be used in entry of AfterStep database"}
+{"id": 388661, "section": "7", "name": "asimagexml", "url": "/docs/linux/man/7-asimagexml/", "title": "asimagexml(7)", "description": "asimagexml – XML schema to be used for scripting image manipulation by AfterStep and ascompose libAfterImage/asimagexml"}
+{"id": 388662, "section": "7", "name": "autoexec", "url": "/docs/linux/man/7-autoexec/", "title": "AutoExec(7)", "description": "AutoExec – functions to be executed by AfterStep on startup/shutdown"}
+{"id": 388663, "section": "7", "name": "ballooncontents", "url": "/docs/linux/man/7-ballooncontents/", "title": "BalloonContents(7)", "description": "BalloonContents – Afterstep BalloonContents"}
+{"id": 388664, "section": "7", "name": "base", "url": "/docs/linux/man/7-base/", "title": "Base(7)", "description": "Base – essential AfterStep configuration options"}
+{"id": 388665, "section": "7", "name": "bevel", "url": "/docs/linux/man/7-bevel/", "title": "Bevel(7)", "description": "Bevel – Afterstep Bevel"}
+{"id": 388666, "section": "7", "name": "bobcat", "url": "/docs/linux/man/7-bobcat/", "title": "bobcat(7)", "description": "Bobcat – Overview of classes in the Bobcat library"}
+{"id": 388667, "section": "7", "name": "clevis-luks-unlockers", "url": "/docs/linux/man/7-clevis-luks-unlockers/", "title": "clevis-luks-unlockers(7)", "description": "clevis-luks-unlockers – Overview of clevis luks unlockers"}
+{"id": 388668, "section": "7", "name": "cmap_keys", "url": "/docs/linux/man/7-cmap_keys/", "title": "cmap_keys(7)", "description": "cmap_keys – Overview of keys stored in the Configuration Map"}
+{"id": 388669, "section": "7", "name": "colorscheme", "url": "/docs/linux/man/7-colorscheme/", "title": "ColorScheme(7)", "description": "ColorScheme – defines color values for standard set of internal color names, to be used in other configuration files"}
+{"id": 388670, "section": "7", "name": "corosync_overview", "url": "/docs/linux/man/7-corosync_overview/", "title": "corosync_overview(7)", "description": "corosync_overview – Corosync overview"}
+{"id": 388671, "section": "7", "name": "crypto-policies", "url": "/docs/linux/man/7-crypto-policies/", "title": "crypto-policies(7)", "description": "crypto-policies – system-wide crypto policies overview"}
+{"id": 388672, "section": "7", "name": "ctdb-etcd", "url": "/docs/linux/man/7-ctdb-etcd/", "title": "ctdb-etcd(7)", "description": "ctdb-etcd – CTDB etcd integration"}
+{"id": 388673, "section": "7", "name": "ctdb_mutex_ceph_rados_helper", "url": "/docs/linux/man/7-ctdb_mutex_ceph_rados_helper/", "title": "ctdb_mutex_ceph_rados_helper(7)", "description": "ctdb_mutex_ceph_rados_helper – Ceph RADOS cluster mutex helper"}
+{"id": 388674, "section": "7", "name": "devscripts", "url": "/docs/linux/man/7-devscripts/", "title": "devscripts(7)", "description": "devscripts – scripts to ease the lives of Debian developers"}
+{"id": 388675, "section": "7", "name": "dnf4-modularity", "url": "/docs/linux/man/7-dnf4-modularity/", "title": "dnf4.modularity(7)", "description": "dnf4.modularity – Modularity in DNF"}
+{"id": 388676, "section": "7", "name": "error-dwarf", "url": "/docs/linux/man/7-error-dwarf/", "title": "error::dwarf(7)", "description": "error::dwarf – dwarf debuginfo quality problems"}
+{"id": 388677, "section": "7", "name": "error-fault", "url": "/docs/linux/man/7-error-fault/", "title": "error::fault(7)", "description": "error::fault – memory access faults"}
+{"id": 388678, "section": "7", "name": "error-inode-uprobes", "url": "/docs/linux/man/7-error-inode-uprobes/", "title": "error::inode-uprobes(7)", "description": "error::inode-uprobes – limitations of inode-uprobes"}
+{"id": 388679, "section": "7", "name": "error-pass1", "url": "/docs/linux/man/7-error-pass1/", "title": "error::pass1(7)", "description": "error::pass1 – systemtap pass-1 errors"}
+{"id": 388680, "section": "7", "name": "error-pass2", "url": "/docs/linux/man/7-error-pass2/", "title": "error::pass2(7)", "description": "error::pass2 – systemtap pass-2 errors"}
+{"id": 388681, "section": "7", "name": "error-pass3", "url": "/docs/linux/man/7-error-pass3/", "title": "error::pass3(7)", "description": "error::pass3 – systemtap pass-3 errors"}
+{"id": 388682, "section": "7", "name": "error-pass4", "url": "/docs/linux/man/7-error-pass4/", "title": "error::pass4(7)", "description": "error::pass4 – systemtap pass-4 errors"}
+{"id": 388683, "section": "7", "name": "error-pass5", "url": "/docs/linux/man/7-error-pass5/", "title": "error::pass5(7)", "description": "error::pass5 – systemtap pass-5 errors"}
+{"id": 388684, "section": "7", "name": "error-process-tracking", "url": "/docs/linux/man/7-error-process-tracking/", "title": "error::process-tracking(7)", "description": "warning::process-tracking – process-tracking facilities are not available"}
+{"id": 388685, "section": "7", "name": "error-reporting", "url": "/docs/linux/man/7-error-reporting/", "title": "error::reporting(7)", "description": "error::reporting – systemtap error reporting"}
+{"id": 388686, "section": "7", "name": "error-sdt", "url": "/docs/linux/man/7-error-sdt/", "title": "error::sdt(7)", "description": "error::sdt – <sys/sdt.h> marker failures"}
+{"id": 388687, "section": "7", "name": "fdupes-help", "url": "/docs/linux/man/7-fdupes-help/", "title": "fdupes-help(7)", "description": "fdupes-help – fdupes interactive mode reference"}
+{"id": 388688, "section": "7", "name": "feel", "url": "/docs/linux/man/7-feel/", "title": "Feel(7)", "description": "Feel – AfterStep feel configuration"}
+{"id": 388689, "section": "7", "name": "feelwindowbox", "url": "/docs/linux/man/7-feelwindowbox/", "title": "FeelWindowBox(7)", "description": "FeelWindowBox – defines placement policy for certain type of windows, based on desk, window attributes, window size, etc. Useful for xinerama configurations, where windows should not be placed in between screens."}
+{"id": 388690, "section": "7", "name": "fi_arch", "url": "/docs/linux/man/7-fi_arch/", "title": "fi_arch(7)", "description": "fi_arch – /Event"}
+{"id": 388691, "section": "7", "name": "fi_efa", "url": "/docs/linux/man/7-fi_efa/", "title": "fi_efa(7)", "description": "fi_efa – The Amazon Elastic Fabric Adapter (EFA) Provider"}
+{"id": 388692, "section": "7", "name": "fi_guide", "url": "/docs/linux/man/7-fi_guide/", "title": "fi_guide(7)", "description": "fi_guide – libfabric programmer’s guide"}
+{"id": 388693, "section": "7", "name": "fi_hook", "url": "/docs/linux/man/7-fi_hook/", "title": "fi_hook(7)", "description": "fi_hook – The Hook Fabric Provider Utility"}
+{"id": 388694, "section": "7", "name": "fi_intro", "url": "/docs/linux/man/7-fi_intro/", "title": "fi_intro(7)", "description": "fi_intro – libfabric introduction"}
+{"id": 388695, "section": "7", "name": "fi_lnx", "url": "/docs/linux/man/7-fi_lnx/", "title": "fi_lnx(7)", "description": "fi_lnx – The LINKx (LNX) Provider"}
+{"id": 388696, "section": "7", "name": "fi_mrail", "url": "/docs/linux/man/7-fi_mrail/", "title": "fi_mrail(7)", "description": "fi_mrail – The Multi-Rail Utility Provider"}
+{"id": 388697, "section": "7", "name": "fi_rxm", "url": "/docs/linux/man/7-fi_rxm/", "title": "fi_rxm(7)", "description": "fi_rxm – The RxM (RDM over MSG) Utility Provider"}
+{"id": 388698, "section": "7", "name": "fi_setup", "url": "/docs/linux/man/7-fi_setup/", "title": "fi_setup(7)", "description": "fi_setup – libfabric setup and initialization"}
+{"id": 388699, "section": "7", "name": "fi_shm", "url": "/docs/linux/man/7-fi_shm/", "title": "fi_shm(7)", "description": "fi_shm – The SHM Fabric Provider"}
+{"id": 388700, "section": "7", "name": "fi_tcp", "url": "/docs/linux/man/7-fi_tcp/", "title": "fi_tcp(7)", "description": "fi_tcp – Provider that runs over TCP/IP"}
+{"id": 388701, "section": "7", "name": "freerdp", "url": "/docs/linux/man/7-freerdp/", "title": "freerdp(7)", "description": "H264 encoding and decoding can be provided by various backends. Not all of them might be available depending on operating system in use and compilation options used."}
+{"id": 388702, "section": "7", "name": "funcombine", "url": "/docs/linux/man/7-funcombine/", "title": "funcombine(7)", "description": "FunCombine – Combining Region and Table Filters"}
+{"id": 388703, "section": "7", "name": "functions", "url": "/docs/linux/man/7-functions/", "title": "Functions(7)", "description": "Functions – built in AfterStep functions"}
+{"id": 388704, "section": "7", "name": "funds9", "url": "/docs/linux/man/7-funds9/", "title": "funds9(7)", "description": "FunDS9 – Funtools and DS9 Image Display"}
+{"id": 388705, "section": "7", "name": "funenv", "url": "/docs/linux/man/7-funenv/", "title": "funenv(7)", "description": "FunEnv – Funtools Environment Variables"}
+{"id": 388706, "section": "7", "name": "funfiles", "url": "/docs/linux/man/7-funfiles/", "title": "funfiles(7)", "description": "FunFiles – Funtools Data Files"}
+{"id": 388707, "section": "7", "name": "funfilters", "url": "/docs/linux/man/7-funfilters/", "title": "funfilters(7)", "description": "Funfilters – Filtering Rows in a Table"}
+{"id": 388708, "section": "7", "name": "funidx", "url": "/docs/linux/man/7-funidx/", "title": "funidx(7)", "description": "Funidx – Using Indexes to Filter Rows in a Table"}
+{"id": 388709, "section": "7", "name": "funregions", "url": "/docs/linux/man/7-funregions/", "title": "funregions(7)", "description": "FunRegions – Spatial Region Filtering"}
+{"id": 388710, "section": "7", "name": "funtext", "url": "/docs/linux/man/7-funtext/", "title": "funtext(7)", "description": "Funtext – Support for Column-based Text Files"}
+{"id": 388711, "section": "7", "name": "funtools", "url": "/docs/linux/man/7-funtools/", "title": "funtools(7)", "description": "Funtools – FITS Users Need Tools"}
+{"id": 388712, "section": "7", "name": "funview", "url": "/docs/linux/man/7-funview/", "title": "funview(7)", "description": "Funview – Database View Support for Tables"}
+{"id": 388713, "section": "7", "name": "gammu-smsd-null", "url": "/docs/linux/man/7-gammu-smsd-null/", "title": "gammu-smsd-null(7)", "description": "gammu-smsd-null – gammu-smsd(1) backend not storing messages"}
+{"id": 388714, "section": "7", "name": "gammu-smsd-odbc", "url": "/docs/linux/man/7-gammu-smsd-odbc/", "title": "gammu-smsd-odbc(7)", "description": "gammu-smsd-odbc – gammu-smsd(1) backend using ODBC abstraction layer to use any supported database as a message storage"}
+{"id": 388715, "section": "7", "name": "gammu-smsd-run", "url": "/docs/linux/man/7-gammu-smsd-run/", "title": "gammu-smsd-run(7)", "description": "gammu-smsd-run – documentation for RunOnReceive directive"}
+{"id": 388716, "section": "7", "name": "gammu-smsd-sql", "url": "/docs/linux/man/7-gammu-smsd-sql/", "title": "gammu-smsd-sql(7)", "description": "gammu-smsd-sql – gammu-smsd(1) backend using SQL abstraction layer to use any supported database as a message storage"}
+{"id": 388717, "section": "7", "name": "gravity", "url": "/docs/linux/man/7-gravity/", "title": "Gravity(7)", "description": "Gravity – Afterstep Gravity"}
+{"id": 388718, "section": "7", "name": "hamlib-primer", "url": "/docs/linux/man/7-hamlib-primer/", "title": "hamlib-primer(7)", "description": "hamlib-primer – compiling and using the radio and rotator control library"}
+{"id": 388719, "section": "7", "name": "hamlib-utilities", "url": "/docs/linux/man/7-hamlib-utilities/", "title": "hamlib-utilities(7)", "description": "hamlib-utilities – radio and rotator control utilities of Hamlib"}
+{"id": 388720, "section": "7", "name": "hamlib", "url": "/docs/linux/man/7-hamlib/", "title": "hamlib(7)", "description": "hamlib – radio and rotator control library"}
+{"id": 388721, "section": "7", "name": "htslib-s3-plugin", "url": "/docs/linux/man/7-htslib-s3-plugin/", "title": "htslib-s3-plugin(7)", "description": "htslib-s3-plugin – htslib AWS S3 plugin"}
+{"id": 388722, "section": "7", "name": "hugeedit", "url": "/docs/linux/man/7-hugeedit/", "title": "hugeedit(7)", "description": "hugeedit – Set default policy for backing text and data with hugepages"}
+{"id": 388723, "section": "7", "name": "hxtools", "url": "/docs/linux/man/7-hxtools/", "title": "hxtools(7)", "description": "hxtools – Accumulated tool collection of J.Engelhardt"}
+{"id": 388724, "section": "7", "name": "java-wrappers", "url": "/docs/linux/man/7-java-wrappers/", "title": "java-wrappers(7)", "description": "java-wrappers – capacities shared by java wrapper scripts"}
+{"id": 388725, "section": "7", "name": "libpipewire-module-access", "url": "/docs/linux/man/7-libpipewire-module-access/", "title": "libpipewire-module-access(7)", "description": "libpipewire-module-access – Access"}
+{"id": 388726, "section": "7", "name": "libpipewire-module-adapter", "url": "/docs/linux/man/7-libpipewire-module-adapter/", "title": "libpipewire-module-adapter(7)", "description": "libpipewire-module-adapter – Adapter"}
+{"id": 388727, "section": "7", "name": "libpipewire-module-avb", "url": "/docs/linux/man/7-libpipewire-module-avb/", "title": "libpipewire-module-avb(7)", "description": "libpipewire-module-avb – AVB"}
+{"id": 388728, "section": "7", "name": "libpipewire-module-client-device", "url": "/docs/linux/man/7-libpipewire-module-client-device/", "title": "libpipewire-module-client-device(7)", "description": "libpipewire-module-client-device – Client Device"}
+{"id": 388729, "section": "7", "name": "libpipewire-module-client-node", "url": "/docs/linux/man/7-libpipewire-module-client-node/", "title": "libpipewire-module-client-node(7)", "description": "libpipewire-module-client-node – Client Node"}
+{"id": 388730, "section": "7", "name": "libpipewire-module-combine-stream", "url": "/docs/linux/man/7-libpipewire-module-combine-stream/", "title": "libpipewire-module-combine-stream(7)", "description": "libpipewire-module-combine-stream – Combine Stream"}
