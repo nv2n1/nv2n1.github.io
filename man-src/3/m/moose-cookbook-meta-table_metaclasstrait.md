@@ -36,7 +36,7 @@ description: "Moose::Cookbook::Meta::Table_MetaclassTrait – Adding a \"table\"
 <p>In theory, this is not entirely correct, since the metaclass might be getting its &quot;table&quot; method from a <i>different</i> trait. In practice, you are unlikely to encounter this sort of problem.</p> <h2>RECIPE CAVEAT</h2>
 <p>This recipe doesn't work when you paste it all into a single file. This is because the &quot;use Moose -traits =&gt; 'HasTable';&quot; line ends up being executed before the &quot;table&quot; attribute is defined.</p>
 <p>When the two packages are separate files, this just works.</p> <h2>SEE ALSO</h2>
-<p>Moose::Cookbook::Meta::Labeled_AttributeTrait - Labels implemented via attribute traits =pod</p> <h2>AUTHORS</h2>
+<p>Moose::Cookbook::Meta::Labeled_AttributeTrait - Labels implemented via attribute traits</p> <h2>AUTHORS</h2>
 <ul> <li>Stevan Little &lt;stevan@cpan.org&gt;</li> <li>Dave Rolsky &lt;autarch@urth.org&gt;</li> <li>Jesse Luehrs &lt;doy@cpan.org&gt;</li> <li>Shawn M Moore &lt;sartak@cpan.org&gt;</li> <li>יובל קוג'מן (Yuval Kogman) &lt;nothingmuch@woobling.org&gt;</li> <li>Karen Etheridge &lt;ether@cpan.org&gt;</li> <li>Florian Ragwitz &lt;rafl@debian.org&gt;</li> <li>Hans Dieter Pearcey &lt;hdp@cpan.org&gt;</li> <li>Chris Prather &lt;chris@prather.org&gt;</li> <li>Matt S Trout &lt;mstrout@cpan.org&gt;</li>
 </ul> <h2>COPYRIGHT AND LICENSE</h2>
 <p>This software is copyright (c) 2006 by Infinity Interactive, Inc.</p>
