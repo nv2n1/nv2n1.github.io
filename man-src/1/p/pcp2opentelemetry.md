@@ -1,0 +1,146 @@
+---
+title: "pcp2opentelemetry(1)"
+name: "pcp2opentelemetry"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pcp2opentelemetry/"
+description: "pcp2opentelemetry – pcp-to-opentelemetry exporter"
+---
+
+<p><b>pcp2opentelemetry</b> - pcp-to-opentelemetry exporter</p> <h2>SYNOPSIS</h2>
+<pre><code>pcp2opentelemetry [-5CEGHIjLmnrRvVxXz?] [-4 action] [-8|-9 limit] [-a archive] [-A align] [--archive-folio folio] [-b|-B space-scale] [-c config] [--container container] [-D debug] [--daemonize] [-e derived] [-f format] [-F outfile] [-h host] [-i instances] [-J rank] [-K spec] [-N predicate] [-o timeout] [-O origin] [-p password] [-P|-0 precision] [-q|-Q count-scale] [-s samples] [-S starttime] [-t interval] [-T endtime] [-u url] [-U username] [-y|-Y time-scale] [-Z timezone] metricspec [...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pcp2opentelemetry</b> is a customizable performance metrics exporter tool from PCP to OpenTelemetry - <i>https://opentelemetry.io</i> - format. Any available performance metric, live or archived, system and/or application, can be selected for exporting using either command line arguments or a configuration file.</p>
+<p><b>pcp2opentelemetry</b> is a close relative of <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1). Refer to <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1) for the <i>metricspec</i> description accepted on <b>pcp2opentelemetry</b> command line. See <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5) for description of the <b>pcp2opentelemetry.conf</b> configuration file syntax. This page describes <b>pcp2opentelemetry</b> specific options and configuration file differences with <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5). <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1) also lists some usage examples of which most are applicable with <b>pcp2opentelemetry</b> as well.</p>
+<p>Only the command line options listed on this page are supported, other options available for <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1) are not supported.</p>
+<p>Options via environment values (see <b>pmGetOptions</b>(3)) override the corresponding built-in default values (if any). Configuration file options override the corresponding environment variables (if any). Command line options override the corresponding configuration file options (if any).</p> <h2>CONFIGURATION FILE</h2>
+<p><b>pcp2opentelemetry</b> uses a configuration file with syntax described in <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5). The following options are common with <b>pmrep.conf</b>: <b>version</b>, <b>source</b>, <b>speclocal</b>, <b>derived</b>, <b>header</b>, <b>globals</b>, <b>samples</b>, <b>interval</b>, <b>type</b>, <b>type_prefer</b>, <b>ignore_incompat</b>, <b>names_change</b>, <b>instances</b>, <b>live_filter</b>, <b>rank</b>, <b>limit_filter</b>, <b>limit_filter_force</b>, <b>invert_filter</b>, <b>predicate</b>, <b>omit_flat</b>, <b>include_labels</b>, <b>precision</b>, <b>precision_force</b>, <b>count_scale</b>, <b>count_scale_force</b>, <b>space_scale</b>, <b>space_scale_force</b>, <b>time_scale</b>, <b>time_scale_force</b>. The rest of the <b>pmrep.conf</b> options are recognized but ignored for compatibility.</p> <h3>pcp2opentelemetry specific options</h3>
+<p>url (string)</p>
+<p>Send OpenTelemetry output as a HTTP POST to the given <b>url</b>. Corresponding command line option is <b>-u</b>. Defaults to <b>None</b>.</p>
+<p>http_pass (string)</p>
+<p>Use given password for Basic Authentication when sending a HTTP POST. Corresponding command line option is <b>-p</b>. Defaults to <b>None</b>.</p>
+<p>http_user (string)</p>
+<p>Use given username for Basic Authentication when sending a HTTP POST. Corresponding command line option is <b>-U</b>. Defaults to <b>None</b>.</p>
+<p>http_timeout (number)</p>
+<p>Maximum time (in seconds) when sending a HTTP POST. Corresponding command line option is <b>-o</b>. Defaults to <b>2.5</b> seconds.</p> <h2>OPTIONS</h2>
+<p>The available command line options are:</p>
+<dl> 
+<dt><b>-0</b> <i>precision</i>, <b>--precision-force</b>=<i>precision</i></dt> 
+<dd>Like <b>-P</b> but this option <i>will</i> override per-metric specifications.</dd> 
+<dt><b>-4</b> <i>action</i>, <b>--names-change</b>=<i>action</i></dt> 
+<dd>Specify which <i>action</i> to take on receiving a metric names change event during sampling. These events occur when a PMDA discovers new metrics sometime after starting up, and informs running client tools like <b>pcp2opentelemetry.</b> Valid values for <i>action</i> are <b>update</b> (refresh metrics being sampled), <b>ignore</b> (do nothing - the default behaviour) and <b>abort</b> (exit the program if such an event occurs).</dd> 
+<dt><b>-5</b>, <b>--ignore-unknown</b></dt> 
+<dd>Silently ignore any metric name that cannot be resolved. At least one metric must be found for the tool to start.</dd> 
+<dt><b>-8</b> <i>limit</i>, <b>--limit-filter</b>=<i>limit</i></dt> 
+<dd>Limit results to instances with values above/below <i>limit</i>. A positive integer will include instances with values at or above the limit in reporting. A negative integer will include instances with values at or below the limit in reporting. A value of zero performs no limit filtering. This option will <i>not</i> override possible per-metric specifications. See also <b>-J</b> and <b>-N</b>.</dd> 
+<dt><b>-9</b> <i>limit</i>, <b>--limit-filter-force</b>=<i>limit</i></dt> 
+<dd>Like <b>-8</b> but this option <i>will</i> override per-metric specifications.</dd> 
+<dt><b>-a</b> <i>archive</i>, <b>--archive</b>=<i>archive</i></dt> 
+<dd>Performance metric values are retrieved from the set of Performance Co-Pilot (PCP) archive files identified by the <i>archive</i> argument, which is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives.</dd> 
+<dt><b>-A</b> <i>align</i>, <b>--align</b>=<i>align</i></dt> 
+<dd>Force the initial sample to be aligned on the boundary of a natural time unit <i>align</i>. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>align</i>.</dd> 
+<dt><b>--archive-folio</b>=<i>folio</i></dt> 
+<dd>Read metric source archives from the PCP archive <i>folio</i> created by tools like <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1) or, less often, manually with <b><a href="/docs/linux/man/1-mkaf/">mkaf</a></b>(1).</dd> 
+<dt><b>-b</b> <i>scale</i>, <b>--space-scale</b>=<i>scale</i></dt> 
+<dd><i>Unit/scale</i> for space (byte) metrics, possible values include <b>bytes</b>, <b>Kbytes</b>, <b>KB</b>, <b>Mbytes</b>, <b>MB</b>, and so forth. This option will <i>not</i> override possible per-metric specifications. See also <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3).</dd> 
+<dt><b>-B</b> <i>scale</i>, <b>--space-scale-force</b>=<i>scale</i></dt> 
+<dd>Like <b>-b</b> but this option <i>will</i> override per-metric specifications.</dd> 
+<dt><b>-c</b> <i>config</i>, <b>--config</b>=<i>config</i></dt> 
+<dd>Specify the <i>config</i> file or directory to use. In case <i>config</i> is a directory all files in it ending <b>.conf</b> will be included. The default is the first found of: <i>./pcp2opentelemetry.conf</i>, <i>$HOME/.pcp2opentelemetry.conf</i>, <i>$HOME/pcp/pcp2opentelemetry.conf</i>, and <i>$PCP_SYSCONF_DIR/pcp2opentelemetry.conf</i>. For details, see the above section and <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5).</dd> 
+<dt><b>--container</b>=<i>container</i></dt> 
+<dd>Fetch performance metrics from the specified <i>container</i>, either local or remote (see <b>-h</b>).</dd> 
+<dt><b>-C</b>, <b>--check</b></dt> 
+<dd>Exit before reporting any values, but after parsing the configuration and metrics and printing possible headers.</dd> 
+<dt><b>--daemonize</b></dt> 
+<dd>Daemonize on startup.</dd> 
+<dt><b>-e</b> <i>derived</i>, <b>--derived</b>=<i>derived</i></dt> 
+<dd>Specify <i>derived</i> performance metrics. If <i>derived</i> starts with a slash (``/'') or with a dot (``.'') it will be interpreted as a PCP derived metrics configuration file, otherwise it will be interpreted as comma- or semicolon-separated derived metric expressions. For complete description of derived metrics and PCP derived metrics configuration files see <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3) and <b><a href="/docs/linux/man/3-pmregisterderived/">pmRegisterDerived</a></b>(3). Alternatively, using <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5) configuration syntax allows defining derived metrics as part of metricsets.</dd> 
+<dt><b>-E</b>, <b>--exact-types</b></dt> 
+<dd>Write numbers as number data types, not as strings, potentially losing some precision.</dd> 
+<dt><b>-f</b> <i>format</i>, <b>--timestamp-format</b>=<i>format</i></dt> 
+<dd>Use the <i>format</i> string for formatting the timestamp. The format will be used with Python's <b>datetime.strftime</b> method which is mostly the same as that described in <b><a href="/docs/linux/man/3-strftime/">strftime</a></b>(3). The default is <b>%Y-%m-%d %H:%M:%S</b>.</dd> 
+<dt><b>-F</b> <i>outfile</i>, <b>--output-file</b>=<i>outfile</i></dt> 
+<dd>Specify the output file <i>outfile</i>.</dd> 
+<dt><b>-G</b>, <b>--no-globals</b></dt> 
+<dd>Do not include global metrics in reporting (see <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5)).</dd> 
+<dt><b>-h</b> <i>host</i>, <b>--host</b>=<i>host</i></dt> 
+<dd>Fetch performance metrics from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) on <i>host</i>, rather than from the default localhost.</dd> 
+<dt><b>-H</b>, <b>--no-header</b></dt> 
+<dd>Do not print any headers.</dd> 
+<dt><b>-i</b> <i>instances</i>, <b>--instances</b>=<i>instances</i></dt> 
+<dd>Retrieve and report only the specified metric <i>instances</i>. By default all instances, present and future, are reported.</dd>
+</dl> <p>Refer to <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1) for complete description of this option.</p> <dl> 
+<dt><b>-I</b>, <b>--ignore-incompat</b></dt> 
+<dd>Ignore incompatible metrics. By default incompatible metrics (that is, their type is unsupported or they cannot be scaled as requested) will cause <b>pcp2opentelemetry</b> to terminate with an error message. With this option all incompatible metrics are silently omitted from reporting. This may be especially useful when requesting non-leaf nodes of the PMNS tree for reporting.</dd> 
+<dt><b>-j</b>, <b>--live-filter</b></dt> 
+<dd>Perform instance live filtering. This allows capturing all named instances even if processes are restarted at some point (unlike without live filtering). Performing live filtering over a huge number of instances will add some internal overhead so a bit of user caution is advised. See also <b>-n</b>.</dd> 
+<dt><b>-J</b> <i>rank</i>, <b>--rank</b>=<i>rank</i></dt> 
+<dd>Limit results to highest/lowest <i>rank</i>ed instances of set-valued metrics. A positive integer will include highest valued instances in reporting. A negative integer will include lowest valued instances in reporting. A value of zero performs no ranking. Ranking does not imply sorting, see <b>-6</b>. See also <b>-8</b>.</dd> 
+<dt><b>-K</b> <i>spec</i>, <b>--spec-local</b>=<i>spec</i></dt> 
+<dd>When fetching metrics from a local context (see <b>-L</b>), the <b>-K</b> option may be used to control the DSO PMDAs that should be made accessible. The <i>spec</i> argument conforms to the syntax described in <b>pmSpecLocalPMDA</b>(3). More than one <b>-K</b> option may be used.</dd> 
+<dt><b>-L</b>, <b>--local-PMDA</b></dt> 
+<dd>Use a local context to collect metrics from DSO PMDAs on the local host without PMCD. See also <b>-K</b>.</dd> 
+<dt><b>-n</b>, <b>--invert-filter</b></dt> 
+<dd>Perform ranking before live filtering. By default instance live filtering (when requested, see <b>-j</b>) happens before instance ranking (when requested, see <b>-J</b>). With this option the logic is inverted and ranking happens before live filtering.</dd> 
+<dt><b>-m</b>, <b>--include-labels</b></dt> 
+<dd>Include PCP metric labels in the output.</dd> 
+<dt><b>-N</b> <i>predicate</i>, <b>--predicate</b>=<i>predicate</i></dt> 
+<dd>Specify a comma-separated list of <i>predicate</i> filter reference metrics. By default ranking (see <b>-J</b>) happens for each metric individually. With predicates, ranking is done only for the specified predicate metrics. When reporting, rest of the metrics sharing the same <i>instance domain</i> (see <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1)) as the predicate will include only the highest/lowest ranking instances of the corresponding predicate. Ranking does not imply sorting, see <b>-6</b>.</dd>
+</dl> <p>So for example, using <b>proc.memory.rss</b> (resident memory size of process) as the <i>predicate</i> metric together with <b>proc.io.total_bytes</b> and <b>mem.util.used</b> as metrics to be reported, only the processes using most/least (as per <b>-J</b>) memory will be included when reporting total bytes written by processes. Since <b>mem.util.used</b> is a single-valued metric (thus not sharing the same instance domain as the process related metrics), it will be reported as usual.</p> <dl> 
+<dt><b>-o</b>, <b>--http-timeout</b></dt> 
+<dd>Timeout (in seconds) when sending a HTTP POST with the <b>-u</b> option. Default value is <b>2.5</b> seconds.</dd> 
+<dt><b>-O</b> <i>origin</i>, <b>--origin</b>=<i>origin</i></dt> 
+<dd>When reporting archived metrics, start reporting at <i>origin</i> within the time window (see <b>-S</b> and <b>-T</b>). Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>origin</i>.</dd> 
+<dt><b>-p</b>, <b>--http-pass</b></dt> 
+<dd>Password when using HTTP basic authentication with the <b>-u</b> option.</dd> 
+<dt><b>-P</b> <i>precision</i>, <b>--precision</b>=<i>precision</i></dt> 
+<dd>Use <i>precision</i> for numeric non-integer output values. The default is to use 3 decimal places (when applicable). This option will <i>not</i> override possible per-metric specifications.</dd> 
+<dt><b>-q</b> <i>scale</i>, <b>--count-scale</b>=<i>scale</i></dt> 
+<dd><i>Unit/scale</i> for count metrics, possible values include <b>count x 10^-1</b>, <b>count</b>, <b>count x 10</b>, <b>count x 10^2</b>, and so forth from <b>10^-8</b> to <b>10^7</b>. (These values are currently space-sensitive.) This option will <i>not</i> override possible per-metric specifications. See also <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3).</dd> 
+<dt><b>-Q</b> <i>scale</i>, <b>--count-scale-force</b>=<i>scale</i></dt> 
+<dd>Like <b>-q</b> but this option <i>will</i> override per-metric specifications.</dd> 
+<dt><b>-r</b>, <b>--raw</b></dt> 
+<dd>Output raw metric values, do not convert cumulative counters to rates. This option <i>will</i> override possible per-metric specifications.</dd> 
+<dt><b>-R</b>, <b>--raw-prefer</b></dt> 
+<dd>Like <b>-r</b> but this option will <i>not</i> override per-metric specifications.</dd> 
+<dt><b>-s</b> <i>samples</i>, <b>--samples</b>=<i>samples</i></dt> 
+<dd>The <i>samples</i> argument defines the number of samples to be retrieved and reported. If <i>samples</i> is 0 or <b>-s</b> is not specified, <b>pcp2opentelemetry</b> will sample and report continuously (in real time mode) or until the end of the set of PCP archives (in archive mode). See also <b>-T</b>.</dd> 
+<dt><b>-S</b> <i>starttime</i>, <b>--start</b>=<i>starttime</i></dt> 
+<dd>When reporting archived metrics, the report will be restricted to those records logged at or after <i>starttime</i>. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>starttime</i>.</dd> 
+<dt><b>-t</b> <i>interval</i>, <b>--interval</b>=<i>interval</i></dt> 
+<dd>Set the reporting <i>interval</i> to something other than the default 1 second. The <i>interval</i> argument follows the syntax described in <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), and in the simplest form may be an unsigned integer (the implied units in this case are seconds). See also the <b>-T</b> option.</dd> 
+<dt><b>-T</b> <i>endtime</i>, <b>--finish</b>=<i>endtime</i></dt> 
+<dd>When reporting archived metrics, the report will be restricted to those records logged before or at <i>endtime</i>. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>endtime</i>.</dd>
+</dl> <p>When used to define the runtime before <b>pcp2opentelemetry</b> will exit, if no <i>samples</i> is given (see <b>-s</b>) then the number of reported samples depends on <i>interval</i> (see <b>-t</b>). If <i>samples</i> is given then <i>interval</i> will be adjusted to allow reporting of <i>samples</i> during runtime. In case all of <b>-T</b>, <b>-s</b>, and <b>-t</b> are given, <i>endtime</i> determines the actual time <b>pcp2opentelemetry</b> will run.</p> <dl> 
+<dt><b>-u</b>, <b>--url</b></dt> 
+<dd>URL for sending an HTTP POST (instead of default standard output).</dd> 
+<dt><b>-U</b>, <b>--http-user</b></dt> 
+<dd>Username when using HTTP basic authentication with the <b>-u</b> option.</dd> 
+<dt><b>-v</b>, <b>--omit-flat</b></dt> 
+<dd>Report only set-valued metrics with instances (e.g. disk.dev.read) and omit single-valued ``flat'' metrics without instances (e.g. kernel.all.sysfork). See <b>-i</b> and <b>-I</b>.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version number and exit.</dd> 
+<dt><b>-x</b>, <b>--with-extended</b></dt> 
+<dd>Write extended information.</dd> 
+<dt><b>-X</b>, <b>--with-everything</b></dt> 
+<dd>Write everything known about metrics, including PCP internal IDs. Labels are, however, omitted for backward compatibility, use <b>-m</b> to include them as well.</dd> 
+<dt><b>-y</b> <i>scale</i>, <b>--time-scale</b>=<i>scale</i></dt> 
+<dd><i>Unit/scale</i> for time metrics, possible values include <b>nanosec</b>, <b>ns</b>, <b>microsec</b>, <b>us</b>, <b>millisec</b>, <b>ms</b>, and so forth up to <b>hour</b>, <b>hr</b>. This option will <i>not</i> override possible per-metric specifications. See also <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3).</dd> 
+<dt><b>-Y</b> <i>scale</i>, <b>--time-scale-force</b>=<i>scale</i></dt> 
+<dd>Like <b>-y</b> but this option <i>will</i> override per-metric specifications.</dd> 
+<dt><b>-z</b>, <b>--hostzone</b></dt> 
+<dd>Use the local timezone of the host that is the source of the performance metrics, as identified by either the <b>-h</b> or the <b>-a</b> options. The default is to use the timezone of the local host.</dd> 
+<dt><b>-Z</b> <i>timezone</i>, <b>--timezone</b>=<i>timezone</i></dt> 
+<dd>Use <i>timezone</i> for the date and time. <i>Timezone</i> is in the format of the environment variable <b>TZ</b> as described in <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7). Note that when including a timezone string in output, ISO 8601 -style UTC offsets are used (so something like -Z EST+5 will become UTC-5).</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display usage message and exit.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>pcp2opentelemetry.conf</i></dt> 
+<dd><b>pcp2opentelemetry</b> configuration file (see <b>-c</b>)</dd> 
+<dt><i>$PCP_SYSCONF_DIR/pmrep/*.conf</i></dt> 
+<dd>system provided default <b>pmrep</b> configuration files</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>
+<p>For environment variables affecting PCP tools, see <b>pmGetOptions</b>(3).</p> <h2>DEBUGGING OPTIONS</h2>
+<p>The <b>-D</b> or <b>--debug</b> option enables the output of additional diagnostics on <i>stderr</i> to help triage problems, although the information is sometimes cryptic and primarily intended to provide guidance for developers rather than for end-users. <i>debug</i> is a comma separated list of debugging options; use <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) with the <b>-l</b> option to obtain a list of the available debugging options and their meaning.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-mkaf/">mkaf</a></b>(1), <b><a href="/docs/linux/man/1-pcp/">pcp</a></b>(1), <b>pcp2elasticsearch</b>(1), <b><a href="/docs/linux/man/1-pcp2graphite/">pcp2graphite</a></b>(1), <b>pcp2influxdb</b>(1), <b>pcp2openmetrics</b>(1), <b>pcp2spark</b>(1), <b>pcp2xlsx</b>(1), <b>pcp2xml</b>(1), <b>pcp2json</b>(1), <b>pcp2zabbix</b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1), <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1), <b>pmGetOptions</b>(3), <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3), <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3), <b><a href="/docs/linux/man/3-pmregisterderived/">pmRegisterDerived</a></b>(3), <b>pmSpecLocalPMDA</b>(3), <b>LOGARCHIVE</b>(5), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5), <b><a href="/docs/linux/man/5-pmrep-conf/">pmrep.conf</a></b>(5), <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5) and <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7).</p>
