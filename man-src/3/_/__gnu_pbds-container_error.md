@@ -1,0 +1,20 @@
+---
+title: "__gnu_pbds::container_error(3)"
+name: "__gnu_pbds-container_error"
+section: "3"
+letter: "_"
+url: "/docs/linux/man/3-__gnu_pbds-container_error/"
+description: "__gnu_pbds::container_error – Base class for exceptions."
+---
+
+<p>__gnu_pbds::container_error – Base class for exceptions.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;exception.hpp&gt;</code></pre><p>Inherits std::logic_error.</p><p>Inherited by __gnu_pbds::insert_error, __gnu_pbds::join_error, and __gnu_pbds::resize_error.</p><h3>Public Member Functions</h3><p>virtual const char * what () const noexcept</p><h2>Detailed Description</h2>
+<p>Base class for exceptions.</p> <h2>Member Function Documentation</h2> <h3>virtual const char * std::logic_error::what () const [virtual], [noexcept], [inherited]</h3>
+<p>Returns a C-style character string describing the general cause of the current error (the same string passed to the ctor).</p>
+<p>Reimplemented from <b>std::exception</b>.</p>
+<p>Reimplemented in <b>std::future_error</b>.</p>
+<p>References <b>what()</b>.</p>
+<p>Referenced by <b>what()</b>.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libstdc++ from the source code.</p>
