@@ -51925,7 +51925,7 @@
 {"id": 346825, "section": "8", "name": "pptp_selinux", "url": "/docs/linux/man/8-pptp_selinux/", "title": "pptp_selinux(8)", "description": "pptp_selinux – Security Enhanced Linux Policy for the pptp processes"}
 {"id": 346826, "section": "8", "name": "pptpctrl", "url": "/docs/linux/man/8-pptpctrl/", "title": "pptpctrl(8)", "description": "pptpctrl – PPTP control connection manager"}
 {"id": 346827, "section": "8", "name": "pptpd", "url": "/docs/linux/man/8-pptpd/", "title": "pptpd(8)", "description": "pptpd – PPTP VPN daemon"}
-{"id": 346828, "section": "8", "name": "pptpsetup", "url": "/docs/linux/man/8-pptpsetup/", "title": "pptpsetup(8)", "description": ""}
+{"id": 346828, "section": "8", "name": "pptpsetup", "url": "/docs/linux/man/8-pptpsetup/", "title": "pptpsetup(8)", "description": "pptpsetup – Point-to-Point Tunneling Protocol setup"}
 {"id": 346829, "section": "8", "name": "praliases", "url": "/docs/linux/man/8-praliases/", "title": "praliases(8)", "description": "praliases – display system mail aliases"}
 {"id": 346830, "section": "8", "name": "prelink", "url": "/docs/linux/man/8-prelink/", "title": "prelink(8)", "description": "prelink – prelink ELF shared libraries and binaries to speed up startup time"}
 {"id": 346831, "section": "8", "name": "prelink_cron_system_selinux", "url": "/docs/linux/man/8-prelink_cron_system_selinux/", "title": "prelink_cron_system_selinux(8)", "description": "prelink_cron_system_selinux – Security Enhanced Linux Policy for the prelink_cron_system processes"}
@@ -52083,7 +52083,7 @@
 {"id": 346983, "section": "8", "name": "rad", "url": "/docs/linux/man/8-rad/", "title": "rad(8)", "description": "rad – Router Advertisement Daemon (ratools/rad)"}
 {"id": 346984, "section": "8", "name": "radcrypt", "url": "/docs/linux/man/8-radcrypt/", "title": "radcrypt(8)", "description": "radcrypt – generate password hash for use with radius, or validates a password hash"}
 {"id": 346985, "section": "8", "name": "raddebug", "url": "/docs/linux/man/8-raddebug/", "title": "raddebug(8)", "description": "raddebug – Display debugging output from a running server."}
-{"id": 346986, "section": "8", "name": "radeontool", "url": "/docs/linux/man/8-radeontool/", "title": "radeontool(8)", "description": "radeontool — utility to get/set registers and to control backlight on radeon based laptops"}
+{"id": 346986, "section": "8", "name": "radeontool", "url": "/docs/linux/man/8-radeontool/", "title": "radeontool(8)", "description": "radeontool – utility to get/set registers and to control backlight on radeon based laptops"}
 {"id": 346987, "section": "8", "name": "radium", "url": "/docs/linux/man/8-radium/", "title": "radium(8)", "description": "radium – argus record multiplexor"}
 {"id": 346988, "section": "8", "name": "radius", "url": "/docs/linux/man/8-radius/", "title": "radius(8)", "description": "radius – nnrpd RADIUS password authenticator"}
 {"id": 346989, "section": "8", "name": "radiusd", "url": "/docs/linux/man/8-radiusd/", "title": "radiusd(8)", "description": "radiusd – Authentication, Authorization and Accounting server"}
@@ -52105,7 +52105,7 @@
 {"id": 347005, "section": "8", "name": "raw", "url": "/docs/linux/man/8-raw/", "title": "raw(8)", "description": "raw – bind a Linux raw character device"}
 {"id": 347006, "section": "8", "name": "rawdevices", "url": "/docs/linux/man/8-rawdevices/", "title": "rawdevices(8)", "description": "raw – bind a Linux raw character device"}
 {"id": 347007, "section": "8", "name": "rbd", "url": "/docs/linux/man/8-rbd/", "title": "rbd(8)", "description": "rbd – manage rados block device (RBD) images"}
-{"id": 347008, "section": "8", "name": "rbldns", "url": "/docs/linux/man/8-rbldns/", "title": "rbldns(8)", "description": "rbldns – Real time Block List DNS server."}
+{"id": 347008, "section": "8", "name": "rbldns", "url": "/docs/linux/man/8-rbldns/", "title": "rbldns(8)", "description": "rbldns – an IP-address-listing DNS server"}
 {"id": 347009, "section": "8", "name": "rbldns-2", "url": "/docs/linux/man/8-rbldns-2/", "title": "rbldns-2(8)", "description": "rbldns – Real time Block List DNS server."}
 {"id": 347010, "section": "8", "name": "rbldnsd", "url": "/docs/linux/man/8-rbldnsd/", "title": "rbldnsd(8)", "description": "rbldnsd – DNS daemon suitable for running DNS-based blocklists"}
 {"id": 347011, "section": "8", "name": "rc-local-service", "url": "/docs/linux/man/8-rc-local-service/", "title": "rc-local-service(8)", "description": "systemd-rc-local-generator, rc-local.service – Compatibility generator and service to start /etc/rc.local during boot"}
@@ -52171,7 +52171,7 @@
 {"id": 347071, "section": "8", "name": "resolvconf", "url": "/docs/linux/man/8-resolvconf/", "title": "resolvconf(8)", "description": "resolvconf – manage nameserver information"}
 {"id": 347072, "section": "8", "name": "restart-dirsrv", "url": "/docs/linux/man/8-restart-dirsrv/", "title": "restart-dirsrv(8)", "description": "restart-dirsrv – restart script for Directory Server"}
 {"id": 347073, "section": "8", "name": "restart-ds-admin", "url": "/docs/linux/man/8-restart-ds-admin/", "title": "restart-ds-admin(8)", "description": "restart-ds-admin – restart script for Admin Server"}
-{"id": 347074, "section": "8", "name": "restore", "url": "/docs/linux/man/8-restore/", "title": "restore(8)", "description": "restore – restore files or file systems from backups made with dump"}
+{"id": 347074, "section": "8", "name": "restore", "url": "/docs/linux/man/8-restore/", "title": "restore(8)", "description": "restore – restore files or filesystems from backups made with dump"}
 {"id": 347075, "section": "8", "name": "restorecon", "url": "/docs/linux/man/8-restorecon/", "title": "restorecon(8)", "description": "restorecon – restore file(s) default SELinux security contexts."}
 {"id": 347076, "section": "8", "name": "restorecond", "url": "/docs/linux/man/8-restorecond/", "title": "restorecond(8)", "description": "restorecond – daemon that watches for file creation and then sets the default SELinux file context"}
 {"id": 347077, "section": "8", "name": "restorecond_selinux", "url": "/docs/linux/man/8-restorecond_selinux/", "title": "restorecond_selinux(8)", "description": "restorecond_selinux – Security Enhanced Linux Policy for the restorecond processes"}
@@ -52318,7 +52318,7 @@
 {"id": 347218, "section": "8", "name": "sa1", "url": "/docs/linux/man/8-sa1/", "title": "sa1(8)", "description": "sa1 – Collect and store binary data in the system activity daily data file."}
 {"id": 347219, "section": "8", "name": "sa2", "url": "/docs/linux/man/8-sa2/", "title": "sa2(8)", "description": "sa2 – Create a report from the current standard system activity daily data file."}
 {"id": 347220, "section": "8", "name": "sadc", "url": "/docs/linux/man/8-sadc/", "title": "sadc(8)", "description": "sadc – System activity data collector."}
-{"id": 347221, "section": "8", "name": "safe_asterisk", "url": "/docs/linux/man/8-safe_asterisk/", "title": "safe_asterisk(8)", "description": "safe_asterisk — A wrapper to run the asterisk executable in a loop"}
+{"id": 347221, "section": "8", "name": "safe_asterisk", "url": "/docs/linux/man/8-safe_asterisk/", "title": "safe_asterisk(8)", "description": "safe_asterisk – A wrapper to run the asterisk executable in a loop"}
 {"id": 347222, "section": "8", "name": "safe_finger", "url": "/docs/linux/man/8-safe_finger/", "title": "safe_finger(8)", "description": "safe_finger – finger client wrapper that protects against nasty stuff from finger servers"}
 {"id": 347223, "section": "8", "name": "safenet", "url": "/docs/linux/man/8-safenet/", "title": "safenet(8)", "description": "safenet – Driver for SafeNet compatible UPS equipment"}
 {"id": 347224, "section": "8", "name": "sagator", "url": "/docs/linux/man/8-sagator/", "title": "sagator(8)", "description": "sagator – an email/web antivirus/antispam gateway"}
@@ -52367,7 +52367,7 @@
 {"id": 347267, "section": "8", "name": "scache", "url": "/docs/linux/man/8-scache/", "title": "scache(8)", "description": "scache – Postfix shared connection cache server"}
 {"id": 347268, "section": "8", "name": "scanlogs", "url": "/docs/linux/man/8-scanlogs/", "title": "scanlogs(8)", "description": "scanlogs – Summarize and rotate INN log files"}
 {"id": 347269, "section": "8", "name": "scanspool", "url": "/docs/linux/man/8-scanspool/", "title": "scanspool(8)", "description": "scanspool – Perform a sanity scan over all articles in news spool"}
-{"id": 347270, "section": "8", "name": "scap-as-rpm", "url": "/docs/linux/man/8-scap-as-rpm/", "title": "scap-as-rpm(8)", "description": "scap-as-rpm – manual page for scap-as-rpm"}
+{"id": 347270, "section": "8", "name": "scap-as-rpm", "url": "/docs/linux/man/8-scap-as-rpm/", "title": "scap-as-rpm(8)", "description": "scap-as-rpm – takes given SCAP input(s) and packs them in an RPM package"}
 {"id": 347271, "section": "8", "name": "schema-reload-pl", "url": "/docs/linux/man/8-schema-reload-pl/", "title": "schema-reload-pl(8)", "description": "schema-reload.pl – Directory Server perl script for updating the schema."}
 {"id": 347272, "section": "8", "name": "scomes", "url": "/docs/linux/man/8-scomes/", "title": "scomes(8)", "description": "scomes – tool for watching system resources"}
 {"id": 347273, "section": "8", "name": "script-email", "url": "/docs/linux/man/8-script-email/", "title": "script-email(8)", "description": "script-email – Amanda script to send email notifications"}
@@ -52547,9 +52547,9 @@
 {"id": 347447, "section": "8", "name": "sge_execd_selinux", "url": "/docs/linux/man/8-sge_execd_selinux/", "title": "sge_execd_selinux(8)", "description": "sge_execd_selinux – Security Enhanced Linux Policy for the sge_execd processes"}
 {"id": 347448, "section": "8", "name": "sge_job_selinux", "url": "/docs/linux/man/8-sge_job_selinux/", "title": "sge_job_selinux(8)", "description": "sge_job_selinux – Security Enhanced Linux Policy for the sge_job processes"}
 {"id": 347449, "section": "8", "name": "sge_job_ssh_selinux", "url": "/docs/linux/man/8-sge_job_ssh_selinux/", "title": "sge_job_ssh_selinux(8)", "description": "sge_job_ssh_selinux – Security Enhanced Linux Policy for the sge_job_ssh processes"}
-{"id": 347450, "section": "8", "name": "sge_qmaster", "url": "/docs/linux/man/8-sge_qmaster/", "title": "sge_qmaster(8)", "description": "xxqs_name_sxx_qmaster – xxQS_NAMExx master control daemon"}
+{"id": 347450, "section": "8", "name": "sge_qmaster", "url": "/docs/linux/man/8-sge_qmaster/", "title": "sge_qmaster(8)", "description": "sge_qmaster – Grid Engine master control daemon"}
 {"id": 347451, "section": "8", "name": "sge_selinux", "url": "/docs/linux/man/8-sge_selinux/", "title": "sge_selinux(8)", "description": "sge_selinux – Security Enhanced Linux Policy for the sge processes"}
-{"id": 347452, "section": "8", "name": "sge_shadowd", "url": "/docs/linux/man/8-sge_shadowd/", "title": "sge_shadowd(8)", "description": "xxqs_name_sxx_shadowd – xxQS_NAMExx shadow master daemon"}
+{"id": 347452, "section": "8", "name": "sge_shadowd", "url": "/docs/linux/man/8-sge_shadowd/", "title": "sge_shadowd(8)", "description": "sge_shadowd – Grid Engine shadow master daemon"}
 {"id": 347453, "section": "8", "name": "sge_shepherd", "url": "/docs/linux/man/8-sge_shepherd/", "title": "sge_shepherd(8)", "description": "sge_shepherd – Grid Engine single job-controlling agent"}
 {"id": 347454, "section": "8", "name": "sge_shepherd_selinux", "url": "/docs/linux/man/8-sge_shepherd_selinux/", "title": "sge_shepherd_selinux(8)", "description": "sge_shepherd_selinux – Security Enhanced Linux Policy for the sge_shepherd processes"}
 {"id": 347455, "section": "8", "name": "sge_st", "url": "/docs/linux/man/8-sge_st/", "title": "sge_st(8)", "description": "util/sgeST/sge_st – Grid Engine Service Tags Support control command"}
@@ -52730,7 +52730,7 @@
 {"id": 347630, "section": "8", "name": "sshow", "url": "/docs/linux/man/8-sshow/", "title": "sshow(8)", "description": "sshow – SSH traffic analysis tool"}
 {"id": 347631, "section": "8", "name": "sshuttle", "url": "/docs/linux/man/8-sshuttle/", "title": "sshuttle(8)", "description": "sshuttle – a transparent proxy-based VPN using ssh"}
 {"id": 347632, "section": "8", "name": "ssl_crtd", "url": "/docs/linux/man/8-ssl_crtd/", "title": "ssl_crtd(8)", "description": "ssl_crtd – SSL certificate generator for Squid."}
-{"id": 347633, "section": "8", "name": "sslh", "url": "/docs/linux/man/8-sslh/", "title": "sslh(8)", "description": ""}
+{"id": 347633, "section": "8", "name": "sslh", "url": "/docs/linux/man/8-sslh/", "title": "sslh(8)", "description": "sslh accepts connections on specified ports, and forwards them further based on tests performed on the first data packet sent by the remote client."}
 {"id": 347634, "section": "8", "name": "ssm", "url": "/docs/linux/man/8-ssm/", "title": "ssm(8)", "description": "ssm – System Storage Manager: a single tool to manage your storage"}
 {"id": 347635, "section": "8", "name": "ssmtp", "url": "/docs/linux/man/8-ssmtp/", "title": "ssmtp(8)", "description": "ssmtp, sendmail – send a message using smtp"}
 {"id": 347636, "section": "8", "name": "sss_cache", "url": "/docs/linux/man/8-sss_cache/", "title": "sss_cache(8)", "description": "sss_cache – perform cache cleanup"}

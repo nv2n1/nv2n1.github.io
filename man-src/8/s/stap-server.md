@@ -7,153 +7,132 @@ url: "/docs/linux/man/8-stap-server/"
 description: "stap-server – systemtap compile server management"
 ---
 
-<p>stap-server &#8211; systemtap compile server management </p>
-<h2>Synopsis</h2>
-<p>[ <code>service</code> ] <code>stap-server</code> { <code>start</code> | <code>stop</code> | <code>restart</code> | <code>condrestart</code> | <code>try-restart</code> | <code>force-reload</code> | <code>status</code> } [ <i>options</i> ] </p>
-<h2>Description</h2>
-<p>A systemtap compile server listens for connections from stap clients on a secure SSL network port and accepts requests to run the <i>stap</i> front end. Each server advertises its presence and configuration on the local network using mDNS (<i>avahi</i>) allowing for automatic detection by clients. The stap-server script aims to provide:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>management of systemtap compile servers as a service.</dd>
-<dt>&bull;</dt>
-<dd>convenient control over configured servers and individual (ad-hoc) servers. </dd>
-<h2>Arguments</h2>
+<p>stap-server – systemtap compile server management</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>[ service ] stap-server { start | stop | restart | condrestart | try-restart | force-reload | status } [ options ]</code></pre><h2>DESCRIPTION</h2>
+<p>A systemtap compile server listens for connections from stap clients on a secure SSL network port and accepts requests to run the <i>stap</i> front end. Each server advertises its presence and configuration on the local network using mDNS (<i>avahi</i>) allowing for automatic detection by clients.</p>
+
+<p>The stap-server script aims to provide:</p>
+<ul> <li>management of systemtap compile servers as a service.</li> <li>convenient control over configured servers and individual (ad-hoc) servers.  </li>
+</ul> <h2>ARGUMENTS</h2>
 <p>One of the actions below must be specified:</p>
-<dl>
-<dt><code>start</code></dt>
-<dd>Start servers. The specified servers are started. If no server is specified, the configured servers are started. If no servers are configured, a server for the kernel release and architecture of the host is started. If a specified server is already started, this action will be ignored for that server. If a server fails to start, this action fails. </dd>
-<dt><code>stop</code></dt>
-<dd>Stop server(s). The specified servers are stopped. If no server is specified, all currently running servers are stopped. If a specified server is not running, this action will be successful for that server. If a server fails to stop, this action fails. </dd>
-<dt><code>restart</code></dt>
-<dd>Stop and restart servers. The specified servers are stopped and restarted. If no server is specified, all currently running servers are stopped and restarted. If no servers are running, this action behaves like <i>start</i>. </dd>
-<dt><code>condrestart</code></dt>
-<dd>Stop and restart servers. The specified servers are stopped and restarted. If a specified server is not running, it is not started. If no server is specified, all currently running servers are stopped and restarted. If no servers are running, none will be started. </dd>
-<dt><code>try-restart</code></dt>
-<dd>This action is identical to <i>condrestart</i>. </dd>
-<dt><code>force-reload</code></dt>
-<dd>Stop all running servers, reload config files and restart the service as if <i>start</i> was specified. </dd>
-<dt><code>status</code></dt>
-<dd>Print information about running servers. Information about the specified server(s) will be printed. If no server is specified, information about all running servers will be printed. </dd>
-</dl>
-<h2>Options</h2>
-<p>The following options are used to provide additional configuration and to specify servers to be managed: </p>
-<dl>
-<dt><code>-c</code> <i>configfile</i></dt>
-<dd>This option specifies a global configuration file in addition to the default global configuration file described below. This file will be processed after the default global configuration file. If the <code>-c</code> option is specified more than once, the last configuration file specified will be used. </dd>
-<dt><code>-a</code> <i>architecture</i></dt>
-<dd>This option specifies the target architecture of the server and is analogous to the <code>-a</code> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. The default architecture is the architecture of the host. </dd>
-<dt><code>-r</code> <i>kernel-release</i></dt>
-<dd>This option specifies the target kernel release of the server and is analogous to the <code>-r</code> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. The default release is that of the currently running kernel. </dd>
-<dt><code>-I</code> <i>path</i></dt>
-<dd>This option specifies an additional path to be searched by the server(s) for tapsets and is analogous to the <code>-I</code> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. </dd>
-<dt><code>-R</code> <i>path</i></dt>
-<dd>This option specifies the location of the systemtap runtime to be used by the server(s) and is analogous to the <code>-R</code> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. </dd>
-<dt><code>-B</code> <i>options</i></dt>
-<dd>This option specifies options to be passed to <i>make</i> when building systemtap modules and is analogous to the <code>-B</code> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. </dd>
-<dt><code>-i</code></dt>
-<dd>This option is a shortcut which specifies one server for each kernel release installed in <i>/lib/modules/</i>. Previous <code>-I</code>, <code>-R</code>, <code>-B</code> and <code>-u</code> options will be applied to each server, however previous <code>-a</code> options will be ignored and the default architecture will be used. </dd>
-<dt><code>-n</code> <i>nickname</i></dt>
-<dd>This option allows the specification of a server configuration by nickname. When <code>-n</code> is specified, a currently running server with the given nickname will be searched for. If no currently running server with the given nickname is found, a server configuration with the given nickname will be searched for in the configuration files for default servers, or the path configured in the global configuration file or the configuration file specified by the <code>-c</code> option. If a server configuration for the given nickname is found, the <code>-a</code>, <code>-r</code>, <code>-I</code>, <code>-R</code>, <code>-B</code> and <code>-u</code> options for that server will be used as if they were specified on the command line. If no configuration with the given nickname is found, and the action is <i>start</i> (or an action behaving like <i>start</i> (see <code>ARGUMENTS</code>), the server will be started with the given nickname. If no configuration with the given nickname is found, and the action is not <i>start</i> (or an action behaving like <i>start</i>), it is an error. If a nickname is not specified for a server which is being started, its nickname will be its process id. </dd>
-<dt><code>-p</code> <i>pid</i></dt>
-<dd>This option allows the specification of a server configuration by process id. When <code>-p</code> is specified, a currently running server with the given process id will be searched for. If no such server is found, it is an error. If a server with the given process id is found, the <code>-a</code>, <code>-r</code>, <code>-I</code>, <code>-R</code>, <code>-B</code> and <code>-u</code> options for that server will be used as if they were specified on the command line. </dd>
-<dt><code>-u</code> <i>user-name</i></dt>
-<dd>Each systemtap compile server is normally run by the user name <i>stap-server</i> (for the initscript) or as the user invoking <i>stap-server</i>, unless otherwise configured (see <code>FILES</code>). This option specifies the user name used to run the server(s). The user name specified must be a member of the group <i>stap-server</i>. </dd>
-<dt><code>--log</code> <i>logfile</i></dt>
-<dd>This option allows the specification of a separate log file for each server. Each --log option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than --log options, the default log file (see <code>FILES</code>) will be used for subsequent servers. </dd>
-<dt><code>--port</code> <i>port-number</i></dt>
-<dd>This option allows the specification of a specific network port for each server. Each --port option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than --port options, a randomly selected port is used for subsequent servers. </dd>
-<dt><code>--ssl</code> <i>certificate-db-path</i></dt>
-<dd>This option allows the specification of a separate NSS certificate database for each server. Each --ssl option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than --ssl options, the default certificate database (see <code>FILES</code>) for subsequent servers. </dd>
-<dt><code>--max-threads</code> <i>threads</i></dt>
-<dd>This option allows the specification of the maximum number of worker threads to handle concurrent requests. If <i>threads</i> == 0, each request will be handled on the main thread, serially. The default is the number of available processor cores. </dd>
-<dt><code>--max-request-size</code> <i>size</i></dt>
-<dd>This options allows the specification of the maximum size of an uncompressed client request. The arguement <i>size</i> is specified in bytes. The default is the 50000 bytes. </dd>
-<dt><code>--max-compressed-request</code> <i>size</i></dt>
-<dd>This options allows the specification of the maximum size of a compressed client request. The arguement <i>size</i> is specified in bytes. The default is the 5000 bytes. </dd>
-</dl>
-<h2>Configuration</h2>
+<dl> 
+<dt><b>start</b></dt> 
+<dd>Start servers. The specified servers are started. If no server is specified, the configured servers are started. If no servers are configured, a server for the kernel release and architecture of the host is started. If a specified server is already started, this action will be ignored for that server. If a server fails to start, this action fails.  </dd> 
+<dt><b>stop</b></dt> 
+<dd>Stop server(s). The specified servers are stopped. If no server is specified, all currently running servers are stopped. If a specified server is not running, this action will be successful for that server. If a server fails to stop, this action fails.  </dd> 
+<dt><b>restart</b></dt> 
+<dd>Stop and restart servers. The specified servers are stopped and restarted. If no server is specified, all currently running servers are stopped and restarted. If no servers are running, this action behaves like <i>start</i>.  </dd> 
+<dt><b>condrestart</b></dt> 
+<dd>Stop and restart servers. The specified servers are stopped and restarted. If a specified server is not running, it is not started. If no server is specified, all currently running servers are stopped and restarted. If no servers are running, none will be started.  </dd> 
+<dt><b>try-restart</b></dt> 
+<dd>This action is identical to <i>condrestart</i>.  </dd> 
+<dt><b>force-reload</b></dt> 
+<dd>Stop all running servers, reload config files and restart the service as if <i>start</i> was specified.  </dd> 
+<dt><b>status</b></dt> 
+<dd>Print information about running servers. Information about the specified server(s) will be printed. If no server is specified, information about all running servers will be printed.  </dd>
+</dl> <h2>OPTIONS</h2>
+<p>The following options are used to provide additional configuration and to specify servers to be managed:</p>
+
+<dl> 
+<dt><b>-c</b> <i>configfile</i></dt> 
+<dd>This option specifies a global configuration file in addition to the default global configuration file described below. This file will be processed after the default global configuration file. If the <b>-c</b> option is specified more than once, the last configuration file specified will be used.  </dd> 
+<dt><b>-a</b> <i>architecture</i></dt> 
+<dd>This option specifies the target architecture of the server and is analogous to the <b>-a</b> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. The default architecture is the architecture of the host.  </dd> 
+<dt><b>-r</b> <i>kernel-release</i></dt> 
+<dd>This option specifies a target kernel release of the server and is analogous to the <b>-r</b> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details. The default release is that of the currently running kernel. A server can handle multiple releases by specifying multiple <b>-r</b> flags.  </dd> 
+<dt><b>-I</b> <i>path</i></dt> 
+<dd>This option specifies an additional path to be searched by the server(s) for tapsets and is analogous to the <b>-I</b> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details.  </dd> 
+<dt><b>-R</b> <i>path</i></dt> 
+<dd>This option specifies the location of the systemtap runtime to be used by the server(s) and is analogous to the <b>-R</b> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details.  </dd> 
+<dt><b>-B</b> <i>options</i></dt> 
+<dd>This option specifies options to be passed to <i>make</i> when building systemtap modules and is analogous to the <b>-B</b> option of <i>stap</i>. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details.  </dd> 
+<dt><b>-i</b></dt> 
+<dd>This option is a shortcut which specifies a server that handles every release installed in <i>/lib/modules/</i>.</dd> 
+<dt><b>-n</b> <i>nickname</i></dt> 
+<dd>This option allows the specification of a server configuration by nickname. When <b>-n</b> is specified, a currently running server with the given nickname will be searched for. If no currently running server with the given nickname is found, a server configuration with the given nickname will be searched for in the configuration files for default servers, or the path configured in the global configuration file or the configuration file specified by the <b>-c</b> option. If a server configuration for the given nickname is found, the <b>-a</b>, <b>-r</b>, <b>-I</b>, <b>-R</b>, <b>-B</b> and <b>-u</b> options for that server will be used as if they were specified on the command line. If no configuration with the given nickname is found, and the action is <i>start</i> (or an action behaving like <i>start</i> (see <b>ARGUMENTS</b>), the server will be started with the given nickname. If no configuration with the given nickname is found, and the action is not <i>start</i> (or an action behaving like <i>start</i>), it is an error. If a nickname is not specified for a server which is being started, its nickname will be its process id.  </dd> 
+<dt><b>-p</b> <i>pid</i></dt> 
+<dd>This option allows the specification of a server configuration by process id. When <b>-p</b> is specified, a currently running server with the given process id will be searched for. If no such server is found, it is an error. If a server with the given process id is found, the <b>-a</b>, <b>-r</b>, <b>-I</b>, <b>-R</b>, <b>-B</b> and <b>-u</b> options for that server will be used as if they were specified on the command line.  </dd> 
+<dt><b>-u</b> <i>user-name</i></dt> 
+<dd>Each systemtap compile server is normally run by the user name <i>stap-server</i> (for the initscript) or as the user invoking <i>stap-server</i>, unless otherwise configured (see <b>FILES</b>). This option specifies the user name used to run the server(s). The user name specified must be a member of the group <i>stap-server</i>.  </dd> 
+<dt><b>--log</b> <i>logfile</i></dt> 
+<dd>This option allows the specification of a separate log file for each server. Each --log option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than --log options, the default log file (see <b>FILES</b>) will be used for subsequent servers.  </dd> 
+<dt><b>--port</b> <i>port-number</i></dt> 
+<dd>This option allows the specification of a specific network port for each server. Each --port option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than --port options, a randomly selected port is used for subsequent servers.  </dd> 
+<dt><b>--ssl</b> <i>certificate-db-path</i></dt> 
+<dd>This option allows the specification of a separate NSS certificate database for each server. Each --ssl option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than --ssl options, the default certificate database (see <b>FILES</b>) for subsequent servers.  </dd> 
+<dt><b>--max-threads</b> <i>threads</i></dt> 
+<dd>This option allows the specification of the maximum number of worker threads to handle concurrent requests. If <i>threads</i> == 0, each request will be handled on the main thread, serially. The default is the number of available processor cores.  </dd> 
+<dt><b>--max-request-size</b> <i>size</i></dt> 
+<dd>This options allows the specification of the maximum size of an uncompressed client request. The arguement <i>size</i> is specified in bytes. The default is the 50000 bytes.  </dd> 
+<dt><b>--max-compressed-request</b> <i>size</i></dt> 
+<dd>This options allows the specification of the maximum size of a compressed client request. The arguement <i>size</i> is specified in bytes. The default is the 5000 bytes.  </dd>
+</dl> <h2>CONFIGURATION</h2>
 <p>Configuration files allow us to:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>specify global configuration of logging, server configuration files, status files and other global parameters.</dd>
-<dt>&bull;</dt>
-<dd>specify which servers are to be started by default. </dd>
+<ul> <li>specify global configuration of logging, server configuration files, status files and other global parameters.</li> <li>specify which servers are to be started by default.  </li>
+</ul> <h2>Global Configuration</h2>
+<p>The Global Configuration file contains variable assignments used to configure the overall operation of the service. Each line beginning with a '#' character is ignored. All other lines must be of the form <i>VARIABLE=VALUE</i>. This is not a shell script. The entire contents of the line after the = will be assigned as-is to the variable.</p>
+<p>The following variables may be assigned:</p>
+
+<dl> 
+<dt><b>CONFIG_PATH</b></dt> 
+<dd>Specifies the absolute path of the directory containing the default server configurations.  </dd> 
+<dt><b>STAT_PATH</b></dt> 
+<dd>Specifies the absolute path of the running server status directory.  </dd> 
+<dt><b>LOG_FILE</b></dt> 
+<dd>Specifies the absolute path of the log file.  </dd> 
+<dt><b>STAP_USER</b></dt> 
+<dd>Specifies the userid which will be used to run the server(s) (default: for the initscript <i>stap-server</i>, otherwise the user running <i>stap-server</i>).  </dd>
 </dl>
-<h2>Global Configuration</h2>
-<p>The Global Configuration file contains variable assignments used to configure the overall operation of the service. Each line beginning with a &#8216;#&#8217; character is ignored. All other lines must be of the form <i>VARIABLE=VALUE</i>. This is not a shell script. The entire contents of the line after the = will be assigned as-is to the variable. </p>
-<p> The following variables may be assigned: </p>
-<dl>
-<dt><code>CONFIG_PATH</code></dt>
-<dd>Specifies the absolute path of the directory containing the default server configurations. </dd>
-<dt><code>STAT_PATH</code></dt>
-<dd>Specifies the absolute path of the running server status directory. </dd>
-<dt><code>LOG_FILE</code></dt>
-<dd>Specifies the absolute path of the log file. </dd>
-<dt><code>STAP_USER</code></dt>
-<dd>Specifies the userid which will be used to run the server(s) (default: for the initscript <i>stap-server</i>, otherwise the user running <i>stap-server</i>). </dd>
-</dl>
-<p> Here is an example of a Global Configuration file: </p>
-<dl>
-<dd>
-<pre>CONFIG_PATH=~&lt;user&gt;/my-stap-server-configs
+<p>Here is an example of a Global Configuration file:</p>
+ <pre>CONFIG_PATH=~&lt;user&gt;/my-stap-server-configs
 LOG_FILE=/tmp/stap-server/log</pre>
-</dd></dl>
-<h2>Individual Server Configuration</h2>
-<p>Each server configuration file configures a server to be started when no server is specified for the <i>start</i> action, or an action behaving like the <i>start</i> action (see <i>ARGUMENTS</i>). Each configuration file contains variable assignments used to configure an individual server. </p>
-<p> Each line beginning with a &#8216;#&#8217; character is ignored. All other lines must be of the form <i>VARIABLE=VALUE</i>. This is not a shell script. The entire contents of the line after the = will be assigned as-is to the variable. </p>
-<p> Each configuration file must have a filename suffix of <i>.conf</i>. See <i><a href="/docs/linux/man/7-stappaths/">stappaths</a></i>(7) for the default location of these files. This default location can be overridden in the global configuration file using the <code>-c</code> option (see <i>OPTIONS</i>). </p>
-<p> The following variables may be assigned:</p>
-<dl>
-<dt><code>ARCH</code></dt>
-<dd>Specifies the target architecture for this server and corresponds to the <code>-a</code> option (see <i>OPTIONS</i>). If <code>ARCH</code> is not set, the architecture of the host will be used. </dd>
-<dt><code>RELEASE</code></dt>
-<dd>Specifies the kernel release for this server and corresponds to the <code>-r</code> option (see <i>OPTIONS</i>). If <code>RELEASE</code> is not set, the release of the kernel running on the host will be used.<br/>
-&nbsp;</dd>
-<dt><code>BUILD</code></dt>
-<dd>Specifies options to be passed to the <i>make</i> process used by <i>systemtap</i> to build kernel modules. This an array variable with each element corresponding to a <code>-B</code> option (see <i>OPTIONS</i>). Using the form <code>BUILD=STRING</code> clears the array and sets the first element to <code>STRING</code>. Using the form <code>BUILD+=STRING</code> adds <code>STRING</code> as an additional element to the array.<br/>
-&nbsp;</dd>
-<dt><code>INCLUDE</code></dt>
-<dd>Specifies a list of directories to be searched by the server for tapsets. This is an array variable with each element corresponding to a <code>-I</code> option (see <i>OPTIONS</i>). Using the form <code>INCLUDE=PATH</code> clears the array and sets the first element to <code>PATH</code>. Using the form <code>INCLUDE+=PATH</code> adds <code>PATH</code> as an additional element to the array. </dd>
-<dt><code>RUNTIME</code></dt>
-<dd>Specifies the directory which contains the systemtap runtime code to be used by this server and corresponds to the <code>-R</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>USER</code></dt>
-<dd>Specifies the user name to be used to run this server and corresponds to the <code>-u</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>NICKNAME</code></dt>
-<dd>Specifies the nickname to be used to refer to this server and corresponds to the <code>-n</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>LOG</code></dt>
-<dd>Specifies the location of the log file to be used by this server and corresponds to the <code>--log</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>PORT</code></dt>
-<dd>Specifies the network port to be used by this server and corresponds to the <code>--port</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>SSL</code></dt>
-<dd>Specifies the location of the NSS certificate database to be used by this server and corresponds to the <code>--ssl</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>MAXTHREADS</code></dt>
-<dd>Specifies the maximum number of worker threads to handle concurrent requests to be used by this server and corresponds to the <code>--max-threads</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>MAXREQSIZE</code></dt>
-<dd>Specifies the maximum size of an uncompressed client request, to be used by this server and correspnds to the <code>--max-request-size</code> option (see <i>OPTIONS</i>). </dd>
-<dt><code>MAXCOMPRESSEDREQ</code></dt>
-<dd>Specifies the maximum size of an compressed client request, to be used by this server and correspnds to the <code>--max-compressed-request</code> option (see <i>OPTIONS</i>). </dd>
+ <h2>Individual Server Configuration</h2>
+<p>Each server configuration file configures a server to be started when no server is specified for the <i>start</i> action, or an action behaving like the <i>start</i> action (see <i>ARGUMENTS</i>). Each configuration file contains variable assignments used to configure an individual server.</p>
+<p>Each line beginning with a '#' character is ignored. All other lines must be of the form <i>VARIABLE=VALUE</i>. This is not a shell script. The entire contents of the line after the = will be assigned as-is to the variable.</p>
+<p>Each configuration file must have a filename suffix of <i>.conf</i>. See <i><a href="/docs/linux/man/7-stappaths/">stappaths</a></i>(7) for the default location of these files. This default location can be overridden in the global configuration file using the <b>-c</b> option (see <i>OPTIONS</i>).</p>
+<p>The following variables may be assigned:</p>
+<dl> 
+<dt><b>ARCH</b></dt> 
+<dd>Specifies the target architecture for this server and corresponds to the <b>-a</b> option (see <i>OPTIONS</i>). If <b>ARCH</b> is not set, the architecture of the host will be used.  </dd> 
+<dt><b>RELEASE</b></dt> 
+<dd>Specifies a kernel release for this server and corresponds to the <b>-r</b> option (see <i>OPTIONS</i>). If <b>RELEASE</b> is not set, the release of the kernel running on the host will be used.  </dd> 
+<dt><b>BUILD</b></dt> 
+<dd>Specifies options to be passed to the <i>make</i> process used by <i>systemtap</i> to build kernel modules. This an array variable with each element corresponding to a <b>-B</b> option (see <i>OPTIONS</i>). Using the form <b>BUILD=STRING</b> clears the array and sets the first element to <b>STRING</b>. Using the form <b>BUILD+=STRING</b> adds <b>STRING</b> as an additional element to the array.  </dd> 
+<dt><b>INCLUDE</b></dt> 
+<dd>Specifies a list of directories to be searched by the server for tapsets. This is an array variable with each element corresponding to a <b>-I</b> option (see <i>OPTIONS</i>). Using the form <b>INCLUDE=PATH</b> clears the array and sets the first element to <b>PATH</b>. Using the form <b>INCLUDE+=PATH</b> adds <b>PATH</b> as an additional element to the array.  </dd> 
+<dt><b>RUNTIME</b></dt> 
+<dd>Specifies the directory which contains the systemtap runtime code to be used by this server and corresponds to the <b>-R</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>USER</b></dt> 
+<dd>Specifies the user name to be used to run this server and corresponds to the <b>-u</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>NICKNAME</b></dt> 
+<dd>Specifies the nickname to be used to refer to this server and corresponds to the <b>-n</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>LOG</b></dt> 
+<dd>Specifies the location of the log file to be used by this server and corresponds to the <b>--log</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>PORT</b></dt> 
+<dd>Specifies the network port to be used by this server and corresponds to the <b>--port</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>SSL</b></dt> 
+<dd>Specifies the location of the NSS certificate database to be used by this server and corresponds to the <b>--ssl</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>MAXTHREADS</b></dt> 
+<dd>Specifies the maximum number of worker threads to handle concurrent requests to be used by this server and corresponds to the <b>--max-threads</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>MAXREQSIZE</b></dt> 
+<dd>Specifies the maximum size of an uncompressed client request, to be used by this server and correspnds to the <b>--max-request-size</b> option (see <i>OPTIONS</i>).  </dd> 
+<dt><b>MAXCOMPRESSEDREQ</b></dt> 
+<dd>Specifies the maximum size of an compressed client request, to be used by this server and correspnds to the <b>--max-compressed-request</b> option (see <i>OPTIONS</i>).  </dd>
 </dl>
-<p> Here is an example of a server configuration file: </p>
-<dl>
-<dd>
-<pre>ARCH=
+<p>Here is an example of a server configuration file:</p>
+ <pre>ARCH=
 USER=
 RELEASE=
-NICKNAME=native</pre>
-</dd></dl>
-<p> By keeping the ARCH, USER, and RELEASE fields blank, they will default to the current arch and release and use the default user. </p>
-<p> A more specific example: </p>
-<dl>
-<dd>
-<pre>ARCH=i386
+NICKNAME=native</pre><p>By keeping the ARCH, USER, and RELEASE fields blank, they will default to the current arch and release and use the default user.</p>
+<p>A more specific example:</p>
+ <pre>ARCH=i386
 RELEASE=2.6.18-128.el5
 PORT=5001
 LOG=/path/to/log/file</pre>
-</dd></dl>
-<p> And here is a more complicated example: </p>
-<dl>
-<dd>
-<pre>USER=serveruser
+<p>And here is a more complicated example:</p>
+ <pre>USER=serveruser
 RELEASE=/kernels/2.6.18-92.1.18.el5/build
 INCLUDE=/mytapsets
 INCLUDE+=/yourtapsets
@@ -163,51 +142,64 @@ DEFINE+=DEBUG_TRANS
 RUNTIME=/myruntime
 NICKNAME=my-server
 SSL=/path/to/NSS/certificate/database</pre>
-</dd></dl>
-<h2>Server Authentication</h2>
-<p>The security of the SSL network connection between the client and server depends on the proper management of server certificates. </p>
-<p> The trustworthiness of a given systemtap compile server can not be determined automatically without a trusted certificate authority issuing systemtap compile server certificates. This is not practical in everyday use and so, clients must authenticate servers against their own database of trusted server certificates. In this context, establishing a given server as trusted by a given client means adding that server&#8217;s certificate to the client&#8217;s database of trusted servers. </p>
-<p> For the <i>stap-server</i> initscript, on the local host, this is handled automatically. When the <i>systemtap-server</i> package is installed, the server&#8217;s certificate for the default user (<i>stap-server</i>) is automatically generated and installed. This means that servers started by the <i>stap-server</i> initscript, with the default user, are automatically trusted by clients on the local host, both as an SSL peer and as a systemtap module signer. </p>
-<p> Furthermore, when stap is invoked by an unprivileged user (not root, not a member of the group stapdev, but a member of the group stapusr and possibly the group stapsys), the options <i>--use-server</i> and <i>--privilege</i> are automatically added to the specified options. This means that unprivileged users on the local host can use a server on the local host in unprivileged mode with no further setup or options required. Normal users (those in none of the SystemTap groups) can also use compile-servers through the <i>--use-server</i> and <i>--privilege</i> options. But they will of course be unable to load the module (the <i>-p4</i> option can be used to stop short of loading). </p>
-<p> In order to use a server running on another host, that server&#8217;s certificate must be installed on the client&#8217;s host. See the <i>--trust-servers</i> option in the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details and README.unprivileged in the systemtap sources for more details.</p>
-<h2>Examples</h2>
-<p>See the <i>stapex</i>(3stap) manual page for a collection of sample <i>systemtap</i> scripts. To start the configured servers, or the default server, if none are configured: <code> $ [ service ] stap-server start</code> To start a server for each kernel installed in /lib/modules: <code> $ [ service ] stap-server start -i</code> To obtain information about the running server(s): <code> $ [ service ] stap-server status</code> To start a server like another one, except targeting a different architecture, by referencing the first server&#8217;s nickname: <code> $ [ service ] stap-server start -n </code><i>NICKNAME</i><code> -a </code><i>ARCH</i> To start a server for a kernel release not installed (cross-compiling) <code> $ [ service ] stap-server start -a </code><i>ARCH</i><code> -r </code><i>/BUILDDIR</i> To stop one of the servers by referencing its process id (obtained by running <code>stap-server status</code>): <code> $ [ service ] stap-server stop -p </code><i>PID</i> To run a script using a compile server: <code> $ stap SCRIPT --use-server</code> To run a script as an unprivileged user using a compile server: <code> $ stap SCRIPT</code> To stop all running servers: <code> $ [ service ] stap-server stop</code> To restart servers after a global configuration change and/or when default servers have been added, changed, or removed: <code> $ [ service ] stap-server force-reload</code> </p>
-<h2>Safety And Security</h2>
-<p>Systemtap is an administrative tool. It exposes kernel internal data structures and potentially private user information. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for additional information on safety and security. </p>
-<p> As a network server, stap-server should be activated with care in order to limit the potential effects of bugs or mischevious users. Consider the following prophylactic measures.</p>
-<dl>
-<dt>1</dt>
-<dd>Run stap-server as an unprivileged user, never as root. </dd>
-<p> When invoked as a service (i.e. <code>service stap-server</code> &#8230;), each server is run, by default, as the user <i>stap-server</i>. When invoked directly (i.e. <code>stap-server</code> &#8230;), each server is run, by default, as the invoking user. In each case, another user may be selected by using the <i>-u</i> option on invocation, by specifying <i>STAP_USER=</i>username in the global configuration file or by specifying <i>USER=</i>username in an individual server configuration file. The invoking user must have authority to run processes as another user. See <i>CONFIGURATION</i>. </p>
-<p> The selected user must have write access to the server log file. The location of the server log file may be changed by setting <i>LOG_FILE=</i>path in the global configuration file. See <i>CONFIGURATION</i>. </p>
-<p> The selected user must have read/write access to the directory containing the server status files. The location of the server status files may be changed by setting <i>STAT_PATH=</i>path in the global configuration file. See <i>CONFIGURATION</i>. </p>
-<p> The selected user must have read/write access to the uprobes.ko build directory and its files. </p>
-<p> Neither form of stap-server will run if the selected user is root. </p>
-<dt>2</dt>
-<dd>Run stap-server requests with resource limits that impose maximum cpu time, file size, memory consumption, in order to bound the effects of processing excessively large or bogus inputs. </dd>
-<p> When the user running the server is <i>stap-server</i>, each server request is run with limits specified in <i>~stap-server/.systemtap/rc</i> otherwise, no limits are imposed. </p>
-<dt>3</dt>
-<dd>Run stap-server with a TMPDIR environment variable that points to a separate and/or quota-enforced directory, in order to prevent filling up of important filesystems. </dd>
-<p> The default TMPDIR is <i>/tmp/</i>. </p>
-<dt>4</dt>
-<dd>Activate network firewalls to limit stap client connections to relatively trustworthy networks. </dd>
-<p> For automatic selection of servers by clients, <i>avahi</i> must be installed on both the server and client hosts and <i>mDNS</i> messages must be allowed through the firewall. </p>
+ <h2>SERVER AUTHENTICATION</h2>
+<p>The security of the SSL network connection between the client and server depends on the proper management of server certificates.</p>
+
+<p>The trustworthiness of a given systemtap compile server can not be determined automatically without a trusted certificate authority issuing systemtap compile server certificates. This is not practical in everyday use and so, clients must authenticate servers against their own database of trusted server certificates. In this context, establishing a given server as trusted by a given client means adding that server's certificate to the client's database of trusted servers.</p>
+
+<p>For the <i>stap-server</i> initscript, on the local host, this is handled automatically. When the <i>systemtap-server</i> package is installed, the server's certificate for the default user (<i>stap-server</i>) is automatically generated and installed. This means that servers started by the <i>stap-server</i> initscript, with the default user, are automatically trusted by clients on the local host, both as an SSL peer and as a systemtap module signer.</p>
+<p>Furthermore, when stap is invoked by an unprivileged user (not root, not a member of the group stapdev, but a member of the group stapusr and possibly the group stapsys), the options <i>--use-server</i> and <i>--privilege</i> are automatically added to the specified options. This means that unprivileged users on the local host can use a server on the local host in unprivileged mode with no further setup or options required. Normal users (those in none of the SystemTap groups) can also use compile-servers through the <i>--use-server</i> and <i>--privilege</i> options. But they will of course be unable to load the module (the <i>-p4</i> option can be used to stop short of loading).</p>
+
+<p>In order to use a server running on another host, that server's certificate must be installed on the client's host. See the <i>--trust-servers</i> option in the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details and README.unprivileged in the systemtap sources for more details.</p>
+ <h2>EXAMPLES</h2>
+<p>See the <i>stapex</i>(3stap) manual page for a collection of sample <i>systemtap</i> scripts.</p>
+<p>To start the configured servers, or the default server, if none are configured:</p>
+<p><b> $ [ service ] stap-server start</b></p>
+<p>To start a server that handles all kernel versions installed in /lib/modules:</p>
+<p><b> $ [ service ] stap-server start -i</b></p>
+<p>To obtain information about the running server(s):</p>
+<p><b> $ [ service ] stap-server status</b></p>
+<p>To start a server like another one, except targeting a different architecture, by referencing the first server's nickname:</p>
+<p><b> $ [ service ] stap-server start -n <i>NICKNAME</i><b> -a </b><i>ARCH</i></b></p>
+<p>To start a server for a kernel release not installed (cross-compiling)</p>
+<p><b> $ [ service ] stap-server start -a <i>ARCH</i><b> -r </b><i>/BUILDDIR</i></b></p>
+<p>To stop one of the servers by referencing its process id (obtained by running <b>stap-server status</b>):</p>
+<p><b> $ [ service ] stap-server stop -p <i>PID</i></b></p>
+<p>To run a script using a compile server:</p>
+<p><b> $ stap SCRIPT --use-server</b></p>
+<p>To run a script as an unprivileged user using a compile server:</p>
+<p><b> $ stap SCRIPT</b></p>
+<p>To stop all running servers:</p>
+<p><b> $ [ service ] stap-server stop</b></p>
+<p>To restart servers after a global configuration change and/or when default servers have been added, changed, or removed:</p>
+<p><b> $ [ service ] stap-server force-reload</b></p>
+ <h2>SAFETY AND SECURITY</h2>
+<p>Systemtap is an administrative tool. It exposes kernel internal data structures and potentially private user information. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for additional information on safety and security.</p>
+
+<p>As a network server, stap-server should be activated with care in order to limit the potential effects of bugs or mischevious users. Consider the following prophylactic measures.</p>
+<dl> 
+<dt>1</dt> 
+<dd>Run stap-server as an unprivileged user, never as root. <p>When invoked as a service (i.e. <b>service stap-server</b> ...), each server is run, by default, as the user <i>stap-server</i>. When invoked directly (i.e. <b>stap-server</b> ...), each server is run, by default, as the invoking user. In each case, another user may be selected by using the <i>-u</i> option on invocation, by specifying <i>STAP_USER=</i>username in the global configuration file or by specifying <i>USER=</i>username in an individual server configuration file. The invoking user must have authority to run processes as another user. See <i>CONFIGURATION</i>.</p> <p>The selected user must have write access to the server log file. The location of the server log file may be changed by setting <i>LOG_FILE=</i>path in the global configuration file. See <i>CONFIGURATION</i>.</p> <p>The selected user must have read/write access to the directory containing the server status files. The location of the server status files may be changed by setting <i>STAT_PATH=</i>path in the global configuration file. See <i>CONFIGURATION</i>.</p> <p>The selected user must have read/write access to the uprobes.ko build directory and its files.</p> <p>Neither form of stap-server will run if the selected user is root.</p>  </dd> 
+<dt>2</dt> 
+<dd>Run stap-server requests with resource limits that impose maximum cpu time, file size, memory consumption, in order to bound the effects of processing excessively large or bogus inputs. <p>When the user running the server is <i>stap-server</i>, each server request is run with limits specified in <i>~stap-server/.systemtap/rc</i> otherwise, no limits are imposed.</p>  </dd> 
+<dt>3</dt> 
+<dd>Run stap-server with a TMPDIR environment variable that points to a separate and/or quota-enforced directory, in order to prevent filling up of important filesystems. <p>The default TMPDIR is <i>/tmp/</i>.</p>  </dd> 
+<dt>4</dt> 
+<dd>Activate network firewalls to limit stap client connections to relatively trustworthy networks. <p>For automatic selection of servers by clients, <i>avahi</i> must be installed on both the server and client hosts and <i>mDNS</i> messages must be allowed through the firewall.</p>  </dd>
 </dl>
-<p> The systemtap compile server and its related utilities use the Secure Socket Layer (SSL) as implemented by Network Security Services (NSS) for network security. NSS is also used for the generation and management of certificates. The related certificate databases must be protected in order to maintain the security of the system. Use of the utilities provided will help to ensure that the proper protection is maintained. The systemtap client will check for proper access permissions before making use of any certificate database.</p>
-<h2>Files</h2>
-<dl>
-<dt>Important files and their corresponding paths can be located in the</dt>
-<dd>stappaths (7) manual page. </dd>
-</dl>
-<h2>See Also</h2>
-<pre><i><a href="//www.systutorials.com/docs/linux/man/1-stap/">stap</a></i>(1),
-<i><a href="//www.systutorials.com/docs/linux/man/8-staprun/">staprun</a></i>(8),
+<p>The systemtap compile server and its related utilities use the Secure Socket Layer (SSL) as implemented by Network Security Services (NSS) for network security. NSS is also used for the generation and management of certificates. The related certificate databases must be protected in order to maintain the security of the system. Use of the utilities provided will help to ensure that the proper protection is maintained. The systemtap client will check for proper access permissions before making use of any certificate database.</p>
+ <h2>FILES</h2>
+<dl> 
+<dt>Important files and their corresponding paths can be located in the</dt> 
+<dd>stappaths (7) manual page.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<pre><i>stap</i>(1),
+<i>staprun</i>(8),
 <i>stapprobes</i>(3stap),
-<i><a href="//www.systutorials.com/docs/linux/man/7-stappaths/">stappaths</a></i>(7),
+<i>stappaths</i>(7),
 <i>stapex</i>(3stap),
 <i>avahi</i>,
-<i><a href="//www.systutorials.com/docs/linux/man/1-ulimit/">ulimit</a></i>(1),
-<i>NSS</i></pre>
-<h2>Bugs</h2>
-<p>Use the Bugzilla link of the project web page or our mailing list. <code><a rel="nofollow" href="http://sourceware.org/systemtap/">http://sourceware.org/systemtap/</a></code>, <code>&lt;systemtap [at] sourceware.org&gt;</code>. </p>
-</dl>
+<i>ulimit</i>(1),
+<i>NSS</i>
+</pre> <h2>BUGS</h2>
+<p>Use the Bugzilla link of the project web page or our mailing list. <b>http://sourceware.org/systemtap/</b>, <b>&lt;systemtap@sourceware.org&gt;</b>.</p>
