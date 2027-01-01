@@ -88640,3 +88640,139 @@
 {"id": 383832, "section": "3", "name": "lasd0", "url": "/docs/linux/man/3-lasd0/", "title": "lasd0(3)", "description": "lasd0 – lasd0: D&C step: top level solver"}
 {"id": 383833, "section": "3", "name": "lasd1", "url": "/docs/linux/man/3-lasd1/", "title": "lasd1(3)", "description": "lasd1 – lasd1: D&C step: merge subproblems"}
 {"id": 383834, "section": "3", "name": "lasd2", "url": "/docs/linux/man/3-lasd2/", "title": "lasd2(3)", "description": "lasd2 – lasd2: D&C step: deflation"}
+{"id": 383835, "section": "3", "name": "lasd3", "url": "/docs/linux/man/3-lasd3/", "title": "lasd3(3)", "description": "lasd3 – lasd3: D&C step: secular equation"}
+{"id": 383836, "section": "3", "name": "lasd4", "url": "/docs/linux/man/3-lasd4/", "title": "lasd4(3)", "description": "lasd4 – lasd4: D&C step: secular equation nonlinear solver"}
+{"id": 383837, "section": "3", "name": "lasd5", "url": "/docs/linux/man/3-lasd5/", "title": "lasd5(3)", "description": "lasd5 – lasd5: D&C step: secular equation, 2x2"}
+{"id": 383838, "section": "3", "name": "lasd6", "url": "/docs/linux/man/3-lasd6/", "title": "lasd6(3)", "description": "lasd6 – lasd6: D&C step: merge subproblems"}
+{"id": 383839, "section": "3", "name": "lasd7", "url": "/docs/linux/man/3-lasd7/", "title": "lasd7(3)", "description": "lasd7 – lasd7: D&C step: deflation"}
+{"id": 383840, "section": "3", "name": "lasd8", "url": "/docs/linux/man/3-lasd8/", "title": "lasd8(3)", "description": "lasd8 – lasd8: D&C step: secular equation"}
+{"id": 383841, "section": "3", "name": "lasd_comp2", "url": "/docs/linux/man/3-lasd_comp2/", "title": "lasd_comp2(3)", "description": "lasd_comp2 – --- singular values only or factored form ---"}
+{"id": 383842, "section": "3", "name": "lasd_comp_grp", "url": "/docs/linux/man/3-lasd_comp_grp/", "title": "lasd_comp_grp(3)", "description": "lasd_comp_grp – bidiag D&C routines"}
+{"id": 383843, "section": "3", "name": "lasda", "url": "/docs/linux/man/3-lasda/", "title": "lasda(3)", "description": "lasda – lasda: D&C step: top level solver"}
+{"id": 383844, "section": "3", "name": "lasdq", "url": "/docs/linux/man/3-lasdq/", "title": "lasdq(3)", "description": "lasdq – lasdq: D&C step: leaf using bdsqr"}
+{"id": 383845, "section": "3", "name": "lasdt", "url": "/docs/linux/man/3-lasdt/", "title": "lasdt(3)", "description": "lasdt – lasdt: D&C step: tree"}
+{"id": 383846, "section": "3", "name": "laset", "url": "/docs/linux/man/3-laset/", "title": "laset(3)", "description": "laset – laset: set matrix"}
+{"id": 383847, "section": "3", "name": "lasq1", "url": "/docs/linux/man/3-lasq1/", "title": "lasq1(3)", "description": "lasq1 – lasq1: dqds step"}
+{"id": 383848, "section": "3", "name": "lasq2", "url": "/docs/linux/man/3-lasq2/", "title": "lasq2(3)", "description": "lasq2 – lasq2: dqds step"}
+{"id": 383849, "section": "3", "name": "lasq3", "url": "/docs/linux/man/3-lasq3/", "title": "lasq3(3)", "description": "lasq3 – lasq3: dqds step"}
+{"id": 383850, "section": "3", "name": "lasq4", "url": "/docs/linux/man/3-lasq4/", "title": "lasq4(3)", "description": "lasq4 – lasq4: dqds step"}
+{"id": 383851, "section": "3", "name": "lasq5", "url": "/docs/linux/man/3-lasq5/", "title": "lasq5(3)", "description": "lasq5 – lasq5: dqds step"}
+{"id": 383852, "section": "3", "name": "lasq6", "url": "/docs/linux/man/3-lasq6/", "title": "lasq6(3)", "description": "lasq6 – lasq6: dqds step"}
+{"id": 383853, "section": "3", "name": "lasq_comp_grp", "url": "/docs/linux/man/3-lasq_comp_grp/", "title": "lasq_comp_grp(3)", "description": "lasq_comp_grp – bidiag QR iteration routines"}
+{"id": 383854, "section": "3", "name": "lasr", "url": "/docs/linux/man/3-lasr/", "title": "lasr(3)", "description": "lasr – lasr: apply series of plane rotations"}
+{"id": 383855, "section": "3", "name": "lasrt", "url": "/docs/linux/man/3-lasrt/", "title": "lasrt(3)", "description": "lasrt – lasrt: sort vector"}
+{"id": 383856, "section": "3", "name": "lassq", "url": "/docs/linux/man/3-lassq/", "title": "lassq(3)", "description": "lassq – lassq: sum-of-squares, avoiding over/underflow"}
+{"id": 383857, "section": "3", "name": "lasv2", "url": "/docs/linux/man/3-lasv2/", "title": "lasv2(3)", "description": "lasv2 – lasv2: 2x2 triangular SVD"}
+{"id": 383858, "section": "3", "name": "laswlq", "url": "/docs/linux/man/3-laswlq/", "title": "laswlq(3)", "description": "laswlq – laswlq: short-wide LQ factor"}
+{"id": 383859, "section": "3", "name": "laswp", "url": "/docs/linux/man/3-laswp/", "title": "laswp(3)", "description": "laswp – laswp: swap permutation"}
+{"id": 383860, "section": "3", "name": "lasy2", "url": "/docs/linux/man/3-lasy2/", "title": "lasy2(3)", "description": "lasy2 – lasy2: Sylvester equation"}
+{"id": 383861, "section": "3", "name": "latbs", "url": "/docs/linux/man/3-latbs/", "title": "latbs(3)", "description": "latbs – latbs: triangular solve with scaling"}
+{"id": 383862, "section": "3", "name": "latdf", "url": "/docs/linux/man/3-latdf/", "title": "latdf(3)", "description": "latdf – latdf: Dif-estimate with complete pivoting LU, step in tgsen"}
+{"id": 383863, "section": "3", "name": "latps", "url": "/docs/linux/man/3-latps/", "title": "latps(3)", "description": "latps – latps: triangular solve with robust scaling"}
+{"id": 383864, "section": "3", "name": "latrd", "url": "/docs/linux/man/3-latrd/", "title": "latrd(3)", "description": "latrd – latrd: step in hetrd"}
+{"id": 383865, "section": "3", "name": "latrs", "url": "/docs/linux/man/3-latrs/", "title": "latrs(3)", "description": "latrs – latrs: triangular solve with robust scaling"}
+{"id": 383866, "section": "3", "name": "latrs3", "url": "/docs/linux/man/3-latrs3/", "title": "latrs3(3)", "description": "latrs3 – latrs3: triangular solve with robust scaling, level 3"}
+{"id": 383867, "section": "3", "name": "latrz", "url": "/docs/linux/man/3-latrz/", "title": "latrz(3)", "description": "latrz – latrz: RZ factor step"}
+{"id": 383868, "section": "3", "name": "latsqr", "url": "/docs/linux/man/3-latsqr/", "title": "latsqr(3)", "description": "latsqr – latsqr: tall-skinny QR factor"}
+{"id": 383869, "section": "3", "name": "launhr_col_getrfnp", "url": "/docs/linux/man/3-launhr_col_getrfnp/", "title": "launhr_col_getrfnp(3)", "description": "launhr_col_getrfnp – la{un,or}hr_col_getrfnp: LU factor without pivoting"}
+{"id": 383870, "section": "3", "name": "launhr_col_getrfnp2", "url": "/docs/linux/man/3-launhr_col_getrfnp2/", "title": "launhr_col_getrfnp2(3)", "description": "launhr_col_getrfnp2 – la{un,or}hr_col_getrfnp2: LU factor without pivoting, level 2"}
+{"id": 383871, "section": "3", "name": "lauu2", "url": "/docs/linux/man/3-lauu2/", "title": "lauu2(3)", "description": "lauu2 – lauu2: triangular multiply: U^H U, level 2"}
+{"id": 383872, "section": "3", "name": "lauum", "url": "/docs/linux/man/3-lauum/", "title": "lauum(3)", "description": "lauum – lauum: triangular multiply: U^H U"}
+{"id": 383873, "section": "3", "name": "lazyset", "url": "/docs/linux/man/3-lazyset/", "title": "lazyset(3)", "description": "lazyset – Lazy evaluation"}
+{"id": 383874, "section": "3", "name": "ldapx", "url": "/docs/linux/man/3-ldapx/", "title": "ldapx(3)", "description": "ldapx – LDAP extended object interface"}
+{"id": 383875, "section": "3", "name": "ldc", "url": "/docs/linux/man/3-ldc/", "title": "ldc(3)", "description": "FBB::LDC – Converts (large) digital values to characters"}
+{"id": 383876, "section": "3", "name": "ldtostre", "url": "/docs/linux/man/3-ldtostre/", "title": "ldtostre(3)", "description": "avr_stdlib – <stdlib.h>: General utilities"}
+{"id": 383877, "section": "3", "name": "ldtostrf", "url": "/docs/linux/man/3-ldtostrf/", "title": "ldtostrf(3)", "description": "avr_stdlib – <stdlib.h>: General utilities"}
+{"id": 383878, "section": "3", "name": "lencharlist", "url": "/docs/linux/man/3-lencharlist/", "title": "lenCharList(3)", "description": "cdk_misc – Cdk miscellaneous routines"}
+{"id": 383879, "section": "3", "name": "lenchtypelist", "url": "/docs/linux/man/3-lenchtypelist/", "title": "lenChtypeList(3)", "description": "cdk_misc – Cdk miscellaneous routines"}
+{"id": 383880, "section": "3", "name": "lib-core-only", "url": "/docs/linux/man/3-lib-core-only/", "title": "lib::core::only(3)", "description": "lib::core::only – Remove all non-core paths from @INC to avoid site/vendor dirs"}
+{"id": 383881, "section": "3", "name": "libatomic-malloc", "url": "/docs/linux/man/3-libatomic-malloc/", "title": "libatomic-malloc(3)", "description": "libatomic-malloc – Library providing simple almost-lock-free malloc implementation"}
+{"id": 383882, "section": "3", "name": "libatomic-ops", "url": "/docs/linux/man/3-libatomic-ops/", "title": "libatomic-ops(3)", "description": "libatomic-ops – Library providing user level atomic operations"}
+{"id": 383883, "section": "3", "name": "libatomic-stack", "url": "/docs/linux/man/3-libatomic-stack/", "title": "libatomic-stack(3)", "description": "libatomic-stack – Library providing linked stack abstraction"}
+{"id": 383884, "section": "3", "name": "libguestfs", "url": "/docs/linux/man/3-libguestfs/", "title": "libguestfs(3)", "description": "guestfs – Library for accessing and modifying virtual machine images"}
+{"id": 383885, "section": "3", "name": "libinn_clientlib", "url": "/docs/linux/man/3-libinn_clientlib/", "title": "libinn_clientlib(3)", "description": "clientlib – NNTP clientlib part of InterNetNews library"}
+{"id": 383886, "section": "3", "name": "libinn_dbz", "url": "/docs/linux/man/3-libinn_dbz/", "title": "libinn_dbz(3)", "description": "dbz – Database routines for InterNetNews"}
+{"id": 383887, "section": "3", "name": "libinn_inndcomm", "url": "/docs/linux/man/3-libinn_inndcomm/", "title": "libinn_inndcomm(3)", "description": "inndcomm – Routines for managing innd control commands"}
+{"id": 383888, "section": "3", "name": "libinn_list", "url": "/docs/linux/man/3-libinn_list/", "title": "libinn_list(3)", "description": "list – list routines"}
+{"id": 383889, "section": "3", "name": "libinn_qio", "url": "/docs/linux/man/3-libinn_qio/", "title": "libinn_qio(3)", "description": "qio – Quick I/O routines for reading files"}
+{"id": 383890, "section": "3", "name": "libinn_tst", "url": "/docs/linux/man/3-libinn_tst/", "title": "libinn_tst(3)", "description": "tst – Ternary search trie functions"}
+{"id": 383891, "section": "3", "name": "libinn_uwildmat", "url": "/docs/linux/man/3-libinn_uwildmat/", "title": "libinn_uwildmat(3)", "description": "uwildmat, uwildmat_simple, uwildmat_poison – Perform wildmat matching"}
+{"id": 383892, "section": "3", "name": "libinnauth", "url": "/docs/linux/man/3-libinnauth/", "title": "libinnauth(3)", "description": "libinnauth – Routines for writing nnrpd resolvers and authenticators"}
+{"id": 383893, "section": "3", "name": "libinnstorage", "url": "/docs/linux/man/3-libinnstorage/", "title": "libinnstorage(3)", "description": "libinnstorage – Routines for managing INN storage"}
+{"id": 383894, "section": "3", "name": "libnetpbm_font", "url": "/docs/linux/man/3-libnetpbm_font/", "title": "libnetpbm_font(3)", "description": "libnetpbm_font \\- Libnetpbm PBM Font Function Manual"}
+{"id": 383895, "section": "3", "name": "libppl", "url": "/docs/linux/man/3-libppl/", "title": "libppl(3)", "description": "libppl – the C++ interface of the Parma Polyhedra Library"}
+{"id": 383896, "section": "3", "name": "libppl_c", "url": "/docs/linux/man/3-libppl_c/", "title": "libppl_c(3)", "description": "libppl_c – the C interface of the Parma Polyhedra Library"}
+{"id": 383897, "section": "3", "name": "libsox_ng", "url": "/docs/linux/man/3-libsox_ng/", "title": "libsox_ng(3)", "description": "libsox_ng, another audio file format and effect library"}
+{"id": 383898, "section": "3", "name": "libtiff", "url": "/docs/linux/man/3-libtiff/", "title": "libtiff(3)", "description": "libtiff – introduction to libtiff, a library for reading and writing TIFF files"}
+{"id": 383899, "section": "3", "name": "libtracecmd", "url": "/docs/linux/man/3-libtracecmd/", "title": "libtracecmd(3)", "description": "libtracecmd – trace-cmd library APIs"}
+{"id": 383900, "section": "3", "name": "limitsize", "url": "/docs/linux/man/3-limitsize/", "title": "limitsize(3)", "description": "tcl::transform::limitsize – limiting input"}
+{"id": 383901, "section": "3", "name": "linalg", "url": "/docs/linux/man/3-linalg/", "title": "linalg(3)", "description": "math::linearalgebra – Linear Algebra"}
+{"id": 383902, "section": "3", "name": "linearmap", "url": "/docs/linux/man/3-linearmap/", "title": "linearmap(3)", "description": "FBB::LinearMap – A mapping container using linear searching"}
+{"id": 383903, "section": "3", "name": "list_opt", "url": "/docs/linux/man/3-list_opt/", "title": "list_opt(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383904, "section": "3", "name": "lm", "url": "/docs/linux/man/3-lm/", "title": "lm(3)", "description": "FBB::lm – Manipulator setting left margins of OFoldStream objects"}
+{"id": 383905, "section": "3", "name": "lm_sidereal", "url": "/docs/linux/man/3-lm_sidereal/", "title": "lm_sidereal(3)", "description": "avr_time – <time.h>: Time"}
+{"id": 383906, "section": "3", "name": "lmbench", "url": "/docs/linux/man/3-lmbench/", "title": "lmbench(3)", "description": "lmbench – benchmarking toolbox"}
+{"id": 383907, "section": "3", "name": "load_lbm", "url": "/docs/linux/man/3-load_lbm/", "title": "load_lbm(3)", "description": "load_lbm – Loads an LBM bitmap from a file. Allegro game programming library."}
+{"id": 383908, "section": "3", "name": "loadcdkswindowinformation", "url": "/docs/linux/man/3-loadcdkswindowinformation/", "title": "loadCDKSwindowInformation(3)", "description": "cdk_swindow – Cdk scrolling window widget"}
+{"id": 383909, "section": "3", "name": "local-lib", "url": "/docs/linux/man/3-local-lib/", "title": "local::lib(3)", "description": "local::lib – create and use a local lib/ for perl modules with PERL5LIB"}
+{"id": 383910, "section": "3", "name": "local", "url": "/docs/linux/man/3-local/", "title": "local(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383911, "section": "3", "name": "localclientsocket", "url": "/docs/linux/man/3-localclientsocket/", "title": "localclientsocket(3)", "description": "FBB::LocalClientSocket – Client Socket connecting to a Server in the Unix Domain"}
+{"id": 383912, "section": "3", "name": "locallen", "url": "/docs/linux/man/3-locallen/", "title": "locallen(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383913, "section": "3", "name": "localserversocket", "url": "/docs/linux/man/3-localserversocket/", "title": "localserversocket(3)", "description": "FBB::LocalServerSocket – Unix Domain Server socket accepting connection requests"}
+{"id": 383914, "section": "3", "name": "localsocketbase", "url": "/docs/linux/man/3-localsocketbase/", "title": "localsocketbase(3)", "description": "FBB::LocalSocketBase – Base class for Unix Domain socket-constructing classes"}
+{"id": 383915, "section": "3", "name": "lock-h", "url": "/docs/linux/man/3-lock-h/", "title": "lock.h(3)", "description": "lock.h"}
+{"id": 383916, "section": "3", "name": "lock_bitmap", "url": "/docs/linux/man/3-lock_bitmap/", "title": "lock_bitmap(3)", "description": "lock_bitmap – Locks the memory used by a bitmap. Allegro game programming library."}
+{"id": 383917, "section": "3", "name": "lock_midi", "url": "/docs/linux/man/3-lock_midi/", "title": "lock_midi(3)", "description": "lock_midi – Locks all the memory used by a MIDI file. Allegro game programming library."}
+{"id": 383918, "section": "3", "name": "lock_sample", "url": "/docs/linux/man/3-lock_sample/", "title": "lock_sample(3)", "description": "lock_sample – Locks all the memory used by a sample. Allegro game programming library."}
+{"id": 383919, "section": "3", "name": "logbuf", "url": "/docs/linux/man/3-logbuf/", "title": "logbuf(3)", "description": "FBB::LogBuf – std::streambuf handling log messages"}
+{"id": 383920, "section": "3", "name": "logger", "url": "/docs/linux/man/3-logger/", "title": "logger(3)", "description": "logger – System to control logging of events."}
+{"id": 383921, "section": "3", "name": "loggerappender", "url": "/docs/linux/man/3-loggerappender/", "title": "loggerAppender(3)", "description": "logger::appender – Collection of predefined appenders for logger"}
+{"id": 383922, "section": "3", "name": "loggerutils", "url": "/docs/linux/man/3-loggerutils/", "title": "loggerUtils(3)", "description": "logger::utils – Utilities for logger"}
+{"id": 383923, "section": "3", "name": "loop_until_bit_is_clear", "url": "/docs/linux/man/3-loop_until_bit_is_clear/", "title": "loop_until_bit_is_clear(3)", "description": "avr_sfr – <avr/sfr_defs.h>: Special function registers"}
+{"id": 383924, "section": "3", "name": "loop_until_bit_is_set", "url": "/docs/linux/man/3-loop_until_bit_is_set/", "title": "loop_until_bit_is_set(3)", "description": "avr_sfr – <avr/sfr_defs.h>: Special function registers"}
+{"id": 383925, "section": "3", "name": "lowercdkobject", "url": "/docs/linux/man/3-lowercdkobject/", "title": "lowerCDKObject(3)", "description": "cdk_screen – Cdk screen and widget manipulation functions"}
+{"id": 383926, "section": "3", "name": "ltoa", "url": "/docs/linux/man/3-ltoa/", "title": "ltoa(3)", "description": "avr_stdlib – <stdlib.h>: General utilities"}
+{"id": 383927, "section": "3", "name": "lttng-health-check", "url": "/docs/linux/man/3-lttng-health-check/", "title": "lttng-health-check(3)", "description": "lttng_health_check – Monitor health of the session daemon"}
+{"id": 383928, "section": "3", "name": "lttng_ust_do_tracepoint", "url": "/docs/linux/man/3-lttng_ust_do_tracepoint/", "title": "lttng_ust_do_tracepoint(3)", "description": "lttng-ust – LTTng user space tracing"}
+{"id": 383929, "section": "3", "name": "lttng_ust_tracef", "url": "/docs/linux/man/3-lttng_ust_tracef/", "title": "lttng_ust_tracef(3)", "description": "lttng_ust_tracef, lttng_ust_vtracef – LTTng-UST printf(3)-like interface"}
+{"id": 383930, "section": "3", "name": "lttng_ust_tracelog", "url": "/docs/linux/man/3-lttng_ust_tracelog/", "title": "lttng_ust_tracelog(3)", "description": "lttng_ust_tracelog, lttng_ust_vtracelog – LTTng-UST printf(3)-like interface with a log level"}
+{"id": 383931, "section": "3", "name": "lttng_ust_tracepoint", "url": "/docs/linux/man/3-lttng_ust_tracepoint/", "title": "lttng_ust_tracepoint(3)", "description": "lttng-ust – LTTng user space tracing"}
+{"id": 383932, "section": "3", "name": "lttng_ust_tracepoint_enabled", "url": "/docs/linux/man/3-lttng_ust_tracepoint_enabled/", "title": "lttng_ust_tracepoint_enabled(3)", "description": "lttng-ust – LTTng user space tracing"}
+{"id": 383933, "section": "3", "name": "lttng_ust_vtracef", "url": "/docs/linux/man/3-lttng_ust_vtracef/", "title": "lttng_ust_vtracef(3)", "description": "lttng_ust_tracef, lttng_ust_vtracef – LTTng-UST printf(3)-like interface"}
+{"id": 383934, "section": "3", "name": "lttng_ust_vtracelog", "url": "/docs/linux/man/3-lttng_ust_vtracelog/", "title": "lttng_ust_vtracelog(3)", "description": "lttng_ust_tracelog, lttng_ust_vtracelog – LTTng-UST printf(3)-like interface with a log level"}
+{"id": 383935, "section": "3", "name": "luhn", "url": "/docs/linux/man/3-luhn/", "title": "luhn(3)", "description": "valtype::luhn – Validation for plain number with a LUHN checkdigit"}
+{"id": 383936, "section": "3", "name": "luhn5", "url": "/docs/linux/man/3-luhn5/", "title": "luhn5(3)", "description": "valtype::luhn5 – Validation for plain number with a LUHN5 checkdigit"}
+{"id": 383937, "section": "3", "name": "lzss_read", "url": "/docs/linux/man/3-lzss_read/", "title": "lzss_read(3)", "description": "lzss_read – Decompresses data using LZSS. Allegro game programming library."}
+{"id": 383938, "section": "3", "name": "machineparameters", "url": "/docs/linux/man/3-machineparameters/", "title": "machineparameters(3)", "description": "math::machineparameters – Compute double precision machine parameters."}
+{"id": 383939, "section": "3", "name": "macro-json_output_array_numeric_value", "url": "/docs/linux/man/3-macro-json_output_array_numeric_value/", "title": "macro::json_output_array_numeric_value(3)", "description": "macro::json_output_array_numeric_value – Output a numeric value for metric in an array."}
+{"id": 383940, "section": "3", "name": "macro-json_output_array_string_value", "url": "/docs/linux/man/3-macro-json_output_array_string_value/", "title": "macro::json_output_array_string_value(3)", "description": "macro::json_output_array_string_value – Output a string value for metric in an array."}
+{"id": 383941, "section": "3", "name": "macro-json_output_data_end", "url": "/docs/linux/man/3-macro-json_output_data_end/", "title": "macro::json_output_data_end(3)", "description": "macro::json_output_data_end – End the json output."}
+{"id": 383942, "section": "3", "name": "macro-json_output_data_start", "url": "/docs/linux/man/3-macro-json_output_data_start/", "title": "macro::json_output_data_start(3)", "description": "macro::json_output_data_start – Start the json output."}
+{"id": 383943, "section": "3", "name": "macro-json_output_numeric_value", "url": "/docs/linux/man/3-macro-json_output_numeric_value/", "title": "macro::json_output_numeric_value(3)", "description": "macro::json_output_numeric_value – Output a numeric value."}
+{"id": 383944, "section": "3", "name": "macro-json_output_string_value", "url": "/docs/linux/man/3-macro-json_output_string_value/", "title": "macro::json_output_string_value(3)", "description": "macro::json_output_string_value – Output a string value."}
+{"id": 383945, "section": "3", "name": "macrolimits", "url": "/docs/linux/man/3-macrolimits/", "title": "macroLimits(3)", "description": "Macros_and_Limits – Macros for math limits."}
+{"id": 383946, "section": "3", "name": "mad", "url": "/docs/linux/man/3-mad/", "title": "mad(3)", "description": "mad – Approximates a * b + c."}
+{"id": 383947, "section": "3", "name": "mad24", "url": "/docs/linux/man/3-mad24/", "title": "mad24(3)", "description": "mad24 – Fast integer function to multiply 24-bit integers and add a 32-bit value."}
+{"id": 383948, "section": "3", "name": "mad_hi", "url": "/docs/linux/man/3-mad_hi/", "title": "mad_hi(3)", "description": "mad_hi – Returns mul_hi(a, b) + c."}
+{"id": 383949, "section": "3", "name": "mad_sat", "url": "/docs/linux/man/3-mad_sat/", "title": "mad_sat(3)", "description": "mad_sat – Returns a*b+c and saturates the result."}
+{"id": 383950, "section": "3", "name": "mag", "url": "/docs/linux/man/3-mag/", "title": "mag(3)", "description": "maxmag,_minmag – Returns the argument with the greatest (or least) magnitude."}
+{"id": 383951, "section": "3", "name": "mail-mbox-messageparser-config", "url": "/docs/linux/man/3-mail-mbox-messageparser-config/", "title": "Mail::Mbox::MessageParser::Config(3)", "description": "Mail::Mbox::MessageParser::Config – An internal configuration class"}
+{"id": 383952, "section": "3", "name": "mail-spamassassin-pluginhandler", "url": "/docs/linux/man/3-mail-spamassassin-pluginhandler/", "title": "Mail::SpamAssassin::PluginHandler(3)", "description": "Mail::SpamAssassin::PluginHandler – SpamAssassin plugin handler"}
+{"id": 383953, "section": "3", "name": "mailheaders", "url": "/docs/linux/man/3-mailheaders/", "title": "mailheaders(3)", "description": "FBB::MailHeaders – Handles SMTP Mail Headers"}
+{"id": 383954, "section": "3", "name": "main", "url": "/docs/linux/man/3-main/", "title": "main(3)", "description": "g2c_compare.c – This is a utility to compare two GRIB2 files."}
+{"id": 383955, "section": "3", "name": "manipulators", "url": "/docs/linux/man/3-manipulators/", "title": "manipulators(3)", "description": "FBB::Manipulators – Manipulators defined in the FBB namespace"}
+{"id": 383956, "section": "3", "name": "map_geocode_nominatim", "url": "/docs/linux/man/3-map_geocode_nominatim/", "title": "map_geocode_nominatim(3)", "description": "map::geocode::nominatim – Resolving geographical names with a Nominatim service"}
+{"id": 383957, "section": "3", "name": "map_slippy", "url": "/docs/linux/man/3-map_slippy/", "title": "map_slippy(3)", "description": "map::slippy – Common code for slippy based map packages"}
+{"id": 383958, "section": "3", "name": "map_slippy_cache", "url": "/docs/linux/man/3-map_slippy_cache/", "title": "map_slippy_cache(3)", "description": "map::slippy::cache – Management of a tile cache in the local filesystem"}
+{"id": 383959, "section": "3", "name": "map_slippy_fetcher", "url": "/docs/linux/man/3-map_slippy_fetcher/", "title": "map_slippy_fetcher(3)", "description": "map::slippy::fetcher – Accessing a server providing tiles for slippy-based maps"}
+{"id": 383960, "section": "3", "name": "maplen", "url": "/docs/linux/man/3-maplen/", "title": "maplen(3)", "description": "grib2_int.h – Header file with internal function prototypes NCEPLIBS-g2c library."}
+{"id": 383961, "section": "3", "name": "mapproj", "url": "/docs/linux/man/3-mapproj/", "title": "mapproj(3)", "description": "mapproj – Map projection routines"}
+{"id": 383962, "section": "3", "name": "markdown", "url": "/docs/linux/man/3-markdown/", "title": "markdown(3)", "description": "markdown – process Markdown documents"}
+{"id": 383963, "section": "3", "name": "math-h", "url": "/docs/linux/man/3-math-h/", "title": "math.h(3)", "description": "math.h"}
+{"id": 383964, "section": "3", "name": "math_geometry", "url": "/docs/linux/man/3-math_geometry/", "title": "math_geometry(3)", "description": "math::geometry – Geometrical computations"}
+{"id": 383965, "section": "3", "name": "mathconstants", "url": "/docs/linux/man/3-mathconstants/", "title": "mathConstants(3)", "description": "Symbolic_Math_Constants – The following symbolic constants are available."}
+{"id": 383966, "section": "3", "name": "mathfunctions", "url": "/docs/linux/man/3-mathfunctions/", "title": "mathFunctions(3)", "description": "Math_Built-In_Functions – The table below describes the list of built-in math functions. These functions can take scalar or vector arguments. Click an item in the table for details about that function."}
+{"id": 383967, "section": "3", "name": "matrix_to_quat", "url": "/docs/linux/man/3-matrix_to_quat/", "title": "matrix_to_quat(3)", "description": "matrix_to_quat – Constructs a quaternion from a rotation matrix. Allegro game programming library."}
+{"id": 383968, "section": "3", "name": "mbuf", "url": "/docs/linux/man/3-mbuf/", "title": "mbuf(3)", "description": "FBB::Mbuf – std::streambuf handling messages"}
+{"id": 383969, "section": "3", "name": "md5crypt", "url": "/docs/linux/man/3-md5crypt/", "title": "md5crypt(3)", "description": "md5crypt – MD5-based password encryption"}
+{"id": 383970, "section": "3", "name": "md__2build_2libconfuse-amvggz_2libconfuse-3_84_2changelog", "url": "/docs/linux/man/3-md__2build_2libconfuse-amvggz_2libconfuse-3_84_2changelog/", "title": "md__2build_2libconfuse-aMVggZ_2libconfuse-3_84_2ChangeLog(3)", "description": "md__2build_2libconfuse-aMVggZ_2libconfuse-3_84_2ChangeLog – Change Log"}
