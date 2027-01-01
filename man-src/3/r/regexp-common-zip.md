@@ -1,0 +1,280 @@
+---
+title: "Regexp::Common::zip(3)"
+name: "regexp-common-zip"
+section: "3"
+letter: "r"
+url: "/docs/linux/man/3-regexp-common-zip/"
+description: "Regexp::Common::zip – provide regexes for postal codes."
+---
+
+<p>Regexp::Common::zip -- provide regexes for postal codes.</p> <h2>SYNOPSIS</h2>
+<pre><code>    use Regexp::Common qw /zip/;
+    while (&lt;&gt;) {
+        /^$RE{zip}{Netherlands}$/   and  print "Dutch postal code\n";
+    }</code></pre><h2>DESCRIPTION</h2>
+<p>Please consult the manual of Regexp::Common for a general description of the works of this interface.</p>
+<p>Do not use this module directly, but load it via <i>Regexp::Common</i>.</p>
+<p>This module offers patterns for zip or postal codes of many different countries. They all have the form &quot;$RE{zip}{Country}[{options}]&quot;.</p>
+<p>The following common options are used:</p> <h3>&quot;{-prefix=[yes|no|allow]}&quot; and &quot;{-country=PAT}&quot;.</h3>
+<p>Postal codes can be prefixed with a country abbreviation. That is, a Dutch postal code of <b>1234 AB</b> can also be written as <b>NL-1234 AB</b>. By default, all the patterns will allow the prefixes. But this can be changed with the &quot;-prefix&quot; option. With &quot;-prefix=yes&quot;, the returned pattern requires a country prefix, while &quot;-prefix=no&quot; disallows a prefix. Any argument that doesn't start with a &quot;y&quot; or a &quot;n&quot; allows a country prefix, but doesn't require them.</p>
+<p>The prefixes used are, unfortunately, not always the same. Officially, ISO country codes need to be used, but the usage of <i>CEPT</i> codes (the same ones as used on cars) is common too. By default, each postal code will recognize a country prefix that's either the ISO standard or the CEPT code. That is, German postal codes may prefixed with either &quot;DE&quot; or &quot;D&quot;. The recognized prefix can be changed with the &quot;-country&quot; option, which takes a (sub)pattern as argument. The arguments &quot;iso&quot; and &quot;cept&quot; are special, and indicate the language prefix should be the ISO country code, or the CEPT code.</p>
+<p>Examples: <br/> /$RE{zip}{Netherlands}/; <br/> # Matches '1234 AB' and 'NL-1234 AB'. <br/> /$RE{zip}{Netherlands}{-prefix =&gt; 'no'}/; <br/> # Matches '1234 AB' but not 'NL-1234 AB'. <br/> /$RE{zip}{Netherlands}{-prefix =&gt; 'yes'}/; <br/> # Matches 'NL-1234 AB' but not '1234 AB'.</p>
+
+<pre> /$RE{zip}{Germany}/;
+           # Matches 'DE-12345' and 'D-12345'.
+ /$RE{zip}{Germany}{-country =&gt; 'iso'}/; 
+           # Matches 'DE-12345' but not 'D-12345'.
+ /$RE{zip}{Germany}{-country =&gt; 'cept'}/;
+           # Matches 'D-12345' but not 'DE-12345'.
+ /$RE{zip}{Germany}{-country =&gt; 'GER'}/;
+           # Matches 'GER-12345'.
+</pre> <h3>&quot;{-sep=PAT}&quot;</h3>
+<p>Some countries have postal codes that consist of two parts. Typically there is an official way of separating those parts; but in practise people tend to use different separators. For instance, if the official way to separate parts is to use a space, it happens that the space is left off. The &quot;-sep&quot; option can be given a pattern as argument which indicates what to use as a separator between the parts.</p>
+<p>Examples: <br/> /$RE{zip}{Netherlands}/; <br/> # Matches '1234 AB' but not '1234AB'. <br/> /$RE{zip}{Netherlands}{-sep =&gt; '\s*'}/; <br/> # Matches '1234 AB' and '1234AB'.</p> <h3>&quot;$RE{zip}{Australia}{-lax}&quot;</h3>
+<p>Returns a pattern that recognizes Australian postal codes. Australian postal codes consist of four digits; the first two digits, which range from '10' to '97', indicate the state, although there are exceptions. Territories use '02' or '08' as starting digits. '0909' is the only postal code starting with '09' - this is the postal code for the Northern Territory University). The (optional) country prefixes are <i>AU</i> (ISO country code) and <i>AUS</i> (CEPT code).</p>
+<p>It the past, it was claimed that for postal codes starting with a 0, the leading 0 may be omitted, and up to (and including) version 2016060201, the leading 0 was optional. But there doesn't seem be solid evidence the leading 0 is optional. So, we now require there always to be four digit -- unless the &quot;{-lax}&quot; option is given, then a possibly leading 0 is optional.</p>
+<p>Regexp::Common 2.107 and before used &quot;$RE{zip}{Australian}&quot;. This is still supported.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl>
+<p>As of version 2016060201, no $4 or $5 will be set.</p> <h3>&quot;$RE {zip} {Austria}&quot;</h3>
+<p>Returns a pattern which recognizes Austrian postal codes. Austrian postal codes consists of 4 digits, but not all possibilities are used. This pattern matches the postal codes in use. The (optional) country prefixes are <i>AT</i> (ISO country code) and <i>AUT</i> (CEPT code).</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country code prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Belgium}&quot;</h3>
+<p>Returns a pattern than recognizes Belgian postal codes. Belgian postal codes consist of 4 digits, of which the first indicates the province. The (optional) country prefixes are <i>BE</i> (ISO country code) and <i>B</i> (CEPT code).</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Denmark}&quot;</h3>
+<p>Returns a pattern that recognizes Danish postal codes. Danish postal codes consist of four numbers; the first digit indicates the distribution region, the second the distribution district. The (optional) country prefix is <i>DK</i>, which is both the ISO country code and the CEPT code.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl>
+<p>Danish postal codes will not start with 39. Postal codes of the form 39XX are reserved from Greenland; the pattern for Danish postal codes will not recognize them.</p> <h3>&quot;$RE{zip}{France}&quot;</h3>
+<p>Returns a pattern that recognizes French postal codes. French postal codes consist of five numbers; the first two numbers, which range from '01' to '98', indicate the department. The (optional) country prefixes are <i>FR</i> (ISO country code) and <i>F</i> (CEPT code). Regexp::Common 2.107 and before used &quot;$RE{zip}{French}&quot;. This is still supported.</p>
+<p>Monaco uses postal codes which are part of the numbering system used by the French postal code system; their numbers start with 980. These numbers are &quot;not&quot; recognized by this pattern.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Germany}&quot;</h3>
+<p>Returns a pattern that recognizes German postal codes. German postal codes consist of five numbers; the first two numbers indicating a wider postal area, the last three digits a postal district. The (optional) country prefixes are <i>DE</i> (ISO country code) and <i>D</i> (CEPT code). Regexp::Common 2.107 and before used &quot;$RE{zip}{German}&quot;. This is still supported.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Greenland}&quot;</h3>
+<p>Returns a pattern that recognizes postal codes from Greenland. Greenland, uses the Danish postal codes system. Postal codes starting with 39 are reserved for Greenland, and all Greenlandic postal codes start with 39. Except the postal code for Santa. He uses 2412.</p>
+<p>The (optional) country prefix is <i>GL</i>, which is use both as the ISO country code and the CEPT code. Earlier versions used <i>DK</i> as the prefix.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Italy}&quot;</h3>
+<p>Returns a pattern recognizing Italian postal codes. Italian postal codes consist of 5 digits. The first digit indicates the region, the second the province. The third digit is odd for province capitals, and even for the province itself. The fourth digit indicates the route, and the fifth a place on the route (0 for small places, alphabetically for the rest).</p>
+<p>Codes starting with 4789 are postal codes for San Marino; they are not recognized by the pattern. Use &quot;$RE {zip} {'San Marino'}&quot; instead.</p>
+<p>The country prefix is either <i>IT</i> (the ISO country code), or <i>I</i> (the CEPT code).</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE {zip} {Liechtenstein}&quot;</h3>
+<p>Returns a pattern which recognizes postal codes used in Liechtenstein. Liechtenstein uses postal codes from the Swiss postal code system. This system uses four digits. Postal codes which start with 94, and use 8 or 9 as a third digit are postal codes for Liechtenstein.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl>
+<p>The ISO country prefix is <i>LI</i>, the CEPT country prefix is <i>LIE</i>.</p> <h3>&quot;$RE {zip {Monaco}&quot;</h3>
+<p>Returns a pattern for postal codes used in Monaco. Monaco uses a range from the system used in France. They are 5 digits, starting with <i>980</i>. The number <i>98000</i> is used for physical addresses. Numbers ending in 01 to 99 are used for special deliveries.</p>
+<p>The ISO country code is <i>MC</i>.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Netherlands}&quot;</h3>
+<p>Returns a pattern that recognizes Dutch postal codes. Dutch postal codes consist of 4 digits and 2 letters, separated by a space. The separator can be changed using the &quot;{-sep}&quot; option, as discussed above. The (optional) country prefix is <i>NL</i>, which is both the ISO country code and the CEPT code. Regexp::Common 2.107 and earlier used &quot;$RE{zip}{Dutch}&quot;. This is still supported.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd> 
+<dt>$4</dt> 
+<dd>The digits part of the postal code.</dd> 
+<dt>$5</dt> 
+<dd>The separator between the digits and the letters.</dd> 
+<dt>$6</dt> 
+<dd>The letters part of the postal code.</dd>
+</dl> <h3>&quot;$RE{zip}{Norway}&quot;</h3>
+<p>Returns a pattern that recognizes Norwegian postal codes. Norwegian postal codes consist of four digits.</p>
+<p>The country prefix is either <i>NO</i> (the ISO country code), or <i>N</i> (the CEPT code).</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE {zip} {'San Marino'}&quot;</h3>
+<p>Postal codes of San Marino use a slice from the Italian postal codes. Any code starting 4789, followed by another digit belongs to San Marino.</p>
+<p>The country prefix for San Marino is <i>SM</i>.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl> <h3>&quot;$RE{zip}{Spain}&quot;</h3>
+<p>Returns a pattern that recognizes Spanish postal codes. Spanish postal codes consist of 5 digits. The first 2 indicate one of Spain's fifties provinces (in alphabetical order), starting with 00. The third digit indicates a main city or the main delivery rounds. The last two digits are the delivery area, secondary delivery route or a link to rural areas.</p>
+<p>The country prefix is either <i>ES</i> (the ISO country code), or <i>E</i> (the CEPT code).</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd> 
+<dt>$4</dt> 
+<dd>The two digits indicating the province.</dd> 
+<dt>$5</dt> 
+<dd>The digit indicating the main city or main delivery route.</dd> 
+<dt>$6</dt> 
+<dd>The digits indicating the delivery area, secondary delivery route or a link to rural areas.</dd>
+</dl> <h3>&quot;$RE {zip} {Switzerland}&quot;</h3>
+<p>Returns a pattern that recognizes Swiss postal codes. Swiss postal codes consist of 4 digits, but not all combinations are used. Postal codes starting with 948 and 949 are for location in Liechtenstein, and will not be recognized by the pattern for Swiss postal codes. Use &quot;$RE {zip} {Liechtenstein}&quot; for those.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl>
+<p>The country prefix is <i>CH</i>, for both the ISO and CEPT prefixes.</p> <h3>&quot;$RE{zip}{US}{-extended =&gt; [yes|no|allow]}&quot;</h3>
+<p>Returns a pattern that recognizes US zip codes. US zip codes consist of 5 digits, with an optional 4 digit extension. By default, extensions are allowed, but not required. This can be influenced by the &quot;-extended&quot; option. If its argument starts with a &quot;y&quot;, extensions are required; if the argument starts with a &quot;n&quot;, extensions will not be recognized. If an extension is used, a dash is used to separate the main part from the extension, but this can be changed with the &quot;-sep&quot; option.</p>
+<p>The country prefix is either <i>US</i> (the ISO country code), or <i>USA</i> (the CEPT code).</p>
+<p>If &quot;{-keep}&quot; is being used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd> 
+<dt>$4</dt> 
+<dd>The first 5 digits of the postal code.</dd> 
+<dt>$5</dt> 
+<dd>The first three digits of the postal code, indicating a sectional center or a large city. New in Regexp::Common 2.119.</dd> 
+<dt>$6</dt> 
+<dd>The last 2 digits of the 5 digit part of the postal code, indicating a post office facility or delivery area. New in Regexp::Common 2.119.</dd> 
+<dt>$7</dt> 
+<dd>The separator between the 5 digit part and the 4 digit part. Up to Regexp::Common 2.118, this used to be $5.</dd> 
+<dt>$8</dt> 
+<dd>The 4 digit part of the postal code (if any). Up to Regexp::Common 2.118, this used to be $6.</dd> 
+<dt>$9</dt> 
+<dd>The first two digits of the 4 digit part of the postal code, indicating a sector, or several blocks. New in Regexp::Common 2.119.</dd> 
+<dt>$10</dt> 
+<dd>The last two digits of the 4 digit part of the postal code, indicating a segment or one side of a street. New in Regexp::Common 2.119.</dd>
+</dl>
+<p><i>Questions</i></p>
+<ul> <li>Can the 5 digit part of the zip code (in theory) start with 000?</li> <li>Can the 5 digit part of the zip code (in theory) end with 00?</li> <li>Can the 4 digit part of the zip code (in theory) start with 00?</li> <li>Can the 4 digit part of the zip code (in theory) end with 00?</li>
+</ul> <h3>&quot;$RE {zip} {'Vatican City'}&quot;</h3>
+<p>Vatican City uses a single postal code; taken from the Italian system of postal codes, and sharing the single code with a part of Rome.</p>
+<p>If &quot;{-keep}&quot; is used, the following variables will be set:</p>
+<dl> 
+<dt>$1</dt> 
+<dd>The entire postal code.</dd> 
+<dt>$2</dt> 
+<dd>The country code prefix.</dd> 
+<dt>$3</dt> 
+<dd>The postal code without the country prefix.</dd>
+</dl>
+<p>The country prefix for Vatican City is &quot;VA&quot;.</p> <h2>SEE ALSO</h2>
+<p>Regexp::Common for a general description of how to use this interface.</p>
+<dl> 
+<dt>&lt;http://www.columbia.edu/kermit/postal.html&gt;</dt> 
+<dd>Frank's compulsive guide to postal addresses.</dd> 
+<dt>&lt;http://www.upu.int/post_code/en/addressing_formats_guide.shtml&gt;</dt> 
+<dd>Postal addressing systems.</dd> 
+<dt>&lt;http://www.uni-koeln.de/~arcd2/33e.htm&gt;</dt> 
+<dd>Postal code information.</dd> 
+<dt>&lt;http://www.grcdi.nl/linkspc.htm&gt;</dt> 
+<dd>Links to Postcode Pages.</dd> 
+<dt>&lt;https://postcode.auspost.com.au/free_display.html?id=1&gt;</dt> 
+<dd>All Australian postal codes in use.</dd> 
+<dt>&lt;http://hdusps.esecurecare.net/cgi-bin/hdusps.cfg/php/enduser/std_adp.php?p_faqid=1014&gt;</dt> 
+<dd>Information about US postal codes.</dd> 
+<dt>&lt;http://en.wikipedia.org/wiki/Postal_code&gt;</dt> 
+ 
+<dt>&lt;http://download.geonames.org/export/zip/&gt;</dt> 
+<dd>Lots of zip files with active postal codes.</dd> 
+<dt>&lt;http://postal-codes.findthedata.com/&gt;</dt> 
+<dd>Find postal codes.</dd>
+</dl> <h2>AUTHORS</h2>
+<p>Damian Conway (<i>damian@conway.org</i>) and Abigail (<i>regexp-common@abigail.freedom.nl</i>).</p> <h2>MAINTENANCE</h2>
+<p>This package is maintained by Abigail (<i>regexp-common@abigail.freedom.nl</i>).</p> <h2>BUGS AND IRRITATIONS</h2>
+<p>Zip codes for most countries are missing. Send them in to <i>regexp-common@abigail.freedom.nl</i>.</p> <h2>LICENSE and COPYRIGHT</h2>
+<p>This software is Copyright (c) 2001 - 2024, Damian Conway and Abigail.</p>
+<p>This module is free software, and maybe used under any of the following licenses:</p>
+
+<pre> 1) The Perl Artistic License.     See the file COPYRIGHT.AL.
+ 2) The Perl Artistic License 2.0. See the file COPYRIGHT.AL2.
+ 3) The BSD License.               See the file COPYRIGHT.BSD.
+ 4) The MIT License.               See the file COPYRIGHT.MIT.
+</pre>
