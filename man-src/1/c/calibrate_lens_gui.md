@@ -8,15 +8,10 @@ url: "/docs/linux/man/1-calibrate_lens_gui/"
 description: "calibrate_lens_gui – Lens distortion calibration by straight line feature identification"
 ---
 
-<p> calibrate_lens_gui &#8211; Lens distortion calibration by straight line feature identification </p>
-<h2>SYNOPSIS</h2>
-<p> <code>calibrate_lens_gui</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>calibrate_lens_gui</code> is a GUI tool for lens calibration. </p>
-<p> This man page is a stub, complete documentation of the GUI can be found in the online manual available in the <i><a href="/docs/linux/man/1-hugin/">Hugin</a></i>(1) Help menu.</p>
-<h2>OPTIONS</h2>
-<p> <code>calibrate_lens_gui</code> has no command-line options or parameters.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-hugin/">hugin</a></i>(1)</p>
-<h2>AUTHORS</h2>
-<p> Tim Nugent, Thomas Modes </p>
+<p>calibrate_lens_gui – Lens distortion calibration by straight line feature identification</p> <h2>SYNOPSIS</h2>
+<pre><code>calibrate_lens_gui</code></pre><h2>DESCRIPTION</h2>
+<p><b>calibrate_lens_gui</b> is a GUI tool for lens calibration.</p>
+<p>This man page is a stub, complete documentation of the GUI can be found in the online manual available in the <b><a href="/docs/linux/man/1-hugin/">Hugin</a></b>(1) Help menu.</p> <h2>OPTIONS</h2>
+<p><b>calibrate_lens_gui</b> has no command-line options or parameters.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-hugin/">hugin</a></b>(1)</p> <h2>AUTHORS</h2>
+<p>Tim Nugent, Thomas Modes</p>
