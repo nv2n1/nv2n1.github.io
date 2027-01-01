@@ -1,0 +1,102 @@
+---
+title: "pmval(1)"
+name: "pmval"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pmval/"
+description: "pmval, pmevent – arbitrary performance metrics value dumper"
+---
+
+<p><b>pmval</b>, <b>pmevent</b> - arbitrary performance metrics value dumper</p> <h2>SYNOPSIS</h2>
+<p>pmval [-dgLrvVXz?] [-a archive] [-A align] [--container=name] [-D debug] [--derived=file] [-f N] [-h host] [-i instances] [-K spec] [-n pmnsfile] [-O offset] [-p port] [-s samples] [-S starttime] [-t interval] [-T endtime] [-U archive] [-w width] [-x pattern] [-Z timezone] metricname</p><p>pmevent ...</p><h2>DESCRIPTION</h2>
+<p><b>pmval</b> prints current or archived values for the nominated performance metric. The metric of interest is named in the <i>metricname</i> argument, subject to instance qualification with the <b>-i</b> flag as described below.</p>
+<p>Unless directed to another host by the <b>-h</b> option, or to a set of archives by the <b>-a</b> or <b>-U</b> options, <b>pmval</b> will contact the Performance Metrics Collector Daemon (PMCD) on the local host to obtain the required information.</p>
+<p>The <i>metricname</i> argument may also be given in the metric specification syntax, as described in <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), where the source, metric and instance may all be included in the <i>metricname</i>, e.g. thathost:kernel.all.load[&quot;1 minute&quot;]. When this format is used, none of the <b>-h</b> or <b>-a</b> or <b>-U</b> options may be specified.</p>
+<p>When using the metric specification syntax, the ``hostname'' <b>@</b> is treated specially and causes <b>pmval</b> to use a local context to collect metrics from PMDAs on the local host without PMCD. Only some metrics are available in this mode.</p>
+<p>When processing a set of archives, <b>pmval</b> may relinquish its own timing control, and operate under the control of a a <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) process that uses a GUI dialog to provide timing control. In this case, either the <b>-g</b> option should be used to start <b>pmval</b> as the sole client of a new <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) instance, or <b>-p</b> should be used to attach <b>pmval</b> to an existing <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) instance via the IPC channel identified by the <i>port</i> argument.</p>
+<p>The <b>-S</b>, <b>-T</b>, <b>-O</b> and <b>-A</b> options may be used to define a time window to restrict the samples retrieved, set an initial origin within the time window, or specify a ``natural'' alignment of the sample times; refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of these options.</p>
+<p>The output from <b>pmval</b> is directed to standard output. The following symbols may occasionally appear, in place of a metric value, in <b>pmval</b> output: A question mark symbol (?) indicates that a value is no longer available for that metric instance. An exclamation mark (!) indicates that a 64-bit counter wrapped during the sample.</p>
+<p><b>pmevent</b> is an alias for <b>pmval</b>.</p> <h2>OPTIONS</h2>
+<p>The available command line options are:</p>
+<dl> 
+<dt><b>-a</b> <i>archive</i>, <b>--archive</b>=<i>archive</i></dt> 
+<dd>Performance metric values are retrieved from the set of Performance Co-Pilot (PCP) archive files identified by the <i>archive</i> argument, which is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives. See also <b>-U</b>.</dd> 
+<dt><b>-A</b> <i>align</i>, <b>--align</b>=<i>align</i></dt> 
+<dd>Force the initial sample to be aligned on the boundary of a natural time unit <i>align</i>. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>align</i>.</dd> 
+<dt><b>--container</b>=<i>container</i></dt> 
+<dd>Specify an individual <i>container</i> to be queried.</dd> 
+<dt><b>-d</b>, <b>--delay</b></dt> 
+<dd>When replaying from an archive, this option requests that the prevailing real-time delay be applied between samples (see <b>-t</b>) to effect a pause, rather than the default behaviour of replaying at full speed.</dd> 
+<dt><b>--derived</b>=<i>file</i></dt> 
+<dd>Load derived metric definitions from <i>file</i>.</dd> 
+<dt><b>-f</b> <i>precision</i>, <b>--precision</b>=<i>precision</i></dt> 
+<dd>Numbers are reported in ``fixed point'' notation, rather than the default scientific notation, using <i>precision</i> digits for precision. Each number will be up to the column width determined by the default heuristics, else the <b>-w</b> option if specified, and include <i>precision</i> digits after the decimal point. So, the options <b>-f 3 -w 8</b> would produce numbers of the form 9999.999. A value of zero for <i>precision</i> omits the decimal point and any fractional digits.</dd> 
+<dt><b>-g</b>, <b>--guimode</b></dt> 
+<dd>Start <b>pmval</b> as the sole client of a new <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) server process for replay of archived performance data using the <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) graphical user interface.</dd> 
+<dt><b>-h</b> <i>host</i>, <b>--host</b>=<i>host</i></dt> 
+<dd>Fetch performance metrics from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) on <i>host</i>, rather than from the default localhost.</dd> 
+<dt><b>-i</b> <i>instances</i>, <b>--instances</b>=<i>instances</i></dt> 
+<dd>Specify a list of one or more names of <i>instances</i> for the nominated performance metric - just these <i>instances</i> will be retrieved and reported (the default is to report all instances). The list must be a single argument, with elements of the list separated by commas and/or white space.</dd>
+</dl> <p>The instance name may be quoted with single (') or double (&quot;) quotes for those cases where the instance name contains white space or commas.</p>
+<p>Multiple <b>-i</b> options are allowed as an alternative way of specifying more than one instance of interest.</p>
+<p>As an example, the following are all equivalent: <br/>
+</p>
+
+<pre>$ pmval -i &quot;'1 minute','5 minute'&quot; kernel.all.load
+$ pmval -i '&quot;1 minute&quot;,&quot;5 minute&quot;' kernel.all.load
+$ pmval -i &quot;'1 minute' '5 minute'&quot; kernel.all.load
+$ pmval -i &quot;'1 minute'&quot; -i &quot;'5 minute'&quot; kernel.all.load
+$ pmval 'localhost:kernel.all.load[&quot;1 minute&quot;,&quot;5 minute&quot;]'</pre>
+ <dl> 
+<dt><b>-K</b> <i>spec</i>, <b>--spec-local</b>=<i>spec</i></dt> 
+<dd>When fetching metrics from a local context (see <b>-L</b>), the <b>-K</b> option may be used to control the DSO PMDAs that should be made accessible. The <i>spec</i> argument conforms to the syntax described in <b>pmSpecLocalPMDA</b>(3). More than one <b>-K</b> option may be used.</dd> 
+<dt><b>-L</b>, <b>--local-PMDA</b></dt> 
+<dd>Use a local context to collect metrics from DSO PMDAs on the local host without PMCD. See also <b>-K</b>.</dd> 
+<dt><b>-n</b> <i>pmnsfile</i>, <b>--namespace</b>=<i>pmnsfile</i></dt> 
+<dd>Load an alternative Performance Metrics Name Space (<b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5)) from the file <i>pmnsfile</i>.</dd> 
+<dt><b>-O</b> <i>origin</i>, <b>--origin</b>=<i>origin</i></dt> 
+<dd>When reporting archived metrics, start reporting at <i>origin</i> within the time window (see <b>-S</b> and <b>-T</b>). Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>origin</i>.</dd> 
+<dt><b>-p</b> <i>port</i>, <b>--guiport</b>=<i>port</i></dt> 
+<dd>Attach <b>pmval</b> to an existing <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) time control process instance via the IPC channel identified by the <i>port</i> argument. This option is normally only used by other tools, e.g. <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), when they launch <b>pmval</b> with synchronized time control.</dd> 
+<dt><b>-r</b>, <b>--raw</b></dt> 
+<dd>Print raw values for cumulative counter metrics. Normally cumulative counter metrics are converted to rates. For example, disk transfers are reported as number of disk transfers per second during the preceding sample interval, rather than the raw value of number of disk transfers since the machine was booted. If you specify this option, the raw metric values are printed.</dd> 
+<dt><b>-s</b> <i>samples</i>, <b>--samples</b>=<i>samples</i></dt> 
+<dd>The <i>samples</i> argument defines the number of samples to be retrieved and reported. If <i>samples</i> is 0 or <b>-s</b> is not specified, <b>pmval</b> will sample and report continuously (in real time mode) or until the end of the set of PCP archives (in archive mode).</dd> 
+<dt><b>-S</b> <i>starttime</i>, <b>--start</b>=<i>starttime</i></dt> 
+<dd>When reporting archived metrics, the report will be restricted to those records logged at or after <i>starttime</i>. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>starttime</i>.</dd> 
+<dt><b>-t</b> <i>interval</i>, <b>--interval</b>=<i>interval</i></dt> 
+<dd>Set the reporting <i>interval</i> to something other than the default 1 second. The <i>interval</i> argument follows the syntax described in <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), and in the simplest form may be an unsigned integer (the implied units in this case are seconds).</dd> 
+<dt><b>-T</b> <i>endtime</i>, <b>--finish</b>=<i>endtime</i></dt> 
+<dd>When reporting archived metrics, the report will be restricted to those records logged before or at <i>endtime</i>. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of the syntax for <i>endtime</i>.</dd> 
+<dt><b>-U</b> <i>archive</i>, <b>--nointerp</b>=<i>archive</i></dt> 
+<dd>Performance metric values are retrieved from the Performance Co-Pilot (PCP) <i>archive</i>. The argument is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives. However, unlike <b>-a</b> every recorded value in the archive for the selected metric and instances is reported (so no interpolation mode, and the sample interval (<b>-t</b> option) is ignored. See also <b>-a</b>.</dd>
+</dl> <p>At most one of the options <b>-a</b> and <b>-U</b> may be specified.</p> <dl> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Enable verbose mode.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version number and exit.</dd> 
+<dt><b>-w</b> <i>width</i>, <b>--width</b>=<i>width</i></dt> 
+<dd>Set the width of each column of output to be <i>width</i> columns. If not specified columns are wide enough to accommodate the largest value of the type being printed.</dd> 
+<dt><b>-x</b> <i>pattern</i>, <b>--filter</b>=<i>pattern</i></dt> 
+<dd>The given <i>pattern</i> is sent to the performance metric domain agent for the requested <i>metricname</i> before any values are requested. This serves two purposes. Firstly, it provides a mechanism for server-side event filtering that is customisable for individual event streams. In addition, some performance metrics domain agents also use the PMCD store mechanism to provide a basic security model (e.g. for sensitive log files, only a client host with <b><a href="/docs/linux/man/3-pmstore/">pmStore</a></b>(3) access would be able to access the event stream).</dd>
+</dl> <p>As <i>pattern</i> may be processed by <b><a href="/docs/linux/man/3-regcomp/">regcomp</a></b>(3) it should be a non-empty string. Use . (dot) for a “match all” <i>pattern</i>.</p> <dl> 
+<dt><b>-X</b>, <b>--timestamp</b></dt> 
+<dd>When replaying from an archive, this option requests that the timestamp be reported with additional date information and increased precision (microseconds with a single <b>-X</b>, nanoseconds with an additional <b>-X</b>), for example <b>Sat May 22 20:32:20.971633 2021</b> instead of the default format, for example <b>20:32:20.971</b>.</dd> 
+<dt><b>-z</b>, <b>--hostzone</b></dt> 
+<dd>Use the local timezone of the host that is the source of the performance metrics, as identified by either the <b>-h</b> or the <b>-a</b> or the <b>-U</b> options. The default is to use the timezone of the local host.</dd> 
+<dt><b>-Z</b> <i>timezone</i>, <b>--timezone</b>=<i>timezone</i></dt> 
+<dd>Use <i>timezone</i> for the date and time. <i>Timezone</i> is in the format of the environment variable <b>TZ</b> as described in <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7).</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display usage message and exit.</dd>
+</dl> <h2>CAVEATS</h2>
+<p>By default, <b>pmval</b> attempts to display non-integer numeric values in a way that does not distort the inherent precision (rarely more than 4 significant digits), and tries to maintain a tabular format in the output. These goals are sometimes in conflict.</p>
+<p>In the absence of the <b>-f</b> option (described above), the following table describes the formats used for different ranges of numeric values for any metric that is of type <b>PM_TYPE_FLOAT</b> or <b>PM_TYPE_DOUBLE</b>, or any metric that has the semantics of a counter (for which <b>pmval</b> reports the rate converted value):</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Format</td> <td style="text-align: center;">Value Range</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">!</td> <td>No values available</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">9.999E-99</td> <td>&lt; 0.1</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">0.0   </td> <td>0</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">9.9999</td> <td>&gt; 0 and &lt;= 0.9999</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">9.999 </td> <td>&gt; 0.9999 and &lt; 9.999</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">99.99  </td> <td>&gt; 9.999 and &lt; 99.99</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">999.9   </td> <td>&gt; 99.99 and &lt; 999.9</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">9999.    </td> <td>&gt; 999.9 and &lt; 9999</td> </tr> <tr> <td style="text-align: right; border-right-style: solid;">9.999E+99</td> <td>&gt; 9999</td> </tr>
+</table> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>
+<p>For environment variables affecting PCP tools, see <b>pmGetOptions</b>(3).</p> <h2>DEBUGGING OPTIONS</h2>
+<p>The <b>-D</b> or <b>--debug</b> option enables the output of additional diagnostics on <i>stderr</i> to help triage problems, although the information is sometimes cryptic and primarily intended to provide guidance for developers rather than for end-users. <i>debug</i> is a comma separated list of debugging options; use <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) with the <b>-l</b> option to obtain a list of the available debugging options and their meaning.</p>
+<p>Debugging options specific to <b>pmval</b> are as follows:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Option</td> <td>Description</td> </tr> <tr> <td style="border-right-style: solid;">appl0</td> <td>initial timeline positioning when <b>-a</b> used</td> </tr>
+</table> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b><a href="/docs/linux/man/1-pmdumptext/">pmdumptext</a></b>(1), <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1), <b>pmlogdump</b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1), <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b>pmSpecLocalPMDA</b>(3), <b><a href="/docs/linux/man/3-pmstore/">pmStore</a></b>(3), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5), <b><a href="/docs/linux/man/5-pcp-env/">pcp.env</a></b>(5) and <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5).</p>

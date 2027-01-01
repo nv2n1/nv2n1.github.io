@@ -1,0 +1,141 @@
+---
+title: "pmiectl(1)"
+name: "pmiectl"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pmiectl/"
+description: "pmiectl – manage and control Performance Co-Pilot inference engines"
+---
+
+<p><b>pmiectl</b> - manage and control Performance Co-Pilot inference engines</p> <h2>SYNOPSIS</h2>
+<pre><code>pmiectl [-afmNV?] [-C check_args] [-c class] [-i ident] [-p policy] command [host ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pmiectl</b> may be used to manage <i>non-primary</i> instances of the Performance Co-Pilot (PCP) inference engine <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1). This would be most relevant in a PCP inference engine ``farm'' where many <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instances would be evaluating rules against the performance data collected from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) on many remote hosts.</p>
+<p>The <i>primary</i> <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instance is closely linked to the local <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) process and as a consequence shares the same control infrastructure, namely <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) or the PCP <b><a href="/docs/linux/man/1-init/">init</a></b>(1) ``rc scripts''. This is why the <i>primary</i> <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instance <i>cannot</i> be managed with <b>pmiectl</b>.</p>
+<p>For brevity in the description below, the term ``instance'' means a <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instance.</p>
+<p>All instances managed by <b>pmiectl</b>, <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) and <b>pmie_daily</b>(1) abide by the following rules:</p>
+<dl> 
+<dt>1.</dt> 
+<dd>Each instance is fetching performance data from a single <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) (i.e. one host), but each <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) may be providing performance data to zero, one or more <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) processes running on one or more hosts.</dd> 
+<dt>2.</dt> 
+<dd>On the local host, each <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instance must be specified once in a <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) control file and <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) creates a unique log file, named in the 4th parameter of the associated control file entry (see the CONFIGURATION section of <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1)).</dd> 
+<dt>3.</dt> 
+<dd>Each instance belongs to exactly one <b>class</b>, optionally named using a <b>$class=...</b> assignment in the associated control file. The special <b>default</b> class is reserved for all instances that do not have an associated <b>$class=...</b> assignment. For reporting purposes (refer to the <b>summary</b> command below), the <i>primary</i> <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instance is automatically assigned to the special <b>primary</b> class.</dd>
+</dl>
+<p>Each <b>pmiectl</b> execution manages one or more instances updating the associated control files and then running <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) to effect the desired change.</p>
+<p>The <i>host</i> arguments are usually valid host names. For all commands <i>except</i> <b>create</b> and <b>cond-create</b> (described below) the <i>host</i> arguments may also be <b><a href="/docs/linux/man/1-egrep/">egrep</a></b>(1) regular expressions that match the <i>whole</i> of a valid host name, so the pattern used is actually <b>^</b><i>host</i><b>$</b><i></i>. For example <b>foo.*</b> (matches all host names beginning with ``foo'') or <b>.*foo</b> (matches all host names ending with ``foo'') or <b>.*[fF][oO][oO].*</b> (matches all host names containing ``foo'' in upper, lower or mixed case).</p>
+<p>The combination of a <i>class</i> from the optional <b>-c</b> option (or <b>default</b>) and the <i>host</i> arguments to each <i>command</i> identifies a <i>target</i> <i>of</i> <i>set</i> instances to which the <i>command</i> operation should be applied.</p>
+<p>The <b>-i</b> option may be used with the <b>create</b> or <b>cond-create</b> commands to override the instance identity that is specified in the ident section of the class policy file (see the CLASS POLICY FILE section below). Since the identifier must be unique across all instances and all classes, it only makes sense to use this option when there is a single <i>host</i> argument.</p>
+<p>Given the tasks that <b>pmiectl</b> is undertaking it usually must be run as ``root'', the exceptions being the <b>status</b> command or when the <b>-N</b> option is specified.</p> <h2>COMMANDS</h2>
+<p><i>command</i> is one of the following:</p>
+<dl> 
+<dt><b>check</b></dt> 
+<dd>Check the status of all currently configured pmie instances and restart any that have failed. If the <b>-m</b> flag is given on <a href="/docs/linux/man/1-systemd/">systemd</a>(1) platforms, also migrate matching (and new) processes to the <b>pmie_farm</b> service.</dd> 
+<dt><b>create</b></dt> 
+<dd>Create new instances in the class <i>classname</i> (<b>default</b> by default) for the <i>host</i> hosts. The name of the class is used to identify a class policy file (see the CLASS POLICY FILE section below) which provides a template for each new control file with <b>%h</b> replaced by <i>host</i> and <b>%i</b> replaced by the instance's (unique) identifier from the ident section of the class policy file or <i>ident</i> from the <b>-i</b> option.</dd>
+</dl> <p>The <b>-p</b> option may be used to identify a class policy file other than the one found in the standard place, i.e. <i>$PCP_SYSCONF_DIR/pmie/class.d/</i><i>classname</i>.</p>
+<p>At least one <i>host</i> must be specified for the <b>create</b> command.</p> <dl> 
+<dt><b>cond-create</b></dt> 
+<dd>Similar to <b>create</b> but the instance will only be created if one of the conditions in the create section of associated class policy file(s) evaluates to true.</dd>
+</dl> <p>If a <b>-c</b> option is specified, then only the class <i>classname</i> will be considered, otherwise <b>all</b> classes will be considered. In the latter case, if none of the conditions in any of the classes evaluates to true, the the special <b>pmfind</b> class is used (this is the ``default'' class for the <b>cond-create</b> command when all else fails).</p>
+<p>If more than one class evaluates to true then a composite <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) configuration file is created and the instance is also assigned to the special <b>pmfind</b> class. The composite configuration file may contain a mix of explicit configuration clauses and the more general conditional configuration clauses as understood by the <b><a href="/docs/linux/man/1-pmieconf/">pmieconf</a></b>(1) tool.</p> <dl> 
+<dt><b>start</b></dt> 
+<dd>Start the target set of instances.</dd>
+</dl> <p>If the target set intentionally contains more than one instance, then the <b>-a</b> option should be used (this is designed to reduce the risk of accidentally starting a potentially large number of <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) processes).</p>
+<p>If an instance in the target set is already started, no change is made (see the <b>restart</b> command to force new instances to be launched).</p> <dl> 
+<dt><b>stop</b></dt> 
+<dd>Stop the target set of instances.</dd>
+</dl> <p>If the target set intentionally contains more than one instance, then the <b>-a</b> option should be used (this is designed to reduce the risk of accidentally stopping a potentially large number of <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) processes).</p>
+<p>If an instance in the target set is already stopped, no change is made but a warning is issued.</p> <dl> 
+<dt><b>restart</b></dt> 
+<dd>Stop and then start the target set of instances.</dd>
+</dl> <p>If the target set intentionally contains more than one instance, then the <b>-a</b> option should be used (this is designed to reduce the risk of accidentally stopping and starting a potentially large number of <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) processes).</p>
+<p>If an instance in the target set is already stopped, a warning is issued before the instance is started.</p> <dl> 
+<dt><b>status</b></dt> 
+<dd>Report the status of the target set of instances. If there is no <b>-c</b> option specified and no <i>host</i> arguments, i.e. the target set is empty, then <i>all</i> instances will be reported.</dd> 
+<dt><b>destroy</b></dt> 
+<dd>Destroy the target set of instances. At the end of this operation the associated <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) processes will have been stopped and the relevant control file information removed.</dd>
+</dl> <p>If the target set intentionally contains more than one instance, then the <b>-a</b> option should be used (this is designed to reduce the risk of accidentally terminating a potentially large number of <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) processes and removing their <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) configurations).</p>
+<p>The policy file linked to the class of an instance to be destroyed may contain a <b>destroy</b> section that may influence if and how the destroy operation should be performed. This may require a <b>-p</b> option to find the associated class policy file.</p>
+<p>The class policy checking can be by-passed using the <b>-f</b> (force) command line option.</p> <h2>CLASS POLICY FILE</h2>
+<p>A class policy file contains a number of sections, each section begins with a line that simply starts with the name of the section followed enclosed by ``['' and ``]''.</p>
+<p>Lines beginning with a hash (#) are treated as comments and ignored. Blank or empty lines are also ignored.</p>
+<p>The typical location of the policy file for the class <i>foo</i> is <i>$PCP_SYSCONF_DIR/pmie/class.d/</i><i>foo</i>.</p>
+<dl> 
+<dt><b>[class]</b></dt> 
+<dd>The optional class name section names the class. If it is missing, the name of the policy file (stripped of any directory prefix) is used as the name of the class.</dd> 
+<dt><b>[ident]</b></dt> 
+<dd>The ident section specifies the template to be used for the instance identifier to be given to each member of the class. This identifier needs to be unique across all instances and all classes, and it needs to be a valid file name in the local filesystem, so would normally contain the class name and the macro <b>%h</b>, e.g. <b>foo-%h</b>. The macro is replaced by the <i>host</i> when each instance is created.</dd> 
+<dt><b>[control]</b></dt> 
+<dd>The control section consists of one or more lines of template text that will be used to create the control file for each instance. This must at least include the <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) control line to specify how to start the associated <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) process; this line contains fields separated by white space as follows:</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd>the hostname, usually the macro <b>%h</b></dd> 
+<dt>2.</dt> 
+<dd><b>n</b> to indicate this is a non-primary instance</dd> 
+<dt>3.</dt> 
+<dd>the ``socks'' flag, typically <b>n</b></dd> 
+<dt>4.</dt> 
+<dd>the pathname used by <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) for the log file; this needs to be unique and is usually specified using the <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) macro <b>PCP_LOG_DIR</b> as the start of the path, followed by <b>pmie</b>, and then the instance's unique directory <b>%i</b>, e.g. <b>PCP_LOG_DIR/pmie/%i/pmie.log</b></dd> 
+<dt>5.</dt> 
+<dd>additional parameters to <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) which probably include at least a <b>-c</b> option to provide a configuration file that describes which rules should be evaluated for instances of this class, which may be the same for all instances in this class, or it may include the <b>%i</b> macro to use a different configuration file for each instance. Note that if this configuration file does not exist, it will be created using <b><a href="/docs/linux/man/1-pmieconf/">pmieconf</a></b>(1) the first time <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) is run.</dd>
+</dl>
+<p><i>Before</i> the control line there should be a line that defines the version of the control line that follows, i.e. <br/> <b>$version=1.1</b> <br/> If this is missing, <b>pmiectl</b> will assume the version is 1.1 and insert the line when the instance is created.</p>
+<p><b>pmiectl</b> will also add the class name during creation. e.g. <br/> <b>$class=foo</b></p>
+<p>Within a control line template, a simple form of parametric substitution is supported. The <b>ENV(</b><i>spec</i><b>)</b> macro is replaced by text using environment variables as follows:</p>
+<ul> <li>If <i>spec</i> is of the form <i>var</i> then the value of <i>$var</i> from the environment is used. If <i>$var</i> is not defined or has the value of an empty string, this is an error.</li> <li>If <i>spec</i> is of the form <i>var</i><b>:</b><i>default</i> then if <i>$var</i> from the environment is defined and is not an empty string the value of <i>$var</i> is used, otherwise the value <i>default</i> is used. The substitution is simple, so any whitespace between the <b>:</b> and the <b>)</b> is included in <i>default</i>, and <i>default</i> cannot contain a <b>)</b>.</li>
+</ul>
+<p>As an example <br/> <b># unset PMPROXY_PORT; PMPROXY_HOST=foobar.com pmiectl create ...</b> <br/> with a policy class control template line that includes <b>http://ENV(PMPROXY_HOST):ENV(PMPROXY_PORT:44322)</b> <br/> will generate a control line that includes <br/> <b>http://foobar.com:44322</b></p> <dl> 
+<dt><b>[create]</b></dt> 
+<dd>The create section defines the conditions that must be met before an instance will be created with the <b>cond-create</b> command. The intent is to allow different decisions to be made when a new host running <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) is discovered, e.g. by <b><a href="/docs/linux/man/1-pmfind/">pmfind</a></b>(1).</dd>
+</dl> <p>Each non-blank line in the create section is a condition of the form <i>function</i>(<i>arg</i>), where <i>function</i> is one of the following:</p>
+<dl> 
+<dt><i>exists</i></dt> 
+<dd><i>arg</i> is the name of a performance metric and <i>exits</i> evaluates to true if that metric exists in the Performance Metrics Name Space (PMNS) on the remote host</dd> 
+<dt><i>values</i></dt> 
+<dd><i>arg</i> is the name of a performance metric in the remote PMNS and <i>values</i> evaluates to true if some instance of that metric has a value on the remote host</dd> 
+<dt><i>condition</i></dt> 
+<dd><i>arg</i> is a derived metric expression in the format supported by <b><a href="/docs/linux/man/3-pmregisterderived/">pmRegisterDerived</a></b>(3), and <i>condition</i> evaluates to true if the value of that expression on the remote host is greater than zero</dd> 
+<dt><i>hostname</i></dt> 
+<dd><i>arg</i> is a regular expression in the style of <b><a href="/docs/linux/man/1-egrep/">egrep</a></b>(1) and <i>hostname</i> evaluates to true if the remote host name matches <i>arg</i></dd>
+</dl> <dl> 
+<dt><b>[destroy]</b></dt> 
+<dd>The destroy section defines the policy to be applied when an instance is destroyed.</dd>
+</dl> <p>The intent is to allow different decisions to be made when discovery service, e.g. <b><a href="/docs/linux/man/1-pmfind/">pmfind</a></b>(1), notices that a host associated with an instance is no longer present. But in the current version this is not implemented and the destroy section syntax and semantics is not yet defined.</p> <p>A sample class policy file is as follows:</p> 
+<pre># policy file for the foo class
+[class]
+foo
+[ident]
+foo-%h
+[control]
+$version=1.1
+%h n n PCP_LOG_DIR/pmie/%i/pmie.log -c foo-metrics.config
+[create]
+# matches all hosts
+hostname(.*)
+[destroy]
+# still to be defined</pre> <h2>OPTIONS</h2>
+<p>The available command line options are:</p>
+<dl> 
+<dt><b>-a</b>, <b>--all</b></dt> 
+<dd>Apply action to all matching instances. By default only one instance definition is expected and acted upon.</dd> 
+<dt><b>-c</b> <i>class</i>, <b>--class</b>=<i>class</i></dt> 
+<dd>Set the name of the class for which <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) instances belong to as <i>class</i>.</dd> 
+<dt><b>-C</b> <i>check_args</i>, <b>--checkargs</b>=<i>check_args</i></dt> 
+<dd><i>check_args</i> are additional command line arguments for <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1) when it is called. This is most useful for options like <b>-V</b>. Multiple <b>-C</b> options may be used and the various <i>check_args</i> options will be accumulated and all passed to <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1).</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>Force action if possible.</dd> 
+<dt><b>-i</b> <i>ident</i>, <b>--ident</b>=<i>ident</i></dt> 
+<dd>Override instance identifier with <i>ident</i>. This option applies only for the commands <b>create</b> and <b>cond-create</b>.</dd> 
+<dt><b>-N</b>, <b>--showme</b></dt> 
+<dd>Runs <b>pmiectl</b> in a ``show me'' or ``dry run'' mode where the intent of the command is shown, but no changes are made.</dd> 
+<dt><b>-m</b>, <b>--migrate</b></dt> 
+<dd>When used with the <b>create</b> or <b>check</b> commands on <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) platforms, also migrate new or existing non-primary <b>pmie</b> processes to the <b>pmie_farm</b> service. This is normally done automatically by the <b>pmie_farm_check</b> service, which is timer driven (so there may be a few minutes delay before automatic migration is initiated).</dd> 
+<dt><b>-p</b> <i>policy</i>, <b>--policy</b>=<i>policy</i></dt> 
+<dd>Use <i>policy</i> as the class policy file. Defaults to <i>$PCP_SYSCONF_DIR/pmie/class.d/&lt;class&gt;</i>.</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Enable verbose mode. Using this option twice increases verbosity. Verbose output is written to <i>stderr</i>.</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display usage message and exit.</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-egrep/">egrep</a></b>(1), <b><a href="/docs/linux/man/1-init/">init</a></b>(1), <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmieconf/">pmieconf</a></b>(1), <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1), <b><a href="/docs/linux/man/1-pmie_check/">pmie_check</a></b>(1), <b>pmie_daily</b>(1), <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b>pmDerivedRegister</b>(3) and <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>

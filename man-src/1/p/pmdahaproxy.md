@@ -1,0 +1,53 @@
+---
+title: "pmdahaproxy(1)"
+name: "pmdahaproxy"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pmdahaproxy/"
+description: "pmdahaproxy – HAProxy PMDA"
+---
+
+<p><b>pmdahaproxy</b> - HAProxy PMDA</p> <h2>DESCRIPTION</h2>
+<p><b>pmdahaproxy</b> is a Performance Metrics Domain Agent (PMDA) which extracts live performance data from HAProxy statistics socket or URL.</p>
+<p>By default the HAProxy stats socket is used to retrieve the metric but if the optional URL option is set (see below), then the HAProxy URL is used instead.</p>
+<p>See the HAProxy documentation for detailed description of each metric.</p> <h2>INSTALLATION</h2>
+<p><b>pmdahaproxy</b> reads an optional ini-style configuration file</p>
+<dl> 
+ 
+
+</dl> <dl> 
+<dt>•</dt> 
+<dd><i>$PCP_PMDAS_DIR/haproxy/haproxy.conf</i></dd>
+</dl> <p>This file can contain in its <b>[pmda]</b> section overriding values for the following PMDA options:</p>
+<dl> 
+ 
+
+</dl> <ul> <li>user</li> <li>socket</li>
+</ul> <p>By default, <b>root</b> and <b>/var/lib/haproxy/stats</b>, are used as values for these options, respectively.</p>
+<p>The section can also contain the following parameters:</p>
+<dl> 
+ 
+
+</dl> <ul> <li>url</li> <li>auth</li> <li>pass</li>
+</ul> <p>When the <i>url</i> option is defined, URL connection to HAProxy is used. <b>pmdahaproxy</b> expects CSV data from the HAProxy URL; an example of a compatible URL is <b>http://127.0.0.1:9000/?stats;csv</b>.</p>
+<p>Note that the HAProxy statistics socket and/or URL need to be separately enabled in the HAProxy configuration file; please refer to the HAProxy configuration documentation for details. Depending on system and HAProxy configuration, using non-root user may also be possible, especially with URL based connections.</p>
+<p>Once the needed setup is ready, you can test the connection and install the PMDA to enable access to the names and values for the HAProxy performance metrics. To install, do the following as root:</p>
+ <pre># cd $PCP_PMDAS_DIR/haproxy
+# ./connect
+# ./Install</pre> <p>To uninstall, do the following as root:</p>
+ <pre># cd $PCP_PMDAS_DIR/haproxy
+# ./Remove</pre> <p><b>pmdahaproxy</b> is launched by <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) and should never be executed directly. The Install and Remove scripts notify <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) when the agent is installed or removed.</p> <h2>FILES</h2>
+<dl> 
+<dt><i>$PCP_PMDAS_DIR/haproxy/haproxy.conf</i></dt> 
+<dd>configuration file for the <b>pmdahaproxy</b> agent</dd> 
+<dt><i>$PCP_PMDAS_DIR/haproxy/connect</i></dt> 
+<dd>connection test helper using the <b>pmdahaproxy</b> agent configuration</dd> 
+<dt><i>$PCP_PMDAS_DIR/haproxy/Install</i></dt> 
+<dd>installation script for the <b>pmdahaproxy</b> agent</dd> 
+<dt><i>$PCP_PMDAS_DIR/haproxy/Remove</i></dt> 
+<dd>undo installation script for the <b>pmdahaproxy</b> agent</dd> 
+<dt><i>$PCP_LOG_DIR/pmcd/haproxy.log</i></dt> 
+<dd>default log file for messages from the <b>pmdahaproxy</b> agent</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-haproxy/">haproxy</a></b>(1) and <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1).</p>

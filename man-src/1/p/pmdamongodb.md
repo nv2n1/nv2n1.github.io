@@ -1,0 +1,52 @@
+---
+title: "pmdamongodb(1)"
+name: "pmdamongodb"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pmdamongodb/"
+description: "pmdamongodb – MongoDB database metrics"
+---
+
+<p><b>pmdamongodb</b> - MongoDB database metrics</p> <h2>DESCRIPTION</h2>
+<p><b>pmdamongodb</b> is a Performance Co-Pilot (PCP) Performance Metrics Domain Agent (PMDA) which extracts live performance data from a running MongoDB database server.</p> <h2>CONFIGURATION</h2>
+<p>Firstly, <b>pmdamongodb</b> requires installation of the <b>pymongo</b> support packages - a general purpose Python module for querying MongoDB.</p>
+<p>Next, <b>pmdamongodb</b> reads an optional ini-style configuration file:</p>
+<dl> 
+ 
+ 
+ 
+<dd><i>$PCP_PMDAS_DIR/mongodb/mongodb.conf</i></dd>
+</dl>
+<p>This file currently allows for two sections, one for configuring the MongoDB socket connection, the other for authentication.</p>
+<p><b>[connection]</b></p>
+<dl> 
+<dt><b>host (<i>localhost</i>)</b></dt> 
+<dd>Connect to the MongoDB socket on the given hostname.</dd> 
+<dt><b>port (<i>27017</i>)</b></dt> 
+<dd>Connect to the MongoDB socket on the given port.</dd>
+</dl>
+<p><b>[authentication]</b></p>
+<dl> 
+<dt><b>username (<i>empty</i>)</b></dt> 
+<dd>Username to connect to the database.</dd> 
+<dt><b>password (empty)</b></dt> 
+<dd>Password to connect to the database.</dd>
+</dl> <h2>INSTALLATION</h2>
+<p>To install, the following must be done as root:</p>
+ <pre># cd $PCP_PMDAS_DIR/mongodb
+# ./Install</pre> <p>To uninstall, the following must be done as root:</p>
+ <pre># cd $PCP_PMDAS_DIR/mongodb
+# ./Remove</pre> <p><b>pmdamongodb</b> is launched by <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) and should never be executed directly. The <b>Install</b> and <b>Remove</b> scripts notify <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) when the agent is installed or removed.</p> <h2>FILES</h2>
+<dl> 
+<dt><i>$PCP_PMDAS_DIR/mongodb/mongodb.conf</i></dt> 
+<dd>configuration file for the <b>pmdamongodb</b> agent</dd> 
+<dt><i>$PCP_PMDAS_DIR/mongodb/Install</i></dt> 
+<dd>installation script for the <b>pmdamongodb</b> agent</dd> 
+<dt><i>$PCP_PMDAS_DIR/mongodb/Remove</i></dt> 
+<dd>undo installation script for the <b>pmdamongodb</b> agent</dd> 
+<dt><i>$PCP_LOG_DIR/pmcd/mongodb.log</i></dt> 
+<dd>default log file for messages from the <b>pmdamongodb</b> agent</dd>
+</dl>
+<p>Note that the usual/default value for <b>$PCP_PMDAS_DIR</b> is <b>/var/lib/pcp/pmdas</b> and the default for <b>$PCP_LOG_DIR</b> is <b>/var/log/pcp</b> but these settings are platform dependent.</p> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) and <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1).</p>
