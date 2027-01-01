@@ -8,358 +8,191 @@ url: "/docs/linux/man/1-stapref/"
 description: "stapref – systemtap language reference"
 ---
 
-<p> stapref &#8211; systemtap language reference </p>
-<h2>SYNOPSIS</h2>
-<p> <code>stapref</code> </p>
-<h2>DESCRIPTION</h2>
-<p> The reference for the systemtap scripting language. </p>
-<h2>LANGUAGE</h2>
-<p> Keywords </p>
-<dl>
-<dd>
-<pre><code>
-&amp;bull;
-break
-    &amp;bull;
-continue
-    &amp;bull;
-delete &amp;bull;
-else
-    &amp;bull;
-exit
-    &amp;bull;
-foreach
-    &amp;bull; for
-    &amp;bull;
-function
-    &amp;bull;
-global
-    &amp;bull;
-private
-&amp;bull;
-if
-    &amp;bull;
-in
-    &amp;bull;
-next
-    &amp;bull;
-probe
-    &amp;bull;
-return &amp;bull;
-try / catch
-          &amp;bull;
-while
-</code></pre>
-</dd></dl>
-<p> Data Types and Operators </p>
-<dl>
-<dd>
-Integers<br/>
-    &amp;bull;<br/>
-var1 = 5 &amp; bull;<br/>
-global var2 = 10 Strings &amp; bull;<br/>
-var1 = &#8220;string1&#8221; &amp; bull;<br/>
-global var2 = &#8220;string2&#8221; Associative Arrays &amp; bull;<br/>
-global array1[] &amp; bull;<br/>
-global array2[SIZE] &amp; bull;<br/>
-array[index] = 5 Context Variables &amp; bull;<br/>
-$var<br/>
-    &amp;bull;<br/>
-$var$(pretty printed string form)<br/>
-    Binary numeric operators<br/>
-        &amp;bull;<br/>
-* / % +- &lt;&lt; &gt;&gt; &amp;^ | &amp;&amp; ||<br/>
-    Binary string operators<br/>
-        &amp;bull;<br/>
-.(string concatenation)<br/>
-    Numeric assignment operators<br/>
-        &amp;bull;<br/>
-= += -= *= /= %= &gt;&gt;= &lt;&lt;= &amp;= ^= |=<br/>
-    String assignment operators &amp; bull;<br/>
-=.=<br/>
-    Unary numeric operators &amp; bull;<br/>
-+ &#8211; !~++&#8211;Numeric &amp; string comparison operators &amp; bull;<br/>
-&lt;&gt; &lt;= &gt;= == !=<br/>
-    Regular expression matching operators<br/>
-        &amp;bull;<br/>
-= ~!~Ternary operator&amp; bull;<br/>
-cond ? exp1 : exp2 Grouping operator&amp; bull;<br/>
-(expression)<br/>
-    Array operators<br/>
-        &amp;bull;<br/>
-array[index](array read / write) &amp; bull;<br/>
-[index] in array<br/>
-    Aggregation<br/>
-    operator&amp; bull;<br/>
-var &lt; &lt; &lt; value
-</dd></dl>
-<p> Statements </p>
-<dl>
-<dd>
-Jump Statements<br/>
-    &amp;bull;<br/>
-continue<br/>
-    &amp;bull;<br/>
-break<br/>
-    &amp;bull;<br/>
-next<br/>
-    &amp;bull;<br/>
-return expression &amp; bull;<br/>
-try statement catch (message)
-</dd></dl>
-<dl>
-<dd>
-Selection Statements<br/>
-    &amp;bull;<br/>
-if (expression)<br/>
-    statement<br/>
-        &amp;bull;<br/>
-else<br/>
-    statement
-</dd></dl>
-<dl>
-<dd>
-Iteration Statements<br/>
-    &amp;bull;<br/>
-foreach (variable in array)<br/>
-    statement<br/>
-        &amp;bull;<br/>
-foreach ([ var1, var2, &#8230; ] in array)<br/>
-    statement<br/>
-        &amp;bull;<br/>
-for (expression; expression; expression)<br/>
-    statement<br/>
-        &amp;bull;<br/>
-while (expression)<br/>
-statement
-</dd></dl>
-<dl>
-<dd>
-Declaration Statements<br/>
-    &amp;bull;<br/>
-function name(variable<br/>
-              : type, &#8230;){statement} &amp;<br/>
-    bull;<br/>
-function name : type(variable<br/>
-                     : type, &#8230;){statement} &amp;<br/>
-                bull;<br/>
-function name : type(variable<br/>
-                     : type, &#8230;) %<br/>
-                {c_statement % } &amp;<br/>
-    bull;<br/>
-probe probepoint{statement} &amp; bull;<br/>
-probe label = probepoint<br/>
-{<br/>
-    statement<br/>
-}
-</dd></dl>
-<p> Lexical Structure </p>
-<dl>
-<dd>
-<pre>
-Comments
-&bull; <code>#</code> ... comment
-&bull; <code>//</code> ... comment
-&bull; <code>/*</code> ... comment ... <code>*/</code>
-</pre>
-</dd></dl>
-<dl>
-<dd>
-Preprocessor<br/>
-    &amp;bull;<br/>
-% (expression % ? true_tokens % : false_tokens %) &amp; bull;<br/>
-@define label(variable, &#8230;) %<br/>
-{<br/>
-    statement %<br/>
-}
-</dd></dl>
-<p> Builtin Functions </p>
-<dl>
-<dd>
-Aggregation Builtin Functions<br/>
-    &amp;bull;<br/>
-@avg(variable) &amp; bull;<br/>
-@count(variable) &amp; bull;<br/>
-@hist_linear(variable, N, N, N) &amp; bull;<br/>
-@hist_log(variable) &amp; bull;<br/>
-@max(variable) &amp; bull;<br/>
-@min(variable) &amp; bull;<br/>
-@sum(variable)
-</dd></dl>
-<dl>
-<dd>
-Output Builtin Functions<br/>
-    &amp;bull;<br/>
-print(variable) &amp; bull;<br/>
-printf(format<br/>
-       : string, variable, &#8230;) &amp;<br/>
-    nbsp;<br/>
-where format is of the form : % [flags][width][.precision][length] specifier<br/>
-                                    &amp;bull;<br/>
-printd(delimiter<br/>
-       : string, variable, &#8230;) &amp;<br/>
-    bull;<br/>
-printdln(delimiter<br/>
-         : string, variable, &#8230;) &amp;<br/>
-    bull;<br/>
-println() &amp; bull;<br/>
-sprint : string(variable) &amp; bull;<br/>
-sprintf : string(format<br/>
-                 : string, variable, &#8230;)
-</dd></dl>
-<dl>
-<dd>
-Variable Access Builtin Functions<br/>
-    &amp;bull;<br/>
-@cast(variable, &#8220;type_name&#8221;[, &#8220;module&#8221;]) &amp; bull;<br/>
-@defined(variable)
-</dd></dl>
-<p> Probepoints </p>
-<dl>
-<dd>
-Some of the more commonly used probepoints<br/>
-    &amp;bull;<br/>
-kernel.function(PATTERN) kernel.function(PATTERN).call<br/>
-    &amp;bull;<br/>
-kernel.function(PATTERN).return &amp;bull;<br/>
-kernel.FUNCTION(PATTERN).return.maxactive(VALUE) &amp; bull;<br/>
-kernel.FUNCTION(PATTERN).inline<br/>
-    &amp;bull;<br/>
-kernel.FUNCTION(PATTERN).label(LPATTERN) &amp; bull;<br/>
-module(MPATTERN).FUNCTION(PATTERN) &amp; bull;<br/>
-module(MPATTERN).FUNCTION(PATTERN).call<br/>
-    &amp;bull;<br/>
-module(MPATTERN).FUNCTION(PATTERN).return.maxactive(VALUE) &amp; bull;<br/>
-module(MPATTERN).FUNCTION(PATTERN).inline<br/>
-    &amp;bull;<br/>
-kernel.statement(PATTERN) &amp; bull;<br/>
-kernel.statement(ADDRESS).absolute<br/>
-    &amp;bull;<br/>
-module(MPATTERN).statement(PATTERN) &amp; bull;<br/>
-kprobe.FUNCTION(FUNCTION) &amp; bull;<br/>
-kprobe.FUNCTION(FUNCTION).return &amp;bull;<br/>
-kprobe.module(NAME).FUNCTION(FUNCTION) &amp; bull;<br/>
-kprobe.module(NAME).FUNCTION(FUNCTION).return &amp;bull;<br/>
-kprobe.statement(ADDRESS).absolute<br/>
-    &amp;bull;<br/>
-process.begin process(&#8220;PATH&#8221;).begin<br/>
-    &amp;bull;<br/>
-process(PID).begin process.thread.begin<br/>
-    &amp;bull;<br/>
-process(&#8220;PATH&#8221;).thread.begin<br/>
-    &amp;bull;<br/>
-process(PID).thread.begin<br/>
-    &amp;bull;<br/>
-process.end<br/>
-    &amp;bull;<br/>
-process(&#8220;PATH&#8221;).end<br/>
-    &amp;bull;<br/>
-process(PID).end<br/>
-    &amp;bull;<br/>
-process.thread.end<br/>
-    &amp;bull;<br/>
-process(&#8220;PATH&#8221;).thread.end<br/>
-    &amp;bull;<br/>
-process(PID).thread.end<br/>
-    &amp;bull;<br/>
-process(&#8220;PATH&#8221;).syscall<br/>
-    &amp;bull;<br/>
-process(PID).syscall<br/>
-    &amp;bull;<br/>
-process.syscall.return &amp;bull;<br/>
-process(&#8220;PATH&#8221;).syscall.return &amp;bull;<br/>
-process(PID).syscall.return &amp;bull;<br/>
-process(&#8220;PATH&#8221;).FUNCTION(&#8220;NAME&#8221;) &amp; bull;<br/>
-process(&#8220;PATH&#8221;).statement(&#8220;*@FILE.c:123&#8221;) &amp; bull;<br/>
-process(&#8220;PATH&#8221;).FUNCTION(&#8220;*&#8221;).return &amp;bull;<br/>
-process(&#8220;PATH&#8221;).FUNCTION(&#8220;myfun&#8221;).label(&#8220;foo&#8221;) &amp; bull;<br/>
-process(&#8220;PATH&#8221;).mark(&#8220;LABEL&#8221;) &amp; bull;<br/>
-java(&#8220;PNAME&#8221;).class(&#8220;CLASSNAME&#8221;).method(&#8220;PATTERN&#8221;) &amp; bull;<br/>
-java(&#8220;PNAME&#8221;).class(&#8220;CLASSNAME&#8221;).method(&#8220;PATTERN&#8221;).return &amp;bull;<br/>
-java(PID).class(&#8220;CLASSNAME&#8221;).method(&#8220;PATTERN&#8221;) &amp; bull;<br/>
-java(PID).class(&#8220;CLASSNAME&#8221;).method(&#8220;PATTERN&#8221;).return &amp;bull;<br/>
-python2.module(&#8220;MODULENAME&#8221;).function(&#8220;PATTERN&#8221;) &amp; bull;<br/>
-python2.module(&#8220;MODULENAME&#8221;).function(&#8220;PATTERN&#8221;).return &amp;bull;<br/>
-python3.module(&#8220;MODULENAME&#8221;).function(&#8220;PATTERN&#8221;) &amp; bull;<br/>
-python3.module(&#8220;MODULENAME&#8221;).function(&#8220;PATTERN&#8221;).return
-</dd></dl>
-<p> Tapset Functions </p>
-<dl>
-<dd>
-<pre><code>
-Some of the more commonly used tapset functions
-    &amp;bull;
-addr : long() &amp; bull;
-backtrace : string() &amp; bull;
-caller : string() &amp; bull;
-caller_addr : long() &amp; bull;
-cmdline_arg : string(N
-                     : long) &amp;
-              bull;
-cmdline_args : string(N
-                      : long, m
-                      : long, delim
-                      : string) &amp;
-               bull;
-cmdline_str : string() &amp; bull;
-env_var : string(name
-                 : string) &amp;
-          bull;
-execname : string() &amp; bull;
-int_arg : long(N
-               : long) &amp;
-          bull;
-isinstr : long(s1
-               : string, s2
-               : string) &amp;
-          bull;
-long_arg : long(N
-                : long) &amp;
-           bull;
-modname : string() &amp; bull;
-module_name : string() &amp; bull;
-pid : long() &amp; bull;
-pn : string() &amp; bull;
-pointer_arg : string(N
-                     : long) &amp;
-              bull;
-pp : string() &amp; bull;
-print_backtrace() &amp; bull;
-probefunc : string() &amp; bull;
-register : long(name
-                : string) &amp;
-           bull;
-str_replace : string(prnt_str
-                     : string, srch_str
-                     : string, rplc_str
-                     : string) &amp;
-              bull;
-stringat : long(str
-                : string, pos
-                : long) &amp;
-           bull;
-strlen : long(str
-              : string) &amp;
-         bull;
-strtol : long(str
-              : string, base
-              : long) &amp;
-         bull;
-substr : string(str
-                : string, start
-                : long, length
-                : long) &amp;
-         bull;
-user_long : long(addr
-                 : long) &amp;
-            bull;
-user_string : string(addr
-                     : long)
-</code></pre>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<pre>
-<i><a href="//www.systutorials.com/docs/linux/man/1-stap/">stap</a></i>(1)
-</pre>
-<h2>BUGS</h2>
-<p> Use the Bugzilla link of the project web page or our mailing list. <code><a rel="nofollow" href="http://sourceware.org/systemtap/">http://sourceware.org/systemtap/</a></code>,<code>&lt;systemtap [at] sourceware.org&gt;</code>. </p>
+<p>stapref – systemtap language reference</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>stapref</code></pre><h2>DESCRIPTION</h2>
+<p>The reference for the systemtap scripting language.</p>
+ <h2>LANGUAGE</h2>
+<p>Keywords <br/>
+</p> <pre>• <b>break</b>
+• <b>continue</b>
+• <b>delete</b>
+• <b>else</b>
+• <b>exit</b>
+• <b>foreach</b>
+• <b>for</b>
+• <b>function</b>
+• <b>global</b>
+• <b>private</b>
+• <b>if</b>
+• <b>in</b>
+• <b>next</b>
+• <b>probe</b>
+• <b>return</b>
+• <b>try/catch</b>
+• <b>while</b></pre>
+<p>Data Types and Operators <br/>
+</p> <pre>Integers
+• var1 = 5
+• <b>global</b> var2 = 10
+Strings
+• var1 = &quot;string1&quot;
+• <b>global</b> var2 = &quot;string2&quot;
+Associative Arrays
+• <b>global</b> array1[]
+• <b>global</b> array2[SIZE]
+• array[index] = 5
+Context Variables
+• <b>$</b>var
+• <b>$</b>var<b>$</b>  <i>(pretty printed string form)</i>
+Binary numeric operators
+• <b>* / % + - &lt;&lt; &gt;&gt; &gt;&gt;&gt; &amp; ^ | &amp;&amp; ||</b>
+Binary string operators
+• <b>.</b> <i>(string concatenation)</i>
+Numeric assignment operators
+• <b>= += -= *= /= %= &gt;&gt;= &lt;&lt;= &amp;= ^= |= </b>
+String assignment operators
+• <b>= .= </b>
+Unary numeric operators
+• <b>+ - ! ~ ++ -- </b>
+Numeric &amp; string comparison operators
+• <b>&lt; &gt; &lt;= &gt;= == != </b>
+Regular expression matching operators
+• <b>=~ !~ </b>
+Ternary operator
+• cond <b>?</b> exp1 <b>:</b> exp2
+Grouping operator
+• <b>(</b> expression <b>)</b>
+Array operators
+• array<b>[</b>index<b>]</b> <i>(array read/write)</i>
+• [index] <b>in</b> array
+Aggregation operator
+• var <b>&lt;&lt;&lt;</b> value</pre>
+<p>Statements <br/>
+</p> <pre>Jump Statements
+• <b>continue</b>
+• <b>break</b>
+• <b>next</b>  <i>(early return from a probe)</i>
+• <b>return</b> expression <i>(from a function)</i>
+• <b>try</b> statement <b>catch</b> (message) statement</pre> <pre>Selection Statements
+• <b>if</b> (expression) statement 
+• <b>else</b> statement</pre> <pre>Iteration Statements
+• <b>foreach</b> (variable <b>in</b> array) statement
+• <b>foreach</b> ([var1,var2,...] <b>in</b> array) statement
+• <b>for</b> (expression; expression; expression) statement
+• <b>while</b> (expression) statement</pre> <pre>Declaration Statements
+• <b>function</b> name (variable : type, ...) { statement }
+• <b>function</b> name : type (variable : type, ...) { statement }
+• <b>function</b> name : type (variable : type, ...) %{ c_statement %}
+• <b>probe</b> probepoint { statement }
+• <b>probe</b> label = probepoint { statement }</pre>
+<p>Lexical Structure <br/>
+</p> <pre>Comments
+• <b>#</b> ... comment
+• <b>//</b> ... comment
+• <b>/*</b> ... comment ... <b>*/</b></pre> <pre>Preprocessor
+• <b>%(</b> expression <b>%?</b> true_tokens <b>%:</b> false_tokens <b>%)</b>
+• <b>@define</b> label (variable, ...) %{ statement %}</pre>
+<p>Builtin Functions <br/>
+</p> <pre>Aggregation Builtin Functions
+• <b>@avg</b> (variable)
+• <b>@count</b> (variable)
+• <b>@hist_linear</b> (variable, N, N, N)
+• <b>@hist_log</b> (variable)
+• <b>@max</b> (variable)
+• <b>@min</b> (variable)
+• <b>@sum</b> (variable)</pre> <pre>Output Builtin Functions
+• <b>print</b> (variable)
+• <b>printf</b> (format:string, variable, ...) 
+  where format is of the form: %[flags][width][.precision][length]specifier
+• <b>printd</b> (delimiter:string, variable, ...)
+• <b>printdln</b> (delimiter:string, variable, ...)
+• <b>println</b> ()
+• <b>sprint</b>:string (variable)
+• <b>sprintf</b>:string (format:string, variable, ...)</pre> <pre>Variable Access Builtin Functions
+• <b>@var</b> (&quot;varname[@src/FILE.c]&quot;[, &quot;module&quot;]) <i>(static or global)</i>
+• <b>@cast</b> (variable, &quot;type_name&quot;[, &quot;module&quot;])
+• <b>@defined</b> (variable)
+• <b>@probewrite</b> (variable)</pre>
+<p>Probepoints <br/>
+</p> <pre>Some of the more commonly used probepoints
+• kernel.function(PATTERN) kernel.function(PATTERN).call
+• kernel.function(PATTERN).return
+• kernel.FUNCTION (PATTERN).return.maxactive(VALUE)
+• kernel.FUNCTION (PATTERN).inline
+• kernel.FUNCTION (PATTERN).label(LPATTERN)
+• module(MPATTERN).FUNCTION (PATTERN)
+• module(MPATTERN).FUNCTION (PATTERN).call
+• module(MPATTERN).FUNCTION (PATTERN).return.maxactive(VALUE)
+• module(MPATTERN).FUNCTION (PATTERN).inline
+• kernel.statement(PATTERN)
+• kernel.statement(ADDRESS).absolute
+• module(MPATTERN).statement(PATTERN)
+• kprobe.FUNCTION (FUNCTION)
+• kprobe.FUNCTION (FUNCTION).return
+• kprobe.module(NAME).FUNCTION (FUNCTION)
+• kprobe.module(NAME).FUNCTION (FUNCTION).return
+• kprobe.statement(ADDRESS).absolute
+• process.begin process(&quot;PATH&quot;).begin
+• process(PID).begin process.thread.begin
+• process(&quot;PATH&quot;).thread.begin
+• process(PID).thread.begin
+• process.end
+• process(&quot;PATH&quot;).end
+• process(PID).end
+• process.thread.end
+• process(&quot;PATH&quot;).thread.end
+• process(PID).thread.end
+• process(&quot;PATH&quot;).syscall
+• process(PID).syscall
+• process.syscall.return
+• process(&quot;PATH&quot;).syscall.return
+• process(PID).syscall.return
+• process(&quot;PATH&quot;).FUNCTION (&quot;NAME&quot;)
+• process(&quot;PATH&quot;).statement(&quot;*@FILE.c:123&quot;)
+• process(&quot;PATH&quot;).FUNCTION (&quot;*&quot;).return
+• process(&quot;PATH&quot;).FUNCTION (&quot;myfun&quot;).label(&quot;foo&quot;)
+• process(&quot;PATH&quot;).mark(&quot;LABEL&quot;)
+• java(&quot;PNAME&quot;).class(&quot;CLASSNAME&quot;).method(&quot;PATTERN&quot;)
+• java(&quot;PNAME&quot;).class(&quot;CLASSNAME&quot;).method(&quot;PATTERN&quot;).return
+• java(PID).class(&quot;CLASSNAME&quot;).method(&quot;PATTERN&quot;)
+• java(PID).class(&quot;CLASSNAME&quot;).method(&quot;PATTERN&quot;).return
+• python2.module(&quot;MODULENAME&quot;).function(&quot;PATTERN&quot;)
+• python2.module(&quot;MODULENAME&quot;).function(&quot;PATTERN&quot;).return
+• python3.module(&quot;MODULENAME&quot;).function(&quot;PATTERN&quot;)
+• python3.module(&quot;MODULENAME&quot;).function(&quot;PATTERN&quot;).return</pre>
+<p>Tapset Functions <br/>
+</p> <pre>Some of the more commonly used tapset functions
+• addr:long ()
+• backtrace:string ()
+• caller:string ()
+• caller_addr:long ()
+• cmdline_arg:string (N:long)
+• cmdline_args:string (N:long,m:long,delim:string)
+• cmdline_str:string ()
+• env_var:string (name:string)
+• execname:string ()
+• int_arg:long (N:long)
+• isinstr:long(s1:string,s2:string)
+• long_arg:long (N:long)
+• modname:string ()
+• module_name:string ()
+• pid:long ()
+• pn:string ()
+• pointer_arg:string (N:long)
+• pp:string ()
+• print_backtrace ()
+• probefunc:string ()
+• register:long(name:string)
+• str_replace:string(prnt_str:string,srch_str:string,rplc_str:string)
+• stringat:long(str:string,pos:long)
+• strlen:long(str:string)
+• strtol:long(str:string,base:long)
+• substr:string(str:string,start:long,length:long)
+• user_long:long(addr:long)
+• user_string:string(addr:long)</pre>
+ <h2>SEE ALSO</h2>
+<pre><i>stap</i>(1)
+</pre> <h2>BUGS</h2>
+<p>Use the Bugzilla link of the project web page or our mailing list. <b>http://sourceware.org/systemtap/</b>,<b>&lt;systemtap@sourceware.org&gt;</b>.</p>

@@ -8,80 +8,78 @@ url: "/docs/linux/man/1-stellarium/"
 description: "stellarium – A real-time realistic planetarium"
 ---
 
-<p> stellarium &#8211; A real-time realistic planetarium </p>
-<h2>SYNOPSIS</h2>
-<p> stellarium [<code>OPTIONS</code>]</p>
-<h2>DESCRIPTION</h2>
-<p> Stellarium is a free GPL software which renders realistic skies in real time with OpenGL. It is available for Linux/Unix, Windows and MacOSX. With Stellarium, you really see what you can see with your eyes, binoculars or a small telescope.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-v, --version</code></dt>
-<dd> Print program name and version and exit.</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Print a brief synopsis of program options and exit.</dd>
-<dt><code>--safe-mode</code></dt>
-<dd> Do not use OpenGL2 features (such as shaders). Useful on systems that report support for OpenGL 2, but its implementation is buggy. Used as a work-around for the &#8220;broken fonts&#8221; bug.</dd>
-<dt><code>-c, --config-file</code> <i>file</i></dt>
-<dd> Use <i>file</i> for the config filename instead of the default <i>config.ini</i>.</dd>
-<dt><code>-u, --user-dir</code> <i>dir</i></dt>
-<dd> Use <i>dir</i> instead of the default user data directory (<i></i>$HOME<i>/.stellarium/</i> on *nix operating systems).</dd>
-<dt><code>-f, --full-screen</code> <i>yes|no</i></dt>
-<dd> With argument <i>yes</i> or <i>no</i> over-rides the full screen setting in the config file. The setting is saved in the config-file and as such will be the default for subsequent invocations of Stellarium.</dd>
-<dt><code>--screenshot-dir</code> <i>dir</i></dt>
-<dd> Set the directory into which screenshots will be saved to <i>dir</i>, instead of the default (which is <tt>$HOME</tt> on *nix operating systems).</dd>
-<dt><code>--home-planet</code> <i>planet-name</i></dt>
-<dd> Specify observer planet. <i>planet-name</i> is an English name, and should refer to an object defined in the <i>ssystem.ini</i> file.</dd>
-<dt><code>--altitude</code> <i>alt</i></dt>
-<dd> Specify the initial observer altitude, where <i>alt</i> is the altitude in meters.</dd>
-<dt><code>--longitude</code> <i>lon</i></dt>
-<dd> Specify the initial observer longitude, where <i>lon</i> is the longitude. The format is illustrated by this example: +4d16&#8217;12&quot; which refers to 4 degrees, 16 minutes and 12 arc seconds East. Westerly longitudes should be prefixed with <tt>&quot;-&quot;</tt>.</dd>
-<dt><code>--latitude</code> <i>lat</i></dt>
-<dd> Specify the initial observer latitude, where <i>lat</i> is the latitude. The format is illustrated by this example: +53d58&#8217;16.65&quot; which refers to 53 degrees, 58 minutes and 16.65 arc seconds North. Southerly latitudes should be prefixed with <tt>&quot;-&quot;</tt>.</dd>
-<dt><code>--list-landscapes</code></dt>
-<dd> Print a list of landscape names and exit.</dd>
-<dt><code>--landscape</code> <i>name</i></dt>
-<dd> Start Stellarium using landscape <i>name</i>. Refer to <code>--list-landscapes</code> for possible names.</dd>
-<dt><code>--sky-date</code> <i>date</i></dt>
-<dd> Specify sky date in format yyyymmdd.</dd>
-<dt><code>--sky-time</code> <i>time</i></dt>
-<dd> Specify sky time in format hh:mm:ss.</dd>
-<dt><code>--fov</code> <i>fov</i></dt>
-<dd> Specify the field of view (<i>fov</i> degrees).</dd>
-<dt><code>--projection-type</code> <i>p</i></dt>
-<dd> Specify projection type, <i>p</i>. Permitted values of <i>p</i> are: equalarea, stereographic, fisheye, cylinder, mercator, perspective, and orthographic.</dd></dl>
-<h2>RETURN VALUE</h2>
-<dl>
-<dt>0</dt>
-<dd> Completed successfully.</dd>
-<dt>not 0</dt>
-<dd> Some sort of error.</dd></dl>
-<h2>FILES</h2>
-<p> Note: file locations on non-*nix operating systems (include OSX) may vary. Please refer to the Stellarium User Guide for more details, as well as information on how to customise the Stellarium data files.</p>
-<dl>
-<dt><i>/usr/share/stellarium/</i></dt>
-<dd> This is the Installation Data Directory set at compile-time.</dd>
-<dt><i>$HOME/.stellarium/</i></dt>
-<dd> This is the User Data Directory, which may be over-ridden using command line option <code>-u</code>. It contains the user&#8217;s settings, extra landscapes, scripts, and can also be used to over-ride data files which are provided with the default install.</dd>
-<dt><i>$HOME/.stellarium/config.ini</i></dt>
-<dd> The default main configuration file is <i>config.ini</i>. Refer to <code>-c</code> above to use a different filename and to <code>-u</code> to use a different User Data Directory.</dd>
-<dt><i>$HOME/</i></dt>
-<dd> The default screenshot directory. Refer to <code>--screenshot-dir</code> to use a different path.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <i>celestia</i>(1).</p>
-<h2>NOTES</h2>
-<p> Sources of more information:</p>
-<dl>
-<dt>Websites</dt>
-<dd> Main website: &lt;<a rel="nofollow" href="http://stellarium.org/">http://stellarium.org/</a>&gt; </dd>
-<p> Wiki: &lt;<a rel="nofollow" href="http://stellarium.org/wiki/">http://stellarium.org/wiki/</a>&gt; </p>
-<p> Forums: &lt;<a rel="nofollow" href="http://sourceforge.net/projects/stellarium/forums">http://sourceforge.net/projects/stellarium/forums</a>&gt; </p>
-<p> Downloads: &lt;<a rel="nofollow" href="http://sourceforge.net/projects/stellarium/files/">http://sourceforge.net/projects/stellarium/files/</a>&gt; </p>
-<p> Support Requests: &lt;<a rel="nofollow" href="https://answers.launchpad.net/stellarium">https://answers.launchpad.net/stellarium</a>&gt; </p>
-<p> Bug Tracker: &lt;<a rel="nofollow" href="https://bugs.launchpad.net/stellarium">https://bugs.launchpad.net/stellarium</a>&gt;</p>
-<dt>The Stellarium User Guide</dt>
-<dd> Visit the downloads page to get a PDF copy of the Stellarium User Guide.</dd></dl>
-<h2>BUGS</h2>
-<p> Please report bugs using the bug tracker link in the NOTES section of this page.</p>
-<h2>AUTHOR</h2>
-<p> Fabien Chereau, Rob Spearman, Johan Meuris, Matthew Gates, Johannes Gajdosik, Nigel Kerr, Andras Mohari, Bogdan Marinov, Timothy Reaves, Mike Storm, Diego Marcos, Guillaume Chereau, Alexander Wolf, Georg Zotti </p>
-<p> x14817 </p>
+<p>stellarium – A real-time realistic planetarium</p> <h2>SYNOPSIS</h2>
+<pre><code>stellarium [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>Stellarium is a free GPL software which renders realistic skies in real time with OpenGL. It is available for Linux/Unix, Windows and MacOSX. With Stellarium, you really see what you can see with your eyes, binoculars or a small telescope.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-v, --version</b></dt> 
+<dd>Print program name and version and exit.</dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Print a brief synopsis of program options and exit.</dd> 
+<dt><b>-c, --config-file</b> <i>file</i></dt> 
+<dd>Use <i>file</i> for the config filename instead of the default <i>config.ini</i>.</dd> 
+<dt><b>-u, --user-dir</b> <i>dir</i></dt> 
+<dd>Use <i>dir</i> instead of the default user data directory (<i>$HOME</i><i>/.stellarium/</i> on *nix operating systems).</dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Even more diagnostic output in logfile (esp. multimedia handling).</dd> 
+<dt><b>--scale-gui</b> <i>scale factor</i></dt> 
+<dd>Scaling the GUI according to scale factor.</dd> 
+<dt><b>-d, --dump-opengl-details</b></dt> 
+<dd>Dump information about OpenGL support to logfile. Use this is you have graphics problems and want to send a bug report.</dd> 
+<dt><b>-f, --full-screen</b> <i>yes|no</i></dt> 
+<dd>With argument <i>yes</i> or <i>no</i> over-rides the full screen setting in the config file. The setting is saved in the config-file and as such will be the default for subsequent invocations of Stellarium.</dd> 
+<dt><b>--screenshot-dir</b> <i>dir</i></dt> 
+<dd>Set the directory into which screenshots will be saved to <i>dir</i>, instead of the default (which is $HOME on *nix operating systems).</dd> 
+<dt><b>--startup-script</b> <i>script</i></dt> 
+<dd>Specify name of startup script.</dd> 
+<dt><b>--home-planet</b> <i>planet-name</i></dt> 
+<dd>Specify observer planet. <i>planet-name</i> is an English name, and should refer to an object defined in the <i>ssystem.ini</i> file.</dd> 
+<dt><b>--altitude</b> <i>alt</i></dt> 
+<dd>Specify the initial observer altitude, where <i>alt</i> is the altitude in meters.</dd> 
+<dt><b>--longitude</b> <i>lon</i></dt> 
+<dd>Specify the initial observer longitude, where <i>lon</i> is the longitude. The format is illustrated by this example: +4d16'12&quot; which refers to 4 degrees, 16 minutes and 12 arc seconds East. Westerly longitudes should be prefixed with &quot;-&quot;.</dd> 
+<dt><b>--latitude</b> <i>lat</i></dt> 
+<dd>Specify the initial observer latitude, where <i>lat</i> is the latitude. The format is illustrated by this example: +53d58'16.65&quot; which refers to 53 degrees, 58 minutes and 16.65 arc seconds North. Southerly latitudes should be prefixed with &quot;-&quot;.</dd> 
+<dt><b>--list-landscapes</b></dt> 
+<dd>Print a list of landscape names and exit.</dd> 
+<dt><b>--landscape</b> <i>name</i></dt> 
+<dd>Start Stellarium using landscape <i>name</i>. Refer to <b>--list-landscapes</b> for possible names.</dd> 
+<dt><b>--sky-date</b> <i>date</i></dt> 
+<dd>Specify sky date in format yyyymmdd.</dd> 
+<dt><b>--sky-time</b> <i>time</i></dt> 
+<dd>Specify sky time in format hh:mm:ss.</dd> 
+<dt><b>--fov</b> <i>fov</i></dt> 
+<dd>Specify the field of view (<i>fov</i> degrees).</dd> 
+<dt><b>--projection-type</b> <i>p</i></dt> 
+<dd>Specify projection type, <i>p</i>. Permitted values of <i>p</i> are: equalarea, stereographic, fisheye, cylinder, mercator, perspective, and orthographic.</dd> 
+<dt><b>--restore-defaults</b></dt> 
+<dd>Delete existing config.ini and use defaults.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<dl> 
+<dt>0</dt> 
+<dd>Completed successfully.</dd> 
+<dt>not 0</dt> 
+<dd>Some sort of error.</dd>
+</dl> <h2>FILES</h2>
+<p>Note: file locations on non-*nix operating systems (include OSX) may vary. Please refer to the Stellarium User Guide for more details, as well as information on how to customise the Stellarium data files.</p>
+<dl> 
+<dt><i>/usr/share/stellarium/</i></dt> 
+<dd>This is the Installation Data Directory set at compile-time.</dd> 
+<dt><i>$HOME</i><i>/.stellarium/</i></dt> 
+<dd>This is the User Data Directory, which may be over-ridden using command line option <b>-u</b>. It contains the user's settings, extra landscapes, scripts, and can also be used to over-ride data files which are provided with the default install.</dd> 
+<dt><i>$HOME</i><i>/.stellarium/config.ini</i></dt> 
+<dd>The default main configuration file is <i>config.ini</i>. Refer to <b>-c</b> above to use a different filename and to <b>-u</b> to use a different User Data Directory.</dd> 
+<dt><i>$HOME</i><i>/</i></dt> 
+<dd>The default screenshot directory. Refer to <b>--screenshot-dir</b> to use a different path.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>celestia</b>(1).</p> <h2>NOTES</h2>
+<p>Sources of more information:</p>
+<dl> 
+<dt>Websites</dt> 
+<dd>Main website: &lt;http://stellarium.org/&gt; <p>Wiki: &lt;http://stellarium.org/wiki/&gt;</p> <p>Forums: &lt;http://sourceforge.net/projects/stellarium/forums&gt;</p> <p>Downloads: &lt;http://sourceforge.net/projects/stellarium/files/&gt;</p> <p>Support Requests: &lt;https://answers.launchpad.net/stellarium&gt;</p> <p>Bug Tracker: &lt;https://bugs.launchpad.net/stellarium&gt;</p> </dd> 
+<dt>The Stellarium User Guide</dt> 
+<dd>Visit the downloads page to get a PDF copy of the Stellarium User Guide.</dd>
+</dl> <h2>BUGS</h2>
+<p>Please report bugs using the bug tracker link in the NOTES section of this page.</p> <h2>AUTHOR</h2>
+<p>Fabien Chereau, Rob Spearman, Johan Meuris, Matthew Gates, Johannes Gajdosik, Nigel Kerr, Andras Mohari, Bogdan Marinov, Timothy Reaves, Mike Storm, Diego Marcos, Guillaume Chereau, Alexander Wolf, Georg Zotti</p>
+<p>x14817</p>

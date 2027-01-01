@@ -11265,17 +11265,17 @@
 {"id": 302323, "section": "1", "name": "sqlgrey", "url": "/docs/linux/man/1-sqlgrey/", "title": "sqlgrey(1)", "description": "sqlgrey – Postfix Greylisting Policy Server"}
 {"id": 302324, "section": "1", "name": "sqlite", "url": "/docs/linux/man/1-sqlite/", "title": "sqlite(1)", "description": "sqlite – A command line interface for SQLite"}
 {"id": 302325, "section": "1", "name": "sqlite3", "url": "/docs/linux/man/1-sqlite3/", "title": "sqlite3(1)", "description": "sqlite3 – A command line interface for SQLite version 3"}
-{"id": 302326, "section": "1", "name": "sqlrw", "url": "/docs/linux/man/1-sqlrw/", "title": "sqlrw(1)", "description": ""}
+{"id": 302326, "section": "1", "name": "sqlrw", "url": "/docs/linux/man/1-sqlrw/", "title": "sqlrw(1)", "description": "sqlrw – Reserved SQL words by standard and vendors."}
 {"id": 302327, "section": "1", "name": "sqlselect_to_db", "url": "/docs/linux/man/1-sqlselect_to_db/", "title": "sqlselect_to_db(1)", "description": "sqlselect_to_db – convert MySQL or MariaDB selected tables to fsdb"}
 {"id": 302328, "section": "1", "name": "sqlsharp", "url": "/docs/linux/man/1-sqlsharp/", "title": "sqlsharp(1)", "description": "sqlsharp – Mono SQL Query command-line tool"}
-{"id": 302329, "section": "1", "name": "squeak", "url": "/docs/linux/man/1-squeak/", "title": "squeak(1)", "description": "squeak, inisqueak – Unix Squeak virtual machine and installer"}
+{"id": 302329, "section": "1", "name": "squeak", "url": "/docs/linux/man/1-squeak/", "title": "squeak(1)", "description": "squeak – Unix Squeak virtual machine launcher"}
 {"id": 302330, "section": "1", "name": "squidclient", "url": "/docs/linux/man/1-squidclient/", "title": "squidclient(1)", "description": "squidclient – A simple HTTP web client tool"}
 {"id": 302331, "section": "1", "name": "srancid", "url": "/docs/linux/man/1-srancid/", "title": "srancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 302332, "section": "1", "name": "src2man", "url": "/docs/linux/man/1-src2man/", "title": "src2man(1)", "description": "src2man – extract man pages from source files."}
 {"id": 302333, "section": "1", "name": "srch_strings", "url": "/docs/linux/man/1-srch_strings/", "title": "srch_strings(1)", "description": "srch_strings – display printable strings in files"}
 {"id": 302334, "section": "1", "name": "srcredact", "url": "/docs/linux/man/1-srcredact/", "title": "srcredact(1)", "description": "srcredact – a program for redaction of text files"}
 {"id": 302335, "section": "1", "name": "srftopam", "url": "/docs/linux/man/1-srftopam/", "title": "srftopam(1)", "description": "srftopam – convert a SRF image file to Netpbm images"}
-{"id": 302336, "section": "1", "name": "srm", "url": "/docs/linux/man/1-srm/", "title": "srm(1)", "description": "srm – securely remove files or directories"}
+{"id": 302336, "section": "1", "name": "srm", "url": "/docs/linux/man/1-srm/", "title": "srm(1)", "description": "srm – secure remove (secure_deletion toolkit)"}
 {"id": 302337, "section": "1", "name": "srp_daemon", "url": "/docs/linux/man/1-srp_daemon/", "title": "srp_daemon(1)", "description": "srp_daemon – Discovers SRP targets in an InfiniBand Fabric"}
 {"id": 302338, "section": "1", "name": "ssconvert", "url": "/docs/linux/man/1-ssconvert/", "title": "ssconvert(1)", "description": "ssconvert – a command line spreadsheet format converter"}
 {"id": 302339, "section": "1", "name": "ssdeep", "url": "/docs/linux/man/1-ssdeep/", "title": "ssdeep(1)", "description": "ssdeep – Computes context triggered piecewise hashes (fuzzy hashes)"}
@@ -11284,7 +11284,7 @@
 {"id": 302342, "section": "1", "name": "ssh-add", "url": "/docs/linux/man/1-ssh-add/", "title": "ssh-add(1)", "description": "ssh-add – adds private key identities to the OpenSSH authentication agent"}
 {"id": 302343, "section": "1", "name": "ssh-agent", "url": "/docs/linux/man/1-ssh-agent/", "title": "ssh-agent(1)", "description": "ssh-agent – OpenSSH authentication agent"}
 {"id": 302344, "section": "1", "name": "ssh-argv0", "url": "/docs/linux/man/1-ssh-argv0/", "title": "ssh-argv0(1)", "description": "ssh-argv0 – replaces the old ssh command-name as hostname handling"}
-{"id": 302345, "section": "1", "name": "ssh-askpass", "url": "/docs/linux/man/1-ssh-askpass/", "title": "ssh-askpass(1)", "description": "gnome-ssh-askpass – prompts a user for a passphrase using GNOME"}
+{"id": 302345, "section": "1", "name": "ssh-askpass", "url": "/docs/linux/man/1-ssh-askpass/", "title": "ssh-askpass(1)", "description": "ksshaskpass – prompts a user for a passphrase using KDE"}
 {"id": 302346, "section": "1", "name": "ssh-copy-id", "url": "/docs/linux/man/1-ssh-copy-id/", "title": "ssh-copy-id(1)", "description": "ssh-copy-id – use locally available keys to authorise logins on a remote machine"}
 {"id": 302347, "section": "1", "name": "ssh-import-id-gh", "url": "/docs/linux/man/1-ssh-import-id-gh/", "title": "ssh-import-id-gh(1)", "description": "ssh-import-id – retrieve one or more public keys from a public keyserver and append them to the current user's authorized_keys file (or some other specified file)"}
 {"id": 302348, "section": "1", "name": "ssh-import-id-lp", "url": "/docs/linux/man/1-ssh-import-id-lp/", "title": "ssh-import-id-lp(1)", "description": "ssh-import-id – retrieve one or more public keys from a public keyserver and append them to the current user's authorized_keys file (or some other specified file)"}
@@ -11303,7 +11303,7 @@
 {"id": 302361, "section": "1", "name": "ssindex", "url": "/docs/linux/man/1-ssindex/", "title": "ssindex(1)", "description": "ssindex – generate index data for spreadsheet files"}
 {"id": 302362, "section": "1", "name": "ssldump", "url": "/docs/linux/man/1-ssldump/", "title": "ssldump(1)", "description": "ssldump – dump SSL traffic on a network"}
 {"id": 302363, "section": "1", "name": "sslscan", "url": "/docs/linux/man/1-sslscan/", "title": "sslscan(1)", "description": "sslscan – Fast SSL/TLS scanner"}
-{"id": 302364, "section": "1", "name": "sslsplit", "url": "/docs/linux/man/1-sslsplit/", "title": "sslsplit(1)", "description": "sslsplit — transparent SSL/TLS interception"}
+{"id": 302364, "section": "1", "name": "sslsplit", "url": "/docs/linux/man/1-sslsplit/", "title": "sslsplit(1)", "description": "sslsplit – transparent SSL/TLS interception"}
 {"id": 302365, "section": "1", "name": "sslswamp", "url": "/docs/linux/man/1-sslswamp/", "title": "sslswamp(1)", "description": "swamp – SSL/TLS load-tester based on OpenSSL"}
 {"id": 302366, "section": "1", "name": "ssltap", "url": "/docs/linux/man/1-ssltap/", "title": "ssltap(1)", "description": "ssltap – Tap into SSL connections and display the data going by"}
 {"id": 302367, "section": "1", "name": "sss_ssh_authorizedkeys", "url": "/docs/linux/man/1-sss_ssh_authorizedkeys/", "title": "sss_ssh_authorizedkeys(1)", "description": "sss_ssh_authorizedkeys – get OpenSSH authorized keys"}
@@ -11395,7 +11395,7 @@
 {"id": 302453, "section": "1", "name": "stream", "url": "/docs/linux/man/1-stream/", "title": "stream(1)", "description": "stream – a lightweight tool to stream one or more pixel components of the image or portion of the image to your choice of storage formats."}
 {"id": 302454, "section": "1", "name": "streamer", "url": "/docs/linux/man/1-streamer/", "title": "streamer(1)", "description": "streamer – record audio and/or video"}
 {"id": 302455, "section": "1", "name": "streamzip", "url": "/docs/linux/man/1-streamzip/", "title": "streamzip(1)", "description": "streamzip – create a zip file from stdin"}
-{"id": 302456, "section": "1", "name": "strfile", "url": "/docs/linux/man/1-strfile/", "title": "strfile(1)", "description": "strfile – create a random access file for storing strings unstr – dump strings in pointer order"}
+{"id": 302456, "section": "1", "name": "strfile", "url": "/docs/linux/man/1-strfile/", "title": "strfile(1)", "description": "strfile – create a random access file for storing strings unstr - dump strings in pointer order"}
 {"id": 302457, "section": "1", "name": "strings", "url": "/docs/linux/man/1-strings/", "title": "strings(1)", "description": "strings – print the sequences of printable characters in files"}
 {"id": 302458, "section": "1", "name": "strip", "url": "/docs/linux/man/1-strip/", "title": "strip(1)", "description": "strip – discard symbols and other data from object files"}
 {"id": 302459, "section": "1", "name": "strongimcv_pki-acert", "url": "/docs/linux/man/1-strongimcv_pki-acert/", "title": "strongimcv_pki-acert(1)", "description": "pki –acert – Issue an attribute certificate"}
@@ -11424,7 +11424,7 @@
 {"id": 302482, "section": "1", "name": "strongswan_pki-verify", "url": "/docs/linux/man/1-strongswan_pki-verify/", "title": "strongswan_pki-verify(1)", "description": "pki –verify – Verify a certificate using a CA certificate"}
 {"id": 302483, "section": "1", "name": "strongswan_pki", "url": "/docs/linux/man/1-strongswan_pki/", "title": "strongswan_pki(1)", "description": "pki – Simple public key infrastructure (PKI) management tool"}
 {"id": 302484, "section": "1", "name": "stty", "url": "/docs/linux/man/1-stty/", "title": "stty(1)", "description": "stty – change and print terminal line settings"}
-{"id": 302485, "section": "1", "name": "stubmaker", "url": "/docs/linux/man/1-stubmaker/", "title": "stubmaker(1)", "description": ""}
+{"id": 302485, "section": "1", "name": "stubmaker", "url": "/docs/linux/man/1-stubmaker/", "title": "stubmaker(1)", "description": "stubmaker – Generates client stubs from a WSDL file."}
 {"id": 302486, "section": "1", "name": "stubmaker-pl", "url": "/docs/linux/man/1-stubmaker-pl/", "title": "stubmaker-pl(1)", "description": ""}
 {"id": 302487, "section": "1", "name": "sty2dtx", "url": "/docs/linux/man/1-sty2dtx/", "title": "sty2dtx(1)", "description": "sty2dtx – Converts a LaTeX .sty file to a documented .dtx file"}
 {"id": 302488, "section": "1", "name": "su", "url": "/docs/linux/man/1-su/", "title": "su(1)", "description": "su – run a command with substitute user and group ID"}
@@ -11432,7 +11432,7 @@
 {"id": 302490, "section": "1", "name": "submit", "url": "/docs/linux/man/1-submit/", "title": "submit(1)", "description": "qsub, qsh, qlogin, qrsh, qalter, qresub – submit jobs to xxQS_NAMExx"}
 {"id": 302491, "section": "1", "name": "subnetcalc", "url": "/docs/linux/man/1-subnetcalc/", "title": "subnetcalc(1)", "description": "subnetcalc – IPv4/IPv6 Subnet Calculator"}
 {"id": 302492, "section": "1", "name": "subtitles", "url": "/docs/linux/man/1-subtitles/", "title": "subtitles(1)", "description": "subtitles – display subtitles within xawtv."}
-{"id": 302493, "section": "1", "name": "sucrack", "url": "/docs/linux/man/1-sucrack/", "title": "sucrack(1)", "description": "sucrack is a multithreaded Linux/UNIX tool for brute-force cracking of local user accounts via su."}
+{"id": 302493, "section": "1", "name": "sucrack", "url": "/docs/linux/man/1-sucrack/", "title": "sucrack(1)", "description": "sucrack – is a multithreaded Linux/UNIX tool for brute-force cracking of local user accounts via su."}
 {"id": 302494, "section": "1", "name": "sudo", "url": "/docs/linux/man/1-sudo/", "title": "sudo(1)", "description": "sudo, sudoedit – execute a command as another user"}
 {"id": 302495, "section": "1", "name": "sum", "url": "/docs/linux/man/1-sum/", "title": "sum(1)", "description": "sum – checksum and count the blocks in a file"}
 {"id": 302496, "section": "1", "name": "sunicontopnm", "url": "/docs/linux/man/1-sunicontopnm/", "title": "sunicontopnm(1)", "description": "sunicontopnm – convert a Sun icon into a Netpbm image"}
@@ -11455,7 +11455,7 @@
 {"id": 302513, "section": "1", "name": "svgtopam", "url": "/docs/linux/man/1-svgtopam/", "title": "svgtopam(1)", "description": "svgtopam – convert an SVG (Scalable Vector Graphics) image to Netpbm format"}
 {"id": 302514, "section": "1", "name": "svgx", "url": "/docs/linux/man/1-svgx/", "title": "svgx(1)", "description": "svgx – extract gradients from SVG files."}
 {"id": 302515, "section": "1", "name": "svlc", "url": "/docs/linux/man/1-svlc/", "title": "svlc(1)", "description": "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"}
-{"id": 302516, "section": "1", "name": "svn-bisect", "url": "/docs/linux/man/1-svn-bisect/", "title": "svn-bisect(1)", "description": ""}
+{"id": 302516, "section": "1", "name": "svn-bisect", "url": "/docs/linux/man/1-svn-bisect/", "title": "svn-bisect(1)", "description": "svn-bisect – Bisect Subversion revisions to find a regression"}
 {"id": 302517, "section": "1", "name": "svn", "url": "/docs/linux/man/1-svn/", "title": "svn(1)", "description": "svn – Subversion command line client tool"}
 {"id": 302518, "section": "1", "name": "svnadmin", "url": "/docs/linux/man/1-svnadmin/", "title": "svnadmin(1)", "description": "svnadmin – Subversion repository administration tool"}
 {"id": 302519, "section": "1", "name": "svndumpfilter", "url": "/docs/linux/man/1-svndumpfilter/", "title": "svndumpfilter(1)", "description": "svndumpfilter – Filter a subversion repository 'dumpfile'."}
@@ -11464,7 +11464,7 @@
 {"id": 302522, "section": "1", "name": "svnrdump", "url": "/docs/linux/man/1-svnrdump/", "title": "svnrdump(1)", "description": "svnrdump – Subversion remote repository dumper and loader"}
 {"id": 302523, "section": "1", "name": "svnsync", "url": "/docs/linux/man/1-svnsync/", "title": "svnsync(1)", "description": "svnsync – Subversion repository synchronization tool"}
 {"id": 302524, "section": "1", "name": "svnversion", "url": "/docs/linux/man/1-svnversion/", "title": "svnversion(1)", "description": "svnversion – Produce a compact version identifier for a working copy."}
-{"id": 302525, "section": "1", "name": "swaks", "url": "/docs/linux/man/1-swaks/", "title": "swaks(1)", "description": ""}
+{"id": 302525, "section": "1", "name": "swaks", "url": "/docs/linux/man/1-swaks/", "title": "swaks(1)", "description": "Swaks – Swiss Army Knife SMTP, the all-purpose SMTP transaction tester"}
 {"id": 302526, "section": "1", "name": "swappo", "url": "/docs/linux/man/1-swappo/", "title": "swappo(1)", "description": "swappo – swap msgid and msgstr fields in a PO file"}
 {"id": 302527, "section": "1", "name": "swatch", "url": "/docs/linux/man/1-swatch/", "title": "swatch(1)", "description": "swatch – simple watcher"}
 {"id": 302528, "section": "1", "name": "swift", "url": "/docs/linux/man/1-swift/", "title": "swift(1)", "description": "swift – OpenStack Swift client tool"}
