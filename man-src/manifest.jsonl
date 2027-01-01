@@ -92448,3 +92448,139 @@
 {"id": 387640, "section": "4", "name": "altera_sdcardc", "url": "/docs/linux/man/4-altera_sdcardc/", "title": "altera_sdcardc(4)", "description": "altera_sdcard – driver for the Altera University Program Secure Data Card IP Core"}
 {"id": 387641, "section": "4", "name": "altq", "url": "/docs/linux/man/4-altq/", "title": "ALTQ(4)", "description": "ALTQ – alternate queuing of network packets"}
 {"id": 387642, "section": "4", "name": "amdpm", "url": "/docs/linux/man/4-amdpm/", "title": "amdpm(4)", "description": "amdpm – AMD 756/766/768/8111 Power Management controller driver"}
+{"id": 387643, "section": "4", "name": "amdsbwd", "url": "/docs/linux/man/4-amdsbwd/", "title": "amdsbwd(4)", "description": "amdsbwd – device driver for the AMD southbridge watchdog timers"}
+{"id": 387644, "section": "4", "name": "amdsmb", "url": "/docs/linux/man/4-amdsmb/", "title": "amdsmb(4)", "description": "amdsmb – AMD-8111 SMBus 2.0 controller driver"}
+{"id": 387645, "section": "4", "name": "amdsmn", "url": "/docs/linux/man/4-amdsmn/", "title": "amdsmn(4)", "description": "amdsmn – device driver for AMD processor System Management Network"}
+{"id": 387646, "section": "4", "name": "amdtemp", "url": "/docs/linux/man/4-amdtemp/", "title": "amdtemp(4)", "description": "amdtemp – device driver for AMD processor on-die digital thermal sensor"}
+{"id": 387647, "section": "4", "name": "amr", "url": "/docs/linux/man/4-amr/", "title": "amr(4)", "description": "amr – MegaRAID SCSI/ATA/SATA RAID driver"}
+{"id": 387648, "section": "4", "name": "an", "url": "/docs/linux/man/4-an/", "title": "an(4)", "description": "an – Aironet Communications 4500/4800 wireless network adapter driver"}
+{"id": 387649, "section": "4", "name": "aout", "url": "/docs/linux/man/4-aout/", "title": "aout(4)", "description": "aout – kernel support for executing binary files in legacy a.out format"}
+{"id": 387650, "section": "4", "name": "apic", "url": "/docs/linux/man/4-apic/", "title": "apic(4)", "description": "apic – Advanced Programmable Interrupt Controller (APIC) driver"}
+{"id": 387651, "section": "4", "name": "arcmsr", "url": "/docs/linux/man/4-arcmsr/", "title": "arcmsr(4)", "description": "arcmsr – Areca RAID Controller driver"}
+{"id": 387652, "section": "4", "name": "arp", "url": "/docs/linux/man/4-arp/", "title": "arp(4)", "description": "arp – Address Resolution Protocol"}
+{"id": 387653, "section": "4", "name": "asmc", "url": "/docs/linux/man/4-asmc/", "title": "asmc(4)", "description": "asmc – device driver for the Apple System Management Controller (SMC)"}
+{"id": 387654, "section": "4", "name": "at45d", "url": "/docs/linux/man/4-at45d/", "title": "at45d(4)", "description": "at45d – driver for DataFlash(tm) non-volatile storage devices"}
+{"id": 387655, "section": "4", "name": "ata", "url": "/docs/linux/man/4-ata/", "title": "ata(4)", "description": "ata – generic ATA/SATA controller driver"}
+{"id": 387656, "section": "4", "name": "atf-test-case", "url": "/docs/linux/man/4-atf-test-case/", "title": "atf-test-case(4)", "description": "atf-test-case – generic description of test cases"}
+{"id": 387657, "section": "4", "name": "ath", "url": "/docs/linux/man/4-ath/", "title": "ath(4)", "description": "ath – Atheros IEEE 802.11 wireless network driver"}
+{"id": 387658, "section": "4", "name": "ath_ahb", "url": "/docs/linux/man/4-ath_ahb/", "title": "ath_ahb(4)", "description": "ath_ahb – Atheros AHB device glue"}
+{"id": 387659, "section": "4", "name": "ath_hal", "url": "/docs/linux/man/4-ath_hal/", "title": "ath_hal(4)", "description": "ath_hal – Atheros Hardware Access Layer (HAL)"}
+{"id": 387660, "section": "4", "name": "ath_pci", "url": "/docs/linux/man/4-ath_pci/", "title": "ath_pci(4)", "description": "ath_pci – Atheros PCI device glue"}
+{"id": 387661, "section": "4", "name": "atkbd", "url": "/docs/linux/man/4-atkbd/", "title": "atkbd(4)", "description": "atkbd – the AT keyboard interface"}
+{"id": 387662, "section": "4", "name": "atkbdc", "url": "/docs/linux/man/4-atkbdc/", "title": "atkbdc(4)", "description": "atkbdc – the AT keyboard controller interface"}
+{"id": 387663, "section": "4", "name": "atp", "url": "/docs/linux/man/4-atp/", "title": "atp(4)", "description": "atp – Apple touchpad driver"}
+{"id": 387664, "section": "4", "name": "atrtc", "url": "/docs/linux/man/4-atrtc/", "title": "atrtc(4)", "description": "atrtc – AT Real-Time Clock (RTC) driver"}
+{"id": 387665, "section": "4", "name": "atse", "url": "/docs/linux/man/4-atse/", "title": "atse(4)", "description": "atse – driver for the Altera Triple-Speed Ethernet MegaCore"}
+{"id": 387666, "section": "4", "name": "attimer", "url": "/docs/linux/man/4-attimer/", "title": "attimer(4)", "description": "attimer – i8254 Programmable Interval Timer (AT Timer) driver"}
+{"id": 387667, "section": "4", "name": "audit", "url": "/docs/linux/man/4-audit/", "title": "audit(4)", "description": "audit – Security Event Audit"}
+{"id": 387668, "section": "4", "name": "auditpipe", "url": "/docs/linux/man/4-auditpipe/", "title": "auditpipe(4)", "description": "auditpipe – pseudo-device for live audit event tracking"}
+{"id": 387669, "section": "4", "name": "aue", "url": "/docs/linux/man/4-aue/", "title": "aue(4)", "description": "aue – ADMtek AN986 Pegasus USB Ethernet driver"}
+{"id": 387670, "section": "4", "name": "axe", "url": "/docs/linux/man/4-axe/", "title": "axe(4)", "description": "axe – ASIX Electronics AX88x7x/760 USB Ethernet driver"}
+{"id": 387671, "section": "4", "name": "axge", "url": "/docs/linux/man/4-axge/", "title": "axge(4)", "description": "axge – ASIX Electronics AX88178A/AX88179 USB Gigabit Ethernet driver"}
+{"id": 387672, "section": "4", "name": "bce", "url": "/docs/linux/man/4-bce/", "title": "bce(4)", "description": "bce – QLogic NetXtreme II (BCM5706/5708/5709/5716) PCI/PCIe Gigabit Ethernet adapter driver"}
+{"id": 387673, "section": "4", "name": "bcma", "url": "/docs/linux/man/4-bcma/", "title": "bcma(4)", "description": "bcma – Broadcom AMBA Backplane driver"}
+{"id": 387674, "section": "4", "name": "bfe", "url": "/docs/linux/man/4-bfe/", "title": "bfe(4)", "description": "bfe – Broadcom BCM4401 Ethernet Device Driver"}
+{"id": 387675, "section": "4", "name": "bge", "url": "/docs/linux/man/4-bge/", "title": "bge(4)", "description": "bge – Broadcom BCM57xx/BCM590x Gigabit/Fast Ethernet driver"}
+{"id": 387676, "section": "4", "name": "bhnd", "url": "/docs/linux/man/4-bhnd/", "title": "bhnd(4)", "description": "bhnd – Broadcom Home Networking Division interconnect bus"}
+{"id": 387677, "section": "4", "name": "bhnd_chipc", "url": "/docs/linux/man/4-bhnd_chipc/", "title": "bhnd_chipc(4)", "description": "bhnd_chipc – Broadcom Home Networking Division ChipCommon Driver"}
+{"id": 387678, "section": "4", "name": "bhnd_pmu", "url": "/docs/linux/man/4-bhnd_pmu/", "title": "bhnd_pmu(4)", "description": "bhnd_pmu – Broadcom Home Networking Division PMU Driver"}
+{"id": 387679, "section": "4", "name": "bhndb", "url": "/docs/linux/man/4-bhndb/", "title": "bhndb(4)", "description": "bhndb – Broadcom Home Networking Division interconnect bridge driver"}
+{"id": 387680, "section": "4", "name": "bhndb_pci", "url": "/docs/linux/man/4-bhndb_pci/", "title": "bhndb_pci(4)", "description": "bhndb_pci – Broadcom Home Networking Division PCI host bridge driver"}
+{"id": 387681, "section": "4", "name": "bktr", "url": "/docs/linux/man/4-bktr/", "title": "bktr(4)", "description": "bktr – Brooktree Bt848/849/878/879 and Pinnacle PCTV video capture driver"}
+{"id": 387682, "section": "4", "name": "blackhole", "url": "/docs/linux/man/4-blackhole/", "title": "blackhole(4)", "description": "blackhole – a sysctl(8) MIB for manipulating behaviour in respect of refused SCTP, TCP, or UDP connection attempts"}
+{"id": 387683, "section": "4", "name": "bnxt", "url": "/docs/linux/man/4-bnxt/", "title": "bnxt(4)", "description": "bnxt – Broadcom NetXtreme-C/NetXtreme-E Family Ethernet driver"}
+{"id": 387684, "section": "4", "name": "bpf", "url": "/docs/linux/man/4-bpf/", "title": "bpf(4)", "description": "bpf – Berkeley Packet Filter"}
+{"id": 387685, "section": "4", "name": "bridge", "url": "/docs/linux/man/4-bridge/", "title": "bridge(4)", "description": "if_bridge – network bridge device"}
+{"id": 387686, "section": "4", "name": "brooktree", "url": "/docs/linux/man/4-brooktree/", "title": "brooktree(4)", "description": "bktr – Brooktree Bt848/849/878/879 and Pinnacle PCTV video capture driver"}
+{"id": 387687, "section": "4", "name": "bt", "url": "/docs/linux/man/4-bt/", "title": "bt(4)", "description": "bt – Buslogic/Mylex MultiMaster SCSI host adapter driver"}
+{"id": 387688, "section": "4", "name": "bwi", "url": "/docs/linux/man/4-bwi/", "title": "bwi(4)", "description": "bwi – Broadcom BCM43xx IEEE 802.11b/g wireless network driver"}
+{"id": 387689, "section": "4", "name": "bwn", "url": "/docs/linux/man/4-bwn/", "title": "bwn(4)", "description": "bwn – Broadcom BCM43xx SoftMAC IEEE 802.11 wireless network driver"}
+{"id": 387690, "section": "4", "name": "bxe", "url": "/docs/linux/man/4-bxe/", "title": "bxe(4)", "description": "bxe – QLogic NetXtreme II Ethernet 10Gb PCIe adapter driver"}
+{"id": 387691, "section": "4", "name": "bytgpio", "url": "/docs/linux/man/4-bytgpio/", "title": "bytgpio(4)", "description": "bytgpio – Intel Bay Trail SoC GPIO controller"}
+{"id": 387692, "section": "4", "name": "cam", "url": "/docs/linux/man/4-cam/", "title": "CAM(4)", "description": "CAM – Common Access Method Storage subsystem"}
+{"id": 387693, "section": "4", "name": "capsicum", "url": "/docs/linux/man/4-capsicum/", "title": "capsicum(4)", "description": "Capsicum – lightweight OS capability and sandbox framework"}
+{"id": 387694, "section": "4", "name": "cardbus", "url": "/docs/linux/man/4-cardbus/", "title": "cardbus(4)", "description": "cardbus – CardBus bus driver"}
+{"id": 387695, "section": "4", "name": "carp", "url": "/docs/linux/man/4-carp/", "title": "carp(4)", "description": "carp – Common Address Redundancy Protocol"}
+{"id": 387696, "section": "4", "name": "cas", "url": "/docs/linux/man/4-cas/", "title": "cas(4)", "description": "cas – Sun Cassini/Cassini+ and National Semiconductor DP83065 Saturn Gigabit Ethernet driver"}
+{"id": 387697, "section": "4", "name": "cbb", "url": "/docs/linux/man/4-cbb/", "title": "cbb(4)", "description": "pccbb – cardbus bridge driver"}
+{"id": 387698, "section": "4", "name": "cc", "url": "/docs/linux/man/4-cc/", "title": "cc(4)", "description": "cxgbe – Chelsio T4-, T5-, and T6-based 100Gb, 40Gb, 25Gb, 10Gb, and 1Gb Ethernet adapter driver"}
+{"id": 387699, "section": "4", "name": "cc_cdg", "url": "/docs/linux/man/4-cc_cdg/", "title": "cc_cdg(4)", "description": "cc_cdg – CDG Congestion Control Algorithm"}
+{"id": 387700, "section": "4", "name": "cc_chd", "url": "/docs/linux/man/4-cc_chd/", "title": "cc_chd(4)", "description": "cc_chd – CHD Congestion Control Algorithm"}
+{"id": 387701, "section": "4", "name": "cc_cubic", "url": "/docs/linux/man/4-cc_cubic/", "title": "cc_cubic(4)", "description": "cc_cubic – CUBIC Congestion Control Algorithm"}
+{"id": 387702, "section": "4", "name": "cc_dctcp", "url": "/docs/linux/man/4-cc_dctcp/", "title": "cc_dctcp(4)", "description": "cc_dctcp – DCTCP Congestion Control Algorithm"}
+{"id": 387703, "section": "4", "name": "cc_hd", "url": "/docs/linux/man/4-cc_hd/", "title": "cc_hd(4)", "description": "cc_hd – HD Congestion Control Algorithm"}
+{"id": 387704, "section": "4", "name": "cc_htcp", "url": "/docs/linux/man/4-cc_htcp/", "title": "cc_htcp(4)", "description": "cc_htcp – H-TCP Congestion Control Algorithm"}
+{"id": 387705, "section": "4", "name": "cc_newreno", "url": "/docs/linux/man/4-cc_newreno/", "title": "cc_newreno(4)", "description": "cc_newreno – NewReno Congestion Control Algorithm"}
+{"id": 387706, "section": "4", "name": "cc_vegas", "url": "/docs/linux/man/4-cc_vegas/", "title": "cc_vegas(4)", "description": "cc_vegas – Vegas Congestion Control Algorithm"}
+{"id": 387707, "section": "4", "name": "ccd", "url": "/docs/linux/man/4-ccd/", "title": "ccd(4)", "description": "ccd – Concatenated Disk driver"}
+{"id": 387708, "section": "4", "name": "ccr", "url": "/docs/linux/man/4-ccr/", "title": "ccr(4)", "description": "ccr – Chelsio T6 crypto accelerator driver"}
+{"id": 387709, "section": "4", "name": "ccv", "url": "/docs/linux/man/4-ccv/", "title": "ccv(4)", "description": "cxgbev – Chelsio T4-, T5-, and T6-based 100Gb, 40Gb, 25Gb, 10Gb, and 1Gb Ethernet VF driver"}
+{"id": 387710, "section": "4", "name": "cd", "url": "/docs/linux/man/4-cd/", "title": "cd(4)", "description": "cd – SCSI CD-ROM driver"}
+{"id": 387711, "section": "4", "name": "cdce", "url": "/docs/linux/man/4-cdce/", "title": "cdce(4)", "description": "cdce – USB Communication Device Class Ethernet (CDC ECM/NCM) driver"}
+{"id": 387712, "section": "4", "name": "cdceem", "url": "/docs/linux/man/4-cdceem/", "title": "cdceem(4)", "description": "cdceem – USB Communication Device Class Ethernet Emulation Model (CDC EEM) driver"}
+{"id": 387713, "section": "4", "name": "ce", "url": "/docs/linux/man/4-ce/", "title": "ce(4)", "description": "ce – driver for synchronous Cronyx Tau-PCI/32 WAN adapters"}
+{"id": 387714, "section": "4", "name": "cfi", "url": "/docs/linux/man/4-cfi/", "title": "cfi(4)", "description": "cfi, cfid – driver for Common Flash Interface (CFI) NOR flash"}
+{"id": 387715, "section": "4", "name": "cfid", "url": "/docs/linux/man/4-cfid/", "title": "cfid(4)", "description": "cfi, cfid – driver for Common Flash Interface (CFI) NOR flash"}
+{"id": 387716, "section": "4", "name": "cfiscsi", "url": "/docs/linux/man/4-cfiscsi/", "title": "cfiscsi(4)", "description": "cfiscsi – CAM Target Layer iSCSI target frontend"}
+{"id": 387717, "section": "4", "name": "cfumass", "url": "/docs/linux/man/4-cfumass/", "title": "cfumass(4)", "description": "cfumass – USB device side support for Mass Storage Class Transport"}
+{"id": 387718, "section": "4", "name": "ch", "url": "/docs/linux/man/4-ch/", "title": "ch(4)", "description": "ch – SCSI media-changer (juke box) driver"}
+{"id": 387719, "section": "4", "name": "chromebook_platform", "url": "/docs/linux/man/4-chromebook_platform/", "title": "chromebook_platform(4)", "description": "chromebook_platform – support driver for hardware on various Chromebook models"}
+{"id": 387720, "section": "4", "name": "chvgpio", "url": "/docs/linux/man/4-chvgpio/", "title": "chvgpio(4)", "description": "chvgpio – Intel Cherry View SoC GPIO controller"}
+{"id": 387721, "section": "4", "name": "ciss", "url": "/docs/linux/man/4-ciss/", "title": "ciss(4)", "description": "ciss – Common Interface for SCSI-3 Support driver"}
+{"id": 387722, "section": "4", "name": "cloudabi", "url": "/docs/linux/man/4-cloudabi/", "title": "cloudabi(4)", "description": "cloudabi, cloudabi32, cloudabi64 – CloudABI support"}
+{"id": 387723, "section": "4", "name": "cloudabi32", "url": "/docs/linux/man/4-cloudabi32/", "title": "cloudabi32(4)", "description": "cloudabi, cloudabi32, cloudabi64 – CloudABI support"}
+{"id": 387724, "section": "4", "name": "cloudabi64", "url": "/docs/linux/man/4-cloudabi64/", "title": "cloudabi64(4)", "description": "cloudabi, cloudabi32, cloudabi64 – CloudABI support"}
+{"id": 387725, "section": "4", "name": "cmx", "url": "/docs/linux/man/4-cmx/", "title": "cmx(4)", "description": "cmx – Omnikey CardMan 4040 smartcard reader device driver"}
+{"id": 387726, "section": "4", "name": "coretemp", "url": "/docs/linux/man/4-coretemp/", "title": "coretemp(4)", "description": "coretemp – device driver for Intel Core on-die digital thermal sensor"}
+{"id": 387727, "section": "4", "name": "cp", "url": "/docs/linux/man/4-cp/", "title": "cp(4)", "description": "cp – driver for synchronous Cronyx Tau-PCI WAN adapters"}
+{"id": 387728, "section": "4", "name": "cp2112", "url": "/docs/linux/man/4-cp2112/", "title": "cp2112(4)", "description": "cp2112 – driver for a USB GPIO and I2C peripheral device"}
+{"id": 387729, "section": "4", "name": "cpu_elan", "url": "/docs/linux/man/4-cpu_elan/", "title": "CPU_ELAN(4)", "description": "CPU_ELAN – AMD Elan 520 CPU support"}
+{"id": 387730, "section": "4", "name": "cpu_soekris", "url": "/docs/linux/man/4-cpu_soekris/", "title": "CPU_SOEKRIS(4)", "description": "CPU_ELAN – AMD Elan 520 CPU support"}
+{"id": 387731, "section": "4", "name": "cpuctl", "url": "/docs/linux/man/4-cpuctl/", "title": "cpuctl(4)", "description": "cpuctl – cpuctl pseudo device"}
+{"id": 387732, "section": "4", "name": "cpufreq", "url": "/docs/linux/man/4-cpufreq/", "title": "cpufreq(4)", "description": "cpufreq – CPU frequency control framework"}
+{"id": 387733, "section": "4", "name": "crypto", "url": "/docs/linux/man/4-crypto/", "title": "crypto(4)", "description": "crypto, cryptodev – user-mode access to hardware-accelerated cryptography"}
+{"id": 387734, "section": "4", "name": "cryptodev", "url": "/docs/linux/man/4-cryptodev/", "title": "cryptodev(4)", "description": "crypto, cryptodev – user-mode access to hardware-accelerated cryptography"}
+{"id": 387735, "section": "4", "name": "cs", "url": "/docs/linux/man/4-cs/", "title": "cs(4)", "description": "cs – Ethernet device driver"}
+{"id": 387736, "section": "4", "name": "ctau", "url": "/docs/linux/man/4-ctau/", "title": "ctau(4)", "description": "ctau – driver for synchronous Cronyx Tau WAN adapters"}
+{"id": 387737, "section": "4", "name": "ctl", "url": "/docs/linux/man/4-ctl/", "title": "ctl(4)", "description": "ctl – CAM Target Layer"}
+{"id": 387738, "section": "4", "name": "cue", "url": "/docs/linux/man/4-cue/", "title": "cue(4)", "description": "cue – CATC USB-EL1210A USB Ethernet driver"}
+{"id": 387739, "section": "4", "name": "cx", "url": "/docs/linux/man/4-cx/", "title": "cx(4)", "description": "cx – driver for synchronous/asynchronous Cronyx Sigma WAN adapters"}
+{"id": 387740, "section": "4", "name": "cxgb", "url": "/docs/linux/man/4-cxgb/", "title": "cxgb(4)", "description": "cxgb – Chelsio T3 10 Gigabit Ethernet adapter driver"}
+{"id": 387741, "section": "4", "name": "cxgbe", "url": "/docs/linux/man/4-cxgbe/", "title": "cxgbe(4)", "description": "cxgbe – Chelsio T4-, T5-, and T6-based 100Gb, 40Gb, 25Gb, 10Gb, and 1Gb Ethernet adapter driver"}
+{"id": 387742, "section": "4", "name": "cxgbev", "url": "/docs/linux/man/4-cxgbev/", "title": "cxgbev(4)", "description": "cxgbev – Chelsio T4-, T5-, and T6-based 100Gb, 40Gb, 25Gb, 10Gb, and 1Gb Ethernet VF driver"}
+{"id": 387743, "section": "4", "name": "cxl", "url": "/docs/linux/man/4-cxl/", "title": "cxl(4)", "description": "cxgbe – Chelsio T4-, T5-, and T6-based 100Gb, 40Gb, 25Gb, 10Gb, and 1Gb Ethernet adapter driver"}
+{"id": 387744, "section": "4", "name": "cxlv", "url": "/docs/linux/man/4-cxlv/", "title": "cxlv(4)", "description": "cxgbev – Chelsio T4-, T5-, and T6-based 100Gb, 40Gb, 25Gb, 10Gb, and 1Gb Ethernet VF driver"}
+{"id": 387745, "section": "4", "name": "cy", "url": "/docs/linux/man/4-cy/", "title": "cy(4)", "description": "cy – Cyclades Cyclom-Y serial driver"}
+{"id": 387746, "section": "4", "name": "cyapa", "url": "/docs/linux/man/4-cyapa/", "title": "cyapa(4)", "description": "cyapa – Cypress APA trackpad with I2C interface driver"}
+{"id": 387747, "section": "4", "name": "da", "url": "/docs/linux/man/4-da/", "title": "da(4)", "description": "da – SCSI Direct Access device driver"}
+{"id": 387748, "section": "4", "name": "dc", "url": "/docs/linux/man/4-dc/", "title": "dc(4)", "description": "dc – DEC/Intel 21143 and clone 10/100 Ethernet driver"}
+{"id": 387749, "section": "4", "name": "dcons", "url": "/docs/linux/man/4-dcons/", "title": "dcons(4)", "description": "dcons – dumb console device driver"}
+{"id": 387750, "section": "4", "name": "dcons_crom", "url": "/docs/linux/man/4-dcons_crom/", "title": "dcons_crom(4)", "description": "dcons_crom – Configuration ROM stub for dcons(4)"}
+{"id": 387751, "section": "4", "name": "ddb", "url": "/docs/linux/man/4-ddb/", "title": "ddb(4)", "description": "ddb – interactive kernel debugger"}
+{"id": 387752, "section": "4", "name": "de", "url": "/docs/linux/man/4-de/", "title": "de(4)", "description": "de – DEC DC21x4x Ethernet device driver"}
+{"id": 387753, "section": "4", "name": "devctl", "url": "/docs/linux/man/4-devctl/", "title": "devctl(4)", "description": "devctl – device event reporting and device control interface"}
+{"id": 387754, "section": "4", "name": "dht11", "url": "/docs/linux/man/4-dht11/", "title": "dht11(4)", "description": "gpioths – driver for DHTxx and AM320x temperature and humidity sensors"}
+{"id": 387755, "section": "4", "name": "dht22", "url": "/docs/linux/man/4-dht22/", "title": "dht22(4)", "description": "gpioths – driver for DHTxx and AM320x temperature and humidity sensors"}
+{"id": 387756, "section": "4", "name": "disc", "url": "/docs/linux/man/4-disc/", "title": "disc(4)", "description": "disc – software discard network interface"}
+{"id": 387757, "section": "4", "name": "divert", "url": "/docs/linux/man/4-divert/", "title": "divert(4)", "description": "divert – kernel packet diversion mechanism"}
+{"id": 387758, "section": "4", "name": "dpms", "url": "/docs/linux/man/4-dpms/", "title": "dpms(4)", "description": "dpms – VESA BIOS DPMS driver"}
+{"id": 387759, "section": "4", "name": "dpt", "url": "/docs/linux/man/4-dpt/", "title": "dpt(4)", "description": "dpt – DPT RAID Controller SCSI driver"}
+{"id": 387760, "section": "4", "name": "ds1307", "url": "/docs/linux/man/4-ds1307/", "title": "ds1307(4)", "description": "ds1307 – 64 x 8, serial, i2c real-time clock"}
+{"id": 387761, "section": "4", "name": "ds3231", "url": "/docs/linux/man/4-ds3231/", "title": "ds3231(4)", "description": "ds3231 – Extremely Accurate i2c-integrated RTC/TCXO/Crystal"}
+{"id": 387762, "section": "4", "name": "dtaudit", "url": "/docs/linux/man/4-dtaudit/", "title": "dtaudit(4)", "description": "dtrace_audit – A DTrace provider for tracing audit(4) events"}
+{"id": 387763, "section": "4", "name": "dtrace_audit", "url": "/docs/linux/man/4-dtrace_audit/", "title": "dtrace_audit(4)", "description": "dtrace_audit – A DTrace provider for tracing audit(4) events"}
+{"id": 387764, "section": "4", "name": "dtrace_io", "url": "/docs/linux/man/4-dtrace_io/", "title": "dtrace_io(4)", "description": "dtrace_io – a DTrace provider for tracing events related to disk I/O"}
+{"id": 387765, "section": "4", "name": "dtrace_ip", "url": "/docs/linux/man/4-dtrace_ip/", "title": "dtrace_ip(4)", "description": "dtrace_ip – a DTrace provider for tracing events related to the IPv4 and IPv6 protocols"}
+{"id": 387766, "section": "4", "name": "dtrace_lockstat", "url": "/docs/linux/man/4-dtrace_lockstat/", "title": "dtrace_lockstat(4)", "description": "dtrace_lockstat – a DTrace provider for tracing CPU scheduling events"}
+{"id": 387767, "section": "4", "name": "dtrace_proc", "url": "/docs/linux/man/4-dtrace_proc/", "title": "dtrace_proc(4)", "description": "dtrace_proc – a DTrace provider for tracing events related to user processes"}
+{"id": 387768, "section": "4", "name": "dtrace_sched", "url": "/docs/linux/man/4-dtrace_sched/", "title": "dtrace_sched(4)", "description": "dtrace_sched – a DTrace provider for tracing CPU scheduling events"}
+{"id": 387769, "section": "4", "name": "dtrace_sctp", "url": "/docs/linux/man/4-dtrace_sctp/", "title": "dtrace_sctp(4)", "description": "dtrace_sctp – a DTrace provider for tracing events related to the sctp(4) protocol"}
+{"id": 387770, "section": "4", "name": "dtrace_tcp", "url": "/docs/linux/man/4-dtrace_tcp/", "title": "dtrace_tcp(4)", "description": "dtrace_tcp – a DTrace provider for tracing events related to the tcp(4) protocol"}
+{"id": 387771, "section": "4", "name": "dtrace_udp", "url": "/docs/linux/man/4-dtrace_udp/", "title": "dtrace_udp(4)", "description": "dtrace_udp – a DTrace provider for tracing events related to the UDP protocol"}
+{"id": 387772, "section": "4", "name": "dtrace_udplite", "url": "/docs/linux/man/4-dtrace_udplite/", "title": "dtrace_udplite(4)", "description": "dtrace_udplite – a DTrace provider for tracing events related to the UDP-Lite protocol"}
+{"id": 387773, "section": "4", "name": "dummynet", "url": "/docs/linux/man/4-dummynet/", "title": "dummynet(4)", "description": "dummynet – traffic shaper, bandwidth manager and delay emulator"}
+{"id": 387774, "section": "4", "name": "e6060sw", "url": "/docs/linux/man/4-e6060sw/", "title": "e6060sw(4)", "description": "e6060sw – driver for Marvell 88E6060 and 88E6065 fast ethernet switch chip"}
+{"id": 387775, "section": "4", "name": "ed", "url": "/docs/linux/man/4-ed/", "title": "ed(4)", "description": "ed – NE-2000 and WD-80x3 Ethernet driver"}
+{"id": 387776, "section": "4", "name": "edsc", "url": "/docs/linux/man/4-edsc/", "title": "edsc(4)", "description": "edsc – Ethernet discard network interface"}
+{"id": 387777, "section": "4", "name": "efidev", "url": "/docs/linux/man/4-efidev/", "title": "efidev(4)", "description": "efidev, efirtc – user-mode access to UEFI runtime services"}
+{"id": 387778, "section": "4", "name": "efirtc", "url": "/docs/linux/man/4-efirtc/", "title": "efirtc(4)", "description": "efidev, efirtc – user-mode access to UEFI runtime services"}
