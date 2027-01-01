@@ -74788,3 +74788,253 @@
 {"id": 369974, "section": "3", "name": "zmq_ppoll", "url": "/docs/linux/man/3-zmq_ppoll/", "title": "zmq_ppoll(3)", "description": "zmq_ppoll – input/output multiplexing with signal mask"}
 {"id": 369975, "section": "3", "name": "zmq_socket_monitor_versioned", "url": "/docs/linux/man/3-zmq_socket_monitor_versioned/", "title": "zmq_socket_monitor_versioned(3)", "description": "zmq_socket_monitor_versioned – monitor socket events"}
 {"id": 369976, "section": "3", "name": "zmq_timers", "url": "/docs/linux/man/3-zmq_timers/", "title": "zmq_timers(3)", "description": "zmq_timers – helper functions for cross-platform timers callbacks"}
+{"id": 369977, "section": "1", "name": "a10login", "url": "/docs/linux/man/1-a10login/", "title": "a10login(1)", "description": "clogin – Cisco login script"}
+{"id": 369978, "section": "1", "name": "aainfo", "url": "/docs/linux/man/1-aainfo/", "title": "aainfo(1)", "description": "aafire, aainfo, aasavefont, aatest – aalib example programs"}
+{"id": 369979, "section": "1", "name": "aalib-config", "url": "/docs/linux/man/1-aalib-config/", "title": "aalib-config(1)", "description": "aalib-config – script to get information about the installed version of aalib"}
+{"id": 369980, "section": "1", "name": "aasavefont", "url": "/docs/linux/man/1-aasavefont/", "title": "aasavefont(1)", "description": "aafire, aainfo, aasavefont, aatest – aalib example programs"}
+{"id": 369981, "section": "1", "name": "aatest", "url": "/docs/linux/man/1-aatest/", "title": "aatest(1)", "description": "aafire, aainfo, aasavefont, aatest – aalib example programs"}
+{"id": 369982, "section": "1", "name": "abcmatch", "url": "/docs/linux/man/1-abcmatch/", "title": "abcmatch(1)", "description": "abcmatch – Search for specific sequences of notes in an abc file composed of many tunes."}
+{"id": 369983, "section": "1", "name": "abidb", "url": "/docs/linux/man/1-abidb/", "title": "abidb(1)", "description": "abidb – check binary against abixml corpus and/or submit new data"}
+{"id": 369984, "section": "1", "name": "acat", "url": "/docs/linux/man/1-acat/", "title": "acat(1)", "description": "atool – A script for managing file archives of various types"}
+{"id": 369985, "section": "1", "name": "ace2sam", "url": "/docs/linux/man/1-ace2sam/", "title": "ace2sam(1)", "description": "ace2sam – ace to sam converter"}
+{"id": 369986, "section": "1", "name": "acpidump", "url": "/docs/linux/man/1-acpidump/", "title": "acpidump(1)", "description": "acpidump – ACPI table dump utility"}
+{"id": 369987, "section": "1", "name": "acpiexamples", "url": "/docs/linux/man/1-acpiexamples/", "title": "acpiexamples(1)", "description": "acpiexamples – program showing what the code examples actually do"}
+{"id": 369988, "section": "1", "name": "acpixtract", "url": "/docs/linux/man/1-acpixtract/", "title": "acpixtract(1)", "description": "acpixtract – ACPICA source code conversion utility"}
+{"id": 369989, "section": "1", "name": "acronym", "url": "/docs/linux/man/1-acronym/", "title": "acronym(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 369990, "section": "1", "name": "ada_count", "url": "/docs/linux/man/1-ada_count/", "title": "ada_count(1)", "description": "generic_count – count physical lines of code, given a comment marker"}
+{"id": 369991, "section": "1", "name": "add-patch", "url": "/docs/linux/man/1-add-patch/", "title": "add-patch(1)", "description": "edit-patch, add-patch – tool for preparing patches for Debian source packages"}
+{"id": 369992, "section": "1", "name": "addcr", "url": "/docs/linux/man/1-addcr/", "title": "addcr(1)", "description": "addcr – inserts a CR (\\015) before each LF (\\012)"}
+{"id": 369993, "section": "1", "name": "addpix", "url": "/docs/linux/man/1-addpix/", "title": "addpix(1)", "description": "addpix – AME"}
+{"id": 369994, "section": "1", "name": "addump", "url": "/docs/linux/man/1-addump/", "title": "addump(1)", "description": "addump – Dump AppleSingle/AppleDouble format data"}
+{"id": 369995, "section": "1", "name": "adiff", "url": "/docs/linux/man/1-adiff/", "title": "adiff(1)", "description": "atool – A script for managing file archives of various types"}
+{"id": 369996, "section": "1", "name": "ads", "url": "/docs/linux/man/1-ads/", "title": "ads(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 369997, "section": "1", "name": "affcompare", "url": "/docs/linux/man/1-affcompare/", "title": "affcompare(1)", "description": "affcompare – compare the contents of an ISO file to an AFF file"}
+{"id": 369998, "section": "1", "name": "affconvert", "url": "/docs/linux/man/1-affconvert/", "title": "affconvert(1)", "description": "affconvert – convert files between RAW and AFF formats"}
+{"id": 369999, "section": "1", "name": "affcopy", "url": "/docs/linux/man/1-affcopy/", "title": "affcopy(1)", "description": "affcopy – reorder and recompress AFF files"}
+{"id": 370000, "section": "1", "name": "affcrypto", "url": "/docs/linux/man/1-affcrypto/", "title": "affcrypto(1)", "description": "affcrypto – handle encryption issues"}
+{"id": 370001, "section": "1", "name": "affdiskprint", "url": "/docs/linux/man/1-affdiskprint/", "title": "affdiskprint(1)", "description": "affdiskprint – create a diskprint AFF structure"}
+{"id": 370002, "section": "1", "name": "affinfo", "url": "/docs/linux/man/1-affinfo/", "title": "affinfo(1)", "description": "affinfo – print information about an AFF file"}
+{"id": 370003, "section": "1", "name": "affix", "url": "/docs/linux/man/1-affix/", "title": "affix(1)", "description": "affix – fix a corrupted AFF file"}
+{"id": 370004, "section": "1", "name": "affrecover", "url": "/docs/linux/man/1-affrecover/", "title": "affrecover(1)", "description": "affrecover – recover broken pages of an AFF file"}
+{"id": 370005, "section": "1", "name": "affsegment", "url": "/docs/linux/man/1-affsegment/", "title": "affsegment(1)", "description": "affsegment – segment manipulation tool"}
+{"id": 370006, "section": "1", "name": "affsign", "url": "/docs/linux/man/1-affsign/", "title": "affsign(1)", "description": "affsign – sign an existing AFF file"}
+{"id": 370007, "section": "1", "name": "affstats", "url": "/docs/linux/man/1-affstats/", "title": "affstats(1)", "description": "affstats – print specific statistics about one or more AFF files"}
+{"id": 370008, "section": "1", "name": "affuse", "url": "/docs/linux/man/1-affuse/", "title": "affuse(1)", "description": "affuse – provide access to AFF containers"}
+{"id": 370009, "section": "1", "name": "affverify", "url": "/docs/linux/man/1-affverify/", "title": "affverify(1)", "description": "affverify – verify the digital signature on a signed file"}
+{"id": 370010, "section": "1", "name": "affxml", "url": "/docs/linux/man/1-affxml/", "title": "affxml(1)", "description": "affxml – print AFF information as XML"}
+{"id": 370011, "section": "1", "name": "afpldaptest", "url": "/docs/linux/man/1-afpldaptest/", "title": "afpldaptest(1)", "description": "afpldaptest – Syntactically check LDAP parameters in afp.conf"}
+{"id": 370012, "section": "1", "name": "afpstats", "url": "/docs/linux/man/1-afpstats/", "title": "afpstats(1)", "description": "afpstats – List Netatalk AFP server statistics"}
+{"id": 370013, "section": "1", "name": "afterimage-config", "url": "/docs/linux/man/1-afterimage-config/", "title": "afterimage-config(1)", "description": "afterimage-config – script to get information about the installed version of libAfterImage"}
+{"id": 370014, "section": "1", "name": "afterimage-libs", "url": "/docs/linux/man/1-afterimage-libs/", "title": "afterimage-libs(1)", "description": "afterimage-libs – script to get information about the installed version of libAfterImage"}
+{"id": 370015, "section": "1", "name": "afterstep", "url": "/docs/linux/man/1-afterstep/", "title": "afterstep(1)", "description": "AfterStep – X11 window manager"}
+{"id": 370016, "section": "1", "name": "afterstepdoc", "url": "/docs/linux/man/1-afterstepdoc/", "title": "afterstepdoc(1)", "description": "afterstepdoc – show AfterStep's documentation"}
+{"id": 370017, "section": "1", "name": "agusload", "url": "/docs/linux/man/1-agusload/", "title": "agusload(1)", "description": "agusload – load a GUS-format patch file into the AWE32 RAM"}
+{"id": 370018, "section": "1", "name": "aid", "url": "/docs/linux/man/1-aid/", "title": "aid(1)", "description": "aid – Query ID database and report results."}
+{"id": 370019, "section": "1", "name": "al2", "url": "/docs/linux/man/1-al2/", "title": "al2(1)", "description": "al, al2 – Mono Assembly Linker"}
+{"id": 370020, "section": "1", "name": "ale-bin", "url": "/docs/linux/man/1-ale-bin/", "title": "ale-bin(1)", "description": "ale – a synthetic capture engine and renderer"}
+{"id": 370021, "section": "1", "name": "alevt", "url": "/docs/linux/man/1-alevt/", "title": "alevt(1)", "description": "alevt – a teletext browser for analogue and DVB channels."}
+{"id": 370022, "section": "1", "name": "alioth", "url": "/docs/linux/man/1-alioth/", "title": "alioth(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370023, "section": "1", "name": "alpinef", "url": "/docs/linux/man/1-alpinef/", "title": "alpinef(1)", "description": "alpine – an Alternatively Licensed Program for Internet News and Email"}
+{"id": 370024, "section": "1", "name": "als", "url": "/docs/linux/man/1-als/", "title": "als(1)", "description": "atool – A script for managing file archives of various types"}
+{"id": 370025, "section": "1", "name": "amavis-logwatch", "url": "/docs/linux/man/1-amavis-logwatch/", "title": "amavis-logwatch(1)", "description": "amavis-logwatch – An Amavisd-new log parser and analysis utility"}
+{"id": 370026, "section": "1", "name": "amazon", "url": "/docs/linux/man/1-amazon/", "title": "amazon(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370027, "section": "1", "name": "ampctl", "url": "/docs/linux/man/1-ampctl/", "title": "ampctl(1)", "description": "ampctl – control radio amplifiers"}
+{"id": 370028, "section": "1", "name": "ampctld", "url": "/docs/linux/man/1-ampctld/", "title": "ampctld(1)", "description": "ampctld – TCP amplifier control daemon"}
+{"id": 370029, "section": "1", "name": "android2po", "url": "/docs/linux/man/1-android2po/", "title": "android2po(1)", "description": "android2po – Convert Android string files to Gettext PO localization files."}
+{"id": 370030, "section": "1", "name": "ant", "url": "/docs/linux/man/1-ant/", "title": "ant(1)", "description": "ant – a Java based make tool."}
+{"id": 370031, "section": "1", "name": "apack", "url": "/docs/linux/man/1-apack/", "title": "apack(1)", "description": "atool – A script for managing file archives of various types"}
+{"id": 370032, "section": "1", "name": "apr-1-config", "url": "/docs/linux/man/1-apr-1-config/", "title": "apr-1-config(1)", "description": "apr-1-config – Return metainformation about apr library"}
+{"id": 370033, "section": "1", "name": "apr-config", "url": "/docs/linux/man/1-apr-config/", "title": "apr-config(1)", "description": "apr-1-config – Return metainformation about apr library"}
+{"id": 370034, "section": "1", "name": "aprofutil", "url": "/docs/linux/man/1-aprofutil/", "title": "aprofutil(1)", "description": "aprofutil – Mono's AOT profile tool"}
+{"id": 370035, "section": "1", "name": "apxs2", "url": "/docs/linux/man/1-apxs2/", "title": "apxs2(1)", "description": "apxs – APache eXtenSion tool"}
+{"id": 370036, "section": "1", "name": "ar86", "url": "/docs/linux/man/1-ar86/", "title": "ar86(1)", "description": "ar86 – Create, modify, and extract from archive file"}
+{"id": 370037, "section": "1", "name": "arb2po", "url": "/docs/linux/man/1-arb2po/", "title": "arb2po(1)", "description": "arb2po – Convert ARB files to Gettext PO localization files."}
+{"id": 370038, "section": "1", "name": "arcctl", "url": "/docs/linux/man/1-arcctl/", "title": "arcctl(1)", "description": "arcctl – Nordugrid ARC Computing Element Control Tool"}
+{"id": 370039, "section": "1", "name": "archpath", "url": "/docs/linux/man/1-archpath/", "title": "archpath(1)", "description": "archpath – output arch (tla/Bazaar) archive names, with support for branches"}
+{"id": 370040, "section": "1", "name": "archpkg", "url": "/docs/linux/man/1-archpkg/", "title": "archpkg(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370041, "section": "1", "name": "archpkgs2solv", "url": "/docs/linux/man/1-archpkgs2solv/", "title": "archpkgs2solv(1)", "description": "archpkgs2solv – convert one or more Arch package files into a solv file"}
+{"id": 370042, "section": "1", "name": "archrepo2solv", "url": "/docs/linux/man/1-archrepo2solv/", "title": "archrepo2solv(1)", "description": "archrepo2solv – convert files in Arch repository format into a solv file"}
+{"id": 370043, "section": "1", "name": "archwiki", "url": "/docs/linux/man/1-archwiki/", "title": "archwiki(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370044, "section": "1", "name": "ardour9-export", "url": "/docs/linux/man/1-ardour9-export/", "title": "ardour9-export(1)", "description": "ardour8-copy-mixer, ardour8-export, ardour8-new_empty_session, ardour8-new_session, ardour8-lua – session utilities for the ardour digital audio workstation"}
+{"id": 370045, "section": "1", "name": "ardour9-lua", "url": "/docs/linux/man/1-ardour9-lua/", "title": "ardour9-lua(1)", "description": "ardour8-copy-mixer, ardour8-export, ardour8-new_empty_session, ardour8-new_session, ardour8-lua – session utilities for the ardour digital audio workstation"}
+{"id": 370046, "section": "1", "name": "ardour9-new_empty_session", "url": "/docs/linux/man/1-ardour9-new_empty_session/", "title": "ardour9-new_empty_session(1)", "description": "ardour8-copy-mixer, ardour8-export, ardour8-new_empty_session, ardour8-new_session, ardour8-lua – session utilities for the ardour digital audio workstation"}
+{"id": 370047, "section": "1", "name": "ardour9-new_session", "url": "/docs/linux/man/1-ardour9-new_session/", "title": "ardour9-new_session(1)", "description": "ardour8-copy-mixer, ardour8-export, ardour8-new_empty_session, ardour8-new_session, ardour8-lua – session utilities for the ardour digital audio workstation"}
+{"id": 370048, "section": "1", "name": "arduino-add-groups", "url": "/docs/linux/man/1-arduino-add-groups/", "title": "arduino-add-groups(1)", "description": "arduino-add-groups – permission fixer for Arduino development boards."}
+{"id": 370049, "section": "1", "name": "arduino-builder", "url": "/docs/linux/man/1-arduino-builder/", "title": "arduino-builder(1)", "description": "arduino-builder – compiles Arduino sketches"}
+{"id": 370050, "section": "1", "name": "arduino-ctags", "url": "/docs/linux/man/1-arduino-ctags/", "title": "arduino-ctags(1)", "description": "ctags – Generate tag files for source code"}
+{"id": 370051, "section": "1", "name": "arepack", "url": "/docs/linux/man/1-arepack/", "title": "arepack(1)", "description": "atool – A script for managing file archives of various types"}
+{"id": 370052, "section": "1", "name": "argv0", "url": "/docs/linux/man/1-argv0/", "title": "argv0(1)", "description": "argv0 – runs a program with a specified 0th argument."}
+{"id": 370053, "section": "1", "name": "arj-register", "url": "/docs/linux/man/1-arj-register/", "title": "arj-register(1)", "description": "arj-register – Register the ARJ archiver"}
+{"id": 370054, "section": "1", "name": "arrange", "url": "/docs/linux/man/1-arrange/", "title": "Arrange(1)", "description": "Arrange – AfterStep module for arranging windows in a tiling or cascading order"}
+{"id": 370055, "section": "1", "name": "arrow2db", "url": "/docs/linux/man/1-arrow2db/", "title": "arrow2DB(1)", "description": "dazzdb – manage nucleotide sequencing read data for the Dazzler assembler"}
+{"id": 370056, "section": "1", "name": "arxiv", "url": "/docs/linux/man/1-arxiv/", "title": "arxiv(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370057, "section": "1", "name": "asciidoc2po", "url": "/docs/linux/man/1-asciidoc2po/", "title": "asciidoc2po(1)", "description": "asciidoc2po – Convert AsciiDoc files to Gettext PO localization files."}
+{"id": 370058, "section": "1", "name": "ascolor", "url": "/docs/linux/man/1-ascolor/", "title": "ascolor(1)", "description": "ascolor – create color schemes for AfterStep"}
+{"id": 370059, "section": "1", "name": "ascommand", "url": "/docs/linux/man/1-ascommand/", "title": "ascommand(1)", "description": "ascommand – send commands to AfterStep"}
+{"id": 370060, "section": "1", "name": "ascompose", "url": "/docs/linux/man/1-ascompose/", "title": "ascompose(1)", "description": "ascompose – tool to compose image(s) and display/save it based on supplied XML input file."}
+{"id": 370061, "section": "1", "name": "ask", "url": "/docs/linux/man/1-ask/", "title": "ask(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370062, "section": "1", "name": "asm_count", "url": "/docs/linux/man/1-asm_count/", "title": "asm_count(1)", "description": "*_count – count physical lines of code, in each input file"}
+{"id": 370063, "section": "1", "name": "asmount", "url": "/docs/linux/man/1-asmount/", "title": "ASMount(1)", "description": "ASMount – AfterStep module for mounting drives"}
+{"id": 370064, "section": "1", "name": "asrun", "url": "/docs/linux/man/1-asrun/", "title": "ASRun(1)", "description": "ASRun – AfterStep module for choosing and manipulating windows based on patterns"}
+{"id": 370065, "section": "1", "name": "asterisk-config-custom", "url": "/docs/linux/man/1-asterisk-config-custom/", "title": "asterisk-config-custom(1)", "description": "asterisk-config-custom – for helping you making your 'asterisk-config-custom' .deb package"}
+{"id": 370066, "section": "1", "name": "astman", "url": "/docs/linux/man/1-astman/", "title": "astman(1)", "description": "astman – a client to asterisk's manager interface"}
+{"id": 370067, "section": "1", "name": "atr_analysis", "url": "/docs/linux/man/1-atr_analysis/", "title": "ATR_analysis(1)", "description": "ATR_analysis – analyse a smart card ATR"}
+{"id": 370068, "section": "1", "name": "atsc_epg", "url": "/docs/linux/man/1-atsc_epg/", "title": "atsc_epg(1)", "description": "atsc_epg – an electronic program guide using ATSC devices."}
+{"id": 370069, "section": "1", "name": "augmatch", "url": "/docs/linux/man/1-augmatch/", "title": "augmatch(1)", "description": "augmatch – inspect and match contents of configuration files"}
+{"id": 370070, "section": "1", "name": "augprint", "url": "/docs/linux/man/1-augprint/", "title": "augprint(1)", "description": "augprint – create an idempotent augtool script for a given file"}
+{"id": 370071, "section": "1", "name": "aumeta", "url": "/docs/linux/man/1-aumeta/", "title": "aumeta(1)", "description": "aumeta – move seek index and adjust metadata of audio files"}
+{"id": 370072, "section": "1", "name": "aunpack", "url": "/docs/linux/man/1-aunpack/", "title": "aunpack(1)", "description": "atool – A script for managing file archives of various types"}
+{"id": 370073, "section": "1", "name": "aur", "url": "/docs/linux/man/1-aur/", "title": "aur(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370074, "section": "1", "name": "austlii", "url": "/docs/linux/man/1-austlii/", "title": "austlii(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370075, "section": "1", "name": "autokey", "url": "/docs/linux/man/1-autokey/", "title": "autokey(1)", "description": "autokey-qt – keyboard automation utility for KDE and QT"}
+{"id": 370076, "section": "1", "name": "autopkgtest-pkg-pybuild", "url": "/docs/linux/man/1-autopkgtest-pkg-pybuild/", "title": "autopkgtest-pkg-pybuild(1)", "description": "pybuild-autopkgtest – invokes the test suite against requested Python versions and installed packages"}
+{"id": 370077, "section": "1", "name": "autopvf", "url": "/docs/linux/man/1-autopvf/", "title": "autopvf(1)", "description": "pvf tools – utilities to convert various sound formats"}
+{"id": 370078, "section": "1", "name": "av7110_loadkeys", "url": "/docs/linux/man/1-av7110_loadkeys/", "title": "av7110_loadkeys(1)", "description": "av7110_loadkeys – a program to load keymaps."}
+{"id": 370079, "section": "1", "name": "ava", "url": "/docs/linux/man/1-ava/", "title": "ava(1)", "description": "AVA – Test runner for Node.js with a concise API"}
+{"id": 370080, "section": "1", "name": "avr-c-filt", "url": "/docs/linux/man/1-avr-c-filt/", "title": "avr-c++filt(1)", "description": "c++filt – demangle C++ and Java symbols"}
+{"id": 370081, "section": "1", "name": "avr-gdb-add-index", "url": "/docs/linux/man/1-avr-gdb-add-index/", "title": "avr-gdb-add-index(1)", "description": "avr-gdb-add-index – Add a .gdb_index section to a file"}
+{"id": 370082, "section": "1", "name": "avr-ld-bfd", "url": "/docs/linux/man/1-avr-ld-bfd/", "title": "avr-ld.bfd(1)", "description": "ld – The GNU linker"}
+{"id": 370083, "section": "1", "name": "avr-man", "url": "/docs/linux/man/1-avr-man/", "title": "avr-man(1)", "description": "avr-man – a man(1) replacement to access the avr-libc manual pages"}
+{"id": 370084, "section": "1", "name": "avr-run", "url": "/docs/linux/man/1-avr-run/", "title": "avr-run(1)", "description": "simulator – GNU simulator for AVR"}
+{"id": 370085, "section": "1", "name": "aweset", "url": "/docs/linux/man/1-aweset/", "title": "aweset(1)", "description": "aweset: – set controlling parameters of awe sound driver"}
+{"id": 370086, "section": "1", "name": "awk_count", "url": "/docs/linux/man/1-awk_count/", "title": "awk_count(1)", "description": "generic_count – count physical lines of code, given a comment marker"}
+{"id": 370087, "section": "1", "name": "azap", "url": "/docs/linux/man/1-azap/", "title": "azap(1)", "description": "azap – a program to process channels.conf files."}
+{"id": 370088, "section": "1", "name": "babeljs", "url": "/docs/linux/man/1-babeljs/", "title": "babeljs(1)", "description": "babel.js – The compiler for writing next generation JavaScript"}
+{"id": 370089, "section": "1", "name": "babeljs-7-node", "url": "/docs/linux/man/1-babeljs-7-node/", "title": "babeljs-7-node(1)", "description": "babel-node.js – CLI that works exactly the same as the Node.js CLI, with the added benefit of compiling with Babel presets and plugins before running it"}
+{"id": 370090, "section": "1", "name": "babeljs-node", "url": "/docs/linux/man/1-babeljs-node/", "title": "babeljs-node(1)", "description": "babel-node.js – CLI that works exactly the same as the Node.js CLI, with the added benefit of compiling with Babel presets and plugins before running it"}
+{"id": 370091, "section": "1", "name": "backintime-askpass", "url": "/docs/linux/man/1-backintime-askpass/", "title": "backintime-askpass(1)", "description": "backintime-askpass – Helper tool for *Back In Time*"}
+{"id": 370092, "section": "1", "name": "backuptodo", "url": "/docs/linux/man/1-backuptodo/", "title": "backuptodo(1)", "description": "backuptodo – Make a backup archive of the todo.txt task file"}
+{"id": 370093, "section": "1", "name": "balsa-ab", "url": "/docs/linux/man/1-balsa-ab/", "title": "balsa-ab(1)", "description": "Balsa – the GNOME e-mail client."}
+{"id": 370094, "section": "1", "name": "basictopvf", "url": "/docs/linux/man/1-basictopvf/", "title": "basictopvf(1)", "description": "pvf tools – utilities to convert various sound formats"}
+{"id": 370095, "section": "1", "name": "basketlosses", "url": "/docs/linux/man/1-basketlosses/", "title": "BasketLosses(1)", "description": "BasketLosses – Example of Modeling Losses Across Correlated Assets"}
+{"id": 370096, "section": "1", "name": "bbcnews", "url": "/docs/linux/man/1-bbcnews/", "title": "bbcnews(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370097, "section": "1", "name": "bg5-latex", "url": "/docs/linux/man/1-bg5-latex/", "title": "bg5+latex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
+{"id": 370098, "section": "1", "name": "bg5-pdflatex", "url": "/docs/linux/man/1-bg5-pdflatex/", "title": "bg5+pdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
+{"id": 370099, "section": "1", "name": "bgzip", "url": "/docs/linux/man/1-bgzip/", "title": "bgzip(1)", "description": "bgzip – Block compression/decompression utility"}
+{"id": 370100, "section": "1", "name": "bib2xml", "url": "/docs/linux/man/1-bib2xml/", "title": "bib2xml(1)", "description": "bibutils – bibliography conversion utilities"}
+{"id": 370101, "section": "1", "name": "bibcop", "url": "/docs/linux/man/1-bibcop/", "title": "bibcop(1)", "description": "bibcop – Style Checker and Fixer of BibTeX Files (.bib)"}
+{"id": 370102, "section": "1", "name": "biblatex2xml", "url": "/docs/linux/man/1-biblatex2xml/", "title": "biblatex2xml(1)", "description": "bibutils – bibliography conversion utilities"}
+{"id": 370103, "section": "1", "name": "bin2c", "url": "/docs/linux/man/1-bin2c/", "title": "bin2c(1)", "description": "bin2c – embed data files into C as variables"}
+{"id": 370104, "section": "1", "name": "bincat", "url": "/docs/linux/man/1-bincat/", "title": "bincat(1)", "description": "bincat – AME"}
+{"id": 370105, "section": "1", "name": "bing", "url": "/docs/linux/man/1-bing/", "title": "bing(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370106, "section": "1", "name": "binutils-mingw-w64-dlltool", "url": "/docs/linux/man/1-binutils-mingw-w64-dlltool/", "title": "binutils-mingw-w64-dlltool(1)", "description": "dlltool – create files needed to build and use DLLs"}
+{"id": 370107, "section": "1", "name": "binutils-mingw-w64-dllwrap", "url": "/docs/linux/man/1-binutils-mingw-w64-dllwrap/", "title": "binutils-mingw-w64-dllwrap(1)", "description": "dllwrap – Ancient tool for generating PE style dll's."}
+{"id": 370108, "section": "1", "name": "binutils-mingw-w64-windmc", "url": "/docs/linux/man/1-binutils-mingw-w64-windmc/", "title": "binutils-mingw-w64-windmc(1)", "description": "windmc – generates Windows message resources"}
+{"id": 370109, "section": "1", "name": "binutils-mingw-w64-windres", "url": "/docs/linux/man/1-binutils-mingw-w64-windres/", "title": "binutils-mingw-w64-windres(1)", "description": "windres – manipulate Windows resources"}
+{"id": 370110, "section": "1", "name": "bipgenconfig", "url": "/docs/linux/man/1-bipgenconfig/", "title": "bipgenconfig(1)", "description": "bipgenconfig – BIP IRC Proxy configuration program"}
+{"id": 370111, "section": "1", "name": "blaze", "url": "/docs/linux/man/1-blaze/", "title": "blaze(1)", "description": "blaze – allows you to run BlazeBlogger utilities with a single command"}
+{"id": 370112, "section": "1", "name": "bochs-bin", "url": "/docs/linux/man/1-bochs-bin/", "title": "bochs-bin(1)", "description": "bochs – Portable x86 Emulator."}
+{"id": 370113, "section": "1", "name": "bonds", "url": "/docs/linux/man/1-bonds/", "title": "Bonds(1)", "description": "Bonds – Example of bond pricing"}
+{"id": 370114, "section": "1", "name": "bookfinder", "url": "/docs/linux/man/1-bookfinder/", "title": "bookfinder(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370115, "section": "1", "name": "bookshelf-listallfonts", "url": "/docs/linux/man/1-bookshelf-listallfonts/", "title": "bookshelf-listallfonts(1)", "description": "bookshelf-listallfonts – list all fonts known to LuaTeX with \"interesting\" features"}
+{"id": 370116, "section": "1", "name": "bookshelf-mkfontsel", "url": "/docs/linux/man/1-bookshelf-mkfontsel/", "title": "bookshelf-mkfontsel(1)", "description": "bookshelf-mkfontsel – a script to populate \"fontsel\" directory and create \"pickfont.tex\" file for bookshelf package"}
+{"id": 370117, "section": "1", "name": "bpython-urwid", "url": "/docs/linux/man/1-bpython-urwid/", "title": "bpython-urwid(1)", "description": "bpython – a fancy {curtsies, curses, urwid} interface to the Python interactive interpreter"}
+{"id": 370118, "section": "1", "name": "bpython3", "url": "/docs/linux/man/1-bpython3/", "title": "bpython3(1)", "description": "bpython – a fancy {curtsies, curses, urwid} interface to the Python interactive interpreter"}
+{"id": 370119, "section": "1", "name": "bpython3-urwid", "url": "/docs/linux/man/1-bpython3-urwid/", "title": "bpython3-urwid(1)", "description": "bpython – a fancy {curtsies, curses, urwid} interface to the Python interactive interpreter"}
+{"id": 370120, "section": "1", "name": "break_filelist", "url": "/docs/linux/man/1-break_filelist/", "title": "break_filelist(1)", "description": "sloccount – count source lines of code (SLOC)"}
+{"id": 370121, "section": "1", "name": "brlogin", "url": "/docs/linux/man/1-brlogin/", "title": "brlogin(1)", "description": "clogin – Cisco login script"}
+{"id": 370122, "section": "1", "name": "browserslist", "url": "/docs/linux/man/1-browserslist/", "title": "browserslist(1)", "description": "browserslist – The config to share target browsers and Node.js versions"}
+{"id": 370123, "section": "1", "name": "bsdcat", "url": "/docs/linux/man/1-bsdcat/", "title": "bsdcat(1)", "description": "bsdcat – expand files to standard output"}
+{"id": 370124, "section": "1", "name": "bsdunzip", "url": "/docs/linux/man/1-bsdunzip/", "title": "bsdunzip(1)", "description": "bsdunzip – extract files from a ZIP archive"}
+{"id": 370125, "section": "1", "name": "bshell", "url": "/docs/linux/man/1-bshell/", "title": "bshell(1)", "description": "bssh/bvnc/bshell – Browse for SSH/VNC servers on the local network"}
+{"id": 370126, "section": "1", "name": "bstyleconvert", "url": "/docs/linux/man/1-bstyleconvert/", "title": "bstyleconvert(1)", "description": "bstyleconvert – a Blackbox style conversion utility"}
+{"id": 370127, "section": "1", "name": "bsvplay", "url": "/docs/linux/man/1-bsvplay/", "title": "bsvplay(1)", "description": "bsvplay – convert BASICA music data to PCM"}
+{"id": 370128, "section": "1", "name": "btraceback", "url": "/docs/linux/man/1-btraceback/", "title": "btraceback(1)", "description": "btraceback – wrapper script around gdb and bsmtp"}
+{"id": 370129, "section": "1", "name": "bts", "url": "/docs/linux/man/1-bts/", "title": "bts(1)", "description": "bts – command-line interface for Debian's Bug Tracking System (BTS)"}
+{"id": 370130, "section": "1", "name": "bugmenot", "url": "/docs/linux/man/1-bugmenot/", "title": "bugmenot(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370131, "section": "1", "name": "build-rdeps", "url": "/docs/linux/man/1-build-rdeps/", "title": "build-rdeps(1)", "description": "build-rdeps – find packages that depend on a specific package to build (reverse build depends)"}
+{"id": 370132, "section": "1", "name": "bvnc", "url": "/docs/linux/man/1-bvnc/", "title": "bvnc(1)", "description": "bssh/bvnc/bshell – Browse for SSH/VNC servers on the local network"}
+{"id": 370133, "section": "1", "name": "byzanz", "url": "/docs/linux/man/1-byzanz/", "title": "byzanz(1)", "description": "byzanz – small screencast creator"}
+{"id": 370134, "section": "1", "name": "byzanz-playback", "url": "/docs/linux/man/1-byzanz-playback/", "title": "byzanz-playback(1)", "description": "byzanz-playback – Process a byzanz debug recording"}
+{"id": 370135, "section": "1", "name": "c_count", "url": "/docs/linux/man/1-c_count/", "title": "c_count(1)", "description": "*_count – count physical lines of code, in each input file"}
+{"id": 370136, "section": "1", "name": "cacademo", "url": "/docs/linux/man/1-cacademo/", "title": "cacademo(1)", "description": "cacademo, cacafire – libcaca's demonstration applications"}
+{"id": 370137, "section": "1", "name": "cacaxine", "url": "/docs/linux/man/1-cacaxine/", "title": "cacaxine(1)", "description": "cacaxine – This is xine (caca ui) - a free video player v0.99.13hg"}
+{"id": 370138, "section": "1", "name": "caff", "url": "/docs/linux/man/1-caff/", "title": "caff(1)", "description": "caff – CA – Fire and Forget"}
+{"id": 370139, "section": "1", "name": "cairodriver", "url": "/docs/linux/man/1-cairodriver/", "title": "cairodriver(1)", "description": "cairodriver – The Cairo driver generates PNG, BMP, PPM, PS, PDF or SVG images by GRASS display commands, using the Cairo graphics library."}
+{"id": 370140, "section": "1", "name": "calibre-complete", "url": "/docs/linux/man/1-calibre-complete/", "title": "calibre-complete(1)", "description": "calibre-complete – run-time command line completion generator for ebook-convert(1)"}
+{"id": 370141, "section": "1", "name": "calibre-customize", "url": "/docs/linux/man/1-calibre-customize/", "title": "calibre-customize(1)", "description": "calibre-customize – calibre-customize"}
+{"id": 370142, "section": "1", "name": "calibre-parallel", "url": "/docs/linux/man/1-calibre-parallel/", "title": "calibre-parallel(1)", "description": "calibre-parallel – internal used command by calibre(1)"}
+{"id": 370143, "section": "1", "name": "calibre-server", "url": "/docs/linux/man/1-calibre-server/", "title": "calibre-server(1)", "description": "calibre-server – calibre-server"}
+{"id": 370144, "section": "1", "name": "calibre-smtp", "url": "/docs/linux/man/1-calibre-smtp/", "title": "calibre-smtp(1)", "description": "calibre-smtp – calibre-smtp"}
+{"id": 370145, "section": "1", "name": "calibredb", "url": "/docs/linux/man/1-calibredb/", "title": "calibredb(1)", "description": "calibredb – calibredb"}
+{"id": 370146, "section": "1", "name": "calidns", "url": "/docs/linux/man/1-calidns/", "title": "calidns(1)", "description": "calidns – A DNS recursor testing tool"}
+{"id": 370147, "section": "1", "name": "camlp5o-opt", "url": "/docs/linux/man/1-camlp5o-opt/", "title": "camlp5o.opt(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for ocaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt - Create custom camlp5 (native code) ocpp5 - Universal preprocessor"}
+{"id": 370148, "section": "1", "name": "camlp5r-opt", "url": "/docs/linux/man/1-camlp5r-opt/", "title": "camlp5r.opt(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for ocaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt - Create custom camlp5 (native code) ocpp5 - Universal preprocessor"}
+{"id": 370149, "section": "1", "name": "canlisp", "url": "/docs/linux/man/1-canlisp/", "title": "canlisp(1)", "description": "canlisp – parse canlisp commands"}
+{"id": 370150, "section": "1", "name": "carbon-aggregator-cache", "url": "/docs/linux/man/1-carbon-aggregator-cache/", "title": "carbon-aggregator-cache(1)", "description": "carbon-aggregator-cache – combines both carbon-aggregator and carbon-cache"}
+{"id": 370151, "section": "1", "name": "cart3convert", "url": "/docs/linux/man/1-cart3convert/", "title": "Cart3Convert(1)", "description": "Cart3Convert – convert geocentric coordinates for a triaxial ellipsoid"}
+{"id": 370152, "section": "1", "name": "catrack", "url": "/docs/linux/man/1-catrack/", "title": "Catrack(1)", "description": "dazzdb – manage nucleotide sequencing read data for the Dazzler assembler"}
+{"id": 370153, "section": "1", "name": "cbor", "url": "/docs/linux/man/1-cbor/", "title": "cbor(1)", "description": "cbor – Batteries-included CBOR Read, Edit, Print Loop"}
+{"id": 370154, "section": "1", "name": "cbor2comment", "url": "/docs/linux/man/1-cbor2comment/", "title": "cbor2comment(1)", "description": "cbor2comment – convert CBOR wire protocol to commented version"}
+{"id": 370155, "section": "1", "name": "cbor2diag", "url": "/docs/linux/man/1-cbor2diag/", "title": "cbor2diag(1)", "description": "cbor2diag – convert CBOR wire protocol to diagnostic text"}
+{"id": 370156, "section": "1", "name": "cbor2json", "url": "/docs/linux/man/1-cbor2json/", "title": "cbor2json(1)", "description": "cbor2json – convert CBOR wire protocol to JSON"}
+{"id": 370157, "section": "1", "name": "ccat", "url": "/docs/linux/man/1-ccat/", "title": "ccat(1)", "description": "ccrypt – encrypt and decrypt files and streams"}
+{"id": 370158, "section": "1", "name": "ccdecrypt", "url": "/docs/linux/man/1-ccdecrypt/", "title": "ccdecrypt(1)", "description": "ccrypt – encrypt and decrypt files and streams"}
+{"id": 370159, "section": "1", "name": "ccencrypt", "url": "/docs/linux/man/1-ccencrypt/", "title": "ccencrypt(1)", "description": "ccrypt – encrypt and decrypt files and streams"}
+{"id": 370160, "section": "1", "name": "cckd2ckd", "url": "/docs/linux/man/1-cckd2ckd/", "title": "cckd2ckd(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
+{"id": 370161, "section": "1", "name": "cckdcdsk", "url": "/docs/linux/man/1-cckdcdsk/", "title": "cckdcdsk(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
+{"id": 370162, "section": "1", "name": "cckdcomp", "url": "/docs/linux/man/1-cckdcomp/", "title": "cckdcomp(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
+{"id": 370163, "section": "1", "name": "cckdswap", "url": "/docs/linux/man/1-cckdswap/", "title": "cckdswap(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
+{"id": 370164, "section": "1", "name": "cct", "url": "/docs/linux/man/1-cct/", "title": "cct(1)", "description": "cct – Coordinate Conversion and Transformation"}
+{"id": 370165, "section": "1", "name": "cda2dcm", "url": "/docs/linux/man/1-cda2dcm/", "title": "cda2dcm(1)", "description": "cda2dcm – Encapsulate CDA file into DICOM file format"}
+{"id": 370166, "section": "1", "name": "cdda-player", "url": "/docs/linux/man/1-cdda-player/", "title": "cdda-player(1)", "description": "cdda-player: – simple curses CD player"}
+{"id": 370167, "section": "1", "name": "cdda2mp3", "url": "/docs/linux/man/1-cdda2mp3/", "title": "cdda2mp3(1)", "description": "cdda2ogg, cdda2mp3 – extract audio CD audio tracks and encode them"}
+{"id": 370168, "section": "1", "name": "cdda2wav", "url": "/docs/linux/man/1-cdda2wav/", "title": "cdda2wav(1)", "description": "icedax – a sampling utility that dumps CD audio data into wav sound files"}
+{"id": 370169, "section": "1", "name": "cdk5-config", "url": "/docs/linux/man/1-cdk5-config/", "title": "cdk5-config(1)", "description": "cdk5-config – script to get information about the installed version of CDK"}
+{"id": 370170, "section": "1", "name": "cdrecord", "url": "/docs/linux/man/1-cdrecord/", "title": "cdrecord(1)", "description": "wodim – write data to optical disk media"}
+{"id": 370171, "section": "1", "name": "cdtodo", "url": "/docs/linux/man/1-cdtodo/", "title": "cdtodo(1)", "description": "cdtodo – Change the working directory to the todo.txt dir in a new shell"}
+{"id": 370172, "section": "1", "name": "certtool", "url": "/docs/linux/man/1-certtool/", "title": "certtool(1)", "description": "certtool – GnuTLS certificate tool"}
+{"id": 370173, "section": "1", "name": "cfba2fba", "url": "/docs/linux/man/1-cfba2fba/", "title": "cfba2fba(1)", "description": "cfba2fba – copy a compressed FBA DASD file to a plain FBA DASD file"}
+{"id": 370174, "section": "1", "name": "cfityk", "url": "/docs/linux/man/1-cfityk/", "title": "cfityk(1)", "description": "fityk – non-linear curve fitting and data analysis"}
+{"id": 370175, "section": "1", "name": "cgxget", "url": "/docs/linux/man/1-cgxget/", "title": "cgxget(1)", "description": "cgxget – print parameter(s) of given group(s)"}
+{"id": 370176, "section": "1", "name": "cgxset", "url": "/docs/linux/man/1-cgxset/", "title": "cgxset(1)", "description": "cgxset – set the parameters of given cgroup(s)"}
+{"id": 370177, "section": "1", "name": "char2sp", "url": "/docs/linux/man/1-char2sp/", "title": "char2sp(1)", "description": "char2sp – AME"}
+{"id": 370178, "section": "1", "name": "charmap", "url": "/docs/linux/man/1-charmap/", "title": "charmap(1)", "description": "gucharmap – Unicode character picker and font browser"}
+{"id": 370179, "section": "1", "name": "chdist", "url": "/docs/linux/man/1-chdist/", "title": "chdist(1)", "description": "chdist – script to easily play with several distributions"}
+{"id": 370180, "section": "1", "name": "checkbrack", "url": "/docs/linux/man/1-checkbrack/", "title": "checkbrack(1)", "description": "checkbrack – check parenthesis and bracket count"}
+{"id": 370181, "section": "1", "name": "checkint", "url": "/docs/linux/man/1-checkint/", "title": "checkint(1)", "description": "checkint – Show active network interfaces"}
+{"id": 370182, "section": "1", "name": "cheetah-analyze3", "url": "/docs/linux/man/1-cheetah-analyze3/", "title": "cheetah-analyze3(1)", "description": "cheetah – Python template command-line tool"}
+{"id": 370183, "section": "1", "name": "cheetah-compile3", "url": "/docs/linux/man/1-cheetah-compile3/", "title": "cheetah-compile3(1)", "description": "cheetah – Python template command-line tool"}
+{"id": 370184, "section": "1", "name": "cheetah3", "url": "/docs/linux/man/1-cheetah3/", "title": "cheetah3(1)", "description": "cheetah – Python template command-line tool"}
+{"id": 370185, "section": "1", "name": "chicken-do", "url": "/docs/linux/man/1-chicken-do/", "title": "chicken-do(1)", "description": "chicken-do – run a shell command unless the target exists and any dependency is not newer than the target"}
+{"id": 370186, "section": "1", "name": "chkconc", "url": "/docs/linux/man/1-chkconc/", "title": "chkconc(1)", "description": "chkconc – list concatenation for hinshi"}
+{"id": 370187, "section": "1", "name": "cia", "url": "/docs/linux/man/1-cia/", "title": "cia(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370188, "section": "1", "name": "cinnamon-looking-glass", "url": "/docs/linux/man/1-cinnamon-looking-glass/", "title": "cinnamon-looking-glass(1)", "description": "cinnamon-looking-glass – Debugging interface for Cinnamon"}
+{"id": 370189, "section": "1", "name": "cinnamon-screensaver-lock-dialog", "url": "/docs/linux/man/1-cinnamon-screensaver-lock-dialog/", "title": "cinnamon-screensaver-lock-dialog(1)", "description": "cinnamon-screensaver-lock-dialog – message setting for cinnamon screensaver"}
+{"id": 370190, "section": "1", "name": "cinnamon-session-cinnamon", "url": "/docs/linux/man/1-cinnamon-session-cinnamon/", "title": "cinnamon-session-cinnamon(1)", "description": "cinnamon-session – Start the GNOME desktop environment"}
+{"id": 370191, "section": "1", "name": "cinnamon-session-cinnamon2d", "url": "/docs/linux/man/1-cinnamon-session-cinnamon2d/", "title": "cinnamon-session-cinnamon2d(1)", "description": "cinnamon-session – Start the GNOME desktop environment"}
+{"id": 370192, "section": "1", "name": "cite", "url": "/docs/linux/man/1-cite/", "title": "cite(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370193, "section": "1", "name": "citeproc-lua", "url": "/docs/linux/man/1-citeproc-lua/", "title": "citeproc-lua(1)", "description": "citeproc-lua – make CSL citations and bibliography for LaTeX"}
+{"id": 370194, "section": "1", "name": "ckd2cckd", "url": "/docs/linux/man/1-ckd2cckd/", "title": "ckd2cckd(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
+{"id": 370195, "section": "1", "name": "clang-apply-replacements", "url": "/docs/linux/man/1-clang-apply-replacements/", "title": "clang-apply-replacements(1)", "description": "clang-apply-replacements – manual page for clang-apply-replacements 22"}
+{"id": 370196, "section": "1", "name": "clang-check", "url": "/docs/linux/man/1-clang-check/", "title": "clang-check(1)", "description": "clang-check – manual page for clang-check 22"}
+{"id": 370197, "section": "1", "name": "clang-include-fixer", "url": "/docs/linux/man/1-clang-include-fixer/", "title": "clang-include-fixer(1)", "description": "clang-include-fixer – manual page for clang-include-fixer 22"}
+{"id": 370198, "section": "1", "name": "clang-query", "url": "/docs/linux/man/1-clang-query/", "title": "clang-query(1)", "description": "clang-query – manual page for clang-query 22"}
+{"id": 370199, "section": "1", "name": "clang-reorder-fields", "url": "/docs/linux/man/1-clang-reorder-fields/", "title": "clang-reorder-fields(1)", "description": "clang-reorder-fields – manual page for clang-reorder-fields 22"}
+{"id": 370200, "section": "1", "name": "clang-repl", "url": "/docs/linux/man/1-clang-repl/", "title": "clang-repl(1)", "description": "clang-repl – manual page for clang-repl 22"}
+{"id": 370201, "section": "1", "name": "classad_eval", "url": "/docs/linux/man/1-classad_eval/", "title": "classad_eval(1)", "description": "classad_eval – HTCondor Manual"}
+{"id": 370202, "section": "1", "name": "classads", "url": "/docs/linux/man/1-classads/", "title": "classads(1)", "description": "classads – HTCondor Manual"}
+{"id": 370203, "section": "1", "name": "classes", "url": "/docs/linux/man/1-classes/", "title": "classes(1)", "description": "classes – GNUstep Base ABI compliance checker"}
+{"id": 370204, "section": "1", "name": "cleanname", "url": "/docs/linux/man/1-cleanname/", "title": "cleanname(1)", "description": "cleanname – clean a path name"}
+{"id": 370205, "section": "1", "name": "clevis", "url": "/docs/linux/man/1-clevis/", "title": "clevis(1)", "description": "clevis – Automated decryption policy framework"}
+{"id": 370206, "section": "1", "name": "clevis-decrypt", "url": "/docs/linux/man/1-clevis-decrypt/", "title": "clevis-decrypt(1)", "description": "clevis-decrypt – Decrypts using the policy defined at encryption time"}
+{"id": 370207, "section": "1", "name": "clevis-encrypt-file", "url": "/docs/linux/man/1-clevis-encrypt-file/", "title": "clevis-encrypt-file(1)", "description": "clevis-encrypt-file – Encrypts using a file policy"}
+{"id": 370208, "section": "1", "name": "clevis-encrypt-pkcs11", "url": "/docs/linux/man/1-clevis-encrypt-pkcs11/", "title": "clevis-encrypt-pkcs11(1)", "description": "clevis-encrypt-pkcs11 – Encrypts using a PKCS#11 device"}
+{"id": 370209, "section": "1", "name": "clevis-encrypt-sss", "url": "/docs/linux/man/1-clevis-encrypt-sss/", "title": "clevis-encrypt-sss(1)", "description": "clevis-encrypt-sss – Encrypts using a Shamir's Secret Sharing policy"}
+{"id": 370210, "section": "1", "name": "clevis-encrypt-tang", "url": "/docs/linux/man/1-clevis-encrypt-tang/", "title": "clevis-encrypt-tang(1)", "description": "clevis-encrypt-tang – Encrypts using a Tang binding server policy"}
+{"id": 370211, "section": "1", "name": "clevis-luks-bind", "url": "/docs/linux/man/1-clevis-luks-bind/", "title": "clevis-luks-bind(1)", "description": "clevis-luks-bind – Bind a LUKS device using the specified policy"}
+{"id": 370212, "section": "1", "name": "clevis-luks-edit", "url": "/docs/linux/man/1-clevis-luks-edit/", "title": "clevis-luks-edit(1)", "description": "clevis-luks-edit – Edit a binding from a clevis-bound slot in a LUKS device"}
+{"id": 370213, "section": "1", "name": "clevis-luks-list", "url": "/docs/linux/man/1-clevis-luks-list/", "title": "clevis-luks-list(1)", "description": "clevis-luks-list – Lists pins bound to a LUKS device"}
+{"id": 370214, "section": "1", "name": "clevis-luks-pass", "url": "/docs/linux/man/1-clevis-luks-pass/", "title": "clevis-luks-pass(1)", "description": "clevis-luks-pass – Extracts the passphrase used for binding a particular slot in a LUKS device"}
+{"id": 370215, "section": "1", "name": "clevis-luks-regen", "url": "/docs/linux/man/1-clevis-luks-regen/", "title": "clevis-luks-regen(1)", "description": "clevis-luks-regen – Regenerates a clevis binding"}
+{"id": 370216, "section": "1", "name": "clevis-luks-report", "url": "/docs/linux/man/1-clevis-luks-report/", "title": "clevis-luks-report(1)", "description": "clevis-luks-report – Reports whether a pin bound to a LUKS1 or LUKS2 volume has been rotated"}
+{"id": 370217, "section": "1", "name": "clevis-luks-unbind", "url": "/docs/linux/man/1-clevis-luks-unbind/", "title": "clevis-luks-unbind(1)", "description": "clevis-luks-unbind – Unbinds a pin bound to a LUKS volume"}
+{"id": 370218, "section": "1", "name": "clevis-luks-unlock", "url": "/docs/linux/man/1-clevis-luks-unlock/", "title": "clevis-luks-unlock(1)", "description": "clevis-luks-unlock – Unlocks a LUKS device bound with a Clevis policy"}
+{"id": 370219, "section": "1", "name": "cli-al", "url": "/docs/linux/man/1-cli-al/", "title": "cli-al(1)", "description": "al, al2 – Mono Assembly Linker"}
+{"id": 370220, "section": "1", "name": "cli-csc", "url": "/docs/linux/man/1-cli-csc/", "title": "cli-csc(1)", "description": "mcs – Turbo C# Compiler"}
+{"id": 370221, "section": "1", "name": "cli-ildasm", "url": "/docs/linux/man/1-cli-ildasm/", "title": "cli-ildasm(1)", "description": "monodis – CIL image content dumper and disassembler."}
+{"id": 370222, "section": "1", "name": "cli-resgen", "url": "/docs/linux/man/1-cli-resgen/", "title": "cli-resgen(1)", "description": "resgen, resgen2 – Mono/CLI Resource Generator"}
+{"id": 370223, "section": "1", "name": "cli-sn", "url": "/docs/linux/man/1-cli-sn/", "title": "cli-sn(1)", "description": "sn – Digitally sign/verify/compare strongnames on CLR assemblies."}
+{"id": 370224, "section": "1", "name": "cliki", "url": "/docs/linux/man/1-cliki/", "title": "cliki(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 370225, "section": "1", "name": "clisp-link", "url": "/docs/linux/man/1-clisp-link/", "title": "clisp-link(1)", "description": "clisp-link – link a new external module to CLISP[1]."}
+{"id": 370226, "section": "1", "name": "cllualatex", "url": "/docs/linux/man/1-cllualatex/", "title": "cllualatex(1)", "description": "cluttex – a tool for processing TeX files"}
