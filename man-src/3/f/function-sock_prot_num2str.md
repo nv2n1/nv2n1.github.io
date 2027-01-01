@@ -10,5 +10,5 @@ description: "function::sock_prot_num2str – Given a protocol number, return a 
 <p>function::sock_prot_num2str – Given a protocol number, return a string representation</p> <h2>SYNOPSIS</h2>
 <pre><code>    sock_prot_num2str:string(proto:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>proto</i></p>
-<p>The protocol number</p> <h2>SEE ALSO0</h2>
+<p>The protocol number</p> <h2>SEE ALSO</h2>
 <p><i>tapset::socket</i>(3stap)</p>

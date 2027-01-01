@@ -13,5 +13,5 @@ description: "function::fp_le – Check if first fp is less than or equal to"
 <p>the 64 bit floating point input</p>
 <p><i>infp2</i></p>
 <p>second 64 bit floating point input</p> <h2>DESCRIPTION</h2>
-<p>check if infp1 is less than or equal to infp2</p> <h2>SEE ALSO0</h2>
+<p>check if infp1 is less than or equal to infp2</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

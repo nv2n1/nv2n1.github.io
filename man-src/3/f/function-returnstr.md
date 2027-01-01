@@ -12,5 +12,5 @@ description: "function::returnstr – Formats the return value as a string"
 <p><i>format</i></p>
 <p>Variable to determine return type base value</p> <h2>DESCRIPTION</h2>
 <p>This function is used by the nd_syscall tapset, and returns a string. Set format equal to 1 for a decimal, 2 for hex, 3 for octal.</p>
-<p>Note that this function should only be used in dwarfless probes (i.e. 'kprobe.function(“foo”)'). Other probes should use <b>return_str</b>.</p> <h2>SEE ALSO0</h2>
+<p>Note that this function should only be used in dwarfless probes (i.e. 'kprobe.function(“foo”)'). Other probes should use <b>return_str</b>.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::errno</i>(3stap)</p>

@@ -13,5 +13,5 @@ description: "function::qsq_utilization – Fraction of time that any request wa
 <p>queue name</p>
 <p><i>scale</i></p>
 <p>scale variable to take account for interval fraction</p> <h2>DESCRIPTION</h2>
-<p>This function returns the average time in microseconds that at least one request was being serviced.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the average time in microseconds that at least one request was being serviced.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::queue_stats</i>(3stap)</p>

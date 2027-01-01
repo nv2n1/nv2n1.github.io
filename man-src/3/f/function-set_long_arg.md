@@ -13,5 +13,5 @@ description: "function::set_long_arg – Set argument as signed long"
 <p>index of argument to set</p>
 <p><i>v</i></p>
 <p>value to set</p> <h2>DESCRIPTION</h2>
-<p>Set the value of argument n as a signed long. On architectures where a long is 32 bits, the value is sign-extended to 64 bits.</p> <h2>SEE ALSO0</h2>
+<p>Set the value of argument n as a signed long. On architectures where a long is 32 bits, the value is sign-extended to 64 bits.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::registers</i>(3stap)</p>

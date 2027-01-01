@@ -10,5 +10,5 @@ description: "function::signal_str – Returns the string representation of a si
 <p>function::signal_str – Returns the string representation of a signal number</p> <h2>SYNOPSIS</h2>
 <pre><code>    signal_str(num:)</code></pre><h2>ARGUMENTS</h2>
 <p><i>num</i></p>
-<p>the signal number to convert to string.</p> <h2>SEE ALSO0</h2>
+<p>the signal number to convert to string.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::signal</i>(3stap)</p>

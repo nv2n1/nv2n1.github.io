@@ -11,5 +11,5 @@ description: "function::env_var – Fetch environment variable from current proc
 <pre><code>    env_var:string(name:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>name</i></p>
 <p>Name of the environment variable to fetch</p> <h2>DESCRIPTION</h2>
-<p>Returns the contents of the specified environment value for the current process. If the variable isn't set an empty string is returned.</p> <h2>SEE ALSO0</h2>
+<p>Returns the contents of the specified environment value for the current process. If the variable isn't set an empty string is returned.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context-envvar</i>(3stap)</p>

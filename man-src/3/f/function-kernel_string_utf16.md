@@ -15,5 +15,5 @@ description: "function::kernel_string_utf16 – Retrieves UTF-16 string from ker
 <p><i>err_msg</i></p>
 <p>The error message to return when data isn't available</p> <h2>DESCRIPTION</h2>
 <p>1) This function returns a null terminated UTF-8 string converted from the UTF-16 string at a given kernel memory address. Reports an error on string copy fault or conversion error.</p>
-<p>2) This function returns a null terminated UTF-8 string converted from the UTF-16 string at a given kernel memory address. Reports the given error message on string copy fault or conversion error.</p> <h2>SEE ALSO0</h2>
+<p>2) This function returns a null terminated UTF-8 string converted from the UTF-16 string at a given kernel memory address. Reports the given error message on string copy fault or conversion error.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions</i>(3stap)</p>

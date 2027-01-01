@@ -10,5 +10,5 @@ description: "function::ppid – Returns the process ID of a target process's pa
 <p>function::ppid – Returns the process ID of a target process's parent process</p> <h2>SYNOPSIS</h2>
 <pre><code>    ppid:long()</code></pre><h2>ARGUMENTS</h2>
 <p>None</p> <h2>DESCRIPTION</h2>
-<p>This function return the process ID of the target proccess's parent process.</p> <h2>SEE ALSO0</h2>
+<p>This function return the process ID of the target proccess's parent process.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context</i>(3stap)</p>

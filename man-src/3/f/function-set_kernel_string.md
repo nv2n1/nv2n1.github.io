@@ -13,5 +13,5 @@ description: "function::set_kernel_string – Writes a string to kernel memory"
 <p>The kernel address to write the string to</p>
 <p><i>val</i></p>
 <p>The string which is to be written</p> <h2>DESCRIPTION</h2>
-<p>Writes the given string to a given kernel memory address. Reports an error on string copy fault. Requires the use of guru mode (-g).</p> <h2>SEE ALSO0</h2>
+<p>Writes the given string to a given kernel memory address. Reports an error on string copy fault. Requires the use of guru mode (-g).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions-guru</i>(3stap)</p>

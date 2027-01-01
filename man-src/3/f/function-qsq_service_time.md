@@ -13,5 +13,5 @@ description: "function::qsq_service_time – Amount of time per request service"
 <p>queue name</p>
 <p><i>scale</i></p>
 <p>scale variable to take account for interval fraction</p> <h2>DESCRIPTION</h2>
-<p>This function returns the average time in microseconds required to service a request once it is removed from the wait queue.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the average time in microseconds required to service a request once it is removed from the wait queue.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::queue_stats</i>(3stap)</p>

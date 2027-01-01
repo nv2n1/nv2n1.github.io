@@ -10,5 +10,5 @@ description: "function::execname – Returns the execname of a target process (o
 <p>function::execname – Returns the execname of a target process (or group of processes)</p> <h2>SYNOPSIS</h2>
 <pre><code>    execname:string()</code></pre><h2>ARGUMENTS</h2>
 <p>None</p> <h2>DESCRIPTION</h2>
-<p>Returns the execname of a target process (or group of processes).</p> <h2>SEE ALSO0</h2>
+<p>Returns the execname of a target process (or group of processes).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context</i>(3stap)</p>

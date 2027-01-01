@@ -12,5 +12,5 @@ description: "function::print_usyms – Print out user stack from string"
 <p><i>callers</i></p>
 <p>String with list of hexadecimal (user) addresses</p> <h2>DESCRIPTION</h2>
 <p>This function performs a symbolic lookup of the addresses in the given string, which are assumed to be the result of prior calls to <b>ustack</b>, <b>ucallers</b>, and similar functions.</p>
-<p>Prints one line per address, including the address, the name of the function containing the address, and an estimate of its position within that function, as obtained by <b>usymdata</b>. Returns nothing.</p> <h2>SEE ALSO0</h2>
+<p>Prints one line per address, including the address, the name of the function containing the address, and an estimate of its position within that function, as obtained by <b>usymdata</b>. Returns nothing.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ucontext-symbols</i>(3stap)</p>

@@ -13,5 +13,5 @@ description: "function::fp_eq – fp comparison function equal"
 <p>the 64 bit floating point input</p>
 <p><i>infp2</i></p>
 <p>second 64 bit floating point input</p> <h2>DESCRIPTION</h2>
-<p>check if infp1 is equal to infp2</p> <h2>SEE ALSO0</h2>
+<p>check if infp1 is equal to infp2</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

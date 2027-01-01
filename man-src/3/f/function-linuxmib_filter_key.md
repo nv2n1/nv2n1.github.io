@@ -13,5 +13,5 @@ description: "function::linuxmib_filter_key – Default filter function for linu
 <p>pointer to the struct sock</p>
 <p><i>op</i></p>
 <p>value to be counted if <i>sk</i> passes the filter</p> <h2>DESCRIPTION</h2>
-<p>This function is a default filter function. The user can replace this function with their own. The user-supplied filter function returns an index key based on the values in <i>sk</i>. A return value of 0 means this particular <i>sk</i> should be not be counted.</p> <h2>SEE ALSO0</h2>
+<p>This function is a default filter function. The user can replace this function with their own. The user-supplied filter function returns an index key based on the values in <i>sk</i>. A return value of 0 means this particular <i>sk</i> should be not be counted.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::linuxmib-filter-default</i>(3stap)</p>

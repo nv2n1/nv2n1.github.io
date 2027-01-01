@@ -19,6 +19,6 @@ description: "function::print_ubacktrace – Print stack back trace for current 
 <p>1)</p>
 <p>2) Equivalent to print_ustack(<b>ubacktrace</b>), except that deeper stack nesting may be supported. Returns nothing. See <b>print_backtrace</b> for kernel backtrace.</p>
 <p>Equivalent to <b>print_ubacktrace</b>, but it performs the backtrace using the pc, sp, and fp provided. Useful</p> <h2>NOTE</h2>
-<p>To get (full) backtraces for user space applications and shared shared libraries not mentioned in the current script run stap with -d /path/to/exe-or-so and/or add --ldd to load all needed unwind data.</p> <h2>SEE ALSO0</h2>
-<p><i>tapset::ucontext-unwind</i>(3stap)</p> <h2>SEE ALSO0</h2>
+<p>To get (full) backtraces for user space applications and shared shared libraries not mentioned in the current script run stap with -d /path/to/exe-or-so and/or add --ldd to load all needed unwind data.</p> <h2>SEE ALSO</h2>
+<p><i>tapset::ucontext-unwind</i>(3stap)</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ucontext-unwind</i>(3stap)</p>

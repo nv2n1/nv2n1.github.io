@@ -11,5 +11,5 @@ description: "function::mdelay – millisecond delay"
 <pre><code>    mdelay(ms:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>ms</i></p>
 <p>Number of milliseconds to delay.</p> <h2>DESCRIPTION</h2>
-<p>This function inserts a multi-millisecond busy-delay into a probe handler. It requires guru mode.</p> <h2>SEE ALSO0</h2>
+<p>This function inserts a multi-millisecond busy-delay into a probe handler. It requires guru mode.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::guru-delay</i>(3stap)</p>

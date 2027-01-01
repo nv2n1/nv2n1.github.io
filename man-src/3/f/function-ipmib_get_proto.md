@@ -11,5 +11,5 @@ description: "function::ipmib_get_proto – Get the protocol value"
 <pre><code>    ipmib_get_proto:long(skb:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>skb</i></p>
 <p>pointer to a struct sk_buff</p> <h2>DESCRIPTION</h2>
-<p>Returns the protocol value from <i>skb</i>.</p> <h2>SEE ALSO0</h2>
+<p>Returns the protocol value from <i>skb</i>.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ipmib</i>(3stap)</p>

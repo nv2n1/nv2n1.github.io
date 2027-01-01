@@ -13,5 +13,5 @@ description: "function::fp_sub – Subtraction between floating points"
 <p>the 64 bit floating point minuend</p>
 <p><i>sub2</i></p>
 <p>64 bit floating point subtrahend</p> <h2>DESCRIPTION</h2>
-<p>result would be minuend minus subtrahend</p> <h2>SEE ALSO0</h2>
+<p>result would be minuend minus subtrahend</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

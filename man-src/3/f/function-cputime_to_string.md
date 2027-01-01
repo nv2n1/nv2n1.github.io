@@ -11,5 +11,5 @@ description: "function::cputime_to_string – Human readable string for given cp
 <pre><code>    cputime_to_string:string(cputime:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>cputime</i></p>
 <p>Time to translate.</p> <h2>DESCRIPTION</h2>
-<p>Equivalent to calling: msec_to_string (cputime_to_msecs (cputime).</p> <h2>SEE ALSO0</h2>
+<p>Equivalent to calling: msec_to_string (cputime_to_msecs (cputime).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task_time</i>(3stap)</p>

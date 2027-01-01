@@ -13,5 +13,5 @@ description: "function::isinstr – Returns whether a string is a substring of a
 <p>string to search in</p>
 <p><i>s2</i></p>
 <p>substring to find</p> <h2>DESCRIPTION</h2>
-<p>This function returns 1 if string <i>s1</i> contains <i>s2</i>, otherwise zero.</p> <h2>SEE ALSO0</h2>
+<p>This function returns 1 if string <i>s1</i> contains <i>s2</i>, otherwise zero.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::string</i>(3stap)</p>

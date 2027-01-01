@@ -13,5 +13,5 @@ description: "function::set_int_arg – Set function argument as signed int"
 <p>index of argument to return</p>
 <p><i>v</i></p>
 <p>value to set</p> <h2>DESCRIPTION</h2>
-<p>Set the value of argument n as a signed int (i.e., a 32-bit integer sign-extended to 64 bits).</p> <h2>SEE ALSO0</h2>
+<p>Set the value of argument n as a signed int (i.e., a 32-bit integer sign-extended to 64 bits).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::registers</i>(3stap)</p>

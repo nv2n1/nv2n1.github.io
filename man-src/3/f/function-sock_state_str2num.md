@@ -10,5 +10,5 @@ description: "function::sock_state_str2num – Given a socket state string, retu
 <p>function::sock_state_str2num – Given a socket state string, return the corresponding state number</p> <h2>SYNOPSIS</h2>
 <pre><code>    sock_state_str2num:long(state:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>state</i></p>
-<p>The state name</p> <h2>SEE ALSO0</h2>
+<p>The state name</p> <h2>SEE ALSO</h2>
 <p><i>tapset::socket</i>(3stap)</p>

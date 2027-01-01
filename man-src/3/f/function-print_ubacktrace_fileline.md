@@ -19,5 +19,5 @@ description: "function::print_ubacktrace_fileline – Print stack back trace for
 <p>1)</p>
 <p>2) Equivalent to<b>print_ubacktrace</b>, but output for each symbol is longer including file names and line numbers.</p>
 <p>Equivalent to <b>print_ubacktrace_fileline</b>, but it performs the backtrace using the pc, sp, and fp passed in.</p> <h2>NOTE</h2>
-<p>To get (full) backtraces for user space applications and shared shared libraries not mentioned in the current script run stap with -d /path/to/exe-or-so and/or add --ldd to load all needed unwind data.</p> <h2>SEE ALSO0</h2>
+<p>To get (full) backtraces for user space applications and shared shared libraries not mentioned in the current script run stap with -d /path/to/exe-or-so and/or add --ldd to load all needed unwind data.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ucontext-unwind</i>(3stap)</p>

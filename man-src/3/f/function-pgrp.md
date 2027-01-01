@@ -10,5 +10,5 @@ description: "function::pgrp – Returns the process group ID of the current pro
 <p>function::pgrp – Returns the process group ID of the current process</p> <h2>SYNOPSIS</h2>
 <pre><code>    pgrp:long()</code></pre><h2>ARGUMENTS</h2>
 <p>None</p> <h2>DESCRIPTION</h2>
-<p>This function returns the process group ID of the current process.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the process group ID of the current process.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context</i>(3stap)</p>

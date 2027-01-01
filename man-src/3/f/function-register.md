@@ -16,5 +16,5 @@ description: "function::register – Return the signed value of the named CPU re
 <p>For the x86_64 architecture, the following names are recognized: 64-bit registers: r8, r9, r10, r11, r12, r13, r14, r15, rax/ax, rbp/bp, rbx/bx, rcx/cx, rdi/di, rdx/dx, rip/ip, rsi/si, rsp/sp; 32-bit registers: eax, ebp, ebx, ecx, edx, edi, edx, eip, esi, esp, flags/eflags, orig_eax; segment registers: xcs/cs, xss/ss.</p>
 <p>For powerpc, the following names are recognized: r0, r1, ... r31, nip, msr, orig_gpr3, ctr, link, xer, ccr, softe, trap, dar, dsisr, result.</p>
 <p>For s390x, the following names are recognized: r0, r1, ... r15, args, psw.mask, psw.addr, orig_gpr2, ilc, trap.</p>
-<p>For AArch64, the following names are recognized: x0, x1, ... x30, fp, lr, sp, pc, and orig_x0.</p> <h2>SEE ALSO0</h2>
+<p>For AArch64, the following names are recognized: x0, x1, ... x30, fp, lr, sp, pc, and orig_x0.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::registers</i>(3stap)</p>

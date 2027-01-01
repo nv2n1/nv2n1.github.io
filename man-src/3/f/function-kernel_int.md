@@ -11,5 +11,5 @@ description: "function::kernel_int – Retrieves an int value stored in kernel m
 <pre><code>    kernel_int:long(addr:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>addr</i></p>
 <p>The kernel address to retrieve the int from</p> <h2>DESCRIPTION</h2>
-<p>Returns the int value from a given kernel memory address. Reports an error when reading from the given address fails.</p> <h2>SEE ALSO0</h2>
+<p>Returns the int value from a given kernel memory address. Reports an error when reading from the given address fails.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions</i>(3stap)</p>

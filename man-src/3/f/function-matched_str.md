@@ -10,5 +10,5 @@ description: "function::matched_str – Return the last matched string."
 <p>function::matched_str – Return the last matched string.</p> <h2>SYNOPSIS</h2>
 <pre><code>    matched_str:string()</code></pre><h2>ARGUMENTS</h2>
 <p>None</p> <h2>DESCRIPTION</h2>
-<p>returns the string matched by the last successful use of the =~ regexp matching operator. Returns an error if the last use of =~ led to a failed match.</p> <h2>SEE ALSO0</h2>
+<p>returns the string matched by the last successful use of the =~ regexp matching operator. Returns an error if the last use of =~ led to a failed match.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::regex</i>(3stap)</p>

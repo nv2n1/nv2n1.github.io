@@ -13,5 +13,5 @@ description: "function::set_s32_arg – Set function argument as signed 32-bit v
 <p>index of argument to return</p>
 <p><i>v</i></p>
 <p>value to set</p> <h2>DESCRIPTION</h2>
-<p>Set the signed 32-bit value of argument n, same as int_arg.</p> <h2>SEE ALSO0</h2>
+<p>Set the signed 32-bit value of argument n, same as int_arg.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::registers</i>(3stap)</p>

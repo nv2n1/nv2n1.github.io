@@ -13,5 +13,5 @@ description: "function::fp_add – Addition between floating points"
 <p>the 64 bit floating point addend</p>
 <p><i>add2</i></p>
 <p>second 64 bit floating point addend</p> <h2>DESCRIPTION</h2>
-<p>Given addend 1 and addend 2, apply floating point adding</p> <h2>SEE ALSO0</h2>
+<p>Given addend 1 and addend 2, apply floating point adding</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

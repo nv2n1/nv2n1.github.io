@@ -11,5 +11,5 @@ description: "function::pid2task – The task_struct of the given process identi
 <pre><code>    pid2task:long(pid:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>pid</i></p>
 <p>process identifier</p> <h2>DESCRIPTION</h2>
-<p>Return the task struct of the given process id.</p> <h2>SEE ALSO0</h2>
+<p>Return the task struct of the given process id.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

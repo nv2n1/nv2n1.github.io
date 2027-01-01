@@ -10,5 +10,5 @@ description: "function::ip_ntop – Returns a string representation for an IPv4 
 <p>function::ip_ntop – Returns a string representation for an IPv4 address</p> <h2>SYNOPSIS</h2>
 <pre><code>    ip_ntop:string(addr:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>addr</i></p>
-<p>the IPv4 address represented as an integer</p> <h2>SEE ALSO0</h2>
+<p>the IPv4 address represented as an integer</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ip</i>(3stap)</p>

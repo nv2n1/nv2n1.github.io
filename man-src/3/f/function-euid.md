@@ -10,5 +10,5 @@ description: "function::euid – Return the effective uid of a target process"
 <p>function::euid – Return the effective uid of a target process</p> <h2>SYNOPSIS</h2>
 <pre><code>    euid:long()</code></pre><h2>ARGUMENTS</h2>
 <p>None</p> <h2>DESCRIPTION</h2>
-<p>Returns the effective user ID of the target process.</p> <h2>SEE ALSO0</h2>
+<p>Returns the effective user ID of the target process.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context</i>(3stap)</p>

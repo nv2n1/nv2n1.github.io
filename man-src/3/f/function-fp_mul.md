@@ -13,5 +13,5 @@ description: "function::fp_mul – Multiplication between floating points"
 <p>the 64 bit floating point multiplicand</p>
 <p><i>mul2</i></p>
 <p>64 bit floating point multiplier</p> <h2>DESCRIPTION</h2>
-<p>result is multiplicand times multiplier</p> <h2>SEE ALSO0</h2>
+<p>result is multiplicand times multiplier</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

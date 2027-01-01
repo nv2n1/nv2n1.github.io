@@ -13,5 +13,5 @@ description: "function::json_add_array – Add an array"
 <p>The name of the array.</p>
 <p><i>description</i></p>
 <p>Array description. An empty string can be used.</p> <h2>DESCRIPTION</h2>
-<p>This function adds a array, setting up everything needed. Arrays contain other metrics, added with <b>json_add_array_numeric_metric</b> or <b>json_add_array_string_metric</b>.</p> <h2>SEE ALSO0</h2>
+<p>This function adds a array, setting up everything needed. Arrays contain other metrics, added with <b>json_add_array_numeric_metric</b> or <b>json_add_array_string_metric</b>.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::json</i>(3stap)</p>

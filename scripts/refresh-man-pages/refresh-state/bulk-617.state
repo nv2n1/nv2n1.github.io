@@ -1,4 +1,4 @@
-# bulk-617.state - 250 changed (0 updated, 250 added, 3858 lines)
+# bulk-617.state - 247 changed (0 updated, 247 added, 3825 lines)
 3:function::cpu_clock_ms
 3:function::cpu_clock_ns
 3:function::cpu_clock_s
@@ -28,7 +28,6 @@
 3:function::format_ipaddr
 3:function::fp32_to_fp64
 3:function::fp_add
-3:function::fp_div
 3:function::fp_eq
 3:function::fp_le
 3:function::fp_lt
@@ -116,7 +115,6 @@
 3:function::mdelay
 3:function::mem_page_size
 3:function::MINOR
-3:function::MKDEF
 3:function::MKDEV
 3:function::modname
 3:function::module_name
@@ -202,7 +200,6 @@
 3:function::s32_arg
 3:function::s64_arg
 3:function::sa_flags_str
-3:function::sa_handler
 3:function::sa_handler_str
 3:function::set_int_arg
 3:function::set_kernel_char

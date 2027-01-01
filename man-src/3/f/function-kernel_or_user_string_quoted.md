@@ -11,5 +11,5 @@ description: "function::kernel_or_user_string_quoted – Retrieves and quotes st
 <pre><code>    kernel_or_user_string_quoted:string(addr:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>addr</i></p>
 <p>the kernel or user memory address to retrieve the string from</p> <h2>DESCRIPTION</h2>
-<p>Similar to kernel_string_quoted except user memory is a fallback method</p> <h2>SEE ALSO0</h2>
+<p>Similar to kernel_string_quoted except user memory is a fallback method</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions</i>(3stap)</p>

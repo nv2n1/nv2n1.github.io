@@ -11,5 +11,5 @@ description: "function::fp_sqrt – Floating point square root"
 <pre><code>    fp_sqrt:long(infp:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>infp</i></p>
 <p>the 64 bit floating point input</p> <h2>DESCRIPTION</h2>
-<p>apply sqrt to input floating point</p> <h2>SEE ALSO0</h2>
+<p>apply sqrt to input floating point</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

@@ -11,5 +11,5 @@ description: "function::pid2execname – The name of the given process identifie
 <pre><code>    pid2execname:string(pid:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>pid</i></p>
 <p>process identifier</p> <h2>DESCRIPTION</h2>
-<p>Return the name of the given process id.</p> <h2>SEE ALSO0</h2>
+<p>Return the name of the given process id.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

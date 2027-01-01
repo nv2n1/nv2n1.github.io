@@ -11,5 +11,5 @@ description: "function::indent – returns an amount of space to indent"
 <pre><code>    indent:string(delta:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>delta</i></p>
 <p>the amount of space added/removed for each call</p> <h2>DESCRIPTION</h2>
-<p>This function returns a string with appropriate indentation. Call it with a small positive or matching negative delta. Unlike the thread_indent function, the indent does not track individual indent values on a per thread basis.</p> <h2>SEE ALSO0</h2>
+<p>This function returns a string with appropriate indentation. Call it with a small positive or matching negative delta. Unlike the thread_indent function, the indent does not track individual indent values on a per thread basis.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::indent</i>(3stap)</p>

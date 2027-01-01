@@ -12,5 +12,5 @@ description: "function::is_sig_blocked – Returns 1 if the signal is currently 
 <p><i>task</i></p>
 <p>address of the task_struct to query.</p>
 <p><i>sig</i></p>
-<p>the signal number to test.</p> <h2>SEE ALSO0</h2>
+<p>the signal number to test.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::signal</i>(3stap)</p>

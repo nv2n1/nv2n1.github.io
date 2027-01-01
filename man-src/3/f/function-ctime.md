@@ -19,5 +19,5 @@ description: "function::ctime – Convert seconds since epoch into human readabl
 <p>“Thu Jan 1 00:00:00 1970”</p>
 <p>The earliest full date given by ctime, corresponding to epochsecs -2147483648 is “Fri Dec 13 20:45:52 1901”. The latest full date given by ctime, corresponding to epochsecs 2147483647 is “Tue Jan 19 03:14:07 2038”.</p>
 <p>The abbreviations for the days of the week are ‘Sun’, ‘Mon’, ‘Tue’, ‘Wed’, ‘Thu’, ‘Fri’, and ‘Sat’. The abbreviations for the months are ‘Jan’, ‘Feb’, ‘Mar’, ‘Apr’, ‘May’, ‘Jun’, ‘Jul’, ‘Aug’, ‘Sep’, ‘Oct’, ‘Nov’, and ‘Dec’.</p>
-<p>Note that the real C library <b>ctime</b> function puts a newline ('\n') character at the end of the string that this function does not. Also note that since the kernel has no concept of timezones, the returned time is always in GMT.</p> <h2>SEE ALSO0</h2>
+<p>Note that the real C library <b>ctime</b> function puts a newline ('\n') character at the end of the string that this function does not. Also note that since the kernel has no concept of timezones, the returned time is always in GMT.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ctime</i>(3stap)</p>

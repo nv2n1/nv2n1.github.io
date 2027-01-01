@@ -10,5 +10,5 @@ description: "function::sock_fam_str2num – Given a protocol family name (strin
 <p>function::sock_fam_str2num – Given a protocol family name (string), return the corresponding protocol family number</p> <h2>SYNOPSIS</h2>
 <pre><code>    sock_fam_str2num:long(family:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>family</i></p>
-<p>The family name</p> <h2>SEE ALSO0</h2>
+<p>The family name</p> <h2>SEE ALSO</h2>
 <p><i>tapset::socket</i>(3stap)</p>

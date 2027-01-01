@@ -11,5 +11,5 @@ description: "function::panic – trigger a panic"
 <pre><code>    panic(msg:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>msg</i></p>
 <p>message to pass to kernel's <b>panic</b> function</p> <h2>DESCRIPTION</h2>
-<p>This function triggers an immediate panic of the running kernel with a user-specified panic message. It requires guru mode.</p> <h2>SEE ALSO0</h2>
+<p>This function triggers an immediate panic of the running kernel with a user-specified panic message. It requires guru mode.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::panic</i>(3stap)</p>

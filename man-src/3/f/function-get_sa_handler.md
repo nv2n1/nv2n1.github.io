@@ -10,5 +10,5 @@ description: "function::get_sa_handler – Returns the numeric value of sa_handl
 <p>function::get_sa_handler – Returns the numeric value of sa_handler</p> <h2>SYNOPSIS</h2>
 <pre><code>    get_sa_handler:long(act:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>act</i></p>
-<p>address of the sigaction to query.</p> <h2>SEE ALSO0</h2>
+<p>address of the sigaction to query.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::signal</i>(3stap)</p>

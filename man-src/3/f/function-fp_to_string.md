@@ -13,5 +13,5 @@ description: "function::fp_to_string – Convert 64 bit floating point to string
 <p>the 64 bit floating point stored in long</p>
 <p><i>precision</i></p>
 <p>number of digits after decimal point</p> <h2>DESCRIPTION</h2>
-<p>Given a 64 bit floating point, which is stored in long, use the long value to initiate self-defined float64_t type, then apply the f64_to_i64 function to get the string representation.</p> <h2>SEE ALSO0</h2>
+<p>Given a 64 bit floating point, which is stored in long, use the long value to initiate self-defined float64_t type, then apply the f64_to_i64 function to get the string representation.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

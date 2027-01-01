@@ -13,5 +13,5 @@ description: "function::speculate – Store a string for possible output later"
 <p>buffer id to store the information in</p>
 <p><i>output</i></p>
 <p>string to write out when commit occurs</p> <h2>DESCRIPTION</h2>
-<p>Add a string to the speculaive buffer for id.</p> <h2>SEE ALSO0</h2>
+<p>Add a string to the speculaive buffer for id.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::speculative</i>(3stap)</p>

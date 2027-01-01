@@ -13,5 +13,5 @@ description: "function::set_pointer_arg – Set function argument as pointer val
 <p>index of argument to return</p>
 <p><i>v</i></p>
 <p>value to set</p> <h2>DESCRIPTION</h2>
-<p>Set the unsigned value of argument n, same as ulong_arg. Can be used with any type of pointer.</p> <h2>SEE ALSO0</h2>
+<p>Set the unsigned value of argument n, same as ulong_arg. Can be used with any type of pointer.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::registers</i>(3stap)</p>

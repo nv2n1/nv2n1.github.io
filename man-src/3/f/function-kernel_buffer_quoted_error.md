@@ -15,5 +15,5 @@ description: "function::kernel_buffer_quoted_error – Retrieves and quotes buff
 <p>the exact length of the buffer to read</p>
 <p><i>outlen</i></p>
 <p>the maximum length of the output string</p> <h2>DESCRIPTION</h2>
-<p>Reads inlen characters of a buffer from the given kernel space memory address, and returns up to outlen characters, where any ASCII characters that are not printable are replaced by the corresponding escape sequence in the returned string. Note that the string will be surrounded by double quotes. On the rare cases when kernel space data is not accessible at the given address, an error is thrown.</p> <h2>SEE ALSO0</h2>
+<p>Reads inlen characters of a buffer from the given kernel space memory address, and returns up to outlen characters, where any ASCII characters that are not printable are replaced by the corresponding escape sequence in the returned string. Note that the string will be surrounded by double quotes. On the rare cases when kernel space data is not accessible at the given address, an error is thrown.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions</i>(3stap)</p>

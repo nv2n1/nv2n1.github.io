@@ -11,5 +11,5 @@ description: "function::isdigit – Checks for a digit"
 <pre><code>    isdigit:long(str:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>str</i></p>
 <p>string to check</p> <h2>DESCRIPTION</h2>
-<p>Checks for a digit (0 through 9) as the first character of a string. Returns non-zero if true, and a zero if false.</p> <h2>SEE ALSO0</h2>
+<p>Checks for a digit (0 through 9) as the first character of a string. Returns non-zero if true, and a zero if false.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::string</i>(3stap)</p>

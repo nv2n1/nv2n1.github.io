@@ -10,5 +10,5 @@ description: "function::cputime_to_msecs – Translates the given cputime into m
 <p>function::cputime_to_msecs – Translates the given cputime into milliseconds</p> <h2>SYNOPSIS</h2>
 <pre><code>    cputime_to_msecs:long(cputime:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>cputime</i></p>
-<p>Time to convert to milliseconds.</p> <h2>SEE ALSO0</h2>
+<p>Time to convert to milliseconds.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task_time</i>(3stap)</p>

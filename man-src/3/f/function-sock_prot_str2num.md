@@ -10,5 +10,5 @@ description: "function::sock_prot_str2num – Given a protocol name (string), re
 <p>function::sock_prot_str2num – Given a protocol name (string), return the corresponding protocol number</p> <h2>SYNOPSIS</h2>
 <pre><code>    sock_prot_str2num:long(proto:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>proto</i></p>
-<p>The protocol name</p> <h2>SEE ALSO0</h2>
+<p>The protocol name</p> <h2>SEE ALSO</h2>
 <p><i>tapset::socket</i>(3stap)</p>

@@ -17,5 +17,5 @@ description: "function::json_add_array_numeric_metric – Add a numeric metric t
 <p>Metric description. An empty string can be used.</p>
 <p><i>metric_units</i></p>
 <p>Metic units. An empty string can be used.</p> <h2>DESCRIPTION</h2>
-<p>This function adds a numeric metric to an array, setting up everything needed.</p> <h2>SEE ALSO0</h2>
+<p>This function adds a numeric metric to an array, setting up everything needed.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::json</i>(3stap)</p>

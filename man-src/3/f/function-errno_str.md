@@ -11,5 +11,5 @@ description: "function::errno_str – Symbolic string associated with error code
 <pre><code>    errno_str:string(err:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>err</i></p>
 <p>The error number received</p> <h2>DESCRIPTION</h2>
-<p>This function returns the symbolic string associated with the giver error code, such as ENOENT for the number 2, or E#3333 for an out-of-range value such as 3333.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the symbolic string associated with the giver error code, such as ENOENT for the number 2, or E#3333 for an out-of-range value such as 3333.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::errno</i>(3stap)</p>

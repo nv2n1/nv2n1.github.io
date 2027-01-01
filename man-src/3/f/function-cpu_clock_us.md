@@ -11,5 +11,5 @@ description: "function::cpu_clock_us – Number of microseconds on the given cpu
 <pre><code>    cpu_clock_us:long(cpu:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>cpu</i></p>
 <p>Which processor's clock to read</p> <h2>DESCRIPTION</h2>
-<p>This function returns the number of microseconds on the given cpu's clock. This is always monotonic comparing on the same cpu, but may have some drift between cpus (within about a jiffy).</p> <h2>SEE ALSO0</h2>
+<p>This function returns the number of microseconds on the given cpu's clock. This is always monotonic comparing on the same cpu, but may have some drift between cpus (within about a jiffy).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::timestamp_monotonic</i>(3stap)</p>

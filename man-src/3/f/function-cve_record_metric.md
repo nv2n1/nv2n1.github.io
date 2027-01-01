@@ -13,5 +13,5 @@ description: "function::cve_record_metric – Set the value of key"
 <p>The metric</p>
 <p><i>value</i></p>
 <p>The new value</p> <h2>DESCRIPTION</h2>
-<p>This function sets the value of the metric key. The metrics can be accessed in /proc/systemtap/MODULE_NAME/__prometheus</p> <h2>SEE ALSO0</h2>
+<p>This function sets the value of the metric key. The metrics can be accessed in /proc/systemtap/MODULE_NAME/__prometheus</p> <h2>SEE ALSO</h2>
 <p><i>tapset::livepatch</i>(3stap)</p>

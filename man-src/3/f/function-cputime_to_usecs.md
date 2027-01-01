@@ -10,5 +10,5 @@ description: "function::cputime_to_usecs – Translates the given cputime into m
 <p>function::cputime_to_usecs – Translates the given cputime into microseconds</p> <h2>SYNOPSIS</h2>
 <pre><code>    cputime_to_usecs:long(cputime:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>cputime</i></p>
-<p>Time to convert to microseconds.</p> <h2>SEE ALSO0</h2>
+<p>Time to convert to microseconds.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task_time</i>(3stap)</p>

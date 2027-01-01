@@ -10,5 +10,5 @@ description: "function::MAJOR – Extract major device number from a kernel devi
 <p>function::MAJOR – Extract major device number from a kernel device number (kdev_t)</p> <h2>SYNOPSIS</h2>
 <pre><code>    MAJOR:long(dev:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>dev</i></p>
-<p>Kernel device number to query.</p> <h2>SEE ALSO0</h2>
+<p>Kernel device number to query.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::dev</i>(3stap)</p>

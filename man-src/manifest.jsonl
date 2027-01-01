@@ -82314,7 +82314,6 @@
 {"id": 377501, "section": "3", "name": "function-format_ipaddr", "url": "/docs/linux/man/3-function-format_ipaddr/", "title": "function::format_ipaddr(3)", "description": "function::format_ipaddr – Returns a string representation for an IP address"}
 {"id": 377502, "section": "3", "name": "function-fp32_to_fp64", "url": "/docs/linux/man/3-function-fp32_to_fp64/", "title": "function::fp32_to_fp64(3)", "description": "function::fp32_to_fp64 – Convert fp32 to 64 bit floating point"}
 {"id": 377503, "section": "3", "name": "function-fp_add", "url": "/docs/linux/man/3-function-fp_add/", "title": "function::fp_add(3)", "description": "function::fp_add – Addition between floating points"}
-{"id": 377504, "section": "3", "name": "function-fp_div", "url": "/docs/linux/man/3-function-fp_div/", "title": "function::fp_div(3)", "description": "function::fp_div"}
 {"id": 377505, "section": "3", "name": "function-fp_eq", "url": "/docs/linux/man/3-function-fp_eq/", "title": "function::fp_eq(3)", "description": "function::fp_eq – fp comparison function equal"}
 {"id": 377506, "section": "3", "name": "function-fp_le", "url": "/docs/linux/man/3-function-fp_le/", "title": "function::fp_le(3)", "description": "function::fp_le – Check if first fp is less than or equal to"}
 {"id": 377507, "section": "3", "name": "function-fp_lt", "url": "/docs/linux/man/3-function-fp_lt/", "title": "function::fp_lt(3)", "description": "function::fp_lt – fp comparison function less than"}
@@ -82402,7 +82401,6 @@
 {"id": 377589, "section": "3", "name": "function-mdelay", "url": "/docs/linux/man/3-function-mdelay/", "title": "function::mdelay(3)", "description": "function::mdelay – millisecond delay"}
 {"id": 377590, "section": "3", "name": "function-mem_page_size", "url": "/docs/linux/man/3-function-mem_page_size/", "title": "function::mem_page_size(3)", "description": "function::mem_page_size – Number of bytes in a page for this architecture"}
 {"id": 377591, "section": "3", "name": "function-minor", "url": "/docs/linux/man/3-function-minor/", "title": "function::MINOR(3)", "description": "function::MINOR – Extract minor device number from a kernel device number (kdev_t)"}
-{"id": 377592, "section": "3", "name": "function-mkdef", "url": "/docs/linux/man/3-function-mkdef/", "title": "function::MKDEF(3)", "description": "function::MKDEF"}
 {"id": 377593, "section": "3", "name": "function-mkdev", "url": "/docs/linux/man/3-function-mkdev/", "title": "function::MKDEV(3)", "description": "function::MKDEV – Creates a value that can be compared to a kernel device number (kdev_t)"}
 {"id": 377594, "section": "3", "name": "function-modname", "url": "/docs/linux/man/3-function-modname/", "title": "function::modname(3)", "description": "function::modname – Return the kernel module name loaded at the address"}
 {"id": 377595, "section": "3", "name": "function-module_name", "url": "/docs/linux/man/3-function-module_name/", "title": "function::module_name(3)", "description": "function::module_name – The module name of the current script"}
@@ -82488,7 +82486,6 @@
 {"id": 377675, "section": "3", "name": "function-s32_arg", "url": "/docs/linux/man/3-function-s32_arg/", "title": "function::s32_arg(3)", "description": "function::s32_arg – Return function argument as signed 32-bit value"}
 {"id": 377676, "section": "3", "name": "function-s64_arg", "url": "/docs/linux/man/3-function-s64_arg/", "title": "function::s64_arg(3)", "description": "function::s64_arg – Return function argument as signed 64-bit value"}
 {"id": 377677, "section": "3", "name": "function-sa_flags_str", "url": "/docs/linux/man/3-function-sa_flags_str/", "title": "function::sa_flags_str(3)", "description": "function::sa_flags_str – Returns the string representation of sa_flags"}
-{"id": 377678, "section": "3", "name": "function-sa_handler", "url": "/docs/linux/man/3-function-sa_handler/", "title": "function::sa_handler(3)", "description": "function::sa_handler"}
 {"id": 377679, "section": "3", "name": "function-sa_handler_str", "url": "/docs/linux/man/3-function-sa_handler_str/", "title": "function::sa_handler_str(3)", "description": "function::sa_handler_str – Returns the string representation of an sa_handler"}
 {"id": 377680, "section": "3", "name": "function-set_int_arg", "url": "/docs/linux/man/3-function-set_int_arg/", "title": "function::set_int_arg(3)", "description": "function::set_int_arg – Set function argument as signed int"}
 {"id": 377681, "section": "3", "name": "function-set_kernel_char", "url": "/docs/linux/man/3-function-set_kernel_char/", "title": "function::set_kernel_char(3)", "description": "function::set_kernel_char – Writes a char value to kernel memory"}

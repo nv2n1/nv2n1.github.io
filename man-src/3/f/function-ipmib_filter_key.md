@@ -15,5 +15,5 @@ description: "function::ipmib_filter_key – Default filter function for ipmib.*
 <p>value to be counted if <i>skb</i> passes the filter</p>
 <p><i>SourceIsLocal</i></p>
 <p>1 is local operation and 0 is non-local operation</p> <h2>DESCRIPTION</h2>
-<p>This function is a default filter function. The user can replace this function with their own. The user-supplied filter function returns an index key based on the values in <i>skb</i>. A return value of 0 means this particular <i>skb</i> should be not be counted.</p> <h2>SEE ALSO0</h2>
+<p>This function is a default filter function. The user can replace this function with their own. The user-supplied filter function returns an index key based on the values in <i>skb</i>. A return value of 0 means this particular <i>skb</i> should be not be counted.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ipmib-filter-default</i>(3stap)</p>

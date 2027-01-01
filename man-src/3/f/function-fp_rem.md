@@ -13,5 +13,5 @@ description: "function::fp_rem – Floating point division"
 <p>the 64 bit floating point dividend</p>
 <p><i>div2</i></p>
 <p>64 bit floating point divisor</p> <h2>DESCRIPTION</h2>
-<p>result would be the remainder after divisor divides dividend</p> <h2>SEE ALSO0</h2>
+<p>result would be the remainder after divisor divides dividend</p> <h2>SEE ALSO</h2>
 <p><i>tapset::floatingpoint</i>(3stap)</p>

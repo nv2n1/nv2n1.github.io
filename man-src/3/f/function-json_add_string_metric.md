@@ -13,5 +13,5 @@ description: "function::json_add_string_metric – Add a string metric"
 <p>The name of the string metric.</p>
 <p><i>description</i></p>
 <p>Metric description. An empty string can be used.</p> <h2>DESCRIPTION</h2>
-<p>This function adds a string metric, setting up everything needed.</p> <h2>SEE ALSO0</h2>
+<p>This function adds a string metric, setting up everything needed.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::json</i>(3stap)</p>

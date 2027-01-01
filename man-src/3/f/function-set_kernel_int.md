@@ -13,5 +13,5 @@ description: "function::set_kernel_int – Writes an int value to kernel memory"
 <p>The kernel address to write the int to</p>
 <p><i>val</i></p>
 <p>The int which is to be written</p> <h2>DESCRIPTION</h2>
-<p>Writes the int value to a given kernel memory address. Reports an error when writing to the given address fails. Requires the use of guru mode (-g).</p> <h2>SEE ALSO0</h2>
+<p>Writes the int value to a given kernel memory address. Reports an error when writing to the given address fails. Requires the use of guru mode (-g).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions-guru</i>(3stap)</p>

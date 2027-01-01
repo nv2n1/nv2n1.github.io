@@ -13,5 +13,5 @@ description: "function::set_u64_arg – Set function argument as unsigned 64-bit
 <p>index of argument to return</p>
 <p><i>v</i></p>
 <p>value to set</p> <h2>DESCRIPTION</h2>
-<p>Set the unsigned 64-bit value of argument n, same as ulonglong_arg.</p> <h2>SEE ALSO0</h2>
+<p>Set the unsigned 64-bit value of argument n, same as ulonglong_arg.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::registers</i>(3stap)</p>

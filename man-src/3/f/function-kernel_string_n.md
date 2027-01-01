@@ -13,5 +13,5 @@ description: "function::kernel_string_n – Retrieves string of given length fro
 <p>The kernel address to retrieve the string from</p>
 <p><i>n</i></p>
 <p>The maximum length of the string (if not null terminated)</p> <h2>DESCRIPTION</h2>
-<p>Returns the C string of a maximum given length from a given kernel memory address. Reports an error on string copy fault.</p> <h2>SEE ALSO0</h2>
+<p>Returns the C string of a maximum given length from a given kernel memory address. Reports an error on string copy fault.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::conversions</i>(3stap)</p>
