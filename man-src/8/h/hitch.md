@@ -7,91 +7,46 @@ url: "/docs/linux/man/8-hitch/"
 description: "Hitch – high performance TLS proxy"
 ---
 
-<p>Hitch &#8211; high performance TLS proxy</p>
-<h2>Synopsis</h2>
-<p>hitch [OPTIONS] [PEM]</p>
-<h2>Description</h2>
-<p>Hitch is a network proxy that terminates TLS/SSL connections and forwards the unencrypted traffic to some backend. It&#8217;s designed to handle 10s of thousands of connections efficiently on multicore machines. </p>
-<p> Hitch has very few features &#8212; it&#8217;s designed to be paired with an intelligent backend like Varnish Cache. It maintains a strict 1:1 connection pattern with this backend handler so that the backend can dictate throttling behavior, maximum connection behavior, availability of service, etc. </p>
-<p> The only required argument is a path to a PEM file that contains the certificate (or a chain of certificates) and private key. It should also contain DH parameter if you wish to use Diffie-Hellman cipher suites.</p>
-<h2>Command Line Arguments</h2>
-<dl>
-<dt><code>--config=</code><i>FILE</i></dt>
-<dd>Load configuration from specified file. See <i><a href="/docs/linux/man/5-hitch-conf/">hitch.conf</a>(5)</i> for details.</dd>
-<dt><code>--tls</code></dt>
-<dd>All TLS versions, no SSLv3 (deprecated). See config file setting <code>tls-protos</code>.</dd>
-<dt><code>--ssl</code></dt>
-<dd>enable SSLv3 (deprecated). See config file setting <code>tls-protos</code>.</dd>
-<dt><code>-c</code></dt>
-<dt><code>--ciphers=</code><i>SUITE</i></dt>
-<dd>Sets allowed ciphers (Default: &quot;&quot;)</dd>
-<dt><code>-e</code></dt>
-<dt><code>--ssl-engine=</code><i>NAME</i></dt>
-<dd>Sets OpenSSL engine (Default: &quot;&quot;)</dd>
-<dt><code>-O</code></dt>
-<dt><code>--prefer-server-ciphers</code></dt>
-<dd>Prefer server list order</dd>
-<dt><code>--client</code></dt>
-<dd>Enable client proxy mode</dd>
-<dt><code>-b</code></dt>
-<dd>--backend=[HOST]:PORT Backend [connect] (default is &quot;[127.0.0.1]:8000&quot;)</dd>
-<dt><code>-f</code></dt>
-<dd>--frontend=[HOST]:PORT[+CERT] Frontend [bind] (default is &quot;[*]:8443&quot;) (Note: brackets are mandatory in endpoint specifiers.)</dd>
-<dt><code>-n</code></dt>
-<dt><code>--workers=</code><i>NUM</i></dt>
-<dd>Number of worker processes (Default: 1)</dd>
-<dt><code>-B</code></dt>
-<dt><code>--backlog=</code><i>NUM</i></dt>
-<dd>Set listen backlog size (Default: 100)</dd>
-<dt><code>-k</code></dt>
-<dt><code>--keepalive=</code><i>SECS</i></dt>
-<dd>TCP keepalive on client socket (Default: 3600)</dd>
-<dt><code>-r</code></dt>
-<dt><code>--chroot=</code><i>DIR</i></dt>
-<dd>Sets chroot directory (Default: &quot;&quot;)</dd>
-<dt><code>-u</code></dt>
-<dt><code>--user=</code><i>USER</i></dt>
-<dd>Set uid/gid after binding the socket (Default: &quot;&quot;)</dd>
-<dt><code>-g</code></dt>
-<dt><code>--group=</code><i>GROUP</i></dt>
-<dd>Set gid after binding the socket (Default: &quot;&quot;)</dd>
-<dt><code>-q</code></dt>
-<dt><code>--quiet</code></dt>
-<dd>Be quiet; emit only error messages</dd>
-<dt><code>-s</code></dt>
-<dt><code>--syslog</code></dt>
-<dd>Send log message to syslog in addition to stderr/stdout</dd>
-<dt><code>--syslog-facility=</code><i>FACILITY</i></dt>
-<dd>Syslog facility to use (Default: &quot;daemon&quot;)</dd>
-<dt><code>--daemon</code></dt>
-<dd>Fork into background and become a daemon; this also sets the --quiet option (Default: off)</dd>
-<dt><code>--write-ip</code></dt>
-<dd>Write 1 octet with the IP family followed by the IP address in 4 (IPv4) or 16 (IPv6) octets little-endian to backend before the actual data (Default: off)</dd>
-<dt><code>--write-proxy-v1</code></dt>
-<dd>Write HaProxy&#8217;s PROXY v1 (IPv4 or IPv6) protocol line before actual data (Default: off)</dd>
-<dt><code>--write-proxy-v2</code></dt>
-<dd>Write HaProxy&#8217;s PROXY v2 binary (IPv4 or IPv6) protocol line before actual data (Default: off)</dd>
-<dt><code>--write-proxy</code></dt>
-<dd>Equivalent to --write-proxy-v2. For PROXY version 1 use --write-proxy-v1 explicitly</dd>
-<dt><code>--proxy-proxy</code></dt>
-<dd>Proxy HaProxy&#8217;s PROXY (IPv4 or IPv6) protocol line before actual data (PROXY v1 only) (Default: off)</dd>
-<dt><code>--alpn-protos=</code><i>LIST</i></dt>
-<dd>Sets the protocols for ALPN/NPN negotiation, given by a comma separated list. If this is not set explicitly, ALPN/NPN will not be used. Requires OpenSSL 1.0.1 for NPN and OpenSSL 1.0.2 for ALPN.</dd>
-<dt><code>--sni-nomatch-abort</code></dt>
-<dd>Abort handshake when client submits an unrecognized SNI server name (Default: off)</dd>
-<dt><code>--ocsp-dir=</code><i>DIR</i></dt>
-<dd>Set OCSP staple cache directory This enables automated retrieval and stapling of OCSP responses (Default: &quot;&quot;)</dd>
-<dt><code>-t</code></dt>
-<dt><code>--test</code></dt>
-<dd>Test configuration and exit</dd>
-<dt><code>-p</code></dt>
-<dt><code>--pidfile=</code><i>FILE</i></dt>
-<dd>PID file</dd>
-<dt><code>-V</code></dt>
-<dt><code>--version</code></dt>
-<dd>Print program version and exit</dd>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
-<dd>This help message</dd></dl>
-<h2>History</h2>
+<p>Hitch - high performance TLS proxy</p> <h2>Synopsis</h2>
+<pre><code>hitch [OPTIONS] [PEM]</code></pre><h2>Description</h2>
+<p>Hitch is a network proxy that terminates TLS/SSL connections and forwards the unencrypted traffic to some backend. It's designed to handle 10s of thousands of connections efficiently on multicore machines.</p>
+<p>Hitch has very few features -- it's designed to be paired with an intelligent backend like Varnish Cache. It maintains a strict 1:1 connection pattern with this backend handler so that the backend can dictate throttling behavior, maximum connection behavior, availability of service, etc.</p>
+<p>The only required argument is a path to a PEM file that contains the certificate (or a chain of certificates) and private key. It should also contain DH parameter if you wish to use Diffie-Hellman cipher suites.</p> <h2>Command line arguments</h2> <h3><b>--config=FILE</b></h3>
+<p>Load configuration from specified file. See <i><a href="/docs/linux/man/5-hitch-conf/">hitch.conf</a>(5)</i> for details.</p> <h3><b>--tls-protos=LIST</b></h3>
+<p>Specifies which SSL/TLS protocols to use. Available tokens are <b>SSLv3</b>, <b>TLSv1.0</b>, <b>TLSv1.1</b>, <b>TLSv1.2</b> and <b>TLSv1.3</b>. (Default &quot;TLSv1.2 TLSv1.3&quot;)</p> <h3><b>-c</b> <b>--ciphers=SUITE</b></h3>
+<p>Sets allowed ciphers (Default: &quot;EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH&quot;)</p> <h3><b>-e</b> <b>--ssl-engine=NAME</b></h3>
+<p>Sets OpenSSL engine (Default: &quot;&quot;)</p> <h3><b>-O</b> <b>--prefer-server-ciphers[=on|off]</b></h3>
+<p>Prefer server list order (Default: &quot;off&quot;)</p> <h3><b>--client</b></h3>
+<p>Enable client proxy mode</p> <h3><b>-b</b> <b>--backend=[HOST]:PORT</b></h3>
+<p>Backend endpoint (default is &quot;[127.0.0.1]:8000&quot;) The -b argument can also take a UNIX domain socket path E.g. --backend=&quot;/path/to/sock&quot;</p>
+<p>If <b>--chroot</b> is also specified, the UNIX domain socket path will be at runtime resolved from within the chroot, and must be specified with the path it is accessible from within the chroot. I.e. for a <b>/run/hitch</b> chroot and a <b>/run/hitch/sock</b> UNIX domain socket, configure the backend argument as <b>/sock</b>.</p> <h3><b>-f</b> <b>--frontend=[HOST]:PORT[+CERT]</b></h3>
+<p>Frontend listen endpoint (default is &quot;[*]:8443&quot;) (Note: brackets are mandatory in endpoint specifiers.)</p> <h3><b>-n</b> <b>--workers=NUM|auto</b></h3>
+<p>Number of worker processes (Default: 1) Using auto value creates 1 worker per CPU core.</p> <h3><b>-B</b> <b>--backlog=NUM</b></h3>
+<p>Set listen backlog size (Default: 100)</p> <h3><b>-k</b> <b>--keepalive=SECS</b></h3>
+<p>TCP keepalive on client socket (Default: 3600)</p> <h3><b>-R</b> <b>--backend-refresh=SECS</b></h3>
+<p>Periodic backend IP lookup, 0 to disable (Default: 0)</p> <h3><b>--enable-tcp-fastopen[=on|off]</b></h3>
+<p>Enable client-side TCP Fast Open. (Default: off)</p> <h3><b>-r</b> <b>--chroot=DIR</b></h3>
+<p>Sets chroot directory (Default: &quot;&quot;)</p> <h3><b>-u</b> <b>--user=USER</b></h3>
+<p>Set uid/gid after binding the socket (Default: &quot;&quot;)</p> <h3><b>-g</b> <b>--group=GROUP</b></h3>
+<p>Set gid after binding the socket (Default: &quot;&quot;)</p> <h3><b>-q</b> <b>--quiet[=on|off]</b></h3>
+<p>Be quiet; emit only error messages (deprecated, use 'log-level')</p> <h3><b>-L</b> <b>--log-level=NUM</b></h3>
+<p>Log level. 0=silence, 1=err, 2=info/debug (Default: 1)</p> <h3><b>-l</b> <b>--log-filename=FILE</b></h3>
+<p>Send log message to a logfile instead of stderr/stdout</p> <h3><b>-s</b> <b>--syslog[=on|off]</b></h3>
+<p>Send log message to syslog in addition to stderr/stdout</p> <h3><b>--syslog-facility=FACILITY</b></h3>
+<p>Syslog facility to use (Default: &quot;daemon&quot;)</p> <h3><b>--daemon[=on|off]</b></h3>
+<p>Fork into background and become a daemon (Default: off)</p> <h3><b>--write-ip[=on|off]</b></h3>
+<p>Write 1 octet with the IP family followed by the IP address in 4 (IPv4) or 16 (IPv6) octets little-endian to backend before the actual data (Default: off)</p> <h3><b>--write-proxy-v1[=on|off]</b></h3>
+<p>Write HAProxy's PROXY v1 (IPv4 or IPv6) protocol line before actual data (Default: off)</p> <h3><b>--write-proxy-v2[=on|off]</b></h3>
+<p>Write HAProxy's PROXY v2 binary (IPv4 or IPv6) protocol line before actual data (Default: off)</p> <h3><b>--write-proxy[=on|off]</b></h3>
+<p>Equivalent to --write-proxy-v2. For PROXY version 1 use --write-proxy-v1 explicitly</p> <h3><b>--proxy-proxy[=on|off]</b></h3>
+<p>Proxy HAProxy's PROXY (IPv4 or IPv6) protocol before actual data (PROXYv1 and PROXYv2) (Default: off)</p> <h3><b>--sni-nomatch-abort[=on|off]</b></h3>
+<p>Abort handshake when client submits an unrecognized SNI server name (Default: off)</p> <h3><b>--alpn-protos=LIST</b></h3>
+<p>Sets the protocols for ALPN/NPN negotiation, provided as a list of comma-separated tokens.</p> <h3><b>--ocsp-dir=DIR</b></h3>
+<p>Set OCSP staple cache directory This enables automated retrieval and stapling of OCSP responses (Default: &quot;/var/lib/hitch/&quot;)</p> <h3><b>--backend-connect-timeout=SECS</b></h3>
+<p>Backend connect timeout.</p> <h3><b>--ssl-handshake-timeout=SECS</b></h3>
+<p>TLS handshake timeout.</p> <h3><b>-t</b> <b>--test</b></h3>
+<p>Test configuration and exit</p> <h3><b>-p</b> <b>--pidfile=FILE</b></h3>
+<p>PID file</p> <h3><b>-V</b> <b>--version</b></h3>
+<p>Print program version and exit</p> <h3><b>-h</b> <b>--help</b></h3>
+<p>This help message</p> <h2>History</h2>
 <p>Hitch was originally called stud and was written by Jamie Turner at Bump.com.</p>

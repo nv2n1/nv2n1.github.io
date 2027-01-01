@@ -4,84 +4,88 @@ name: "inadyn"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-inadyn/"
-description: "inadyn – a client for open DNS servers."
+description: "inadyn – Internet Automated Dynamic DNS Client"
 ---
 
-<p>inadyn &#8211; a client for open DNS servers.</p>
-<h2>Synopsis</h2>
-<p><code>inadyn</code> [-h | --help] [-u | --username <i>username</i> ] [-p | &#8212; password <i>password</i> ] [-a | --alias[,hash] <i>alias,hash</i> [-a | --alias[,hash] <i>another_alias,the_other_hash </i> &nbsp;&#8230; ]] [--input_file <i>path/name</i> ] [--ip_server_name <i>server[:port] url</i> ] [--dyndns_server_name[:port] <i>server[:port]</i> ] [--dyndns_system <i>service</i> ] [--proxy_server[:port] <i>proxy[:port]</i> ] [--update_period <i>ms</i> ] [--update_period_sec <i>sec</i> ] [--forced_update_period <i>sec</i> ] [--log_file <i>path/name</i> ] [--background] [--verbose <i>level</i> ] [--iterations <i>iterations</i> ] [--syslog] ] [--change_persona <i>uid[:gid]</i> ]</p>
-<h2>Description</h2>
-<p><code>inadyn</code> is a client for `open&#8217; name servers. That is, it let the user have an Internet recognized name for his machine by transferring to him some control over a name server that he does not manage. Some of the services that are offered by those open name servers are free of charge, and work even when the client machine does not have a static IP. The name servers that are supported by <code>inayn</code> are: <a rel="nofollow" href="http://www.dyndns.org">http://www.dyndns.org</a> and <a rel="nofollow" href="http://freedns.afraid.org">http://freedns.afraid.org</a> Its basic operation is to periodically check whether the actual IP of the client machine is the same one that is recorded in the name server, and update the name server records when there is a mismatch.</p>
-<h3>Options</h3>
-<dl>
-<dt><i>-h, --help</i></dt>
-<dd>Print a summary of the options to <code>inadyn</code> and exit.</dd>
-<dt><i>-u, --username</i></dt>
-<dd>The username, if applicable. This might be referred to as hash.</dd>
-<dt><i>-p, --password</i></dt>
-<dd>The password, if applicable.</dd>
-<dt><i>-a, --alias[,hash]</i></dt>
-<dd>A host name alias. This option can appear multiple times, for each domain that has the same IP.</dd>
-<dt><i>--input_file</i></dt>
-<dd>The file name that contains inadyn command options exactly as specified in the command line syntax (adds to those already present in the cmd line). The default configuration file name is &#8216;/etc/inadyn.conf&#8217;. It is looked at automatically if <code>inadyn</code> is called without any command line options. The format is as expected for a **NIX config the hash character is used to comment entire lines. Spaces are ingored. The long options may be specified without &#8212; if placed at the beginning of the line.</dd>
-<dt><i>--ip_server_name[:port] url</i></dt>
-<dd>The client IP is detected by calling &#8216;url&#8217; from this &#8216;ip_server_name:port&#8217;. Defaults to checkip.dyndns.org:80 /.</dd>
-<dt><i>--dyndns_server_name[:port]</i></dt>
-<dd>The server that receives the update DNS requests. When no proxy is specified it is sufficient to set the dyndns_system so that the default servers will be taken. The option is useful for generic DynDNS services that support HTTP update.</dd>
-<dt><i>--dyndns_server_url name</i></dt>
-<dd>The update path inside the DynDNS server.</dd>
-<dt><i>--dyndns_system</i></dt>
-<dd>An optional DNS service. For <a rel="nofollow" href="http://www.dyndns.org">http://www.dyndns.org</a> the acceptable services are one of dyndns [at] dyndns.org, statdns [at] dyndns.org or custom [at] dyndns.org. There is only one acceptable service for <a rel="nofollow" href="http://freedns.afraid.org">http://freedns.afraid.org</a> , which is default [at] freedns.afraid.org. Other services are: default [at] zoneedit.com, custom [at] http_svr_basic_auth. The default service is dyndns [at] dyndns.org, which is believed to be used by most users, at least initially.</dd>
-<dt><i>--proxy_server[:port]</i></dt>
-<dd>An http proxy server name and port. The default is none.</dd>
-<dt><i>--update_period</i></dt>
-<dd>How often the IP is checked. This value denotes millisecond (There are 1000 milliseconds in one second). The default is about 1 minute. The maximum is 10 days.</dd>
-<dt><i>--update_period_sec</i></dt>
-<dd>How often the IP is checked. Here the value denotes seconds. The default is about 1 minute. The maximum value is 10 days.</dd>
-<dt><i>--forced_update_period</i></dt>
-<dd>How often the IP should be updated even if it is not changed. The time should be given in seconds.</dd>
-<dt><i>--log_file</i></dt>
-<dd>The name, including the full path, of a log file.</dd>
-<dt><i>--background</i></dt>
-<dd>run in background. Output is sent to the UNIX syslog facilities or to a log file, if one was specified.</dd>
-<dt><i>--verbose</i></dt>
-<dd>Set the debug level, which is an integer between 0 to 5.</dd>
-<dt><i>--iterations</i></dt>
-<dd>Set the number of DNS updates. The default is 0, which means infinity.</dd>
-<dt><i>--syslog</i></dt>
-<dd>Explicitly sending the output to a syslog like file, such as /var/log/messages.</dd>
-<dt><i>--change_persona uid[:gid]</i></dt>
-<dd>After init changes user ID and group ID to the provided ones. This allows dropping unneeded [root] privileges after startup. </dd>
-<h2>Typical Usage</h2>
-<h3></h3>
-<p><a rel="nofollow" href="http://www.dyndns.org">http://www.dyndns.org</a></p>
-<dl>
-<dt><code>inadyn</code></dt>
-<dd>&nbsp;-u username -p password -a my.registered.name</dd>
-<dt><code>inadyn</code></dt>
-<dd>--username test --password test --update_period 60000 --alias test.homeip.net --alias my.second.domain</dd>
-<dt><code>inadyn</code></dt>
-<dd>--background -u test -p test --update_period 60000 --alias inarcis.homeip.net --alias my.second.domain --log_file inadyn_srv.log</dd></dl>
-<h3></h3>
-<p><a rel="nofollow" href="http://freedns.afraid.org">http://freedns.afraid.org</a></p>
-<dl>
-<dt><code>inadyn</code></dt>
-<dd>--dyndns_service default [at] freedns.afraid.org -a my.registrated.name,hash_from_freedns</dd>
-<dt><code>inadyn</code></dt>
-<dd>--update_period 60000 --alias test.homeip.net,hash_for_host1 -a my.second.domain,hash2 --dyndns_system default [at] freedns.afraid.org</dd></dl>
-<p> The &#8216;hash&#8217; should be extracted from the grab url batch file that can be downloaded from the site. A single hashed (base64 encoded) string is preferred upon a username and password pair, apparently to reduce the computational resources that is required on their side. Unfortunately the hash can not be computed by inadyn because it requires the index to the username record in the freedns database, which is not known. The simplest solution seems to be a copy&amp;paste action from the grab url batch file offered on their website. When the batch file looks is like </p>
-<p> graburl <a rel="nofollow" href="http://freedns.afraid.org/dynamic/update.php?YUGIUGSEIUFGOUIHEOIFEOIHJFEIO=">http://freedns.afraid.org/dynamic/update.php?YUGIUGSEIUFGOUIHEOIFEOIHJFEIO=</a> </p>
-<p> the hash string, which is what the user should copy and paste, is the string that begins right after the &#8216;?&#8217; character and ends with the end of line. This string shell be used as the username in inadyn command. When the user has several names then each name should be followed with that name hash string.</p>
-<h2>Output</h2>
-<p><code>inadyn</code> prints a message when the IP is updated. If no update is needed then by default it prints a single &#8216;.&#8217; character, unless --verbose is set to 0. Therefore, unless --verbose is set to 0, the log file will contains lot of dots. When the connection goes down it could be that <code>inadyn</code> will print some error messages. Those are harmless and should be followed by &#8216;OK&#8217; messages after the connection is back up.</p>
-<h2>Signals</h2>
-<p>Any of the SIG_HUP, SIG_INT, SIG_QUIT will cause inadyn to terminate gracefully.</p>
-<h2>See Also</h2>
-<h3>Other manual pages</h3>
-<p>The syntax of the optional configuration file is given by <code>inadyn.conf(5).</code></p>
-<h3>Internet resources</h3>
-<p><code>Inadyn</code> &#8216;s home page is <a rel="nofollow" href="http://inadyn.ina-tech.net.">http://inadyn.ina-tech.net.</a></p>
-<h2>Author</h2>
-<p><code>inadyn</code> was written by Narcis Ilisei, &lt;inarcis2002 [at] hotpop.com&gt;. </p>
-<p> This manual page was written by Shaul Karl, &lt;shaul [at] debian.org&gt;, for the <code>Debian GNU/Linux</code> system, based on the readme.html file that is found in the source.</p>
+<p><code>inadyn</code> – Internet Automated Dynamic DNS Client</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>inadyn</code></td> <td>[<code>-1,</code> <code>--once</code>] [<code>--force</code>] [<code>--cache-dir</code> <var>PATH</var>] [<code>-c,</code> <code>--cmd</code> <var>/path/to/cmd</var>] [<code>-C,</code> <code>--continue-on-error</code>] [<code>-e,</code> <code>--exec</code> <var>/path/to/cmd</var>] [<code>--exec-mode</code> <var>MODE</var>] [<code>-f,</code> <code>--config</code> <var>FILE</var>] [<code>-h,</code> <code>--help</code>] [<code>-i,</code> <code>--iface</code> <var>IFNAME</var>] [<code>-I,</code> <code>--ident</code> <var>NAME</var>] [<code>-l,</code> <code>--loglevel</code> <var>LEVEL</var>] [<code>-L,</code> <code>--list-providers</code>] [<code>-n,</code> <code>--foreground</code>] [<code>--no-pidfile</code>] [<code>-P,</code> <code>--pidfile</code> <var>FILE</var>] [<code>-p,</code> <code>--drop-privs</code> <var>USER</var>[:<var>GROUP</var>]] [<code>-s,</code> <code>--syslog</code>] [<code>-S,</code> <code>--show-provider</code> <code>-NAME</code>] [<code>-t,</code> <code>--startup-delay</code> <var>SEC</var>] [<code>-v,</code> <code>--version</code>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>inadyn</code>, or In-a-Dyn, periodically checks your actual Internet accessible IP for changes. When it changes <code>inadyn</code> updates your name server record(s) automatically.</p>
+<p>Common DDNS service providers supported by <code>inadyn</code> are listed below. Some of these services are free of charge for non-commercial use, others take a small fee, but also provide more domain names to choose from.</p>
+<p><code>inadyn</code> defaults to HTTPS for all providers, some may however not support this so try disabling SSL for your provider in case of problems. Providers known to support SSL updates are listed below with <b>https</b>. The list is ordered by the plugin that support the service:</p>
+
+<ul> <li>⟨https://freedns.afraid.org⟩</li> <li>⟨https://nsupdate.info⟩</li> <li>⟨https://duckdns.org⟩</li> <li>⟨https://freemyip.com⟩</li> <li>⟨http://www.dyndns.org⟩, ⟨http://dyn.com⟩ <ul> <li>⟨http://dns.he.net⟩</li> <li>⟨https://www.dnsomatic.com⟩</li> <li>⟨https://domains.google⟩</li> <li>⟨https://www.dynu.com⟩</li> <li>⟨https://www.loopia.com⟩</li> <li>⟨http://www.noip.com⟩</li> <li>⟨https://www.pubyun.com⟩, formerly ⟨http://www.3322.org⟩</li> <li>⟨https://www.selfhost.de⟩</li> <li>⟨https://spdyn.de⟩</li> </ul> </li> <li>⟨http://www.easydns.com⟩</li> <li>⟨http://www.tunnelbroker.net⟩</li> <li>⟨http://www.sitelutions.com⟩</li> <li>⟨http://www.dnsexit.com⟩, parent of ⟨https://zoneedit.com⟩</li> <li>⟨http://www.changeip.com⟩ <ul> <li>⟨https://www.ovh.com⟩</li> <li>⟨https://www.strato.com⟩</li> </ul> </li> <li>⟨http://www.dhis.org⟩</li> <li>⟨http://giradns.com⟩, ⟨https://gira.de⟩</li> <li>⟨https://www.duiadns.net⟩</li> <li>⟨https://ddnss.de⟩</li> <li>⟨http://dynv6.com⟩</li> <li>⟨http://ipv4.dynv6.com⟩</li> <li>⟨https://www.cloudxns.net⟩</li> <li>⟨https://www.dnspod.cn⟩</li> <li>⟨https://connect.yandex.ru⟩</li> <li>⟨https://www.cloudflare.com⟩</li> <li>⟨https://www.goip.de⟩</li>
+</ul>
+<p>DDNS providers not listed here, e.g. ⟨https://www.namecheap.com⟩, can often be configured using the custom DDNS provider plugin. See inadyn.conf(5) for examples.</p> <h2>OPTIONS</h2>
+<p>Earlier versions of <code>inadyn</code> supported more command line options, from v2.0 <code>inadyn</code> has been greatly simplified. See inadyn.conf(5) for details of the /etc/inadyn.conf configuration file format.</p>
+<dl> 
+<dt><code>-1,</code> <code>--once</code></dt> 
+<dd>Run only once and quit, updates only if too old or unknown. Use <code>--force</code> to for an update before exiting.</dd> 
+<dt><code>--force</code></dt> 
+<dd>Force one update. Only works with <code>-1,</code> <code>--once</code> flag, ignored for all other use-cases.</dd> 
+<dt><code>--cache-dir</code> <var>PATH</var></dt> 
+<dd>Set directory for persistent cache files, defaults to /var/cache/inadyn <p>The cache files are used to keep track of which addresses have been successfully sent to their respective DDNS provider and when. The latter 'when' is important to prevent <code>inadyn</code> from banning you for excessive updates.</p> <p>When restarting <code>inadyn</code> or rebooting your server, or embedded device, <code>inadyn</code> reads the cache files to seed its internal data structures with the last sent IP address and when the update was performed. It is therefore very important to both have a cache file and for it to have the correct time stamp. The absence of a cache file will currently cause a forced update.</p> <p>On an embedded device with no RTC, or no battery backed RTC, it is strongly recommended to pair this setting with the <code>--startup-delay</code> <var>SEC</var> command line option.</p> </dd> 
+<dt><code>-c,</code> <code>--cmd</code> <var>/path/to/cmd</var> [optional args]</dt> 
+<dd>Full path to command, or script, to run to check for IP address change. This is the same as the configuration file option <var>checkip-command</var> but will apply to <b>all</b> providers. This command line option is only provided for convenience, it is recommended to instead use the configuration file. For more details, see the inadyn.conf(5) man page. You will need to quote the complete command if any arguments, or pipe, is given.</dd> 
+<dt><code>--continue-on-error</code></dt> 
+<dd>Ignore errors from DDNS provider and try again later. This command line option tells <code>inadyn</code> to not exit on errors from a DDNS provider and instead try again later. Please do not use this, it usually indicates that we are sending a malformed request, e.g. wrong username, password or DNS alias for the given account. Continuing could possibly lock you out of your account!</dd> 
+<dt><code>-e,</code> <code>--exec=/path/to/cmd</code> [optional args]</dt> 
+<dd>Full path to command, or script, to run. The following environment variables are set: INADYN_IP, INADYN_HOSTNAME. The first environment variable contains the new IP address, the second the host name alias. The <code>cmd</code> is called for each listed host name. If <code>inadyn</code> is started with the <code>-i</code> <var>IFNAME</var> command line option, the INADYN_IFACE environment variable is also set. You will need to quote the complete command if any arguments, or pipe, is given.</dd> 
+<dt><code>--exec-mode</code> <var>MODE</var></dt> 
+<dd>Use <var>MODE</var> to set the exec script run mode: compat, event: - compat: run exec handler on successful DDNS update only, default - event: run exec handler on any update status The following environment variables are set: INADYN_EVENT, INADYN_ERROR, INADYN_ERROR_MESSAGE. INADYN_EVENT contains the event, one of: nochg, update, error. The event nochg indicates that no update had to be sent, the event update indicates that an update was sent successully, the event error indicates that the update was sent and an error occurred. INADYN_ERROR contains the error code, INADYN_ERROR_MESSAGE contains the error message for the error code.</dd> 
+<dt><code>-f,</code> <code>--config</code> <var>FILE</var></dt> 
+<dd>Use <var>FILE</var> for configuration. By default /etc/inadyn.conf, is used. See inadyn.conf(5) for examples.</dd> 
+<dt><code>-h,</code> <code>--help</code></dt> 
+<dd>Show summary of command line options and exit</dd> 
+<dt><code>-i,</code> <code>--iface</code> <var>IFNAME</var></dt> 
+<dd>Check IP of IFNAME instead of querying an external server. With this command line option the external IP check is disabled and <code>inadyn</code> will report the IP address of <var>IFNAME</var> to all DDNS providers listed in the configuration file. This can be useful to register LAN IP addresses, or, when connected directly to a public IP address, to speed up the IP check if the DDNS provider's check-ip servers are slow to respond. <p>This option can also be given as a configuration option in inadyn.conf(5), both serve a purpose, use whichever one works for you.</p> </dd> 
+<dt><code>-I,</code> <code>--ident</code> <var>NAME</var></dt> 
+<dd>Specify program identity (name) to be used for PID file and syslog messages. Useful with multiple instances of <code>inadyn</code>, or to simply replace the <code>inadyn</code> name with something more generic, e.g. &quot;DDNS&quot;, without renaming the binary. Note, this option only changes the base name of the PID file, not the location, which is system specific. Usually /var/run/inadyn.pid or /run/inadyn.pid.</dd> 
+<dt><code>-l,</code> <code>--loglevel</code> <var>LEVEL</var></dt> 
+<dd>Set log level: none, err, info, <var>notice</var>, debug. The default is <var>notice</var>, but you might want to set this to <code>-l</code> <var>warning</var>.</dd> 
+<dt><code>-l,</code> <code>--list-providers</code></dt> 
+<dd>List available DDNS providers.</dd> 
+<dt><code>-n,</code> <code>--foreground</code></dt> 
+<dd>Run in foreground, default is to daemonize and continue in the background. This option is usually required when running under process supervisors like systemd and Finit, but is also useful when running from the terminal, when debugging a config or at initial set up. Remember to also give the <code>-s</code> option if you still want to redirect log messages to the syslog.</dd> 
+<dt><code>-p,</code> <code>--drop-privs</code> <var>USER</var>[:<var>GROUP</var>]</dt> 
+<dd>Drop root privileges after initial setup to the given user and group.</dd> 
+<dt><code>--no-pidfile</code></dt> 
+<dd>When running as a daemon, even when running in the foreground with <code>-n</code>, <code>inadyn</code> creates a PID file so users can easily find the PID of the process to send signals to. See SIGNALS for more information on this. This option tells <code>inadyn</code> to <b>not</b> create a PID file. Some users prefer this when running under systemd.</dd> 
+<dt><code>-P,</code> <code>--pidfile</code> <var>FILE</var></dt> 
+<dd>Set PID file name and location, defaults to /run/inadyn.pid, derived from <code>--ident</code> <var>NAME</var>, which is strongly recommended to change over this option. However, some users want to keep application runtime files in separate directories, usually in combination with <code>--drop-privs</code>, for such cases this is the option to use.</dd> 
+<dt><code>-s,</code> <code>--syslog</code></dt> 
+<dd>Use <a href="/docs/linux/man/3-syslog/">syslog</a>(3) for log messages, warnings and error conditions. This is the default when running in the background. When running in the foreground, see <code>-n</code>, log messages are printed to stdout.</dd> 
+<dt><code>-S,</code> <code>--show-provider</code> <var>NAME</var></dt> 
+<dd>Show information about DDNS provider <var>NAME</var>, substring search supported.</dd> 
+<dt><code>-t,</code> <code>--startup-delay</code> <var>SEC</var></dt> 
+<dd>Initial startup delay. Default is 0 seconds. Any signal can be used to abort the startup delay early, but SIGUSR2 is the recommended to use. See SIGNALS below for full details of how <code>inadyn</code> responds to signals. <p>Intended to allow time for embedded devices without a battery backed real time clock to set their clock via NTP at bootup. This is so that the time since the last update can be calculated correctly from the <code>inadyn</code> cache file and the <code>forced-update</code> <var>SEC</var> setting honored across reboots, avoiding unnecessary IP address updates.</p> </dd> 
+<dt><code>-v,</code> <code>--version</code></dt> 
+<dd>Show program version and exit.</dd>
+</dl> <h2>OUTPUT</h2>
+<p><code>inadyn</code> prints a message when the IP is updated. If no update is needed then by default it prints a single “.” character, unless <code>--loglevel</code> is set to <var>none</var>. Therefore, unless <code>--loglevel</code> is set to <var>none</var>, the log will contain lots of dots. When the connection goes down <code>inadyn</code> may print some harmless error messages which should be followed by “OK” messages after the Internet connection is restored.</p> <h2>SIGNALS</h2>
+<p><code>inadyn</code> responds to the following signals:</p>
+
+<dl> 
+<dt>HUP</dt> 
+<dd>Reload the <code>.conf</code> file, standard UNIX behavior</dd> 
+<dt>TERM</dt> 
+<dd>Tell <code>inadyn</code> to exit gracefully</dd> 
+<dt>INT</dt> 
+<dd>Same as TERM</dd> 
+<dt>USR1</dt> 
+<dd>Force update now, even if the IP address has not changed</dd> 
+<dt>USR2</dt> 
+<dd>Check IP address change now. Useful when a new DHCP/PPPoE lease or new gateway is received. Please note that <code>inadyn</code> does not track such events by itself. You need an external monitor for that</dd>
 </dl>
+<p>For convenience in sending signals, <code>inadyn</code> writes its process ID to /var/run/inadyn.pid, unless the <code>--ident</code> <var>NAME</var> option is used.</p> <h2>FILES</h2>
+<dl> 
+<dt>/etc/inadyn.conf</dt> <dd style="width: auto;"> </dd> 
+<dt>/run/inadyn.pid</dt> <dd style="width: auto;"> </dd> 
+<dt>/var/cache/inadyn/dyndns.org.cache</dt> <dd style="width: auto;"> </dd> 
+<dt>/var/cache/inadyn/freedns.afraid.org.cache</dt> <dd style="width: auto;"> </dd> 
+<dt>... one .cache file per DDNS provider</dt> <dd style="width: auto;"> </dd>
+</dl> <h2>SEE ALSO</h2>
+<p>inadyn.conf(5)</p>
+<p>The <code>inadyn</code> home page is at GitHub: ⟨https://github.com/troglobit/inadyn⟩</p> <h2>AUTHORS</h2>
+<p><code>inadyn</code> was originally written by Narcis Ilisei ⟨mailto:inarcis2002@hotpop.com⟩ and Steve Horbachuk. Current patch monkey is Joachim Wiberg ⟨mailto:troglobit@gmail.com⟩ with a lot of help from Andrey Tikhomirov and Mike Fleetwood.</p>
+<p>This manual page was originally written for the <i>Debian GNU/Linux</i> project by Shaul Karl ⟨mailto:shaul@debian.org⟩, and is currently maintained by Joachim Wiberg.</p>

@@ -50214,7 +50214,7 @@
 {"id": 345113, "section": "8", "name": "gconfd_selinux", "url": "/docs/linux/man/8-gconfd_selinux/", "title": "gconfd_selinux(8)", "description": "gconfd_selinux – Security Enhanced Linux Policy for the gconfd processes"}
 {"id": 345114, "section": "8", "name": "gconfdefaultsm_selinux", "url": "/docs/linux/man/8-gconfdefaultsm_selinux/", "title": "gconfdefaultsm_selinux(8)", "description": "gconfdefaultsm_selinux – Security Enhanced Linux Policy for the gconfdefaultsm processes"}
 {"id": 345115, "section": "8", "name": "gdisk", "url": "/docs/linux/man/8-gdisk/", "title": "gdisk(8)", "description": "gdisk – Interactive GUID partition table (GPT) manipulator"}
-{"id": 345116, "section": "8", "name": "gdm3", "url": "/docs/linux/man/8-gdm3/", "title": "gdm3(8)", "description": "gdm-screenshot – take a picture of the screen"}
+{"id": 345116, "section": "8", "name": "gdm3", "url": "/docs/linux/man/8-gdm3/", "title": "gdm3(8)", "description": "gdm3 – GNOME Display Manager"}
 {"id": 345117, "section": "8", "name": "gdomap", "url": "/docs/linux/man/8-gdomap/", "title": "gdomap(8)", "description": "gdomap – GNUstep Distributed Objects name server"}
 {"id": 345118, "section": "8", "name": "gdomap_selinux", "url": "/docs/linux/man/8-gdomap_selinux/", "title": "gdomap_selinux(8)", "description": "gdomap_selinux – Security Enhanced Linux Policy for the gdomap processes"}
 {"id": 345119, "section": "8", "name": "gear_selinux", "url": "/docs/linux/man/8-gear_selinux/", "title": "gear_selinux(8)", "description": "gear_selinux – Security Enhanced Linux Policy for the gear processes"}
@@ -50310,7 +50310,7 @@
 {"id": 345209, "section": "8", "name": "gnomesystemmm_selinux", "url": "/docs/linux/man/8-gnomesystemmm_selinux/", "title": "gnomesystemmm_selinux(8)", "description": "gnomesystemmm_selinux – Security Enhanced Linux Policy for the gnomesystemmm processes"}
 {"id": 345210, "section": "8", "name": "goa-daemon", "url": "/docs/linux/man/8-goa-daemon/", "title": "goa-daemon(8)", "description": "goa-daemon – GNOME Online Accounts Daemon"}
 {"id": 345211, "section": "8", "name": "gogoc", "url": "/docs/linux/man/8-gogoc/", "title": "gogoc(8)", "description": "gogoc – gogoCLIENT"}
-{"id": 345212, "section": "8", "name": "gparted", "url": "/docs/linux/man/8-gparted/", "title": "gparted(8)", "description": "gparted – Gnome partition editor for manipulating disk partitions."}
+{"id": 345212, "section": "8", "name": "gparted", "url": "/docs/linux/man/8-gparted/", "title": "gparted(8)", "description": "gparted – GNOME Partition Editor for manipulating disk partitions."}
 {"id": 345213, "section": "8", "name": "gpg_agent_selinux", "url": "/docs/linux/man/8-gpg_agent_selinux/", "title": "gpg_agent_selinux(8)", "description": "gpg_agent_selinux – Security Enhanced Linux Policy for the gpg_agent processes"}
 {"id": 345214, "section": "8", "name": "gpg_helper_selinux", "url": "/docs/linux/man/8-gpg_helper_selinux/", "title": "gpg_helper_selinux(8)", "description": "gpg_helper_selinux – Security Enhanced Linux Policy for the gpg_helper processes"}
 {"id": 345215, "section": "8", "name": "gpg_pinentry_selinux", "url": "/docs/linux/man/8-gpg_pinentry_selinux/", "title": "gpg_pinentry_selinux(8)", "description": "gpg_pinentry_selinux – Security Enhanced Linux Policy for the gpg_pinentry processes"}
@@ -50399,7 +50399,7 @@
 {"id": 345298, "section": "8", "name": "hald", "url": "/docs/linux/man/8-hald/", "title": "hald(8)", "description": "hald – HAL daemon"}
 {"id": 345299, "section": "8", "name": "halt", "url": "/docs/linux/man/8-halt/", "title": "halt(8)", "description": "halt, poweroff, reboot – Halt, power-off or reboot the machine"}
 {"id": 345300, "section": "8", "name": "haproxy_selinux", "url": "/docs/linux/man/8-haproxy_selinux/", "title": "haproxy_selinux(8)", "description": "haproxy_selinux – Security Enhanced Linux Policy for the haproxy processes"}
-{"id": 345301, "section": "8", "name": "haveged", "url": "/docs/linux/man/8-haveged/", "title": "haveged(8)", "description": "haveged – Generate random numbers and feed linux random device."}
+{"id": 345301, "section": "8", "name": "haveged", "url": "/docs/linux/man/8-haveged/", "title": "haveged(8)", "description": "haveged – Generate random numbers and feed Linux's random device."}
 {"id": 345302, "section": "8", "name": "hb_report", "url": "/docs/linux/man/8-hb_report/", "title": "hb_report(8)", "description": "hb_report – create report for CRM based clusters (Pacemaker)"}
 {"id": 345303, "section": "8", "name": "hciattach", "url": "/docs/linux/man/8-hciattach/", "title": "hciattach(8)", "description": "hciattach – attach serial devices via UART HCI to BlueZ stack"}
 {"id": 345304, "section": "8", "name": "hciconfig", "url": "/docs/linux/man/8-hciconfig/", "title": "hciconfig(8)", "description": "hciconfig – configure Bluetooth devices"}
@@ -50563,7 +50563,7 @@
 {"id": 345462, "section": "8", "name": "in-rshd", "url": "/docs/linux/man/8-in-rshd/", "title": "in-rshd(8)", "description": "rshd – remote shell server"}
 {"id": 345463, "section": "8", "name": "in-telnetd", "url": "/docs/linux/man/8-in-telnetd/", "title": "in-telnetd(8)", "description": "telnetd – DARPA telnet protocol server"}
 {"id": 345464, "section": "8", "name": "in-tftpd", "url": "/docs/linux/man/8-in-tftpd/", "title": "in-tftpd(8)", "description": "tftpd – Trivial File Transfer Protocol server"}
-{"id": 345465, "section": "8", "name": "inadyn", "url": "/docs/linux/man/8-inadyn/", "title": "inadyn(8)", "description": "inadyn – a client for open DNS servers."}
+{"id": 345465, "section": "8", "name": "inadyn", "url": "/docs/linux/man/8-inadyn/", "title": "inadyn(8)", "description": "inadyn – Internet Automated Dynamic DNS Client"}
 {"id": 345466, "section": "8", "name": "incrond", "url": "/docs/linux/man/8-incrond/", "title": "incrond(8)", "description": "incrond – inotify cron (incron) daemon"}
 {"id": 345467, "section": "8", "name": "inetd_child_selinux", "url": "/docs/linux/man/8-inetd_child_selinux/", "title": "inetd_child_selinux(8)", "description": "inetd_child_selinux – Security Enhanced Linux Policy for the inetd_child processes"}
 {"id": 345468, "section": "8", "name": "inetd_selinux", "url": "/docs/linux/man/8-inetd_selinux/", "title": "inetd_selinux(8)", "description": "inetd_selinux – Security Enhanced Linux Policy for the inetd processes"}
@@ -50571,7 +50571,7 @@
 {"id": 345470, "section": "8", "name": "init-checkconf", "url": "/docs/linux/man/8-init-checkconf/", "title": "init-checkconf(8)", "description": "init-checkconf – manual page for init-checkconf"}
 {"id": 345471, "section": "8", "name": "init", "url": "/docs/linux/man/8-init/", "title": "init(8)", "description": "init – Upstart process management daemon"}
 {"id": 345472, "section": "8", "name": "init_selinux", "url": "/docs/linux/man/8-init_selinux/", "title": "init_selinux(8)", "description": "init_selinux – Security Enhanced Linux Policy for the init processes"}
-{"id": 345473, "section": "8", "name": "initctl", "url": "/docs/linux/man/8-initctl/", "title": "initctl(8)", "description": "initctl – init daemon control tool"}
+{"id": 345473, "section": "8", "name": "initctl", "url": "/docs/linux/man/8-initctl/", "title": "initctl(8)", "description": "initctl – Control tool for Finit"}
 {"id": 345474, "section": "8", "name": "initctl2dot", "url": "/docs/linux/man/8-initctl2dot/", "title": "initctl2dot(8)", "description": "initctl2dot – manual page for initctl2dot"}
 {"id": 345475, "section": "8", "name": "initng", "url": "/docs/linux/man/8-initng/", "title": "initng(8)", "description": "initng – a full replacement of the old and in many ways depricated sysvinit"}
 {"id": 345476, "section": "8", "name": "initramfs-tools", "url": "/docs/linux/man/8-initramfs-tools/", "title": "initramfs-tools(8)", "description": "initramfs-tools – an introduction to writing scripts for mkinitramfs"}
@@ -50608,8 +50608,8 @@
 {"id": 345507, "section": "8", "name": "invoke-rc-d", "url": "/docs/linux/man/8-invoke-rc-d/", "title": "invoke-rc-d(8)", "description": "invoke-rc.d – executes System-V style init script actions"}
 {"id": 345508, "section": "8", "name": "invoke-rc", "url": "/docs/linux/man/8-invoke-rc/", "title": "invoke-rc(8)", "description": "invoke-rc.d – executes System-V style init script actions"}
 {"id": 345509, "section": "8", "name": "inxi", "url": "/docs/linux/man/8-inxi/", "title": "inxi(8)", "description": "inxi – Info script for console and IRC."}
-{"id": 345510, "section": "8", "name": "iodine", "url": "/docs/linux/man/8-iodine/", "title": "iodine(8)", "description": "iodine – tunnel IPv4 over DNS"}
-{"id": 345511, "section": "8", "name": "iodined", "url": "/docs/linux/man/8-iodined/", "title": "iodined(8)", "description": "iodined – tunnel IPv4 over DNS"}
+{"id": 345510, "section": "8", "name": "iodine", "url": "/docs/linux/man/8-iodine/", "title": "iodine(8)", "description": "iodine, iodined – tunnel IPv4 over DNS"}
+{"id": 345511, "section": "8", "name": "iodined", "url": "/docs/linux/man/8-iodined/", "title": "iodined(8)", "description": "iodine, iodined – tunnel IPv4 over DNS"}
 {"id": 345512, "section": "8", "name": "iodined_selinux", "url": "/docs/linux/man/8-iodined_selinux/", "title": "iodined_selinux(8)", "description": "iodined_selinux – Security Enhanced Linux Policy for the iodined processes"}
 {"id": 345513, "section": "8", "name": "iotop-py", "url": "/docs/linux/man/8-iotop-py/", "title": "iotop-py(8)", "description": "iotop – simple top-like I/O monitor"}
 {"id": 345514, "section": "8", "name": "iotop", "url": "/docs/linux/man/8-iotop/", "title": "iotop(8)", "description": "iotop – simple top-like I/O monitor"}
@@ -50755,7 +50755,7 @@
 {"id": 345654, "section": "8", "name": "iptables_selinux", "url": "/docs/linux/man/8-iptables_selinux/", "title": "iptables_selinux(8)", "description": "iptables_selinux – Security Enhanced Linux Policy for the iptables processes"}
 {"id": 345655, "section": "8", "name": "iptraf-ng", "url": "/docs/linux/man/8-iptraf-ng/", "title": "iptraf-ng(8)", "description": "iptraf – Interactive Colorful IP LAN Monitor"}
 {"id": 345656, "section": "8", "name": "iptraf", "url": "/docs/linux/man/8-iptraf/", "title": "iptraf(8)", "description": "iptraf – Interactive Colorful IP LAN Monitor"}
-{"id": 345657, "section": "8", "name": "iptstate", "url": "/docs/linux/man/8-iptstate/", "title": "iptstate(8)", "description": ""}
+{"id": 345657, "section": "8", "name": "iptstate", "url": "/docs/linux/man/8-iptstate/", "title": "iptstate(8)", "description": "iptstate – A top-like display of IP Tables state table entries"}
 {"id": 345658, "section": "8", "name": "iptunnel", "url": "/docs/linux/man/8-iptunnel/", "title": "iptunnel(8)", "description": "iptunnel – Create and manage IP tunnels"}
 {"id": 345659, "section": "8", "name": "ipurge", "url": "/docs/linux/man/8-ipurge/", "title": "ipurge(8)", "description": "ipurge – delete mail from IMAP mailbox or partition based on age or size"}
 {"id": 345660, "section": "8", "name": "ipv6calc", "url": "/docs/linux/man/8-ipv6calc/", "title": "ipv6calc(8)", "description": "ipv6calc – format, calculate, show information, filter IPv6/IPv4/MAC addresses"}
@@ -50773,7 +50773,7 @@
 {"id": 345672, "section": "8", "name": "ipxd", "url": "/docs/linux/man/8-ipxd/", "title": "ipxd(8)", "description": "ipxd – IPX RIP/SAP daemon program"}
 {"id": 345673, "section": "8", "name": "irattach", "url": "/docs/linux/man/8-irattach/", "title": "irattach(8)", "description": "irattach – binds the Linux-IrDA stack to a IrDA port"}
 {"id": 345674, "section": "8", "name": "irc_selinux", "url": "/docs/linux/man/8-irc_selinux/", "title": "irc_selinux(8)", "description": "irc_selinux – Security Enhanced Linux Policy for the irc processes"}
-{"id": 345675, "section": "8", "name": "ircd", "url": "/docs/linux/man/8-ircd/", "title": "ircd(8)", "description": "ircd – The IRCD-Hybrid Internet Relay Chat server"}
+{"id": 345675, "section": "8", "name": "ircd", "url": "/docs/linux/man/8-ircd/", "title": "ircd(8)", "description": "ircd – The Internet Relay Chat Program Server"}
 {"id": 345676, "section": "8", "name": "irdadump", "url": "/docs/linux/man/8-irdadump/", "title": "irdadump(8)", "description": "irdadump – monitors the IrDA traffic on one or more links."}
 {"id": 345677, "section": "8", "name": "irdaping", "url": "/docs/linux/man/8-irdaping/", "title": "irdaping(8)", "description": "irdaping – sends IrDA test frames"}
 {"id": 345678, "section": "8", "name": "ireset", "url": "/docs/linux/man/8-ireset/", "title": "ireset(8)", "description": "ipmiutil_reset – perform a hardware reset on the system"}
@@ -50783,7 +50783,7 @@
 {"id": 345682, "section": "8", "name": "irssi_selinux", "url": "/docs/linux/man/8-irssi_selinux/", "title": "irssi_selinux(8)", "description": "irssi_selinux – Security Enhanced Linux Policy for the irssi processes"}
 {"id": 345683, "section": "8", "name": "isadump", "url": "/docs/linux/man/8-isadump/", "title": "isadump(8)", "description": "isadump – examine ISA registers"}
 {"id": 345684, "section": "8", "name": "isaset", "url": "/docs/linux/man/8-isaset/", "title": "isaset(8)", "description": "isaset – set ISA registers"}
-{"id": 345685, "section": "8", "name": "isatapd", "url": "/docs/linux/man/8-isatapd/", "title": "isatapd(8)", "description": "isatapd – ISATAP IPv6 Router and Prefix Discovery"}
+{"id": 345685, "section": "8", "name": "isatapd", "url": "/docs/linux/man/8-isatapd/", "title": "isatapd(8)", "description": "isatapd – ISATAP client for Linux"}
 {"id": 345686, "section": "8", "name": "isbmex", "url": "/docs/linux/man/8-isbmex/", "title": "isbmex(8)", "description": "isbmex – Driver for ISBMEX UPS equipment"}
 {"id": 345687, "section": "8", "name": "isc-hmac-fixup", "url": "/docs/linux/man/8-isc-hmac-fixup/", "title": "isc-hmac-fixup(8)", "description": "isc-hmac-fixup – fixes HMAC keys generated by older versions of BIND"}
 {"id": 345688, "section": "8", "name": "iscsi-iname", "url": "/docs/linux/man/8-iscsi-iname/", "title": "iscsi-iname(8)", "description": "iscsi-iname – iSCSI initiator name generation tool"}
@@ -50845,7 +50845,7 @@
 {"id": 345744, "section": "8", "name": "kannel", "url": "/docs/linux/man/8-kannel/", "title": "kannel(8)", "description": "bearerbox, wapbox, smsbox – Parts of Kannel, the WAP and SMS gateway"}
 {"id": 345745, "section": "8", "name": "kbdrate", "url": "/docs/linux/man/8-kbdrate/", "title": "kbdrate(8)", "description": "kbdrate – reset the keyboard repeat rate and delay time"}
 {"id": 345746, "section": "8", "name": "kbuildsycoca4", "url": "/docs/linux/man/8-kbuildsycoca4/", "title": "kbuildsycoca4(8)", "description": "kbuildsycoca4 – Rebuilds the system configuration cache."}
-{"id": 345747, "section": "8", "name": "kbuildsycoca5", "url": "/docs/linux/man/8-kbuildsycoca5/", "title": "kbuildsycoca5(8)", "description": "kbuildsycoca5 – Rebuilds the KService desktop file system configuration cache."}
+{"id": 345747, "section": "8", "name": "kbuildsycoca5", "url": "/docs/linux/man/8-kbuildsycoca5/", "title": "kbuildsycoca5(8)", "description": "kbuildsycoca5 – Rebuilds the KService desktop file system configuration cache"}
 {"id": 345748, "section": "8", "name": "kcm", "url": "/docs/linux/man/8-kcm/", "title": "kcm(8)", "description": "kcm – process-based credential cache for Kerberos tickets."}
 {"id": 345749, "section": "8", "name": "kcookiejar4", "url": "/docs/linux/man/8-kcookiejar4/", "title": "kcookiejar4(8)", "description": "kcookiejar4 – KDE HTTP cookie daemon"}
 {"id": 345750, "section": "8", "name": "kcookiejar5", "url": "/docs/linux/man/8-kcookiejar5/", "title": "kcookiejar5(8)", "description": "kcookiejar5 – Command line interface to the KDE HTTP cookie daemon"}

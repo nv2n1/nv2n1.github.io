@@ -7,38 +7,28 @@ url: "/docs/linux/man/8-goa-daemon/"
 description: "goa-daemon – GNOME Online Accounts Daemon"
 ---
 
-<p>goa-daemon &#8211; GNOME Online Accounts Daemon</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>goa-daemon</code> [<code>--help</code>] [<code>--replace</code>]</dt></dl>
-<h2>Description</h2>
-<dd>The <code>goa-daemon</code> program provides the <i>org.gnome.OnlineAccounts</i> name on the session message bus. Users or administrators should never need to start this daemon as it will be automatically started by <code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1) whenever an application sends a D-Bus message to the <i>org.gnome.OnlineAccounts</i> name on the session bus.</dd>
-<h2>Configuration File</h2>
-<p>The <code>goa-daemon</code> program stores configuration in the $XDG_CONFIG_HOME/goa-1.0/accounts.conf (typically ~/.config/goa-1.0/accounts.conf) file. The format of this file is private and 3rd party programs or libraries should never read it. This file does not contain any passwords or secrets. </p>
-<p> See the m[blue]<code>XDG Base Directory Specification</code>m[][1] for more information about $XDG_CONFIG_HOME.</p>
-<h2>Secrets</h2>
-<p>The <code>goa-daemon</code> program stores secrets (such as OAuth tokens) in m[blue]<code>GNOME Keyring</code>m[][2]. The format of the stored secrets is private and 3rd party programs or libraries should never read, modify or delete these secrets.</p>
-<h2>Options</h2>
-<p><code>--replace</code></p>
-<dl>
-<dd>Replace existing instance.</dd></dl>
-<p> <code>--help</code></p>
-<dl>
-<dd>Show help options.</dd></dl>
-<h2>Author</h2>
-<p>Written by David Zeuthen &lt;zeuthen [at] gmail.com&gt; with a lot of help from many others.</p>
-<h2>Bugs</h2>
-<p>Please send bug reports to either the distribution bug tracker or the upstream bug tracker at m[blue]<code><a rel="nofollow" href="https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues">https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues</a></code>m[]. There are some debugging tips at m[blue]<code><a rel="nofollow" href="https://wiki.gnome.org/Projects/GnomeOnlineAccounts/Debugging">https://wiki.gnome.org/Projects/GnomeOnlineAccounts/Debugging</a></code>m[]</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1)</p>
-<h2>Notes</h2>
-<dl>
-<dt> 1.</dt>
+<p>goa-daemon – GNOME Online Accounts Daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>goa-daemon [--help] [--replace] [--version]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>goa-daemon</b> program provides the <i>org.gnome.OnlineAccounts</i> name on the session message bus. Users or administrators should never need to start this daemon as it will be automatically started by <b><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></b>(1) whenever an application sends a D-Bus message to the <i>org.gnome.OnlineAccounts</i> name on the session bus.</p> <h2>CONFIGURATION FILE</h2>
+<p>The <b>goa-daemon</b> program stores configuration in the $XDG_CONFIG_HOME/goa-1.0/accounts.conf (typically ~/.config/goa-1.0/accounts.conf) file. The format of this file is private and 3rd party programs or libraries should never read it. This file does not contain any passwords or secrets.</p>
+<p>See the <b>XDG Base Directory Specification</b>[1] for more information about $XDG_CONFIG_HOME.</p> <h2>SECRETS</h2>
+<p>The <b>goa-daemon</b> program stores secrets (such as OAuth tokens) in <b>GNOME Keyring</b>[2]. The format of the stored secrets is private and 3rd party programs or libraries should never read, modify or delete these secrets.</p> <h2>OPTIONS</h2>
+<p><b>--replace</b></p>
+<p>Replace existing instance.</p>
+<p><b>--version</b></p>
+<p>Show program version.</p>
+<p><b>--help</b></p>
+<p>Show help options.</p> <h2>AUTHOR</h2>
+<p>Written by David Zeuthen &lt;zeuthen@gmail.com&gt; with a lot of help from many others.</p> <h2>BUGS</h2>
+<p>Please send bug reports to either the distribution bug tracker or the upstream bug tracker at <b>https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues</b>. There are some debugging tips at <b>https://wiki.gnome.org/Projects/GnomeOnlineAccounts/Debugging</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></b>(1)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
 <dd>XDG Base Directory Specification</dd>
-<dl>
-<dd><a rel="nofollow" href="http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html">http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html</a></dd></dl>
-<dt> 2.</dt>
-<dd>GNOME Keyring</dd>
-<dl>
-<dd><a rel="nofollow" href="https://live.gnome.org/GnomeKeyring">https://live.gnome.org/GnomeKeyring</a></dd></dl>
 </dl>
+<p>http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html</p>
+<dl> 
+<dt> 2.</dt> 
+<dd>GNOME Keyring</dd>
+</dl>
+<p>https://wiki.gnome.org/Projects/GnomeKeyring</p>

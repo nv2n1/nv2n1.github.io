@@ -4,43 +4,66 @@ name: "isatapd"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-isatapd/"
-description: "isatapd – ISATAP IPv6 Router and Prefix Discovery"
+description: "isatapd – ISATAP client for Linux"
 ---
 
-<p>isatapd &#8211; ISATAP IPv6 Router and Prefix Discovery</p>
-<h2>Synopsis</h2>
-<p><code>isatapd</code> [<code>OPTIONS</code>] &#8230; [<code>ADDRS</code>] &#8230; </p>
-<h2>Descripton</h2>
-<p><code>isatapd</code> implements the ISATAP IPv6 Router and Prefix Discovery procedures specified in Section 8.3 of [RFC5214]. It uses a Potential Router List (PRL) that records the IPv4 addresses of candidate default routers available on the ISATAP link. PRL discovery is through domain name lookup in the site name service, through manual configuration of IPv4 addresses, or a combination of both. </p>
-<p> This program is used on ISATAP hosts and non-default routers; it sends Router Solicitation (RS) messages over the ISATAP interface to elicit Router Advertisements (RAs) from default routers. </p>
-<p> This program is also intended for use on hosts and routers that follow the specifications for Virtual Enterprise Traversal (VET) (draft-templin-autoconf-dhcp).</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-h</code> or <code>--help</code></dt>
-<dd>Display some help and exit. </dd>
-<dt><code>-d ifname</code> or <code>--dev ifname</code></dt>
-<dd>Supply the name of an ISATAP/VET netwok interface associated with the Potential Router List. By default, isatapd uses the name &quot;is0&quot;. </dd>
-<dt><code>-p prlname</code> or <code>--prl prlname</code></dt>
-<dd>Supply the Potential Router List (PRL) name for use on this ISATAP/VET interface (e.g., isatap.example.com). There is no default PRL name, and this option may be ommitted if IPv4 addresses are manually configured. </dd>
-<dt><code>-q</code> or <code>--quiet</code></dt>
-<dd>Only display advertised IPv6 prefixes. Display nothing in case of failure. That is mostly useful when calling the program from a shell script. </dd>
-<dt><code>-r attempts</code> or <code>--retry attempts</code></dt>
-<dd>Send ICMPv6 Router Solicitations that many times until a Router Advertisement is received. (If no advertisement is received, isatapd will initiate the sending sequence again after delaying 120 seconds.) By default, isatapd will try 3 times (MAX_RTR_SOLICITATIONS from RFC2461) before delaying 120 seconds and trying again. </dd>
-<dt><code>-V</code> or <code>--version</code></dt>
-<dd>Display program version and license and exit. </dd>
-<dt><code>-v</code> or <code>--verbose</code></dt>
-<dd>Display verbose information. That is the default. </dd>
-<dt><code>-w wait_ms</code> or <code>--wait wait_ms</code></dt>
-<dd>Wait <i>wait_ms</i> milliseconds for a response before retrying. By default, isatapd waits 4 second between each attempts (RTR_SOLICITATION_INTERVAL from RFC2461). </dd>
-<dt><code>ADDRS</code></dt>
-<dd>A list of IPv4 addresses of ISATAP default routers. This list is in addition to any IPv4 addresses discovered through domain name resolution in the site name service. </dd>
-</dl>
-<h2>Security</h2>
-<p>isatapd must be <i>setuid</i> <i>root</i> to allow use by non privileged users. It will drop its root privileges before any attempt is made to send or receive data from the network to reduce the possible impact of a security vulnerability.</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-ndisc6/">ndisc6</a>(8), <a href="/docs/linux/man/8-rdisc6/">rdisc6</a>(8), <a href="/docs/linux/man/7-ipv6/">ipv6</a>(7) </p>
-<h2>Author</h2>
-<p>Kwong-Sang Yin &lt;kwong-sang.yin [at] boeing.com&gt; </p>
-<p> Fred Templin &lt;fred.l.templin at boeing.com&gt; </p>
-<p> $Id: isatapd.8 483 2009-05-29 14:00:00Z fltemplin $ </p>
-<p> <a rel="nofollow" href="http://www.remlab.net/ndisc6/">http://www.remlab.net/ndisc6/</a></p>
+<p>isatapd – ISATAP client for Linux</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>isatapd --help
+isatapd [ --daemon ] [ --link device ] [ options ] [ router ] [ ... ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>isatapd</b> is a userspace program or daemon that sets up and maintains an ISATAP client tunnel by using the kernels ISATAP capabilities, first introduced with 2.6.25.</p>
+<p>The program will create the tunnel, periodically query the specified routers, add them to the <i>potential router list</i> , send periodic router solicitations and parse router advertisements. <b>isatapd</b> will try to keep the tunnel up and running, even if the network topology changes.</p>
+<p>See <b>NOTES</b> below for more information</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-n --name</b> <i>name</i></dt> 
+<dd>Name of the tunnel interface. Default is <i>is0</i>.</dd> 
+<dt><b>-l --link</b> <i>device</i></dt> 
+<dd>Tunnel link device. If specified, tunnel will be restricted to that device, allowing multiple instances of <b>isatapd</b> with different tunnels. The tunnel can only exist as long as the link device is up and has a IPv4 address configured. <p>If unspecified or <i>'auto'</i> , the outgoing IPv4 address will be guessed for the first <i>router</i> and the tunnel created accordingly. The tunnel device will only created, if there is a possible IPv4 source address to reach the first router.</p> </dd> 
+<dt><b>-m --mtu </b><i>bytes</i><b></b></dt> 
+<dd>Sets the MTU to <i>bytes</i> for the tunnel device, minimum is 1280. If unspecified, <i>'auto'</i> or 0, the kernel will choose the MTU, usually 1480.</dd> 
+<dt><b>-t --ttl</b> <i>hoplimit</i></dt> 
+<dd>Set the tunnel hoplimit, default is 64. Specifying <i>'auto'</i> or <i>'inherit'</i> will make the tunnel inherit the ttl from the linked device.</dd> 
+<dt><b>-N --nopmtudisc</b></dt> 
+<dd>Disable (IPv4) Path MTU Discovery on this tunnel. For this to work --ttl has to be set to inherit. Default: do Path MTU Discovery to reduce redundant fragmentation.</dd> 
+<dt><b>-r --router</b> <i>router</i></dt> 
+<dd>Set a potential router. <b>isatapd</b> will resolv the hostname, add the IPv4 address to the <i>PRL</i> and send periodic router solicitation messages. Up to 10 potential routers can be specified, the default is the unqualified domainname &quot;isatap&quot;.</dd> 
+<dt><b>-i --interval</b> <i>seconds</i></dt> 
+<dd>Default interval to send router solicitations. If the router lifetime is lower or interval is <i>'auto'</i> , the interval will be 80 of the router's lifetime. Can be used to force solicitations at a shorter interval. <p>Default: <i>auto</i></p> </dd> 
+<dt><b>-D --check-dns</b> <i>seconds</i></dt> 
+<dd>Interval to perform DNS resolution of configured routers and to recreate the PRL, if necessary. Set to 0 to disable. <p>Default: 3600 sec = 1 hour</p> </dd> 
+<dt><b>-d --daemon</b></dt> 
+<dd>fork to background. No logging is available yet.</dd> 
+<dt><b>-p --pid</b> <i>file</i></dt> 
+<dd>Store the pid as plaintext to <i>file</i>. The pid file will be write-locked to prevent multiple running instances. Useful for scripts and when running <b>isatapd</b> as a daemon.</dd> 
+<dt><b>--user</b> <i>username</i></dt> 
+<dd>Drop privileges to this user when running the solicitation loop. <p>Default: <i>nobody</i></p>  </dd> 
+<dt><b>-v --verbose</b></dt> 
+<dd>increase verbosity</dd> 
+<dt><b>-q --quiet</b></dt> 
+<dd>decrease verbosity</dd> 
+<dt><b>-h --help</b></dt> 
+<dd>print usage</dd> 
+<dt><b>--version</b></dt> 
+<dd>print version  </dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>On success <i>zero</i> is returned, otherwise a <i>non-zero</i> value is returned.</p>
+ <h2>SIGNALS</h2>
+<dl> 
+<dt><b>SIGHUP</b></dt> 
+<dd>Force sending router solicitations and recreate the tunnel, if neccessary.</dd> 
+<dt><b>SIGINT SIGTERM</b></dt> 
+<dd>Gracefully shut down tunnel device and terminate.  </dd>
+</dl> <h2>SYSLOG</h2>
+<p><b>isatapd</b> logs to stderr when run in foreground and to <b><a href="/docs/linux/man/3-syslog/">syslog</a></b>(3), using the facility <i>LOG_DAEMON</i>. Verbosity can be controlled with the <b>-v</b> and <b>-q</b> switches.</p>
+ <h2>NOTES</h2>
+<p>Network data will be processed by <b>isatapd</b> with privileges of an unprivileged user to minimize impact of bugs in the networking code. To create and maintain the tunnel device, root privileges are necessary.</p>
+<p>Whenever the tunnel link interface goes down or the source address for the local tunnel endpoint changes, the tunnel device will be destroyed and recreated, if possible. Note that till then your tunnel might be in a unusable state.</p>
+ <h2>AUTHORS</h2>
+<p>Sascha Hlusiak &lt;mail@saschahlusiak.de&gt;</p>
+<p>Kwong-Sang Yin &lt;kwong-sang.yin@boeing.com&gt;</p>
+<p>Fred Templin &lt;fred.l.templin@boeing.com&gt;</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ip/">ip</a></b>(8) <b><a href="/docs/linux/man/8-syslog-ng/">syslog-ng</a></b>(8)</p>
+<p><b>http://www.ietf.org/rfc/rfc5214.txt</b></p>
