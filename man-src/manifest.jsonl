@@ -92312,3 +92312,139 @@
 {"id": 387504, "section": "3", "name": "xml-xpath-function", "url": "/docs/linux/man/3-xml-xpath-function/", "title": "XML::XPath::Function(3)", "description": "XML::XPath::Functions – implementations of XPath functions"}
 {"id": 387505, "section": "3", "name": "xml-xpath-literal", "url": "/docs/linux/man/3-xml-xpath-literal/", "title": "XML::XPath::Literal(3)", "description": "XML::XPath::Literal – Simple string values."}
 {"id": 387506, "section": "3", "name": "xml-xpath", "url": "/docs/linux/man/3-xml-xpath/", "title": "XML::XPath(3)", "description": "XML::XPath – Parse and evaluate XPath statements."}
+{"id": 387507, "section": "3", "name": "xml-xpath-node-attribute", "url": "/docs/linux/man/3-xml-xpath-node-attribute/", "title": "XML::XPath::Node::Attribute(3)", "description": "Attribute – a single attribute"}
+{"id": 387508, "section": "3", "name": "xml-xpath-node-comment", "url": "/docs/linux/man/3-xml-xpath-node-comment/", "title": "XML::XPath::Node::Comment(3)", "description": "Comment – an XML comment: <!--comment-->"}
+{"id": 387509, "section": "3", "name": "xml-xpath-node-element", "url": "/docs/linux/man/3-xml-xpath-node-element/", "title": "XML::XPath::Node::Element(3)", "description": "Element – an <element>"}
+{"id": 387510, "section": "3", "name": "xml-xpath-node-namespace", "url": "/docs/linux/man/3-xml-xpath-node-namespace/", "title": "XML::XPath::Node::Namespace(3)", "description": "Namespace – an XML namespace node"}
+{"id": 387511, "section": "3", "name": "xml-xpath-node-pi", "url": "/docs/linux/man/3-xml-xpath-node-pi/", "title": "XML::XPath::Node::PI(3)", "description": "PI – an XML processing instruction node"}
+{"id": 387512, "section": "3", "name": "xml-xpath-node-text", "url": "/docs/linux/man/3-xml-xpath-node-text/", "title": "XML::XPath::Node::Text(3)", "description": "Text – an XML text node"}
+{"id": 387513, "section": "3", "name": "xml-xpath-node", "url": "/docs/linux/man/3-xml-xpath-node/", "title": "XML::XPath::Node(3)", "description": "XML::XPath::Node – internal representation of a node"}
+{"id": 387514, "section": "3", "name": "xml-xpath-nodeset", "url": "/docs/linux/man/3-xml-xpath-nodeset/", "title": "XML::XPath::NodeSet(3)", "description": "XML::XPath::NodeSet – a list of XML document nodes"}
+{"id": 387515, "section": "3", "name": "xml-xpath-number", "url": "/docs/linux/man/3-xml-xpath-number/", "title": "XML::XPath::Number(3)", "description": "XML::XPath::Number – Simple numeric values."}
+{"id": 387516, "section": "3", "name": "xml-xpath-perlsax", "url": "/docs/linux/man/3-xml-xpath-perlsax/", "title": "XML::XPath::PerlSAX(3)", "description": "XML::XPath::PerlSAX – A PerlSAX event generator for my weird node structure"}
+{"id": 387517, "section": "3", "name": "xml-xpath-xmlparser", "url": "/docs/linux/man/3-xml-xpath-xmlparser/", "title": "XML::XPath::XMLParser(3)", "description": "XML::XPath::XMLParser – The default XML parsing class that produces a node tree"}
+{"id": 387518, "section": "3", "name": "xmltv-augment", "url": "/docs/linux/man/3-xmltv-augment/", "title": "XMLTV::Augment(3)", "description": "XMLTV::Augment – Augment XMLTV listings files with automatic and user-defined rules."}
+{"id": 387519, "section": "3", "name": "xmltv-configure-writer", "url": "/docs/linux/man/3-xmltv-configure-writer/", "title": "XMLTV::Configure::Writer(3)", "description": "XMLTV::Configure::Writer – Configuration file writer for XMLTV grabbers"}
+{"id": 387520, "section": "3", "name": "xmltv-configure", "url": "/docs/linux/man/3-xmltv-configure/", "title": "XMLTV::Configure(3)", "description": "XMLTV::Configure – Configuration file handling for XMLTV grabbers"}
+{"id": 387521, "section": "3", "name": "xmltv-data-recursive-encode", "url": "/docs/linux/man/3-xmltv-data-recursive-encode/", "title": "XMLTV::Data::Recursive::Encode(3)", "description": "XMLTV::Data::Recursive::Encode – Encode/Decode Values In A Structure"}
+{"id": 387522, "section": "3", "name": "xmltv-date", "url": "/docs/linux/man/3-xmltv-date/", "title": "XMLTV::Date(3)", "description": "XMLTV::Date – Date parsing routines for the xmltv package"}
+{"id": 387523, "section": "3", "name": "xmltv-grab_xml", "url": "/docs/linux/man/3-xmltv-grab_xml/", "title": "XMLTV::Grab_XML(3)", "description": "XMLTV::Grab_XML – Perl extension to fetch raw XMLTV data from a site"}
+{"id": 387524, "section": "3", "name": "xmltv-gui", "url": "/docs/linux/man/3-xmltv-gui/", "title": "XMLTV::GUI(3)", "description": "XMLTV::GUI"}
+{"id": 387525, "section": "3", "name": "xmltv-gunzip", "url": "/docs/linux/man/3-xmltv-gunzip/", "title": "XMLTV::Gunzip(3)", "description": "XMLTV::Gunzip"}
+{"id": 387526, "section": "3", "name": "xmltv-options", "url": "/docs/linux/man/3-xmltv-options/", "title": "XMLTV::Options(3)", "description": "XMLTV::Options – Command-line parsing for XMLTV grabbers"}
+{"id": 387527, "section": "3", "name": "xmltv-preferredmethod", "url": "/docs/linux/man/3-xmltv-preferredmethod/", "title": "XMLTV::PreferredMethod(3)", "description": "XMLTV::PreferredMethod – Adds a preferredmethod argument to XMLTV grabbers"}
+{"id": 387528, "section": "3", "name": "xmltv-summarize", "url": "/docs/linux/man/3-xmltv-summarize/", "title": "XMLTV::Summarize(3)", "description": "XMLTV::Summarize – Perl extension to summarize XMLTV data"}
+{"id": 387529, "section": "3", "name": "xmltv-supplement", "url": "/docs/linux/man/3-xmltv-supplement/", "title": "XMLTV::Supplement(3)", "description": "XMLTV::Supplement – Supplementary file loader for XMLTV grabbers"}
+{"id": 387530, "section": "3", "name": "xmltv-validatefile", "url": "/docs/linux/man/3-xmltv-validatefile/", "title": "XMLTV::ValidateFile(3)", "description": "XMLTV::ValidateFile – Validates an XMLTV file"}
+{"id": 387531, "section": "3", "name": "xmltv-validategrabber", "url": "/docs/linux/man/3-xmltv-validategrabber/", "title": "XMLTV::ValidateGrabber(3)", "description": "XMLTV::ValidateGrabber – Validates an XMLTV grabber"}
+{"id": 387532, "section": "3", "name": "xmltv-version", "url": "/docs/linux/man/3-xmltv-version/", "title": "XMLTV::Version(3)", "description": "XMLTV::Version – Adds a --version argument to XMLTV grabbers"}
+{"id": 387533, "section": "3", "name": "xpathfunc", "url": "/docs/linux/man/3-xpathfunc/", "title": "xpathFunc(3)", "description": "::dom::xpathFunc – Scripted XPath functions"}
+{"id": 387534, "section": "3", "name": "xpointer", "url": "/docs/linux/man/3-xpointer/", "title": "xpointer(3)", "description": "FBB::Xpointer – Sets the location of the X-windows pointer"}
+{"id": 387535, "section": "3", "name": "xs-parse-infix-builder", "url": "/docs/linux/man/3-xs-parse-infix-builder/", "title": "XS::Parse::Infix::Builder(3)", "description": "\"XS::Parse::Infix::Builder\" – build-time support for \"XS::Parse::Infix\""}
+{"id": 387536, "section": "3", "name": "xs-parse-infix", "url": "/docs/linux/man/3-xs-parse-infix/", "title": "XS::Parse::Infix(3)", "description": "\"XS::Parse::Infix\" – XS functions to assist in parsing infix operators"}
+{"id": 387537, "section": "3", "name": "xs-parse-keyword-builder", "url": "/docs/linux/man/3-xs-parse-keyword-builder/", "title": "XS::Parse::Keyword::Builder(3)", "description": "\"XS::Parse::Keyword::Builder\" – build-time support for \"XS::Parse::Keyword\""}
+{"id": 387538, "section": "3", "name": "xs-parse-keyword", "url": "/docs/linux/man/3-xs-parse-keyword/", "title": "XS::Parse::Keyword(3)", "description": "\"XS::Parse::Keyword\" – XS functions to assist in parsing keyword syntax"}
+{"id": 387539, "section": "3", "name": "xs-parse-sublike-builder", "url": "/docs/linux/man/3-xs-parse-sublike-builder/", "title": "XS::Parse::Sublike::Builder(3)", "description": "\"XS::Parse::Sublike::Builder\" – build-time support for \"XS::Parse::Sublike\""}
+{"id": 387540, "section": "3", "name": "xs-parse-sublike", "url": "/docs/linux/man/3-xs-parse-sublike/", "title": "XS::Parse::Sublike(3)", "description": "\"XS::Parse::Sublike\" – XS functions to assist in parsing \"sub\"-like syntax"}
+{"id": 387541, "section": "3", "name": "xstring", "url": "/docs/linux/man/3-xstring/", "title": "XString(3)", "description": "XString – Isolated String helpers from B"}
+{"id": 387542, "section": "3", "name": "xsxp", "url": "/docs/linux/man/3-xsxp/", "title": "xsxp(3)", "description": "xsxp – eXtremely Simple Xml Parser"}
+{"id": 387543, "section": "3", "name": "yaml-any", "url": "/docs/linux/man/3-yaml-any/", "title": "YAML::Any(3)", "description": "YAML::Any – Pick a YAML implementation and use it."}
+{"id": 387544, "section": "3", "name": "yaml-dumper-base", "url": "/docs/linux/man/3-yaml-dumper-base/", "title": "YAML::Dumper::Base(3)", "description": "YAML::Dumper::Base – Base class for YAML Dumper classes"}
+{"id": 387545, "section": "3", "name": "yaml-dumper", "url": "/docs/linux/man/3-yaml-dumper/", "title": "YAML::Dumper(3)", "description": "YAML::Dumper – YAML class for dumping Perl objects to YAML"}
+{"id": 387546, "section": "3", "name": "yaml-error", "url": "/docs/linux/man/3-yaml-error/", "title": "YAML::Error(3)", "description": "YAML::Error – Error formatting class for YAML modules"}
+{"id": 387547, "section": "3", "name": "yaml-libyaml", "url": "/docs/linux/man/3-yaml-libyaml/", "title": "YAML::LibYAML(3)", "description": "YAML::LibYAML – Perl YAML Serialization using XS and libyaml"}
+{"id": 387548, "section": "3", "name": "yaml-loader-base", "url": "/docs/linux/man/3-yaml-loader-base/", "title": "YAML::Loader::Base(3)", "description": "YAML::Loader::Base – Base class for YAML Loader classes"}
+{"id": 387549, "section": "3", "name": "yaml-loader", "url": "/docs/linux/man/3-yaml-loader/", "title": "YAML::Loader(3)", "description": "YAML::Loader – YAML class for loading Perl objects to YAML"}
+{"id": 387550, "section": "3", "name": "yaml-marshall", "url": "/docs/linux/man/3-yaml-marshall/", "title": "YAML::Marshall(3)", "description": "YAML::Marshall – YAML marshalling class you can mixin to your classes"}
+{"id": 387551, "section": "3", "name": "yaml-node", "url": "/docs/linux/man/3-yaml-node/", "title": "YAML::Node(3)", "description": "YAML::Node – A generic data node that encapsulates YAML information"}
+{"id": 387552, "section": "3", "name": "yaml-pp-common", "url": "/docs/linux/man/3-yaml-pp-common/", "title": "YAML::PP::Common(3)", "description": "YAML::PP::Common – Constants and common functions"}
+{"id": 387553, "section": "3", "name": "yaml-pp-constructor", "url": "/docs/linux/man/3-yaml-pp-constructor/", "title": "YAML::PP::Constructor(3)", "description": "YAML::PP::Constructor – Constructing data structure from parsing events"}
+{"id": 387554, "section": "3", "name": "yaml-pp-emitter", "url": "/docs/linux/man/3-yaml-pp-emitter/", "title": "YAML::PP::Emitter(3)", "description": "YAML::PP::Emitter – Emitting events"}
+{"id": 387555, "section": "3", "name": "yaml-pp-grammar", "url": "/docs/linux/man/3-yaml-pp-grammar/", "title": "YAML::PP::Grammar(3)", "description": "YAML::PP::Grammar – YAML grammar"}
+{"id": 387556, "section": "3", "name": "yaml-pp-highlight", "url": "/docs/linux/man/3-yaml-pp-highlight/", "title": "YAML::PP::Highlight(3)", "description": "YAML::PP::Highlight – Syntax highlighting utilities"}
+{"id": 387557, "section": "3", "name": "yaml-pp-perl", "url": "/docs/linux/man/3-yaml-pp-perl/", "title": "YAML::PP::Perl(3)", "description": "YAML::PP::Perl – Convenience module for loading and dumping Perl objects"}
+{"id": 387558, "section": "3", "name": "yaml-pp-schema-binary", "url": "/docs/linux/man/3-yaml-pp-schema-binary/", "title": "YAML::PP::Schema::Binary(3)", "description": "YAML::PP::Schema::Binary – Schema for loading and binary data"}
+{"id": 387559, "section": "3", "name": "yaml-pp-schema-catchall", "url": "/docs/linux/man/3-yaml-pp-schema-catchall/", "title": "YAML::PP::Schema::Catchall(3)", "description": "YAML::PP::Schema::JSON – YAML 1.2 JSON Schema"}
+{"id": 387560, "section": "3", "name": "yaml-pp-schema-core", "url": "/docs/linux/man/3-yaml-pp-schema-core/", "title": "YAML::PP::Schema::Core(3)", "description": "YAML::PP::Schema::Core – YAML 1.2 Core Schema"}
+{"id": 387561, "section": "3", "name": "yaml-pp-schema-failsafe", "url": "/docs/linux/man/3-yaml-pp-schema-failsafe/", "title": "YAML::PP::Schema::Failsafe(3)", "description": "YAML::PP::Schema::Failsafe – YAML 1.2 Failsafe Schema"}
+{"id": 387562, "section": "3", "name": "yaml-pp-schema-include", "url": "/docs/linux/man/3-yaml-pp-schema-include/", "title": "YAML::PP::Schema::Include(3)", "description": "YAML::PP::Schema::Include – Include YAML files"}
+{"id": 387563, "section": "3", "name": "yaml-pp-schema-json", "url": "/docs/linux/man/3-yaml-pp-schema-json/", "title": "YAML::PP::Schema::JSON(3)", "description": "YAML::PP::Schema::JSON – YAML 1.2 JSON Schema"}
+{"id": 387564, "section": "3", "name": "yaml-pp-schema-merge", "url": "/docs/linux/man/3-yaml-pp-schema-merge/", "title": "YAML::PP::Schema::Merge(3)", "description": "YAML::PP::Schema::Merge – Enabling YAML merge keys for mappings"}
+{"id": 387565, "section": "3", "name": "yaml-pp-schema-perl", "url": "/docs/linux/man/3-yaml-pp-schema-perl/", "title": "YAML::PP::Schema::Perl(3)", "description": "YAML::PP::Schema::Perl – Schema for serializing perl objects and special types"}
+{"id": 387566, "section": "3", "name": "yaml-pp-schema-tie-ixhash", "url": "/docs/linux/man/3-yaml-pp-schema-tie-ixhash/", "title": "YAML::PP::Schema::Tie::IxHash(3)", "description": "YAML::PP::Schema::Tie::IxHash – (Deprecated) Schema for serializing ordered hashes"}
+{"id": 387567, "section": "3", "name": "yaml-pp-schema-yaml1_1", "url": "/docs/linux/man/3-yaml-pp-schema-yaml1_1/", "title": "YAML::PP::Schema::YAML1_1(3)", "description": "YAML::PP::Schema::YAML1_1 – YAML 1.1 Schema for YAML::PP"}
+{"id": 387568, "section": "3", "name": "yaml-pp-schema", "url": "/docs/linux/man/3-yaml-pp-schema/", "title": "YAML::PP::Schema(3)", "description": "YAML::PP::Schema – Schema for YAML::PP"}
+{"id": 387569, "section": "3", "name": "yaml-pp-type-mergekey", "url": "/docs/linux/man/3-yaml-pp-type-mergekey/", "title": "YAML::PP::Type::MergeKey(3)", "description": "YAML::PP::Type::MergeKey – A special node type for merge keys"}
+{"id": 387570, "section": "3", "name": "yaml-pp-writer-file", "url": "/docs/linux/man/3-yaml-pp-writer-file/", "title": "YAML::PP::Writer::File(3)", "description": "YAML::PP::Writer::File – Write YAML output to file or file handle"}
+{"id": 387571, "section": "3", "name": "yaml-pp-writer", "url": "/docs/linux/man/3-yaml-pp-writer/", "title": "YAML::PP::Writer(3)", "description": "YAML::PP::Writer – Write YAML output"}
+{"id": 387572, "section": "3", "name": "yaml-pp", "url": "/docs/linux/man/3-yaml-pp/", "title": "YAML::PP(3)", "description": "YAML::PP – YAML 1.2 processor"}
+{"id": 387573, "section": "3", "name": "yaml-tag", "url": "/docs/linux/man/3-yaml-tag/", "title": "YAML::Tag(3)", "description": "YAML::Tag – Tag URI object class for YAML"}
+{"id": 387574, "section": "3", "name": "yaml-tiny", "url": "/docs/linux/man/3-yaml-tiny/", "title": "YAML::Tiny(3)", "description": "YAML::Tiny – Read/Write YAML files with as little code as possible"}
+{"id": 387575, "section": "3", "name": "yaml-types", "url": "/docs/linux/man/3-yaml-types/", "title": "YAML::Types(3)", "description": "YAML::Types – Marshall Perl internal data types to/from YAML"}
+{"id": 387576, "section": "3", "name": "yaml-xs-libyaml", "url": "/docs/linux/man/3-yaml-xs-libyaml/", "title": "YAML::XS::LibYAML(3)", "description": "YAML::XS::LibYAML – An XS Wrapper Module of libyaml"}
+{"id": 387577, "section": "3", "name": "yaml-xs", "url": "/docs/linux/man/3-yaml-xs/", "title": "YAML::XS(3)", "description": "YAML::XS – Perl YAML Serialization using XS and libyaml"}
+{"id": 387578, "section": "3", "name": "yaml", "url": "/docs/linux/man/3-yaml/", "title": "YAML(3)", "description": "YAML – YAML Ain't Markup Language™"}
+{"id": 387579, "section": "3", "name": "yencode", "url": "/docs/linux/man/3-yencode/", "title": "yencode(3)", "description": "yencode – Y-encode/decode binary data"}
+{"id": 387580, "section": "3", "name": "zargs", "url": "/docs/linux/man/3-zargs/", "title": "zargs(3)", "description": "zargs – Class for Platform independent command line argument parsing helpers"}
+{"id": 387581, "section": "3", "name": "zbuffer", "url": "/docs/linux/man/3-zbuffer/", "title": "ZBUFFER(3)", "description": "ZBUFFER – Stores 3d zbuffer information. Allegro game programming library."}
+{"id": 387582, "section": "3", "name": "zhttp_client", "url": "/docs/linux/man/3-zhttp_client/", "title": "zhttp_client(3)", "description": "zhttp_client – Class for provides a simple http client"}
+{"id": 387583, "section": "3", "name": "zhttp_request", "url": "/docs/linux/man/3-zhttp_request/", "title": "zhttp_request(3)", "description": "zhttp_request – Class for zhttp server request."}
+{"id": 387584, "section": "3", "name": "zhttp_response", "url": "/docs/linux/man/3-zhttp_response/", "title": "zhttp_response(3)", "description": "zhttp_response – Class for zhttp server request."}
+{"id": 387585, "section": "3", "name": "zhttp_server", "url": "/docs/linux/man/3-zhttp_server/", "title": "zhttp_server(3)", "description": "zhttp_server – Class for no title found"}
+{"id": 387586, "section": "3", "name": "zhttp_server_options", "url": "/docs/linux/man/3-zhttp_server_options/", "title": "zhttp_server_options(3)", "description": "zhttp_server_options – Class for class description"}
+{"id": 387587, "section": "3", "name": "zosc", "url": "/docs/linux/man/3-zosc/", "title": "zosc(3)", "description": "zosc – Class for work with Open Sound Control messages"}
+{"id": 387588, "section": "3", "name": "zproc", "url": "/docs/linux/man/3-zproc/", "title": "zproc(3)", "description": "zproc – Class for process configuration and status"}
+{"id": 387589, "section": "3", "name": "ztimerset", "url": "/docs/linux/man/3-ztimerset/", "title": "ztimerset(3)", "description": "ztimerset – Class for timer set"}
+{"id": 387590, "section": "3", "name": "ztrie", "url": "/docs/linux/man/3-ztrie/", "title": "ztrie(3)", "description": "ztrie – Class for simple trie for tokenizable strings"}
+{"id": 387591, "section": "3", "name": "zzip_filesize", "url": "/docs/linux/man/3-zzip_filesize/", "title": "zzip_filesize(3)", "description": "zzip_filesize – get file size."}
+{"id": 387592, "section": "4", "name": "aac", "url": "/docs/linux/man/4-aac/", "title": "aac(4)", "description": "aac – Adaptec AdvancedRAID Controller driver"}
+{"id": 387593, "section": "4", "name": "aacraid", "url": "/docs/linux/man/4-aacraid/", "title": "aacraid(4)", "description": "aacraid – Adaptec AACRAID Controller driver"}
+{"id": 387594, "section": "4", "name": "acpi", "url": "/docs/linux/man/4-acpi/", "title": "acpi(4)", "description": "acpi – Advanced Configuration and Power Management support"}
+{"id": 387595, "section": "4", "name": "acpi_asus", "url": "/docs/linux/man/4-acpi_asus/", "title": "acpi_asus(4)", "description": "acpi_asus – Asus Laptop Extras"}
+{"id": 387596, "section": "4", "name": "acpi_asus_wmi", "url": "/docs/linux/man/4-acpi_asus_wmi/", "title": "acpi_asus_wmi(4)", "description": "acpi_asus_wmi – Asus Laptop WMI Extras"}
+{"id": 387597, "section": "4", "name": "acpi_battery", "url": "/docs/linux/man/4-acpi_battery/", "title": "acpi_battery(4)", "description": "acpi_battery – ACPI battery management subsystem"}
+{"id": 387598, "section": "4", "name": "acpi_dock", "url": "/docs/linux/man/4-acpi_dock/", "title": "acpi_dock(4)", "description": "acpi_dock – Laptop Docking Station device driver"}
+{"id": 387599, "section": "4", "name": "acpi_fujitsu", "url": "/docs/linux/man/4-acpi_fujitsu/", "title": "acpi_fujitsu(4)", "description": "acpi_fujitsu – Fujitsu Laptop Extras"}
+{"id": 387600, "section": "4", "name": "acpi_hp", "url": "/docs/linux/man/4-acpi_hp/", "title": "acpi_hp(4)", "description": "acpi_hp – ACPI extras driver for HP laptops"}
+{"id": 387601, "section": "4", "name": "acpi_hpet", "url": "/docs/linux/man/4-acpi_hpet/", "title": "acpi_hpet(4)", "description": "hpet – High Precision Event Timer driver"}
+{"id": 387602, "section": "4", "name": "acpi_ibm", "url": "/docs/linux/man/4-acpi_ibm/", "title": "acpi_ibm(4)", "description": "acpi_ibm – ACPI extras driver for IBM laptops"}
+{"id": 387603, "section": "4", "name": "acpi_panasonic", "url": "/docs/linux/man/4-acpi_panasonic/", "title": "acpi_panasonic(4)", "description": "acpi_panasonic – ACPI hotkey driver for Panasonic laptops"}
+{"id": 387604, "section": "4", "name": "acpi_rapidstart", "url": "/docs/linux/man/4-acpi_rapidstart/", "title": "acpi_rapidstart(4)", "description": "acpi_rapidstart – Intel rapid start technology ACPI driver"}
+{"id": 387605, "section": "4", "name": "acpi_sony", "url": "/docs/linux/man/4-acpi_sony/", "title": "acpi_sony(4)", "description": "acpi_sony – ACPI notebook controller driver for Sony laptops"}
+{"id": 387606, "section": "4", "name": "acpi_thermal", "url": "/docs/linux/man/4-acpi_thermal/", "title": "acpi_thermal(4)", "description": "acpi_thermal – ACPI thermal management subsystem"}
+{"id": 387607, "section": "4", "name": "acpi_toshiba", "url": "/docs/linux/man/4-acpi_toshiba/", "title": "acpi_toshiba(4)", "description": "acpi_toshiba – Toshiba HCI interface"}
+{"id": 387608, "section": "4", "name": "acpi_video", "url": "/docs/linux/man/4-acpi_video/", "title": "acpi_video(4)", "description": "acpi_video – ACPI Video Extensions driver"}
+{"id": 387609, "section": "4", "name": "acpi_wmi", "url": "/docs/linux/man/4-acpi_wmi/", "title": "acpi_wmi(4)", "description": "acpi_wmi – ACPI to WMI mapping driver"}
+{"id": 387610, "section": "4", "name": "ada", "url": "/docs/linux/man/4-ada/", "title": "ada(4)", "description": "ada – ATA Direct Access device driver"}
+{"id": 387611, "section": "4", "name": "adm6996fc", "url": "/docs/linux/man/4-adm6996fc/", "title": "adm6996fc(4)", "description": "adm6996fc – driver for Infineon ADM6996FC fast ethernet switch chip"}
+{"id": 387612, "section": "4", "name": "ads1013", "url": "/docs/linux/man/4-ads1013/", "title": "ads1013(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387613, "section": "4", "name": "ads1014", "url": "/docs/linux/man/4-ads1014/", "title": "ads1014(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387614, "section": "4", "name": "ads1015", "url": "/docs/linux/man/4-ads1015/", "title": "ads1015(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387615, "section": "4", "name": "ads1113", "url": "/docs/linux/man/4-ads1113/", "title": "ads1113(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387616, "section": "4", "name": "ads1114", "url": "/docs/linux/man/4-ads1114/", "title": "ads1114(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387617, "section": "4", "name": "ads1115", "url": "/docs/linux/man/4-ads1115/", "title": "ads1115(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387618, "section": "4", "name": "ads111x", "url": "/docs/linux/man/4-ads111x/", "title": "ads111x(4)", "description": "ads111x – driver for ADS101x and ADS111x i2c analog to digital converters"}
+{"id": 387619, "section": "4", "name": "adv", "url": "/docs/linux/man/4-adv/", "title": "adv(4)", "description": "adv – Advansys ISA/VL/PCI Narrow 8bit SCSI Host adapter driver"}
+{"id": 387620, "section": "4", "name": "adw", "url": "/docs/linux/man/4-adw/", "title": "adw(4)", "description": "adw – Advansys PCI 16bit SCSI Host adapter driver"}
+{"id": 387621, "section": "4", "name": "ae", "url": "/docs/linux/man/4-ae/", "title": "ae(4)", "description": "ae – Attansic/Atheros L2 FastEthernet controller driver"}
+{"id": 387622, "section": "4", "name": "aesni", "url": "/docs/linux/man/4-aesni/", "title": "aesni(4)", "description": "aesni – driver for the AES and SHA accelerator on x86 CPUs"}
+{"id": 387623, "section": "4", "name": "age", "url": "/docs/linux/man/4-age/", "title": "age(4)", "description": "age – Attansic/Atheros L1 Gigabit Ethernet driver"}
+{"id": 387624, "section": "4", "name": "agp", "url": "/docs/linux/man/4-agp/", "title": "agp(4)", "description": "agp – generic interface to the Accelerated Graphics Port (AGP)"}
+{"id": 387625, "section": "4", "name": "agpgart", "url": "/docs/linux/man/4-agpgart/", "title": "agpgart(4)", "description": "agp – generic interface to the Accelerated Graphics Port (AGP)"}
+{"id": 387626, "section": "4", "name": "aha", "url": "/docs/linux/man/4-aha/", "title": "aha(4)", "description": "aha – Adaptec SCSI host adapter driver"}
+{"id": 387627, "section": "4", "name": "ahc", "url": "/docs/linux/man/4-ahc/", "title": "ahc(4)", "description": "ahc – Adaptec VL/ISA/PCI SCSI host adapter driver"}
+{"id": 387628, "section": "4", "name": "ahci", "url": "/docs/linux/man/4-ahci/", "title": "ahci(4)", "description": "ahci – Serial ATA Advanced Host Controller Interface driver"}
+{"id": 387629, "section": "4", "name": "ahd", "url": "/docs/linux/man/4-ahd/", "title": "ahd(4)", "description": "ahd – Adaptec PCI/PCI-X Ultra320 SCSI host adapter driver"}
+{"id": 387630, "section": "4", "name": "aibs", "url": "/docs/linux/man/4-aibs/", "title": "aibs(4)", "description": "aibs – ASUSTeK AI Booster ACPI ATK0110 voltage, temperature and fan sensor"}
+{"id": 387631, "section": "4", "name": "aic", "url": "/docs/linux/man/4-aic/", "title": "aic(4)", "description": "aic – Adaptec AIC-6260 and AIC-6360 SCSI driver"}
+{"id": 387632, "section": "4", "name": "aio", "url": "/docs/linux/man/4-aio/", "title": "aio(4)", "description": "aio – asynchronous I/O"}
+{"id": 387633, "section": "4", "name": "alc", "url": "/docs/linux/man/4-alc/", "title": "alc(4)", "description": "alc – Atheros AR813x/AR815x/AR816x/AR817x Gigabit/Fast Ethernet driver"}
+{"id": 387634, "section": "4", "name": "ale", "url": "/docs/linux/man/4-ale/", "title": "ale(4)", "description": "ale – Atheros AR8121/AR8113/AR8114 Gigabit/Fast Ethernet driver"}
+{"id": 387635, "section": "4", "name": "alpm", "url": "/docs/linux/man/4-alpm/", "title": "alpm(4)", "description": "alpm – Acer Aladdin 15x3 Power Management controller driver"}
+{"id": 387636, "section": "4", "name": "altera_atse", "url": "/docs/linux/man/4-altera_atse/", "title": "altera_atse(4)", "description": "atse – driver for the Altera Triple-Speed Ethernet MegaCore"}
+{"id": 387637, "section": "4", "name": "altera_avgen", "url": "/docs/linux/man/4-altera_avgen/", "title": "altera_avgen(4)", "description": "altera_avgen – driver for generic Altera Avalon-bus-attached, memory-mapped devices"}
+{"id": 387638, "section": "4", "name": "altera_jtag_uart", "url": "/docs/linux/man/4-altera_jtag_uart/", "title": "altera_jtag_uart(4)", "description": "altera_jtag_uart – driver for the Altera JTAG UART Core"}
+{"id": 387639, "section": "4", "name": "altera_sdcard", "url": "/docs/linux/man/4-altera_sdcard/", "title": "altera_sdcard(4)", "description": "altera_sdcard – driver for the Altera University Program Secure Data Card IP Core"}
+{"id": 387640, "section": "4", "name": "altera_sdcardc", "url": "/docs/linux/man/4-altera_sdcardc/", "title": "altera_sdcardc(4)", "description": "altera_sdcard – driver for the Altera University Program Secure Data Card IP Core"}
+{"id": 387641, "section": "4", "name": "altq", "url": "/docs/linux/man/4-altq/", "title": "ALTQ(4)", "description": "ALTQ – alternate queuing of network packets"}
+{"id": 387642, "section": "4", "name": "amdpm", "url": "/docs/linux/man/4-amdpm/", "title": "amdpm(4)", "description": "amdpm – AMD 756/766/768/8111 Power Management controller driver"}
