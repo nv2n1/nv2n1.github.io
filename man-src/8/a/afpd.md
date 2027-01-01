@@ -4,99 +4,47 @@ name: "afpd"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-afpd/"
-description: "afpd – AppleTalk Filing Protocol daemon"
+description: "afpd – Apple Filing Protocol daemon"
 ---
 
-<p>afpd &#8211; AppleTalk Filing Protocol daemon</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>afpd</code> [-duptDTvI] [-f&nbsp;<i>defaultvolumes</i>] [-s&nbsp;<i>systemvolumes</i>] [-n&nbsp;<i>nbpname</i>] [-c&nbsp;<i>maxconnections</i>] [-g&nbsp;<i>guest</i>] [-P&nbsp;<i>pidfile</i>] [-S&nbsp;<i>port</i>] [-L&nbsp;<i>message</i>] [-F&nbsp;<i>config</i>] [-U&nbsp;<i>uamsv</i>] [-m&nbsp;<i>umask</i>]</dt></dl>
-<h2>Description</h2>
-<p><code>afpd</code></p>
-<dd>provides an AppleTalk Filing Protocol (AFP) interface to the Unix file system. It is normally started at boot time from /etc/rc. The list of volumes offered to the user is generated from /etc/atalk//AppleVolumes.system and one of /etc/atalk//AppleVolumes.default, ~/AppleVolumes, or ~/.AppleVolumes. The AppleVolumes files is used to specify volumes to mount and file name extension mappings. It is formatted as follows, one specification per line: pathname [ volumename ] .extension [ type [ creator ] ] If volumename is unspecified, the last component of pathname is used. No two volumes may have the same name. If type is unspecified &#8216;????&#8217; is used. If creator is unspecified &#8216;UNIX&#8217; is used. The extension &#8216;.&#8217; sets the default creator and type for otherwise untyped Unix files. Blank lines and lines beginning with `#&#8217; are ignored. </dd>
-<h2>Options</h2>
-<p>-d</p>
-<dl>
-<dd>Specifies that the daemon should not fork. If netatalk has been configured with <i>--enable-debug1</i>, a trace of all AFP commands will be written to stdout.</dd></dl>
-<p> -p</p>
-<dl>
-<dd>Prevents clients from saving their passwords. (Equivalent to &#8211;<code>nosavepasswd</code> in afpd.conf.)</dd></dl>
-<p> -t</p>
-<dl>
-<dd>Allows clients to change their passwords. (Equivalent to <code>-setpasswd</code> in afpd.conf.)</dd></dl>
-<p> -D</p>
-<dl>
-<dd>Use DDP (AppleTalk) as transport protocol. (Equivalent to <code>-ddp</code> in afpd.cond.)</dd></dl>
-<p> -T</p>
-<dl>
-<dd>Use TCP/IP as transport protocol. (Equivalent to <code>-tcp</code> in afpd.conf.)</dd></dl>
-<p> -v</p>
-<dl>
-<dd>Print version information and exit.</dd></dl>
-<p> -I</p>
-<dl>
-<dd>Use a platform specific icon. (Equivalent to <code>-icon</code> in afpd.conf.)</dd></dl>
-<p> -f <i>defaultvolumes</i></p>
-<dl>
-<dd>Specifies that <i>defaultvolumes</i> should be read for a list of default volumes to offer, instead of /etc/atalk//AppleVolumes.default.</dd></dl>
-<p> -s <i>systemvolumes</i></p>
-<dl>
-<dd>Specifies that <i>systemvolumes</i> should be read for a list of volume that all users will be offered, instead of /etc/atalk//AppleVolumes.system.</dd></dl>
-<p> -u</p>
-<dl>
-<dd>Read the user&#8217;s AppleVolumes file first. This option causes volume names in the user&#8217;s AppleVolumes file to override volume names in the system&#8217;s AppleVolumes file. The default is to read the system AppleVolumes file first. Note that this option doesn&#8217;t effect the precendence of filename extension mappings: the user&#8217;s AppleVolumes file always has precedence.</dd></dl>
-<p> -n <i>nbpname</i></p>
-<dl>
-<dd>Specifies that <i>nbpname</i> should be used for NBP registration, instead of the first component of the hostname in the local zone.</dd></dl>
-<p> -c <i>maxconnections</i></p>
-<dl>
-<dd>Specifies the maximum number of connections to allow for this <code>afpd</code>. The default is 20.</dd></dl>
-<p> -g <i>guest</i></p>
-<dl>
-<dd>Specifies the name of the guest account. The default is &#8216;<i>nobody</i>&#8216;.</dd></dl>
-<p> -P <i>pidfile</i></p>
-<dl>
-<dd>Specifies the file in which <code>afpd</code> stores its process id.</dd></dl>
-<p> -S <i>port</i></p>
-<dl>
-<dd>Specifies the port to register with when doing AFPoverTCP. Defaults to 548. (Equivalent to <code>-port </code>in afpd.conf.)</dd></dl>
-<p> -L <i>message</i></p>
-<dl>
-<dd>Specifies the login message that will be sent to clients. (Equivalent to <code>-loginmsg</code> in afpd.conf.)</dd></dl>
-<p> -F <i>configfile</i></p>
-<dl>
-<dd>Specifies the configuration file to use. (Defaults to /etc/atalk//netatalk/afpd.conf.)</dd></dl>
-<p> -U <i>uams</i></p>
-<dl>
-<dd>Comma-separated list of UAMs to use for the authentication process. (Equivalent to <code>-uamlist</code> in afpd.conf.)</dd></dl>
-<p> -m <i>umask</i></p>
-<dl>
-<dd>Use this <i>umask</i> for the creation of folders in Netatalk.</dd></dl>
-<h2>Signals</h2>
-<p>Signals that are sent to the main <code>afpd</code> process are propagated to the children, so all will be affected. </p>
-<p> SIGHUP</p>
-<dl>
-<dd>Sending a <code>SIGHUP</code> to afpd will cause it to reload its configuration files.</dd></dl>
-<p> SIGUSR1</p>
-<dl>
-<dd>The <code>afpd</code> process will send the message &quot;The server is going down for maintenance.&quot; to the client and shut itself down in 5 minutes. New connections are not allowed. If this is sent to a child afpd, the other children are not affected. However, the main process will still exit, disabling all new connections.</dd></dl>
-<p> SIGUSR2</p>
-<dl>
-<dd>The <code>afpd</code> process will look in the message directory configured at build time for a file named message.pid. For each one found, a the contents will be sent as a message to the associated AFP client. The file is removed after the message is sent. This should only be sent to a child <code>afpd</code>. Warning: If the --with-message-dir option was not used, this will kill the <code>afpd</code> process </dd>
-<p> To shut down a user&#8217;s <code>afpd</code> process it is recommended that <code>SIGKILL (-9)</code> <i>NOT</i> be used, except as a last resort, as this may leave the CNID database in an inconsistent state. The safe way to terminate an <code>afpd</code> is to send it a <code>SIGTERM (-15)</code> signal and wait for it to die on its own.</dl>
-<h2>Files</h2>
-<p>/etc/atalk//AppleVolumes.default</p>
-<dl>
-<dd>list of default volumes to mount</dd></dl>
-<p> /etc/atalk//AppleVolumes.system</p>
-<dl>
-<dd>list of volumes to offer all users</dd></dl>
-<p> ~/AppleVolumes</p>
-<dl>
-<dd>user&#8217;s list of volumes to mount</dd></dl>
-<p> /etc/atalk//netatalk/msg/message.pid</p>
-<dl>
-<dd>contains messages to be sent to users.</dd></dl>
-<h2>Bugs</h2>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5), <code>afpd.conf</code>(5), <code>AppleVolumes.default</code>(5), <code>AppleVolumes.system</code>(5). </p>
+<p>afpd – Apple Filing Protocol daemon</p> <h2>Synopsis</h2>
+<p>afpd [-d] [-F configfile]</p><p>afpd [-v | -V | -h]</p><h2>Description</h2>
+<p><b>afpd</b> provides an Apple Filing Protocol (AFP) interface to the Unix file system. It is normally started at boot time by <b>netatalk</b>(8).</p>
+<p><i>afp.conf</i> is the configuration file used by <b>afpd</b> to determine the behavior and configuration of a file server.</p> <h2>Options</h2>
+<p><b>-d</b></p> <p>Do not disassociate daemon from terminal.</p> <p><b>-v</b></p> <p>Print version information and exit.</p> <p><b>-V</b></p> <p>Print verbose information and exit.</p> <p><b>-h</b></p> <p>Print help and exit.</p> <p><b>-F</b> <i>configfile</i></p> <p>Specifies the configuration file to use.</p> <h2>Signals</h2>
+<p>To shut down a user’s <b>afpd</b> process it is recommended that <i>SIGKILL (-9)</i> <i>NOT</i> be used, except as a last resort, as this may leave the CNID database in an inconsistent state. The safe way to terminate an <b>afpd</b> is to send it a <i>SIGTERM (-15)</i> signal and wait for it to die on its own.</p>
+<p>SIGTERM and SIGUSR1 signals that are sent to the parent <b>afpd</b> process are propagated to the children, so all processes will be affected.</p>
+<p>SIGTERM</p> <p>Clean exit. Propagates from parent to children.</p> <p>SIGQUIT</p> <p>Sending this to the parent <b>afpd</b> will cause it to exit, but leaving all children running! This can be used to implement an AFP service without downtime.</p> <p>SIGHUP</p> <p>Sending a <i>SIGHUP</i> to afpd will cause it to reload its configuration files.</p> <p>SIGINT</p> <p>Sending a <i>SIGINT</i> to a child <b>afpd</b> enables <i>max_debug</i> logging and dumps caches to the system tmp directory:</p>
+<dl> 
+<dt>•</dt> 
+<dd>Debug log: <i>afpd.PID.XXXXXX</i></dd> 
+<dt>•</dt> 
+<dd>Directory cache: <i>dircache.PID</i></dd>
+</dl>
+<p><b>Directory cache dump</b> (see <b>dircache mode</b> in <b>afp.conf(5)</b>):</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>LRU mode</b>: Single queue of cached entries</dd> 
+<dt>•</dt> 
+<dd><b>ARC mode</b>: T1/T2 (cached), B1/B2 (ghost) lists, parameter p, statistics</dd>
+</dl>
+<p>Sending another <i>SIGINT</i> reverts to original log settings.</p> <p>SIGUSR1</p> <p>The <b>afpd</b> process will send the message “The server is going down for maintenance.” to the client and shut itself down in 5 minutes. New connections are not allowed. If this is sent to a child afpd, the other children are not affected. However, the main process will still exit, disabling all new connections.</p> <p>SIGUSR2</p> <p>Send a server message to the AFP client of a child <b>afpd</b> process. When the signal is received, <b>afpd</b> looks in the message directory (default: <i>LOCALSTATEDIR/netatalk/msg/</i>; the compiled-in path is printed by <b>afpd -V</b>) for a message file in the following order:</p>
+<dl> 
+<dt>1.</dt> 
+<dd><i>message.PID</i> — a file whose name ends with the child process ID</dd> 
+<dt>2.</dt> 
+<dd><i>message</i> — a fallback used when no PID-specific file is found</dd>
+</dl>
+<p>The contents of the file are read and forwarded to the connected AFP client as a server message. The file is deleted after it is read. This signal must only be sent to a <b>child</b> afpd process. The parent afpd does not install a SIGUSR2 handler, so sending it there will terminate the parent process and prevent new connections.</p>
+<p><b>Example usage:</b></p>
+<dl> 
+ 
+<dd> <pre># Find the child afpd PID for the connected user, then:
+echo &quot;Scheduled maintenance tonight at 22:00&quot; \
+    &gt; LOCALSTATEDIR/netatalk/msg/message.PID
+kill -USR2 PID
+</pre> </dd>
+</dl> <h2>Files</h2>
+<p><i>afp.conf</i></p> <p>configuration file used by afpd</p> <p><i>extmap.conf</i></p> <p>file name extension mapping</p> <p><i>afp_signature.conf</i></p> <p>list of server signatures</p> <p><i>afp_voluuid.conf</i></p> <p>list of UUIDs for Time Machine volumes</p> <p><i>LOCALSTATEDIR/netatalk/msg/message.PID</i>, <i>LOCALSTATEDIR/netatalk/msg/message</i></p> <p>Server message files read on SIGUSR2. The PID-specific form (<i>message.PID</i>) targets a single connected client; the plain <i>message</i> form is a fallback when no PID-specific file exists. Both are deleted after being read. The compiled-in directory path is printed by <b>afpd -V</b>.</p> <h2>See Also</h2>
+<p>netatalk(8), <a href="/docs/linux/man/5-hosts_access/">hosts_access</a>(5), afp.conf(5), afp_signature.conf(5), afp_voluuid.conf(5), extmap.conf(5), dbd(1)</p> <h2>Author</h2>
+<p>Contributors to the Netatalk Project (https://netatalk.io/contributors)</p>

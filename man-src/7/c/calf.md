@@ -4,47 +4,39 @@ name: "calf"
 section: "7"
 letter: "c"
 url: "/docs/linux/man/7-calf/"
-description: "calf – a audio plugin library"
+description: "Calf_Studio_Gear – audio plugin library"
 ---
 
-<p>calf &#8211; a audio plugin library</p>
-<h2>Synopsis</h2>
-<p>calfjackhost plugin <code>!</code> <i>[</i>&nbsp;plugin <code>!</code> <i>]</i> [<i>&#8230;</i>]</p>
-<h2>Description</h2>
-<p>&nbsp;The Calf project aims at providing a set of high quality open source audio plugins for musicians, possibly in many different plugin formats, so that they can be used in as many hosts as possible and in standalone mode. Currently available plugins: </p>
-<p>&nbsp;*&nbsp;Flanger with linear interpolation. In case&nbsp;&quot;zipper noise&quot;&nbsp;of basic flanger effects was driving you mad, use this one!<br/>
-&nbsp;*&nbsp;Simple reverb with basic controls and relatively neutral sound. No dreaded metal barrel sound, at expense of higher CPU use and less time density.<br/>
-&nbsp;*&nbsp;Multimode filter&nbsp;(selectable 12dB/24dB/36dB rolloff, lowpass or highpass)&nbsp;with inertia/smoothing for cutoff for more&nbsp;&quot;analog&quot;&nbsp;sound when tweaking.<br/>
-&nbsp;*&nbsp;Vintage delay &#8211; in other words, a very simple simulation of tape echo, with a filter in a feedback loop.<br/>
-&nbsp;*&nbsp;Simple monophonic synthesizer with 2 oscillators, multimode filter and an envelope.<br/>
-&nbsp;*&nbsp;Optional: electric organ synthesizer and rotary speaker emulation, best used together&nbsp;(use&nbsp;&quot;configure --enable-experimental&quot;&nbsp;to enable them) The plugins are available in following formats: </p>
-<p>&nbsp;*&nbsp;LADSPA&nbsp;(all effect plugins)<br/>
-&nbsp;*&nbsp;DSSI&nbsp;(both synthesizers and effects), including DSSI GUI<br/>
-&nbsp;*&nbsp;Standalone JACK client application with GTK+-based GUI&nbsp;(new: it is possible to run several plugins simultaneously in one JACK client, and connect them in chains using standard JACK facilities)<br/>
-&nbsp;*&nbsp;LV2&nbsp;(experimental, SVN only, some features may not work, host support for several features may vary)</p>
-<h2>Options</h2>
-<dl>
-<dt><code>&nbsp;How to use Calf plugins:</code></dt>
-<dt><code>&nbsp;* LADSPA plugins</code></dt>
-<dd>Calf is installed as calf.so library in your LADSPA directory (typically /usr/lib/ladspa). It means that typical LADSPA host should be able to find Calf&#8217;s plugins. </dd>
-<dt><code>&nbsp;* DSSI plugins</code></dt>
-<dd>The calf.so module is also installed in your DSSI plugin directory, which means your DSSI host (like jack-dssi-host or rosegarden) should find it and include its plugins in the plugin list. </dd>
-<dt><code>&nbsp;* JACK client application</code></dt>
-<dd>You can also use Calf plugins as one or more separate applications, connecting to other applications using JACK Audio Connection Kit (version 0.103 or newer is required). To run the client, type: </dd>
-<p>&nbsp;&nbsp;calfjackhost monosynth&nbsp;! </p>
-<p> (! means &quot;connect&quot;, last &quot;!&quot; means &quot;connect to output&quot;) </p>
-<p> Other examples: </p>
-<p>&nbsp;&nbsp;calfjackhost monosynth&nbsp;!&nbsp;vintagedelay&nbsp;!&nbsp;flanger&nbsp;! </p>
-<p> (runs monosynth into vintagedelay and vintagedelay into flanger, then to output) </p>
-<p>&nbsp;&nbsp;calfjackhost&nbsp;!&nbsp;reverb&nbsp;! </p>
-<p> (takes signal from system:capture_1 and _2, puts it through reverb, and then sends to system:playback_1 and _2) </p>
-</dl>
-<h2>Environment</h2>
-<p><code>LADSPA_PATH</code> Path to LADSPA plugins.</p>
-<h2>Bugs</h2>
-<p>LV2 support is in infant stage. Some knobs may still cause clicks/zipper noise. Plugin versions (especially LADSPA) have very poor usability comparing to standalone versions, because of platform limitations. In case of other bugs, please send bug reports to &lt;wdev [at] foltman.com&gt;, they will be fixed in order of importance. </p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/1-calfjackhost/">calfjackhost</a>(1) </p>
-<h2>Author</h2>
-<p>Krzysztof Foltman. Man page by Hermann Meyer, edited by Krzysztof Foltman. </p>
-<p> <a rel="nofollow" href="http://calf.sourceforge.net/">http://calf.sourceforge.net/</a></p>
+<p>Calf_Studio_Gear – audio plugin library</p> <h2>SYNOPSIS</h2>
+<pre><code>calfjackhost plugin ! [ plugin ! ] [...]</code></pre><h2>DESCRIPTION</h2>
+<p>The Calf project aims at providing a set of high quality open source audio plugins for musicians which can be used as LV2 plug-ins or standalone.</p>
+<dl> 
+<dt><b> Currently available plugins:</b></dt> 
+ 
+<dt><b> * Instruments and Tone Generators:</b></dt> 
+<dd>Organ, Monosynth, Fluidsynth, Wavetable</dd> 
+<dt><b> * Modulation Effects:</b></dt> 
+<dd>Multi Chorus, Phaser, Flanger, Rotary Speaker, Pulsator, Ring Modulator</dd> 
+<dt><b> * Delay Effects:</b></dt> 
+<dd>Reverb, Vintage Delay, Compensation Delay Line, Reverse Delay (experimental)</dd> 
+<dt><b> * Dynamic Processors:</b></dt> 
+<dd>Compressor, Sidechain Compressor, Multiband Compressor, Deesser, Gate, Sidechain Gate, Multiband Gate, Limiter, Multiband Limiter, Sidechain Limiter, Transient Designer</dd> 
+<dt><b> * Filters and Equalizers:</b></dt> 
+<dd>Filter, Filterclavier, Envelope Filter, Emphasis, Vocoder, Equalizer 5 Band, Equalizer 8 Band, Equalizer 12 Band, Equalizer 30 Band</dd> 
+<dt><b> * Distortion and Enhancement:</b></dt> 
+<dd>Saturator, Exciter, Bass Enhancer, Tape Simulator, Vinyl, Crusher</dd> 
+<dt><b> * Tools:</b></dt> 
+<dd>Mono Input, Stereo Tools, Bass Stereo Enhancer, Multi Spread, X-Over 2 Band, X-Over 3 Band, X-Over 4 Band</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b> How to use Calf plugins:</b></dt> 
+ 
+<dt><b> * LV2 plugins</b></dt> 
+<dd>Calf is installed as calf.lv2 library in your LV2 directory (typically /usr/lib/lv2). It means that typical LV2 hosts should be able to find Calf's plugins.  </dd> 
+<dt><b> * JACK client application</b></dt> 
+<dd>You can also use Calf plugins as one or more separate applications, connecting to other applications using JACK Audio Connection Kit (version 0.103 or newer is required). To run the client, type: <p> <br/> calfjackhost monosynth !</p> <p>(! means &quot;connect&quot;, last &quot;!&quot; means &quot;connect to output&quot;)</p> <p>Other examples:</p> <p> <br/> calfjackhost monosynth ! vintagedelay ! flanger !</p> <p>(runs monosynth into vintagedelay and vintagedelay into flanger, then to output)</p> <p> <br/> calfjackhost ! reverb !</p> <p>(takes signal from system:capture_1 and _2, puts it through reverb, and then sends to system:playback_1 and _2)</p>  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-calfjackhost/">calfjackhost</a>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Krzysztof Foltman, Markus Schmidt, Christian Holschuh, Thor Harald Johansen, Damien Zammit, Tom Szilagyi, Hans Baier and others</p>
+<p>Website: http://calf.sourceforge.net/</p>
