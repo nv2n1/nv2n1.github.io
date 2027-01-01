@@ -1,0 +1,37 @@
+---
+title: "journal-upload.conf(5)"
+name: "journal-upload-conf"
+section: "5"
+letter: "j"
+url: "/docs/linux/man/5-journal-upload-conf/"
+description: "journal-upload.conf, journal-upload.conf.d – Configuration files for the journal upload service"
+---
+
+<p>journal-upload.conf, journal-upload.conf.d – Configuration files for the journal upload service</p> <h2>SYNOPSIS</h2>
+<p>/etc/systemd/journal-upload.conf</p><p>/run/systemd/journal-upload.conf</p><p>/usr/lib/systemd/journal-upload.conf</p><p>/etc/systemd/journal-upload.conf.d/*.conf</p><p>/run/systemd/journal-upload.conf.d/*.conf</p><p>/usr/lib/systemd/journal-upload.conf.d/*.conf</p><h2>DESCRIPTION</h2>
+<p>These files configure various parameters of <b>systemd-journal-upload.service</b>(8). See <b><a href="/docs/linux/man/7-systemd-syntax/">systemd.syntax</a></b>(7) for a general description of the syntax.</p> <h2>CONFIGURATION DIRECTORIES AND PRECEDENCE</h2>
+<p>The default configuration is set during compilation, so configuration is only needed when it is necessary to deviate from those defaults. The main configuration file is loaded from one of the listed directories in order of priority, only the first file found is used: /etc/systemd/, /run/systemd/, /usr/local/lib/systemd/ [1], /usr/lib/systemd/. The vendor version of the file contains commented out entries showing the defaults as a guide to the administrator. Local overrides can also be created by creating drop-ins, as described below. The main configuration file can also be edited for this purpose (or a copy in /etc/ if it is shipped under /usr/), however using drop-ins for local configuration is recommended over modifications to the main configuration file.</p>
+<p>In addition to the main configuration file, drop-in configuration snippets are read from /usr/lib/systemd/*.conf.d/, /usr/local/lib/systemd/*.conf.d/, and /etc/systemd/*.conf.d/. Those drop-ins have higher precedence and override the main configuration file. Files in the *.conf.d/ configuration subdirectories are sorted by their filename in lexicographic order, regardless of in which of the subdirectories they reside. When multiple files specify the same option, for options which accept just a single value, the entry in the file sorted last takes precedence, and for options which accept a list of values, entries are collected as they occur in the sorted files.</p>
+<p>When packages need to customize the configuration, they can install drop-ins under /usr/. Files in /etc/ are reserved for the local administrator, who may use this logic to override the configuration files installed by vendor packages. Drop-ins have to be used to override package drop-ins, since the main configuration file has lower precedence. It is recommended to prefix all filenames in those subdirectories with a two-digit number and a dash, to simplify the ordering. This also defines a concept of drop-in priorities to allow OS vendors to ship drop-ins within a specific range lower than the range used by users. This should lower the risk of package drop-ins overriding accidentally drop-ins defined by users. It is recommended to use the range 10-40 for drop-ins in /usr/ and the range 60-90 for drop-ins in /etc/ and /run/, to make sure that local and transient drop-ins take priority over drop-ins shipped by the OS vendor.</p>
+<p>To disable a configuration file supplied by the vendor, the recommended way is to place a symlink to /dev/null in the configuration directory in /etc/, with the same filename as the vendor configuration file.</p> <h2>OPTIONS</h2>
+<p>All options are configured in the [Upload] section:</p>
+<p><i>URL=</i></p>
+<p>The URL to upload the journal entries to. See the description of <b>--url=</b> option in <b><a href="/docs/linux/man/8-systemd-journal-upload/">systemd-journal-upload</a></b>(8) for the description of possible values. There is no default value, so either this option or the command-line option must be always present to make an upload.</p><p>Added in version 232.</p> <p><i>ServerKeyFile=</i></p>
+<p>SSL key in PEM format.</p><p>Added in version 232.</p> <p><i>ServerCertificateFile=</i></p>
+<p>SSL CA certificate in PEM format.</p><p>Added in version 232.</p> <p><i>TrustedCertificateFile=</i></p>
+<p>SSL CA certificate.</p><p>Added in version 232.</p> <p><i>NetworkTimeoutSec=</i></p>
+<p>When network connectivity to the server is lost, this option configures the time to wait for the connectivity to get restored. If the server is not reachable over the network for the configured time, <b>systemd-journal-upload</b> exits. Takes a value in seconds (or in other time units if suffixed with &quot;ms&quot;, &quot;min&quot;, &quot;h&quot;, etc). For details, see <b><a href="/docs/linux/man/7-systemd-time/">systemd.time</a></b>(7).</p><p>Added in version 249.</p> <p><i>Compression=</i></p>
+<p>Configures compression algorithm to be applied to logs data before sending. Takes a space separated list of compression algorithms, or &quot;no&quot;. Supported algorithms are &quot;zstd&quot;, &quot;xz&quot;, or &quot;lz4&quot;. Optionally, each algorithm followed by a colon (&quot;:&quot;) and its compression level, for example &quot;zstd:4&quot;. The compression level is expected to be a positive integer. When &quot;no&quot; is specified, no compression algorithm will be applied to data to be sent. This option can be specified multiple times. If an empty string is assigned, then all previous assignments are cleared. Defaults to unset, and all supported compression algorithms with their default compression levels are listed.</p><p>Example:</p>
+ <pre>Compression=zstd:4 lz4:2</pre> <p>Even when compression is enabled, the initial requests are sent without compression. It becomes effective either if &quot;ForceCompression=&quot; is enabled, or the server response contains &quot;Accept-Encoding&quot; headers with a list of compression algorithms that contains one of the algorithms specified in this option.</p>
+<p>Added in version 258.</p> <p><i>ForceCompression=</i></p>
+<p>Takes a boolean value, enforces using compression without content encoding negotiation. Defaults to &quot;false&quot;.</p><p>Added in version 258.</p> <p><i>Header=</i></p>
+<p>Specifies an additional HTTP header to be added to each request to a URL. Takes a pair of header name and value separated with a colon(&quot;:&quot;), e.g. &quot;Name:Value&quot;. Header name can contain alphanumeric values, &quot;_&quot; and &quot;-&quot; symbols additionally. This option may be specified more than once, in which case all listed headers will be set. If the same header name is listed more than once, all its unique values will be concatenated with comma. Setting <i>Header=</i> to empty string clears all previous assignments.</p><p>Example:</p>
+ <pre>Header=HeaderName: HeaderValue
+Header=HeaderName: NewValue
+Header=HeaderName: HeaderValue</pre> <p>adds &quot;HeaderName&quot; header with &quot;HeaderValue, NewValue&quot; to each HTTP request.</p>
+<p>Added in version 258.</p> <h2>SEE ALSO</h2>
+<p><b>systemd-journal-upload.service</b>(8), <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/8-systemd-journald-service/">systemd-journald.service</a></b>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>💣💥🧨💥💥💣 Please note that those configuration files must be available at all times. If /usr/local/ is a separate partition, it may not be available during early boot, and must not be used for configuration.  </dd>
+</dl>
