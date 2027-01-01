@@ -1,0 +1,49 @@
+---
+title: "nns_protocol(3)"
+name: "nns_protocol"
+section: "3"
+letter: "n"
+url: "/docs/linux/man/3-nns_protocol/"
+description: "nameserv::protocol – Name service facility, client/server protocol"
+---
+
+<p>nameserv::protocol – Name service facility, client/server protocol</p> <h2>SYNOPSIS</h2>
+<p>Bind name data</p><p>Release</p><p>Search pattern</p><p>ProtocolVersion</p><p>ProtocolFeatures</p><p>Search/Continuous/Start tag pattern</p><p>Search/Continuous/Stop tag</p><p>Search/Continuous/Change tag add|remove response</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>The packages <b>nameserv::server</b>, <b>nameserv</b>, and <b>nameserv::common</b> provide a simple unprotected name service facility for use in small trusted environments.</p>
+<p>Please read <i>Name service facility, introduction</i> first.</p>
+<p>This document contains the specification of the network protocol which is used by client and server to talk to each other, enabling implementations of the same protocol in other languages.</p> <h2>NANO NAME SERVICE PROTOCOL VERSION 1</h2>
+<p>This protocol defines the basic set of messages to be supported by a name service, also called the <i>Core</i> feature.</p> <h3>BASIC LAYER</h3>
+<p>The basic communication between client and server is done using the remote-execution protocol specified by the Tcl package <b>comm</b>. The relevant document specifying its on-the-wire protocol can be found in <i>comm_wire</i>.</p>
+<p>All the scripts exchanged via this protocol are single commands in list form and thus can be interpreted as plain messages instead of as Tcl commands. The commands/messages specified in the next section are the only commands understood by the server-side. Command and variable substitutions are not allowed within the messages, i.e. arguments have to be literal values.</p>
+<p>The protocol is synchronous. I.e. for each message sent a response is expected, and has to be generated. All messages are sent by the client. The server does not sent messages, only responses to messages.</p> <h3>MESSAGE LAYER</h3>
+<dl> 
+<dt><b>Bind</b> <i>name</i> <i>data</i></dt> 
+<dd>The client sends this message when it registers itself at the service with a <i>name</i> and some associated <i>data</i>. The server has to send an error response if the <i>name</i> is already in use. Otherwise the response has to be an empty string. <p>The server has to accept multiple names for the same client.</p> </dd> 
+<dt><b>Release</b></dt> 
+<dd>The client sends this message to unregister all names it is known under at the service. The response has to be an empty string, always.</dd> 
+<dt><b>Search</b> <i>pattern</i></dt> 
+<dd>The client sends this message to search the service for names matching the glob-<i>pattern</i>. The response has to be a dictionary containing the matching names as keys, and mapping them to the data associated with it at <b>Bind</b>-time.</dd> 
+<dt><b>ProtocolVersion</b></dt> 
+<dd>The client sends this message to query the service for the highest version of the name service protocol it supports. The response has to be a positive integer number. <p>Servers supporting only <i>Nano Name Service Protocol Version 1</i> have to return <b>1</b>.</p> </dd> 
+<dt><b>ProtocolFeatures</b></dt> 
+<dd>The client sends this message to query the service for the features of the name service protocol it supports. The response has to be a list containing feature names. <p>Servers supporting only <i>Nano Name Service Protocol Version 1</i> have to return <b>{Core}</b>.</p> </dd>
+</dl> <h2>NANO NAME SERVICE PROTOCOL EXTENSION: CONTINUOUS SEARCH</h2>
+<p>This protocol defines an extended set of messages to be supported by a name service, also called the <i>Search/Continuous</i> feature. This feature defines additional messages between client and server, and is otherwise identical to version 1 of the protocol. See the last section for the details of our foundation.</p>
+<p>A service supporting this feature has to put the feature name <b>Search/Continuous</b> into the list of features returned by the message <i>ProtocolFeatures</i>.</p>
+<p>For this extension the protocol is asynchronous. No direct response is expected for any of the messages in the extension. Furthermore the server will start sending messages on its own, instead of only responses to messages, and the client has to be able to handle these notifications.</p>
+<dl> 
+<dt><b>Search/Continuous/Start</b> <i>tag</i> <i>pattern</i></dt> 
+<dd>The client sends this message to start searching the service for names matching the glob-<i>pattern</i>. In contrast to the regular <i>Search</i> request this one asks the server to continuously monitor the database for the addition and removal of matching entries and to notify the client of all such changes. The particular search is identified by the <i>tag</i>. <p>No direct response is expected, rather the clients expect to be notified of changes via explicit <i>Search/Continuous/Result</i> messages generated by the service.</p> <p>It is further expected that the <i>tag</i> information is passed unchanged to the <i>Search/Continuous/Result</i> messages. This tagging of the results enables clients to start multiple searches and distinguish between the different results.</p> </dd> 
+<dt><b>Search/Continuous/Stop</b> <i>tag</i></dt> 
+<dd>The client sends this message to stop the continuous search identified by the <i>tag</i>.</dd> 
+<dt><b>Search/Continuous/Change</b> <i>tag</i> <b>add</b>|<b>remove</b> <i>response</i></dt> 
+<dd>This message is sent by the service to clients with active continuous searches to transfer found changes. The first such message for a new continuous search has to contains the current set of matching entries. <p>To ensure this a service has to generate an <b>add</b>-message with an empty <i>response</i> if there were no matching entries at the time.</p> <p>The <i>response</i> has to be a dictionary containing the matching names as keys, and mapping them to the data associated with it at <b>Bind</b>-time. The argument coming before the response tells the client whether the names in the response were added or removed from the service.</p> </dd>
+</dl> <h2>BUGS, IDEAS, FEEDBACK</h2>
+<p>This document, and the package it describes, will undoubtedly contain bugs and other problems. Please report such in the category <i>nameserv</i> of the <i>Tcllib Trackers</i> [http://core.tcl.tk/tcllib/reportlist]. Please also report any ideas for enhancements you may have for either package and/or documentation.</p>
+<p>When proposing code changes, please provide <i>unified diffs</i>, i.e the output of <b>diff -u</b>.</p>
+<p>Note further that <i>attachments</i> are strongly preferred over inlined patches. Attachments can be made by going to the <b>Edit</b> form of the ticket immediately after its creation, and then using the left-most button in the secondary navigation bar.</p> <h2>SEE ALSO</h2>
+<p>comm_wire(3tcl), nameserv(3tcl), nameserv::server(3tcl)</p> <h2>KEYWORDS</h2>
+<p>comm, name service, protocol</p> <h2>CATEGORY</h2>
+<p>Networking</p> <h2>COPYRIGHT</h2>
+<pre>Copyright (c) 2007-2008 Andreas Kupries &lt;andreas_kupries@users.sourceforge.net&gt;
+</pre>
