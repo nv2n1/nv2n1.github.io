@@ -8,53 +8,47 @@ url: "/docs/linux/man/1-logcheck-test/"
 description: "logcheck-test – test new logcheck rules easily"
 ---
 
-<p> logcheck-test &#8211; test new logcheck rules easily</p>
-<h2>SYNOPSIS</h2>
-<p> <code>logcheck-test</code> [<code>-q</code>|<code>-i</code>] [<code>-a</code>|<code>-s</code>|<code>-l</code> <i>FILE</i>] [<code>-e</code>] [<code>-P</code> <i>PREFIX</i>] [<code>-S</code> <i>SUFFIX</i>] <i>RULE</i><br/>
- <code>logcheck-test</code> [<code>-q</code>|<code>-i</code>] [<code>-a</code>|<code>-s</code>|<code>-l</code> <i>FILE</i>] <code>-r</code> <i>RULEFILE</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>logcheck-test</code> parses a log file for matching lines specified by a single rule or a rule file. If using a single <i>RULE</i> you can set a <i>PREFIX</i> and a <i>SUFFIX</i> to write new rules easily. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show usage information</dd>
-<dt><code>-a, --auth.log</code></dt>
-<dd> Parse /var/log/auth.log for matching lines</dd>
-<dt><code>-s, --syslog</code></dt>
-<dd> Parse /var/log/syslog for matching lines</dd>
-<dt><code>-l, --log-file FILE</code></dt>
-<dd> Parse FILE for matching lines</dd>
-<dt><code>-i, --invert-match</code></dt>
-<dd> Show line that don&#8217;t match the RULE or the RULEFILE</dd>
-<dt><code>-q, --quiet</code></dt>
-<dd> Suppress rule summary at the end of output</dd>
-<dt><code>-e, --surround-rule</code></dt>
-<dd> Surround RULE with standard prefix and suffix: </dd>
-<p> ^[[:alpha:]]{3} [ :[:digit:]]{11} [._[:alnum:]-]+ <i>RULE</i>$</p>
-<dt><code>-P, --append-prefix PREFIX</code></dt>
-<dd> Append PREFIX to rule prefix. Option can be given multiple times</dd>
-<dt><code>-S, --prepend-suffix SUFFIX</code></dt>
-<dd> Prepend SUFFIX to rule suffix. Option can be given multiple times</dd>
-<dt><code>-r, --rule-file RULEFILE</code></dt>
-<dd> Use file RULEFILE for rule input</dd></dl>
-<h2>EXAMPLES</h2>
-<p> With <code>logcheck-test</code> you can easily write and test new rules. </p>
-<p> Test a single rule against /var/log/syslog:</p>
-<dl>
-<dd> logcheck-test -s &quot;RULE&quot;</dd></dl>
-<p> Test a single rule against ~/log, surround the rule with standard prefix and suffix and append &quot;kernel &quot; to prefix:</p>
-<dl>
-<dd> logcheck-test -l ~/log -e -P &quot;kernel &quot; &quot;RULE&quot;</dd></dl>
-<p> Test the rules in rulefiles/linux/ignore.d.server/kernel against ~/log:</p>
-<dl>
-<dd> logcheck-test -l ~/log -r rulefiles/linux/ignore.d.server/kernel</dd></dl>
-<p> Test which lines the rules in rulefiles/linux/ignore.d.server/kernel doesn&#8217;t match:</p>
-<dl>
-<dd> logcheck-test -l ~/log -r rulefiles/linux/ignore.d.server/kernel -i</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> On successful matching <code>logcheck-test</code> will complete with exit code 0. An exit code of 1 indicates no successful matching. </p>
-<p> An exit code greater then 1 indicates an error occurred. Textual errors are written to the standard error stream.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-logcheck/">logcheck</a></code>(8)</p>
-<h2>AUTHOR</h2>
-<p> logcheck is developed by Debian logcheck Team at alioth: <a rel="nofollow" href="http://alioth.debian.org/projects/logcheck/.">http://alioth.debian.org/projects/logcheck/.</a> This manual was written by Hannes von Haugwitz &lt;hannes [at] vonhaugwitz.com&gt;. </p>
+<p>logcheck-test – test new logcheck rules easily</p> <h2>SYNOPSIS</h2>
+<pre><code>logcheck-test [-q|-i] [-a|-s|-l FILE] [-e] [-P PREFIX] [-S SUFFIX] RULE
+logcheck-test [-q|-i] [-a|-s|-l FILE] -r RULEFILE</code></pre><h2>DESCRIPTION</h2>
+<p><b>logcheck-test</b> parses a log file for matching lines specified by a single rule or a rule file. If using a single <i>RULE</i> you can set a <i>PREFIX</i> and a <i>SUFFIX</i> to write new rules easily.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h, --help</b></dt> 
+<dd>Show usage information</dd> 
+<dt><b>-a, --auth.log</b></dt> 
+<dd>Parse /var/log/auth.log for matching lines</dd> 
+<dt><b>-s, --syslog</b></dt> 
+<dd>Parse /var/log/syslog for matching lines</dd> 
+<dt><b>-l, --log-file FILE</b></dt> 
+<dd>Parse FILE for matching lines</dd> 
+<dt><b>-i, --invert-match</b></dt> 
+<dd>Show line that don't match the RULE or the RULEFILE</dd> 
+<dt><b>-q, --quiet</b></dt> 
+<dd>Suppress rule summary at the end of output</dd> 
+<dt><b>-e, --surround-rule</b></dt> 
+<dd>Surround RULE with standard prefix and suffix: <p>^[[:alpha:]]{3} [ :[:digit:]]{11} [._[:alnum:]-]+ <i>RULE</i>$</p> </dd> 
+<dt><b>-P, --append-prefix PREFIX</b></dt> 
+<dd>Append PREFIX to rule prefix. Option can be given multiple times</dd> 
+<dt><b>-S, --prepend-suffix SUFFIX</b></dt> 
+<dd>Prepend SUFFIX to rule suffix. Option can be given multiple times</dd> 
+<dt><b>-r, --rule-file RULEFILE</b></dt> 
+<dd>Use file RULEFILE for rule input</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>With <b>logcheck-test</b> you can easily write and test new rules.</p>
+<p>Test a single rule against /var/log/syslog:</p>
+<p>logcheck-test -s &quot;RULE&quot;</p>
+
+<p>Test a single rule against ~/log, surround the rule with standard prefix and suffix and append &quot;kernel &quot; to prefix:</p>
+<p>logcheck-test -l ~/log -e -P &quot;kernel &quot; &quot;RULE&quot;</p>
+
+<p>Test the rules in rulefiles/linux/ignore.d.server/kernel against ~/log:</p>
+<p>logcheck-test -l ~/log -r rulefiles/linux/ignore.d.server/kernel</p>
+
+<p>Test which lines the rules in rulefiles/linux/ignore.d.server/kernel doesn't match:</p>
+<p>logcheck-test -l ~/log -r rulefiles/linux/ignore.d.server/kernel -i</p>
+ <h2>EXIT STATUS</h2>
+<p>On successful matching <b>logcheck-test</b> will complete with exit code 0. An exit code of 1 indicates no successful matching.</p>
+<p>An exit code greater then 1 indicates an error occurred. Textual errors are written to the standard error stream.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-logcheck/">logcheck</a></b>(8)</p> <h2>AUTHOR</h2>
+<p>logcheck is developed by Debian logcheck Team at: https://salsa.debian.org/debian/logcheck. This manual was written by Hannes von Haugwitz &lt;hannes@vonhaugwitz.com&gt;.</p>

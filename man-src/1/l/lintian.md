@@ -8,317 +8,220 @@ url: "/docs/linux/man/1-lintian/"
 description: "lintian – Static analysis tool for Debian packages"
 ---
 
-<p> lintian &#8211; Static analysis tool for Debian packages </p>
-<h2>SYNOPSIS</h2>
-<p> <code>lintian</code> [<i>action</i>] [<i>options</i>] [<i>packages</i>] &#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Lintian dissects Debian packages and reports bugs and policy violations. It contains automated checks for many aspects of Debian policy as well as some checks for common errors. </p>
-<p> There are two ways to specify binary, udeb or source packages for Lintian to process: by file name (the .deb file for a binary package or the .dsc file for a source package), or by naming a <i>.changes</i> file. </p>
-<p> If you specify a <i>.changes</i> file, Lintian will process all packages listed in that file. This is convenient when checking a new package before uploading it. </p>
-<p> If you specify packages to be checked or use the option <code>--packages-from-file</code>, the packages requested will be processed. Otherwise, if <i>debian/changelog</i> exists, it is parsed to determine the name of the .changes file to look for in the parent directory (when using the actions <code>--check</code> or <code>--unpack</code>). See &#8220;CHECKING LAST BUILD&#8221; for more information.</p>
-<h2>OPTIONS</h2>
-<p> Actions of the lintian command: (Only one action can be specified per invocation)</p>
-<dl>
-<dt><code>-c</code>, <code>--check</code></dt>
-<dd> Run all checks over the specified packages. This is the default action.</dd>
-<dt><code>-C</code> chk1,chk2,&#8230;, <code>--check-part</code> chk1,chk2,&#8230;</dt>
-<dd> Run only the specified checks. You can either specify the name of the check script or the abbreviation. For details, see the &#8220;CHECKS&#8221; section below.</dd>
-<dt><code>-F</code>, <code>--ftp-master-rejects</code></dt>
-<dd> Run only the checks that issue tags that result in automatic rejects from the Debian upload queue. The list of such tags is refreshed with each Lintian release, so may be slightly out of date if it has changed recently. </dd>
-<p> This is implemented via a profile and thus this option cannot be used together with <code>--profile</code>.</p>
-<dt><code>-T</code> tag1,tag2,&#8230;, <code>--tags</code> tag1,tag2,&#8230;</dt>
-<dd> Run only the checks that issue the requested tags. The tests for other tags within the check scripts will be run but the tags will not be issued. </dd>
-<p> With this options all tags listed will be displayed regardless of the display settings.</p>
-<dt><code>--tags-from-file</code> filename</dt>
-<dd> Same functionality as <code>--tags</code>, but read the list of tags from a file. Blank lines and lines beginning with # are ignored. All other lines are taken to be tag names or comma-separated lists of tag names to (potentially) issue. </dd>
-<p> With this options all tags listed will be displayed regardless of the display settings.</p>
-<dt><code>-u</code>, <code>--unpack</code></dt>
-<dd> Unpacks the package will all collections. See the &#8220;COLLECTION&#8221; section below. </dd>
-<p> Note in this option will also run all collections. See the &#8220;COLLECTION&#8221; section below.</p>
-<dt><code>-X</code> chk1,chk2,&#8230;, <code>--dont-check-part</code> chk1,chk2,&#8230;</dt>
-<dd> Run all but the specified checks. You can either specify the name of the check script or the abbreviation. For details, see the &#8220;CHECKS&#8221; section below.</dd></dl>
-<p> General options:</p>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display usage information and exit.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Suppress all informational messages including override comments (normally shown with <code>--show-overrides</code>). </dd>
-<p> This option is silently ignored if <code>--debug</code> is given. Otherwise, if both <code>--verbose</code> and <code>--quiet</code> is used, the last of these two options take effect. </p>
-<p> This option overrides the <code>verbose</code> and the <code>quiet</code> variable in the configuration file. In the configuration file, this option is enabled by using <code>quiet</code> variable. The <code>verbose</code> and <code>quiet</code> variables may not both appear in the config file.</p>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Display verbose messages. </dd>
-<p> If <code>--debug</code> is used this option is always enabled. Otherwise, if both <code>--verbose</code> and <code>--quiet</code> is used (and <code>--debug</code> is not used), the last of these two options take effect. </p>
-<p> This option overrides the <code>quiet</code> variable in the configuration file. In the configuration file, this option is enabled by using <code>verbose</code> variable. The <code>verbose</code> and <code>quiet</code> variables may not both appear in the config file.</p>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Display lintian version number and exit.</dd>
-<dt><code>--print-version</code></dt>
-<dd> Print unadorned version number and exit.</dd></dl>
-<p> Behavior options for <code>lintian</code>.</p>
-<dl>
-<dt><code>--color</code> (never|always|auto|html)</dt>
-<dd> Whether to colorize tags in lintian output based on their visibility. The default is &#8220;never&#8221;, which never uses color. &#8220;always&#8221; will always use color, &#8220;auto&#8221; will use color only if the output is going to a terminal, and &#8220;html&#8221; will use HTML &lt;span&gt; tags with a color style attribute (instead of ANSI color escape sequences). </dd>
-<p> This option overrides the <code>color</code> variable in the configuration file.</p>
-<dt><code>--hyperlinks</code> (on|off)</dt>
-<dd> Shows text-based hyperlinks to tag descriptions on lintian.debian.org on terminals that support it. The default is on for terminals that support it, unless the user selected &#8216;--color never&#8217;. This currently only works in GNOME Terminal. </dd>
-<p> This option overrides the <code>color</code> variable in the configuration file.</p>
-<dt><code>--default-display-level</code></dt>
-<dd> Reset the current display level to the default. Basically, this option behaves exactly like passing the following options to lintian:</dd>
-<dl>
-<dl>
-<dd> <code>-L</code> &#8220;&gt;=warning&#8221;</dd></dl>
+<p>lintian – Static analysis tool for Debian packages</p> <h2>SYNOPSIS</h2>
+<pre><code>lintian [action] [options] [packages] ...</code></pre><h2>DESCRIPTION</h2>
+<p>Lintian dissects Debian packages and reports bugs and policy violations. It contains automated checks for many aspects of Debian policy as well as some checks for common errors.</p>
+<p>There are two ways to specify binary, udeb or source packages for Lintian to process: by file name (the .deb file for a binary package or the .dsc file for a source package), or by naming a <i>.changes</i> file.</p>
+<p>If you specify a <i>.changes</i> file, Lintian will process all packages listed in that file. This is convenient when checking a new package before uploading it.</p>
+<p>If you specify packages to be checked or use the option <b>--packages-from-file</b>, the packages requested will be processed. Otherwise, if <i>debian/changelog</i> exists, it is parsed to determine the name of the .changes file to look for in the parent directory. See &quot;CHECKING LAST BUILD&quot; for more information.</p> <h2>OPTIONS</h2>
+<p>Actions of the lintian command: (Only one action can be specified per invocation)</p>
+<dl> 
+<dt><b>-c</b>, <b>--check</b></dt> 
+<dd>Run all checks over the specified packages. This is the default action.</dd> 
+<dt><b>-C</b> chk1,chk2,..., <b>--check-part</b> chk1,chk2,...</dt> 
+<dd>Run only the specified checks. You can either specify the name of the check script or the abbreviation. For details, see the &quot;CHECKS&quot; section below.</dd> 
+<dt><b>-F</b>, <b>--ftp-master-rejects</b></dt> 
+<dd>Run only the checks that issue tags that result in automatic rejects from the Debian upload queue. The list of such tags is refreshed with each Lintian release, so may be slightly out of date if it has changed recently. <p>This is implemented via a profile and thus this option cannot be used together with <b>--profile</b>.</p> </dd> 
+<dt><b>-T</b> tag1,tag2,..., <b>--tags</b> tag1,tag2,...</dt> 
+<dd>Run only the checks that issue the requested tags. The tests for other tags within the check scripts will be run but the tags will not be issued. <p>With this options all tags listed will be displayed regardless of the display settings.</p> </dd> 
+<dt><b>--tags-from-file</b> filename</dt> 
+<dd>Same functionality as <b>--tags</b>, but read the list of tags from a file. Blank lines and lines beginning with # are ignored. All other lines are taken to be tag names or comma-separated lists of tag names to (potentially) issue. <p>With this options all tags listed will be displayed regardless of the display settings.</p> </dd> 
+<dt><b>-X</b> chk1,chk2,..., <b>--dont-check-part</b> chk1,chk2,...</dt> 
+<dd>Run all but the specified checks. You can either specify the name of the check script or the abbreviation. For details, see the &quot;CHECKS&quot; section below.</dd>
 </dl>
-<dl>
-<dd>
-<p> The primary use for this is to ensure that lintian&#8217;s display level has been reset to the built-in default values. Notably, this can be used to override display settings earlier on the command-line or in the lintian configuration file. </p>
-<p> Further changes to the display level can be done <i>after</i> this option. Example: <code>--default-display-level --display-info</code> gives you the default display level plus informational (&#8220;I:&#8221;) tags.</dd></dl>
-<dt><code>--display-source</code> X</dt>
-<dd> Only display tags from the source X (e.g. the Policy Manual or the Developer Reference). This option can be used multiple times to add additional sources. Example sources are &#8220;policy&#8221; or &#8220;devref&#8221; being the Policy Manual and the Developer Reference (respectively). </dd>
-<p> The entire list of sources can be found in <i></i>$LINTIAN_ROOT<i>/data/output/manual-references</i></p>
-<dt><code>-E</code>, <code>--display-experimental</code>, <code>--no-display-experimental</code></dt>
-<dd> Control whether to display experimental (&#8220;X:&#8221;) tags. They are normally suppressed. </dd>
-<p> If a tag is marked experimental, this means that the code that generates this message is not as well tested as the rest of Lintian, and might still give surprising results. Feel free to ignore Experimental messages that do not seem to make sense, though of course bug reports are always welcome (particularly if they include fixes). </p>
-<p> These options overrides the <code>display-experimental</code> variable in the configuration file.</p>
-<dt><code>-i</code>, <code>--info</code></dt>
-<dd> Print explanatory information about each problem discovered in addition to the lintian error tags. To print a long tag description without running lintian, see <code><a href="/docs/linux/man/1-lintian-info/">lintian-info</a></code>(1). </dd>
-<p> This option overrides <code>info</code> variable in the configuration file.</p>
-<dt><code>-I</code>, <code>--display-info</code></dt>
-<dd> Display informational (&#8220;I:&#8221;) tags as well. They are normally suppressed. (This is equivalent to <code>-L</code> &#8220;&gt;=info&#8221;). </dd>
-<p> This option overrides the <code>display-info</code> variable in the configuration file. </p>
-<p> Note: <code>display-level</code> and <code>display-info</code> may not both appear in the configuration file.</p>
-<dt><code>-L</code> [+|-|=][&gt;=|&gt;|=|&lt;|&lt;=][S|C|S/C], <code>--display-level</code> [+|-|=][&gt;=|&gt;|=|&lt;|&lt;=][S|C|S/C]</dt>
-<dd> Fine-grained selection of tags to be displayed. It is possible to add, remove or set the levels to display, specifying a visibility (error, warning, info, pedantic, or classification. The default settings are equivalent to <code>-L</code> &#8220;&gt;=warning&#8221;. </dd>
-<p> The value consists of 3 parts, where two of them are optional. The parts are:</p>
-<dl>
-<dl>
-<dt>modifier operator</dt>
-<dd> How to affect the current display level. Can be one of add to (&#8220;+&#8221;), remove from (&#8220;-&#8221;) or set to (&#8220;=&#8221;) the display level(s) denoted by the following selection. </dd>
-<p> The default value is &#8220;=&#8221; (i.e. set the display level).</p>
-<dt>set operator</dt>
-<dd> The visibility to be selected. The operator can be one of &#8220;&gt;=&#8221;, &#8220;&gt;&#8221;, &#8220;=&#8221;, &#8220;&lt;&#8221; or &#8220;&lt;=&#8221;. As an example, this can be used to select all info (and more serious) tags via &#8220;&gt;=info&#8221;. </dd>
-<p> The default value is &#8220;=&#8221;, which means &#8220;exactly&#8221; the given visibility.</dl>
+<p>General options:</p>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Display usage information and exit.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Suppress all informational messages including override comments (normally shown with <b>--show-overrides</b>). <p>This option is silently ignored if <b>--debug</b> is given. Otherwise, if both <b>--verbose</b> and <b>--quiet</b> is used, the last of these two options take effect.</p> <p>This option overrides the <b>verbose</b> and the <b>quiet</b> variable in the configuration file. In the configuration file, this option is enabled by using <b>quiet</b> variable. The <b>verbose</b> and <b>quiet</b> variables may not both appear in the config file.</p> </dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Display verbose messages. <p>If <b>--debug</b> is used this option is always enabled. Otherwise, if both <b>--verbose</b> and <b>--quiet</b> is used (and <b>--debug</b> is not used), the last of these two options take effect.</p> <p>This option overrides the <b>quiet</b> variable in the configuration file. In the configuration file, this option is enabled by using <b>verbose</b> variable. The <b>verbose</b> and <b>quiet</b> variables may not both appear in the config file.</p> </dd> 
+<dt><b>-d</b>, <b>--debug</b></dt> 
+<dd>Display debug messages. <p>This option implies <b>--verbose</b>.</p> </dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display lintian version number and exit.</dd> 
+<dt><b>--print-version</b></dt> 
+<dd>Print unadorned version number and exit.</dd>
 </dl>
-<dl>
-<dd>
-<p> This option overrides the <code>display-level</code> variable in the configuration file. The value of the <code>display-level</code> in configuration file should be space separated entries in the same format as passed via command-line. </p>
-<p> Note: <code>display-level</code> may not be used with <code>display-info</code> or <code>pedantic</code> in the configuration file.</dd></dl>
-<dt><code>-o</code>, <code>--no-override</code></dt>
-<dd> Ignore all overrides provided by the package. This option will overrule <code>--show-overrides</code>. </dd>
-<p> This option overrides the <code>override</code> variable in the configuration file.</p>
-<dt><code>--pedantic</code></dt>
-<dd> Display pedantic (&#8220;P:&#8221;) tags as well. They are normally suppressed. (This is equivalent to <code>-L</code> &#8220;+=pedantic&#8221;). </dd>
-<p> Pedantic tags are Lintian at its most pickiest and include checks for particular Debian packaging styles and checks that many people disagree with. Expect false positives and Lintian tags that you don&#8217;t consider useful if you use this option. Adding overrides for pedantic tags is probably not worth the effort. </p>
-<p> This option overrides the <code>pedantic</code> variable in the configuration file. </p>
-<p> Note: <code>pedantic</code> and <code>display-level</code> may not both appear in the configuration file.</p>
-<dt><code>--profile</code> vendor[/prof]</dt>
-<dd> Use the profile from vendor (or the profile with that name). If the profile name does not contain a slash, the default profile for than vendor is chosen. </dd>
-<p> As an example, if you are on Ubuntu and want to use Lintian&#8217;s Debian checks, you can use: </p>
-<pre>
-  --profile debian
-</pre>
-<p> Likewise, on a Debian machine you can use this to request the Ubuntu checks. </p>
-<p> If the token <i>{</i><i>VENDOR</i><i>}</i> appears in the profile name, <code>lintian</code> will substitute the token with a vendor name to find the profile. <code>lintian</code> uses Dpkg::Vendor to determine the best vendor to use (the closer to the current vendor, the better). This is mostly useful for people implementing their own checks on top of Lintian. </p>
-<p> If not specified, the default value is <i>{</i><i>VENDOR</i><i>}/main</i>. </p>
-<p> Please Refer to the Lintian User Manual for the full documentation of profiles.</p>
-<dt><code>--show-overrides</code>, <code>--hide-overrides</code></dt>
-<dd> Controls whether tags that have been overridden should be shown. </dd>
-<p> The <code>--show-overrides</code> differs from <code>--no-overrides</code> in that shown overridden tags will still be marked as overridden (using an &#8220;O&#8221; code). </p>
-<p> If the overridden tags are shown, the related override comments will also be displayed (unless --quiet is used). Please refer to the Lintian User Manual for the documentation on how lintian relates comments to a given override. </p>
-<p> These options override the <code>show-overrides</code> variable in the configuration file.</p>
-<dt><code>--suppress-tags</code> tag1,tag2,&#8230;</dt>
-<dd> Suppress the listed tags. They will not be reported if they occur and will not affect the exit status of Lintian. This option can be given multiple times and can be mixed with <code>--suppress-tags-from-file</code>. </dd>
-<p> This option can be used together with <code>--dont-check-part</code> (&#8220;Not those checks nor these tags&#8221;) and <code>--check-part</code> (&#8220;Only those checks, but not these tags (from those checks)&#8221;) to further reduce the selection of tags. </p>
-<p> When used with <code>--tags</code>, this option is mostly ignored.</p>
-<dt><code>--suppress-tags-from-file</code> file</dt>
-<dd> Suppress all tags listed in the given file. Blank lines and lines beginning with # are ignored. All other lines are taken to be tag names or comma-separated lists of tag names to suppress. The suppressed tags will not be reported if they occur and will not affect the exit status of Lintian. </dd>
-<p> Tags parsed from the file will be handled as if they had been given to the <code>--suppress-tags</code> option (e.g. ignored if <code>--tags</code> is used).</p>
-<dt><code>--tag-display-limit</code>[=X]</dt>
-<dd> By default, lintian limits itself to emitting at most 4 instances of each tag per processable when STDOUT is a TTY. This option specified that limit. See also <code>--no-tag-display-limit</code>.</dd>
-<dt><code>--no-tag-display-limit</code></dt>
-<dd> By default, lintian limits itself to emitting at most 4 instances of each tag per processable when STDOUT is a TTY. This option disables that limit. </dd>
-<p> When STDOUT is not a TTY, lintian has no limit. See also <code>--tag-display-limit</code>.</dl>
-<p> Configuration options:</p>
-<dl>
-<dt><code>--cfg</code> configfile</dt>
-<dd> Read the configuration from configfile rather than the default locations. This option overrides the <code>LINTIAN_CFG</code> environment variable.</dd>
-<dt><code>--no-cfg</code></dt>
-<dd> Do not read any configuration file. This option overrides the <code>--cfg</code> above.</dd>
-<dt><code>--ignore-lintian-env</code></dt>
-<dd> Ignore all environment variables starting with <i></i><i>LINTIAN_</i><i></i>. </dd>
-<p> This option is mostly useful for applications running <code>lintian</code> for checking packages and do not want the invoking user to affect the result (by setting LINTIAN_PROFILE etc.). </p>
-<p> Note it does <i>not</i> cause <code>lintian</code> to ignore the entire environment like <i></i><i>TMPDIR</i><i></i> or <i></i><i>DEB_VENDOR</i><i></i>. The latter can affect the default profile (or &#8220;{VENDOR}&#8221; token for <code>--profile</code>). </p>
-<p> Should usually be combined with <code>--no-user-dirs</code> (or unsetting <tt>$HOME</tt> and all <i></i><i>XDG_</i><i></i> variables).</p>
-<dt><code>--include-dir</code> dir</dt>
-<dd> Use dir as an additional &#8220;LINTIAN_ROOT&#8221;. The directory is expected have a similar layout to the LINTIAN_ROOT (if it exists), but does not need to be a full self-contained root. </dd>
-<p> <code>lintian</code> will check this directory for (additional) profiles, data files, support libraries and checks. The latter two imply that Lintian may attempt to <i>load and execute code</i> from this directory. </p>
-<p> This option may appear more than once; each time adding an additional directory. Directories are searched in the order they appear on the command line. </p>
-<p> The additional directories will be checked <i>after</i> the user directories (though see <code>--no-user-dirs</code>) and <i>before</i> the core LINTIAN_ROOT. </p>
-<p> <code>Note</code>: This option should be the very first if given.</p>
-<dt><code>-j</code> X, <code>--jobs</code>=X</dt>
-<dd> Set the limit for how many unpacking jobs Lintian will run in parallel. This option overrides the <code>jobs</code> variable in the configuration file. </dd>
-<p> By default Lintian will use <i>nproc</i> to determine a reasonable default (or 2, if the nproc fails).</p>
-<dt><code>--user-dirs</code>, <code>--no-user-dirs</code></dt>
-<dd> By default, <code>lintian</code> will check <i></i>$HOME<i></i> and <i>/etc</i> for files supplied by the user or the local sysadmin (e.g. config files and profiles). This default can be disabled (and re-enabled) by using <code>--no-user-dirs</code> (and <code>--user-dirs</code>, respectively). </dd>
-<p> These options will <i>not</i> affect the inclusion of LINTIAN_ROOT, which is always included. </p>
-<p> These option can appear multiple times, in which case the last of them to appear determines the result. </p>
-<p> Note that if the intention is only to disable the user&#8217;s <i></i>$HOME<i></i>, then unsetting <i></i>$HOME<i></i> and <i>XDG_*_HOME</i> may suffice. Alternatively, <i>/etc</i> can be &#8220;re-added&#8221; by using <i>--include-dir</i> (caveat: <i>/etc/lintianrc</i> will be ignored by this). </p>
-<p> If the intention is to avoid (unintentional) side-effects from the calling user, then this option could be combined with <code>--ignore-lintian-env</code>. </p>
-<p> If for some reason <code>--no-user-dirs</code> cannot be used, then consider unsetting <i></i>$HOME<i></i> and all the <i></i>$XDG_<i>*</i> variables (not just the <i></i>$XDG_<i>*_HOME</i> ones). </p>
-<p> <code>Note</code>: This option should be the very first if given.</dl>
-<p> Developer/Special usage options:</p>
-<dl>
-<dt><code>--allow-root</code></dt>
-<dd> Override lintian&#8217;s warning when it is run with superuser privileges.</dd>
-<dt><code>--keep-lab</code></dt>
-<dd> By default, temporary labs will be removed after lintian is finished. Specifying this options will leave the lab behind, which might be useful for debugging purposes. You can find out where the temporary lab is located by running lintian with the <code>--verbose</code> option.</dd>
-<dt><code>--packages-from-file</code> X</dt>
-<dd> The line is read as the path to a file to process (all whitespace is included!). </dd>
-<p> If X is &#8220;-&#8221;, Lintian will read the packages from STDIN.</p>
-<dt><code>--perf-debug</code></dt>
-<dd> Enable performance related debug logging. </dd>
-<p> The data logged and the format used is subject to change with every release. </p>
-<p> Note that some of the information may also be available (possibly in a different format) with the <code>--debug</code> option.</p>
-<dt><code>--perf-output</code> OUTPUT</dt>
-<dd> Write performance related debug information to the specified file or file descriptor. If OUTPUT starts with a &#8216;&amp;&#8217; or &#8216;+&#8217;, Lintian will handle OUTPUT specially. Otherwise, Lintian will open the file denoted by OUTPUT for writing (truncating if it exists, creating it if it does not exist). </dd>
-<p> If the first character of OUTPUT is a &amp; and the rest of argument is a number N, then lintian attempts to write it to the file descriptor with the number N. Said file descriptor must be open for writing. E.g <i>&amp;2</i> makes Lintian write the performance logging to STDERR. </p>
-<p> If the first character of OUTPUT is a +, Lintian will append to the file rather than truncating it. In this case, the file name is OUTPUT with initial &#8220;+&#8221; character removed. E.g. <i>+my-file</i> makes Lintian append to <i>my-file</i> </p>
-<p> If Lintian should write the output to a file starting with a literal &#8216;&amp;&#8217; or &#8216;+&#8217;, then simply prefix it with &#8220;./&#8221; (e.g. &#8220;+my-file&#8221; becomes &#8220;./+my-file&#8221;). </p>
-<p> If this option omitted, Lintian will default to using STDOUT.</p>
-<dt><code>-U</code> info1,info2,&#8230;, <code>--unpack-info</code> info1,info2,&#8230;</dt>
-<dd> Collect information info1, info2, etc. even if these are not required by the checks. Collections requested by this option are also not auto-removed (in this run). </dd>
-<p> This option is mostly useful for debugging or special purpose setups. </p>
-<p> It is allowed to give this option more than once. The following two lines of arguments are semantically equivalent: </p>
-<pre>
- -U info1 -U info2
- -U info1,info2
-</pre>
+<p>Behavior options for <b>lintian</b>.</p>
+<dl> 
+<dt><b>--color</b> (auto|never|always|html)</dt> 
+<dd>Whether to colorize tags in lintian output based on their visibility. The default is &quot;auto&quot; will use color only if the output is going to a terminal. &quot;never&quot; will never use color, &quot;always&quot; will always use color, and &quot;html&quot; will use HTML &lt;span&gt; tags with a color style attribute (instead of ANSI color escape sequences). <p>This option overrides the <b>color</b> variable in the configuration file.</p> </dd> 
+<dt><b>--hyperlinks</b> (on|off)</dt> 
+<dd>Shows text-based hyperlinks to tag descriptions on lintian.debian.org on terminals that support it. The default is on for terminals that support it, unless the user selected '--color never'. This currently only works in GNOME Terminal. <p>This option overrides the <b>color</b> variable in the configuration file.</p> </dd> 
+<dt><b>--default-display-level</b></dt> 
+<dd>Reset the current display level to the default. Basically, this option behaves exactly like passing the following options to lintian:</dd>
+</dl> 
+<p><b>-L</b> &quot;&gt;=warning&quot;</p> <p>The primary use for this is to ensure that lintian's display level has been reset to the built-in default values. Notably, this can be used to override display settings earlier on the command-line or in the lintian configuration file.</p>
+<p>Further changes to the display level can be done <i>after</i> this option. Example: <b>--default-display-level --display-info</b> gives you the default display level plus informational (&quot;I:&quot;) tags.</p> <dl> 
+<dt><b>--display-source</b> X</dt> 
+<dd>Only display tags from the source X (e.g. the Policy Manual or the Developer Reference). This option can be used multiple times to add additional sources. Example sources are &quot;policy&quot; or &quot;devref&quot; being the Policy Manual and the Developer Reference (respectively). <p>The entire list of sources can be found in <i>$LINTIAN_BASE</i><i>/data/output/manual-references</i></p> </dd> 
+<dt><b>-E</b>, <b>--display-experimental</b>, <b>--no-display-experimental</b></dt> 
+<dd>Control whether to display experimental (&quot;X:&quot;) tags. They are normally suppressed. <p>If a tag is marked experimental, this means that the code that generates this message is not as well tested as the rest of Lintian, and might still give surprising results. Feel free to ignore Experimental messages that do not seem to make sense, though of course bug reports are always welcome (particularly if they include fixes).</p> <p>These options overrides the <b>display-experimental</b> variable in the configuration file.</p> </dd> 
+<dt><b>--fail-on</b> {error | warning | info | pedantic | experimental | override | none}</dt> 
+<dd>Causes <b>lintian</b> to exit with a program status of 2 for the given conditions. This option can be a comma-separated list, or it may be specified multiple times. <p>The default is <b>error</b>. Also, 'warning' does not imply 'error'. Please specify both if you want both.</p> </dd> 
+<dt><b>-i</b>, <b>--info</b></dt> 
+<dd>Print explanatory information about each problem discovered in addition to the lintian error tags. To print a long tag description without running lintian, see <b>lintian-explain-tags</b>(1) or check the website at https://lintian.debian.org. <p>To negate it, please use <b>--no-info</b>.</p> <p>This option overrides <b>info</b> (or <b>no-info</b>) variable in the configuration file.</p> </dd> 
+<dt><b>-I</b>, <b>--display-info</b></dt> 
+<dd>Display informational (&quot;I:&quot;) tags as well. They are normally suppressed. (This is equivalent to <b>-L</b> &quot;&gt;=info&quot;). <p>This option overrides the <b>display-info</b> variable in the configuration file.</p> <p>Note: <b>display-level</b> and <b>display-info</b> may not both appear in the configuration file.</p> </dd> 
+<dt><b>-L</b> [+|-|=][&gt;=|&gt;|=|&lt;|&lt;=][S|C|S/C], <b>--display-level</b> [+|-|=][&gt;=|&gt;|=|&lt;|&lt;=][S|C|S/C]</dt> 
+<dd>Fine-grained selection of tags to be displayed. It is possible to add, remove or set the levels to display, specifying a visibility (error, warning, info, pedantic, or classification. The default settings are equivalent to <b>-L</b> &quot;&gt;=warning&quot;. <p>The value consists of 3 parts, where two of them are optional. The parts are:</p> </dd>
+</dl> <dl> 
+<dt>modifier operator</dt> 
+<dd>How to affect the current display level. Can be one of add to (&quot;+&quot;), remove from (&quot;-&quot;) or set to (&quot;=&quot;) the display level(s) denoted by the following selection. <p>The default value is &quot;=&quot; (i.e. set the display level).</p> </dd> 
+<dt>set operator</dt> 
+<dd>The visibility to be selected. The operator can be one of &quot;&gt;=&quot;, &quot;&gt;&quot;, &quot;=&quot;, &quot;&lt;&quot; or &quot;&lt;=&quot;. As an example, this can be used to select all info (and more serious) tags via &quot;&gt;=info&quot;. <p>The default value is &quot;=&quot;, which means &quot;exactly&quot; the given visibility.</p> </dd>
+</dl> <p>This option overrides the <b>display-level</b> variable in the configuration file. The value of the <b>display-level</b> in configuration file should be space separated entries in the same format as passed via command-line.</p>
+<p>Note: <b>display-level</b> may not be used with <b>display-info</b> or <b>pedantic</b> in the configuration file.</p> <dl> 
+<dt><b>-o</b>, <b>--no-override</b></dt> 
+<dd>Ignore all overrides provided by the package. This option will overrule <b>--show-overrides</b>. <p>This option overrides the <b>override</b> variable in the configuration file.</p> </dd> 
+<dt><b>--pedantic</b></dt> 
+<dd>Display pedantic (&quot;P:&quot;) tags as well. They are normally suppressed. (This is equivalent to <b>-L</b> &quot;+=pedantic&quot;). <p>Pedantic tags are Lintian at its most pickiest and include checks for particular Debian packaging styles and checks that many people disagree with. Expect false positives and Lintian tags that you don't consider useful if you use this option. Adding overrides for pedantic tags is probably not worth the effort.</p> <p>This option overrides the <b>pedantic</b> variable in the configuration file.</p> <p>Note: <b>pedantic</b> and <b>display-level</b> may not both appear in the configuration file.</p> </dd> 
+<dt><b>--profile</b> vendor[/prof]</dt> 
+<dd>Use the profile from vendor (or the profile with that name). If the profile name does not contain a slash, the default profile for than vendor is chosen. <p>As an example, if you are on Ubuntu and want to use Lintian's Debian checks, you can use:</p>  <pre>  --profile debian
+    </pre> <p>Likewise, on a Debian machine you can use this to request the Ubuntu checks.</p> <p>If the token <i>{VENDOR}</i> appears in the profile name, <b>lintian</b> will substitute the token with a vendor name to find the profile. <b>lintian</b> uses Dpkg::Vendor to determine the best vendor to use (the closer to the current vendor, the better). This is mostly useful for people implementing their own checks on top of Lintian.</p> <p>If not specified, the default value is <i>{VENDOR}/main</i>.</p> <p>Please Refer to the Lintian User Manual for the full documentation of profiles.</p> </dd> 
+<dt><b>--show-overrides</b></dt> 
+<dd>Controls whether tags that have been overridden should be shown. <p><b>--show-overrides</b> will show overridden tags and mark them as overridden (using an &quot;O&quot; code).</p> <p>If the overridden tags are shown, the related override comments will also be displayed (unless --quiet is used). Please refer to the Lintian User Manual for the documentation on how lintian relates comments to a given override.</p> <p>To negate it, i.e. suppress the showing of overridden tags, please use <b>--no-show-overrides</b>.</p> <p>This option overrides the <b>show-overrides</b> (or <b>no-show-overrides</b>) variable in the configuration file.</p> </dd> 
+<dt><b>--suppress-tags</b> tag1,tag2,...</dt> 
+<dd>Suppress the listed tags. They will not be reported if they occur and will not affect the exit status of Lintian. This option can be given multiple times and can be mixed with <b>--suppress-tags-from-file</b>. <p>This option can be used together with <b>--dont-check-part</b> (&quot;Not those checks nor these tags&quot;) and <b>--check-part</b> (&quot;Only those checks, but not these tags (from those checks)&quot;) to further reduce the selection of tags.</p> <p>When used with <b>--tags</b>, this option is mostly ignored.</p> </dd> 
+<dt><b>--suppress-tags-from-file</b> file</dt> 
+<dd>Suppress all tags listed in the given file. Blank lines and lines beginning with # are ignored. All other lines are taken to be tag names or comma-separated lists of tag names to suppress. The suppressed tags will not be reported if they occur and will not affect the exit status of Lintian. <p>Tags parsed from the file will be handled as if they had been given to the <b>--suppress-tags</b> option (e.g. ignored if <b>--tags</b> is used).</p> </dd> 
+<dt><b>--tag-display-limit</b>[=NUM]</dt> 
+<dd>By default, lintian limits itself to emitting at most 4 instances of each tag per processable when STDOUT is a TTY. This option specifies that limit. <p>When STDOUT is not a TTY, lintian has no limit.</p> <p>To disable the limit, please use a value of zero.</p> <p>This option overrides the <b>tag-display-limit</b> variable in the configuration file.</p> </dd>
 </dl>
-<h2>CHECKS</h2>
-<h2>COLLECTION</h2>
-<p> <tt>@COLLECTION</tt>@</p>
-<h2>FILES</h2>
-<p> Lintian looks for its configuration file in the following locations:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> The argument given to <code>--cfg</code></dd>
-<dt>&bull;</dt>
-<dd> <i></i>$LINTIAN_CFG<i></i></dd>
-<dt>&bull;</dt>
-<dd> <i></i>$XDG_CONFIG_HOME<i>/lintian/lintianrc</i></dd>
-<dt>&bull;</dt>
-<dd> <i></i>$HOME<i>/.lintianrc</i> </dd>
-<p> Deprecated in Lintian/2.5.12 and newer (use the XDG based variant above)</p>
-<dt>&bull;</dt>
-<dd> <i>XGD_DIR/lintian/lintianrc</i> </dd>
-<p> Where XGD_DIR is a directories listed in <i></i>$XDG_CONFIG_DIRS<i></i> (or <i>/etc/xdg</i> if <i></i>$XDG_CONFIG_DIRS<i></i> is unset).</p>
-<dt>&bull;</dt>
-<dd> <i>/etc/lintianrc</i> </dd>
-<p> Deprecated in Lintian/2.5.12 and newer (use the XDG based variant above)</dl>
-<p> Lintian uses the following directories:</p>
-<dl>
-<dt><i>/tmp</i></dt>
-<dd> Lintian defaults to creating a temporary lab directory in <i>/tmp</i>. To change the directory used, set the TMPDIR environment variable to a suitable directory. TMPDIR can be set in the configuration file.</dd>
-<dt><i>/usr/share/lintian/checks</i></dt>
-<dd> Scripts that check aspects of a package.</dd>
-<dt><i>/usr/share/lintian/collection</i></dt>
-<dd> Scripts that collect information about a package and store it for use by the check scripts.</dd>
-<dt><i>/usr/share/lintian/data</i></dt>
-<dd> Supporting data used by Lintian checks and for output formatting.</dd>
-<dt><i>/usr/share/lintian/lib</i></dt>
-<dd> Utility scripts used by the other lintian scripts.</dd></dl>
-<p> For binary packages, Lintian looks for overrides in a file named <i>usr/share/lintian/overrides/&lt;package&gt;</i> inside the binary package, where <i>&lt;package&gt;</i> is the name of the binary package. For source packages, Lintian looks for overrides in <i>debian/source/lintian-overrides</i> and then in <i>debian/source.lintian-overrides</i> if the first file is not found. The first path is preferred. See the Lintian User&#8217;s Manual for the syntax of overrides.</p>
-<h2>CONFIGURATION FILE</h2>
-<p> The configuration file can be used to specify default values for some options. The general format is: </p>
-<pre>
- option = value
+<p>Configuration options:</p>
+<dl> 
+<dt><b>--cfg</b> configfile</dt> 
+<dd>Read the configuration from configfile rather than the default locations. This option overrides the <b>LINTIAN_CFG</b> environment variable.</dd> 
+<dt><b>--no-cfg</b></dt> 
+<dd>Do not read any configuration file. This option overrides the <b>--cfg</b> above.</dd> 
+<dt><b>--ignore-lintian-env</b></dt> 
+<dd>Ignore all environment variables starting with <i>LINTIAN_</i>. <p>This option is mostly useful for applications running <b>lintian</b> for checking packages and do not want the invoking user to affect the result (by setting LINTIAN_PROFILE etc.).</p> <p>Note it does <i>not</i> cause <b>lintian</b> to ignore the entire environment like <i>TMPDIR</i> or <i>DEB_VENDOR</i>. The latter can affect the default profile (or &quot;{VENDOR}&quot; token for <b>--profile</b>).</p> <p>Should usually be combined with <b>--no-user-dirs</b> (or unsetting $HOME and all <i>XDG_</i> variables).</p> </dd> 
+<dt><b>--include-dir</b> dir</dt> 
+<dd>Use dir as an additional &quot;LINTIAN_BASE&quot;. The directory is expected have a similar layout to the LINTIAN_BASE (if it exists), but does not need to be a full self-contained root. <p><b>lintian</b> will check this directory for (additional) profiles, data files, support libraries and checks. The latter two imply that Lintian may attempt to <i>load and execute code</i> from this directory.</p> <p>This option may appear more than once; each time adding an additional directory. Directories are searched in the order they appear on the command line.</p> <p>The additional directories will be checked <i>after</i> the user directories (though see <b>--no-user-dirs</b>) and <i>before</i> the core LINTIAN_BASE.</p> <p><b>Note</b>: This option should be the very first if given.</p> </dd> 
+<dt><b>-j</b> X, <b>--jobs</b>=X</dt> 
+<dd>Set the limit for how many jobs Lintian will run in parallel. This option overrides the <b>jobs</b> variable in the configuration file. <p>By default Lintian will use <i>nproc</i> to determine a reasonable default (or 2, if the nproc fails).</p> </dd> 
+<dt><b>--user-dirs</b>, <b>--no-user-dirs</b></dt> 
+<dd>By default, <b>lintian</b> will check <i>$HOME</i><i></i> and <i>/etc</i> for files supplied by the user or the local sysadmin (e.g. config files and profiles). This default can be disabled (and re-enabled) by using <b>--no-user-dirs</b> (and <b>--user-dirs</b>, respectively). <p>These options will <i>not</i> affect the inclusion of LINTIAN_BASE, which is always included.</p> <p>These option can appear multiple times, in which case the last of them to appear determines the result.</p> <p>Note that if the intention is only to disable the user's <i>$HOME</i><i></i>, then unsetting <i></i><i>$HOME</i><i></i> and <i>XDG_*_HOME</i> may suffice. Alternatively, <i>/etc</i> can be &quot;re-added&quot; by using <i>--include-dir</i> (caveat: <i>/etc/lintianrc</i> will be ignored by this).</p> <p>If the intention is to avoid (unintentional) side-effects from the calling user, then this option could be combined with <b>--ignore-lintian-env</b>.</p> <p>If for some reason <b>--no-user-dirs</b> cannot be used, then consider unsetting <i>$HOME</i><i></i> and all the <i></i><i>$XDG_</i><i>*</i> variables (not just the <i></i><i>$XDG_</i><i>*_HOME</i> ones).</p> <p><b>Note</b>: This option should be the very first if given.</p> </dd>
+</dl>
+<p>Developer/Special usage options:</p>
+<dl> 
+<dt><b>--allow-root</b></dt> 
+<dd>Override lintian's warning when it is run with superuser privileges.</dd> 
+<dt><b>--packages-from-file</b> X</dt> 
+<dd>The line is read as the path to a file to process (all whitespace is included!). <p>If X is &quot;-&quot;, Lintian will read the packages from STDIN.</p> </dd> 
+<dt><b>--perf-debug</b></dt> 
+<dd>Enable performance related debug logging to STDERR. <p>The data logged and the format used is subject to change with every release.</p> <p>Note that some of the information may also be available (possibly in a different format) with the <b>--debug</b> option.</p> </dd>
+</dl> <h2>FILES</h2>
+<p>Lintian looks for its configuration file in the following locations, in this order:</p>
+<ul> <li>The argument given to <b>--cfg</b></li> <li><i>$LINTIAN_CFG</i><i></i></li> <li><i>$XDG_CONFIG_HOME</i><i>/lintian/lintianrc</i></li> <li><i>XDG_DIR/lintian/lintianrc</i> <p>Where XDG_DIR is a directory listed in <i>$XDG_CONFIG_DIRS</i><i></i> (or <i>/etc/xdg</i> if <i></i><i>$XDG_CONFIG_DIRS</i><i></i> is unset).</p> </li> <li><i>$HOME</i><i>/.lintianrc</i> <p>Please consider using the XDG based variant above (usually, in <i>~/.config</i>).</p> </li> <li><i>/etc/lintianrc</i></li>
+</ul>
+<p>Lintian uses the following directories:</p>
+<dl> 
+<dt><i>/tmp</i></dt> 
+<dd>Lintian defaults to creating a temporary lab directory in <i>/tmp</i>. To change the directory used, set the TMPDIR environment variable to a suitable directory. TMPDIR can be set in the configuration file.</dd> 
+<dt><i>/usr/share/lintian/checks</i></dt> 
+<dd>Scripts that check aspects of a package.</dd> 
+<dt><i>/usr/share/lintian/collection</i></dt> 
+<dd>Scripts that collect information about a package and store it for use by the check scripts.</dd> 
+<dt><i>/usr/share/lintian/data</i></dt> 
+<dd>Supporting data used by Lintian checks and for output formatting.</dd> 
+<dt><i>/usr/share/lintian/lib</i></dt> 
+<dd>Utility scripts used by the other lintian scripts.</dd>
+</dl>
+<p>For binary packages, Lintian looks for overrides in a file named <i>usr/share/lintian/overrides/&lt;package&gt;</i> inside the binary package, where <i>&lt;package&gt;</i> is the name of the binary package. This is usually created automatically by debhelper from the <i>debian/&lt;package&gt;.lintian-overrides</i> file.</p>
+<p>For source packages, Lintian looks for overrides in <i>debian/source/lintian-overrides</i> and then in <i>debian/source.lintian-overrides</i> if the first file is not found. The first path is preferred. See the Lintian User's Manual for the syntax of overrides.</p>
+<p>Lintian errors in automatically-generated packages (such as <i>xxx-dbgsym</i>) and in the <i>changes</i> file are currently not overrideable.</p> <h2>CONFIGURATION FILE</h2>
+<p>The configuration file can be used to specify default values for some options. The general format is:</p>
+
+<pre> option = value
 </pre>
-<p> All whitespace adjacent to the &#8220;=&#8221; sign as well as leading and trailing whitespace is ignored. However whitespace within the value is respected, as demonstrated by this example: </p>
-<pre>
- # Parsed as &quot;opt1&quot; with value &quot;val1&quot;
+<p>All whitespace adjacent to the &quot;=&quot; sign as well as leading and trailing whitespace is ignored. However whitespace within the value is respected, as demonstrated by this example:</p>
+
+<pre> # Parsed as &quot;opt1&quot; with value &quot;val1&quot;
     opt1    =   val1
  # Parsed as &quot;opt2&quot; with value &quot;val2.1  val2.2     val2.3&quot;
  opt2 = val2.1  val2.2     val2.3
 </pre>
-<p> Unless otherwise specified, no option may appear more than once. Lintian will ignore empty lines or lines starting with the <code>#</code>-character. </p>
-<p> Generally options will be the long form of the command-line option without the leading dashes. There some exceptions (such as --profile), where Lintian uses the same name as the environment variable. </p>
-<p> Lintian only allows a subset of the options specified in the configuration file; please refer to the individual options in &#8220;OPTIONS&#8221;. </p>
-<p> In the configuration file, all options listed must have a value, even if they do not accept a value on command line (e.g. --pedantic). The values &#8220;yes&#8221;, &#8220;y&#8221;, &#8220;1&#8221;, or &#8220;true&#8221; will enable such an option and &#8220;no&#8221;, &#8220;n&#8221;, &#8220;0&#8221; or &#8220;false&#8221; will disable it. Prior to the 2.5.2 release, these values were case sensitive. </p>
-<p> For other options, they generally take the same values as they do on the command line. Though some options allow a slightly different format (e.g. --display-level). These exceptions are explained for the relevant options in &#8220;OPTIONS&#8221;. </p>
-<p> Beyond command line options, it is also allowed to specify the environment variable &#8220;TMPDIR&#8221; in the configuration file. </p>
-<p> A sample configuration file could look like: </p>
-<pre><code>
-#Sample configuration file for lintian
-#
-#Set the default profile(--profile)
-LINTIAN_PROFILE = debian
-#Set the default TMPDIR for lintian to / var / tmp / lintian
-#- useful if / tmp is tmpfs with "limited" size.
-    TMPDIR = / var / tmp / lintian /
-#Show info(I:) tags by default(--display - info)
-#NB : this cannot be used with display - level
-                 display -
-             info = yes
-#Ignore all overrides(--no - override)
-#NB : called "override" in the config file
-#and has inverted value !
-                 override = no
-#Automatically determine if color should be used
-                     color = auto
-</code></pre>
-<h2>EXIT STATUS</h2>
-<dl>
-<dt><code>0</code></dt>
-<dd> No policy violations or major errors detected. (There may have been warnings, though.)</dd>
-<dt><code>1</code></dt>
-<dd> Policy violations or major errors detected.</dd>
-<dt><code>2</code></dt>
-<dd> Lintian run-time error. An error message is sent to stderr.</dd></dl>
-<h2>CHECKING LAST BUILD</h2>
-<p> When run in an unpacked package dir (with no package selection arguments), Lintian will use <i>debian/changelog</i> to determine the source and version of the package. Lintian will then attempt to find a matching <i>.changes</i> file for this source and version combination. </p>
-<p> Lintian will (in order) search the following directories:</p>
-<dl>
-<dt>..</dt>
-<dd> Used by <code><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></code>(1).</dd>
-<dt>../build-area</dt>
-<dd> Used by <code>svn-buildpackage</code>(1).</dd>
-<dt>/var/cache/pbuilder/result</dt>
-<dd> Used by <code>pbuilder</code>(1) and <code>cowbuilder</code>(1).</dd></dl>
-<p> In each directory, Lintian will attempt to find a <i>.changes</i> file using the following values as architecture (in order):</p>
-<dl>
-<dt><i></i>$DEB_BUILD_ARCH<i></i> (or <i>dpkg --print-architecture</i>)</dt>
-<dd> The environment variable DEB_BUILD_ARCH (if not set, &#8220;dpkg --print-architecture&#8221; will be used instead)</dd>
-<dt><i></i>$DEB_HOST_ARCH<i></i></dt>
-<dd> The environment variable DEB_HOST_ARCH.</dd>
-<dt><i>dpkg --print-foreign-architectures</i></dt>
-<dd> If <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) appears to support multi-arch, then any architecture listed by &#8220;dpkg --print-foreign-architectures&#8221; will be used (in the order returned by dpkg).</dd>
-<dt><i>multi</i></dt>
-<dd> Pseudo architecture used by <code>mergechanges</code>(1).</dd>
-<dt><i>all</i></dt>
-<dd> Used when building architecture indep packages only (e.g. dpkg-buildpackage -A).</dd>
-<dt><i>source</i></dt>
-<dd> Used for &#8220;source only&#8221; builds (e.g. dpkg-buildpackage -S).</dd></dl>
-<p> If a <i>.changes</i> file matches any combination above exists, Lintian will process the first match as if you had passed it per command line. If no <i>.changes</i> file can be found, Lintian will print a list of attempted locations on STDERR and exit 0.</p>
-<h2>EXAMPLES</h2>
-<dl>
-<dt><code>$ lintian foo.changes</code></dt>
-<dd> Check the changes file itself and any (binary, udeb or source) package listed in it.</dd>
-<dt><code>$ lintian foo.deb</code></dt>
-<dd> Check binary package foo given by foo.deb.</dd>
-<dt><code>$ lintian foo.dsc</code></dt>
-<dd> Check source package foo given by foo.dsc.</dd>
-<dt><code>$ lintian foo.dsc -L +info</code></dt>
-<dd> Check source package foo given by foo.dsc, including info tags.</dd>
-<dt><code>$ lintian -i foo.changes</code></dt>
-<dd> Check the changes file and, if listed, the source and binary package of the upload. The output will contain detailed information about the reported tags.</dd>
-<dt><code>$ lintian</code></dt>
-<dd> Assuming <i>debian/changelog</i> exists, look for a changes file for the source in the parent dir. Otherwise, print usage information and exit.</dd></dl>
-<h2>BUGS</h2>
-<p> Lintian does not have any locking mechanisms yet. (Running several Lintian processes on the same laboratory simultaneously is likely to fail or corrupt the laboratory.) </p>
-<p> If you discover any other bugs in lintian, please contact the authors.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-lintian-info/">lintian-info</a></code>(1), Lintian User Manual (/usr/share/doc/lintian/lintian.html) </p>
-<p> Packaging tools: <code><a href="/docs/linux/man/7-debhelper/">debhelper</a></code>(7), <code>dh_make</code>(8), <code><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></code>(1).</p>
-<h2>AUTHORS</h2>
-<p> Niels Thykier &lt;niels [at] thykier.net&gt; </p>
-<p> Richard Braakman &lt;dark [at] xs4all.nl&gt; </p>
-<p> Christian Schwarz &lt;schwarz [at] monet.m.isar.de&gt; </p>
-<p> Please use the email address &lt;lintian-maint [at] debian.org&gt; for Lintian related comments. </p>
+<p>Unless otherwise specified, no option may appear more than once. Lintian will ignore empty lines or lines starting with the <b>#</b>-character.</p>
+<p>Generally options will be the long form of the command-line option without the leading dashes. There some exceptions (such as --profile), where Lintian uses the same name as the environment variable.</p>
+<p>Lintian only allows a subset of the options specified in the configuration file; please refer to the individual options in &quot;OPTIONS&quot;.</p>
+<p>In the configuration file, all options listed must have a value, even if they do not accept a value on command line (e.g. --pedantic). The values &quot;yes&quot;, &quot;y&quot;, &quot;1&quot;, or &quot;true&quot; will enable such an option and &quot;no&quot;, &quot;n&quot;, &quot;0&quot; or &quot;false&quot; will disable it. Prior to the 2.5.2 release, these values were case sensitive.</p>
+<p>For other options, they generally take the same values as they do on the command line. Though some options allow a slightly different format (e.g. --display-level). These exceptions are explained for the relevant options in &quot;OPTIONS&quot;.</p>
+<p>Beyond command line options, it is also allowed to specify the environment variable &quot;TMPDIR&quot; in the configuration file.</p>
+<p>A sample configuration file could look like:</p>
+
+<pre> # Sample configuration file for lintian
+ #
+ # Set the default profile (--profile)
+ LINTIAN_PROFILE = debian
+ # Set the default TMPDIR for lintian to /var/tmp/lintian
+ # - useful if /tmp is tmpfs with &quot;limited&quot; size.
+ TMPDIR = /var/tmp/lintian/
+ # Show info (I:) tags by default (--display-info)
+ #  NB: this cannot be used with display-level
+ display-info=yes
+ # Ignore all overrides (--no-override)
+ #  NB: called &quot;override&quot; in the config file
+ #      and has inverted value!
+ override = no
+ # Automatically determine if color should be used
+ color = auto
+</pre> <h2>EXIT STATUS</h2>
+<dl> 
+<dt><b>0</b></dt> 
+<dd>Normal operation.</dd> 
+<dt><b>1</b></dt> 
+<dd>Lintian run-time error. An error message is sent to stderr.</dd> 
+<dt><b>2</b></dt> 
+<dd>Detected a condition specified via the <b>--fail-on</b> option. This can be used to trigger a non-zero exit value in case of policy violations.</dd>
+</dl> <h2>CHECKING LAST BUILD</h2>
+<p>When run in an unpacked package dir (with no package selection arguments), Lintian will use <i>debian/changelog</i> to determine the source and version of the package. Lintian will then attempt to find a matching <i>.changes</i> file for this source and version combination.</p>
+<p>Lintian will (in order) search the following directories:</p>
+<dl> 
+<dt>..</dt> 
+<dd>Used by <b><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></b>(1).</dd> 
+<dt>../build-area</dt> 
+<dd>Used by <b>svn-buildpackage</b>(1).</dd> 
+<dt>/var/cache/pbuilder/result</dt> 
+<dd>Used by <b>pbuilder</b>(1) and <b>cowbuilder</b>(1).</dd>
+</dl>
+<p>In each directory, Lintian will attempt to find a <i>.changes</i> file using the following values as architecture (in order):</p>
+<dl> 
+<dt><i>$DEB_BUILD_ARCH</i><i></i> (or <i>dpkg --print-architecture</i>)</dt> 
+<dd>The environment variable DEB_BUILD_ARCH (if not set, &quot;dpkg --print-architecture&quot; will be used instead)</dd> 
+<dt><i>$DEB_HOST_ARCH</i><i></i></dt> 
+<dd>The environment variable DEB_HOST_ARCH.</dd> 
+<dt><i>dpkg --print-foreign-architectures</i></dt> 
+<dd>If <b><a href="/docs/linux/man/1-dpkg/">dpkg</a></b>(1) appears to support multi-arch, then any architecture listed by &quot;dpkg --print-foreign-architectures&quot; will be used (in the order returned by dpkg).</dd> 
+<dt><i>multi</i></dt> 
+<dd>Pseudo architecture used by <b>mergechanges</b>(1).</dd> 
+<dt><i>all</i></dt> 
+<dd>Used when building architecture indep packages only (e.g. dpkg-buildpackage -A).</dd> 
+<dt><i>source</i></dt> 
+<dd>Used for &quot;source only&quot; builds (e.g. dpkg-buildpackage -S).</dd>
+</dl>
+<p>If a <i>.changes</i> file matches any combination above exists, Lintian will process the first match as if you had passed it per command line. If no <i>.changes</i> file can be found, Lintian will print a list of attempted locations on STDERR and exit 0.</p> <h2>EXAMPLES</h2>
+<dl> 
+<dt><b>$ lintian foo.changes</b></dt> 
+<dd>Check the changes file itself and any (binary, udeb or source) package listed in it.</dd> 
+<dt><b>$ lintian foo.deb</b></dt> 
+<dd>Check binary package foo given by foo.deb.</dd> 
+<dt><b>$ lintian foo.dsc</b></dt> 
+<dd>Check source package foo given by foo.dsc.</dd> 
+<dt><b>$ lintian foo.dsc -L +info</b></dt> 
+<dd>Check source package foo given by foo.dsc, including info tags.</dd> 
+<dt><b>$ lintian -i foo.changes</b></dt> 
+<dd>Check the changes file and, if listed, the source and binary package of the upload. The output will contain detailed information about the reported tags.</dd> 
+<dt><b>$ lintian</b></dt> 
+<dd>Assuming <i>debian/changelog</i> exists, look for a changes file for the source in the parent dir. Otherwise, print usage information and exit.</dd>
+</dl> <h2>BUGS</h2>
+<p>Lintian does not have any locking mechanisms yet. (Running several Lintian processes on the same laboratory simultaneously is likely to fail or corrupt the laboratory.)</p>
+<p>If you discover any other bugs in lintian, please contact the authors.</p> <h2>SEE ALSO</h2>
+<p><b>lintian-explain-tags</b>(1), Lintian User Manual (/usr/share/doc/lintian/lintian.html)</p>
+<p>Packaging tools: <b><a href="/docs/linux/man/7-debhelper/">debhelper</a></b>(7), <b>dh_make</b>(1), <b><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></b>(1).</p> <h2>AUTHORS</h2>
+<p>Niels Thykier &lt;niels@thykier.net&gt;</p>
+<p>Richard Braakman &lt;dark@xs4all.nl&gt;</p>
+<p>Christian Schwarz &lt;schwarz@monet.m.isar.de&gt;</p>
+<p>Please use the email address &lt;lintian-maint@debian.org&gt; for Lintian related comments.</p>

@@ -6584,12 +6584,12 @@
 {"id": 297629, "section": "1", "name": "lilypond", "url": "/docs/linux/man/1-lilypond/", "title": "lilypond(1)", "description": "LilyPond – manual page for LilyPond 2.24.4 (running Guile 3.0)"}
 {"id": 297630, "section": "1", "name": "lilysong", "url": "/docs/linux/man/1-lilysong/", "title": "lilysong(1)", "description": "lilysong – manual page for lilysong 2.24.4"}
 {"id": 297631, "section": "1", "name": "linefind", "url": "/docs/linux/man/1-linefind/", "title": "linefind(1)", "description": "linefind – Detect vertical features in images"}
-{"id": 297632, "section": "1", "name": "link-parser", "url": "/docs/linux/man/1-link-parser/", "title": "link-parser(1)", "description": "link-parser – parses natural language sentences"}
+{"id": 297632, "section": "1", "name": "link-parser", "url": "/docs/linux/man/1-link-parser/", "title": "link-parser(1)", "description": "link-parser – parse natural language sentences using Link Grammar"}
 {"id": 297633, "section": "1", "name": "link", "url": "/docs/linux/man/1-link/", "title": "link(1)", "description": "link – call the link function to create a link to a file"}
 {"id": 297634, "section": "1", "name": "linkchecker", "url": "/docs/linux/man/1-linkchecker/", "title": "linkchecker(1)", "description": "linkchecker – command line client to check HTML documents and websites for broken links"}
 {"id": 297635, "section": "1", "name": "linkicc", "url": "/docs/linux/man/1-linkicc/", "title": "linkicc(1)", "description": "linkicc – little cms device link generator."}
 {"id": 297636, "section": "1", "name": "links2", "url": "/docs/linux/man/1-links2/", "title": "links2(1)", "description": "links – lynx-like alternative character mode WWW browser"}
-{"id": 297637, "section": "1", "name": "lintian-info", "url": "/docs/linux/man/1-lintian-info/", "title": "lintian-info(1)", "description": "lintian-info – give detailed information about Lintian's error tags"}
+{"id": 297637, "section": "1", "name": "lintian-info", "url": "/docs/linux/man/1-lintian-info/", "title": "lintian-info(1)", "description": "lintian-annotate-hints – give detailed information about Lintian's error tags"}
 {"id": 297638, "section": "1", "name": "lintian-lab-tool", "url": "/docs/linux/man/1-lintian-lab-tool/", "title": "lintian-lab-tool(1)", "description": "lintian-lab-tool – perform common operations on/involving laboratories"}
 {"id": 297639, "section": "1", "name": "lintian", "url": "/docs/linux/man/1-lintian/", "title": "lintian(1)", "description": "lintian – Static analysis tool for Debian packages"}
 {"id": 297640, "section": "1", "name": "linux-boot-prober", "url": "/docs/linux/man/1-linux-boot-prober/", "title": "linux-boot-prober(1)", "description": "linux-boot-prober — Determine boot characteristics of a specified device."}
@@ -6684,7 +6684,7 @@
 {"id": 297729, "section": "1", "name": "llvmc", "url": "/docs/linux/man/1-llvmc/", "title": "llvmc(1)", "description": "llvmc – The LLVM Compiler Driver (WIP)"}
 {"id": 297730, "section": "1", "name": "lmms", "url": "/docs/linux/man/1-lmms/", "title": "lmms(1)", "description": "lmms – software for easy music production"}
 {"id": 297731, "section": "1", "name": "lmtptest", "url": "/docs/linux/man/1-lmtptest/", "title": "lmtptest(1)", "description": "lmtptest – interactive LMTP test program"}
-{"id": 297732, "section": "1", "name": "lnav", "url": "/docs/linux/man/1-lnav/", "title": "lnav(1)", "description": "lnav – ncurses-based log file viewer"}
+{"id": 297732, "section": "1", "name": "lnav", "url": "/docs/linux/man/1-lnav/", "title": "lnav(1)", "description": "lnav – log file viewer for the terminal"}
 {"id": 297733, "section": "1", "name": "lndir", "url": "/docs/linux/man/1-lndir/", "title": "lndir(1)", "description": "lndir – create a shadow directory of symbolic links to another directory tree"}
 {"id": 297734, "section": "1", "name": "lneato", "url": "/docs/linux/man/1-lneato/", "title": "lneato(1)", "description": "lneato – A Customizable Graph Editor"}
 {"id": 297735, "section": "1", "name": "lnewusers", "url": "/docs/linux/man/1-lnewusers/", "title": "lnewusers(1)", "description": "lnewusers – Create new user accounts"}
@@ -6700,7 +6700,7 @@
 {"id": 297745, "section": "1", "name": "locale", "url": "/docs/linux/man/1-locale/", "title": "locale(1)", "description": "locale – get locale-specific information"}
 {"id": 297746, "section": "1", "name": "localectl", "url": "/docs/linux/man/1-localectl/", "title": "localectl(1)", "description": "localectl – Control the system locale and keyboard layout settings"}
 {"id": 297747, "section": "1", "name": "localedef", "url": "/docs/linux/man/1-localedef/", "title": "localedef(1)", "description": "localedef – compile locale definition files"}
-{"id": 297748, "section": "1", "name": "locate", "url": "/docs/linux/man/1-locate/", "title": "locate(1)", "description": "locate – find files by name"}
+{"id": 297748, "section": "1", "name": "locate", "url": "/docs/linux/man/1-locate/", "title": "locate(1)", "description": "plocate – find files by name, quickly"}
 {"id": 297749, "section": "1", "name": "lockfile-progs", "url": "/docs/linux/man/1-lockfile-progs/", "title": "lockfile-progs(1)", "description": "lockfile-progs – command-line programs to safely lock and unlock files and mailboxes (via liblockfile)."}
 {"id": 297750, "section": "1", "name": "lockfile", "url": "/docs/linux/man/1-lockfile/", "title": "lockfile(1)", "description": "lockfile – conditional semaphore-file creator"}
 {"id": 297751, "section": "1", "name": "lockmail", "url": "/docs/linux/man/1-lockmail/", "title": "lockmail(1)", "description": "lockmail – create mail lock files"}
@@ -6723,7 +6723,7 @@
 {"id": 297768, "section": "1", "name": "logresolve", "url": "/docs/linux/man/1-logresolve/", "title": "logresolve(1)", "description": "logresolve – Resolve IP-addresses to hostnames in Apache log files"}
 {"id": 297769, "section": "1", "name": "loimpress", "url": "/docs/linux/man/1-loimpress/", "title": "loimpress(1)", "description": "libreoffice – LibreOffice office suite"}
 {"id": 297770, "section": "1", "name": "lomath", "url": "/docs/linux/man/1-lomath/", "title": "lomath(1)", "description": "libreoffice – LibreOffice office suite"}
-{"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – display lines beginning with a given string"}
+{"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – find lines in a sorted list"}
 {"id": 297772, "section": "1", "name": "lookbib", "url": "/docs/linux/man/1-lookbib/", "title": "lookbib(1)", "description": "lookbib – search bibliographic databases interactively"}
 {"id": 297773, "section": "1", "name": "loose-envify", "url": "/docs/linux/man/1-loose-envify/", "title": "loose-envify(1)", "description": "loose-envify – replace Node.js environment variables with plain strings"}
 {"id": 297774, "section": "1", "name": "lorax", "url": "/docs/linux/man/1-lorax/", "title": "lorax(1)", "description": "lorax – Create installer boot iso"}
@@ -6754,7 +6754,7 @@
 {"id": 297799, "section": "1", "name": "lpstat-cups", "url": "/docs/linux/man/1-lpstat-cups/", "title": "lpstat-cups(1)", "description": "lpstat – print cups status information"}
 {"id": 297800, "section": "1", "name": "lpstat", "url": "/docs/linux/man/1-lpstat/", "title": "lpstat(1)", "description": "lpstat – print cups status information"}
 {"id": 297801, "section": "1", "name": "lrfviewer", "url": "/docs/linux/man/1-lrfviewer/", "title": "lrfviewer(1)", "description": "lrfviewer – view LRF ebook"}
-{"id": 297802, "section": "1", "name": "lrs", "url": "/docs/linux/man/1-lrs/", "title": "lrs(1)", "description": ""}
+{"id": 297802, "section": "1", "name": "lrs", "url": "/docs/linux/man/1-lrs/", "title": "lrs(1)", "description": "LRS – Toolset for LRS (Linear Referencing System)"}
 {"id": 297803, "section": "1", "name": "lrunzip", "url": "/docs/linux/man/1-lrunzip/", "title": "lrunzip(1)", "description": "lrunzip – Uncompress LRZ files"}
 {"id": 297804, "section": "1", "name": "lrzcat", "url": "/docs/linux/man/1-lrzcat/", "title": "lrzcat(1)", "description": "lrzcat – Uncompress LRZ files to STDOUT"}
 {"id": 297806, "section": "1", "name": "lrzip", "url": "/docs/linux/man/1-lrzip/", "title": "lrzip(1)", "description": "lrzip – a large-file compression program"}
@@ -6799,7 +6799,7 @@
 {"id": 297846, "section": "1", "name": "luahbtex", "url": "/docs/linux/man/1-luahbtex/", "title": "luahbtex(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
 {"id": 297847, "section": "1", "name": "luajit", "url": "/docs/linux/man/1-luajit/", "title": "luajit(1)", "description": "luajit – Just-In-Time Compiler for the Lua Language"}
 {"id": 297848, "section": "1", "name": "luajithbtex", "url": "/docs/linux/man/1-luajithbtex/", "title": "luajithbtex(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
-{"id": 297849, "section": "1", "name": "luajittex", "url": "/docs/linux/man/1-luajittex/", "title": "luajittex(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
+{"id": 297849, "section": "1", "name": "luajittex", "url": "/docs/linux/man/1-luajittex/", "title": "luajittex(1)", "description": "luatex, dviluatex, luahbtex, luajithbtex, luajittex, texlua, texluac, texluajit, texluajitc – TeX extended with Lua as an embedded scripting language"}
 {"id": 297850, "section": "1", "name": "lualatex-dev", "url": "/docs/linux/man/1-lualatex-dev/", "title": "lualatex-dev(1)", "description": "latex-dev, pdflatex-dev, xelatex-dev, lualatex-dev, dvilualatex-dev, platex-dev, uplatex-dev – release candidate LaTeX testing"}
 {"id": 297851, "section": "1", "name": "lualatex", "url": "/docs/linux/man/1-lualatex/", "title": "lualatex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
 {"id": 297852, "section": "1", "name": "luaotfload-tool", "url": "/docs/linux/man/1-luaotfload-tool/", "title": "luaotfload-tool(1)", "description": "luaotfload-tool – generate and query the Luaotfload font names database"}
@@ -6814,8 +6814,8 @@
 {"id": 297862, "section": "1", "name": "lv2_jack_host", "url": "/docs/linux/man/1-lv2_jack_host/", "title": "lv2_jack_host(1)", "description": "lv2_jack_host – Run an LV2 plugin as a JACK application (with MIDI support)."}
 {"id": 297863, "section": "1", "name": "lv2_list", "url": "/docs/linux/man/1-lv2_list/", "title": "lv2_list(1)", "description": "lv2_list – List all installed LV2 plugins."}
 {"id": 297864, "section": "1", "name": "lv2_simple_jack_host", "url": "/docs/linux/man/1-lv2_simple_jack_host/", "title": "lv2_simple_jack_host(1)", "description": "lv2_simple_jack_host – Run an LV2 plugin as a JACK application (audio only)."}
-{"id": 297865, "section": "1", "name": "lv2info", "url": "/docs/linux/man/1-lv2info/", "title": "lv2info(1)", "description": "lv2info – print information about an installed LV2 plugin."}
-{"id": 297866, "section": "1", "name": "lv2ls", "url": "/docs/linux/man/1-lv2ls/", "title": "lv2ls(1)", "description": "lv2ls – List all installed LV2 plugins."}
+{"id": 297865, "section": "1", "name": "lv2info", "url": "/docs/linux/man/1-lv2info/", "title": "lv2info(1)", "description": "lv2info – print information about an installed LV2 plugin"}
+{"id": 297866, "section": "1", "name": "lv2ls", "url": "/docs/linux/man/1-lv2ls/", "title": "lv2ls(1)", "description": "lv2ls – list installed LV2 plugins"}
 {"id": 297867, "section": "1", "name": "lwp-download", "url": "/docs/linux/man/1-lwp-download/", "title": "lwp-download(1)", "description": "lwp-download – Fetch large files from the web"}
 {"id": 297868, "section": "1", "name": "lwp-dump", "url": "/docs/linux/man/1-lwp-dump/", "title": "lwp-dump(1)", "description": "lwp-dump – See what headers and content is returned for a URL"}
 {"id": 297869, "section": "1", "name": "lwp-mirror", "url": "/docs/linux/man/1-lwp-mirror/", "title": "lwp-mirror(1)", "description": "lwp-mirror – Simple mirror utility"}
@@ -6853,13 +6853,13 @@
 {"id": 297901, "section": "1", "name": "lxpanel", "url": "/docs/linux/man/1-lxpanel/", "title": "lxpanel(1)", "description": "lxpanel – a lightweight GTK2-based panel for the LXDE desktop."}
 {"id": 297902, "section": "1", "name": "lxpanelctl", "url": "/docs/linux/man/1-lxpanelctl/", "title": "lxpanelctl(1)", "description": "lxpanelctl – controller for lxpanel."}
 {"id": 297903, "section": "1", "name": "lxqt-config-session", "url": "/docs/linux/man/1-lxqt-config-session/", "title": "lxqt-config-session(1)", "description": "lxqt-config-session – Application settings of LXQt: The Lightweight Qt Desktop Environment"}
-{"id": 297904, "section": "1", "name": "lxqt-leave", "url": "/docs/linux/man/1-lxqt-leave/", "title": "lxqt-leave(1)", "description": "lxqt-leave – Dialog to easily select logout, reboot, shutdown, suspend, hibernate, and lock screen"}
+{"id": 297904, "section": "1", "name": "lxqt-leave", "url": "/docs/linux/man/1-lxqt-leave/", "title": "lxqt-leave(1)", "description": "lxqt-leave – Dialog to select logout, reboot, shutdown, suspend, hibernate, and lock screen"}
 {"id": 297905, "section": "1", "name": "lxqt-panel", "url": "/docs/linux/man/1-lxqt-panel/", "title": "lxqt-panel(1)", "description": "lxqt-panel – Desktop panel for LXQt: The Lightweight Qt Desktop Environment"}
-{"id": 297906, "section": "1", "name": "lxqt-session", "url": "/docs/linux/man/1-lxqt-session/", "title": "lxqt-session(1)", "description": "lxqt-session – Session manager of LXQt: The Lightweight Qt Desktop Environment"}
-{"id": 297907, "section": "1", "name": "lxqt-sudo", "url": "/docs/linux/man/1-lxqt-sudo/", "title": "lxqt-sudo(1)", "description": "lxqt-sudo, lxsu – execute a command as privileged user"}
+{"id": 297906, "section": "1", "name": "lxqt-session", "url": "/docs/linux/man/1-lxqt-session/", "title": "lxqt-session(1)", "description": "lxqt-session – This module handles starting applications under LXQt"}
+{"id": 297907, "section": "1", "name": "lxqt-sudo", "url": "/docs/linux/man/1-lxqt-sudo/", "title": "lxqt-sudo(1)", "description": "lxqt-sudo, lxsu, lxdoas – execute a command as privileged user"}
 {"id": 297908, "section": "1", "name": "lxrandr", "url": "/docs/linux/man/1-lxrandr/", "title": "lxrandr(1)", "description": "lxrandr – a GTK+2 interface to XRandR for LXDE desktop."}
-{"id": 297909, "section": "1", "name": "lxsession-logout", "url": "/docs/linux/man/1-lxsession-logout/", "title": "lxsession-logout(1)", "description": "lxsession-logout — program to logout from LXSession"}
-{"id": 297910, "section": "1", "name": "lxsession", "url": "/docs/linux/man/1-lxsession/", "title": "lxsession(1)", "description": "lxsession — a lightweight X session manager"}
+{"id": 297909, "section": "1", "name": "lxsession-logout", "url": "/docs/linux/man/1-lxsession-logout/", "title": "lxsession-logout(1)", "description": "lxsession-logout – program to logout from LXSession"}
+{"id": 297910, "section": "1", "name": "lxsession", "url": "/docs/linux/man/1-lxsession/", "title": "lxsession(1)", "description": "lxsession – a lightweight X session manager"}
 {"id": 297911, "section": "1", "name": "lxshortcut", "url": "/docs/linux/man/1-lxshortcut/", "title": "lxshortcut(1)", "description": "lxshortcut – desktop entry file editor"}
 {"id": 297912, "section": "1", "name": "lxt2miner", "url": "/docs/linux/man/1-lxt2miner/", "title": "lxt2miner(1)", "description": "lxt2miner – Data mining of LXT2 files"}
 {"id": 297913, "section": "1", "name": "lxt2vcd", "url": "/docs/linux/man/1-lxt2vcd/", "title": "lxt2vcd(1)", "description": "lxt2vcd – Converts LXT2 files to VCD"}
@@ -6880,7 +6880,7 @@
 {"id": 297928, "section": "1", "name": "lzfgrep", "url": "/docs/linux/man/1-lzfgrep/", "title": "lzfgrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
 {"id": 297929, "section": "1", "name": "lzgrep", "url": "/docs/linux/man/1-lzgrep/", "title": "lzgrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
 {"id": 297930, "section": "1", "name": "lzip", "url": "/docs/linux/man/1-lzip/", "title": "lzip(1)", "description": "plzip – reduces the size of files"}
-{"id": 297931, "section": "1", "name": "lziprecover", "url": "/docs/linux/man/1-lziprecover/", "title": "lziprecover(1)", "description": "lziprecover – recovers data from damaged lzip files"}
+{"id": 297931, "section": "1", "name": "lziprecover", "url": "/docs/linux/man/1-lziprecover/", "title": "lziprecover(1)", "description": "lziprecover – recovers data from damaged files"}
 {"id": 297932, "section": "1", "name": "lzless", "url": "/docs/linux/man/1-lzless/", "title": "lzless(1)", "description": "xzless, lzless – view xz or lzma compressed (text) files"}
 {"id": 297933, "section": "1", "name": "lzma", "url": "/docs/linux/man/1-lzma/", "title": "lzma(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
 {"id": 297934, "section": "1", "name": "lzmainfo", "url": "/docs/linux/man/1-lzmainfo/", "title": "lzmainfo(1)", "description": "lzmainfo – show information stored in the .lzma file header"}

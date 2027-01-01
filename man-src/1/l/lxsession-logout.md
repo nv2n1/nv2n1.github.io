@@ -5,30 +5,23 @@ name: "lxsession-logout"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lxsession-logout/"
-description: "lxsession-logout — program to logout from LXSession"
+description: "lxsession-logout – program to logout from LXSession"
 ---
 
-<p> lxsession-logout &#8212; program to logout from LXSession</p>
-<h2>SYNOPSIS</h2>
-<p> <code>lxsession-logout</code> [<code>options</code> &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> This manual page documents briefly the <code>lxsession-logout</code> command. </p>
-<p> <code>lxsession-logout</code> is a program that to logout from LXSession. It gives a good-looking logout dialog.<br/>
-&nbsp;</p>
-<h2>OPTIONS</h2>
-<p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.<br/>
-&nbsp;</p>
-<dl>
-<dt> <code>--prompt </code><i>Your custom message</i></dt>
-<dd> Customize the logout message.</dd>
-<dt> <code>--banner </code><i>Your logo</i></dt>
-<dd> Customize the logout logo.</dd>
-<dt> <code>--side left|top|right|bottom</code></dt>
-<dd> The position of the logo.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> lxsession (1).</p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by paulliu grandpaul [at] gmail.com for the <code>Debian</code> system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation.<br/>
-&nbsp; </p>
-<p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.<br/>
-&nbsp; </p>
+<p>lxsession-logout – program to logout from LXSession</p> <h2>SYNOPSIS</h2>
+<pre><code>lxsession-logout [options...]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>lxsession-logout</b> command.</p>
+<p><b>lxsession-logout</b> is a program that to logout from LXSession. It gives a good-looking logout dialog.</p> <h2>OPTIONS</h2>
+<p>These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.</p>
+<p><b>--prompt </b><b></b><i>Your custom message</i></p>
+<p>Customize the logout message.</p>
+<p><b>--banner </b><b></b><i>Your logo</i></p>
+<p>Customize the logout logo.</p>
+<p><b>--side left|top|right|bottom</b></p>
+<p>The position of the logo.</p> <h2>SEE ALSO</h2>
+<p>lxsession (1).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by paulliu &lt;grandpaul@gmail.com&gt; for the Debian system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation.</p>
+<p>On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p> <h2>AUTHOR</h2>
+<p><b>Ying-Chun Liu</b></p>
+<p>Author.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2008 paulliu</p>
