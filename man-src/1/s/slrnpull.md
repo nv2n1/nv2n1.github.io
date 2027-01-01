@@ -8,69 +8,63 @@ url: "/docs/linux/man/1-slrnpull/"
 description: "slrnpull – Pull a small newsfeed for offline reading."
 ---
 
-<p> slrnpull &#8211; Pull a small newsfeed for offline reading. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>slrnpull</code> [-d&nbsp;<i>spooldir</i>] [-h&nbsp;<i>server</i>] [--debug&nbsp;<i>file</i>] [--expire] [--fetch-score <i>n</i>] [--help] [--kill-log&nbsp;<i>file</i>] [--kill-score <i>n</i>] [--logfile&nbsp;<i>file</i>] [--marked-bodies] [--new-groups] [--no-post] [--post] [--post-only] [--rebuild] [--version] </p>
-<h2>DESCRIPTION</h2>
-<p> <i>slrnpull</i> pulls a small newsfeed from an NNTP server. It puts the articles into a spool directory from which <i>slrn</i> can later read them, even if the server is unreachable at that time. Typically, this is useful if you do not have a permanent network connection.</p>
-<h2>OPTIONS</h2>
-<p> The following options can be used when calling <i>slrnpull</i> from the command line.</p>
-<dl>
-<dt>-d <i>spooldir</i></dt>
-<dd> Set slrnpull&#8217;s root directory for this run to <i>spooldir</i>, overriding the <i>$SLRNPULL_ROOT</i> environment variable.</dd>
-<dt>-h <i>host[:port]</i></dt>
-<dd> Connect to the NNTP server on <i>host</i>, overriding the <i>$NNTPSERVER</i> environment variable. If no <i>port</i> is given, the default NNTP port (119) will be used.</dd>
-<dt>--debug <i>file</i></dt>
-<dd> Write dialogue with the server and some additional debugging output to <i>file</i>.</dd>
-<dt>--expire</dt>
-<dd> Expire (remove) old messages from the spool, but do not fetch news.</dd>
-<dt>--fetch-score <i>n</i></dt>
-<dd> Fetch article bodies with a score of at least <i>n</i> automatically (in true offline mode, the default is to fetch only bodies that were explicitly marked by the user).</dd>
-<dt>--help</dt>
-<dd> Show help for command line switches.</dd>
-<dt>--kill-log <i>file</i></dt>
-<dd> Keep a log of all articles that were killed by the scorefile in <i>file</i>. By default, no such logfile is created.</dd>
-<dt>--kill-score <i>n</i></dt>
-<dd> Kill all articles with a score below <i>n</i>. The default value for this is 0.</dd>
-<dt>--logfile <i>file</i></dt>
-<dd> Log the messages and errors that slrnpull prints to the screen to <i>file</i>. By default, they get written to the file log in slrnpull&#8217;s root directory.</dd>
-<dt>--marked-bodies</dt>
-<dd> Only fetch bodies that were marked for download within slrn.</dd>
-<dt>--new-groups</dt>
-<dd> Check for new groups, appending them to the file new.groups in the data directory.</dd>
-<dt>--no-post</dt>
-<dd> Do not post any articles to the server.</dd>
-<dt>--post</dt>
-<dd> Obsolete version of <i>--post-only</i>.</dd>
-<dt>--post-only</dt>
-<dd> Post outgoing articles, but do not fetch news.</dd>
-<dt>--rebuild</dt>
-<dd> Like --expire, but also rebuild the overview information. To be used when the overview information is damaged.</dd>
-<dt>--version</dt>
-<dd> Print the version number. </dd>
-</dl>
-<h2>ENVIRONMENT</h2>
-<p> <i>slrnpull</i> reads the following environment variables. Note that they can be overridden by command line switches.</p>
-<dl>
-<dt><code>NNTPSERVER</code></dt>
-<dd> You can use this variable to tell <i>slrnpull</i> which NNTP server to connect to. It can be overridden by the command line option -h.</dd>
-<dt><code>SLRNPULL_ROOT</code></dt>
-<dd> Defines the directory where <i>slrnpull</i> will look for its configuration files and spool the articles. An absolute filename is needed here. This can be overriden by the option -d.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt>$SLRNPULL_ROOT/authinfo</dt>
-<dd> If the server requires authentication, this file needs to contain the data (username in the first line, password in the second). Be careful not to make this file world-readable!</dd>
-<dt>$SLRNPULL_ROOT/log</dt>
-<dd> The default file to log status and error messages to.</dd>
-<dt>$SLRNPULL_ROOT/score</dt>
-<dd> If you want <i>slrnpull</i> to apply scoring rules to decide which articles to download, put them into this file.</dd>
-<dt>$SLRNPULL_ROOT/slrnpull.conf</dt>
-<dd> The main configuration file. It tells <i>slrnpull</i> how many articles to get from which groups and when to expire them. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> The documentation that comes with <i>slrnpull</i>, especially README and SETUP. The FAQ of slrn also answers some questions about slrnpull. </p>
-<p> You might also want to look at slrn&#8217;s official home page, <i><a rel="nofollow" href="http://slrn.sourceforge.net/">http://slrn.sourceforge.net/</a></i> or post to <i>news.software.readers</i> if you have a question not covered by existing documentation. </p>
-<p> The latest version of <i>slrnpull</i> is part of the slrn package available from <i><a rel="nofollow" href="http://prdownloads.sourceforge.net/slrn/">http://prdownloads.sourceforge.net/slrn/</a></i></p>
-<h2>AUTHOR</h2>
-<p> John E. Davis &lt;davis [at] space.mit.edu&gt; </p>
-<p> Please send any bug reports to the current maintainer, Thomas Schultz &lt;tststs [at] gmx.de&gt; </p>
+<p>slrnpull – Pull a small newsfeed for offline reading.</p> <h2>SYNOPSIS</h2>
+<pre><code>slrnpull [-d spooldir] [-h server] [--debug file] [--expire] [--fetch-score n] [--help] [--kill-log file] [--kill-score n] [--logfile file] [--marked-bodies] [--new-groups] [--no-post] [--post] [--post-only] [--rebuild] [--version]</code></pre><h2>DESCRIPTION</h2>
+<p><i>slrnpull</i> pulls a small newsfeed from an NNTP server. It puts the articles into a spool directory from which <i>slrn</i> can later read them, even if the server is unreachable at that time. Typically, this is useful if you do not have a permanent network connection.</p> <h2>OPTIONS</h2>
+<p>The following options can be used when calling <i>slrnpull</i> from the command line.</p>
+<dl> 
+<dt>-d <i>spooldir</i></dt> 
+<dd>Set slrnpull's root directory for this run to <i>spooldir</i>, overriding the <i>$SLRNPULL_ROOT</i> environment variable.</dd> 
+<dt>-h <i>host[:port]</i></dt> 
+<dd>Connect to the NNTP server on <i>host</i>, overriding the <i>$NNTPSERVER</i> environment variable. If no <i>port</i> is given, the default NNTP port (119) will be used.</dd> 
+<dt>--debug <i>file</i></dt> 
+<dd>Write dialogue with the server and some additional debugging output to <i>file</i>.</dd> 
+<dt>--expire</dt> 
+<dd>Expire (remove) old messages from the spool, but do not fetch news.</dd> 
+<dt>--fetch-score <i>n</i></dt> 
+<dd>Fetch article bodies with a score of at least <i>n</i> automatically (in true offline mode, the default is to fetch only bodies that were explicitly marked by the user).</dd> 
+<dt>--help</dt> 
+<dd>Show help for command line switches.</dd> 
+<dt>--kill-log <i>file</i></dt> 
+<dd>Keep a log of all articles that were killed by the scorefile in <i>file</i>. By default, no such logfile is created.</dd> 
+<dt>--kill-score <i>n</i></dt> 
+<dd>Kill all articles with a score below <i>n</i>. The default value for this is 0.</dd> 
+<dt>--logfile <i>file</i></dt> 
+<dd>Log the messages and errors that slrnpull prints to the screen to <i>file</i>. By default, they get written to the file log in slrnpull's root directory.</dd> 
+<dt>--marked-bodies</dt> 
+<dd>Only fetch bodies that were marked for download within slrn.</dd> 
+<dt>--new-groups</dt> 
+<dd>Check for new groups, appending them to the file new.groups in the data directory.</dd> 
+<dt>--no-post</dt> 
+<dd>Do not post any articles to the server.</dd> 
+<dt>--post</dt> 
+<dd>Obsolete version of <i>--post-only</i>.</dd> 
+<dt>--post-only</dt> 
+<dd>Post outgoing articles, but do not fetch news.</dd> 
+<dt>--rebuild</dt> 
+<dd>Like --expire, but also rebuild the overview information. To be used when the overview information is damaged.</dd> 
+<dt>--version</dt> 
+<dd>Print the version number.  </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p><i>slrnpull</i> reads the following environment variables. Note that they can be overridden by command line switches.</p>
+<dl> 
+<dt><b>NNTPSERVER</b></dt> 
+<dd>You can use this variable to tell <i>slrnpull</i> which NNTP server to connect to. It can be overridden by the command line option -h.</dd> 
+<dt><b>SLRNPULL_ROOT</b></dt> 
+<dd>Defines the directory where <i>slrnpull</i> will look for its configuration files and spool the articles. An absolute filename is needed here. This can be overriden by the option -d.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>$SLRNPULL_ROOT/authinfo</dt> 
+<dd>If the server requires authentication, this file needs to contain the data (username in the first line, password in the second). Be careful not to make this file world-readable!</dd> 
+<dt>$SLRNPULL_ROOT/log</dt> 
+<dd>The default file to log status and error messages to.</dd> 
+<dt>$SLRNPULL_ROOT/score</dt> 
+<dd>If you want <i>slrnpull</i> to apply scoring rules to decide which articles to download, put them into this file.</dd> 
+<dt>$SLRNPULL_ROOT/slrnpull.conf</dt> 
+<dd>The main configuration file. It tells <i>slrnpull</i> how many articles to get from which groups and when to expire them.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p>The documentation that comes with <i>slrnpull</i>, especially README and SETUP. The FAQ of slrn also answers some questions about slrnpull.</p>
+<p>You might also want to look at slrn's official home page, <i>http://slrn.sourceforge.net/</i> or post to <i>news.software.readers</i> if you have a question not covered by existing documentation.</p>
+<p>The latest version of <i>slrnpull</i> is part of the slrn package available from <i>http://prdownloads.sourceforge.net/slrn/</i></p> <h2>AUTHOR</h2>
+<p>John E. Davis &lt;davis@space.mit.edu&gt;</p>
+<p>Please send any bug reports to the current maintainer, Thomas Schultz &lt;tststs@gmx.de&gt;</p>

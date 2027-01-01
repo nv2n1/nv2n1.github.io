@@ -5,200 +5,110 @@ name: "skopeo"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-skopeo/"
-description: "skopeo — Various operations with container images images and container image registries"
+description: "skopeo – Command line utility used to interact with local and remote container images and container image registries"
 ---
 
-<p> skopeo &#8212; Various operations with container images images and container image registries </p>
-<h2>SYNOPSIS</h2>
-<p> <code>skopeo</code> [<i>global options</i>] <i>command</i> [<i>command options</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> skopeo is a command line utility providing various operations with container images and container image registries. For example, it is able to inspect a repository on a Docker registry and fetch image. It fetches the repository&#8217;s manifest and it is able to show you a docker inspect-like json output about a whole repository or a tag. This tool, in contrast to docker inspect, helps you gather useful information about a repository or a tag without requiring you to run docker pull &#8211; e.g. &#8211; which tags are available for the given repository? which labels the image has? </p>
-<p> It also allows you to copy container images between various registries, possibly converting them as necessary, and to sign and verify images. </p>
-<h2>IMAGE NAMES</h2>
-<p> Most commands refer to container images, using a <i>transport</i>:<i>details</i> format. The following formats are supported: </p>
-<p> <code>atomic:</code><i>namespace</i><code>/</code><i>stream</i><code>:</code><i>tag</i><br/>
-&nbsp;&nbsp;An image in the current project of the current default Atomic<br/>
-&nbsp;&nbsp;Registry. The current project and Atomic Registry instance are by<br/>
-&nbsp;&nbsp;default read from&nbsp;$HOME/.kube/config, which is set e.g. using<br/>
-&nbsp;&nbsp;(oc login). </p>
-<p> <code>dir:</code><i>path</i><br/>
-&nbsp;&nbsp;An existing local directory&nbsp;<i>path</i>&nbsp;storing the manifest, layer<br/>
-&nbsp;&nbsp;tarballs and signatures as individual files. This is a<br/>
-&nbsp;&nbsp;non-standardized format, primarily useful for debugging or<br/>
-&nbsp;&nbsp;noninvasive container inspection. </p>
-<p> <code>docker://</code><i>docker-reference</i><br/>
-&nbsp;&nbsp;An image in a registry implementing the&nbsp;&quot;Docker Registry HTTP API V2&quot;.<br/>
-&nbsp;&nbsp;By default, uses the authorization state in&nbsp;$HOME/.docker/config.json,<br/>
-&nbsp;&nbsp;which is set e.g. using&nbsp;(docker login). </p>
-<p> <code>oci:</code><i>path</i><code>:</code><i>tag</i><br/>
-&nbsp;&nbsp;An image&nbsp;<i>tag</i>&nbsp;in a directory compliant with&nbsp;&quot;Open Container Image<br/>
-&nbsp;&nbsp;Layout Specification&quot;&nbsp;at&nbsp;<i>path</i>. </p>
-<h2>OPTIONS</h2>
-<p> <code>--debug</code> enable debug output </p>
-<p> <code>--policy</code> <i>path-to-policy</i> Path to a policy.json file to use for verifying signatures and deciding whether an image is trusted, overriding the default trust policy file. </p>
-<p> <code>--insecure-policy</code> Adopt an insecure, permissive policy that allows anything. This obviates the need for a policy file. </p>
-<p> <code>--registries.d</code> <i>dir</i> use registry configuration files in <i>dir</i> (e.g. for docker signature storage), overriding the default path. </p>
-<p> <code>--help</code>|<code>-h</code> Show help </p>
-<p> <code>--version</code>|<code>-v</code> print the version number </p>
-<h2>COMMANDS</h2>
-<h2>skopeo copy</h2>
-<p> <code>skopeo copy</code> [<code>--sign-by=</code><i>key-ID</i>] <i>source-image destination-image</i> </p>
-<p> Copy an image (manifest, filesystem layers, signatures) from one location to another. </p>
-<p> Uses the system&#8217;s trust policy to validate images, rejects images not trusted by the policy. </p>
-<p> <i>source-image</i> use the &quot;image name&quot; format described above </p>
-<p> <i>destination-image</i> use the &quot;image name&quot; format described above </p>
-<p> <code>--remove-signatures</code> do not copy signatures, if any, from <i>source-image</i>. Necessary when copying a signed image to a destination which does not support signatures. </p>
-<p> <code>--sign-by=</code><i>key-id</i> add a signature using that key ID for an image name corresponding to <i>destination-image</i> </p>
-<p> <code>--src-creds</code> <i>username[:password]</i> for accessing the source registry </p>
-<p> <code>--dest-creds</code> <i>username[:password]</i> for accessing the destination registry </p>
-<p> <code>--src-cert-dir</code> <i>path</i> Use certificates at <i>path</i> (*.crt, *.cert, *.key) to connect to the source registry </p>
-<p> <code>--src-tls-verify</code> <i>bool-value</i> Require HTTPS and verify certificates when talking to docker source registry (defaults to true) </p>
-<p> <code>--dest-cert-dir</code> <i>path</i> Use certificates at <i>path</i> (*.crt, *.cert, *.key) to connect to the destination registry </p>
-<p> <code>--dest-ostree-tmp-dir</code> <i>path</i> Directory to use for OSTree temporary files. </p>
-<p> <code>--dest-tls-verify</code> <i>bool-value</i> Require HTTPS and verify certificates when talking to docker destination registry (defaults to true) </p>
-<p> Existing signatures, if any, are preserved as well. </p>
-<h2>skopeo delete</h2>
-<p> <code>skopeo delete</code> <i>image-name</i> </p>
-<p> Mark <i>image-name</i> for deletion. To release the allocated disk space, you need to execute the docker registry garabage collector. E.g., </p>
-<dl>
-<dd>
-<pre>
-$ docker exec -it registry bin/registry garbage-collect /etc/docker/registry/config.yml
-</pre>
-</dd></dl>
-<p> <code>--creds</code> <i>username[:password]</i> for accessing the registry </p>
-<p> <code>--cert-dir</code> <i>path</i> Use certificates at <i>path</i> (*.crt, *.cert, *.key) to connect to the registry </p>
-<p> <code>--tls-verify</code> <i>bool-value</i> Require HTTPS and verify certificates when talking to docker registries (defaults to true) </p>
-<p> Additionally, the registry must allow deletions by setting REGISTRY_STORAGE_DELETE_ENABLED=true for the registry daemon. </p>
-<h2>skopeo inspect</h2>
-<p> <code>skopeo inspect</code> [<code>--raw</code>] <i>image-name</i> </p>
-<p> Return low-level information about <i>image-name</i> in a registry </p>
-<p> <code>--raw</code> output raw manifest, default is to format in JSON </p>
-<p> <i>image-name</i> name of image to retrieve information about </p>
-<p> <code>--creds</code> <i>username[:password]</i> for accessing the registry </p>
-<p> <code>--cert-dir</code> <i>path</i> Use certificates at <i>path</i> (*.crt, *.cert, *.key) to connect to the registry </p>
-<p> <code>--tls-verify</code> <i>bool-value</i> Require HTTPS and verify certificates when talking to docker registries (defaults to true) </p>
-<h2>skopeo manifest-digest</h2>
-<p> <code>skopeo manifest-digest</code> <i>manifest-file</i> </p>
-<p> Compute a manifest digest of <i>manifest-file</i> and write it to standard output. </p>
-<h2>skopeo standalone-sign</h2>
-<p> <code>skopeo standalone-sign</code> <i>manifest docker-reference key-fingerprint</i> <code>--output</code>|<code>-o</code> <i>signature</i> </p>
-<p> This is primarily a debugging tool, or useful for special cases, and usually should not be a part of your normal operational workflow; use skopeo copy --sign-by instead to publish and sign an image in one step. </p>
-<p> <i>manifest</i> Path to a file containing the image manifest </p>
-<p> <i>docker-reference</i> A docker reference to identify the image with </p>
-<p> <i>key-fingerprint</i> Key identity to use for signing </p>
-<p> <code>--output</code>|<code>-o</code> output file </p>
-<h2>skopeo standalone-verify</h2>
-<p> <code>skopeo standalone-verify</code> <i>manifest docker-reference key-fingerprint signature</i> </p>
-<p> Verify a signature using local files, digest will be printed on success. </p>
-<p> <i>manifest</i> Path to a file containing the image manifest </p>
-<p> <i>docker-reference</i> A docker reference expected to identify the image in the signature </p>
-<p> <i>key-fingerprint</i> Expected identity of the signing key </p>
-<p> <i>signature</i> Path to signature file </p>
-<p> <code>Note:</code> If you do use this, make sure that the image can not be changed at the source location between the times of its verification and use. </p>
-<h2>skopeo help</h2>
-<p> show help for skopeo </p>
-<h2>FILES</h2>
-<p> <code>/etc/containers/policy.json</code><br/>
-&nbsp;&nbsp;Default trust policy file, if&nbsp;<code>--policy</code>&nbsp;is not specified.<br/>
-&nbsp;&nbsp;The policy format is documented in&nbsp; &lt;<a rel="nofollow" href="https://github.com/containers/image/blob/master/docs/policy.json.md">https://github.com/containers/image/blob/master/docs/policy.json.md</a>&gt; . </p>
-<p> <code>/etc/containers/registries.d</code><br/>
-&nbsp;&nbsp;Default directory containing registry configuration, if&nbsp;<code>--registries.d</code>&nbsp;is not specified.<br/>
-&nbsp;&nbsp;The contents of this directory are documented in&nbsp; &lt;<a rel="nofollow" href="https://github.com/containers/image/blob/master/docs/registries.d.md">https://github.com/containers/image/blob/master/docs/registries.d.md</a>&gt; . </p>
-<h2>EXAMPLES</h2>
-<h2>skopeo copy</h2>
-<p> To copy the layers of the docker.io busybox image to a local directory: </p>
-<dl>
-<dd>
-<pre>
-$ mkdir -p /var/lib/images/busybox
-$ skopeo copy <a href="docker://busybox:latest">docker://busybox:latest</a> dir:/var/lib/images/busybox
-$ ls /var/lib/images/busybox/*
-  /tmp/busybox/2b8fd9751c4c0f5dd266fcae00707e67a2545ef34f9a29354585f93dac906749.tar
-  /tmp/busybox/manifest.json
-  /tmp/busybox/8ddc19f16526912237dd8af81971d5e4dd0587907234be2b83e249518d5b673f.tar
-</pre>
-</dd></dl>
-<p> To copy and sign an image: </p>
-<dl>
-<dd>
-<pre>
-$ skopeo copy --sign-by dev [at] example.com atomic:example/busybox:streaming atomic:example/busybox:gold
-</pre>
-</dd></dl>
-<h2>skopeo delete</h2>
-<p> Mark image example/pause for deletion from the registry.example.com registry: </p>
-<dl>
-<dd>
-<pre>
-$ skopeo delete --force <a href="docker://registry.example.com/example/pause:latest">docker://registry.example.com/example/pause:latest</a>
-</pre>
-</dd></dl>
-<p> See above for additional details on using the command <code>delete</code>. </p>
-<h2>skopeo inspect</h2>
-<p> To review information for the image fedora from the docker.io registry: </p>
-<dl>
-<dd>
-<pre><code>
-$ skopeo inspect docker: // docker.io/fedora
-{
-    "Name" : "docker.io/library/fedora",
-             "Digest" : "sha256:a97914edb6ba15deb5c5acf87bd6bd5b6b0408c96f48a5cbd450b5b04509bb7d",
-                        "RepoTags" : [
-                            "20",
-                            "21",
-                            "22",
-                            "23",
-                            "24",
-                            "heisenbug",
-                            "latest",
-                            "rawhide"
-                        ],
-                                     "Created" : "2016-06-20T19:33:43.220526898Z",
-                                                 "DockerVersion" : "1.10.3",
-                                                                   "Labels" : {},
-                                                                              "Architecture" : "amd64",
-                                                                                               "Os" : "linux",
-                                                                                                      "Layers" : ["sha256:7c91a140e7a1025c3bc3aace4c80c0d9933ac4ee24b8630a6b0b5d8b9ce6b9d4"]
-}
-</code></pre>
-</dd></dl>
-<h2>skopeo layers</h2>
-<p> Another method to retrieve the layers for the busybox image from the docker.io registry: </p>
-<dl>
-<dd>
-<pre>
-$ skopeo layers <a href="docker://busybox">docker://busybox</a>
-$ ls layers-500650331/
-  8ddc19f16526912237dd8af81971d5e4dd0587907234be2b83e249518d5b673f.tar
-  manifest.json
-  a3ed95caeb02ffe68cdd9fd84406680ae93d633cb16422d00e8a7c22955b46d4.tar
-</pre>
-</dd></dl>
-<h2>skopeo manifest-digest</h2>
-<dl>
-<dd>
-<pre>
-$ skopeo manifest-digest manifest.json
-sha256:a59906e33509d14c036c8678d687bd4eec81ed7c4b8ce907b888c607f6a1e0e6
-</pre>
-</dd></dl>
-<h2>skopeo standalone-sign</h2>
-<dl>
-<dd>
-<pre>
-$ skopeo standalone-sign busybox-manifest.json registry.example.com/example/busybox 1D8230F6CDB6A06716E414C1DB72F2188BB46CC8 --output busybox.signature
-$
-</pre>
-</dd></dl>
-<p> See skopeo copy above for the preferred method of signing images. </p>
-<h2>skopeo standalone-verify</h2>
-<dl>
-<dd>
-<pre>
-$ skopeo standalone-verify busybox-manifest.json registry.example.com/example/busybox 1D8230F6CDB6A06716E414C1DB72F2188BB46CC8  busybox.signature
-Signature verified, digest sha256:20bf21ed457b390829cdbeec8795a7bea1626991fda603e0d01b4e7f60427e55
-</pre>
-</dd></dl>
-<h2>AUTHORS</h2>
-<p> Antonio Murdaca &lt;runcom [at] redhat.com&gt;, Miloslav Trmac &lt;mitr [at] redhat.com&gt;, Jhon Honce &lt;jhonce [at] redhat.com&gt; </p>
+<p>Jhon Honce August 2016</p><h2>NAME</h2>
+<p>skopeo -- Command line utility used to interact with local and remote container images and container image registries</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>skopeo [global options] command [command options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>skopeo</b> is a command line utility providing various operations with container images and container image registries.</p>
+
+<p><b>skopeo</b> can copy container images between various containers image stores, converting them as necessary. For example you can use <b>skopeo</b> to copy container images from one container registry to another.</p>
+
+<p><b>skopeo</b> can convert a Docker schema 2 or schema 1 container image to an OCI image.</p>
+
+<p><b>skopeo</b> can inspect a repository on a container registry without needlessly pulling the image. Pulling an image from a repository, especially a remote repository, is an expensive network and storage operation. Skopeo fetches the repository's manifest and displays a <b>docker inspect</b>-like json output about the repository or a tag. <b>skopeo</b>, in contrast to <b>docker inspect</b>, helps you gather useful information about a repository or a tag without requiring you to run <b>docker pull</b> - e.g. - Which tags are available for the given repository? Which labels does the image have?</p>
+
+<p><b>skopeo</b> can sign and verify container images.</p>
+
+<p><b>skopeo</b> can delete container images from a remote container registry.</p>
+
+<p>Note: <b>skopeo</b> does not require any container runtimes to be running, to do most of its functionality. It also does not require root, unless you are copying images into a container runtime storage backend, like the docker daemon or github.com/containers/storage.</p>
+ <h2>IMAGE NAMES</h2>
+<p>Most commands refer to container images, using a <i>transport</i><b>:</b><i>details</i> format. The following formats are supported:</p>
+
+<p><b>containers-storage:</b><i>docker-reference</i> <br/> An image located in a local containers/storage image store. Both the location and image store are specified in /etc/containers/storage.conf. (Backend for Podman, CRI-O, Buildah and friends)</p>
+
+<p><b>dir:</b><i>path</i> <br/> An existing local directory <i>path</i> storing the manifest, layer tarballs and signatures as individual files. This is a non-standardized format, primarily useful for debugging or noninvasive container inspection.</p>
+
+<p><b>docker://</b><i>docker-reference</i> <br/> An image in a registry implementing the &quot;Docker Registry HTTP API V2&quot;. <br/> Credentials are typically managed using <b>(skopeo login)</b>; <br/> see <b><a href="/docs/linux/man/5-containers-auth-json/">containers-auth.json</a></b>(5) for more details about the credential search mechanism.</p>
+
+<p><b>docker-archive:</b><i>path</i>[<b>:</b><i>docker-reference</i>] <br/> An image is stored in the <b>docker save</b> formatted file. <i>docker-reference</i> is only used when creating such a file, and it must not contain a digest.</p>
+
+<p><b>docker-daemon:</b><i>docker-reference</i> <br/> An image <i>docker-reference</i> stored in the docker daemon internal storage. <i>docker-reference</i> must contain either a tag or a digest. Alternatively, when reading images, the format can be docker-daemon:algo:digest (an image ID).</p>
+
+<p><b>oci:</b><i>path</i><b>:</b><i>tag</i> <br/> An image <i>tag</i> in a directory compliant with &quot;Open Container Image Layout Specification&quot; at <i>path</i>.</p>
+
+<p><b>oci-archive:</b><i>path</i><b>:</b><i>tag</i> <br/> An image <i>tag</i> in a tar archive compliant with &quot;Open Container Image Layout Specification&quot; at <i>path</i>.</p>
+
+<p>See <a href="/docs/linux/man/5-containers-transports/">containers-transports</a>(5) ⟨https://github.com/containers/image/blob/main/docs/containers-transports.5.md⟩ for details.</p>
+ <h2>OPTIONS</h2>
+<p>These options should be placed before the subcommand name. Individual subcommands have their own options.</p>
+
+<p><b>--command-timeout</b> <i>duration</i></p>
+
+<p>Timeout for the command execution.</p>
+
+<p><b>--debug</b></p>
+
+<p>enable debug output</p>
+
+<p><b>--help</b>, <b>-h</b></p>
+
+<p>Show help</p>
+
+<p><b>--insecure-policy</b></p>
+
+<p>Adopt an insecure, permissive policy that allows anything. This obviates the need for a policy file.</p>
+
+<p><b>--override-arch</b> <i>arch</i></p>
+
+<p>Use <i>arch</i> instead of the architecture of the machine for choosing images.</p>
+
+<p><b>--override-os</b> <i>os</i></p>
+
+<p>Use <i>OS</i> instead of the running OS for choosing images.</p>
+
+<p><b>--override-variant</b> <i>variant</i></p>
+
+<p>Use <i>variant</i> instead of the running architecture variant for choosing images.</p>
+
+<p><b>--policy</b> <i>path-to-policy</i></p>
+
+<p>Path to a policy.json file to use for verifying signatures and deciding whether an image is trusted, overriding the default trust policy file.</p>
+
+<p><b>--registries.d</b> <i>dir</i></p>
+
+<p>Use registry configuration files in <i>dir</i> (e.g. for container signature storage), overriding the default path.</p>
+
+<p><b>--tmpdir</b> <i>dir</i></p>
+
+<p>Directory used to store temporary files. Defaults to /var/tmp.</p>
+
+<p><b>--user-agent-prefix</b> <i>prefix</i></p>
+
+<p>Prefix to add to the user agent string. The resulting user agent will be in the format &quot;<i>prefix</i> skopeo/<i>version</i>&quot;.</p>
+
+<p><b>--version</b>, <b>-v</b></p>
+
+<p>Print the version number</p>
+ <h2>COMMANDS</h2>
+<table border="1" style="border-style: solid;"> <tr> <td><b>Command</b></td> <td><b>Description</b></td> </tr> <tr> <td>skopeo-copy(1)</td> <td>Copy an image (manifest, filesystem layers, signatures) from one location to another.</td> </tr> <tr> <td>skopeo-delete(1)</td> <td>Mark the <i>image-name</i> for later deletion by the registry's garbage collector.</td> </tr> <tr> <td>skopeo-generate-sigstore-key(1)</td> <td>Generate a sigstore public/private key pair.</td> </tr> <tr> <td>skopeo-inspect(1)</td> <td>Return low-level information about <i>image-name</i> in a registry.</td> </tr> <tr> <td>skopeo-list-tags(1)</td> <td>List image names in a transport-specific collection of images.</td> </tr> <tr> <td>skopeo-login(1)</td> <td>Login to a container registry.</td> </tr> <tr> <td>skopeo-logout(1)</td> <td>Logout of a container registry.</td> </tr> <tr> <td>skopeo-manifest-digest(1)</td> <td>Compute a manifest digest for a manifest-file and write it to standard output.</td> </tr> <tr> <td>skopeo-standalone-sign(1)</td> <td>Debugging tool - Sign an image locally without uploading.</td> </tr> <tr> <td>skopeo-standalone-verify(1)</td> <td>Debugging tool - Verify an image signature from local files.</td> </tr> <tr> <td>skopeo-sync(1)</td> <td>Synchronize images between registry repositories and local directories.</td> </tr>
+</table>
+ <h2>EXIT STATUS</h2>
+<p><b>skopeo</b> exits with status 0 on success, non-zero on error.</p>
+
+<p>Details about the exit statuses:</p>
+
+<p><b>1</b> Generic error, details can be found in the error message.</p>
+
+<p><b>2</b> The input image cannot be found. Note that this is best effort and for remote registries the status often cannot be reliably reported.</p>
+ <h2>FILES</h2>
+<p><b>/etc/containers/policy.json</b> <br/> Default trust policy file, if <b>--policy</b> is not specified. <br/> The policy format is documented in <a href="/docs/linux/man/5-containers-policy-json/">containers-policy.json</a>(5) ⟨https://github.com/containers/image/blob/main/docs/containers-policy.json.5.md⟩ .</p>
+
+<p><b>/etc/containers/registries.d</b> <br/> Default directory containing registry configuration, if <b>--registries.d</b> is not specified. <br/> The contents of this directory are documented in <a href="/docs/linux/man/5-containers-registries-d/">containers-registries.d</a>(5) ⟨https://github.com/containers/image/blob/main/docs/containers-registries.d.5.md⟩.</p>
+ <h2>SEE ALSO</h2>
+<p>skopeo-login(1), <a href="/docs/linux/man/1-docker-login/">docker-login</a>(1), <a href="/docs/linux/man/5-containers-auth-json/">containers-auth.json</a>(5), containers-storage.conf(5), <a href="/docs/linux/man/5-containers-policy-json/">containers-policy.json</a>(5), <a href="/docs/linux/man/5-containers-transports/">containers-transports</a>(5)</p>
+ <h2>AUTHORS</h2>
+<p>Antonio Murdaca runcom@redhat.com ⟨mailto:runcom@redhat.com⟩, Miloslav Trmac mitr@redhat.com ⟨mailto:mitr@redhat.com⟩, Jhon Honce jhonce@redhat.com ⟨mailto:jhonce@redhat.com⟩</p>
