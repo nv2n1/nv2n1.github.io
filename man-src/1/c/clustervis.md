@@ -1,0 +1,27 @@
+---
+title: "clustervis(1)"
+name: "clustervis"
+section: "1"
+letter: "c"
+url: "/docs/linux/man/1-clustervis/"
+description: "clustervis – visualize cpu and network performance on a cluster"
+---
+
+<p><b>clustervis</b> - visualize cpu and network performance on a cluster</p> <h2>SYNOPSIS</h2>
+<pre><code>clustervis [-H nodesfile] [-h host[,host...]] [-a archive[,archive...]] [-m max] [pmview options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>clustervis</b> displays three dimensional bar charts of CPU utilization and network traffic for one or most hosts in a cluster. An alternative two dimensional cluster performance monitoring tool is <b>pmgcluster</b>(1). <b>clustervis</b> is designed to provide a scalable overview of the performance of large clusters. Other tools such as <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1) and <b>pmgsys</b>(1) provide drill-down details on a per-host basis. These tools may be launched by clicking on the purple base plane for a particular host and then selecting a tool from the <i>launch</i> menu in <b>clustervis</b>.</p>
+<p>The <b>-H</b>, <b>-h</b> and <b>-a</b> arguments are all mutually exclusive and have the following semantics; if none of <b>-H</b>, <b>-h</b> or <b>-a</b> is given, and either the file <i>/etc/nodes</i> or <i>/etc/ace/nodes</i> exists, or the <b>$PCP_CLUSTER_CONFIG</b> environment variable is set, then use the named file as the set of hosts for live monitoring. If the default nodes file does not exist, the environment variable is not set and none of the three flags were given, an error is reported. Otherwise, if <b>-H</b> is given, then the set of hosts is given in <i>nodesfile</i>.</p>
+<p>The <b>-h</b> flag specifies one or more (comma separated with no spaces) hosts for live monitoring and the <b>-a</b> flag specifies one or more archives for archive replay (comma separated).</p>
+<p>The height of the CPU stack is proportional to the CPU utilization in each of the modes <b>sys</b> (red, executing in the kernel) and <b>user</b> (blue, executing user code). The network traffic stack is shown for each network interface as the packet rate <b>in</b> (light blue), <b>out</b> (orange) and <b>errors</b> (red). The hight of the network stack is modulated by the <b>-m</b> argument, with a default of <i>750</i> packets/second representing saturated network traffic.</p>
+<p><b>clustervis</b> generates a <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) configuration file, and passes most command line options to <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1). Therefore, the command line options <b>-A</b>, <b>-a</b>, <b>-C</b>, <b>-h</b>, <b>-n</b>, <b>-O</b>, <b>-p</b>, <b>-S</b>, <b>-t</b>, <b>-T</b>, <b>-Z</b> and <b>-z</b>, and the user interface are described in the <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) man page.</p> <h2>FILES</h2>
+<dl> 
+<dt><b>$PCP_VAR_DIR/config/pmlogger/config.clustervis</b></dt> 
+<dd>A <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) configuration file for <b>clustervis</b> metrics.</dd> 
+<dt><b>/usr/pcp/lib/pmview-args</b></dt> 
+<dd>Shell procedures for parsing <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) command line options.</dd> 
+<dt><b>/etc/nodes</b></dt> 
+<dd>Default set of hosts in the cluster.</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>The <b>PCP_CLUSTER_CONFIG</b> environment variable may be used to specify the default nodes file instead of using the <b>-H</b> flag. Each line in the file is a host name (or a comment starting with <b>#</b>). Other environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b>pcp.conf</b>(4).</p> <h2>SEE ALSO</h2>
+<p><b>dkvis</b>(1), <b>mpvis</b>(1), <b>nfsvis</b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), <b>pcp.conf</b>(4) and <b>pcp.env</b>(4).</p>
+<p>The <b>CPU</b> view for <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1).</p>
