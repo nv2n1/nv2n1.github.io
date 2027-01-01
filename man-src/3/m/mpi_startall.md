@@ -1,0 +1,39 @@
+---
+title: "MPI_Startall(3)"
+name: "mpi_startall"
+section: "3"
+letter: "m"
+url: "/docs/linux/man/3-mpi_startall/"
+description: "MPI_Startall – Starts a collection of persistent requests"
+---
+
+<p>MPI_Startall – Starts a collection of persistent requests</p> <h2>SYNOPSIS</h2>
+<pre><code>
+int MPI_Startall(int count, MPI_Request array_of_requests[])</code></pre><h2>INPUT PARAMETERS</h2>
+<dl> 
+<dt><b>count</b></dt> 
+<dd>- list length (non-negative integer)  </dd>
+</dl> <h2>INPUT/OUTPUT PARAMETERS</h2>
+<dl> 
+<dt><b>array_of_requests</b></dt> 
+<dd>- array of requests (handle)  </dd>
+</dl> <h2>NOTES</h2>
+<p>Unlike <i>MPI_Waitall</i> , <i>MPI_Startall</i> does not provide a mechanism for returning multiple errors nor pinpointing the request(s) involved. Furthermore, the behavior of <i>MPI_Startall</i> after an error occurs is not defined by the MPI standard. If well-defined error reporting and behavior are required, multiple calls to <i>MPI_Start</i> should be used instead.</p>
+ <h2>THREAD AND INTERRUPT SAFETY</h2>
+<p>This routine is thread-safe. This means that this routine may be safely used by multiple threads without the need for any user-provided thread locks. However, the routine is not interrupt safe. Typically, this is due to the use of memory allocation routines such as <i>malloc</i> or other non-MPICH runtime routines that are themselves not interrupt-safe.</p>
+ <h2>NOTES FOR FORTRAN</h2>
+<p>All MPI routines in Fortran (except for <i>MPI_WTIME</i> and <i>MPI_WTICK</i> ) have an additional argument <i>ierr</i> at the end of the argument list. <i>ierr</i> is an integer and has the same meaning as the return value of the routine in C. In Fortran, MPI routines are subroutines, and are invoked with the <i>call</i> statement.</p>
+<p>All MPI objects (e.g., <i>MPI_Datatype</i> , <i>MPI_Comm</i> ) are of type <i>INTEGER</i> in Fortran.</p>
+ <h2>ERRORS</h2>
+<p>All MPI routines (except <i>MPI_Wtime</i> and <i>MPI_Wtick</i> ) return an error value; C routines as the value of the function and Fortran routines in the last argument. Before the value is returned, the current MPI error handler is called. By default, this error handler aborts the MPI job. The error handler may be changed with <i>MPI_Comm_set_errhandler</i> (for communicators), <i>MPI_File_set_errhandler</i> (for files), and <i>MPI_Win_set_errhandler</i> (for RMA windows). The MPI-1 routine <i>MPI_Errhandler_set</i> may be used but its use is deprecated. The predefined error handler <i>MPI_ERRORS_RETURN</i> may be used to cause error values to be returned. Note that MPI does <b>not</b> guarantee that an MPI program can continue past an error; however, MPI implementations will attempt to continue whenever possible.</p>
+
+<dl> 
+<dt><b>MPI_SUCCESS</b></dt> 
+<dd>- No error; MPI routine completed successfully.</dd> 
+<dt><b>MPI_ERR_COUNT</b></dt> 
+<dd>- Invalid count argument. Count arguments must be non-negative; a count of zero is often valid.</dd> 
+<dt><b>MPI_ERR_REQUEST</b></dt> 
+<dd>- Invalid <i>MPI_Request</i> . Either null or, in the case of a <i>MPI_Start</i> or <i>MPI_Startall</i> , not a persistent request.</dd> 
+<dt><b>MPI_ERR_OTHER</b></dt> 
+<dd>- Other error; use <i>MPI_Error_string</i> to get more information about this error code.  </dd>
+</dl>
