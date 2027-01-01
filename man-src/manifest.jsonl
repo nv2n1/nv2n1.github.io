@@ -88232,3 +88232,139 @@
 {"id": 383424, "section": "3", "name": "hpgst", "url": "/docs/linux/man/3-hpgst/", "title": "hpgst(3)", "description": "hpgst – {hp,sp}gst: reduction to standard form, packed"}
 {"id": 383425, "section": "3", "name": "hpgv", "url": "/docs/linux/man/3-hpgv/", "title": "hpgv(3)", "description": "hpgv – {hp,sp}gv: eig, QR iteration"}
 {"id": 383426, "section": "3", "name": "hpgv_driver", "url": "/docs/linux/man/3-hpgv_driver/", "title": "hpgv_driver(3)", "description": "hpgv_driver – --- packed ---"}
+{"id": 383427, "section": "3", "name": "hpgvd", "url": "/docs/linux/man/3-hpgvd/", "title": "hpgvd(3)", "description": "hpgvd – {hp,sp}gvd: eig, divide and conquer"}
+{"id": 383428, "section": "3", "name": "hpgvx", "url": "/docs/linux/man/3-hpgvx/", "title": "hpgvx(3)", "description": "hpgvx – {hp,sp}gvx: eig, bisection"}
+{"id": 383429, "section": "3", "name": "hpmv", "url": "/docs/linux/man/3-hpmv/", "title": "hpmv(3)", "description": "hpmv – {hp,sp}mv: Hermitian/symmetric matrix-vector multiply"}
+{"id": 383430, "section": "3", "name": "hpr", "url": "/docs/linux/man/3-hpr/", "title": "hpr(3)", "description": "hpr – {hp,sp}r: Hermitian/symmetric rank-1 update"}
+{"id": 383431, "section": "3", "name": "hpr2", "url": "/docs/linux/man/3-hpr2/", "title": "hpr2(3)", "description": "hpr2 – {hp,sp}r2: Hermitian/symmetric rank-2 update"}
+{"id": 383432, "section": "3", "name": "hprfs", "url": "/docs/linux/man/3-hprfs/", "title": "hprfs(3)", "description": "hprfs – {hp,sp}rfs: iterative refinement"}
+{"id": 383433, "section": "3", "name": "hpsv", "url": "/docs/linux/man/3-hpsv/", "title": "hpsv(3)", "description": "hpsv – {hp,sp}sv: factor and solve"}
+{"id": 383434, "section": "3", "name": "hpsv_comp", "url": "/docs/linux/man/3-hpsv_comp/", "title": "hpsv_comp(3)", "description": "hpsv_comp – --- packed, rook v1 ---"}
+{"id": 383435, "section": "3", "name": "hpsv_driver", "url": "/docs/linux/man/3-hpsv_driver/", "title": "hpsv_driver(3)", "description": "hpsv_driver – --- packed, rook pivoting ---"}
+{"id": 383436, "section": "3", "name": "hpsvx", "url": "/docs/linux/man/3-hpsvx/", "title": "hpsvx(3)", "description": "hpsvx – {hp,sp}svx: factor and solve, expert"}
+{"id": 383437, "section": "3", "name": "hptrd", "url": "/docs/linux/man/3-hptrd/", "title": "hptrd(3)", "description": "hptrd – {hp,sp}trd: reduction to tridiagonal"}
+{"id": 383438, "section": "3", "name": "hptrf", "url": "/docs/linux/man/3-hptrf/", "title": "hptrf(3)", "description": "hptrf – {hp,sp}trf: triangular factor"}
+{"id": 383439, "section": "3", "name": "hptri", "url": "/docs/linux/man/3-hptri/", "title": "hptri(3)", "description": "hptri – {hp,sp}tri: triangular inverse"}
+{"id": 383440, "section": "3", "name": "hptrs", "url": "/docs/linux/man/3-hptrs/", "title": "hptrs(3)", "description": "hptrs – {hp,sp}trs: triangular solve using factor"}
+{"id": 383441, "section": "3", "name": "hsein", "url": "/docs/linux/man/3-hsein/", "title": "hsein(3)", "description": "hsein – hsein: Hessenberg inverse iteration for eigvec"}
+{"id": 383442, "section": "3", "name": "hseqr", "url": "/docs/linux/man/3-hseqr/", "title": "hseqr(3)", "description": "hseqr – hseqr: Hessenberg eig, QR iteration"}
+{"id": 383443, "section": "3", "name": "html", "url": "/docs/linux/man/3-html/", "title": "html(3)", "description": "html – Procedures to generate HTML structures"}
+{"id": 383444, "section": "3", "name": "html_cssdefaults", "url": "/docs/linux/man/3-html_cssdefaults/", "title": "html_cssdefaults(3)", "description": "doctools::html::cssdefaults – Default CSS style for HTML export plugins"}
+{"id": 383445, "section": "3", "name": "htmlparse", "url": "/docs/linux/man/3-htmlparse/", "title": "htmlparse(3)", "description": "htmlparse – Procedures to parse HTML strings"}
+{"id": 383446, "section": "3", "name": "hton64", "url": "/docs/linux/man/3-hton64/", "title": "hton64(3)", "description": "grib2_int.h – Header file with internal function prototypes NCEPLIBS-g2c library."}
+{"id": 383447, "section": "3", "name": "httpd", "url": "/docs/linux/man/3-httpd/", "title": "httpd(3)", "description": "httpd – A TclOO and coroutine based web server"}
+{"id": 383448, "section": "3", "name": "huddle", "url": "/docs/linux/man/3-huddle/", "title": "huddle(3)", "description": "huddle – Create and manipulate huddle object"}
+{"id": 383449, "section": "3", "name": "iamax", "url": "/docs/linux/man/3-iamax/", "title": "iamax(3)", "description": "iamax – iamax: argmax_i | real( x_i ) | + | imag( x_i ) |"}
+{"id": 383450, "section": "3", "name": "iban", "url": "/docs/linux/man/3-iban/", "title": "iban(3)", "description": "valtype::iban – Validation for IBAN"}
+{"id": 383451, "section": "3", "name": "ibase64buf", "url": "/docs/linux/man/3-ibase64buf/", "title": "ibase64buf(3)", "description": "FBB::IBase64Buf – Input Filtering stream buffer doing base64 conversion"}
+{"id": 383452, "section": "3", "name": "ibase64stream", "url": "/docs/linux/man/3-ibase64stream/", "title": "ibase64stream(3)", "description": "FBB::IBase64Stream – Std::istream performing base64 encoding and decoding"}
+{"id": 383453, "section": "3", "name": "ibask", "url": "/docs/linux/man/3-ibask/", "title": "ibask(3)", "description": "ibask – query configuration (board or device)"}
+{"id": 383454, "section": "3", "name": "ibbna", "url": "/docs/linux/man/3-ibbna/", "title": "ibbna(3)", "description": "ibbna – change access board (device)"}
+{"id": 383455, "section": "3", "name": "ibcac", "url": "/docs/linux/man/3-ibcac/", "title": "ibcac(3)", "description": "ibcac – assert ATN (board)"}
+{"id": 383456, "section": "3", "name": "ibclr", "url": "/docs/linux/man/3-ibclr/", "title": "ibclr(3)", "description": "ibclr – clear device (device)"}
+{"id": 383457, "section": "3", "name": "ibcmd", "url": "/docs/linux/man/3-ibcmd/", "title": "ibcmd(3)", "description": "ibcmd – write command bytes (board)"}
+{"id": 383458, "section": "3", "name": "ibcmda", "url": "/docs/linux/man/3-ibcmda/", "title": "ibcmda(3)", "description": "ibcmda – write command bytes asynchronously (board)"}
+{"id": 383459, "section": "3", "name": "ibcnt", "url": "/docs/linux/man/3-ibcnt/", "title": "ibcnt(3)", "description": "ibcnt – hold number of bytes transferred, or errno"}
+{"id": 383460, "section": "3", "name": "ibconfig", "url": "/docs/linux/man/3-ibconfig/", "title": "ibconfig(3)", "description": "ibconfig – change configuration (board or device)"}
+{"id": 383461, "section": "3", "name": "ibdev", "url": "/docs/linux/man/3-ibdev/", "title": "ibdev(3)", "description": "ibdev – open a device (device)"}
+{"id": 383462, "section": "3", "name": "ibeos", "url": "/docs/linux/man/3-ibeos/", "title": "ibeos(3)", "description": "ibeos – set end-of-string mode (board or device)"}
+{"id": 383463, "section": "3", "name": "ibeot", "url": "/docs/linux/man/3-ibeot/", "title": "ibeot(3)", "description": "ibeot – assert EOI with last data byte (board or device)"}
+{"id": 383464, "section": "3", "name": "iberr", "url": "/docs/linux/man/3-iberr/", "title": "iberr(3)", "description": "iberr – holds error code"}
+{"id": 383465, "section": "3", "name": "ibevent", "url": "/docs/linux/man/3-ibevent/", "title": "ibevent(3)", "description": "ibevent – get events from event queue (board)"}
+{"id": 383466, "section": "3", "name": "ibfind", "url": "/docs/linux/man/3-ibfind/", "title": "ibfind(3)", "description": "ibfind – open a board or device (board or device)"}
+{"id": 383467, "section": "3", "name": "ibgts", "url": "/docs/linux/man/3-ibgts/", "title": "ibgts(3)", "description": "ibgts – release ATN (board)"}
+{"id": 383468, "section": "3", "name": "ibist", "url": "/docs/linux/man/3-ibist/", "title": "ibist(3)", "description": "ibist – set individual status bit (board)"}
+{"id": 383469, "section": "3", "name": "iblines", "url": "/docs/linux/man/3-iblines/", "title": "iblines(3)", "description": "iblines – monitor bus lines (board)"}
+{"id": 383470, "section": "3", "name": "ibln", "url": "/docs/linux/man/3-ibln/", "title": "ibln(3)", "description": "ibln – check if listener is present (board or device)"}
+{"id": 383471, "section": "3", "name": "ibloc", "url": "/docs/linux/man/3-ibloc/", "title": "ibloc(3)", "description": "ibloc – go to local mode (board or device)"}
+{"id": 383472, "section": "3", "name": "ibmap", "url": "/docs/linux/man/3-ibmap/", "title": "ibmap(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383473, "section": "3", "name": "ibnd_debug", "url": "/docs/linux/man/3-ibnd_debug/", "title": "ibnd_debug(3)", "description": "ibnd_discover_fabric, ibnd_destroy_fabric, ibnd_debug ibnd_show_progress – initialize ibnetdiscover library."}
+{"id": 383474, "section": "3", "name": "ibnd_destroy_fabric", "url": "/docs/linux/man/3-ibnd_destroy_fabric/", "title": "ibnd_destroy_fabric(3)", "description": "ibnd_discover_fabric, ibnd_destroy_fabric, ibnd_debug ibnd_show_progress – initialize ibnetdiscover library."}
+{"id": 383475, "section": "3", "name": "ibnd_find_node_dr", "url": "/docs/linux/man/3-ibnd_find_node_dr/", "title": "ibnd_find_node_dr(3)", "description": "ibnd_find_node_guid, ibnd_find_node_dr – given a fabric object find the node object within it which matches the guid or directed route specified."}
+{"id": 383476, "section": "3", "name": "ibnd_iter_nodes_type", "url": "/docs/linux/man/3-ibnd_iter_nodes_type/", "title": "ibnd_iter_nodes_type(3)", "description": "ibnd_iter_nodes, ibnd_iter_nodes_type – given a fabric object and a function itterate over the nodes in the fabric."}
+{"id": 383477, "section": "3", "name": "ibnd_set_max_smps_on_wire", "url": "/docs/linux/man/3-ibnd_set_max_smps_on_wire/", "title": "ibnd_set_max_smps_on_wire(3)", "description": "ibnd_discover_fabric, ibnd_destroy_fabric, ibnd_debug ibnd_show_progress – initialize ibnetdiscover library."}
+{"id": 383478, "section": "3", "name": "ibnd_show_progress", "url": "/docs/linux/man/3-ibnd_show_progress/", "title": "ibnd_show_progress(3)", "description": "ibnd_discover_fabric, ibnd_destroy_fabric, ibnd_debug ibnd_show_progress – initialize ibnetdiscover library."}
+{"id": 383479, "section": "3", "name": "ibonl", "url": "/docs/linux/man/3-ibonl/", "title": "ibonl(3)", "description": "ibonl – close or reinitialize descriptor (board or device)"}
+{"id": 383480, "section": "3", "name": "ibpad", "url": "/docs/linux/man/3-ibpad/", "title": "ibpad(3)", "description": "ibpad – set primary GPIB address (board or device)"}
+{"id": 383481, "section": "3", "name": "ibpct", "url": "/docs/linux/man/3-ibpct/", "title": "ibpct(3)", "description": "ibpct – pass control (board)"}
+{"id": 383482, "section": "3", "name": "ibppc", "url": "/docs/linux/man/3-ibppc/", "title": "ibppc(3)", "description": "ibppc – parallel poll configure (board or device)"}
+{"id": 383483, "section": "3", "name": "ibrd", "url": "/docs/linux/man/3-ibrd/", "title": "ibrd(3)", "description": "ibrd – read data bytes (board or device)"}
+{"id": 383484, "section": "3", "name": "ibrda", "url": "/docs/linux/man/3-ibrda/", "title": "ibrda(3)", "description": "ibrda – read data bytes asynchronously (board or device)"}
+{"id": 383485, "section": "3", "name": "ibrdf", "url": "/docs/linux/man/3-ibrdf/", "title": "ibrdf(3)", "description": "ibrdf – read data bytes to file (board or device)"}
+{"id": 383486, "section": "3", "name": "ibrpp", "url": "/docs/linux/man/3-ibrpp/", "title": "ibrpp(3)", "description": "ibrpp – perform a parallel poll (board or device)"}
+{"id": 383487, "section": "3", "name": "ibrsc", "url": "/docs/linux/man/3-ibrsc/", "title": "ibrsc(3)", "description": "ibrsc – request system control (board)"}
+{"id": 383488, "section": "3", "name": "ibrsp", "url": "/docs/linux/man/3-ibrsp/", "title": "ibrsp(3)", "description": "ibrsp – read status byte / serial poll (device)"}
+{"id": 383489, "section": "3", "name": "ibrsv", "url": "/docs/linux/man/3-ibrsv/", "title": "ibrsv(3)", "description": "ibrsv – request service (board)"}
+{"id": 383490, "section": "3", "name": "ibrsv2", "url": "/docs/linux/man/3-ibrsv2/", "title": "ibrsv2(3)", "description": "ibrsv2 – request service (board)"}
+{"id": 383491, "section": "3", "name": "ibsad", "url": "/docs/linux/man/3-ibsad/", "title": "ibsad(3)", "description": "ibsad – set secondary GPIB address (board or device)"}
+{"id": 383492, "section": "3", "name": "ibsic", "url": "/docs/linux/man/3-ibsic/", "title": "ibsic(3)", "description": "ibsic – perform interface clear (board)"}
+{"id": 383493, "section": "3", "name": "ibspb", "url": "/docs/linux/man/3-ibspb/", "title": "ibspb(3)", "description": "ibspb – obtain length of serial poll bytes queue (device)"}
+{"id": 383494, "section": "3", "name": "ibsre", "url": "/docs/linux/man/3-ibsre/", "title": "ibsre(3)", "description": "ibsre – set remote enable (board)"}
+{"id": 383495, "section": "3", "name": "ibsta", "url": "/docs/linux/man/3-ibsta/", "title": "ibsta(3)", "description": "ibsta – holds status"}
+{"id": 383496, "section": "3", "name": "ibstop", "url": "/docs/linux/man/3-ibstop/", "title": "ibstop(3)", "description": "ibstop – abort asynchronous i/o operation (board or device)"}
+{"id": 383497, "section": "3", "name": "ibtmo", "url": "/docs/linux/man/3-ibtmo/", "title": "ibtmo(3)", "description": "ibtmo – adjust io timeout (board or device)"}
+{"id": 383498, "section": "3", "name": "ibtrg", "url": "/docs/linux/man/3-ibtrg/", "title": "ibtrg(3)", "description": "ibtrg – trigger device (device)"}
+{"id": 383499, "section": "3", "name": "ibvers", "url": "/docs/linux/man/3-ibvers/", "title": "ibvers(3)", "description": "ibvers – Obtain the current linux gpib version."}
+{"id": 383500, "section": "3", "name": "ibwait", "url": "/docs/linux/man/3-ibwait/", "title": "ibwait(3)", "description": "ibwait – wait for event (board or device)"}
+{"id": 383501, "section": "3", "name": "ibwrt", "url": "/docs/linux/man/3-ibwrt/", "title": "ibwrt(3)", "description": "ibwrt – write data bytes (board or device)"}
+{"id": 383502, "section": "3", "name": "ibwrta", "url": "/docs/linux/man/3-ibwrta/", "title": "ibwrta(3)", "description": "ibwrta – write data bytes asynchronously (board or device)"}
+{"id": 383503, "section": "3", "name": "ibwrtf", "url": "/docs/linux/man/3-ibwrtf/", "title": "ibwrtf(3)", "description": "ibwrtf – write data bytes from file (board or device)"}
+{"id": 383504, "section": "3", "name": "ident", "url": "/docs/linux/man/3-ident/", "title": "ident(3)", "description": "ident – Ident protocol client"}
+{"id": 383505, "section": "3", "name": "identity_matrix", "url": "/docs/linux/man/3-identity_matrix/", "title": "identity_matrix(3)", "description": "identity_matrix, identity_matrix_f – Global containing the identity matrix. Allegro game programming library."}
+{"id": 383506, "section": "3", "name": "identity_matrix_f", "url": "/docs/linux/man/3-identity_matrix_f/", "title": "identity_matrix_f(3)", "description": "identity_matrix, identity_matrix_f – Global containing the identity matrix. Allegro game programming library."}
+{"id": 383507, "section": "3", "name": "identity_quat", "url": "/docs/linux/man/3-identity_quat/", "title": "identity_quat(3)", "description": "identity_quat – Global variable containing the identity quaternion. Allegro game programming library."}
+{"id": 383508, "section": "3", "name": "idrtlen", "url": "/docs/linux/man/3-idrtlen/", "title": "idrtlen(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383509, "section": "3", "name": "idrtmpl", "url": "/docs/linux/man/3-idrtmpl/", "title": "idrtmpl(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383510, "section": "3", "name": "idrtnum", "url": "/docs/linux/man/3-idrtnum/", "title": "idrtnum(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383511, "section": "3", "name": "idsect", "url": "/docs/linux/man/3-idsect/", "title": "idsect(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383512, "section": "3", "name": "idsectlen", "url": "/docs/linux/man/3-idsectlen/", "title": "idsectlen(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383513, "section": "3", "name": "idx_container", "url": "/docs/linux/man/3-idx_container/", "title": "idx_container(3)", "description": "doctools::idx – Holding keyword indices"}
+{"id": 383514, "section": "3", "name": "idx_export", "url": "/docs/linux/man/3-idx_export/", "title": "idx_export(3)", "description": "doctools::idx::export – Exporting keyword indices"}
+{"id": 383515, "section": "3", "name": "idx_export_html", "url": "/docs/linux/man/3-idx_export_html/", "title": "idx_export_html(3)", "description": "doctools::idx::export::html – HTML export plugin"}
+{"id": 383516, "section": "3", "name": "idx_export_json", "url": "/docs/linux/man/3-idx_export_json/", "title": "idx_export_json(3)", "description": "doctools::idx::export::json – JSON export plugin"}
+{"id": 383517, "section": "3", "name": "idx_export_nroff", "url": "/docs/linux/man/3-idx_export_nroff/", "title": "idx_export_nroff(3)", "description": "doctools::idx::export::nroff – nroff export plugin"}
+{"id": 383518, "section": "3", "name": "idx_export_text", "url": "/docs/linux/man/3-idx_export_text/", "title": "idx_export_text(3)", "description": "doctools::idx::export::text – plain text export plugin"}
+{"id": 383519, "section": "3", "name": "idx_export_wiki", "url": "/docs/linux/man/3-idx_export_wiki/", "title": "idx_export_wiki(3)", "description": "doctools::idx::export::wiki – wiki export plugin"}
+{"id": 383520, "section": "3", "name": "idx_import", "url": "/docs/linux/man/3-idx_import/", "title": "idx_import(3)", "description": "doctools::idx::import – Importing keyword indices"}
+{"id": 383521, "section": "3", "name": "idx_import_json", "url": "/docs/linux/man/3-idx_import_json/", "title": "idx_import_json(3)", "description": "doctools::idx::import::json – JSON import plugin"}
+{"id": 383522, "section": "3", "name": "idx_introduction", "url": "/docs/linux/man/3-idx_introduction/", "title": "idx_introduction(3)", "description": "doctools2idx_introduction – DocTools – Keyword indices"}
+{"id": 383523, "section": "3", "name": "idx_msgcat_c", "url": "/docs/linux/man/3-idx_msgcat_c/", "title": "idx_msgcat_c(3)", "description": "doctools::msgcat::idx::c – Message catalog for the docidx parser (C)"}
+{"id": 383524, "section": "3", "name": "idx_msgcat_de", "url": "/docs/linux/man/3-idx_msgcat_de/", "title": "idx_msgcat_de(3)", "description": "doctools::msgcat::idx::de – Message catalog for the docidx parser (DE)"}
+{"id": 383525, "section": "3", "name": "idx_msgcat_en", "url": "/docs/linux/man/3-idx_msgcat_en/", "title": "idx_msgcat_en(3)", "description": "doctools::msgcat::idx::en – Message catalog for the docidx parser (EN)"}
+{"id": 383526, "section": "3", "name": "idx_msgcat_fr", "url": "/docs/linux/man/3-idx_msgcat_fr/", "title": "idx_msgcat_fr(3)", "description": "doctools::msgcat::idx::fr – Message catalog for the docidx parser (FR)"}
+{"id": 383527, "section": "3", "name": "idx_parse", "url": "/docs/linux/man/3-idx_parse/", "title": "idx_parse(3)", "description": "doctools::idx::parse – Parsing text in docidx format"}
+{"id": 383528, "section": "3", "name": "idx_structure", "url": "/docs/linux/man/3-idx_structure/", "title": "idx_structure(3)", "description": "doctools::idx::structure – Docidx serialization utilities"}
+{"id": 383529, "section": "3", "name": "ifdbuf", "url": "/docs/linux/man/3-ifdbuf/", "title": "ifdbuf(3)", "description": "FBB::IFdBuf – Input stream buffer initialized by a file descriptor"}
+{"id": 383530, "section": "3", "name": "ifdstream", "url": "/docs/linux/man/3-ifdstream/", "title": "ifdstream(3)", "description": "FBB::Ifdstream – Input Stream initialized by a File Descriptor"}
+{"id": 383531, "section": "3", "name": "ifilterbuf", "url": "/docs/linux/man/3-ifilterbuf/", "title": "ifilterbuf(3)", "description": "FBB::IFilterBuf – Filtering stream buffer initialized by a std::istream object"}
+{"id": 383532, "section": "3", "name": "ifldnum", "url": "/docs/linux/man/3-ifldnum/", "title": "ifldnum(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383533, "section": "3", "name": "igdtlen", "url": "/docs/linux/man/3-igdtlen/", "title": "igdtlen(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383534, "section": "3", "name": "igdtmpl", "url": "/docs/linux/man/3-igdtmpl/", "title": "igdtmpl(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383535, "section": "3", "name": "igdtnum", "url": "/docs/linux/man/3-igdtnum/", "title": "igdtnum(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 383536, "section": "3", "name": "ilaenv2stage", "url": "/docs/linux/man/3-ilaenv2stage/", "title": "ilaenv2stage(3)", "description": "ilaenv2stage – ilaenv2stage: tuning parameters for 2-stage eig"}
+{"id": 383537, "section": "3", "name": "ilalc", "url": "/docs/linux/man/3-ilalc/", "title": "ilalc(3)", "description": "ilalc – ilalc: find non-zero col"}
+{"id": 383538, "section": "3", "name": "ilalr", "url": "/docs/linux/man/3-ilalr/", "title": "ilalr(3)", "description": "ilalr – ilalr: find non-zero row"}
+{"id": 383539, "section": "3", "name": "im_w_of_z", "url": "/docs/linux/man/3-im_w_of_z/", "title": "im_w_of_z(3)", "description": "w_of_z, im_w_of_x – Faddeeva's rescaled complex error function"}
+{"id": 383540, "section": "3", "name": "imagedescriptor", "url": "/docs/linux/man/3-imagedescriptor/", "title": "imageDescriptor(3)", "description": "imageDescriptor – The image descriptor structure describes the type and dimensions of the image or image array and is defined as:"}
+{"id": 383541, "section": "3", "name": "imagefunctions", "url": "/docs/linux/man/3-imagefunctions/", "title": "imageFunctions(3)", "description": "Image_Read_and_Write_Functions – Built-in functions to read, write, and query image memory objects. Click an item in the table below for details about that function."}
+{"id": 383542, "section": "3", "name": "imap4", "url": "/docs/linux/man/3-imap4/", "title": "imap4(3)", "description": "imap4 – imap client-side tcl implementation of imap protocol"}
+{"id": 383543, "section": "3", "name": "imax1", "url": "/docs/linux/man/3-imax1/", "title": "imax1(3)", "description": "imax1 – imax1: argmax_i | x_i | (in LAPACK)"}
+{"id": 383544, "section": "3", "name": "imei", "url": "/docs/linux/man/3-imei/", "title": "imei(3)", "description": "valtype::imei – Validation for IMEI"}
+{"id": 383545, "section": "3", "name": "imencdec", "url": "/docs/linux/man/3-imencdec/", "title": "imencdec(3)", "description": "imencdec – encoding/decoding ASImage data from/to usable data structures libAfterImage/imencdec.h"}
+{"id": 383546, "section": "3", "name": "imenu", "url": "/docs/linux/man/3-imenu/", "title": "imenu(3)", "description": "term::interact::menu – Terminal widget, menu"}
+{"id": 383547, "section": "3", "name": "immapstream", "url": "/docs/linux/man/3-immapstream/", "title": "immapstream(3)", "description": "FBB::ImmapStream – Input Stream using mmap(2) through FBB::MmapBuf"}
+{"id": 383548, "section": "3", "name": "import", "url": "/docs/linux/man/3-import/", "title": "import(3)", "description": "import – functionality for reading images from files libAfterImage/import.h"}
+{"id": 383549, "section": "3", "name": "import_docidx", "url": "/docs/linux/man/3-import_docidx/", "title": "import_docidx(3)", "description": "doctools::idx::import::docidx – docidx import plugin"}
+{"id": 383550, "section": "3", "name": "import_doctoc", "url": "/docs/linux/man/3-import_doctoc/", "title": "import_doctoc(3)", "description": "doctools::toc::import::doctoc – doctoc import plugin"}
+{"id": 383551, "section": "3", "name": "inb", "url": "/docs/linux/man/3-inb/", "title": "inb(3)", "description": "deprecated_items – <compat/deprecated.h>: Deprecated items"}
+{"id": 383552, "section": "3", "name": "inc-module-install", "url": "/docs/linux/man/3-inc-module-install/", "title": "inc::Module::Install(3)", "description": "inc::Module::Install – Module::Install configuration system"}
+{"id": 383553, "section": "3", "name": "indent", "url": "/docs/linux/man/3-indent/", "title": "indent(3)", "description": "FBB::Indent – Configurable text indentation"}
+{"id": 383554, "section": "3", "name": "indirect", "url": "/docs/linux/man/3-indirect/", "title": "indirect(3)", "description": "indirect – Lexically warn about using the indirect method call syntax."}
+{"id": 383555, "section": "3", "name": "inetaddress", "url": "/docs/linux/man/3-inetaddress/", "title": "inetaddress(3)", "description": "FBB::InetAddress – Converting between host byte order and network byte order"}
+{"id": 383556, "section": "3", "name": "ini", "url": "/docs/linux/man/3-ini/", "title": "ini(3)", "description": "inifile – Parsing of Windows INI files"}
+{"id": 383557, "section": "3", "name": "initcdkcolor", "url": "/docs/linux/man/3-initcdkcolor/", "title": "initCDKColor(3)", "description": "cdk_screen – Cdk screen and widget manipulation functions"}
+{"id": 383558, "section": "3", "name": "initcdkscreen", "url": "/docs/linux/man/3-initcdkscreen/", "title": "initCDKScreen(3)", "description": "cdk_screen – Cdk screen and widget manipulation functions"}
+{"id": 383559, "section": "3", "name": "initialise_joystick", "url": "/docs/linux/man/3-initialise_joystick/", "title": "initialise_joystick(3)", "description": "initialise_joystick – Deprecated version of install_joystick(). Allegro game programming library."}
+{"id": 383560, "section": "3", "name": "injectcdkalphalist", "url": "/docs/linux/man/3-injectcdkalphalist/", "title": "injectCDKAlphalist(3)", "description": "cdk_alphalist – Cdk sorted list widget."}
+{"id": 383561, "section": "3", "name": "injectcdkbutton", "url": "/docs/linux/man/3-injectcdkbutton/", "title": "injectCDKButton(3)", "description": "cdk_button – create and manage a Cdk button widget"}
+{"id": 383562, "section": "3", "name": "injectcdkbuttonbox", "url": "/docs/linux/man/3-injectcdkbuttonbox/", "title": "injectCDKButtonbox(3)", "description": "cdk_buttonbox – Cdk buttonbox widget"}

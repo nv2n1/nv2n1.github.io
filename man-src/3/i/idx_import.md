@@ -1,0 +1,221 @@
+---
+title: "idx_import(3)"
+name: "idx_import"
+section: "3"
+letter: "i"
+url: "/docs/linux/man/3-idx_import/"
+description: "doctools::idx::import – Importing keyword indices"
+---
+
+<p>doctools::idx::import – Importing keyword indices</p> <h2>SYNOPSIS</h2>
+<p>package require doctools::idx::import ?0.2.2?</p><p>package require Tcl 8.5 9</p><p>package require struct::map</p><p>package require doctools::idx::structure</p><p>package require snit</p><p>package require pluginmgr</p><p>::doctools::idx::import objectName</p><p>objectName method ?arg arg ...?</p><p>objectName destroy</p><p>objectName import text text ?format?</p><p>objectName import file path ?format?</p><p>objectName import object text object text ?format?</p><p>objectName import object file object path ?format?</p><p>objectName config names</p><p>objectName config get</p><p>objectName config set name ?value?</p><p>objectName config unset pattern...</p><p>objectName includes</p><p>objectName include add path</p><p>objectName include remove path</p><p>objectName include clear</p><p>IncludeFile currentfile path</p><p>import text configuration</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>This package provides a class to manage the plugins for the import of keyword indices from other formats, i.e. their conversion from, for example <i>docidx</i>, <i>json</i>, etc.</p>
+<p>This is one of the three public pillars the management of keyword indices resides on. The other two pillars are</p>
+<dl> 
+<dt>[1]</dt> 
+<dd><i>Exporting keyword indices</i>, and</dd> 
+<dt>[2]</dt> 
+<dd><i>Holding keyword indices</i></dd>
+</dl>
+<p>For information about the <b>Concepts</b> of keyword indices, and their parts, see the same-named section. For information about the data structure which is the major output of the manager objects provided by this package see the section <b>Keyword index serialization format</b>.</p>
+<p>The plugin system of our class is based on the package <b>pluginmgr</b>, and configured to look for plugins using</p>
+<dl> 
+<dt>[1]</dt> 
+<dd>the environment variable <b>DOCTOOLS_IDX_IMPORT_PLUGINS</b>,</dd> 
+<dt>[2]</dt> 
+<dd>the environment variable <b>DOCTOOLS_IDX_PLUGINS</b>,</dd> 
+<dt>[3]</dt> 
+<dd>the environment variable <b>DOCTOOLS_PLUGINS</b>,</dd> 
+<dt>[4]</dt> 
+<dd>the path &quot;<i>~/.doctools/idx/import/plugin</i>&quot;</dd> 
+<dt>[5]</dt> 
+<dd>the path &quot;<i>~/.doctools/idx/plugin</i>&quot;</dd> 
+<dt>[6]</dt> 
+<dd>the path &quot;<i>~/.doctools/plugin</i>&quot;</dd> 
+<dt>[7]</dt> 
+<dd>the path &quot;<i>~/.doctools/idx/import/plugins</i>&quot;</dd> 
+<dt>[8]</dt> 
+<dd>the path &quot;<i>~/.doctools/idx/plugins</i>&quot;</dd> 
+<dt>[9]</dt> 
+<dd>the path &quot;<i>~/.doctools/plugins</i>&quot;</dd> 
+<dt>[10]</dt> 
+<dd>the registry entry &quot;HKEY_CURRENT_USER\SOFTWARE\DOCTOOLS\IDX\IMPORT\PLUGINS&quot;</dd> 
+<dt>[11]</dt> 
+<dd>the registry entry &quot;HKEY_CURRENT_USER\SOFTWARE\DOCTOOLS\IDX\PLUGINS&quot;</dd> 
+<dt>[12]</dt> 
+<dd>the registry entry &quot;HKEY_CURRENT_USER\SOFTWARE\DOCTOOLS\PLUGINS&quot;</dd>
+</dl>
+<p>The last three are used only when the package is run on a machine using Windows(tm) operating system.</p>
+<p>The whole system is delivered with two predefined import plugins, namely</p>
+<dl> 
+<dt>docidx</dt> 
+<dd>See <i>docidx import plugin</i> for details.</dd> 
+<dt>json</dt> 
+<dd>See <i>json import plugin</i> for details.</dd>
+</dl>
+<p>Readers wishing to write their own import plugin for some format, i.e. <i>plugin writer</i>s reading and understanding the section containing the <b>Import plugin API v2 reference</b> is an absolute necessity, as it specifies the interaction between this package and its plugins in detail.</p> <h2>CONCEPTS</h2>
+<dl> 
+<dt>[1]</dt> 
+<dd>A <i>keyword index</i> consists of a (possibly empty) set of <i>keywords</i>.</dd> 
+<dt>[2]</dt> 
+<dd>Each keyword in the set is identified by its name.</dd> 
+<dt>[3]</dt> 
+<dd>Each keyword has a (possibly empty) set of <i>references</i>.</dd> 
+<dt>[4]</dt> 
+<dd>A reference can be associated with more than one keyword.</dd> 
+<dt>[5]</dt> 
+<dd>A reference not associated with at least one keyword is not possible however.</dd> 
+<dt>[6]</dt> 
+<dd>Each reference is identified by its target, specified as either an url or symbolic filename, depending on the type of reference (<b>url</b>, or <b>manpage</b>).</dd> 
+<dt>[7]</dt> 
+<dd>The type of a reference (url, or manpage) depends only on the reference itself, and not the keywords it is associated with.</dd> 
+<dt>[8]</dt> 
+<dd>In addition to a type each reference has a descriptive label as well. This label depends only on the reference itself, and not the keywords it is associated with.</dd>
+</dl>
+<p>A few notes</p>
+<dl> 
+<dt>[1]</dt> 
+<dd>Manpage references are intended to be used for references to the documents the index is made for. Their target is a symbolic file name identifying the document, and export plugins may replace symbolic with actual file names, if specified.</dd> 
+<dt>[2]</dt> 
+<dd>Url references are intended on the othre hand are inteded to be used for links to anything else, like websites. Their target is an url.</dd> 
+<dt>[3]</dt> 
+<dd>While url and manpage references share a namespace for their identifiers, this should be no problem, given that manpage identifiers are symbolic filenames and as such they should never look like urls, the identifiers for url references.</dd>
+</dl> <h2>API</h2> <h3>PACKAGE COMMANDS</h3>
+<dl> 
+<dt><b>::doctools::idx::import</b> <i>objectName</i></dt> 
+<dd>This command creates a new import manager object with an associated Tcl command whose name is <i>objectName</i>. This <i>object</i> command is explained in full detail in the sections <b>Object command</b> and <b>Object methods</b>. The object command will be created under the current namespace if the <i>objectName</i> is not fully qualified, and in the specified namespace otherwise.</dd>
+</dl> <h3>OBJECT COMMAND</h3>
+<p>All objects created by the <b>::doctools::idx::import</b> command have the following general form:</p>
+<dl> 
+<dt><b>objectName</b> <b>method</b> ?<i>arg arg ...</i>?</dt> 
+<dd>The method <b>method</b> and its <i>arg</i>'uments determine the exact behavior of the command. See section <b>Object methods</b> for the detailed specifications.</dd>
+</dl> <h3>OBJECT METHODS</h3>
+<dl> 
+<dt><i>objectName</i> <b>destroy</b></dt> 
+<dd>This method destroys the object it is invoked for.</dd> 
+<dt><i>objectName</i> <b>import text</b> <i>text</i> ?<i>format</i>?</dt> 
+<dd>This method takes the <i>text</i> and converts it from the specified <i>format</i> to the canonical serialization of a keyword index using the import plugin for the format. An error is thrown if no plugin could be found for the format. The serialization generated by the conversion process is returned as the result of this method. <p>If no format is specified the method defaults to <b>docidx</b>.</p> <p>The specification of what a <i>canonical</i> serialization is can be found in the section <b>Keyword index serialization format</b>.</p> <p>The plugin has to conform to the interface specified in section <b>Import plugin API v2 reference</b>.</p> </dd> 
+<dt><i>objectName</i> <b>import file</b> <i>path</i> ?<i>format</i>?</dt> 
+<dd>This method is a convenient wrapper around the <b>import text</b> method described by the previous item. It reads the contents of the specified file into memory, feeds the result into <b>import text</b> and returns the resulting serialization as its own result.</dd> 
+<dt><i>objectName</i> <b>import object text</b> <i>object</i> <i>text</i> ?<i>format</i>?</dt> 
+<dd>This method is a convenient wrapper around the <b>import text</b> method described by the previous item. It expects that <i>object</i> is an object command supporting a <b>deserialize</b> method expecting the canonical serialization of a keyword index. It imports the text using <b>import text</b> and then feeds the resulting serialization into the <i>object</i> via <b>deserialize</b>. This method returns the empty string as it result.</dd> 
+<dt><i>objectName</i> <b>import object file</b> <i>object</i> <i>path</i> ?<i>format</i>?</dt> 
+<dd>This method behaves like <b>import object text</b>, except that it reads the text to convert from the specified file instead of being given it as argument.</dd> 
+<dt><i>objectName</i> <b>config names</b></dt> 
+<dd>This method returns a list containing the names of all configuration variables currently known to the object.</dd> 
+<dt><i>objectName</i> <b>config get</b></dt> 
+<dd>This method returns a dictionary containing the names and values of all configuration variables currently known to the object.</dd> 
+<dt><i>objectName</i> <b>config set</b> <i>name</i> ?<i>value</i>?</dt> 
+<dd>This method sets the configuration variable <i>name</i> to the specified <i>value</i> and returns the new value of the variable. <p>If no value is specified it simply returns the current value, without changing it.</p> <p>Note that while the user can set the predefined configuration variables <b>user</b> and <b>format</b> doing so will have no effect, these values will be internally overridden when invoking an import plugin.</p> </dd> 
+<dt><i>objectName</i> <b>config unset</b> <i>pattern</i>...</dt> 
+<dd>This method unsets all configuration variables matching the specified glob <i>pattern</i>s. If no pattern is specified it will unset all currently defined configuration variables.</dd> 
+<dt><i>objectName</i> <b>includes</b></dt> 
+<dd>This method returns a list containing the currently specified paths to use to search for include files when processing input. The order of paths in the list corresponds to the order in which they are used, from first to last, and also corresponds to the order in which they were added to the object.</dd> 
+<dt><i>objectName</i> <b>include add</b> <i>path</i></dt> 
+<dd>This methods adds the specified <i>path</i> to the list of paths to use to search for include files when processing input. The path is added to the end of the list, causing it to be searched after all previously added paths. The result of the command is the empty string. <p>The method does nothing if the path is already known.</p> </dd> 
+<dt><i>objectName</i> <b>include remove</b> <i>path</i></dt> 
+<dd>This methods removes the specified <i>path</i> from the list of paths to use to search for include files when processing input. The result of the command is the empty string. <p>The method does nothing if the path is not known.</p> </dd> 
+<dt><i>objectName</i> <b>include clear</b></dt> 
+<dd>This method clears the list of paths to use to search for include files when processing input. The result of the command is the empty string.</dd>
+</dl> <h2>IMPORT PLUGIN API V2 REFERENCE</h2>
+<p>Plugins are what this package uses to manage the support for any input format beyond the <b>Keyword index serialization format</b>. Here we specify the API the objects created by this package use to interact with their plugins.</p>
+<p>A plugin for this package has to follow the rules listed below:</p>
+<dl> 
+<dt>[1]</dt> 
+<dd>A plugin is a package.</dd> 
+<dt>[2]</dt> 
+<dd>The name of a plugin package has the form doctools::idx::import::<b>FOO</b>, where <b>FOO</b> is the name of the format the plugin will generate output for. This name is also the argument to provide to the various <b>import</b> methods of import manager objects to get a string encoding a keyword index in that format.</dd> 
+<dt>[3]</dt> 
+<dd>The plugin can expect that the package <b>doctools::idx::export::plugin</b> is present, as indicator that it was invoked from a genuine plugin manager.</dd> 
+<dt>[4]</dt> 
+<dd>The plugin can expect that a command named <b>IncludeFile</b> is present, with the signature</dd>
+</dl> <dl> 
+<dt><b>IncludeFile</b> <i>currentfile</i> <i>path</i></dt> 
+<dd>This command has to be invoked by the plugin when it has to process an included file, if the format has the concept of such. An example of such a format would be <i>docidx</i>. <p>The plugin has to supply the following arguments</p> </dd>
+</dl> <dl> 
+<dt>string <i>currentfile</i></dt> 
+<dd>The path of the file it is currently processing. This may be the empty string if no such is known.</dd> 
+<dt>string <i>path</i></dt> 
+<dd>The path of the include file as specified in the include directive being processed.</dd>
+<dd>The result of the command will be a 5-element list containing</dd></dl> <dl> 
+<dt>[1]</dt> 
+<dd>A boolean flag indicating the success (<b>True</b>) or failure (<b>False</b>) of the operation.</dd> 
+<dt>[2]</dt> 
+<dd>In case of success the contents of the included file, and the empty string otherwise.</dd> 
+<dt>[3]</dt> 
+<dd>The resolved, i.e. absolute path of the included file, if possible, or the unchanged <i>path</i> argument. This is for display in an error message, or as the <i>currentfile</i> argument of another call to <b>IncludeFile</b> should this file contain more files.</dd> 
+<dt>[4]</dt> 
+<dd>In case of success an empty string, and for failure a code indicating the reason for it, one of</dd>
+</dl> <dl> 
+<dt>notfound</dt> 
+<dd>The specified file could not be found.</dd> 
+<dt>notread</dt> 
+<dd>The specified file was found, but not be read into memory.</dd>
+</dl> <dl> 
+<dt>[5]</dt> 
+<dd>An empty string in case of success of a <b>notfound</b> failure, and an additional error message describing the reason for a <b>notread</b> error in more detail.</dd>
+</dl> <dl> 
+<dt>[5]</dt> 
+<dd>A plugin has to provide one command, with the signature shown below.</dd>
+</dl> <dl> 
+<dt><b>import</b> <i>text</i> <i>configuration</i></dt> 
+<dd>Whenever an import manager of <b>doctools::idx</b> has to parse input for an index it will invoke this command.</dd>
+</dl> <dl> 
+<dt>string <i>text</i></dt> 
+<dd>This argument will contain the text encoding the index per the format the plugin is for.</dd> 
+<dt>dictionary <i>configuration</i></dt> 
+<dd>This argument will contain the current configuration to apply to the parsing, as a dictionary mapping from variable names to values. <p>The following configuration variables have a predefined meaning all plugins have to obey, although they can ignore this information at their discretion. Any other other configuration variables recognized by a plugin will be described in the manpage for that plugin.</p> </dd>
+</dl> <dl> 
+<dt>user</dt> 
+<dd>This variable is expected to contain the name of the user owning the process invoking the plugin.</dd> 
+<dt>format</dt> 
+<dd>This variable is expected to contain the name of the format whose plugin is invoked.</dd>
+</dl> <dl> 
+<dt>[6]</dt> 
+<dd>A single usage cycle of a plugin consists of the invokations of the command <b>import</b>. This call has to leave the plugin in a state where another usage cycle can be run without problems.</dd>
+</dl> <h2>KEYWORD INDEX SERIALIZATION FORMAT</h2>
+<p>Here we specify the format used by the doctools v2 packages to serialize keyword indices as immutable values for transport, comparison, etc.</p>
+<p>We distinguish between <i>regular</i> and <i>canonical</i> serializations. While a keyword index may have more than one regular serialization only exactly one of them will be <i>canonical</i>.</p>
+<dl> 
+<dt>regular serialization</dt> 
+
+</dl> <dl> 
+<dt>[1]</dt> 
+<dd>An index serialization is a nested Tcl dictionary.</dd> 
+<dt>[2]</dt> 
+<dd>This dictionary holds a single key, <b>doctools::idx</b>, and its value. This value holds the contents of the index.</dd> 
+<dt>[3]</dt> 
+<dd>The contents of the index are a Tcl dictionary holding the title of the index, a label, and the keywords and references. The relevant keys and their values are</dd>
+</dl> <dl> 
+<dt><b>title</b></dt> 
+<dd>The value is a string containing the title of the index.</dd> 
+<dt><b>label</b></dt> 
+<dd>The value is a string containing a label for the index.</dd> 
+<dt><b>keywords</b></dt> 
+<dd>The value is a Tcl dictionary, using the keywords known to the index as keys. The associated values are lists containing the identifiers of the references associated with that particular keyword. <p>Any reference identifier used in these lists has to exist as a key in the <b>references</b> dictionary, see the next item for its definition.</p> </dd> 
+<dt><b>references</b></dt> 
+<dd>The value is a Tcl dictionary, using the identifiers for the references known to the index as keys. The associated values are 2-element lists containing the type and label of the reference, in this order. <p>Any key here has to be associated with at least one keyword, i.e. occur in at least one of the reference lists which are the values in the <b>keywords</b> dictionary, see previous item for its definition.</p> </dd>
+</dl> <dl> 
+<dt>[4]</dt> 
+<dd>The <i>type</i> of a reference can be one of two values,</dd>
+</dl> <dl> 
+<dt><b>manpage</b></dt> 
+<dd>The identifier of the reference is interpreted as symbolic file name, referring to one of the documents the index was made for.</dd> 
+<dt><b>url</b></dt> 
+<dd>The identifier of the reference is interpreted as an url, referring to some external location, like a website, etc.</dd>
+</dl> <dl> 
+<dt>canonical serialization</dt> 
+<dd>The canonical serialization of a keyword index has the format as specified in the previous item, and then additionally satisfies the constraints below, which make it unique among all the possible serializations of the keyword index.</dd>
+</dl> <dl> 
+<dt>[1]</dt> 
+<dd>The keys found in all the nested Tcl dictionaries are sorted in ascending dictionary order, as generated by Tcl's builtin command <b>lsort -increasing -dict</b>.</dd> 
+<dt>[2]</dt> 
+<dd>The references listed for each keyword of the index, if any, are listed in ascending dictionary order of their <i>labels</i>, as generated by Tcl's builtin command <b>lsort -increasing -dict</b>.</dd>
+</dl> <h2>BUGS, IDEAS, FEEDBACK</h2>
+<p>This document, and the package it describes, will undoubtedly contain bugs and other problems. Please report such in the category <i>doctools</i> of the <i>Tcllib Trackers</i> [http://core.tcl.tk/tcllib/reportlist]. Please also report any ideas for enhancements you may have for either package and/or documentation.</p>
+<p>When proposing code changes, please provide <i>unified diffs</i>, i.e the output of <b>diff -u</b>.</p>
+<p>Note further that <i>attachments</i> are strongly preferred over inlined patches. Attachments can be made by going to the <b>Edit</b> form of the ticket immediately after its creation, and then using the left-most button in the secondary navigation bar.</p> <h2>KEYWORDS</h2>
+<p>conversion, docidx, documentation, import, index, json, keyword index, manpage, markup, parsing, plugin, reference, url</p> <h2>CATEGORY</h2>
+<p>Documentation tools</p> <h2>COPYRIGHT</h2>
+<pre>Copyright (c) 2009-2019 Andreas Kupries &lt;andreas_kupries@users.sourceforge.net&gt;
+</pre>
