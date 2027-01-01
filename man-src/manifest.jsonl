@@ -82285,4 +82285,3 @@
 {"id": 377472, "section": "3", "name": "function-cmdline_str", "url": "/docs/linux/man/3-function-cmdline_str/", "title": "function::cmdline_str(3)", "description": "function::cmdline_str – Fetch all command line arguments from current process"}
 {"id": 377473, "section": "3", "name": "function-commit", "url": "/docs/linux/man/3-function-commit/", "title": "function::commit(3)", "description": "function::commit – Write out all output related to a speculation buffer"}
 {"id": 377474, "section": "3", "name": "function-cpu", "url": "/docs/linux/man/3-function-cpu/", "title": "function::cpu(3)", "description": "function::cpu – Returns the current cpu number"}
-{"id": 377475, "section": "3", "name": "function", "url": "/docs/linux/man/3-function/", "title": "function::-(3)", "description": "function::-"}

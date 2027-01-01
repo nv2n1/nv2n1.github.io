@@ -11,5 +11,5 @@ description: "function::commit – Write out all output related to a speculation
 <pre><code>    commit(id:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>id</i></p>
 <p>of the buffer to store the information in</p> <h2>DESCRIPTION</h2>
-<p>Output all the output for <i>id</i> in the order that it was entered into the speculative buffer by <b>speculative</b>.</p> <h2>SEE ALSO0</h2>
+<p>Output all the output for <i>id</i> in the order that it was entered into the speculative buffer by <b>speculative</b>.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::speculative</i>(3stap)</p>

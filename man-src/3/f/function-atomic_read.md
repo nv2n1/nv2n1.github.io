@@ -11,5 +11,5 @@ description: "function::atomic_read – Retrieves an atomic variable from kernel
 <pre><code>    atomic_read:long(addr:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>addr</i></p>
 <p>pointer to atomic variable</p> <h2>DESCRIPTION</h2>
-<p>Safely perform the read of an atomic variable.</p> <h2>SEE ALSO0</h2>
+<p>Safely perform the read of an atomic variable.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::atomic</i>(3stap)</p>

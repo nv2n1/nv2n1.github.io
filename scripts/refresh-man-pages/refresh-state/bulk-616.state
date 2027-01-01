@@ -1,4 +1,4 @@
-# bulk-616.state - 250 changed (0 updated, 250 added, 17499 lines)
+# bulk-616.state - 249 changed (0 updated, 249 added, 17488 lines)
 3:File::Find::Rule
 3:File::Find::Rule::Extending
 3:File::Find::Rule::Perl
@@ -222,7 +222,6 @@
 3:ftp_geturl
 3:ftpd
 3:Fun
-3:function::-
 3:function::abort
 3:function::addr
 3:function::addr_to_node

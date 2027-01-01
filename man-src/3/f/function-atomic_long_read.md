@@ -11,5 +11,5 @@ description: "function::atomic_long_read – Retrieves an atomic long variable f
 <pre><code>    atomic_long_read:long(addr:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>addr</i></p>
 <p>pointer to atomic long variable</p> <h2>DESCRIPTION</h2>
-<p>Safely perform the read of an atomic long variable. This will be a NOP on kernels that do not have ATOMIC_LONG_INIT set on the kernel config.</p> <h2>SEE ALSO0</h2>
+<p>Safely perform the read of an atomic long variable. This will be a NOP on kernels that do not have ATOMIC_LONG_INIT set on the kernel config.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::atomic</i>(3stap)</p>

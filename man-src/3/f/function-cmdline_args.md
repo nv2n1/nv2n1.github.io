@@ -15,5 +15,5 @@ description: "function::cmdline_args – Fetch command line arguments from curre
 <p>Last argument to get (or minus one for all arguments after n)</p>
 <p><i>delim</i></p>
 <p>String to use to separate arguments when more than one.</p> <h2>DESCRIPTION</h2>
-<p>Returns arguments from the current process starting with argument number n, up to argument m. If there are less than n arguments, or the arguments cannot be retrieved from the current process, the empty string is returned. If m is smaller than n then all arguments starting from argument n are returned. Argument zero is traditionally the command itself.</p> <h2>SEE ALSO0</h2>
+<p>Returns arguments from the current process starting with argument number n, up to argument m. If there are less than n arguments, or the arguments cannot be retrieved from the current process, the empty string is returned. If m is smaller than n then all arguments starting from argument n are returned. Argument zero is traditionally the command itself.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context</i>(3stap)</p>

@@ -15,5 +15,5 @@ description: "function::assert – evaluate assertion"
 <p><i>msg</i></p>
 <p>The formatted message string</p> <h2>DESCRIPTION</h2>
 <p>1) This function checks the expression and aborts the current running probe if expression evaluates to zero. Uses<b>error</b> and may be caught by try{} catch{}. A default message will be displayed.</p>
-<p>2) This function checks the expression and aborts the current running probe if expression evaluates to zero. Uses<b>error</b> and may be caught by try{} catch{}. The specified message will be displayed.</p> <h2>SEE ALSO0</h2>
+<p>2) This function checks the expression and aborts the current running probe if expression evaluates to zero. Uses<b>error</b> and may be caught by try{} catch{}. The specified message will be displayed.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::logging</i>(3stap)</p>

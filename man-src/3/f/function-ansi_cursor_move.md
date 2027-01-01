@@ -13,5 +13,5 @@ description: "function::ansi_cursor_move – Move cursor to new coordinates."
 <p>Row to move the cursor to.</p>
 <p><i>y</i></p>
 <p>Colomn to move the cursor to.</p> <h2>DESCRIPTION</h2>
-<p>Sends ansi code for positioning the cursor at row x and column y. Coordinates start at one, (1,1) is the top-left corner.</p> <h2>SEE ALSO0</h2>
+<p>Sends ansi code for positioning the cursor at row x and column y. Coordinates start at one, (1,1) is the top-left corner.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::ansi</i>(3stap)</p>
