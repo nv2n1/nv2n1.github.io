@@ -5100,11 +5100,11 @@
 {"id": 296143, "section": "1", "name": "gtklp", "url": "/docs/linux/man/1-gtklp/", "title": "gtklp(1)", "description": "gtklp – print files via CUPS"}
 {"id": 296144, "section": "1", "name": "gtklpq", "url": "/docs/linux/man/1-gtklpq/", "title": "gtklpq(1)", "description": "gtklpq – manage print queues via CUPS"}
 {"id": 296145, "section": "1", "name": "gtkpod", "url": "/docs/linux/man/1-gtkpod/", "title": "gtkpod(1)", "description": "gtkpod – GTK2 based software for managing songs and playlists on an Apple iPod"}
-{"id": 296146, "section": "1", "name": "gtkterm", "url": "/docs/linux/man/1-gtkterm/", "title": "gtkterm(1)", "description": "gtkterm – A simple GTK+ serial port terminal"}
+{"id": 296146, "section": "1", "name": "gtkterm", "url": "/docs/linux/man/1-gtkterm/", "title": "gtkterm(1)", "description": "GTKTerm – A simple GTK+ serial port terminal"}
 {"id": 296147, "section": "1", "name": "gtkwave", "url": "/docs/linux/man/1-gtkwave/", "title": "gtkwave(1)", "description": "gtkwave – Visualization tool for VCD, LXT, LXT2, VZT, FST, and GHW files"}
 {"id": 296148, "section": "1", "name": "gtnameserv", "url": "/docs/linux/man/1-gtnameserv/", "title": "gtnameserv(1)", "description": "gtnameserv – Naming service"}
 {"id": 296149, "section": "1", "name": "gtorrentviewer", "url": "/docs/linux/man/1-gtorrentviewer/", "title": "gtorrentviewer(1)", "description": "gtorrentviewer – BitTorrent metainfo viewer/editor."}
-{"id": 296150, "section": "1", "name": "gtranslator", "url": "/docs/linux/man/1-gtranslator/", "title": "gtranslator(1)", "description": "gtranslator — a comfortable gettext po file editor with many bells and whistles."}
+{"id": 296150, "section": "1", "name": "gtranslator", "url": "/docs/linux/man/1-gtranslator/", "title": "gtranslator(1)", "description": "gtranslator – a comfortable gettext po file editor with many bells and whistles."}
 {"id": 296151, "section": "1", "name": "gtrayicon", "url": "/docs/linux/man/1-gtrayicon/", "title": "gtrayicon(1)", "description": "gtrayicon – Generic tray icon for GNOME"}
 {"id": 296152, "section": "1", "name": "gts-config", "url": "/docs/linux/man/1-gts-config/", "title": "gts-config(1)", "description": "gts-config – defines values for programs using gts."}
 {"id": 296153, "section": "1", "name": "gts2dxf", "url": "/docs/linux/man/1-gts2dxf/", "title": "gts2dxf(1)", "description": "gts2dxf – converts a GTS file to DXF format."}
@@ -5114,7 +5114,7 @@
 {"id": 296157, "section": "1", "name": "gtscheck", "url": "/docs/linux/man/1-gtscheck/", "title": "gtscheck(1)", "description": "gtscheck – checks that a surface defines a closed, orientable non self-intersecting manifold."}
 {"id": 296158, "section": "1", "name": "gtscompare", "url": "/docs/linux/man/1-gtscompare/", "title": "gtscompare(1)", "description": "gtscompare – compare two GTS files."}
 {"id": 296159, "section": "1", "name": "gtstemplate", "url": "/docs/linux/man/1-gtstemplate/", "title": "gtstemplate(1)", "description": "gtstemplate – generates of a template used to create new object classes."}
-{"id": 296160, "section": "1", "name": "gtypist", "url": "/docs/linux/man/1-gtypist/", "title": "gtypist(1)", "description": "gtypist – manual page for gtypist 2.8.1"}
+{"id": 296160, "section": "1", "name": "gtypist", "url": "/docs/linux/man/1-gtypist/", "title": "gtypist(1)", "description": "gtypist – a typing tutor with lessons for different keyboards and languages"}
 {"id": 296161, "section": "1", "name": "guake", "url": "/docs/linux/man/1-guake/", "title": "guake(1)", "description": "guake — A drop-down terminal for GNOME environment."}
 {"id": 296162, "section": "1", "name": "guards", "url": "/docs/linux/man/1-guards/", "title": "guards(1)", "description": "guards – select from a list of files guarded by conditions"}
 {"id": 296163, "section": "1", "name": "gucharmap", "url": "/docs/linux/man/1-gucharmap/", "title": "gucharmap(1)", "description": "gucharmap – Unicode character picker and font browser"}
@@ -5200,7 +5200,7 @@
 {"id": 296243, "section": "1", "name": "gvimtutor", "url": "/docs/linux/man/1-gvimtutor/", "title": "gvimtutor(1)", "description": "vimtutor – the Vim tutor"}
 {"id": 296244, "section": "1", "name": "gvmap", "url": "/docs/linux/man/1-gvmap/", "title": "gvmap(1)", "description": "gvmap – find clusters and create a geographical map highlighting clusters."}
 {"id": 296245, "section": "1", "name": "gvmap-sh", "url": "/docs/linux/man/1-gvmap-sh/", "title": "gvmap-sh(1)", "description": "gvmap.sh – pipeline for running gvmap"}
-{"id": 296246, "section": "1", "name": "gvnccapture", "url": "/docs/linux/man/1-gvnccapture/", "title": "gvnccapture(1)", "description": ""}
+{"id": 296246, "section": "1", "name": "gvnccapture", "url": "/docs/linux/man/1-gvnccapture/", "title": "gvnccapture(1)", "description": "gvnccapture – VNC screenshot capture"}
 {"id": 296247, "section": "1", "name": "gvpack", "url": "/docs/linux/man/1-gvpack/", "title": "gvpack(1)", "description": "gvpack – merge and pack disjoint graphs"}
 {"id": 296248, "section": "1", "name": "gvpr", "url": "/docs/linux/man/1-gvpr/", "title": "gvpr(1)", "description": "gvpr – graph pattern scanning and processing language"}
 {"id": 296249, "section": "1", "name": "gwaei", "url": "/docs/linux/man/1-gwaei/", "title": "gwaei(1)", "description": "gwaei – Japanese-English dictionary"}
@@ -5296,7 +5296,7 @@
 {"id": 296339, "section": "1", "name": "hex2hcd", "url": "/docs/linux/man/1-hex2hcd/", "title": "hex2hcd(1)", "description": "hex2hcd – Broadcom Bluetooth firmware converter"}
 {"id": 296340, "section": "1", "name": "hexchat", "url": "/docs/linux/man/1-hexchat/", "title": "hexchat(1)", "description": "HexChat – IRC Client"}
 {"id": 296341, "section": "1", "name": "hexdump", "url": "/docs/linux/man/1-hexdump/", "title": "hexdump(1)", "description": "hexdump – display file contents in hexadecimal, decimal, octal, or ascii"}
-{"id": 296342, "section": "1", "name": "hexedit", "url": "/docs/linux/man/1-hexedit/", "title": "hexedit(1)", "description": ""}
+{"id": 296342, "section": "1", "name": "hexedit", "url": "/docs/linux/man/1-hexedit/", "title": "hexedit(1)", "description": "hexedit – view and edit files in hexadecimal or in ASCII"}
 {"id": 296343, "section": "1", "name": "hfind", "url": "/docs/linux/man/1-hfind/", "title": "hfind(1)", "description": "hfind – Lookup a hash value in a hash database"}
 {"id": 296344, "section": "1", "name": "hg", "url": "/docs/linux/man/1-hg/", "title": "hg(1)", "description": "hg – Mercurial source code management system"}
 {"id": 296345, "section": "1", "name": "hh", "url": "/docs/linux/man/1-hh/", "title": "hh(1)", "description": "hh – easily view, navigate, sort and use your command history with shell history suggest box."}
@@ -5333,28 +5333,28 @@
 {"id": 296376, "section": "1", "name": "hp-clean", "url": "/docs/linux/man/1-hp-clean/", "title": "hp-clean(1)", "description": "Printhead cleaning utility for HPLIP supported inkjet printers."}
 {"id": 296377, "section": "1", "name": "hp-colorcal", "url": "/docs/linux/man/1-hp-colorcal/", "title": "hp-colorcal(1)", "description": "hp-colorcal – Perform color calibration on HPLIP supported inkjet printers."}
 {"id": 296378, "section": "1", "name": "hp-config_usb_printer", "url": "/docs/linux/man/1-hp-config_usb_printer/", "title": "hp-config_usb_printer(1)", "description": "Udev invokes this tool. Tool detects the plugin, Smart Install (C/DVD-ROM) issues and notifies to logged-in user. Tool also downloads firmware to the device."}
-{"id": 296379, "section": "1", "name": "hp-devicesettings", "url": "/docs/linux/man/1-hp-devicesettings/", "title": "hp-devicesettings(1)", "description": "hp-devicesettings – Device Setup Utility"}
+{"id": 296379, "section": "1", "name": "hp-devicesettings", "url": "/docs/linux/man/1-hp-devicesettings/", "title": "hp-devicesettings(1)", "description": "Device settings utility for HPLIP supported printers. (Note: Not all printers require the use of this utility)."}
 {"id": 296380, "section": "1", "name": "hp-doctor", "url": "/docs/linux/man/1-hp-doctor/", "title": "hp-doctor(1)", "description": "Tool checks for the deprecated, plug-in, dependencies, queues, permission issues and provides self diagnose steps"}
-{"id": 296381, "section": "1", "name": "hp-fab", "url": "/docs/linux/man/1-hp-fab/", "title": "hp-fab(1)", "description": "hp-fab – Fax Address Book"}
-{"id": 296382, "section": "1", "name": "hp-faxsetup", "url": "/docs/linux/man/1-hp-faxsetup/", "title": "hp-faxsetup(1)", "description": "hp-faxsetup – Fax Device Setup Utility"}
+{"id": 296381, "section": "1", "name": "hp-fab", "url": "/docs/linux/man/1-hp-fab/", "title": "hp-fab(1)", "description": "A simple fax address book for HPLIP."}
+{"id": 296382, "section": "1", "name": "hp-faxsetup", "url": "/docs/linux/man/1-hp-faxsetup/", "title": "hp-faxsetup(1)", "description": "Fax device setup utility for HPLIP supported printers."}
 {"id": 296383, "section": "1", "name": "hp-firmware", "url": "/docs/linux/man/1-hp-firmware/", "title": "hp-firmware(1)", "description": "Download firmware to a device that requires downloaded firmware to function. (Note: Most printers do not require the use of this utility)."}
 {"id": 296384, "section": "1", "name": "hp-info", "url": "/docs/linux/man/1-hp-info/", "title": "hp-info(1)", "description": "Query a printer for static model information, dynamic status information, and CUPS printer queue settings."}
 {"id": 296385, "section": "1", "name": "hp-levels", "url": "/docs/linux/man/1-hp-levels/", "title": "hp-levels(1)", "description": "Display bar graphs of current supply levels for supported HPLIP printers."}
-{"id": 296386, "section": "1", "name": "hp-linefeedcal", "url": "/docs/linux/man/1-hp-linefeedcal/", "title": "hp-linefeedcal(1)", "description": "hp-linefeedcal – Printer Line Feed Calibration Utility"}
+{"id": 296386, "section": "1", "name": "hp-linefeedcal", "url": "/docs/linux/man/1-hp-linefeedcal/", "title": "hp-linefeedcal(1)", "description": "Line feed calibration utility for HPLIP supported inkjet printers. (Note: Most printers do not require the use of this utility)."}
 {"id": 296387, "section": "1", "name": "hp-logcapture", "url": "/docs/linux/man/1-hp-logcapture/", "title": "hp-logcapture(1)", "description": "Captures the HPLIP log files."}
-{"id": 296388, "section": "1", "name": "hp-makecopies", "url": "/docs/linux/man/1-hp-makecopies/", "title": "hp-makecopies(1)", "description": "hp-makecopies – Make Copies Utility"}
+{"id": 296388, "section": "1", "name": "hp-makecopies", "url": "/docs/linux/man/1-hp-makecopies/", "title": "hp-makecopies(1)", "description": "PC initiated make copies function on supported HP AiO and MFP devices. (Note: Currently unsupported in Qt4.)"}
 {"id": 296389, "section": "1", "name": "hp-makeuri", "url": "/docs/linux/man/1-hp-makeuri/", "title": "hp-makeuri(1)", "description": "Creates device URIs for local and network connected printers for use with CUPS."}
 {"id": 296390, "section": "1", "name": "hp-pkservice", "url": "/docs/linux/man/1-hp-pkservice/", "title": "hp-pkservice(1)", "description": "hp-pkservice – Policy Kit Service"}
 {"id": 296391, "section": "1", "name": "hp-plugin", "url": "/docs/linux/man/1-hp-plugin/", "title": "hp-plugin(1)", "description": "HP Proprietary Plugin Download and Install Utility"}
-{"id": 296392, "section": "1", "name": "hp-pqdiag", "url": "/docs/linux/man/1-hp-pqdiag/", "title": "hp-pqdiag(1)", "description": "hp-pqdiag – Print Quality Diagnostic Utility"}
-{"id": 296393, "section": "1", "name": "hp-print", "url": "/docs/linux/man/1-hp-print/", "title": "hp-print(1)", "description": "hp-print – Print Utility"}
-{"id": 296394, "section": "1", "name": "hp-printsettings", "url": "/docs/linux/man/1-hp-printsettings/", "title": "hp-printsettings(1)", "description": "hp-printsettings – Printer Settings Utility"}
+{"id": 296392, "section": "1", "name": "hp-pqdiag", "url": "/docs/linux/man/1-hp-pqdiag/", "title": "hp-pqdiag(1)", "description": "Print quality diagnostic utility for HPLIP supported inkjet printers. (Note: Most printers do not require the use of this utility)."}
+{"id": 296393, "section": "1", "name": "hp-print", "url": "/docs/linux/man/1-hp-print/", "title": "hp-print(1)", "description": "A simple print UI front-end to lp/lpr."}
+{"id": 296394, "section": "1", "name": "hp-printsettings", "url": "/docs/linux/man/1-hp-printsettings/", "title": "hp-printsettings(1)", "description": "Printer settings (options) utility for HPLIP supported printers."}
 {"id": 296395, "section": "1", "name": "hp-probe", "url": "/docs/linux/man/1-hp-probe/", "title": "hp-probe(1)", "description": "Discover HPLIP supported USB, parallel, and network attached printers."}
 {"id": 296396, "section": "1", "name": "hp-query", "url": "/docs/linux/man/1-hp-query/", "title": "hp-query(1)", "description": "Query a printer model for static model information. Designed to be called from other processes."}
 {"id": 296397, "section": "1", "name": "hp-scan", "url": "/docs/linux/man/1-hp-scan/", "title": "hp-scan(1)", "description": "SANE-based scan utility for HPLIP supported all-in-one/mfp devices."}
-{"id": 296398, "section": "1", "name": "hp-sendfax", "url": "/docs/linux/man/1-hp-sendfax/", "title": "hp-sendfax(1)", "description": "hp-sendfax – PC Sendfax Utility"}
+{"id": 296398, "section": "1", "name": "hp-sendfax", "url": "/docs/linux/man/1-hp-sendfax/", "title": "hp-sendfax(1)", "description": "PC send fax for HPLIP supported multifunction printers."}
 {"id": 296399, "section": "1", "name": "hp-setup", "url": "/docs/linux/man/1-hp-setup/", "title": "hp-setup(1)", "description": "Installs HPLIP printers and faxes in the CUPS spooler. Tries to automatically determine the correct PPD file to use. Allows the printing of a testpage. Performs basic fax parameter setup."}
-{"id": 296400, "section": "1", "name": "hp-systray", "url": "/docs/linux/man/1-hp-systray/", "title": "hp-systray(1)", "description": "hp-systray – System Tray Status Service"}
+{"id": 296400, "section": "1", "name": "hp-systray", "url": "/docs/linux/man/1-hp-systray/", "title": "hp-systray(1)", "description": "System Tray monitors the HP device status and Displays"}
 {"id": 296401, "section": "1", "name": "hp-testpage", "url": "/docs/linux/man/1-hp-testpage/", "title": "hp-testpage(1)", "description": "Print a tespage to a printer. Prints a summary of device information and shows the printer's margins."}
 {"id": 296402, "section": "1", "name": "hp-timedate", "url": "/docs/linux/man/1-hp-timedate/", "title": "hp-timedate(1)", "description": "Set the time and date on an HP Officejet all-in-one device using the PC time and date."}
 {"id": 296403, "section": "1", "name": "hp-toolbox", "url": "/docs/linux/man/1-hp-toolbox/", "title": "hp-toolbox(1)", "description": "hp-toolbox – HP Device Manager"}
