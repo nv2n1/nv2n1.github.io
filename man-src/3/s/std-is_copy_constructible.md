@@ -1,0 +1,15 @@
+---
+title: "std::is_copy_constructible(3)"
+name: "std-is_copy_constructible"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-std-is_copy_constructible/"
+description: "std::is_copy_constructible< _Tp > – is_copy_constructible"
+---
+
+<p>std::is_copy_constructible&lt; _Tp &gt; – is_copy_constructible</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;type_traits&gt;</code></pre><h2>Detailed Description</h2> <h3>template&lt;typename _Tp&gt;</h3>
+<p>struct std::is_copy_constructible&lt; _Tp &gt;&quot;is_copy_constructible</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libstdc++ from the source code.</p>

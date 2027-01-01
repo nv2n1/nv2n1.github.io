@@ -1,0 +1,31 @@
+---
+title: "std::indirect_array(3)"
+name: "std-indirect_array"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-std-indirect_array/"
+description: "std::indirect_array< _Tp > – Reference to arbitrary subset of an array."
+---
+
+<p>std::indirect_array&lt; _Tp &gt; – Reference to arbitrary subset of an array.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;indirect_array.h&gt;</code></pre><h3>Public Types</h3><pre><code>typedef _Tp value_type</code></pre><h3>Public Member Functions</h3><p>indirect_array (const indirect_array &amp;) Copy constructor. Both slices refer to the same underlying array. template&lt;class _Dom&gt; void operator%= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator%= (const valarray&lt; _Tp &gt; &amp;) const Modulo slice elements by corresponding elements of v. template&lt;class _Dom&gt; void operator&amp;= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator&amp;= (const valarray&lt; _Tp &gt; &amp;) const Logical and slice elements with corresponding elements of v. template&lt;class _Dom&gt; void operator*= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator*= (const valarray&lt; _Tp &gt; &amp;) const Multiply slice elements by corresponding elements of v. template&lt;class _Dom&gt; void operator+= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator+= (const valarray&lt; _Tp &gt; &amp;) const Add corresponding elements of v to slice elements. template&lt;class _Dom&gt; void operator-= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator-= (const valarray&lt; _Tp &gt; &amp;) const Subtract corresponding elements of v from slice elements. template&lt;class _Dom&gt; void operator/= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator/= (const valarray&lt; _Tp &gt; &amp;) const Divide slice elements by corresponding elements of v. template&lt;class _Dom&gt; void operator&lt;&lt;= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator&lt;&lt;= (const valarray&lt; _Tp &gt; &amp;) const Left shift slice elements by corresponding elements of v. template&lt;class _Dom&gt; void operator= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator= (const _Tp &amp;) const Assign all slice elements to t. indirect_array &amp; operator= (const indirect_array &amp;) Assignment operator. Assigns elements to corresponding elements of a. void operator= (const valarray&lt; _Tp &gt; &amp;) const Assign slice elements to corresponding elements of v. template&lt;class _Dom&gt; void operator&gt;&gt;= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator&gt;&gt;= (const valarray&lt; _Tp &gt; &amp;) const Right shift slice elements by corresponding elements of v. template&lt;class _Dom&gt; void operator^= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator^= (const valarray&lt; _Tp &gt; &amp;) const Logical xor slice elements with corresponding elements of v. template&lt;class _Dom&gt; void operator|= (const _Expr&lt; _Dom, _Tp &gt; &amp;) const void operator|= (const valarray&lt; _Tp &gt; &amp;) const Logical or slice elements with corresponding elements of v.</p><h3>Friends</h3><p>class gslice_array&lt; _Tp &gt; class valarray&lt; _Tp &gt;</p><h2>Detailed Description</h2> <h3>template&lt;class _Tp&gt;</h3>
+<p>class std::indirect_array&lt; _Tp &gt;&quot;Reference to arbitrary subset of an array.</p>
+<p>An indirect_array is a reference to the actual elements of an array specified by an ordered array of indices. The way to get an indirect_array is to call operator[](valarray&lt;size_t&gt;) on a valarray. The returned indirect_array then permits carrying operations out on the referenced subset of elements in the original valarray.</p>
+
+<p>For example, if an indirect_array is obtained using the array (4,2,0) as an argument, and then assigned to an array containing (1,2,3), then the underlying array will have array[0]==3, array[2]==2, and array[4]==1.</p>
+
+<p><b>Parameters</b></p>
+<p><i>Tp</i> Element type.</p> <h2>Member Function Documentation</h2> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator%= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Modulo slice elements by corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator&amp;= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Logical and slice elements with corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator*= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Multiply slice elements by corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator+= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Add corresponding elements of <i>v</i> to slice elements.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator-= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Subtract corresponding elements of <i>v</i> from slice elements.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator/= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Divide slice elements by corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator&lt;&lt;= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Left shift slice elements by corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator&gt;&gt;= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Right shift slice elements by corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator^= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Logical xor slice elements with corresponding elements of <i>v</i>.</p> <h3>template&lt;class _Tp&gt; void <b>std::indirect_array</b>&lt; _Tp &gt;::operator|= (const <b>valarray</b>&lt; _Tp &gt; &amp; ) const</h3>
+<p>Logical or slice elements with corresponding elements of <i>v</i>.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libstdc++ from the source code.</p>
