@@ -88096,3 +88096,139 @@
 {"id": 383288, "section": "3", "name": "gss_encapsulate_token", "url": "/docs/linux/man/3-gss_encapsulate_token/", "title": "gss_encapsulate_token(3)", "description": "gss_encapsulate_token – API function"}
 {"id": 383289, "section": "3", "name": "gss_inquire_mech_for_saslname", "url": "/docs/linux/man/3-gss_inquire_mech_for_saslname/", "title": "gss_inquire_mech_for_saslname(3)", "description": "gss_inquire_mech_for_saslname – API function"}
 {"id": 383290, "section": "3", "name": "gss_userok", "url": "/docs/linux/man/3-gss_userok/", "title": "gss_userok(3)", "description": "gss_userok – API function"}
+{"id": 383291, "section": "3", "name": "gsvj0", "url": "/docs/linux/man/3-gsvj0/", "title": "gsvj0(3)", "description": "gsvj0 – gsvj0: step in gesvj"}
+{"id": 383292, "section": "3", "name": "gsvj1", "url": "/docs/linux/man/3-gsvj1/", "title": "gsvj1(3)", "description": "gsvj1 – gsvj1: step in gesvj"}
+{"id": 383293, "section": "3", "name": "gtcon", "url": "/docs/linux/man/3-gtcon/", "title": "gtcon(3)", "description": "gtcon – gtcon: condition number estimate"}
+{"id": 383294, "section": "3", "name": "gtemplate", "url": "/docs/linux/man/3-gtemplate/", "title": "gtemplate(3)", "description": "grib2_int.h – Header file with internal function prototypes NCEPLIBS-g2c library."}
+{"id": 383295, "section": "3", "name": "gtoken", "url": "/docs/linux/man/3-gtoken/", "title": "gtoken(3)", "description": "SASL::XGoogleToken – Implementation of SASL NTLM mechanism for Tcl"}
+{"id": 383296, "section": "3", "name": "gtrfs", "url": "/docs/linux/man/3-gtrfs/", "title": "gtrfs(3)", "description": "gtrfs – gtrfs: iterative refinement"}
+{"id": 383297, "section": "3", "name": "gtsv", "url": "/docs/linux/man/3-gtsv/", "title": "gtsv(3)", "description": "gtsv – gtsv: factor and solve"}
+{"id": 383298, "section": "3", "name": "gtsv_comp", "url": "/docs/linux/man/3-gtsv_comp/", "title": "gtsv_comp(3)", "description": "gtsv_comp – --- tridiagonal ---"}
+{"id": 383299, "section": "3", "name": "gtsv_driver", "url": "/docs/linux/man/3-gtsv_driver/", "title": "gtsv_driver(3)", "description": "gtsv_driver – --- tridiagonal ---"}
+{"id": 383300, "section": "3", "name": "gtsvx", "url": "/docs/linux/man/3-gtsvx/", "title": "gtsvx(3)", "description": "gtsvx – gtsvx: factor and solve, expert"}
+{"id": 383301, "section": "3", "name": "gttrf", "url": "/docs/linux/man/3-gttrf/", "title": "gttrf(3)", "description": "gttrf – gttrf: triangular factor"}
+{"id": 383302, "section": "3", "name": "gttrs", "url": "/docs/linux/man/3-gttrs/", "title": "gttrs(3)", "description": "gttrs – gttrs: triangular solve using factor"}
+{"id": 383303, "section": "3", "name": "gtts2", "url": "/docs/linux/man/3-gtts2/", "title": "gtts2(3)", "description": "gtts2 – gtts2: triangular solve using factor"}
+{"id": 383304, "section": "3", "name": "guestfs-examples", "url": "/docs/linux/man/3-guestfs-examples/", "title": "guestfs-examples(3)", "description": "guestfs-examples – Examples of using libguestfs from C"}
+{"id": 383305, "section": "3", "name": "guestfs", "url": "/docs/linux/man/3-guestfs/", "title": "guestfs(3)", "description": "guestfs – Library for accessing and modifying virtual machine images"}
+{"id": 383306, "section": "3", "name": "gui_font_baseline", "url": "/docs/linux/man/3-gui_font_baseline/", "title": "gui_font_baseline(3)", "description": "gui_font_baseline – Adjusts the keyboard shortcut underscores height. Allegro game programming library."}
+{"id": 383307, "section": "3", "name": "gui_get_screen", "url": "/docs/linux/man/3-gui_get_screen/", "title": "gui_get_screen(3)", "description": "gui_get_screen – Returns the bitmap surface GUI routines draw to. Allegro game programming library."}
+{"id": 383308, "section": "3", "name": "gui_mg_color", "url": "/docs/linux/man/3-gui_mg_color/", "title": "gui_mg_color(3)", "description": "gui_mg_color – The color used for displaying greyed-out dialog objects. Allegro game programming library."}
+{"id": 383309, "section": "3", "name": "gui_mouse_b", "url": "/docs/linux/man/3-gui_mouse_b/", "title": "gui_mouse_b(3)", "description": "gui_mouse_x, gui_mouse_y, gui_mouse_z, gui_mouse_b – Hook functions used by the GUI routines to access the mouse state. Allegro game programming library."}
+{"id": 383310, "section": "3", "name": "gui_mouse_focus", "url": "/docs/linux/man/3-gui_mouse_focus/", "title": "gui_mouse_focus(3)", "description": "gui_mouse_focus – Tells if the input focus follows the mouse pointer. Allegro game programming library."}
+{"id": 383311, "section": "3", "name": "gui_mouse_x", "url": "/docs/linux/man/3-gui_mouse_x/", "title": "gui_mouse_x(3)", "description": "gui_mouse_x, gui_mouse_y, gui_mouse_z, gui_mouse_b – Hook functions used by the GUI routines to access the mouse state. Allegro game programming library."}
+{"id": 383312, "section": "3", "name": "gui_mouse_y", "url": "/docs/linux/man/3-gui_mouse_y/", "title": "gui_mouse_y(3)", "description": "gui_mouse_x, gui_mouse_y, gui_mouse_z, gui_mouse_b – Hook functions used by the GUI routines to access the mouse state. Allegro game programming library."}
+{"id": 383313, "section": "3", "name": "gui_mouse_z", "url": "/docs/linux/man/3-gui_mouse_z/", "title": "gui_mouse_z(3)", "description": "gui_mouse_x, gui_mouse_y, gui_mouse_z, gui_mouse_b – Hook functions used by the GUI routines to access the mouse state. Allegro game programming library."}
+{"id": 383314, "section": "3", "name": "gui_strlen", "url": "/docs/linux/man/3-gui_strlen/", "title": "gui_strlen(3)", "description": "gui_strlen – Returns the length of a string in pixels. Allegro game programming library."}
+{"id": 383315, "section": "3", "name": "gui_textout_ex", "url": "/docs/linux/man/3-gui_textout_ex/", "title": "gui_textout_ex(3)", "description": "gui_textout_ex – Draws a text string onto the screen with keyboard shortcut underbars. Allegro game programming library."}
+{"id": 383316, "section": "3", "name": "hadd", "url": "/docs/linux/man/3-hadd/", "title": "hadd(3)", "description": "hadd,_rhadd – Returns (x + y) >> 1, or (x + y + 1) >> 1"}
+{"id": 383317, "section": "3", "name": "halfpipe", "url": "/docs/linux/man/3-halfpipe/", "title": "halfpipe(3)", "description": "tcl::chan::halfpipe – In-memory channel, half of a fifo2"}
+{"id": 383318, "section": "3", "name": "handle_to_fshandle", "url": "/docs/linux/man/3-handle_to_fshandle/", "title": "handle_to_fshandle(3)", "description": "handle_to_fshandle – file handle operations"}
+{"id": 383319, "section": "3", "name": "hb2st_kernels", "url": "/docs/linux/man/3-hb2st_kernels/", "title": "hb2st_kernels(3)", "description": "hb2st_kernels – {hb,sb}2st_kernels: band to tridiagonal (2nd stage)"}
+{"id": 383320, "section": "3", "name": "hbev", "url": "/docs/linux/man/3-hbev/", "title": "hbev(3)", "description": "hbev – {hb,sb}ev: eig, QR iteration"}
+{"id": 383321, "section": "3", "name": "hbev_2stage", "url": "/docs/linux/man/3-hbev_2stage/", "title": "hbev_2stage(3)", "description": "hbev_2stage – {hb,sb}ev_2stage: eig, QR iteration"}
+{"id": 383322, "section": "3", "name": "hbev_comp", "url": "/docs/linux/man/3-hbev_comp/", "title": "hbev_comp(3)", "description": "hbev_comp – --- banded ---"}
+{"id": 383323, "section": "3", "name": "hbev_driver", "url": "/docs/linux/man/3-hbev_driver/", "title": "hbev_driver(3)", "description": "hbev_driver – --- banded ---"}
+{"id": 383324, "section": "3", "name": "hbev_driver2", "url": "/docs/linux/man/3-hbev_driver2/", "title": "hbev_driver2(3)", "description": "hbev_driver2 – --- banded, 2nd-stage ---"}
+{"id": 383325, "section": "3", "name": "hbevd", "url": "/docs/linux/man/3-hbevd/", "title": "hbevd(3)", "description": "hbevd – {hb,sb}evd: eig, divide and conquer"}
+{"id": 383326, "section": "3", "name": "hbevd_2stage", "url": "/docs/linux/man/3-hbevd_2stage/", "title": "hbevd_2stage(3)", "description": "hbevd_2stage – {hb,sb}evd_2stage: eig, divide and conquer"}
+{"id": 383327, "section": "3", "name": "hbevx", "url": "/docs/linux/man/3-hbevx/", "title": "hbevx(3)", "description": "hbevx – {hb,sb}evx: eig, bisection"}
+{"id": 383328, "section": "3", "name": "hbevx_2stage", "url": "/docs/linux/man/3-hbevx_2stage/", "title": "hbevx_2stage(3)", "description": "hbevx_2stage – {hb,sb}evx_2stage: eig, bisection"}
+{"id": 383329, "section": "3", "name": "hbgst", "url": "/docs/linux/man/3-hbgst/", "title": "hbgst(3)", "description": "hbgst – {hb,sb}gst: reduction to standard form, banded"}
+{"id": 383330, "section": "3", "name": "hbgv", "url": "/docs/linux/man/3-hbgv/", "title": "hbgv(3)", "description": "hbgv – {hb,sb}gv: eig, QR iteration"}
+{"id": 383331, "section": "3", "name": "hbgv_driver", "url": "/docs/linux/man/3-hbgv_driver/", "title": "hbgv_driver(3)", "description": "hbgv_driver – --- banded ---"}
+{"id": 383332, "section": "3", "name": "hbgvd", "url": "/docs/linux/man/3-hbgvd/", "title": "hbgvd(3)", "description": "hbgvd – {hb,sb}gvd: eig, divide and conquer"}
+{"id": 383333, "section": "3", "name": "hbgvx", "url": "/docs/linux/man/3-hbgvx/", "title": "hbgvx(3)", "description": "hbgvx – {hb,sb}gvx: eig, bisection"}
+{"id": 383334, "section": "3", "name": "hbmv", "url": "/docs/linux/man/3-hbmv/", "title": "hbmv(3)", "description": "hbmv – {hb,sb}mv: Hermitian/symmetric matrix-vector multiply"}
+{"id": 383335, "section": "3", "name": "hbtrd", "url": "/docs/linux/man/3-hbtrd/", "title": "hbtrd(3)", "description": "hbtrd – {hb,sb}trd: reduction to tridiagonal"}
+{"id": 383336, "section": "3", "name": "hecon", "url": "/docs/linux/man/3-hecon/", "title": "hecon(3)", "description": "hecon – {he,sy}con: condition number estimate"}
+{"id": 383337, "section": "3", "name": "hecon_3", "url": "/docs/linux/man/3-hecon_3/", "title": "hecon_3(3)", "description": "hecon_3 – {he,sy}con_3: condition number estimate"}
+{"id": 383338, "section": "3", "name": "hecon_rook", "url": "/docs/linux/man/3-hecon_rook/", "title": "hecon_rook(3)", "description": "hecon_rook – {he,sy}con_rook: condition number estimate"}
+{"id": 383339, "section": "3", "name": "heequb", "url": "/docs/linux/man/3-heequb/", "title": "heequb(3)", "description": "heequb – {he,sy}equb: equilibration, power of 2"}
+{"id": 383340, "section": "3", "name": "heev", "url": "/docs/linux/man/3-heev/", "title": "heev(3)", "description": "heev – {he,sy}ev: eig, QR iteration"}
+{"id": 383341, "section": "3", "name": "heev_2stage", "url": "/docs/linux/man/3-heev_2stage/", "title": "heev_2stage(3)", "description": "heev_2stage – {he,sy}ev_2stage: eig, QR iteration"}
+{"id": 383342, "section": "3", "name": "heev_comp", "url": "/docs/linux/man/3-heev_comp/", "title": "heev_comp(3)", "description": "heev_comp – --- full ---"}
+{"id": 383343, "section": "3", "name": "heev_comp_grp", "url": "/docs/linux/man/3-heev_comp_grp/", "title": "heev_comp_grp(3)", "description": "heev_comp_grp – Eig computational routines"}
+{"id": 383344, "section": "3", "name": "heev_driver", "url": "/docs/linux/man/3-heev_driver/", "title": "heev_driver(3)", "description": "heev_driver – --- full ---"}
+{"id": 383345, "section": "3", "name": "heev_driver2", "url": "/docs/linux/man/3-heev_driver2/", "title": "heev_driver2(3)", "description": "heev_driver2 – --- full, 2-stage ---"}
+{"id": 383346, "section": "3", "name": "heev_driver_grp", "url": "/docs/linux/man/3-heev_driver_grp/", "title": "heev_driver_grp(3)", "description": "heev_driver_grp – Standard eig driver, AV = VΛ"}
+{"id": 383347, "section": "3", "name": "heev_top", "url": "/docs/linux/man/3-heev_top/", "title": "heev_top(3)", "description": "heev_top – Hermitian/symmetric eigenvalues"}
+{"id": 383348, "section": "3", "name": "heevd", "url": "/docs/linux/man/3-heevd/", "title": "heevd(3)", "description": "heevd – {he,sy}evd: eig, divide and conquer"}
+{"id": 383349, "section": "3", "name": "heevd_2stage", "url": "/docs/linux/man/3-heevd_2stage/", "title": "heevd_2stage(3)", "description": "heevd_2stage – {he,sy}evd_2stage: eig, divide and conquer"}
+{"id": 383350, "section": "3", "name": "heevr", "url": "/docs/linux/man/3-heevr/", "title": "heevr(3)", "description": "heevr – {he,sy}evr: eig, MRRR"}
+{"id": 383351, "section": "3", "name": "heevr_2stage", "url": "/docs/linux/man/3-heevr_2stage/", "title": "heevr_2stage(3)", "description": "heevr_2stage – {he,sy}evr_2stage: eig, MRRR"}
+{"id": 383352, "section": "3", "name": "heevx", "url": "/docs/linux/man/3-heevx/", "title": "heevx(3)", "description": "heevx – {he,sy}evx: eig, bisection"}
+{"id": 383353, "section": "3", "name": "heevx_2stage", "url": "/docs/linux/man/3-heevx_2stage/", "title": "heevx_2stage(3)", "description": "heevx_2stage – {he,sy}evx_2stage: eig, bisection"}
+{"id": 383354, "section": "3", "name": "hegs2", "url": "/docs/linux/man/3-hegs2/", "title": "hegs2(3)", "description": "hegs2 – {he,sy}gs2: reduction to standard form, level 2"}
+{"id": 383355, "section": "3", "name": "hegst", "url": "/docs/linux/man/3-hegst/", "title": "hegst(3)", "description": "hegst – {he,sy}gst: reduction to standard form"}
+{"id": 383356, "section": "3", "name": "hegv", "url": "/docs/linux/man/3-hegv/", "title": "hegv(3)", "description": "hegv – {he,sy}gv: eig, QR iteration"}
+{"id": 383357, "section": "3", "name": "hegv_2stage", "url": "/docs/linux/man/3-hegv_2stage/", "title": "hegv_2stage(3)", "description": "hegv_2stage – {he,sy}gv_2stage: eig, QR iteration, 2-stage"}
+{"id": 383358, "section": "3", "name": "hegv_comp_grp", "url": "/docs/linux/man/3-hegv_comp_grp/", "title": "hegv_comp_grp(3)", "description": "hegv_comp_grp – Generalized eig computational routines"}
+{"id": 383359, "section": "3", "name": "hegv_driver", "url": "/docs/linux/man/3-hegv_driver/", "title": "hegv_driver(3)", "description": "hegv_driver – --- full ---"}
+{"id": 383360, "section": "3", "name": "hegv_driver_grp", "url": "/docs/linux/man/3-hegv_driver_grp/", "title": "hegv_driver_grp(3)", "description": "hegv_driver_grp – Generalized eig driver, AV = BVΛ, etc."}
+{"id": 383361, "section": "3", "name": "hegvd", "url": "/docs/linux/man/3-hegvd/", "title": "hegvd(3)", "description": "hegvd – {he,sy}gvd: eig, divide and conquer"}
+{"id": 383362, "section": "3", "name": "hegvx", "url": "/docs/linux/man/3-hegvx/", "title": "hegvx(3)", "description": "hegvx – {he,sy}gvx: eig, bisection"}
+{"id": 383363, "section": "3", "name": "hemv", "url": "/docs/linux/man/3-hemv/", "title": "hemv(3)", "description": "hemv – {he,sy}mv: Hermitian/symmetric matrix-vector multiply ([cz]symv in LAPACK)"}
+{"id": 383364, "section": "3", "name": "her", "url": "/docs/linux/man/3-her/", "title": "her(3)", "description": "her – {he,sy}r: Hermitian/symmetric rank-1 update"}
+{"id": 383365, "section": "3", "name": "her2", "url": "/docs/linux/man/3-her2/", "title": "her2(3)", "description": "her2 – {he,sy}r2: Hermitian/symmetric rank-2 update"}
+{"id": 383366, "section": "3", "name": "herfs", "url": "/docs/linux/man/3-herfs/", "title": "herfs(3)", "description": "herfs – {he,sy}rfs: iterative refinement"}
+{"id": 383367, "section": "3", "name": "herfsx", "url": "/docs/linux/man/3-herfsx/", "title": "herfsx(3)", "description": "herfsx – {he,sy}rfsx: iterative refinement, expert"}
+{"id": 383368, "section": "3", "name": "hesv", "url": "/docs/linux/man/3-hesv/", "title": "hesv(3)", "description": "hesv – {he,sy}sv: rook (v1)"}
+{"id": 383369, "section": "3", "name": "hesv_aa", "url": "/docs/linux/man/3-hesv_aa/", "title": "hesv_aa(3)", "description": "hesv_aa – {he,sy}sv_aa: Aasen"}
+{"id": 383370, "section": "3", "name": "hesv_aa_2stage", "url": "/docs/linux/man/3-hesv_aa_2stage/", "title": "hesv_aa_2stage(3)", "description": "hesv_aa_2stage – {he,sy}sv_aa_2stage: Aasen, blocked 2-stage"}
+{"id": 383371, "section": "3", "name": "hesv_aa_driver", "url": "/docs/linux/man/3-hesv_aa_driver/", "title": "hesv_aa_driver(3)", "description": "hesv_aa_driver – --- full, Aasen ---"}
+{"id": 383372, "section": "3", "name": "hesv_comp_aasen", "url": "/docs/linux/man/3-hesv_comp_aasen/", "title": "hesv_comp_aasen(3)", "description": "hesv_comp_aasen – --- full, Aasen ---"}
+{"id": 383373, "section": "3", "name": "hesv_comp_aasen2", "url": "/docs/linux/man/3-hesv_comp_aasen2/", "title": "hesv_comp_aasen2(3)", "description": "hesv_comp_aasen2 – --- full, Aasen, blocked 2-stage ---"}
+{"id": 383374, "section": "3", "name": "hesv_comp_grp", "url": "/docs/linux/man/3-hesv_comp_grp/", "title": "hesv_comp_grp(3)", "description": "hesv_comp_grp – LDL: computational routines (factor, cond, etc.)"}
+{"id": 383375, "section": "3", "name": "hesv_comp_v1", "url": "/docs/linux/man/3-hesv_comp_v1/", "title": "hesv_comp_v1(3)", "description": "hesv_comp_v1 – --- full, rook v1 ---"}
+{"id": 383376, "section": "3", "name": "hesv_comp_v2", "url": "/docs/linux/man/3-hesv_comp_v2/", "title": "hesv_comp_v2(3)", "description": "hesv_comp_v2 – --- full, rook v2 ---"}
+{"id": 383377, "section": "3", "name": "hesv_comp_v3", "url": "/docs/linux/man/3-hesv_comp_v3/", "title": "hesv_comp_v3(3)", "description": "hesv_comp_v3 – --- full, rook v3 ---"}
+{"id": 383378, "section": "3", "name": "hesv_driver", "url": "/docs/linux/man/3-hesv_driver/", "title": "hesv_driver(3)", "description": "hesv_driver – --- full, rook pivoting ---"}
+{"id": 383379, "section": "3", "name": "hesv_driver_grp", "url": "/docs/linux/man/3-hesv_driver_grp/", "title": "hesv_driver_grp(3)", "description": "hesv_driver_grp – LDL: Hermitian/symmetric indefinite matrix, driver"}
+{"id": 383380, "section": "3", "name": "hesv_rk", "url": "/docs/linux/man/3-hesv_rk/", "title": "hesv_rk(3)", "description": "hesv_rk – {he,sy}sv_rk: rook (v3)"}
+{"id": 383381, "section": "3", "name": "hesv_rook", "url": "/docs/linux/man/3-hesv_rook/", "title": "hesv_rook(3)", "description": "hesv_rook – {he,sy}sv_rook: rook (v2)"}
+{"id": 383382, "section": "3", "name": "hesvx", "url": "/docs/linux/man/3-hesvx/", "title": "hesvx(3)", "description": "hesvx – {he,sy}svx: rook (v1, expert)"}
+{"id": 383383, "section": "3", "name": "hesvxx", "url": "/docs/linux/man/3-hesvxx/", "title": "hesvxx(3)", "description": "hesvxx – {he,sy}svxx: rook (v1, expert)"}
+{"id": 383384, "section": "3", "name": "heswapr", "url": "/docs/linux/man/3-heswapr/", "title": "heswapr(3)", "description": "heswapr – {he,sy}swapr: apply 2-sided permutation"}
+{"id": 383385, "section": "3", "name": "hetd2", "url": "/docs/linux/man/3-hetd2/", "title": "hetd2(3)", "description": "hetd2 – {he,sy}td2: reduction to tridiagonal, level 2"}
+{"id": 383386, "section": "3", "name": "hetf2", "url": "/docs/linux/man/3-hetf2/", "title": "hetf2(3)", "description": "hetf2 – {he,sy}tf2: triangular factor, level 2"}
+{"id": 383387, "section": "3", "name": "hetf2_rk", "url": "/docs/linux/man/3-hetf2_rk/", "title": "hetf2_rk(3)", "description": "hetf2_rk – {he,sy}tf2_rk: triangular factor, level 2"}
+{"id": 383388, "section": "3", "name": "hetf2_rook", "url": "/docs/linux/man/3-hetf2_rook/", "title": "hetf2_rook(3)", "description": "hetf2_rook – {he,sy}tf2_rook: triangular factor, level 2"}
+{"id": 383389, "section": "3", "name": "hetrd", "url": "/docs/linux/man/3-hetrd/", "title": "hetrd(3)", "description": "hetrd – {he,sy}trd: reduction to tridiagonal"}
+{"id": 383390, "section": "3", "name": "hetrd_2stage", "url": "/docs/linux/man/3-hetrd_2stage/", "title": "hetrd_2stage(3)", "description": "hetrd_2stage – {he,sy}trd_2stage: reduction to tridiagonal, 2-stage"}
+{"id": 383391, "section": "3", "name": "hetrd_hb2st", "url": "/docs/linux/man/3-hetrd_hb2st/", "title": "hetrd_hb2st(3)", "description": "hetrd_hb2st – {he,sy}trd_hb2st: band to tridiagonal (2nd stage)"}
+{"id": 383392, "section": "3", "name": "hetrd_he2hb", "url": "/docs/linux/man/3-hetrd_he2hb/", "title": "hetrd_he2hb(3)", "description": "hetrd_he2hb – {he,sy}trd_he2hb: full to band (1st stage)"}
+{"id": 383393, "section": "3", "name": "hetrf", "url": "/docs/linux/man/3-hetrf/", "title": "hetrf(3)", "description": "hetrf – {he,sy}trf: triangular factor"}
+{"id": 383394, "section": "3", "name": "hetrf_aa", "url": "/docs/linux/man/3-hetrf_aa/", "title": "hetrf_aa(3)", "description": "hetrf_aa – {he,sy}trf_aa: triangular factor"}
+{"id": 383395, "section": "3", "name": "hetrf_aa_2stage", "url": "/docs/linux/man/3-hetrf_aa_2stage/", "title": "hetrf_aa_2stage(3)", "description": "hetrf_aa_2stage – {he,sy}trf_aa_2stage: triangular factor"}
+{"id": 383396, "section": "3", "name": "hetrf_rk", "url": "/docs/linux/man/3-hetrf_rk/", "title": "hetrf_rk(3)", "description": "hetrf_rk – {he,sy}trf_rk: triangular factor"}
+{"id": 383397, "section": "3", "name": "hetrf_rook", "url": "/docs/linux/man/3-hetrf_rook/", "title": "hetrf_rook(3)", "description": "hetrf_rook – {he,sy}trf_rook: triangular factor"}
+{"id": 383398, "section": "3", "name": "hetri", "url": "/docs/linux/man/3-hetri/", "title": "hetri(3)", "description": "hetri – {he,sy}tri: triangular inverse"}
+{"id": 383399, "section": "3", "name": "hetri2", "url": "/docs/linux/man/3-hetri2/", "title": "hetri2(3)", "description": "hetri2 – {he,sy}tri2: inverse"}
+{"id": 383400, "section": "3", "name": "hetri2x", "url": "/docs/linux/man/3-hetri2x/", "title": "hetri2x(3)", "description": "hetri2x – {he,sy}tri2x: inverse"}
+{"id": 383401, "section": "3", "name": "hetri_3", "url": "/docs/linux/man/3-hetri_3/", "title": "hetri_3(3)", "description": "hetri_3 – {he,sy}tri_3: inverse"}
+{"id": 383402, "section": "3", "name": "hetri_3x", "url": "/docs/linux/man/3-hetri_3x/", "title": "hetri_3x(3)", "description": "hetri_3x – {he,sy}tri_3x: inverse"}
+{"id": 383403, "section": "3", "name": "hetri_rook", "url": "/docs/linux/man/3-hetri_rook/", "title": "hetri_rook(3)", "description": "hetri_rook – {he,sy}tri_rook: triangular inverse"}
+{"id": 383404, "section": "3", "name": "hetrs", "url": "/docs/linux/man/3-hetrs/", "title": "hetrs(3)", "description": "hetrs – {he,sy}trs: triangular solve using factor"}
+{"id": 383405, "section": "3", "name": "hetrs2", "url": "/docs/linux/man/3-hetrs2/", "title": "hetrs2(3)", "description": "hetrs2 – {he,sy}trs2: solve using factor"}
+{"id": 383406, "section": "3", "name": "hetrs_3", "url": "/docs/linux/man/3-hetrs_3/", "title": "hetrs_3(3)", "description": "hetrs_3 – {he,sy}trs_3: solve using factor"}
+{"id": 383407, "section": "3", "name": "hetrs_aa", "url": "/docs/linux/man/3-hetrs_aa/", "title": "hetrs_aa(3)", "description": "hetrs_aa – {he,sy}trs_aa: triangular solve using factor"}
+{"id": 383408, "section": "3", "name": "hetrs_aa_2stage", "url": "/docs/linux/man/3-hetrs_aa_2stage/", "title": "hetrs_aa_2stage(3)", "description": "hetrs_aa_2stage – {he,sy}trs_aa_2stage: triangular solve using factor"}
+{"id": 383409, "section": "3", "name": "hetrs_rook", "url": "/docs/linux/man/3-hetrs_rook/", "title": "hetrs_rook(3)", "description": "hetrs_rook – {he,sy}trs_rook: triangular solve using factor"}
+{"id": 383410, "section": "3", "name": "hex", "url": "/docs/linux/man/3-hex/", "title": "hex(3)", "description": "tcl::transform::hex – Hexadecimal encoding transformation"}
+{"id": 383411, "section": "3", "name": "hfrk", "url": "/docs/linux/man/3-hfrk/", "title": "hfrk(3)", "description": "hfrk – hfrk: Hermitian rank-k update, RFP format"}
+{"id": 383412, "section": "3", "name": "hgeqz", "url": "/docs/linux/man/3-hgeqz/", "title": "hgeqz(3)", "description": "hgeqz – hgeqz: generalized Hessenberg eig"}
+{"id": 383413, "section": "3", "name": "highresolutionclock", "url": "/docs/linux/man/3-highresolutionclock/", "title": "highresolutionclock(3)", "description": "FBB::*Clock – classes wrapping std::chrono::*_clock facilities"}
+{"id": 383414, "section": "3", "name": "hmacbuf", "url": "/docs/linux/man/3-hmacbuf/", "title": "hmacbuf(3)", "description": "FBB::HMacBuf – Computes HMAC Message Digests from information inserted into a std::ostream"}
+{"id": 383415, "section": "3", "name": "hostent", "url": "/docs/linux/man/3-hostent/", "title": "hostent(3)", "description": "FBB::Hostent – Wrapper around a struct hostent"}
+{"id": 383416, "section": "3", "name": "hostname", "url": "/docs/linux/man/3-hostname/", "title": "hostname(3)", "description": "FBB::Hostname – Contains name/address info about a host"}
+{"id": 383417, "section": "3", "name": "hosts_ctl", "url": "/docs/linux/man/3-hosts_ctl/", "title": "hosts_ctl(3)", "description": "hosts_access, hosts_ctl, request_init, request_set – access control library"}
+{"id": 383418, "section": "3", "name": "hpcon", "url": "/docs/linux/man/3-hpcon/", "title": "hpcon(3)", "description": "hpcon – {hp,sp}con: condition number estimate"}
+{"id": 383419, "section": "3", "name": "hpev", "url": "/docs/linux/man/3-hpev/", "title": "hpev(3)", "description": "hpev – {hp,sp}ev: eig, QR iteration"}
+{"id": 383420, "section": "3", "name": "hpev_comp", "url": "/docs/linux/man/3-hpev_comp/", "title": "hpev_comp(3)", "description": "hpev_comp – --- packed ---"}
+{"id": 383421, "section": "3", "name": "hpev_driver", "url": "/docs/linux/man/3-hpev_driver/", "title": "hpev_driver(3)", "description": "hpev_driver – --- packed ---"}
+{"id": 383422, "section": "3", "name": "hpevd", "url": "/docs/linux/man/3-hpevd/", "title": "hpevd(3)", "description": "hpevd – {hp,sp}evd: eig, divide and conquer"}
+{"id": 383423, "section": "3", "name": "hpevx", "url": "/docs/linux/man/3-hpevx/", "title": "hpevx(3)", "description": "hpevx – {hp,sp}evx: eig, bisection"}
+{"id": 383424, "section": "3", "name": "hpgst", "url": "/docs/linux/man/3-hpgst/", "title": "hpgst(3)", "description": "hpgst – {hp,sp}gst: reduction to standard form, packed"}
+{"id": 383425, "section": "3", "name": "hpgv", "url": "/docs/linux/man/3-hpgv/", "title": "hpgv(3)", "description": "hpgv – {hp,sp}gv: eig, QR iteration"}
+{"id": 383426, "section": "3", "name": "hpgv_driver", "url": "/docs/linux/man/3-hpgv_driver/", "title": "hpgv_driver(3)", "description": "hpgv_driver – --- packed ---"}
