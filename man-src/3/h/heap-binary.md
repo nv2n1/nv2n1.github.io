@@ -1,0 +1,19 @@
+---
+title: "Heap::Binary(3)"
+name: "heap-binary"
+section: "3"
+letter: "h"
+url: "/docs/linux/man/3-heap-binary/"
+description: "Heap::Binary – a binary heap to keep data partially sorted"
+---
+
+<p>Heap::Binary – a binary heap to keep data partially sorted</p> <h2>SYNOPSIS</h2>
+<pre><code>  use Heap::Binary;
+  $heap = Heap::Binary-&gt;new;
+  # see Heap(3) for usage</code></pre><h2>DESCRIPTION</h2>
+<p>Keeps an array of elements in heap order. The <i>heap</i> method of an element is used to store the index into the array that refers to the element.</p>
+<p>See Heap for details on using this module.</p> <h2>AUTHOR</h2>
+<p>John Macdonald, john@perlwolf.com</p> <h2>COPYRIGHT</h2>
+<p>Copyright 1998-2007, O'Reilly &amp; Associates.</p>
+<p>This code is distributed under the same copyright terms as perl itself.</p> <h2>SEE ALSO</h2>
+<p><b>Heap</b>(3), <b>Heap::Elem</b>(3).</p>
