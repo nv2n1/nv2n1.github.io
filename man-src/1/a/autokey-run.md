@@ -8,25 +8,20 @@ url: "/docs/linux/man/1-autokey-run/"
 description: "autokey-run – command-line execution utility for AutoKey"
 ---
 
-<p> autokey-run &#8211; command-line execution utility for AutoKey </p>
-<h2>SYNOPSIS</h2>
-<p> <code>autokey-run</code> -[s|p|f]<i>[name]</i></p>
-<h2>DESCRIPTION</h2>
-<p> This manual page briefly documents the <code>autokey-run</code> command. </p>
-<p> <code>autokey-run</code> A command-line execution utility for AutoKey, autokey-run allows you to initiate execution of phrases, scripts or folders from the command line.<br/>
- For more information refer to the online wiki at:<br/>
-&nbsp;<a rel="nofollow" href="http://code.google.com/p/autokey/w/list">http://code.google.com/p/autokey/w/list</a></p>
-<h2>OPTIONS</h2>
-<p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
-<dl>
-<dt><code>--help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>-l, --script [name]</code></dt>
-<dd> Run a script with the specified name.</dd>
-<dt><code>-c, --phrase [name]</code></dt>
-<dd> Paste a phrase with the specified name.</dd>
-<dt><code>-c, --folder [name]</code></dt>
-<dd> Display a popup menu for the specified folder.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Chris Dekter. </p>
-<p> This manual page was written by Chris Dekter &lt;cdekter [at] gmail.com&gt;. </p>
+<p>autokey-run – command-line execution utility for AutoKey</p> <h2>SYNOPSIS</h2>
+<pre><code>autokey-run -[s|p|f][name]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page briefly documents the <b>autokey-run</b> command.</p>
+<p><b>autokey-run</b> A command-line execution utility for AutoKey, autokey-run allows you to initiate execution of phrases, scripts or folders from the command line. <br/> For more information refer to the online wiki at: <br/> https://github.com/autokey/autokey/wiki</p> <h2>OPTIONS</h2>
+<p>This program follows the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.</p>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b>-s, --script [name]</b></dt> 
+<dd>Run a script with the specified name.</dd> 
+<dt><b>-p, --phrase [name]</b></dt> 
+<dd>Paste a phrase with the specified name.</dd> 
+<dt><b>-f, --folder [name]</b></dt> 
+<dd>Display a popup menu for the specified folder.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Chris Dekter.</p>
+<p>This manual page was written by Chris Dekter &lt;cdekter@gmail.com&gt;.</p>

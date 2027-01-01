@@ -5,58 +5,63 @@ name: "asip-status"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-asip-status/"
-description: "asip-status.pl – Queries AFP servers for their capabilities"
+description: "asip-status – Queries an AFP server for its capabilities"
 ---
 
-<p> asip-status.pl &#8211; Queries AFP servers for their capabilities </p>
-<h2>SYNOPSIS</h2>
-<p> <code>/usr/bin/asip-status.pl</code> ADDRESS<i>:PORT</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> <code>asip-status.pl</code> is a perl script that sends a FPGetSrvrInfo request to an AFP server at ADDRESS:PORT and displays the results, namely &quot;Machine type&quot;, the server&#8217;s name, supported AFP versions, UAMs and AFP flags, the &quot;server signature&quot; and the network addresses, the server provides AFP services on. </p>
-<p> When you don&#8217;t supply :PORT, then the default AFP port, 548, will be used.</p>
-<h2>EXAMPLES</h2>
-<dl>
-<dd>
-<pre>
-<code>/usr/bin/asip-status.pl</code> 192.168.21.2
-AFP reply from 192.168.21.2:548
+<p>asip-status – Queries an AFP server for its capabilities</p> <h2>Synopsis</h2>
+<p>asip-status [-4 | -6] [-d] [-i] [-x] [HOSTNAME] [PORT]</p><p>asip-status [-4 | -6] [-d] [-i] [-x] [HOSTNAME:PORT]</p><p>asip-status [-v | -version | --version]</p><h2>Description</h2>
+<p><b>asip-status</b> sends an FPGetSrvrInfo request to an AFP server at <i>HOSTNAME</i>:<i>PORT</i> and displays the results: “Machine type”, the server’s name, supported AFP versions, UAMs and AFP flags, the “server signature” and the network addresses that the server provides AFP services on.</p>
+<p>When you don’t supply <i>PORT</i>, then the default AFP port, 548, will be used.</p>
+<p>Starting with Netatalk 3.1.9, <b>asip-status</b> supports both IPv4 and IPv6. By default, your system automatically decides which protocol version to use. You can use <b>-4</b> or <b>-6</b> option to force IPv4 or IPv6, respectively.</p> <h2>Options</h2>
+<p><b>-4</b></p> <p>Use IPv4 only.</p> <p><b>-6</b></p> <p>Use IPv6 only.</p> <p><b>-d</b></p> <p>Enable debug output.</p> <p><b>-i</b></p> <p>Show icon if it exists.</p> <p><b>-x</b></p> <p>Enable hex dump output.</p> <p><b>-v</b>, <b>-version</b>, <b>--version</b></p> <p>Show version.</p> <h2>Examples</h2>
+<dl> 
+ 
+<dd> <pre>$ asip-status 192.168.1.15
+AFP reply from 192.168.1.15:548 via IPv4
 Flags: 1  Cmd: 3  ID: 57005
 Reply: DSIGetStatus
 Request ID: 57005
 Machine type: Macintosh
 AFP versions: AFPVersion 1.1,AFPVersion 2.0,AFPVersion 2.1,AFP2.2
 UAMs: Cleartxt passwrd,Randnum exchange,2-Way Randnum exchange
-Flags: SupportsCopyFile,SupportsChgPwd,SupportsServerMessages,
-SupportsServerSignature,SupportsTCP/IP,SupportsSuperClient
-Server name: PowerMac 9600/200
+Volume Icon &amp; Mask: Yes
+Flags:
+    SupportsCopyFile
+    SupportsChgPwd
+    SupportsServerMessages
+    SupportsServerSignature
+    SupportsTCP/IP
+    SupportsSuperClient
+Server name: bookchan
 Signature:
-04 c1 6e 59 04 c1 6e 59 04 c1 6e 59 04 c1 6e 59  ..nY..nY..nY..nY
-Network address: 192.168.21.2:548 (tcp/ip address and port)
-Network address: 10.20 (ddp address)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-<code>/usr/bin/asip-status.pl</code> 192.168.21.1:10548
-AFP reply from 192.168.21.1:10548
+04 1d 65 23 04 1d 65 23 04 1d 65 23 04 1d 65 23  ..e#..e#..e#..e#
+Network address: 192.168.1.15:548 (IPv4 address and port)
+Network address: 65280.128 (ddp address)
+$ asip-status myserver:10548
+AFP reply from myserver:10548 via IPv6
 Flags: 1  Cmd: 3  ID: 57005
 Reply: DSIGetStatus
 Request ID: 57005
-Machine type: Netatalk
-AFP versions: AFPVersion 1.1,AFPVersion 2.0,AFPVersion 2.1,AFP2.2,AFPX03,
-AFP3.1
-UAMs: Cleartxt passwrd,Randnum exchange,2-Way Randnum exchange,DHCAST128
-Flags: SupportsCopyFile,SupportsServerMessages,SupportsServerSignature,
-SupportsTCP/IP,SupportsSrvrNotifications,SupportsOpenDirectory,
-SupportsUTF8Servername,SupportsSuperClient
-Server name: Fire V480
+Machine type: Netatalk3.1.9
+AFP versions: AFP2.2,AFPX03,AFP3.1,AFP3.2,AFP3.3,AFP3.4
+UAMs: DHX2,DHCAST128
+Volume Icon &amp; Mask: Yes
+Flags:
+    SupportsCopyFile
+    SupportsServerMessages
+    SupportsServerSignature
+    SupportsTCP/IP
+    SupportsSrvrNotifications
+    SupportsOpenDirectory
+    SupportsUTF8Servername
+    SupportsUUIDs
+    SupportsExtSleep
+    SupportsSuperClient
+Server name: myserver
 Signature:
-83 29 cc 60 83 29 cc 60 83 29 cc 60 83 29 cc 60  .).`.).`.).`.).`
-Network address: 192.168.21.1:10548 (TCP/IP address and port)
-Network address: 65282.142 (ddp address)
-UTF8 Servername: Fire V480
-</pre>
-</dd></dl>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to the Netatalk-devel list &lt;netatalk-devel [at] lists.sourceforge.net&gt;. </p>
+ea 56 61 0d bf 29 36 31 fa 6a 8a 24 a8 f0 cc 1d  .Va..)61.j.$....
+Network address: [fd00:0000:0000:0000:0000:0000:0001:0160]:10548 (IPv6 address + port)
+UTF8 Servername: myserver
+</pre> </dd>
+</dl> <h2>Author</h2>
+<p>Contributors to the Netatalk Project (https://netatalk.io/contributors)</p>
