@@ -67,7 +67,14 @@ description: "SNMP::Info::Layer3::ArubaCX – SNMP Interface to L3 Devices runni
 <dl> 
 <dt>&quot;agg_ports&quot;</dt> 
 <dd>Returns a HASH reference mapping from slave to master port for each member of a port bundle on the device. Keys are ifIndex of the slave ports, Values are ifIndex of the corresponding master ports.</dd> 
-<dt>&quot;v_name&quot; =item &quot;qb_i_vlan&quot; =item &quot;i_vlan_type&quot; =item &quot;qb_v_egress&quot; =item &quot;qb_cv_egress&quot; =item &quot;qb_v_untagged&quot; =item &quot;qb_cv_untagged&quot; All overridden to return the VLAN data structures that we'd expect for a device that implements &quot;Q-BRIDGE-MIB&quot;, but with data from SNMP::Info::IEEE8021_Bridge at PBB 1.</dt> 
+<dt>&quot;v_name&quot;</dt>
+<dt>&quot;qb_i_vlan&quot;</dt>
+<dt>&quot;i_vlan_type&quot;</dt>
+<dt>&quot;qb_v_egress&quot;</dt>
+<dt>&quot;qb_cv_egress&quot;</dt>
+<dt>&quot;qb_v_untagged&quot;</dt>
+<dt>&quot;qb_cv_untagged&quot;</dt>
+<dd>All overridden to return the VLAN data structures that we'd expect for a device that implements &quot;Q-BRIDGE-MIB&quot;, but with data from SNMP::Info::IEEE8021_Bridge at PBB 1.</dd> 
 
 </dl> <h3>Table Methods imported from SNMP::Info::Layer3</h3>
 <p>See documentation in SNMP::Info::Layer3 for details.</p> <h3>Table Methods imported from SNMP::Info::IEEE802_Bridge</h3>
