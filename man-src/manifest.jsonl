@@ -10699,7 +10699,7 @@
 {"id": 301756, "section": "1", "name": "rstconv", "url": "/docs/linux/man/1-rstconv/", "title": "rstconv(1)", "description": "rstconv – The Free Pascal resource string converter tool."}
 {"id": 301757, "section": "1", "name": "rstpep2html", "url": "/docs/linux/man/1-rstpep2html/", "title": "rstpep2html(1)", "description": "rstpep2html – convert reST Python Enhancement Proposals to HTML"}
 {"id": 301758, "section": "1", "name": "rstream", "url": "/docs/linux/man/1-rstream/", "title": "rstream(1)", "description": "rstream – streaming over RDMA ping-pong test."}
-{"id": 301759, "section": "1", "name": "rsvg-convert", "url": "/docs/linux/man/1-rsvg-convert/", "title": "rsvg-convert(1)", "description": "rsvg-convert – turn SVG files into raster images."}
+{"id": 301759, "section": "1", "name": "rsvg-convert", "url": "/docs/linux/man/1-rsvg-convert/", "title": "rsvg-convert(1)", "description": "rsvg-convert – Render SVG documents to PNG images, or convert them to PDF or PS."}
 {"id": 301760, "section": "1", "name": "rsvg", "url": "/docs/linux/man/1-rsvg/", "title": "rsvg(1)", "description": "rsvg – Turn SVG files into raster images."}
 {"id": 301761, "section": "1", "name": "rsync-ssl", "url": "/docs/linux/man/1-rsync-ssl/", "title": "rsync-ssl(1)", "description": "rsync-ssl – a helper script for connecting to an ssl rsync daemon"}
 {"id": 301762, "section": "1", "name": "rsync", "url": "/docs/linux/man/1-rsync/", "title": "rsync(1)", "description": "rsync – a fast, versatile, local/remote file-copying tool"}
@@ -10741,10 +10741,10 @@
 {"id": 301798, "section": "1", "name": "rzxcheck", "url": "/docs/linux/man/1-rzxcheck/", "title": "rzxcheck(1)", "description": "rzxcheck – Check the signature in a ZX Spectrum RZX file"}
 {"id": 301799, "section": "1", "name": "rzxdump", "url": "/docs/linux/man/1-rzxdump/", "title": "rzxdump(1)", "description": "rzxdump – List contents of Sinclair ZX Spectrum input recording files"}
 {"id": 301800, "section": "1", "name": "rzxtool", "url": "/docs/linux/man/1-rzxtool/", "title": "rzxtool(1)", "description": "rzxtool – Modify Sinclair ZX Spectrum input recording files"}
-{"id": 301801, "section": "1", "name": "s-nail", "url": "/docs/linux/man/1-s-nail/", "title": "s-nail(1)", "description": "S-nail [v14.9.23] – send and receive Internet mail"}
+{"id": 301801, "section": "1", "name": "s-nail", "url": "/docs/linux/man/1-s-nail/", "title": "s-nail(1)", "description": "S-nail [v14.9.25] – send and receive Internet mail"}
 {"id": 301802, "section": "1", "name": "s2p", "url": "/docs/linux/man/1-s2p/", "title": "s2p(1)", "description": "psed – a stream editor"}
-{"id": 301803, "section": "1", "name": "s3fs", "url": "/docs/linux/man/1-s3fs/", "title": "s3fs(1)", "description": "s3fs – The S3 FUSE filesystem disk management utility"}
-{"id": 301804, "section": "1", "name": "sa-awl", "url": "/docs/linux/man/1-sa-awl/", "title": "sa-awl(1)", "description": "sa-awl – examine and manipulate SpamAssassin's auto-whitelist db"}
+{"id": 301803, "section": "1", "name": "s3fs", "url": "/docs/linux/man/1-s3fs/", "title": "s3fs(1)", "description": "S3FS – FUSE-based file system backed by Amazon S3"}
+{"id": 301804, "section": "1", "name": "sa-awl", "url": "/docs/linux/man/1-sa-awl/", "title": "sa-awl(1)", "description": "sa-awl – examine and manipulate SpamAssassin's auto-welcomelist db"}
 {"id": 301805, "section": "1", "name": "sa-compile", "url": "/docs/linux/man/1-sa-compile/", "title": "sa-compile(1)", "description": "sa-compile – compile SpamAssassin ruleset into native code"}
 {"id": 301806, "section": "1", "name": "sa-learn", "url": "/docs/linux/man/1-sa-learn/", "title": "sa-learn(1)", "description": "sa-learn – train SpamAssassin's Bayesian classifier"}
 {"id": 301807, "section": "1", "name": "sa-update", "url": "/docs/linux/man/1-sa-update/", "title": "sa-update(1)", "description": "sa-update – automate SpamAssassin rule updates"}
@@ -10763,7 +10763,7 @@
 {"id": 301820, "section": "1", "name": "salt-ssh", "url": "/docs/linux/man/1-salt-ssh/", "title": "salt-ssh(1)", "description": "salt-ssh – salt-ssh Documentation"}
 {"id": 301821, "section": "1", "name": "salt-syndic", "url": "/docs/linux/man/1-salt-syndic/", "title": "salt-syndic(1)", "description": "salt-syndic – salt-syndic Documentation"}
 {"id": 301822, "section": "1", "name": "salt-unity", "url": "/docs/linux/man/1-salt-unity/", "title": "salt-unity(1)", "description": ""}
-{"id": 301823, "section": "1", "name": "samdump2", "url": "/docs/linux/man/1-samdump2/", "title": "samdump2(1)", "description": "samdump2 retrieves syskey and extract hashes from Windows 2k/NT/XP/Vista SAM."}
+{"id": 301823, "section": "1", "name": "samdump2", "url": "/docs/linux/man/1-samdump2/", "title": "samdump2(1)", "description": "samdump2 – retrieves syskey and extract hashes from Windows 2k/NT/XP/Vista SAM."}
 {"id": 301824, "section": "1", "name": "samefile", "url": "/docs/linux/man/1-samefile/", "title": "samefile(1)", "description": "samefile – find identical files"}
 {"id": 301825, "section": "1", "name": "saml_assertion_init", "url": "/docs/linux/man/1-saml_assertion_init/", "title": "saml_assertion_init(1)", "description": "saml_assertion_init – ARC client to voms saml service, or arc aa service"}
 {"id": 301826, "section": "1", "name": "sample1d", "url": "/docs/linux/man/1-sample1d/", "title": "sample1d(1)", "description": "sample1d – Resample 1-D table data using splines"}
@@ -10797,9 +10797,9 @@
 {"id": 301854, "section": "1", "name": "scalap", "url": "/docs/linux/man/1-scalap/", "title": "scalap(1)", "description": "scalap – Scala class file decoder for the Scala 2 language"}
 {"id": 301855, "section": "1", "name": "scan-build", "url": "/docs/linux/man/1-scan-build/", "title": "scan-build(1)", "description": "scan-build – Clang static analyzer"}
 {"id": 301856, "section": "1", "name": "scan", "url": "/docs/linux/man/1-scan/", "title": "scan(1)", "description": "scan – produce a summary listing of nmh messages"}
-{"id": 301857, "section": "1", "name": "scan_mojibake", "url": "/docs/linux/man/1-scan_mojibake/", "title": "scan_mojibake(1)", "description": ""}
+{"id": 301857, "section": "1", "name": "scan_mojibake", "url": "/docs/linux/man/1-scan_mojibake/", "title": "scan_mojibake(1)", "description": "scan_mojibake – scan Perl source and report bad character encoding"}
 {"id": 301858, "section": "1", "name": "scanadf", "url": "/docs/linux/man/1-scanadf/", "title": "scanadf(1)", "description": "scanadf – acquire multiple images from a scanner equipped with an ADF"}
-{"id": 301859, "section": "1", "name": "scandeps", "url": "/docs/linux/man/1-scandeps/", "title": "scandeps(1)", "description": "scandeps.pl – Scan file prerequisites"}
+{"id": 301859, "section": "1", "name": "scandeps", "url": "/docs/linux/man/1-scandeps/", "title": "scandeps(1)", "description": "scandeps – Scan file prerequisites"}
 {"id": 301860, "section": "1", "name": "scandeps-pl", "url": "/docs/linux/man/1-scandeps-pl/", "title": "scandeps-pl(1)", "description": "scandeps.pl – Scan file prerequisites"}
 {"id": 301861, "section": "1", "name": "scanimage", "url": "/docs/linux/man/1-scanimage/", "title": "scanimage(1)", "description": "scanimage – scan an image"}
 {"id": 301862, "section": "1", "name": "scantv", "url": "/docs/linux/man/1-scantv/", "title": "scantv(1)", "description": "scantv – scan a v4l device for TV stations."}
@@ -10842,7 +10842,7 @@
 {"id": 301900, "section": "1", "name": "script", "url": "/docs/linux/man/1-script/", "title": "script(1)", "description": "script – make typescript of terminal session"}
 {"id": 301901, "section": "1", "name": "scriptlive", "url": "/docs/linux/man/1-scriptlive/", "title": "scriptlive(1)", "description": "scriptlive – re-run session typescripts, using timing information"}
 {"id": 301902, "section": "1", "name": "scriptreplay", "url": "/docs/linux/man/1-scriptreplay/", "title": "scriptreplay(1)", "description": "scriptreplay – play back typescripts, using timing information"}
-{"id": 301903, "section": "1", "name": "scrot", "url": "/docs/linux/man/1-scrot/", "title": "scrot(1)", "description": "scrot – capture a screenshot using imlib2"}
+{"id": 301903, "section": "1", "name": "scrot", "url": "/docs/linux/man/1-scrot/", "title": "scrot(1)", "description": "scrot – command line screen capture utility"}
 {"id": 301904, "section": "1", "name": "scrub", "url": "/docs/linux/man/1-scrub/", "title": "scrub(1)", "description": "scrub – write patterns on disk/file"}
 {"id": 301905, "section": "1", "name": "scs2ascii", "url": "/docs/linux/man/1-scs2ascii/", "title": "scs2ascii(1)", "description": "scs2ascii – convert IBM SCS printer data into ASCII"}
 {"id": 301906, "section": "1", "name": "scs2pdf", "url": "/docs/linux/man/1-scs2pdf/", "title": "scs2pdf(1)", "description": "scs2pdf – convert IBM SCS printer data into PDF"}
@@ -10884,7 +10884,7 @@
 {"id": 301942, "section": "1", "name": "sensors-conf-convert", "url": "/docs/linux/man/1-sensors-conf-convert/", "title": "sensors-conf-convert(1)", "description": "sensors-conf-convert – convert sensors.conf from lm-sensors 2 format to lm-sensors 3 format"}
 {"id": 301943, "section": "1", "name": "sensors", "url": "/docs/linux/man/1-sensors/", "title": "sensors(1)", "description": "sensors – print sensors information"}
 {"id": 301944, "section": "1", "name": "seq", "url": "/docs/linux/man/1-seq/", "title": "seq(1)", "description": "seq – print a sequence of numbers"}
-{"id": 301945, "section": "1", "name": "serdi", "url": "/docs/linux/man/1-serdi/", "title": "serdi(1)", "description": "serdi – Read and write RDF syntax"}
+{"id": 301945, "section": "1", "name": "serdi", "url": "/docs/linux/man/1-serdi/", "title": "serdi(1)", "description": "serdi – read and write RDF syntax"}
 {"id": 301946, "section": "1", "name": "seren", "url": "/docs/linux/man/1-seren/", "title": "seren(1)", "description": "Seren – A simple VoIP program to create conferences from the terminal"}
 {"id": 301947, "section": "1", "name": "serialver-java-1-6-0-openjdk", "url": "/docs/linux/man/1-serialver-java-1-6-0-openjdk/", "title": "serialver-java-1-6-0-openjdk(1)", "description": "serialver – The Serial Version Command"}
 {"id": 301948, "section": "1", "name": "serialver-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-serialver-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "serialver-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "serialver – The Serial Version Command"}
@@ -10941,7 +10941,7 @@
 {"id": 301999, "section": "1", "name": "sevmgr", "url": "/docs/linux/man/1-sevmgr/", "title": "sevmgr(1)", "description": "sevmgr –"}
 {"id": 302000, "section": "1", "name": "sevmgr_demo", "url": "/docs/linux/man/1-sevmgr_demo/", "title": "sevmgr_demo(1)", "description": "sevmgr_demo –"}
 {"id": 302001, "section": "1", "name": "sf2cfg", "url": "/docs/linux/man/1-sf2cfg/", "title": "sf2cfg(1)", "description": "sf2cfg – construct gt cfg files for SoundFonts"}
-{"id": 302002, "section": "1", "name": "sfcapd", "url": "/docs/linux/man/1-sfcapd/", "title": "sfcapd(1)", "description": "sfcapd – sflow capture daemon"}
+{"id": 302002, "section": "1", "name": "sfcapd", "url": "/docs/linux/man/1-sfcapd/", "title": "sfcapd(1)", "description": "sfcapd – sflow collector for sflow version v2/v4 and v5"}
 {"id": 302003, "section": "1", "name": "sfcbd", "url": "/docs/linux/man/1-sfcbd/", "title": "sfcbd(1)", "description": "sfcbd – Small-Footprint CIM Broker (sfcb)"}
 {"id": 302004, "section": "1", "name": "sfcbdump", "url": "/docs/linux/man/1-sfcbdump/", "title": "sfcbdump(1)", "description": "sfcbdump – sfcBroker repository dumper"}
 {"id": 302005, "section": "1", "name": "sfcbinst2mof", "url": "/docs/linux/man/1-sfcbinst2mof/", "title": "sfcbinst2mof(1)", "description": "sfcbinst2mof – Dump static instances to mof"}
@@ -10952,7 +10952,7 @@
 {"id": 302010, "section": "1", "name": "sfcbunstage", "url": "/docs/linux/man/1-sfcbunstage/", "title": "sfcbunstage(1)", "description": "sfcbstage – Script to remove provider MOF and registration files from the Small-Footprint CIM Broker (sfcb) staging area"}
 {"id": 302011, "section": "1", "name": "sfcbuuid", "url": "/docs/linux/man/1-sfcbuuid/", "title": "sfcbuuid(1)", "description": "sfcbuuid – Script to create a universally unique identifier for the installed Small-Footprint CIM Broker (sfcb)"}
 {"id": 302012, "section": "1", "name": "sfconv", "url": "/docs/linux/man/1-sfconv/", "title": "sfconv(1)", "description": "sfconv – A tool for converting the encoding of Standard Format (SF) files"}
-{"id": 302013, "section": "1", "name": "sfconvert", "url": "/docs/linux/man/1-sfconvert/", "title": "sfconvert(1)", "description": "sfconvert – convert audio files"}
+{"id": 302013, "section": "1", "name": "sfconvert", "url": "/docs/linux/man/1-sfconvert/", "title": "sfconvert(1)", "description": "sfconvert – convert between various audio formats"}
 {"id": 302014, "section": "1", "name": "sfddiff", "url": "/docs/linux/man/1-sfddiff/", "title": "sfddiff(1)", "description": "sfddiff – compare two font files"}
 {"id": 302015, "section": "1", "name": "sfdp", "url": "/docs/linux/man/1-sfdp/", "title": "sfdp(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 302016, "section": "1", "name": "sff2g3", "url": "/docs/linux/man/1-sff2g3/", "title": "sff2g3(1)", "description": "sff2g3 – convert CAPI SFF fax files into G3 fax files"}
@@ -10989,7 +10989,7 @@
 {"id": 302047, "section": "1", "name": "sha256deep", "url": "/docs/linux/man/1-sha256deep/", "title": "sha256deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 302048, "section": "1", "name": "sha256sum", "url": "/docs/linux/man/1-sha256sum/", "title": "sha256sum(1)", "description": "sha256sum – compute and check SHA256 message digest"}
 {"id": 302049, "section": "1", "name": "sha384sum", "url": "/docs/linux/man/1-sha384sum/", "title": "sha384sum(1)", "description": "sha384sum – compute and check SHA384 message digest"}
-{"id": 302050, "section": "1", "name": "sha3sum", "url": "/docs/linux/man/1-sha3sum/", "title": "sha3sum(1)", "description": ""}
+{"id": 302050, "section": "1", "name": "sha3sum", "url": "/docs/linux/man/1-sha3sum/", "title": "sha3sum(1)", "description": "sha3sum – Print or Check SHA-3 Checksums"}
 {"id": 302051, "section": "1", "name": "sha512sum", "url": "/docs/linux/man/1-sha512sum/", "title": "sha512sum(1)", "description": "sha512sum – compute and check SHA512 message digest"}
 {"id": 302052, "section": "1", "name": "shade-jar", "url": "/docs/linux/man/1-shade-jar/", "title": "shade-jar(1)", "description": "shade-jar – rename Java namespace in JAR file"}
 {"id": 302053, "section": "1", "name": "shapeclustering", "url": "/docs/linux/man/1-shapeclustering/", "title": "shapeclustering(1)", "description": "shapeclustering – shape clustering training for Tesseract"}

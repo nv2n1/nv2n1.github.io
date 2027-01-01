@@ -5,35 +5,18 @@ name: "scan_mojibake"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-scan_mojibake/"
-description: "scan_mojibake - scan Perl source and report bad character encoding"
+description: "scan_mojibake – scan Perl source and report bad character encoding"
 ---
 
-scan_mojibake - scan Perl source and report bad character encoding 
+<p>scan_mojibake – scan Perl source and report bad character encoding</p> <h2>VERSION</h2>
+<p>version 1.3</p> <h2>SYNOPSIS</h2>
+<pre><code> scan_mojibake [FILES|DIRS]</code></pre><h2>DESCRIPTION</h2>
+<p>Standalone CLI wrapper for the Test::Mojibake module.</p>
+<p>Does exactly the same as:</p>
 
-<h2>VERSION</h2>
-
- version 0.9
-
-<h2>SYNOPSIS</h2>
-
- <pre>
- scan_mojibake [FILES|DIRS]
-</pre>
-
-<h2>DESCRIPTION</h2>
-
- Standalone CLI wrapper for the Test::Mojibake module. 
-
- Does exactly the same as: 
-
- <pre>
- perl -MTest::Mojibake -e 'all_files_encoding_ok(@ARGV)' bin/ lib/ t/*.t
-</pre>
-
-<h2>EXAMPLE</h2>
-
- <pre><code>
-$ scan_mojibake bin / lib / t/*.t
+<pre> perl -MTest::Mojibake -e 'all_files_encoding_ok(@ARGV)' bin/ lib/ t/*.t
+</pre> <h2>EXAMPLE</h2>
+<pre> $ scan_mojibake bin/ lib/ t/*.t
  1..14
  ok 1 - Mojibake test for bin/scan_mojibake
  ok 2 - Mojibake test for lib/Test/Mojibake.pm
@@ -49,20 +32,11 @@ $ scan_mojibake bin / lib / t/*.t
  ok 12 - Mojibake test for t/05-encode.t
  ok 13 - Mojibake test for t/06-pp-vs-xs.t
  ok 14 - Mojibake test for t/07-broken-utf8.t
-</code></pre>
-
-<h2>SEE ALSO</h2>
-
-<dl>
-<dt>&bull;
-</dt><dd> Test::Mojibake</dd></dl>
-
-<h2>AUTHOR</h2>
-
- Stanislaw Pusep &lt;stas [at] sysd.org&gt;
-
-<h2>COPYRIGHT AND LICENSE</h2>
-
- This software is copyright (c) 2014 by Stanislaw Pusep. 
-
- This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.
+</pre> <h2>SEE ALSO</h2>
+<dl> 
+<dt>•</dt> 
+<dd>Test::Mojibake</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Stanislaw Pusep &lt;stas@sysd.org&gt;</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is copyright (c) 2017 by Stanislaw Pusep.</p>
+<p>This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.</p>

@@ -8,51 +8,9 @@ url: "/docs/linux/man/1-sfinfo/"
 description: "sfinfo – display information about audio files"
 ---
 
-<p> sfinfo &#8211; display information about audio files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>sfinfo</code> [<i>options</i>] <i>audio files</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> sfinfo prints information about the specified audio files, including file format, sample rate, duration, and audio data format. </p>
-<p> By default sfinfo displays information in a longer, multi-line format; specifying the --short or -s option produces a short, single-line summary. </p>
-<p> Any files which are not recognized as valid audio files will be ignored unless the --reporterror or -r option is given. The file formats currently supported by sfinfo are AIFF, AIFF-C, NeXT/Sun .snd/.au, WAVE, Berkeley/IRCAM/CARL Sound File, AVR, Amiga IFF/8SVX, Sample Vision, Creative Voice File, NIST SPHERE, and Core Audio Format.</p>
-<h2>OPTIONS</h2>
-<p> --short, -s</p>
-<dl>
-<dd> Print short single-line summary of each recognized audio file.</dd></dl>
-<p> --reporterror, -r</p>
-<dl>
-<dd> Print an error message if any of the specified files are not recognized as valid audio files.</dd></dl>
-<p> --help, -h</p>
-<dl>
-<dd> Print help message.</dd></dl>
-<p> --version, -v</p>
-<dl>
-<dd> Print version information.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Display summary of an audio file: </p>
-<dl>
-<dd>
-<pre>
-% sfinfo drum.aiff
-File Name      drum.aiff
-File Format    Audio Interchange File Format (aiff)
-Data Format    16-bit integer (2's complement, big endian)
-Audio Data     1569972 bytes begins at offset 54 (36 hex)
-               2 channels, 392493 frames
-Sampling Rate  44100.00 Hz
-Duration       8.900 seconds
-</pre>
-</dd></dl>
-<p> List all recognized audio files in the current directory using the short output format: </p>
-<dl>
-<dd>
-<pre>
-% sfinfo -s *
-    9.60s 44100.00 aiff  1ch 16b -- bass.aiff
-    8.90s 44100.00 aiff  2ch 16b -- drum.aiff
-</pre>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-sfconvert/">sfconvert</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> Michael Pruett &lt;michael [at] 68k.org&gt; </p>
+<p>sfinfo – display information about audio files</p> <h2>SYNOPSIS</h2>
+<pre><code>sfinfo file1 file2 ...</code></pre><h2>DESCRIPTION</h2>
+<p>Given one or more input audio files, <b>sfinfo</b> displays information about the audio data and the sound file itself, like the file format, audio encoding, sampling rate, or duration. The file format must be one of those supported by <b>libaudiofile</b> (currently AIFF, AIFF-compressed, SUN/NeXT audio, WAVE, BICSF, AVR, IFF/8SVX, and NIST SPHERE), an error is emitted otherwise.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-sfconvert/">sfconvert</a></b>(1).</p> <h2>AUTHOR</h2>
+<p><b>sfinfo</b> was written by Michael Pruett &lt;michael@68k.org&gt;.</p>
+<p>This manual page was written by Daniel Kobras &lt;kobras@debian.org&gt; for the Debian GNU/Linux system (but may be used by others).</p>

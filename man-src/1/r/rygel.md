@@ -8,125 +8,80 @@ url: "/docs/linux/man/1-rygel/"
 description: "rygel – a collection of DLNA/UPnP AV services"
 ---
 
-<p> rygel &#8211; a collection of DLNA/UPnP AV services </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>rygel</code> [<code>options</code>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>rygel</code></p>
-<dd>is a home media solution that allows you to easily share audio, video and pictures, and control of media player on your home network. In technical terms it is both a UPnP AV MediaServer and MediaRenderer implemented through a plug-in mechanism. Interoperability with other devices in the market is achieved by conformance to very strict requirements of DLNA and on the fly conversion of media to format that client devices are capable of handling.</dd>
-<h2>OPTIONS</h2>
-<p> The program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show summary of options.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Show version of program.</dd></dl>
-<p> <code>-n</code>, <code>--network-interface=</code><i>INTERFACE</i></p>
-<dl>
-<dd> Set the network interfaces rygel listens on. Can be used multiple times for to configure multiple interfaces. <code>INTERFACE</code> can be an IP, a device name or an ESSID (Linux only).</dd></dl>
-<p> <code>-p</code>, <code>--port=</code><i>PORT</i></p>
-<dl>
-<dd> Set the listen-port.</dd></dl>
-<p> <code>-t</code>, <code>--disable-transcoding</code></p>
-<dl>
-<dd> Disable any transcoding.</dd></dl>
-<p> <code>-U</code>, <code>--disallow-upload</code></p>
-<dl>
-<dd> Disable uploading of media files via UPnP.</dd></dl>
-<p> <code>-D</code>, <code>--disallow-deletion</code></p>
-<dl>
-<dd> UPnP clients are not allowed to delete media files on the server.</dd></dl>
-<p> <code>-g</code>, <code>--log-level=</code><i>LEVEL</i></p>
-<dl>
-<dd> Comma-separated list of <i>DOMAIN</i>:<i>LEVEL</i> pairs, allowing to set the log level individually for each domain, where <i>DOMAIN</i> is eiher <code>&quot;*&quot;</code>, &quot;<code>rygel</code>&quot; or the name of a plugin. Allowed log levels are 1=critical, 2=error, 3=warning, 4=message/info, 5=debug.</dd></dl>
-<p> <code>-u</code>, <code>--plugin-path=</code><i>PATH</i></p>
-<dl>
-<dd> Set the plugin search path.</dd></dl>
-<p> <code>-e</code>, <code>--engine-path=</code><i>ENGINE_PATH</i></p>
-<dl>
-<dd> Set the media streaming and transcoding engine search path.</dd></dl>
-<p> <code>-d</code>, <code>--disable-plugin=</code><i>PLUGIN_NAME</i></p>
-<dl>
-<dd> Disable the plugin <i>PLUGIN_NAME</i>.</dd></dl>
-<p> <code>-i</code>, <code>--title=</code><i>PLUGIN_NAME</i><code>:</code><i>TITLE</i></p>
-<dl>
-<dd> Set the title of plugin <i>PLUGIN_NAME</i> to <i>TITLE</i> You can use this option more than once for every plugin you want to set the name of.</dd></dl>
-<p> <code>-o</code>, <code>--plugin-option=</code><i>PLUGIN_NAME</i><code>:</code> <i>OPTION</i><code>:</code><i>VALUE1[,VALUE2,&#8230;]</i></p>
-<dl>
-<dd> Set options for a plugin.</dd></dl>
-<p> <code>-P</code>, <code>--disable-upnp</code></p>
-<dl>
-<dd> Disable advertisement via UPnP and set rygel into streaming-only mode.</dd></dl>
-<p> <code>-c</code>, <code>--config=</code><i>CONFIG_FILE</i></p>
-<dl>
-<dd> Use <i>CONFIG_FILE</i> instead of ${XDG_CONFIG_DIR}/rygel.conf.</dd></dl>
-<p> <code>-s</code>, <code>--shutdown</code></p>
-<dl>
-<dd> Shutdown a currently running instance of rygel</dd></dl>
-<p> <code>-r</code>, <code>--replace</code></p>
-<dl>
-<dd> Replace the currently running instance of rygel with this instance. Short for <code>rygel -s &amp;&amp; rygel</code></dd></dl>
-<h2>FILES</h2>
-<p> /etc/rygel.conf</p>
-<dl>
-<dd> The system-wide configuration file to control the behaviour of rygel. See <code><a href="/docs/linux/man/5-rygel-conf/">rygel.conf</a></code>(5) for further details.</dd></dl>
-<p> ${XDG_CONFIG_DIR}/rygel.conf</p>
-<dl>
-<dd> The per-user configuration file to control the behaviour of rygel. See <code><a href="/docs/linux/man/5-rygel-conf/">rygel.conf</a></code>(5) for further details.</dd></dl>
-<p> ${XDG_CONFIG_DIR}/Rygel/*.xml</p>
-<dl>
-<dd> Cached UPnP device description files.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> <code>RYGEL_DISABLE_UPNP</code></p>
-<dl>
-<dd> Disable advertisement via UPnP and set rygel into streaming-only mode.</dd></dl>
-<p> <code>RYGEL_IFACE</code></p>
-<dl>
-<dd> Set the network interfaces to bind to.</dd></dl>
-<p> <code>RYGEL_PORT</code></p>
-<dl>
-<dd> Define the network port to bind to.</dd></dl>
-<p> <code>RYGEL_DISABLE_TRANSCODING</code></p>
-<dl>
-<dd> Disable transcoding globally.</dd></dl>
-<p> <code>RYGEL_LOG</code></p>
-<dl>
-<dd> Set the log level of rygel.</dd></dl>
-<p> <code>RYGEL_PLUGIN_PATH</code></p>
-<dl>
-<dd> Set the plugin search path of rygel.</dd></dl>
-<p> <code>RYGEL_ENGINE_PATH</code></p>
-<dl>
-<dd> Set the media streaming and transcoding engine search path for rygel.</dd></dl>
-<p> <code>RYGEL_MEDIA_ENGINE</code></p>
-<dl>
-<dd> Set a specific media streaming engine to pick up from the media engine search path.</dd></dl>
-<p> <code>RYGEL_DISABLE_UPLOAD</code></p>
-<dl>
-<dd> Disable media file upload via UPnP.</dd></dl>
-<p> <code>RYGEL_DISABLE_DELETION</code></p>
-<dl>
-<dd> Disable remote file deletion via UPnP.</dd></dl>
-<p> <code>RYGEL_PLUGIN_TIMEOUT</code></p>
-<dl>
-<dd> Set the time-out for finding the plugins. Useful to increase when running inside valgrind.</dd></dl>
-<p> <code>RYGEL_DATABASE_DEBUG</code></p>
-<dl>
-<dd> If set to 1, the database library will print the used SQL statements.</dd></dl>
-<p> Also for every plugin you can set the following environment variables: </p>
-<p> <code>RYGEL_PLUGIN_NAME_TITLE</code></p>
-<dl>
-<dd> Set the title of the plugin.</dd></dl>
-<p> <code>RYGEL_PLUGIN_NAME_ENABLED</code></p>
-<dl>
-<dd> Enable or disable the plugin.</dd></dl>
-<h2>BUGS</h2>
-<p> The BTS can be found at m[blue]<code><a rel="nofollow" href="https://gitlab.gnome.org/GNOME/rygel/issues">https://gitlab.gnome.org/GNOME/rygel/issues</a></code>m[].</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-rygel-conf/">rygel.conf</a></code>(5)</p>
-<h2>AUTHOR</h2>
-<p> <code>Jens Georg</code> &lt;mail [at] jensge.org&gt;</p>
-<dl>
-<dd> Wrote this manpage.</dd></dl>
+<p>rygel – a collection of DLNA/UPnP AV services</p> <h2>SYNOPSIS</h2>
+<pre><code>rygel [options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>rygel</b> is a home media solution that allows you to easily share audio, video and pictures, and control of media player on your home network. In technical terms it is both a UPnP AV MediaServer and MediaRenderer implemented through a plug-in mechanism. Interoperability with other devices in the market is achieved by conformance to very strict requirements of DLNA and on the fly conversion of media to format that client devices are capable of handling.</p> <h2>OPTIONS</h2>
+<p>The program follows the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Show summary of options.</p>
+<p><b>--version</b></p>
+<p>Show version of program.</p>
+<p><b>-n</b>, <b>--network-interface=</b><b></b><i>INTERFACE</i></p>
+<p>Set the network interfaces rygel listens on. Can be used multiple times for to configure multiple interfaces. <b>INTERFACE</b> can be an IP, a device name or an ESSID (Linux only).</p>
+<p><b>-p</b>, <b>--port=</b><b></b><i>PORT</i></p>
+<p>Set the listen-port.</p>
+<p><b>-t</b>, <b>--disable-transcoding</b></p>
+<p>Disable any transcoding.</p>
+<p><b>-U</b>, <b>--disallow-upload</b></p>
+<p>Disable uploading of media files via UPnP.</p>
+<p><b>-D</b>, <b>--disallow-deletion</b></p>
+<p>UPnP clients are not allowed to delete media files on the server.</p>
+<p><b>-g</b>, <b>--log-level=</b><b></b><i>LEVEL</i></p>
+<p>Comma-separated list of <i>DOMAIN</i>:<i>LEVEL</i> pairs, allowing to set the log level individually for each domain, where <i>DOMAIN</i> is eiher <b>&quot;*&quot;</b>, &quot;<b>rygel</b>&quot; or the name of a plugin. Allowed log levels are 1=critical, 2=error, 3=warning, 4=message/info, 5=debug.</p>
+<p><b>-u</b>, <b>--plugin-path=</b><b></b><i>PATH</i></p>
+<p>Set the plugin search path.</p>
+<p><b>-e</b>, <b>--engine-path=</b><b></b><i>ENGINE_PATH</i></p>
+<p>Set the media streaming and transcoding engine search path.</p>
+<p><b>-d</b>, <b>--disable-plugin=</b><b></b><i>PLUGIN_NAME</i></p>
+<p>Disable the plugin <i>PLUGIN_NAME</i>.</p>
+<p><b>-i</b>, <b>--title=</b><b></b><i>PLUGIN_NAME</i><b>:</b><b></b><i>TITLE</i></p>
+<p>Set the title of plugin <i>PLUGIN_NAME</i> to <i>TITLE</i> You can use this option more than once for every plugin you want to set the name of.</p>
+<p><b>-o</b>, <b>--plugin-option=</b><b></b><i>PLUGIN_NAME</i><b>:</b> <b></b><i>OPTION</i><b>:</b><b></b><i>VALUE1[,VALUE2,...]</i></p>
+<p>Set options for a plugin.</p>
+<p><b>-P</b>, <b>--disable-upnp</b></p>
+<p>Disable advertisement via UPnP and set rygel into streaming-only mode.</p>
+<p><b>-c</b>, <b>--config=</b><b></b><i>CONFIG_FILE</i></p>
+<p>Use <i>CONFIG_FILE</i> instead of ${XDG_CONFIG_DIR}/rygel.conf.</p>
+<p><b>-s</b>, <b>--shutdown</b></p>
+<p>Shutdown a currently running instance of rygel</p>
+<p><b>-r</b>, <b>--replace</b></p>
+<p>Replace the currently running instance of rygel with this instance. Short for <b>rygel -s &amp;&amp; rygel</b></p> <h2>FILES</h2>
+<p>/etc/rygel.conf</p>
+<p>The system-wide configuration file to control the behaviour of rygel. See <b><a href="/docs/linux/man/5-rygel-conf/">rygel.conf</a></b>(5) for further details.</p>
+<p>${XDG_CONFIG_DIR}/rygel.conf</p>
+<p>The per-user configuration file to control the behaviour of rygel. See <b><a href="/docs/linux/man/5-rygel-conf/">rygel.conf</a></b>(5) for further details.</p>
+<p>${XDG_CONFIG_DIR}/Rygel/*.xml</p>
+<p>Cached UPnP device description files.</p> <h2>ENVIRONMENT</h2>
+<p><b>RYGEL_DISABLE_UPNP</b></p>
+<p>Disable advertisement via UPnP and set rygel into streaming-only mode.</p>
+<p><b>RYGEL_IFACE</b></p>
+<p>Set the network interfaces to bind to.</p>
+<p><b>RYGEL_PORT</b></p>
+<p>Define the network port to bind to.</p>
+<p><b>RYGEL_DISABLE_TRANSCODING</b></p>
+<p>Disable transcoding globally.</p>
+<p><b>RYGEL_LOG</b></p>
+<p>Set the log level of rygel.</p>
+<p><b>RYGEL_PLUGIN_PATH</b></p>
+<p>Set the plugin search path of rygel.</p>
+<p><b>RYGEL_ENGINE_PATH</b></p>
+<p>Set the media streaming and transcoding engine search path for rygel.</p>
+<p><b>RYGEL_MEDIA_ENGINE</b></p>
+<p>Set a specific media streaming engine to pick up from the media engine search path.</p>
+<p><b>RYGEL_DISABLE_UPLOAD</b></p>
+<p>Disable media file upload via UPnP.</p>
+<p><b>RYGEL_DISABLE_DELETION</b></p>
+<p>Disable remote file deletion via UPnP.</p>
+<p><b>RYGEL_PLUGIN_TIMEOUT</b></p>
+<p>Set the time-out for finding the plugins. Useful to increase when running inside valgrind.</p>
+<p><b>RYGEL_DATABASE_DEBUG</b></p>
+<p>If set to 1, the database library will print the used SQL statements.</p>
+<p>Also for every plugin you can set the following environment variables:</p>
+<p><b>RYGEL_PLUGIN_NAME_TITLE</b></p>
+<p>Set the title of the plugin.</p>
+<p><b>RYGEL_PLUGIN_NAME_ENABLED</b></p>
+<p>Enable or disable the plugin.</p> <h2>BUGS</h2>
+<p>The BTS can be found at <b>https://gitlab.gnome.org/GNOME/rygel/issues</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-rygel-conf/">rygel.conf</a></b>(5)</p> <h2>AUTHOR</h2>
+<p><b>Jens Georg</b> &lt;mail@jensge.org&gt;</p>
+<p>Wrote this manpage.</p>
