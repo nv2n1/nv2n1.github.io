@@ -342,7 +342,8 @@ description: "GD.pm – Interface to Gd Graphics Library"
 <dt><b>$image</b><b>-&gt;rectangle($x1,$y1,$x2,$y2,$color)</b></dt> 
 <dd>This draws a rectangle with the specified color. (x1,y1) and (x2,y2) are the upper left and lower right corners respectively. Both real color indexes and the special colors gdBrushed, gdStyled and gdStyledBrushed are accepted. <p>Example:</p>  <pre>        $myImage-&gt;rectangle(10,10,100,100,$rose);
     </pre> </dd> 
-<dt><b>$image</b><b>-&gt;filledRectangle($x1,$y1,$x2,$y2,$color)</b> =item <b></b><b>$image</b><b>-&gt;setTile($otherimage)</b></dt> 
+<dt><b>$image</b><b>-&gt;filledRectangle($x1,$y1,$x2,$y2,$color)</b></dt>
+<dt><b>$image</b><b>-&gt;setTile($otherimage)</b></dt> 
 <dd>This draws a rectangle filled with the specified color. You can use a real color, or the special fill color gdTiled to fill the polygon with a pattern. <p>Example:</p>  <pre>        # read in a fill pattern and set it
         $tile = GD::Image-&gt;newFromPng('happyface.png');
         $myImage-&gt;setTile($tile); 

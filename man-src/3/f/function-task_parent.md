@@ -11,5 +11,5 @@ description: "function::task_parent – The task_struct of the parent task"
 <pre><code>    task_parent:long(task:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>task</i></p>
 <p>task_struct pointer</p> <h2>DESCRIPTION</h2>
-<p>This function returns the parent task_struct of the given task. This address can be passed to the various task_*() functions to extract more task-specific data.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the parent task_struct of the given task. This address can be passed to the various task_*() functions to extract more task-specific data.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

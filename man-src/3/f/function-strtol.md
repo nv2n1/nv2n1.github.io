@@ -13,5 +13,5 @@ description: "function::strtol – strtol - Convert a string to a long"
 <p>string to convert</p>
 <p><i>base</i></p>
 <p>the base to use</p> <h2>DESCRIPTION</h2>
-<p>This function converts the string representation of a number to an integer. The <i>base</i> parameter indicates the number base to assume for the string (eg. 16 for hex, 8 for octal, 2 for binary).</p> <h2>SEE ALSO0</h2>
+<p>This function converts the string representation of a number to an integer. The <i>base</i> parameter indicates the number base to assume for the string (eg. 16 for hex, 8 for octal, 2 for binary).</p> <h2>SEE ALSO</h2>
 <p><i>tapset::string</i>(3stap)</p>

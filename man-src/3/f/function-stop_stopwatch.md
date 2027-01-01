@@ -11,5 +11,5 @@ description: "function::stop_stopwatch – Stop a stopwatch"
 <pre><code>    stop_stopwatch(name:string)</code></pre><h2>ARGUMENTS</h2>
 <p><i>name</i></p>
 <p>the stopwatch name</p> <h2>DESCRIPTION</h2>
-<p>Stop stopwatch <i>name</i>. Creates stopwatch <i>name</i> if it does not currently exist.</p> <h2>SEE ALSO0</h2>
+<p>Stop stopwatch <i>name</i>. Creates stopwatch <i>name</i> if it does not currently exist.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::stopwatch</i>(3stap)</p>

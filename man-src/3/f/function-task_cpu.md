@@ -11,5 +11,5 @@ description: "function::task_cpu – The scheduled cpu of the task"
 <pre><code>    task_cpu:long(task:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>task</i></p>
 <p>task_struct pointer</p> <h2>DESCRIPTION</h2>
-<p>This function returns the scheduled cpu for the given task.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the scheduled cpu for the given task.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

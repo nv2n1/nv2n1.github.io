@@ -10,5 +10,5 @@ description: "function::stack_unused – Returns the amount of kernel stack curr
 <p>function::stack_unused – Returns the amount of kernel stack currently available</p> <h2>SYNOPSIS</h2>
 <pre><code>    stack_unused:long()</code></pre><h2>ARGUMENTS</h2>
 <p>None</p> <h2>DESCRIPTION</h2>
-<p>This function determines how many bytes are currently available in the kernel stack.</p> <h2>SEE ALSO0</h2>
+<p>This function determines how many bytes are currently available in the kernel stack.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::context</i>(3stap)</p>

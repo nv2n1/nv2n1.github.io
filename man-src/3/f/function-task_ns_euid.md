@@ -11,5 +11,5 @@ description: "function::task_ns_euid – The effective user identifier of the ta
 <pre><code>    task_ns_euid:long(task:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>task</i></p>
 <p>task_struct pointer</p> <h2>DESCRIPTION</h2>
-<p>This function returns the effective user id of the given task.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the effective user id of the given task.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

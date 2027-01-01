@@ -13,5 +13,5 @@ description: "function::stringat – Returns the char at a given position in the
 <p>the string to fetch the character from</p>
 <p><i>pos</i></p>
 <p>the position to get the character from (first character is 0)</p> <h2>DESCRIPTION</h2>
-<p>This function returns the character at a given position in the string or zero if the string doesn't have as many characters. Reports an error if pos is out of bounds.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the character at a given position in the string or zero if the string doesn't have as many characters. Reports an error if pos is out of bounds.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::string</i>(3stap)</p>

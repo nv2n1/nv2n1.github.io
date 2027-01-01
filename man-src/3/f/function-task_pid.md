@@ -11,5 +11,5 @@ description: "function::task_pid – The process identifier of the task"
 <pre><code>    task_pid:long(task:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>task</i></p>
 <p>task_struct pointer</p> <h2>DESCRIPTION</h2>
-<p>This fucntion returns the process id of the given task.</p> <h2>SEE ALSO0</h2>
+<p>This fucntion returns the process id of the given task.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

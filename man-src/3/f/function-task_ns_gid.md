@@ -11,5 +11,5 @@ description: "function::task_ns_gid – The group identifier of the task as seen
 <pre><code>    task_ns_gid:long(task:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>task</i></p>
 <p>task_struct pointer</p> <h2>DESCRIPTION</h2>
-<p>This function returns the group id of the given task as seen in in the given user namespace.</p> <h2>SEE ALSO0</h2>
+<p>This function returns the group id of the given task as seen in in the given user namespace.</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>

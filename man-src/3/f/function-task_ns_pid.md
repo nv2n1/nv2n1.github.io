@@ -11,5 +11,5 @@ description: "function::task_ns_pid – The process identifier of the task"
 <pre><code>    task_ns_pid:long(task:long)</code></pre><h2>ARGUMENTS</h2>
 <p><i>task</i></p>
 <p>task_struct pointer</p> <h2>DESCRIPTION</h2>
-<p>This fucntion returns the process id of the given task based on the specified pid namespace..</p> <h2>SEE ALSO0</h2>
+<p>This fucntion returns the process id of the given task based on the specified pid namespace..</p> <h2>SEE ALSO</h2>
 <p><i>tapset::task</i>(3stap)</p>
