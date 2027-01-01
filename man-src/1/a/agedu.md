@@ -8,171 +8,188 @@ url: "/docs/linux/man/1-agedu/"
 description: "agedu – correlate disk usage with last-access times to identify large and disused data"
 ---
 
-<p> <code>agedu</code> &#8211; correlate disk usage with last-access times to identify large and disused data</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-agedu &amp;nbsp;
-[&amp;nbsp; options &amp; nbsp;] &amp; nbsp;
-action &amp;nbsp;
-[action...]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <code>agedu</code> scans a directory tree and produces reports about how much disk space is used in each directory and subdirectory, and also how that usage of disk space corresponds to files with last-access times a long time ago. </p>
-<p> In other words, <code>agedu</code> is a tool you might use to help you free up disk space. It lets you see which directories are taking up the most space, as <code>du</code> does; but unlike <code>du</code>, it also distinguishes between large collections of data which are still in use and ones which have not been accessed in months or years &#8211; for instance, large archives downloaded, unpacked, used once, and never cleaned up. Where <code>du</code> helps you find what&#8217;s using your disk space, <code>agedu</code> helps you find what&#8217;s <i>wasting</i> your disk space. </p>
-<p> <code>agedu</code> has several operating modes. In one mode, it scans your disk and builds an index file containing a data structure which allows it to efficiently retrieve any information it might need. Typically, you would use it in this mode first, and then run it in one of a number of `query&#8217; modes to display a report of the disk space usage of a particular directory and its subdirectories. Those reports can be produced as plain text (much like <code>du</code>) or as HTML. <code>agedu</code> can even run as a miniature web server, presenting each directory&#8217;s HTML report with hyperlinks to let you navigate around the file system to similar reports for other directories. </p>
-<p> So you would typically start using <code>agedu</code> by telling it to do a scan of a directory tree and build an index. This is done with a command such as </p>
-<pre>
-$&nbsp;<code>agedu -s&nbsp;/home/fred</code>
-</pre>
-<p> which will build a large data file called <code>agedu.dat</code> in your current directory. (If that current directory is <i>inside</i> <code>/home/fred</code>, don&#8217;t worry &#8211; <code>agedu</code> is smart enough to discount its own index file.) </p>
-<p> Having built the index, you would now query it for reports of disk space usage. If you have a graphical web browser, the simplest and nicest way to query the index is by running <code>agedu</code> in web server mode: </p>
-<pre>
-$&nbsp;<code>agedu -w</code>
-</pre>
-<p> which will print (among other messages) a URL on its standard output along the lines of </p>
-<pre>
-URL:&nbsp;<a rel="nofollow" href="http://127.0.0.1:48638/">http://127.0.0.1:48638/</a>
-</pre>
-<p> (That URL will always begin with `<code>127.</code>&#8216;, meaning that it&#8217;s in the <code>localhost</code> address space. So only processes running on the same computer can even try to connect to that web server, and also there is access control to prevent other users from seeing it &#8211; see below for more detail.) </p>
-<p> Now paste that URL into your web browser, and you will be shown a graphical representation of the disk usage in <code>/home/fred</code> and its immediate subdirectories, with varying colours used to show the difference between disused and recently-accessed data. Click on any subdirectory to descend into it and see a report for its subdirectories in turn; click on parts of the pathname at the top of any page to return to higher-level directories. When you&#8217;ve finished browsing, you can just press Ctrl-D to send an end-of-file indication to <code>agedu</code>, and it will shut down. </p>
-<p> After that, you probably want to delete the data file <code>agedu.dat</code>, since it&#8217;s pretty large. In fact, the command <code>agedu -R</code> will do this for you; and you can chain <code>agedu</code> commands on the same command line, so that instead of the above you could have done </p>
-<pre>
-$&nbsp;<code>agedu -s&nbsp;/home/fred -w -R</code>
-</pre>
-<p> for a single self-contained run of <code>agedu</code> which builds its index, serves web pages from it, and cleans it up when finished. </p>
-<p> If you don&#8217;t have a graphical web browser, you can do text-based queries as well. Having scanned <code>/home/fred</code> as above, you might run </p>
-<pre>
-$&nbsp;<code>agedu -t&nbsp;/home/fred</code>
-</pre>
-<p> which again gives a summary of the disk usage in <code>/home/fred</code> and its immediate subdirectories; but this time <code>agedu</code> will print it on standard output, in much the same format as <code>du</code>. If you then want to find out how much <i>old</i> data is there, you can add the <code>-a</code> option to show only files last accessed a certain length of time ago. For example, to show only files which haven&#8217;t been looked at in six months or more: </p>
-<pre>
-$&nbsp;<code>agedu -t&nbsp;/home/fred -a 6m</code>
-</pre>
-<p> That&#8217;s the essence of what <code>agedu</code> does. It has other modes of operation for more complex situations, and the usual array of configurable options. The following sections contain a complete reference for all its functionality.</p>
-<h2>OPERATING MODES</h2>
-<p> This section describes the operating modes supported by <code>agedu</code>. Each of these is in the form of a command-line option, sometimes with an argument. Multiple operating-mode options may appear on the command line, in which case <code>agedu</code> will perform the specified actions one after another. For instance, as shown in the previous section, you might want to perform a disk scan and immediately launch a web server giving reports from that scan.</p>
-<dl>
-<dt><code>-s</code> <i>directory</i> or <code>--scan</code> <i>directory</i></dt>
-<dd> In this mode, <code>agedu</code> scans the file system starting at the specified directory, and indexes the results of the scan into a large data file which other operating modes can query.</dd>
-<dl>
-<dd>
-<p> By default, the scan is restricted to a single file system (since the expected use of <code>agedu</code> is that you would probably use it because a particular disk partition was running low on space). You can remove that restriction using the <code>--cross-fs</code> option; other configuration options allow you to include or exclude files or entire subdirectories from the scan. See the next section for full details of the configurable options. </p>
-<p> The index file is created with restrictive permissions, in case the file system you are scanning contains confidential information in its structure. </p>
-<p> Index files are dependent on the characteristics of the CPU architecture you created them on. You should not expect to be able to move an index file between different types of computer and have it continue to work. If you need to transfer the results of a disk scan to a different kind of computer, see the <code>-D</code> and <code>-L</code> options below.</dd></dl>
-<dt><code>-w</code> or <code>--web</code></dt>
-<dd> In this mode, <code>agedu</code> expects to find an index file already written. It allocates a network port, and starts up a web server on that port which serves reports generated from the index file. By default it invents its own URL and prints it out.</dd>
-<dl>
-<dd>
-<p> The web server runs until <code>agedu</code> receives an end-of-file event on its standard input. (The expected usage is that you run it from the command line, immediately browse web pages until you&#8217;re satisfied, and then press Ctrl-D.) </p>
-<p> In case the index file contains any confidential information about your file system, the web server protects the pages it serves from access by other people. On Linux, this is done transparently by means of using <code>/proc/net/tcp</code> to check the owner of each incoming connection; failing that, the web server will require a password to view the reports, and <code>agedu</code> will print the password it invented on standard output along with the URL. </p>
-<p> Configurable options for this mode let you specify your own address and port number to listen on, and also specify your own choice of authentication method (including turning authentication off completely) and a username and password of your choice.</dd></dl>
-<dt><code>-t</code> <i>directory</i> or <code>--text</code> <i>directory</i></dt>
-<dd> In this mode, <code>agedu</code> generates a textual report on standard output, listing the disk usage in the specified directory and all its subdirectories down to a fixed depth. By default that depth is 1, so that you see a report for <i>directory</i> itself and all of its immediate subdirectories. You can configure a different depth using <code>-d</code>, described in the next section.</dd>
-<dl>
-<dd>
-<p> Used on its own, <code>-t</code> merely lists the <i>total</i> disk usage in each subdirectory; <code>agedu</code>&#8216;s additional ability to distinguish unused from recently-used data is not activated. To activate it, use the <code>-a</code> option to specify a minimum age. </p>
-<p> The directory structure stored in <code>agedu</code>&#8216;s index file is treated as a set of literal strings. This means that you cannot refer to directories by synonyms. So if you ran <code>agedu -s .</code>, then all the path names you later pass to the <code>-t</code> option must be either `<code>.</code>&#8216; or begin with `<code>./</code>&#8216;. Similarly, symbolic links within the directory you scanned will not be followed; you must refer to each directory by its canonical, symlink-free pathname.</dd></dl>
-<dt><code>-R</code> or <code>--remove</code></dt>
-<dd> In this mode, <code>agedu</code> deletes its index file. Running just <code>agedu -R</code> on its own is therefore equivalent to typing <code>rm agedu.dat</code>. However, you can also put <code>-R</code> on the end of a command line to indicate that <code>agedu</code> should delete its index file after it finishes performing other operations.</dd>
-<dt><code>-D</code> or <code>--dump</code></dt>
-<dd> In this mode, <code>agedu</code> reads an existing index file and produces a dump of its contents on standard output. This dump can later be loaded into a new index file, perhaps on another computer.</dd>
-<dt><code>-L</code> or <code>--load</code></dt>
-<dd> In this mode, <code>agedu</code> expects to read a dump produced by the <code>-D</code> option from its standard input. It constructs an index file from that dump, exactly as it would have if it had read the same data from a disk scan in <code>-s</code> mode.</dd>
-<dt><code>-S</code> <i>directory</i> or <code>--scan-dump</code> <i>directory</i></dt>
-<dd> In this mode, <code>agedu</code> will scan a directory tree and convert the results straight into a dump on standard output, without generating an index file at all. So running <code>agedu -S /path</code> should produce equivalent output to that of <code>agedu -s /path -D</code>, except that the latter will produce an index file as a side effect whereas <code>-S</code> will not.</dd>
-<dl>
-<dd>
-<p> (The output will not be exactly <i>identical</i>, due to a difference in treatment of last-access times on directories. However, it should be effectively equivalent for most purposes. See the documentation of the <code>--dir-atime</code> option in the next section for further detail.)</dd></dl>
-<dt><code>-H</code> <i>directory</i> or <code>--html</code> <i>directory</i></dt>
-<dd> In this mode, <code>agedu</code> will generate an HTML report of the disk usage in the specified directory and its immediate subdirectories, in the same form that it serves from its web server in <code>-w</code> mode. However, this time, a single HTML report will be generated and simply written to standard output, with no hyperlinks pointing to other similar pages.</dd></dl>
-<h2>OPTIONS</h2>
-<p> This section describes the various configuration options that affect <code>agedu</code>&#8216;s operation in one mode or another. </p>
-<p> The following option affects nearly all modes (except <code>-S</code>):</p>
-<dl>
-<dt><code>-f</code> <i>filename</i> or <code>--file</code> <i>filename</i></dt>
-<dd> Specifies the location of the index file which <code>agedu</code> creates, reads or removes depending on its operating mode. By default, this is simply `<code>agedu.dat</code>&#8216;, in whatever is the current working directory when you run <code>agedu</code>.</dd></dl>
-<p> The following options affect the disk-scanning modes, <code>-s</code> and <code>-S</code>:</p>
-<dl>
-<dt><code>--cross-fs</code> and <code>--no-cross-fs</code></dt>
-<dd> These configure whether or not the disk scan is permitted to cross between different file systems. The default is not to: <code>agedu</code> will normally skip over subdirectories on which a different file system is mounted. This makes it convenient when you want to free up space on a particular file system which is running low. However, in other circumstances you might wish to see general information about the use of space no matter which file system it&#8217;s on (for instance, if your real concern is your backup media running out of space, and if your backups do not treat different file systems specially); in that situation, use <code>--cross-fs</code>.</dd>
-<dl>
-<dd>
-<p> (Note that this default is the opposite way round from the corresponding option in <code>du</code>.)</dd></dl>
-<dt><code>--prune</code> <i>wildcard</i> and <code>--prune-path</code> <i>wildcard</i></dt>
-<dd> These cause particular files or directories to be omitted entirely from the scan. If <code>agedu</code>&#8216;s scan encounters a file or directory whose name matches the wildcard provided to the <code>--prune</code> option, it will not include that file in its index, and also if it&#8217;s a directory it will skip over it and not scan its contents.</dd>
-<dl>
-<dd>
-<p> Note that in most Unix shells, wildcards will probably need to be escaped on the command line, to prevent the shell from expanding the wildcard before <code>agedu</code> sees it. </p>
-<p> <code>--prune-path</code> is similar to <code>--prune</code>, except that the wildcard is matched against the entire pathname instead of just the filename at the end of it. So whereas <code>--prune *a*b*</code> will match any file whose actual name contains an <code>a</code> somewhere before a <code>b</code>, <code>--prune-path *a*b*</code> will also match a file whose name contains <code>b</code> and which is inside a directory containing an <code>a</code>, or any file inside a directory of that form, and so on.</dd></dl>
-<dt><code>--exclude</code> <i>wildcard</i> and <code>--exclude-path</code> <i>wildcard</i></dt>
-<dd> These cause particular files or directories to be omitted from the index, but not from the scan. If <code>agedu</code>&#8216;s scan encounters a file or directory whose name matches the wildcard provided to the <code>--exclude</code> option, it will not include that file in its index &#8211; but unlike <code>--prune</code>, if the file in question is a directory it will still scan its contents and index them if they are not ruled out themselves by <code>--exclude</code> options.</dd>
-<dl>
-<dd>
-<p> As above, <code>--exclude-path</code> is similar to <code>--exclude</code>, except that the wildcard is matched against the entire pathname.</dd></dl>
-<dt><code>--include</code> <i>wildcard</i> and <code>--include-path</code> <i>wildcard</i></dt>
-<dd> These cause particular files or directories to be re-included in the index and the scan, if they had previously been ruled out by one of the above exclude or prune options. You can interleave include, exclude and prune options as you wish on the command line, and if more than one of them applies to a file then the last one takes priority.</dd>
-<dl>
-<dd>
-<p> For example, if you wanted to see only the disk space taken up by MP3 files, you might run </p>
-<pre><code>
-$ &amp;nbsp;
-agedu - s.--exclude &amp;nbsp;
-'*' &amp; nbsp;
---include &amp;nbsp;
-'*.mp3'
-</code></pre>
-<p> which will cause everything to be omitted from the scan, but then the MP3 files to be put back in. If you then wanted only a subset of those MP3s, you could then exclude some of them again by adding, say, `<code>--exclude-path &#8216;./queen/*&#8217;</code>&#8216; (or, more efficiently, `<code>--prune ./queen</code>&#8216;) on the end of that command. </p>
-<p> As with the previous two options, <code>--include-path</code> is similar to <code>--include</code> except that the wildcard is matched against the entire pathname.</dd></dl>
-<dt><code>--progress</code>, <code>--no-progress</code> and <code>--tty-progress</code></dt>
-<dd> When <code>agedu</code> is scanning a directory tree, it will typically print a one-line progress report every second showing where it has reached in the scan, so you can have some idea of how much longer it will take. (Of course, it can&#8217;t predict <i>exactly</i> how long it will take, since it doesn&#8217;t know which of the directories it hasn&#8217;t scanned yet will turn out to be huge.)</dd>
-<dl>
-<dd>
-<p> By default, those progress reports are displayed on <code>agedu</code>&#8216;s standard error channel, if that channel points to a terminal device. If you need to manually enable or disable them, you can use the above three options to do so: <code>--progress</code> unconditionally enables the progress reports, <code>--no-progress</code> unconditionally disables them, and <code>--tty-progress</code> reverts to the default behaviour which is conditional on standard error being a terminal.</dd></dl>
-<dt><code>--dir-atime</code> and <code>--no-dir-atime</code></dt>
-<dd> In normal operation, <code>agedu</code> ignores the atimes (last access times) on the <i>directories</i> it scans: it only pays attention to the atimes of the <i>files</i> inside those directories. This is because directory atimes tend to be reset by a lot of system administrative tasks, such as <code>cron</code> jobs which scan the file system for one reason or another &#8211; or even other invocations of <code>agedu</code> itself, though it tries to avoid modifying any atimes if possible. So the literal atimes on directories are typically not representative of how long ago the data in question was last accessed with real intent to use that data in particular.</dd>
-<dl>
-<dd>
-<p> Instead, <code>agedu</code> makes up a fake atime for every directory it scans, which is equal to the newest atime of any file in or below that directory (or the directory&#8217;s last <i>modification</i> time, whichever is newest). This is based on the assumption that all <i>important</i> accesses to directories are actually accesses to the files inside those directories, so that when any file is accessed all the directories on the path leading to it should be considered to have been accessed as well. </p>
-<p> In unusual cases it is possible that a directory itself might embody important data which is accessed by reading the directory. In that situation, <code>agedu</code>&#8216;s atime-faking policy will misreport the directory as disused. In the unlikely event that such directories form a significant part of your disk space usage, you might want to turn off the faking. The <code>--dir-atime</code> option does this: it causes the disk scan to read the original atimes of the directories it scans. </p>
-<p> The faking of atimes on directories also requires a processing pass over the index file after the main disk scan is complete. <code>--dir-atime</code> also turns this pass off. Hence, this option affects the <code>-L</code> option as well as <code>-s</code> and <code>-S</code>. </p>
-<p> (The previous section mentioned that there might be subtle differences between the output of <code>agedu -s /path -D</code> and <code>agedu -S /path</code>. This is why. Doing a scan with <code>-s</code> and then dumping it with <code>-D</code> will dump the fully faked atimes on the directories, whereas doing a scan-to-dump with <code>-S</code> will dump only <i>partially</i> faked atimes &#8211; specifically, each directory&#8217;s last modification time &#8211; since the subsequent processing pass will not have had a chance to take place. However, loading either of the resulting dump files with <code>-L</code> will perform the atime-faking processing pass, leading to the same data in the index file in each case. In normal usage it should be safe to ignore all of this complexity.)</dd></dl>
-<dt><code>--mtime</code></dt>
-<dd> This option causes <code>agedu</code> to index files by their last modification time instead of their last access time. You might want to use this if your last access times were completely useless for some reason: for example, if you had recently searched every file on your system, the system would have lost all the information about what files you hadn&#8217;t recently accessed before then. Using this option is liable to be less effective at finding genuinely wasted space than the normal mode (that is, it will be more likely to flag things as disused when they&#8217;re not, so you will have more candidates to go through by hand looking for data you don&#8217;t need), but may be better than nothing if your last-access times are unhelpful.</dd></dl>
-<p> The following option affects all the modes that generate reports: the web server mode <code>-w</code>, the stand-alone HTML generation mode <code>-H</code> and the text report mode <code>-t</code>.</p>
-<dl>
-<dt><code>--files</code></dt>
-<dd> This option causes <code>agedu</code>&#8216;s reports to list the individual files in each directory, instead of just giving a combined report for everything that&#8217;s not in a subdirectory.</dd></dl>
-<p> The following options affect the web server mode <code>-w</code>, and in one case also the stand-alone HTML generation mode <code>-H</code>:</p>
-<dl>
-<dt><code>-r</code> <i>age range</i> or <code>--age-range</code> <i>age range</i></dt>
-<dd> The HTML reports produced by <code>agedu</code> use a range of colours to indicate how long ago data was last accessed, running from red (representing the most disused data) to green (representing the newest). By default, the lengths of time represented by the two ends of that spectrum are chosen by examining the data file to see what range of ages appears in it. However, you might want to set your own limits, and you can do this using <code>-r</code>.</dd>
-<dl>
-<dd>
-<p> The argument to <code>-r</code> consists of a single age, or two ages separated by a minus sign. An age is a number, followed by one of `<code>y</code>&#8216; (years), `<code>m</code>&#8216; (months), `<code>w</code>&#8216; (weeks) or `<code>d</code>&#8216; (days). The first age in the range represents the oldest data, and will be coloured red in the HTML; the second age represents the newest, coloured green. If the second age is not specified, it will default to zero (so that green means data which has been accessed <i>just now</i>). </p>
-<p> For example, <code>-r 2y</code> will mark data in red if it has been unused for two years or more, and green if it has been accessed just now. <code>-r 2y-3m</code> will similarly mark data red if it has been unused for two years or more, but will mark it green if it has been accessed three months ago or later.</dd></dl>
-<dt><code>--address</code> <i>addr</i>[<code>:</code><i>port</i>]</dt>
-<dd> Specifies the network address and port number on which <code>agedu</code> should listen when running its web server. If you want <code>agedu</code> to listen for connections coming in from any source, you should probably specify the special IP address <code>0.0.0.0</code>. If the port number is omitted, an arbitrary unused port will be chosen for you and displayed.</dd>
-<dl>
-<dd>
-<p> If you specify this option, <code>agedu</code> will not print its URL on standard output (since you are expected to know what address you told it to listen to).</dd></dl>
-<dt><code>--auth</code> <i>auth-type</i></dt>
-<dd> Specifies how <code>agedu</code> should control access to the web pages it serves. The options are as follows:</dd>
-<dl>
-<dl>
-<dt><code>magic</code></dt>
-<dd> This option only works on Linux, and only when the incoming connection is from the same machine that <code>agedu</code> is running on. On Linux, the special file <code>/proc/net/tcp</code> contains a list of network connections currently known to the operating system kernel, including which user id created them. So <code>agedu</code> will look up each incoming connection in that file, and allow access if it comes from the same user id under which <code>agedu</code> itself is running. Therefore, in <code>agedu</code>&#8216;s normal web server mode, you can safely run it on a multi-user machine and no other user will be able to read data out of your index file.</dd>
-<dt><code>basic</code></dt>
-<dd> In this mode, <code>agedu</code> will use HTTP Basic authentication: the user will have to provide a username and password via their browser. <code>agedu</code> will normally make up a username and password for the purpose, but you can specify your own; see below.</dd>
-<dt><code>none</code></dt>
-<dd> In this mode, the web server is unauthenticated: anyone connecting to it has full access to the reports generated by <code>agedu</code>. Do not do this unless there is nothing confidential at all in your index file, or unless you are certain that nobody but you can run processes on your computer.</dd>
-<dt><code>default</code></dt>
-<dd> This is the default mode if you do not specify one of the above. In this mode, <code>agedu</code> will attempt to use Linux magic authentication, but if it detects at startup time that <code>/proc/net/tcp</code> is absent or non-functional then it will fall back to using HTTP Basic authentication and invent a user name and password.</dd></dl>
+<p><b>agedu</b> - correlate disk usage with last-access times to identify large and disused data</p> <h2>SYNOPSIS</h2>
+<pre><code>agedu [ options ] action [action...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>agedu</b> scans a directory tree and produces reports about how much disk space is used in each directory and subdirectory, and also how that usage of disk space corresponds to files with last-access times a long time ago.</p>
+<p>In other words, <b>agedu</b> is a tool you might use to help you free up disk space. It lets you see which directories are taking up the most space, as <b>du</b> does; but unlike <b>du</b>, it also distinguishes between large collections of data which are still in use and ones which have not been accessed in months or years - for instance, large archives downloaded, unpacked, used once, and never cleaned up. Where <b>du</b> helps you find what's using your disk space, <b>agedu</b> helps you find what's <i>wasting</i> your disk space.</p>
+<p><b>agedu</b> has several operating modes. In one mode, it scans your disk and builds an index file containing a data structure which allows it to efficiently retrieve any information it might need. Typically, you would use it in this mode first, and then run it in one of a number of `query' modes to display a report of the disk space usage of a particular directory and its subdirectories. Those reports can be produced as plain text (much like <b>du</b>) or as HTML. <b>agedu</b> can even run as a miniature web server, presenting each directory's HTML report with hyperlinks to let you navigate around the file system to similar reports for other directories.</p>
+<p>So you would typically start using <b>agedu</b> by telling it to do a scan of a directory tree and build an index. This is done with a command such as</p>
+
+<pre>$ <b>agedu -s /home/fred</b></pre>
+<p>which will build a large data file called <b>agedu.dat</b> in your current directory. (If that current directory is <i>inside</i> <b>/home/fred</b>, don't worry - <b>agedu</b> is smart enough to discount its own index file.)</p>
+<p>Having built the index, you would now query it for reports of disk space usage. If you have a graphical web browser, the simplest and nicest way to query the index is by running <b>agedu</b> in web server mode:</p>
+
+<pre>$ <b>agedu -w</b></pre>
+<p>which will print (among other messages) a URL on its standard output along the lines of</p>
+
+<pre>URL: http://127.0.0.1:48638/</pre>
+<p>(That URL will always begin with `<b>127.</b>', meaning that it's in the <b>localhost</b> address space. So only processes running on the same computer can even try to connect to that web server, and also there is access control to prevent other users from seeing it - see below for more detail.)</p>
+<p>Now paste that URL into your web browser, and you will be shown a graphical representation of the disk usage in <b>/home/fred</b> and its immediate subdirectories, with varying colours used to show the difference between disused and recently-accessed data. Click on any subdirectory to descend into it and see a report for its subdirectories in turn; click on parts of the pathname at the top of any page to return to higher-level directories. When you've finished browsing, you can just press Ctrl-D to send an end-of-file indication to <b>agedu</b>, and it will shut down.</p>
+<p>After that, you probably want to delete the data file <b>agedu.dat</b>, since it's pretty large. In fact, the command <b>agedu -R</b> will do this for you; and you can chain <b>agedu</b> commands on the same command line, so that instead of the above you could have done</p>
+
+<pre>$ <b>agedu -s /home/fred -w -R</b></pre>
+<p>for a single self-contained run of <b>agedu</b> which builds its index, serves web pages from it, and cleans it up when finished.</p>
+<p>In some situations, you might want to scan the directory structure of one computer, but run <b>agedu</b>'s user interface on another. In that case, you can do your scan using the <b>agedu -S</b> option in place of <b>agedu -s</b>, which will make <b>agedu</b> not bother building an index file but instead just write out its scan results in plain text on standard output; then you can funnel that output to the other machine using SSH (or whatever other technique you prefer), and there, run <b>agedu -L</b> to load in the textual dump and turn it into an index file. For example, you might run a command like this (plus any <b>ssh</b> options you need) on the machine you want to scan:</p>
+
+<pre>$ <b>agedu -S /home/fred | ssh indexing-machine agedu -L</b></pre>
+<p>or, equivalently, run something like this on the other machine:</p>
+
+<pre>$ <b>ssh machine-to-scan agedu -S /home/fred | agedu -L</b></pre>
+<p>Either way, the <b>agedu -L</b> command will create an <b>agedu.dat</b> index file, which you can then use with <b>agedu -w</b> just as above.</p>
+<p>(Another way to do this might be to build the index file on the first machine as normal, and then just copy it to the other machine once it's complete. However, for efficiency, the index file is formatted differently depending on the CPU architecture that <b>agedu</b> is compiled for. So if that doesn't match between the two machines - e.g. if one is a 32-bit machine and one 64-bit - then <b>agedu.dat</b> files written on one machine will not work on the other. The technique described above using <b>-S</b> and <b>-L</b> should work between any two machines.)</p>
+<p>If you don't have a graphical web browser, you can do text-based queries instead of using <b>agedu</b>'s web interface. Having scanned <b>/home/fred</b> in any of the ways suggested above, you might run</p>
+
+<pre>$ <b>agedu -t /home/fred</b></pre>
+<p>which again gives a summary of the disk usage in <b>/home/fred</b> and its immediate subdirectories; but this time <b>agedu</b> will print it on standard output, in much the same format as <b>du</b>. If you then want to find out how much <i>old</i> data is there, you can add the <b>-a</b> option to show only files last accessed a certain length of time ago. For example, to show only files which haven't been looked at in six months or more:</p>
+
+<pre>$ <b>agedu -t /home/fred -a 6m</b></pre>
+<p>That's the essence of what <b>agedu</b> does. It has other modes of operation for more complex situations, and the usual array of configurable options. The following sections contain a complete reference for all its functionality.</p> <h2>OPERATING MODES</h2>
+<p>This section describes the operating modes supported by <b>agedu</b>. Each of these is in the form of a command-line option, sometimes with an argument. Multiple operating-mode options may appear on the command line, in which case <b>agedu</b> will perform the specified actions one after another. For instance, as shown in the previous section, you might want to perform a disk scan and immediately launch a web server giving reports from that scan.</p>
+<dl> 
+<dt><b>-s</b> <i>directory</i> or <b>--scan</b> <i>directory</i></dt> 
+<dd>In this mode, <b>agedu</b> scans the file system starting at the specified directory, and indexes the results of the scan into a large data file which other operating modes can query.</dd>
+</dl> <p>By default, the scan is restricted to a single file system (since the expected use of <b>agedu</b> is that you would probably use it because a particular disk partition was running low on space). You can remove that restriction using the <b>--cross-fs</b> option; other configuration options allow you to include or exclude files or entire subdirectories from the scan. See the next section for full details of the configurable options.</p>
+<p>The index file is created with restrictive permissions, in case the file system you are scanning contains confidential information in its structure.</p>
+<p>Index files are dependent on the characteristics of the CPU architecture you created them on. You should not expect to be able to move an index file between different types of computer and have it continue to work. If you need to transfer the results of a disk scan to a different kind of computer, see the <b>-D</b> and <b>-L</b> options below.</p> <dl> 
+<dt><b>-w</b> or <b>--web</b></dt> 
+<dd>In this mode, <b>agedu</b> expects to find an index file already written. It allocates a network port, and starts up a web server on that port which serves reports generated from the index file. By default it invents its own URL and prints it out.</dd>
+</dl> <p>The web server runs until <b>agedu</b> receives an end-of-file event on its standard input. (The expected usage is that you run it from the command line, immediately browse web pages until you're satisfied, and then press Ctrl-D.) To disable the EOF behaviour, use the <b>--no-eof</b> option.</p>
+<p>In case the index file contains any confidential information about your file system, the web server protects the pages it serves from access by other people. On Linux, this is done transparently by means of using <b>/proc/net/tcp</b> to check the owner of each incoming connection; failing that, the web server will require a password to view the reports, and <b>agedu</b> will print the password it invented on standard output along with the URL.</p>
+<p>Configurable options for this mode let you specify your own address and port number to listen on, and also specify your own choice of authentication method (including turning authentication off completely) and a username and password of your choice.</p> <dl> 
+<dt><b>-t</b> <i>directory</i> or <b>--text</b> <i>directory</i></dt> 
+<dd>In this mode, <b>agedu</b> generates a textual report on standard output, listing the disk usage in the specified directory and all its subdirectories down to a given depth. By default that depth is 1, so that you see a report for <i>directory</i> itself and all of its immediate subdirectories. You can configure a different depth (or no depth limit) using <b>-d</b>, described in the next section.</dd>
+</dl> <p>Used on its own, <b>-t</b> merely lists the <i>total</i> disk usage in each subdirectory; <b>agedu</b>'s additional ability to distinguish unused from recently-used data is not activated. To activate it, use the <b>-a</b> option to specify a minimum age.</p>
+<p>The directory structure stored in <b>agedu</b>'s index file is treated as a set of literal strings. This means that you cannot refer to directories by synonyms. So if you ran <b>agedu -s .</b>, then all the path names you later pass to the <b>-t</b> option must be either `<b>.</b>' or begin with `<b>./</b>'. Similarly, symbolic links within the directory you scanned will not be followed; you must refer to each directory by its canonical, symlink-free pathname.</p> <dl> 
+<dt><b>-R</b> or <b>--remove</b></dt> 
+<dd>In this mode, <b>agedu</b> deletes its index file. Running just <b>agedu -R</b> on its own is therefore equivalent to typing <b>rm agedu.dat</b>. However, you can also put <b>-R</b> on the end of a command line to indicate that <b>agedu</b> should delete its index file after it finishes performing other operations.</dd> 
+<dt><b>-S</b> <i>directory</i> or <b>--scan-dump</b> <i>directory</i></dt> 
+<dd>In this mode, <b>agedu</b> will scan a directory tree and convert the results straight into a textual dump on standard output, without generating an index file at all. The dump data is intended for <b>agedu -L</b> to read.</dd> 
+<dt><b>-L</b> or <b>--load</b></dt> 
+<dd>In this mode, <b>agedu</b> expects to read a dump produced by the <b>-S</b> option from its standard input. It constructs an index file from that dump, exactly as it would have if it had read the same data from a disk scan in <b>-s</b> mode.</dd> 
+<dt><b>-D</b> or <b>--dump</b></dt> 
+<dd>In this mode, <b>agedu</b> reads an existing index file and produces a dump of its contents on standard output, in the same format used by <b>-S</b> and <b>-L</b>. This option could be used to convert an existing index file into a format acceptable to a different kind of computer, by dumping it using <b>-D</b> and then loading the dump back in on the other machine using <b>-L</b>.</dd>
+</dl> <p>(The output of <b>agedu -D</b> on an existing index file will not be exactly <i>identical</i> to what <b>agedu -S</b> would have originally produced, due to a difference in treatment of last-access times on directories. However, it should be effectively equivalent for most purposes. See the documentation of the <b>--dir-atime</b> option in the next section for further detail.)</p> <dl> 
+<dt><b>-H</b> <i>directory</i> or <b>--html</b> <i>directory</i></dt> 
+<dd>In this mode, <b>agedu</b> will generate an HTML report of the disk usage in the specified directory and its immediate subdirectories, in the same form that it serves from its web server in <b>-w</b> mode.</dd>
+</dl> <p>By default, a single HTML report will be generated and simply written to standard output, with no hyperlinks pointing to other similar pages. If you also specify the <b>-d</b> option (see below), <b>agedu</b> will instead write out a collection of HTML files with hyperlinks between them, and call the top-level file <b>index.html</b>.</p> <dl> 
+<dt><b>--cgi</b></dt> 
+<dd>In this mode, <b>agedu</b> will run as the bulk of a CGI script which provides the same set of web pages as the built-in web server would. It will read the usual CGI environment variables, and write CGI-style data to its standard output.</dd>
+</dl> <p>The actual CGI program itself should be a tiny wrapper around <b>agedu</b> which passes it the <b>--cgi</b> option, and also (probably) <b>-f</b> to locate the index file. <b>agedu</b> will do everything else. For example, your script might read</p>
+
+<pre>#!/bin/sh
+<i>/some/path/to/</i>agedu --cgi -f <i>/some/other/path/to/</i>agedu.dat</pre>
+<p>(Note that <b>agedu</b> will produce the <i>entire</i> CGI output, including status code, HTTP headers and the full HTML document. If you try to surround the call to <b>agedu --cgi</b> with code that adds your own HTML header and footer, you won't get the results you want, and <b>agedu</b>'s HTTP-level features such as auto-redirecting to canonical versions of URIs will stop working.)</p>
+<p>No access control is performed in this mode: restricting access to CGI scripts is assumed to be the job of the web server.</p> <dl> 
+<dt><b>--presort</b> and <b>--postsort</b></dt> 
+<dd>In these two modes, <b>agedu</b> will expect to read a textual data dump from its standard input of the form produced by <b>-S</b> (and <b>-D</b>). It will transform the data into a different version of its text dump format, and write the transformed version on standard output.</dd>
+</dl> <p>The ordinary dump file format is reasonably readable, but loading it into an index file using <b>agedu -L</b> requires it to be sorted in a specific order, which is complicated to describe and difficult to implement using ordinary Unix sorting tools. So if you want to construct your own data dump from a source of your own that <b>agedu</b> itself doesn't know how to scan, you will need to make sure it's sorted in the right order.</p>
+<p>To help with this, <b>agedu</b> provides a secondary dump format which is `sortable', in the sense that ordinary <b>sort</b>(<i>1</i>) without arguments will arrange it into the right order. However, the sortable format is much more unreadable and also twice the size, so you wouldn't want to write it directly!</p>
+<p>So the recommended procedure is to generate dump data in the ordinary format; then pipe it through <b>agedu --presort</b> to turn it into the sortable format; then sort it; <i>then</i> pipe it into <b>agedu -L</b> (which can accept either the normal or the sortable format as input). For example:</p>
+
+<pre><i>generate_custom_data.sh</i> | agedu --presort | sort | agedu -L</pre>
+<p>If you need to transform the sorted dump file back into the ordinary format, <b>agedu --postsort</b> can do that. But since <b>agedu -L</b> can accept either format as input, you may not need to.</p> <dl> 
+<dt><b>-h</b> or <b>--help</b></dt> 
+<dd>Causes <b>agedu</b> to print some help text and terminate immediately.</dd> 
+<dt><b>-V</b> or <b>--version</b></dt> 
+<dd>Causes <b>agedu</b> to print its version number and terminate immediately.</dd>
+</dl> <h2>OPTIONS</h2>
+<p>This section describes the various configuration options that affect <b>agedu</b>'s operation in one mode or another.</p>
+<p>The following option affects nearly all modes (except <b>-S</b>):</p>
+<dl> 
+<dt><b>-f</b> <i>filename</i> or <b>--file</b> <i>filename</i></dt> 
+<dd>Specifies the location of the index file which <b>agedu</b> creates, reads or removes depending on its operating mode. By default, this is simply `<b>agedu.dat</b>', in whatever is the current working directory when you run <b>agedu</b>.</dd>
 </dl>
-<dt><code>--auth-file</code> <i>filename</i> or <code>--auth-fd</code> <i>fd</i></dt>
-<dd> When <code>agedu</code> is using HTTP Basic authentication, these options allow you to specify your own user name and password. If you specify <code>--auth-file</code>, these will be read from the specified file; if you specify <code>--auth-fd</code> they will instead be read from a given file descriptor which you should have arranged to pass to <code>agedu</code>. In either case, the authentication details should consist of the username, followed by a colon, followed by the password, followed <i>immediately</i> by end of file (no trailing newline, or else it will be considered part of the password).</dd></dl>
-<h2>LIMITATIONS</h2>
-<p> The data file is pretty large. The core of <code>agedu</code> is the tree-based data structure it uses in its index in order to efficiently perform the queries it needs; this data structure requires <code>O(N log N)</code> storage. This is larger than you might expect; a scan of my own home directory, containing half a million files and directories and about 20Gb of data, produced an index file over 60Mb in size. Furthermore, since the data file must be memory-mapped during most processing, it can never grow larger than available address space, so a <i>really</i> big filesystem may need to be indexed on a 64-bit computer. (This is one reason for the existence of the <code>-D</code> and <code>-L</code> options: you can do the scanning on the machine with access to the filesystem, and the indexing on a machine big enough to handle it.) </p>
-<p> The data structure also does not usefully permit access control within the data file, so it would be difficult &#8211; even given the willingness to do additional coding &#8211; to run a system-wide <code>agedu</code> scan on a <code>cron</code> job and serve the right subset of reports to each user. </p>
-<p> In certain circumstances, <code>agedu</code> can report false positives (reporting files as disused which are in fact in use) as well as the more benign false negatives (reporting files as in use which are not). This arises when a file is, semantically speaking, `read&#8217; without actually being physically <i>read</i>. Typically this occurs when a program checks whether the file&#8217;s mtime has changed and only bothers re-reading it if it has; programs which do this include <code>rsync</code>(<i>1</i>) and <code>make</code>(<i>1</i>). Such programs will fail to update the atime of unmodified files despite depending on their continued existence; a directory full of such files will be reported as disused by <code>agedu</code> but deleting them will cause trouble.</p>
-<h2>LICENCE</h2>
-<p> <code>agedu</code> is free software, distributed under the MIT licence. Type <code>agedu --licence</code> to see the full licence text. </p>
+<p>The following options affect the disk-scanning modes, <b>-s</b> and <b>-S</b>:</p>
+<dl> 
+<dt><b>--cross-fs</b> and <b>--no-cross-fs</b></dt> 
+<dd>These configure whether or not the disk scan is permitted to cross between different file systems. The default is not to: <b>agedu</b> will normally skip over subdirectories on which a different file system is mounted. This makes it convenient when you want to free up space on a particular file system which is running low. However, in other circumstances you might wish to see general information about the use of space no matter which file system it's on (for instance, if your real concern is your backup media running out of space, and if your backups do not treat different file systems specially); in that situation, use <b>--cross-fs</b>.</dd>
+</dl> <p>(Note that this default is the opposite way round from the corresponding option in <b>du</b>.)</p> <dl> 
+<dt><b>--prune</b> <i>wildcard</i> and <b>--prune-path</b> <i>wildcard</i></dt> 
+<dd>These cause particular files or directories to be omitted entirely from the scan. If <b>agedu</b>'s scan encounters a file or directory whose name matches the wildcard provided to the <b>--prune</b> option, it will not include that file in its index, and also if it's a directory it will skip over it and not scan its contents.</dd>
+</dl> <p>Note that in most Unix shells, wildcards will probably need to be escaped on the command line, to prevent the shell from expanding the wildcard before <b>agedu</b> sees it.</p>
+<p><b>--prune-path</b> is similar to <b>--prune</b>, except that the wildcard is matched against the entire pathname instead of just the filename at the end of it. So whereas <b>--prune *a*b*</b> will match any file whose actual name contains an <b>a</b> somewhere before a <b>b</b>, <b>--prune-path *a*b*</b> will also match a file whose name contains <b>b</b> and which is inside a directory containing an <b>a</b>, or any file inside a directory of that form, and so on.</p> <dl> 
+<dt><b>--exclude</b> <i>wildcard</i> and <b>--exclude-path</b> <i>wildcard</i></dt> 
+<dd>These cause particular files or directories to be omitted from the index, but not from the scan. If <b>agedu</b>'s scan encounters a file or directory whose name matches the wildcard provided to the <b>--exclude</b> option, it will not include that file in its index - but unlike <b>--prune</b>, if the file in question is a directory it will still scan its contents and index them if they are not ruled out themselves by <b>--exclude</b> options.</dd>
+</dl> <p>As above, <b>--exclude-path</b> is similar to <b>--exclude</b>, except that the wildcard is matched against the entire pathname.</p> <dl> 
+<dt><b>--include</b> <i>wildcard</i> and <b>--include-path</b> <i>wildcard</i></dt> 
+<dd>These cause particular files or directories to be re-included in the index and the scan, if they had previously been ruled out by one of the above exclude or prune options. You can interleave include, exclude and prune options as you wish on the command line, and if more than one of them applies to a file then the last one takes priority.</dd>
+</dl> <p>For example, if you wanted to see only the disk space taken up by MP3 files, you might run</p>
+
+<pre>$ <b>agedu -s . --exclude '*' --include '*.mp3'</b></pre>
+<p>which will cause everything to be omitted from the scan, but then the MP3 files to be put back in. If you then wanted only a subset of those MP3s, you could then exclude some of them again by adding, say, `<b>--exclude-path './queen/*'</b>' (or, more efficiently, `<b>--prune ./queen</b>') on the end of that command.</p>
+<p>As with the previous two options, <b>--include-path</b> is similar to <b>--include</b> except that the wildcard is matched against the entire pathname.</p> <dl> 
+<dt><b>--progress</b>, <b>--no-progress</b> and <b>--tty-progress</b></dt> 
+<dd>When <b>agedu</b> is scanning a directory tree, it will typically print a one-line progress report every second showing where it has reached in the scan, so you can have some idea of how much longer it will take. (Of course, it can't predict <i>exactly</i> how long it will take, since it doesn't know which of the directories it hasn't scanned yet will turn out to be huge.)</dd>
+</dl> <p>By default, those progress reports are displayed on <b>agedu</b>'s standard error channel, if that channel points to a terminal device. If you need to manually enable or disable them, you can use the above three options to do so: <b>--progress</b> unconditionally enables the progress reports, <b>--no-progress</b> unconditionally disables them, and <b>--tty-progress</b> reverts to the default behaviour which is conditional on standard error being a terminal.</p> <dl> 
+<dt><b>--dir-atime</b> and <b>--no-dir-atime</b></dt> 
+<dd>In normal operation, <b>agedu</b> ignores the atimes (last access times) on the <i>directories</i> it scans: it only pays attention to the atimes of the <i>files</i> inside those directories. This is because directory atimes tend to be reset by a lot of system administrative tasks, such as <b>cron</b> jobs which scan the file system for one reason or another - or even other invocations of <b>agedu</b> itself, though it tries to avoid modifying any atimes if possible. So the literal atimes on directories are typically not representative of how long ago the data in question was last accessed with real intent to use that data in particular.</dd>
+</dl> <p>Instead, <b>agedu</b> makes up a fake atime for every directory it scans, which is equal to the newest atime of any file in or below that directory (or the directory's last <i>modification</i> time, whichever is newest). This is based on the assumption that all <i>important</i> accesses to directories are actually accesses to the files inside those directories, so that when any file is accessed all the directories on the path leading to it should be considered to have been accessed as well.</p>
+<p>In unusual cases it is possible that a directory itself might embody important data which is accessed by reading the directory. In that situation, <b>agedu</b>'s atime-faking policy will misreport the directory as disused. In the unlikely event that such directories form a significant part of your disk space usage, you might want to turn off the faking. The <b>--dir-atime</b> option does this: it causes the disk scan to read the original atimes of the directories it scans.</p>
+<p>The faking of atimes on directories also requires a processing pass over the index file after the main disk scan is complete. <b>--dir-atime</b> also turns this pass off. Hence, this option affects the <b>-L</b> option as well as <b>-s</b> and <b>-S</b>.</p>
+<p>(The previous section mentioned that there might be subtle differences between the output of <b>agedu -s /path -D</b> and <b>agedu -S /path</b>. This is why. Doing a scan with <b>-s</b> and then dumping it with <b>-D</b> will dump the fully faked atimes on the directories, whereas doing a scan-to-dump with <b>-S</b> will dump only <i>partially</i> faked atimes - specifically, each directory's last modification time - since the subsequent processing pass will not have had a chance to take place. However, loading either of the resulting dump files with <b>-L</b> will perform the atime-faking processing pass, leading to the same data in the index file in each case. In normal usage it should be safe to ignore all of this complexity.)</p> <dl> 
+<dt><b>--mtime</b></dt> 
+<dd>This option causes <b>agedu</b> to index files by their last modification time instead of their last access time. You might want to use this if your last access times were completely useless for some reason: for example, if you had recently searched every file on your system, the system would have lost all the information about what files you hadn't recently accessed before then. Using this option is liable to be less effective at finding genuinely wasted space than the normal mode (that is, it will be more likely to flag things as disused when they're not, so you will have more candidates to go through by hand looking for data you don't need), but may be better than nothing if your last-access times are unhelpful.</dd>
+</dl> <p>Another use for this mode might be to find <i>recently created</i> large data. If your disk has been gradually filling up for years, the default mode of <b>agedu</b> will let you find unused data to delete; but if you know your disk had plenty of space recently and now it's suddenly full, and you suspect that some rogue program has left a large core dump or output file, then <b>agedu --mtime</b> might be a convenient way to locate the culprit.</p> <dl> 
+<dt><b>--logicalsize</b></dt> 
+<dd>This option causes <b>agedu</b> to consider the size of each file to be its `logical' size, rather than the amount of space it consumes on disk. (That is, it will use <b>st_size</b> instead of <b>st_blocks</b> in the data returned from <b>stat</b>(<i>2</i>).) This option makes <b>agedu</b> less accurate at reporting how much of your disk is used, but it might be useful in specialist cases, such as working around a file system that is misreporting physical sizes.</dd>
+</dl> <p>For most files, the physical size of a file will be larger than the logical size, reflecting the fact that filesystem layouts generally allocate a whole number of blocks of the disk to each file, so some space is wasted at the end of the last block. So counting only the logical file size will typically cause under-reporting of the disk usage (perhaps <i>large</i> under-reporting in the case of a very large number of very small files).</p>
+<p>On the other hand, sometimes a file with a very large logical size can have `holes' where no data is actually stored, in which case using the logical size of the file will <i>over</i>-report its disk usage. So the use of logical sizes can give wrong answers in both directions.</p> <p>The following option affects all the modes that generate reports: the web server mode <b>-w</b>, the stand-alone HTML generation mode <b>-H</b> and the text report mode <b>-t</b>.</p>
+<dl> 
+<dt><b>--files</b></dt> 
+<dd>This option causes <b>agedu</b>'s reports to list the individual files in each directory, instead of just giving a combined report for everything that's not in a subdirectory.</dd>
+</dl>
+<p>The following option affects the text report mode <b>-t</b>.</p>
+<dl> 
+<dt><b>-a</b> <i>age</i> or <b>--age</b> <i>age</i></dt> 
+<dd>This option tells <b>agedu</b> to report only files of at least the specified age. An age is specified as a number, followed by one of `<b>y</b>' (years), `<b>m</b>' (months), `<b>w</b>' (weeks) or `<b>d</b>' (days). (This syntax is also used by the <b>-r</b> option.) For example, <b>-a 6m</b> will produce a text report which includes only files at least six months old.</dd>
+</dl>
+<p>The following options affect the stand-alone HTML generation mode <b>-H</b> and the text report mode <b>-t</b>.</p>
+<dl> 
+<dt><b>-d</b> <i>depth</i> or <b>--depth</b> <i>depth</i></dt> 
+<dd>This option controls the maximum depth to which <b>agedu</b> recurses when generating a text or HTML report.</dd>
+</dl> <p>In text mode, the default is 1, meaning that the report will include the directory given on the command line and all of its immediate subdirectories. A depth of two includes another level below that, and so on; a depth of zero means <i>only</i> the directory on the command line.</p>
+<p>In HTML mode, specifying this option switches <b>agedu</b> from writing out a single HTML file to writing out multiple files which link to each other. A depth of 1 means <b>agedu</b> will write out an HTML file for the given directory and also one for each of its immediate subdirectories.</p>
+<p>If you want <b>agedu</b> to recurse as deeply as possible, give the special word `<b>max</b>' as an argument to <b>-d</b>.</p> <dl> 
+<dt><b>-o</b> <i>filename</i> or <b>--output</b> <i>filename</i></dt> 
+<dd>This option is used to specify an output file for <b>agedu</b> to write its report to. In text mode or single-file HTML mode, the argument is treated as the name of a file. In multiple-file HTML mode, the argument is treated as the name of a directory: the directory will be created if it does not already exist, and the output HTML files will be created inside it.</dd>
+</dl>
+<p>The following option affects only the stand-alone HTML generation mode <b>-H</b>, and even then, only in recursive mode (with <b>-d</b>):</p>
+<dl> 
+<dt><b>--numeric</b></dt> 
+<dd>This option tells <b>agedu</b> to name most of its output HTML files numerically. The root of the whole output file collection will still be called <b>index.html</b>, but all the rest will have names like <b>73.html</b> or <b>12525.html</b>. (The numbers are essentially arbitrary; in fact, they're indices of nodes in the data structure used by <b>agedu</b>'s index file.)</dd>
+</dl> <p>This system of file naming is less intuitive than the default of naming files after the sub-pathname they index. It's also less stable: the same pathname will not necessarily be represented by the same filename if <b>agedu -H</b> is re-run after another scan of the same directory tree. However, it does have the virtue that it keeps the filenames <i>short</i>, so that even if your directory tree is very deep, the output HTML files won't exceed any OS limit on filename length.</p> <p>The following options affect the web server mode <b>-w</b>, and in some cases also the stand-alone HTML generation mode <b>-H</b>:</p>
+<dl> 
+<dt><b>-r</b> <i>age range</i> or <b>--age-range</b> <i>age range</i></dt> 
+<dd>The HTML reports produced by <b>agedu</b> use a range of colours to indicate how long ago data was last accessed, running from red (representing the most disused data) to green (representing the newest). By default, the lengths of time represented by the two ends of that spectrum are chosen by examining the data file to see what range of ages appears in it. However, you might want to set your own limits, and you can do this using <b>-r</b>.</dd>
+</dl> <p>The argument to <b>-r</b> consists of a single age, or two ages separated by a minus sign. An age is a number, followed by one of `<b>y</b>' (years), `<b>m</b>' (months), `<b>w</b>' (weeks) or `<b>d</b>' (days). (This syntax is also used by the <b>-a</b> option.) The first age in the range represents the oldest data, and will be coloured red in the HTML; the second age represents the newest, coloured green. If the second age is not specified, it will default to zero (so that green means data which has been accessed <i>just now</i>).</p>
+<p>For example, <b>-r 2y</b> will mark data in red if it has been unused for two years or more, and green if it has been accessed just now. <b>-r 2y-3m</b> will similarly mark data red if it has been unused for two years or more, but will mark it green if it has been accessed three months ago or later.</p> <dl> 
+<dt><b>--address</b> <i>addr</i>[<b>:</b><i>port</i>]</dt> 
+<dd>Specifies the network address and port number on which <b>agedu</b> should listen when running its web server. If you want <b>agedu</b> to listen for connections coming in from any source, specify the address as the special value <b>ANY</b>. If the port number is omitted, an arbitrary unused port will be chosen for you and displayed.</dd>
+</dl> <p>If you specify this option, <b>agedu</b> will not print its URL on standard output (since you are expected to know what address you told it to listen to).</p> <dl> 
+<dt><b>--auth</b> <i>auth-type</i></dt> 
+<dd>Specifies how <b>agedu</b> should control access to the web pages it serves. The options are as follows:</dd>
+</dl> <dl> 
+<dt><b>magic</b></dt> 
+<dd>This option only works on Linux, and only when the incoming connection is from the same machine that <b>agedu</b> is running on. On Linux, the special file <b>/proc/net/tcp</b> contains a list of network connections currently known to the operating system kernel, including which user id created them. So <b>agedu</b> will look up each incoming connection in that file, and allow access if it comes from the same user id under which <b>agedu</b> itself is running. Therefore, in <b>agedu</b>'s normal web server mode, you can safely run it on a multi-user machine and no other user will be able to read data out of your index file.</dd> 
+<dt><b>basic</b></dt> 
+<dd>In this mode, <b>agedu</b> will use HTTP Basic authentication: the user will have to provide a username and password via their browser. <b>agedu</b> will normally make up a username and password for the purpose, but you can specify your own; see below.</dd> 
+<dt><b>none</b></dt> 
+<dd>In this mode, the web server is unauthenticated: anyone connecting to it has full access to the reports generated by <b>agedu</b>. Do not do this unless there is nothing confidential at all in your index file, or unless you are certain that nobody but you can run processes on your computer.</dd> 
+<dt><b>default</b></dt> 
+<dd>This is the default mode if you do not specify one of the above. In this mode, <b>agedu</b> will attempt to use Linux magic authentication, but if it detects at startup time that <b>/proc/net/tcp</b> is absent or non-functional then it will fall back to using HTTP Basic authentication and invent a user name and password.</dd>
+</dl> <dl> 
+<dt><b>--auth-file</b> <i>filename</i> or <b>--auth-fd</b> <i>fd</i></dt> 
+<dd>When <b>agedu</b> is using HTTP Basic authentication, these options allow you to specify your own user name and password. If you specify <b>--auth-file</b>, these will be read from the specified file; if you specify <b>--auth-fd</b> they will instead be read from a given file descriptor which you should have arranged to pass to <b>agedu</b>. In either case, the authentication details should consist of the username, followed by a colon, followed by the password, followed <i>immediately</i> by end of file (no trailing newline, or else it will be considered part of the password).</dd> 
+<dt><b>--title</b> <i>title</i></dt> 
+<dd>Specify the string that appears at the start of the <b>&lt;title&gt;</b> section of the output HTML pages. The default is `<b>agedu</b>'. This title is followed by a colon and then the path you're viewing within the index file. You might use this option if you were serving <b>agedu</b> reports for several different servers and wanted to make it clearer which one a user was looking at.</dd> 
+<dt><b>--launch</b> <i>shell-command</i></dt> 
+<dd>Specify a command to be run with the base URL of the web user interface, once the web server has started up. The command will be interpreted by <b>/bin/sh</b>, and the base URL will be appended to it as an extra argument word.</dd>
+</dl> <p>A typical use for this would be `<b>--launch=browse</b>', which uses the XDG `<b>browse</b>' command to automatically open the <b>agedu</b> web interface in your default browser. However, other uses are possible: for example, you could provide a command which communicates the URL to some other software that will use it for something.</p> <dl> 
+<dt><b>--no-eof</b></dt> 
+<dd>Stop <b>agedu</b> in web server mode from looking for end-of-file on standard input and treating it as a signal to terminate.</dd>
+</dl> <h2>LIMITATIONS</h2>
+<p>The data file is pretty large. The core of <b>agedu</b> is the tree-based data structure it uses in its index in order to efficiently perform the queries it needs; this data structure requires <b>O(N log N)</b> storage. This is larger than you might expect; a scan of my own home directory, containing half a million files and directories and about 20Gb of data, produced an index file over 60Mb in size. Furthermore, since the data file must be memory-mapped during most processing, it can never grow larger than available address space, so a <i>really</i> big filesystem may need to be indexed on a 64-bit computer. (This is one reason for the existence of the <b>-D</b> and <b>-L</b> options: you can do the scanning on the machine with access to the filesystem, and the indexing on a machine big enough to handle it.)</p>
+<p>The data structure also does not usefully permit access control within the data file, so it would be difficult - even given the willingness to do additional coding - to run a system-wide <b>agedu</b> scan on a <b>cron</b> job and serve the right subset of reports to each user.</p>
+<p>In certain circumstances, <b>agedu</b> can report false positives (reporting files as disused which are in fact in use) as well as the more benign false negatives (reporting files as in use which are not). This arises when a file is, semantically speaking, `read' without actually being physically <i>read</i>. Typically this occurs when a program checks whether the file's mtime has changed and only bothers re-reading it if it has; programs which do this include <b>rsync</b>(<i>1</i>) and <b>make</b>(<i>1</i>). Such programs will fail to update the atime of unmodified files despite depending on their continued existence; a directory full of such files will be reported as disused by <b>agedu</b> even in situations where deleting them will cause trouble.</p>
+<p>Finally, of course, <b>agedu</b>'s normal usage mode depends critically on the OS providing last-access times which are at least approximately right. So a file system mounted with Linux's `<b>noatime</b>' option, or the equivalent on any other OS, will not give useful results! (However, the Linux mount option `<b>relatime</b>', which distributions now tend to use by default, should be fine for all but specialist purposes: it reduces the accuracy of last-access times so that they might be wrong by up to 24 hours, but if you're looking for files that have been unused for months or years, that's not a problem.)</p> <h2>LICENCE</h2>
+<p><b>agedu</b> is free software, distributed under the MIT licence. Type <b>agedu --licence</b> to see the full licence text.</p>
