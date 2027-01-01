@@ -1,0 +1,34 @@
+---
+title: "rs256_pk_new(3)"
+name: "rs256_pk_new"
+section: "3"
+letter: "r"
+url: "/docs/linux/man/3-rs256_pk_new/"
+description: "rs256_pk_new, rs256_pk_free, rs256_pk_from_RSA, rs256_pk_from_EVP_PKEY, rs256_pk_from_ptr, rs256_pk_to_EVP_PKEY – FIDO2 COSE RS256 API"
+---
+
+<p><code>rs256_pk_new</code>, <code>rs256_pk_free</code>, <code>rs256_pk_from_RSA</code>, <code>rs256_pk_from_EVP_PKEY</code>, <code>rs256_pk_from_ptr</code>, <code>rs256_pk_to_EVP_PKEY</code> – FIDO2 COSE RS256 API</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;openssl/rsa.h&gt;
+#include &lt;fido/rs256.h&gt;
+rs256_pk_t *
+rs256_pk_new(void);
+void
+rs256_pk_free(rs256_pk_t **pkp);
+int
+rs256_pk_from_EVP_PKEY(rs256_pk_t *pk, const EVP_PKEY *pkey);
+int
+rs256_pk_from_RSA(rs256_pk_t *pk, const RSA *rsa);
+int
+rs256_pk_from_ptr(rs256_pk_t *pk, const void *ptr, size_t len);
+EVP_PKEY *
+rs256_pk_to_EVP_PKEY(const rs256_pk_t *pk);</code></pre><h2>DESCRIPTION</h2>
+<p>RS256 is the name given in the CBOR Object Signing and Encryption (COSE) RFC to PKCS#1.5 2048-bit RSA with SHA-256. The COSE RS256 API of <i>libfido2</i> is an auxiliary API with routines to convert between the different RSA public key types used in <i>libfido2</i> and <i>OpenSSL</i>.</p>
+<p>In <i>libfido2</i>, RS256 public keys are abstracted by the <var>rs256_pk_t</var> type.</p>
+<p>The <code>rs256_pk_new</code>() function returns a pointer to a newly allocated, empty <var>rs256_pk_t</var> type. If memory cannot be allocated, NULL is returned.</p>
+<p>The <code>rs256_pk_free</code>() function releases the memory backing <var>*pkp</var>, where <var>*pkp</var> must have been previously allocated by <code>rs256_pk_new</code>(). On return, <var>*pkp</var> is set to NULL. Either <var>pkp</var> or <var>*pkp</var> may be NULL, in which case <code>rs256_pk_free</code>() is a NOP.</p>
+<p>The <code>rs256_pk_from_EVP_PKEY</code>() function fills <var>pk</var> with the contents of <var>pkey</var>. No references to <var>pkey</var> are kept.</p>
+<p>The <code>rs256_pk_from_RSA</code>() function fills <var>pk</var> with the contents of <var>rsa</var>. No references to <var>rsa</var> are kept.</p>
+<p>The <code>rs256_pk_from_ptr</code>() function fills <var>pk</var> with the contents of <var>ptr</var>, where <var>ptr</var> points to <var>len</var> bytes. No references to <var>ptr</var> are kept.</p>
+<p>The <code>rs256_pk_to_EVP_PKEY</code>() function converts <var>pk</var> to a newly allocated <var>EVP_PKEY</var> type with a reference count of 1. No internal references to the returned pointer are kept. If an error occurs, <code>rs256_pk_to_EVP_PKEY</code>() returns NULL.</p> <h2>RETURN VALUES</h2>
+<p>The <code>rs256_pk_from_EVP_PKEY</code>(), <code>rs256_pk_from_RSA</code>(), and <code>rs256_pk_from_ptr</code>() functions return <code>FIDO_OK</code> on success. On error, a different error code defined in <code>&lt;fido/err.h&gt;</code> is returned.</p> <h2>SEE ALSO</h2>
+<p>eddsa_pk_new(3), es256_pk_new(3), es384_pk_new(3), fido_assert_verify(3), fido_cred_pubkey_ptr(3)</p>
