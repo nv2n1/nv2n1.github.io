@@ -8,25 +8,20 @@ url: "/docs/linux/man/1-gdebi-gtk/"
 description: "gdebi-gtk – Simple tool to install deb files"
 ---
 
-<p> gdebi-gtk &#8211; Simple tool to install deb files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gdebi-gtk</code> [<i>package.deb</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> gdebi lets you install local deb packages resolving and installing its dependencies. apt does the same, but only for remote (http, ftp) located packages.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show this help message and exit.</dd>
-<dt><code>--n</code>, <code>--non-interactive</code></dt>
-<dd> Run non-interactive (dangerous!).</dd>
-<dt><code>--auto-close</code></dt>
-<dd> Auto close when the install is finished.</dd>
-<dt><code>--datadir=</code><i>DATADIR</i></dt>
-<dd> Use alternative datadir.</dd>
-<dt><code>-r</code>, <code>--remove</code></dt>
-<dd> Remove selected package.</dd>
-</dl>
-<h2>SEE ALSO</h2>
-<dd> Homepage: &lt;<a rel="nofollow" href="https://launchpad.net/gdebi/">https://launchpad.net/gdebi/</a>&gt;</dd>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Gustavo Franco &lt;stratus [at] debian.org&gt; and Kartik Mistry &lt;kartik [at] debian.org&gt;, for the Debian project (but may be used by others). </p>
+<p>gdebi-gtk – Simple tool to install deb files</p> <h2>SYNOPSIS</h2>
+<pre><code>gdebi-gtk [package.deb]...</code></pre><h2>DESCRIPTION</h2>
+<p>gdebi lets you install local deb packages resolving and installing its dependencies. apt does the same, but only for remote (http, ftp) located packages.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show this help message and exit.</dd> 
+<dt><b>--n</b>, <b>--non-interactive</b></dt> 
+<dd>Run non-interactive (dangerous!).</dd> 
+<dt><b>--auto-close</b></dt> 
+<dd>Auto close when the install is finished.</dd> 
+<dt><b>--datadir=</b><i>DATADIR</i></dt> 
+<dd>Use alternative datadir.</dd> 
+<dt><b>-r</b>, <b>--remove</b></dt> 
+<dd>Remove selected package.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>Homepage: &lt;https://launchpad.net/gdebi/&gt;</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Gustavo Franco &lt;stratus@debian.org&gt; and Kartik Mistry &lt;kartik@debian.org&gt;, for the Debian project (but may be used by others).</p>
