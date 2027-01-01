@@ -93,7 +93,8 @@ description: "App::KGB::Client – relay commits to KGB servers"
 <dd>The branch of the commit.</dd> 
 <dt>${module}</dt> 
 <dd>The module of the commit.</dd> 
-<dt>${commit} =item ${revision}</dt> 
+<dt>${commit}</dt>
+<dt>${revision}</dt> 
 <dd>The ID of the commit.</dd> 
 <dt>${path}</dt> 
 <dd>The changed path(s).</dd> 
@@ -106,7 +107,8 @@ description: "App::KGB::Client – relay commits to KGB servers"
 <dt><b>style</b> <i>hash reference</i></dt> 
 <dd>Provides a color map for different parts of the message. The following keys are supported. Defaults are used when keys are missing in the hash. <b>use_color</b> must be true for this to have any effect. Used only when <b>msg_template</b> is also given.</dd>
 </dl> <dl> 
-<dt>revision =item commit_id</dt> 
+<dt>revision</dt>
+<dt>commit_id</dt> 
 <dd>Commit ID. Default: none.</dd> 
 <dt>path</dt> 
 <dd>Changed path. Default: teal. <p>Depending on the action performed to the path, additional coloring is made:</p> </dd>

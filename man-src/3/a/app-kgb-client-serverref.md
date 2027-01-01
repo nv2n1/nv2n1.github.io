@@ -56,7 +56,9 @@ description: "App::KGB::Client::ServerRef – server instance in KGB client"
 <dl> 
 <dt><b>relay_message</b>(<i>client</i>, <i>message</i> [, <i>options hash</i> ])</dt> 
 <dd>Sends a message to the server for relaying.</dd> 
-<dt>send_changes_v2($info) =item send_changes_v3($info) =item send_changes_v4($info)</dt> 
+<dt>send_changes_v2($info)</dt>
+<dt>send_changes_v3($info)</dt>
+<dt>send_changes_v4($info)</dt> 
 <dd>Methods implementing different protocol versions</dd> 
 <dt>send_changes_soap($message)</dt> 
 <dd>Helper method sending commit information via SOAP. Dies on any error or SOAP FAULT.</dd> 
