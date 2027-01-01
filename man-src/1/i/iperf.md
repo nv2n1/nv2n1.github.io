@@ -5,104 +5,333 @@ name: "iperf"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-iperf/"
-description: "iperf – perform network throughput tests"
+description: "iperf – perform network traffic tests using network sockets. Metrics include throughput and latency or link capacity and responsiveness."
 ---
 
-<p> iperf &#8211; perform network throughput tests</p>
-<h2>SYNOPSIS</h2>
-<p> <code>iperf -s [</code> <i>options</i> <code>]</code> </p>
-<p> <code>iperf -c </code> <i>server</i> <code>[</code> <i>options</i> <code>]</code> </p>
-<p> <code>iperf -u -s [</code> <i>options</i> <code>]</code> </p>
-<p> <code>iperf -u -c </code> <i>server</i> <code>[</code> <i>options</i> <code>]</code></p>
-<h2>DESCRIPTION</h2>
-<p> iperf is a tool for performing network throughput measurements. It can test either TCP or UDP throughput. To perform an iperf test the user must establish both a server (to discard traffic) and a client (to generate traffic).</p>
-<h2>GENERAL OPTIONS</h2>
-<dl>
-<dt><code>-e</code>, <code>--enhanced</code></dt>
-<dd> Display enhanced output in reports</dd>
-<dt><code>-f</code>, <code>--format</code></dt>
-<dd> [kmKM] format to report: Kbits, Mbits, KBytes, MBytes</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> print a help synopsis</dd>
-<dt><code>-i</code>, <code>--interval</code> <i>n</i></dt>
-<dd> pause <i>n</i> seconds between periodic bandwidth reports</dd>
-<dt><code>-l</code>, <code>--len</code> <i>n</i>[KM]</dt>
-<dd> set length read/write buffer to <i>n</i> (default 8 KB)</dd>
-<dt><code>-m</code>, <code>--print_mss</code></dt>
-<dd> print TCP maximum segment size (MTU &#8211; TCP/IP header)</dd>
-<dt><code>-o</code>, <code>--output</code> <i>filename</i></dt>
-<dd> output the report or error message to this specified file</dd>
-<dt><code>-p</code>, <code>--port</code> <i>n</i></dt>
-<dd> set server port to listen on/connect to to <i>n</i> (default 5001)</dd>
-<dt><code>-u</code>, <code>--udp</code></dt>
-<dd> use UDP rather than TCP</dd>
-<dt><code>-w</code>, <code>--window</code> <i>n</i>[KM]</dt>
-<dd> TCP window size (socket buffer size)</dd>
-<dt><code>-z</code>, <code>--realtime</code></dt>
-<dd> Request realtime scheduler, if supported.</dd>
-<dt><code>-B</code>, <code>--bind</code> <i>host</i></dt>
-<dd> bind to <i>host</i>, an interface or multicast address</dd>
-<dt><code>-C</code>, <code>--compatibility</code></dt>
-<dd> for use with older versions does not sent extra msgs</dd>
-<dt><code>-M</code>, <code>--mss</code> <i>n</i></dt>
-<dd> set TCP maximum segment size (MTU &#8211; 40 bytes)</dd>
-<dt><code>-N</code>, <code>--nodelay</code></dt>
-<dd> set TCP no delay, disabling Nagle&#8217;s Algorithm</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> print version information and quit</dd>
-<dt><code>-V</code>, <code>--IPv6Version</code></dt>
-<dd> Set the domain to IPv6</dd>
-<dt><code>-x</code>, <code>--reportexclude</code> [CDMSV]</dt>
-<dd> exclude C(connection) D(data) M(multicast) S(settings) V(server) reports</dd>
-<dt><code>-y</code>, <code>--reportstyle</code> C|c</dt>
-<dd> if set to C or c report results as CSV (comma separated values)</dd></dl>
-<h2>SERVER SPECIFIC OPTIONS</h2>
-<dl>
-<dt><code>-s</code>, <code>--server</code></dt>
-<dd> run in server mode</dd>
-<dt><code>-U</code>, <code>--single_udp</code></dt>
-<dd> run in single threaded UDP mode</dd>
-<dt><code>-D</code>, <code>--daemon</code></dt>
-<dd> run the server as a daemon. On Windows this will also install the IPerfService.</dd>
-<dt><code>-R</code>, <code>--remove</code></dt>
-<dd> remove the IPerfService (Windows only).</dd></dl>
-<h2>CLIENT SPECIFIC OPTIONS</h2>
-<dl>
-<dt><code>-b</code>, <code>--bandwidth</code> <i>n</i>[KMG] | <i>n</i>pps</dt>
-<dd> set target bandwidth to <i>n</i> bits/sec (default 1 Mbit/sec) or <i>n</i> packets per sec. This may be used with TCP or UDP.</dd>
-<dt><code>-c</code>, <code>--client</code> <i>host</i></dt>
-<dd> run in client mode, connecting to <i>host</i></dd>
-<dt><code>-d</code>, <code>--dualtest</code></dt>
-<dd> Do a bidirectional test simultaneously</dd>
-<dt><code>-n</code>, <code>--num</code> <i>n</i>[KM]</dt>
-<dd> number of bytes to transmit (instead of -t)</dd>
-<dt><code>-r</code>, <code>--tradeoff</code></dt>
-<dd> Do a bidirectional test individually</dd>
-<dt><code>-t</code>, <code>--time</code> <i>n</i></dt>
-<dd> time in seconds to transmit for (default 10 secs)</dd>
-<dt><code>-B</code>, <code>--bind</code> <i>ip</i> | <i>ip</i>:<i>port</i></dt>
-<dd> bind src addr(s) from which to originate traffic</dd>
-<dt><code>-F</code>, <code>--fileinput</code> <i>name</i></dt>
-<dd> input the data to be transmitted from a file</dd>
-<dt><code>-I</code>, <code>--stdin</code></dt>
-<dd> input the data to be transmitted from stdin</dd>
-<dt><code>-L</code>, <code>--listenport</code> <i>n</i></dt>
-<dd> port to recieve bidirectional tests back on</dd>
-<dt><code>-P</code>, <code>--parallel</code> <i>n</i></dt>
-<dd> number of parallel client threads to run</dd>
-<dt><code>-T</code>, <code>--ttl</code> <i>n</i></dt>
-<dd> time-to-live, for multicast (default 1)</dd>
-<dt><code>-Z</code>, <code>--linux-congestion</code> <i>algo</i></dt>
-<dd> set TCP congestion control algorithm (Linux only)</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>TCP_WINDOW_SIZE</code></dt>
-<dd> Controls the size of TCP buffers.</dd></dl>
-<h2>DIAGNOSTICS</h2>
-<p> This section needs to be filled in.</p>
-<h2>BUGS</h2>
-<p> Exit statuses are inconsistent. The threading implementation is rather heinous.</p>
-<h2>AUTHORS</h2>
-<p> Iperf was originally written by Mark Gates and Alex Warshavsky. Man page and maintence by Jon Dugan &lt;jdugan at x1024 dot net&gt;. Other contributions from Ajay Tirumala, Jim Ferguson, Feng Qin, Kevin Gibbs, John Estabrook &lt;jestabro at ncsa.uiuc.edu&gt;, Andrew Gallatin &lt;gallatin at gmail.com&gt;, Stephen Hemminger &lt;shemminger at linux-foundation.org&gt;</p>
-<h2>SEE ALSO</h2>
-<p> <a rel="nofollow" href="http://iperf.sourceforge.net/">http://iperf.sourceforge.net/</a> </p>
+<p>iperf – perform network traffic tests using network sockets. Metrics include throughput and latency or link capacity and responsiveness.</p> <h2>SYNOPSIS</h2>
+<p>iperf -s [options]</p><p>iperf -c server [options]</p><p>iperf -u -s [options]</p><p>iperf -u -c server [options]</p><h2>DESCRIPTION</h2>
+<p>iperf 2 is a testing tool which performs network traffic measurements using network sockets. The performance metrics supported include throughput and latency (or link capacity and responsiveness.) Latency measurements include both one way delay (OWD) and round trip times (RTTs.) Iperf can use both TCP and UDP sockets (or protocols.) It supports unidirectional, full duplex (same socket) and bidirectional traffic, and supports multiple, simultaneous traffic streams. It supports multicast traffic including source specific multicast (SSM) joins. Its multi-threaded design allows for peak performance. Metrics displayed help to characterize host to host network performance. Setting the enhanced (-e) option provides all available metrics. Note: the metrics are at the socket level reads and writes. They do not include the overhead associated with lower level protocol layer headers.</p>
+<p>The user must establish both a server (to receive traffic) and a client (to generate and send traffic) for a test to occur. The client and server typically are on different hosts or computers but need not be.</p> <h2>GENERAL OPTIONS</h2>
+<dl> 
+<dt><b>-b</b>, <b>--bandwidth</b> </dt> 
+<dd>set the target bandwidth and optional standard deviation per <i>&lt;mean&gt;</i>,<i>[&lt;stdev&gt;]</i> (See NOTES for suffixes) Setting the target bitrate on the client to 0 will disable bitrate limits (particularly useful for UDP tests). Will limit the read rate on the server.</dd> 
+<dt><b>-e</b>, <b>--enhanced</b> </dt> 
+<dd>Display enhanced output in reports otherwise use legacy report (ver 2.0.5) formatting (see NOTES)</dd> 
+<dt><b>-f</b>, <b>--format</b> <b>[abkmgBKMG]</b></dt> 
+<dd>format to report: adaptive, bits, Bytes, Kbits, Mbits, Gbits, KBytes, MBytes, GBytes (see NOTES for more)</dd> 
+<dt><b>-h</b>, <b>--help</b> </dt> 
+<dd>print a help synopsis</dd> 
+<dt><b> --hide-ips </b></dt> 
+<dd>obscure ip addresses in output (useful when wanting to publish results and not display the full ip addresses. v4 only)</dd> 
+<dt><b>-i</b>, <b>--interval</b> &lt; <i>t</i> | f &gt;</dt> 
+<dd>sample or display interval reports every <i>t</i> seconds (default) or every frame or burst, i.e. if f is used then the interval will be each frame or burst. The frame interval reporting is experimental. Also suggest a compile with fast-sampling, i.e. ./configure --enable-fastsampling</dd> 
+<dt><b>-l</b>, <b>--len</b> <i>n</i>[kmKM]</dt> 
+<dd>set read/write buffer size (TCP) or length (UDP) to <i>n</i> (TCP default 128K, UDP default 1470)</dd> 
+<dt><b> --l2checks </b></dt> 
+<dd>perform layer 2 length checks on received UDP packets (requires systems that support packet sockets, e.g. Linux)</dd> 
+<dt><b>-m</b>, <b>--print_mss</b> </dt> 
+<dd>print TCP maximum segment size</dd> 
+<dt><b> --NUM_REPORT_STRUCTS </b><i>&lt;count&gt;</i></dt> 
+<dd>Override the default shared memory size between the traffic thread(s) and reporter thread in order to mitigate mutex lock contentions. The default value of 5000 should be sufficient for 1Gb/s networks. Increase this upon seeing the Warning message of reporter thread too slow. If the Warning message isn't seen, then increasing this won't have any significant effect (other than to use some additional memory.)</dd> 
+<dt><b>-o</b>, <b>--output</b> <i>filename</i></dt> 
+<dd>output the report or error message to this specified file</dd> 
+<dt><b> --permit-key [=</b><i>&lt;value&gt;</i><b>]</b></dt> 
+<dd>Set a key value that must match for the server to accept traffic on a connection. If the option is given without a value on the server a key value will be autogenerated and displayed in its initial settings report. The lifetime of the key is set using --permit-key-timeout and defaults to twenty seconds. The value on clients required the use of '=', e.g. --permit-key=password (even though it's required command line option.) The server will auto-generate a value if '=password' is not given. The value will also be used as part of the transfer id in reports. The option set on the client but not the server will also cause the server to reject the client's traffic. TCP only, no UDP support.</dd> 
+<dt><b>-p</b>, <b>--port</b> <i>m</i>[-<i>n</i>]</dt> 
+<dd>set client or server port(s) to send or listen on per <i>m</i> (default 5001) w/optional port range per m-n (e.g. -p 6002-6008) (see NOTES)</dd> 
+<dt><b> --sum-dstip</b></dt> 
+<dd>sum traffic threads based upon the destination IP address (default is source ip address)</dd> 
+<dt><b> --sum-only </b></dt> 
+<dd>set the output to sum reports only. Useful for -P at large values</dd> 
+<dt><b> --tcp-tx-delay </b><i>n</i></dt> 
+<dd>Set TCP_TX_DELAY on the socket. Delay units are milliseconds. Value takes float. See Notes for qdisc requirements.</dd> 
+<dt><b>-t</b>, <b>--time</b> <i>n</i></dt> 
+<dd>time in seconds to listen for new traffic connections, receive traffic or send traffic</dd> 
+<dt><b>-u</b>, <b>--udp</b> </dt> 
+<dd>use UDP rather than TCP</dd> 
+<dt><b> --utc</b></dt> 
+<dd>use coordinated universal time (UTC) when outputting time (otherwise use local time)</dd> 
+<dt><b>-w</b>, <b>--window</b> <i>n</i>[kmKM]</dt> 
+<dd>TCP window size (socket buffer size)</dd> 
+<dt><b>-z</b>, <b>--realtime</b> </dt> 
+<dd>Request real-time scheduler, if supported.</dd> 
+<dt><b>-B</b>, <b>--bind</b> <i>host</i>[:<i>port</i>][%<i>dev</i>]</dt> 
+<dd>bind to <i>host</i>, ip address or multicast address, optional port or device (see NOTES)</dd> 
+<dt><b>-C</b>, <b>--compatibility</b> </dt> 
+<dd>for use with older versions does not sent extra msgs</dd> 
+<dt><b>-M</b>, <b>--mss</b> <i>n</i></dt> 
+<dd>set TCP maximum segment size using TCP_MAXSEG</dd> 
+<dt><b>-N</b>, <b>--nodelay</b> </dt> 
+<dd>set TCP no delay, disabling Nagle's Algorithm</dd> 
+<dt><b>-v</b>, <b>--version</b> </dt> 
+<dd>print version information and quit</dd> 
+<dt><b>-x</b>, <b>--reportexclude</b> [CDMSV]</dt> 
+<dd>exclude C(connection) D(data) M(multicast) S(settings) V(server) reports</dd> 
+<dt><b>-y</b>, <b>--reportstyle</b> C|c</dt> 
+<dd>if set to C or c report results as CSV (comma separated values)</dd> 
+<dt><b> --tcp-cca </b></dt> 
+<dd>Set the congestion control algorithm to be used for TCP connections. See SPECIFIC OPTIONS for more</dd> 
+<dt><b> --working-load-cca </b></dt> 
+<dd>Set the congestion control algorithm to be used for TCP working loads. See SPECIFIC OPTIONS for more</dd> 
+<dt><b>-Z</b>, <b>--tcp-congestion</b> </dt> 
+<dd>Set the default congestion control algorithm to be used for new connections. Platforms must support setsockopt's TCP_CONGESTION. (Notes: See sysctl and tcp_allowed_congestion_control for available options. May require root privileges.)</dd>
+</dl> <h2>SERVER SPECIFIC OPTIONS</h2>
+<dl> 
+<dt><b>-1</b>, <b>--singleclient</b> </dt> 
+<dd>set the server to process only one client at a time</dd> 
+<dt><b>-b</b>, <b>--bandwidth</b> <i>n</i>[kmgKMG]</dt> 
+<dd>set target read rate to <i>n</i> bits/sec. TCP only for the server.</dd> 
+<dt><b>-s</b>, <b>--server</b> </dt> 
+<dd>run in server mode</dd> 
+<dt><b> --histograms[=</b><i>binwidth</i>[u],<i>bincount</i>,[<i>lowerci</i>],[<i>upperci</i>]<b>]</b></dt> 
+<dd>enable latency histograms for udp packets (-u), for tcp writes (with --trip-times), or for either udp or tcp with --isochronous clients, or for --bounceback. The binning can be modified. Bin widths (default 1 millisecond, append u for microseconds, m for milliseconds) bincount is total bins (default 1000), ci is confidence interval between 0-100% (default lower 5%, upper 95%, 3 stdev 99.7%)</dd> 
+<dt><b> --jitter-histograms[=</b><i>&lt;binwidth&gt;</i><b>]</b></dt> 
+<dd>enable jitter histograms for udp packets (-u). Optional value is the bin width where units are microseconds and defaults to 100 usecs</dd> 
+<dt><b> --permit-key [=</b><i>&lt;value&gt;</i><b>]</b></dt> 
+<dd>Set a key value that must match for the server to accept traffic from a client (also set with --permit-key.) The server will auto-generate a globally unique key when the option is given without a value. This value will be displayed in the server's initial settings report. The lifetime of the key is set using --permit-key-timeout and defaults to twenty seconds. TCP only, no UDP support.</dd> 
+<dt><b> --permit-key-timeout </b><i>&lt;value&gt;</i></dt> 
+<dd>Set the lifetime of the permit key in seconds. Defaults to 20 seconds if not set. A value of zero will disable the timer.</dd> 
+<dt><b> --skip-rx-copy </b></dt> 
+<dd>Set the server threads to use MSG_TRUNC on recv when possible. This flag causes the received bytes of data to be discarded and should offload the receiving CPU some.</dd> 
+<dt><b> --tap-dev </b><i>&lt;dev&gt;</i></dt> 
+<dd>Set the receive interface to the TAP device as specified.</dd> 
+<dt><b> --tcp-rx-window-clamp </b><i>n</i>[kmKM]</dt> 
+<dd>Set the socket option of TCP_WINDOW_CLAMP, units is bytes.</dd> 
+<dt><b> --test-exchange-timeout </b><i>&lt;value&gt;</i></dt> 
+<dd>Set the maximum wait time for a test exchange in seconds. Defaults to 60 seconds if not set. A value of zero will disable the timeout.</dd> 
+<dt><b>-t</b>, <b>--time</b> <i>n</i></dt> 
+<dd>time in seconds to listen for new traffic connections and/or receive traffic (defaults to infinite)</dd> 
+<dt><b> --tos-override </b><i>&lt;val&gt;</i></dt> 
+<dd>set the socket's IP_TOS value for reverse or full duplex traffic. Supported in versions 2.1.5 or greater. Previous versions won't set IP_TOS on reverse traffic. See NOTES for values.</dd> 
+<dt><b>-B</b>, <b>--bind</b> <i>ip</i> | <i>ip</i>%<i>device</i></dt> 
+<dd>bind src ip addr and optional src device for receiving</dd> 
+<dt><b>-D</b>, <b>--daemon</b> </dt> 
+<dd>run the server as a daemon. On Windows this will run the specified command-line under the IPerfService, installing the service if necessary. Note the service is not configured to auto-start or restart - if you need a self-starting service you will need to create an init script or use Windows &quot;sc&quot; commands.</dd> 
+<dt><b>-H</b>, <b>--ssm-host</b> <i>host</i></dt> 
+<dd>Set the source host (ip addr) per SSM multicast, i.e. the S of the S,G</dd> 
+<dt><b>-R</b>, <b>--remove</b> </dt> 
+<dd>remove the IPerfService (Windows only).</dd> 
+<dt><b>-U</b>, <b>--single_udp</b> </dt> 
+<dd>run in single threaded UDP mode</dd> 
+<dt><b>-V</b>, <b>--ipv6_domain</b> </dt> 
+<dd>Enable IPv6 reception by setting the domain and socket to AF_INET6 (Can receive on both IPv4 and IPv6)</dd> 
+<dt><b> --tcp-cca </b></dt> 
+<dd>Set the congestion control algorithm to be used for TCP connections - will override any client side settings (same as --tcp-congestion)</dd> 
+<dt><b> --working-load </b></dt> 
+<dd>Enable support for TCP working loads on UDP traffic streams</dd> 
+<dt><b> --working-load-cca </b></dt> 
+<dd>Set the congestion control algorithm to be used for TCP working loads - will override any client side settings</dd>
+</dl> <h2>CLIENT SPECIFIC OPTIONS</h2>
+<dl> 
+<dt><b>-b</b>, <b>--bandwidth</b> <i>n</i>[kmgKMG][,<i>n</i>[kmgKMG]] | <i>n</i>[kmgKMG]pps</dt> 
+<dd>set target bandwidth to <i>n</i> bits/sec (default 1 Mbit/sec) or <i>n</i> packets per sec. This may be used with TCP or UDP. Optionally, for variable loads, use format of mean,standard deviation</dd> 
+<dt><b> --bounceback[=</b><i>n</i><b>]</b></dt> 
+<dd>run a TCP bounceback or rps test with optional number writes in a burst per value of n. The default is ten writes every period and the default period is one second (Note: set size with --bounceback-request). See NOTES on clock unsynchronized detections.</dd> 
+<dt><b> --bounceback-hold </b><i>n</i></dt> 
+<dd>request the server to insert a delay of n milliseconds between its read and write (default is no delay)</dd> 
+<dt><b> --bounceback-no-quickack </b></dt> 
+<dd>request the server not set the TCP_QUICKACK socket option (disabling TCP ACK delays) during a bounceback test (see NOTES)</dd> 
+<dt><b> --bounceback-period[=</b><i>n</i><b>]</b></dt> 
+<dd>request the client schedule its send(s) every n seconds (default is one second, use zero value for immediate or continuous back to back)</dd> 
+<dt><b> --bounceback-request </b><i>n</i></dt> 
+<dd>set the bounceback request size in units bytes. Default value is 100 bytes.</dd> 
+<dt><b> --bounceback-reply </b><i>n</i></dt> 
+<dd>set the bounceback reply size in units bytes. This supports asymmetric message sizes between the request and the reply. Default value is zero, which uses the value of --bounceback-request.</dd> 
+<dt><b> --bounceback-txdelay </b><i>n</i></dt> 
+<dd>request the client to delay n seconds between the start of the working load and the bounceback traffic (default is no delay)</dd> 
+<dt><b> --burst-period </b><i>n</i></dt> 
+<dd>Set the burst period in seconds. Defaults to one second. (Note: assumed use case is low duty cycle traffic bursts)</dd> 
+<dt><b> --burst-size </b><i>n</i></dt> 
+<dd>Set the burst size in bytes. Defaults to 1M if no value is given.</dd> 
+<dt><b>-c</b>, <b>--client</b> <i></i><i>host</i> | <i>host</i>%<i>device</i></dt> 
+<dd>run in client mode, connecting to <i>host</i> where the optional %dev will SO_BINDTODEVICE that output interface (requires root and see NOTES)</dd> 
+<dt><b> --connect-only[=</b><i>n</i><b>]</b></dt> 
+<dd>only perform a TCP connect (or 3WHS) without any data transfer, useful to measure TCP connect() times. Optional value of n is the total number of connects to do (zero is run forever.) Note that -i will rate limit the connects where -P will create bursts and -t will end the client and hence end its connect attempts.</dd> 
+<dt><b> --connect-retry-time </b><i>n</i></dt> 
+<dd>time value in seconds for application level retries of TCP connect(s). See --connect-retry-timer for the retry time interval. See operating system information for the details of system or kernel TCP connect related settings. This is an application level retry of the connect() call and not the system level connect.</dd> 
+<dt><b> --connect-retry-timer </b><i>n</i></dt> 
+<dd>The minimum time value in seconds to wait before retrying the connect. Note: This a minimum time to wait between retries and can be longer dependent upon the system connect time taken. See operating system information for the details of system or kernel TCP connect related settings.</dd> 
+<dt><b> --dscp</b></dt> 
+<dd>set the DSCP field (masking ECN bits) in the TOS byte (used by IP_TOS &amp; setsockopt)</dd> 
+<dt><b>-d</b>, <b>--dualtest</b> </dt> 
+<dd>Do a bidirectional test simultaneous test using two unidirectional sockets</dd> 
+<dt><b> --fq-rate <i>n</i>[kmgKMG]</b></dt> 
+<dd>Set a rate to be used with fair-queuing based socket-level pacing, in bytes or bits per second. Only available on platforms supporting the SO_MAX_PACING_RATE socket option. (Note: Here the suffixes indicate bytes/sec or bits/sec per use of uppercase or lowercase, respectively)</dd> 
+<dt><b> --fq-rate-step <i>n</i>[kmgKMG]</b></dt> 
+<dd>Set a step of rate to be used with fair-queuing based socket-level pacing, in bytes or bits per second. Step occurs every fq-rate-step-interval (defaults to one second)</dd> 
+<dt><b> --fq-rate-step-interval <i>n</i></b></dt> 
+<dd>Time in seconds before stepping the fq-rate</dd> 
+<dt><b> --full-duplex</b></dt> 
+<dd>run a full duplex test, i.e. traffic in both transmit and receive directions using the <b>same socket</b></dd> 
+<dt><b> --histograms[=</b><i>binwidth</i>[u],<i>bincount</i>,[<i>lowerci</i>],[<i>upperci</i>]<b>]</b></dt> 
+<dd>enable select()/write() histograms with --tcp-write-times or --bounceback (these options are mutually exclusive.) The binning can be modified. Bin widths (default 100 microseconds, append u for microseconds, m for milliseconds) bincount is total bins (default 10000), ci is confidence interval between 0-100% (default lower 5%, upper 95%, 3 stdev 99.7%)</dd> 
+<dt><b> --ignore-shutdown</b></dt> 
+<dd>don't wait on the TCP shutdown or close (fin &amp; finack) rather use the final write as the ending event</dd> 
+<dt><b> --incr-dstip</b></dt> 
+<dd>increment the destination ip address when using the parallel (-P) or port range option</dd> 
+<dt><b> --incr-dstport</b></dt> 
+<dd>increment the destination port when using the parallel (-P) or port range option</dd> 
+<dt><b> --incr-srcip</b></dt> 
+<dd>increment the source ip address when using the parallel (-P) or port range option</dd> 
+<dt><b> --incr-srcport</b></dt> 
+<dd>increment the source ip address when using the parallel (-P) or port range option, requires -B to set the src port</dd> 
+<dt><b> --ipg </b><i>n</i></dt> 
+<dd>set the inter-packet gap to <i>n</i> (units of seconds) for packets or within a frame/burst when --isochronous is set</dd> 
+<dt><b> --isochronous[=</b><i>fps</i>:<i>mean</i>,<i>stdev</i><b>]</b></dt> 
+<dd>send isochronous traffic with frequency frames per second and load defined by mean and standard deviation using a log normal distribution, defaults to 60:20m,0. (Note: Here the suffixes indicate bytes/sec or bits/sec per use of uppercase or lowercase, respectively. Also the p suffix is supported to set the burst size in packets, e.g. isochronous=2:25p will send two 25 packet bursts every second, or one 25 packet burst every 0.5 seconds.)</dd> 
+<dt><b> --local-only[=<i>1</i>|<i>0</i>]</b></dt> 
+<dd>Set 1 to limit traffic to the local network only (through the use of SO_DONTROUTE) set to zero otherwise with optional override of compile time default (see configure --default-localonly)</dd> 
+<dt><b> --near-congestion[=<i>n</i>]</b></dt> 
+<dd>Enable TCP write rate limiting per the sampled RTT. The delay is applied after the -l number of bytes have completed. The optional value is the multiplier to the RTT and defines the time delay. This value defaults to 0.5 if it is not set. Values less than 1 are supported but the value cannot be negative. This is an experimental feature. It is not likely stable on live networks. Suggested use is over controlled test networks.</dd> 
+<dt><b> --no-connect-sync </b></dt> 
+<dd>By default, parallel traffic threads (per -P greater than 1) will synchronize after their TCP connects and prior to each sending traffic, i.e. all the threads first complete (or error) the TCP 3WHS before any traffic thread will start sending. This option disables that synchronization such that each traffic thread will start sending immediately after completing its successful connect.</dd> 
+<dt><b> --no-udp-fin </b></dt> 
+<dd>Don't perform the UDP final server to client exchange which means there won't be a final server report displayed on the client. All packets per the test will be from the client to the server and no packets should be sent in the other direction. <b>It's highly suggested that -t be set on the server if this option is being used.</b> This is because there will be <b>only one trigger ending packet</b> sent from client to server and if it's lost then the server will continue to run. (Requires ver 2.0.14 or better)</dd> 
+<dt><b>-n</b>, <b>--num</b> <i>n</i>[kmKM]</dt> 
+<dd>number of bytes to transmit (instead of -t)</dd> 
+<dt><b> --permit-key [=</b><i>&lt;value&gt;</i><b>]</b></dt> 
+<dd>Set a key value that must match the server's value (also set with --permit-key) in order for the server to accept traffic from the client. TCP only, no UDP support.</dd> 
+<dt><b> --sync-transfer-id</b></dt> 
+<dd>Pass the clients' transfer id(s) to the server so both will use the same id in their respective outputs</dd> 
+<dt><b>-r</b>, <b>--tradeoff</b> </dt> 
+<dd>Do a bidirectional test individually - client-to-server, followed by a reversed test, server-to-client</dd> 
+<dt><b> --tcp-cca </b></dt> 
+<dd>Set the congestion control algorithm to be used for TCP connections &amp; exchange with the server (same as --tcp-congestion)</dd> 
+<dt><b> --tcp-quickack </b></dt> 
+<dd>Set TCP_QUICKACK on the socket</dd> 
+<dt><b> --tcp-write-prefetch </b><i>n</i>[kmKM]</dt> 
+<dd>Set TCP_NOTSENT_LOWAT on the socket and use event based writes per select() on the socket.</dd> 
+<dt><b> --tcp-write-times </b></dt> 
+<dd>Measure the socket write times</dd> 
+<dt><b>-t</b>, <b>--time</b> <i>n</i><b>|</b><i>0</i></dt> 
+<dd>time in seconds to transmit traffic, use zero for infinite (default is 10 secs)</dd> 
+<dt><b> --trip-times </b></dt> 
+<dd>enable the measurement of end to end write to read latencies (client and server clocks must be synchronized.) See notes about tcp-write-prefetch being enabled.</dd> 
+<dt><b> --txdelay-time </b></dt> 
+<dd>time in seconds to hold back or delay after the TCP connect and prior to the socket writes. For UDP it's the delay between the traffic thread starting and the first write.</dd> 
+<dt><b> --txstart-time </b><i>n</i>.<i>n</i></dt> 
+<dd>set the txstart-time to <i>n</i>.<i>n</i> using unix or epoch time format (supports microsecond resolution, e.g 1536014418.123456) An example to delay one second using command substitution is iperf -c 192.168.1.10 --txstart-time $(expr $(date +%s) + 1).$(date +%N)</dd> 
+<dt><b> --udp-l4s </b></dt> 
+<dd>run an l4s traffic load (requires a iperf server that supports l4s)</dd> 
+<dt><b>-B</b>, <b>--bind</b> <i>ip</i> | <i>ip</i>:<i>port</i> | <i>ipv6 -V</i> | <i>[ipv6]</i>:<i>port -V</i></dt> 
+<dd>bind src ip addr and optional port as the source of traffic (see NOTES)</dd> 
+<dt><b>-F</b>, <b>--fileinput</b> <i>name</i></dt> 
+<dd>input the data to be transmitted from a file</dd> 
+<dt><b>-I</b>, <b>--stdin</b> </dt> 
+<dd>input the data to be transmitted from stdin</dd> 
+<dt><b>-L</b>, <b>--listenport</b> <i>n</i></dt> 
+<dd>port to receive bidirectional tests back on</dd> 
+<dt><b>-P</b>, <b>--parallel</b> <i>n</i></dt> 
+<dd>number of parallel client threads to run</dd> 
+<dt><b>-R</b>, <b>--reverse</b> </dt> 
+<dd>reverse the traffic flow (useful for testing through firewalls, see NOTES)</dd> 
+<dt><b>-S</b>, <b>--tos</b> <i>&lt;val&gt;</i></dt> 
+<dd>set the socket's IP_TOS value. Versions 2.1.5 or greater will reflect this tos setting back with --reverse or --full-duplex option. (Previous versions won't set tos on the reverse traffic.) Note: use server side --tos-override to override. See NOTES for values.</dd> 
+<dt><b>-T</b>, <b>--ttl</b> <i>n</i></dt> 
+<dd>time-to-live, for multicast (default 1)</dd> 
+<dt><b> --working-load[=</b><b>up|down|bidir][</b>,<i>n</i><b>]</b></dt> 
+<dd>request a concurrent working load, currently TCP stream(s), defaults to full duplex (or bidir) unless the <b>up</b> or <b>down</b> option is provided. The number of TCP streams defaults to 1 and can be changed via the n value, e.g. <b>--working-load=down,4</b> will use four TCP streams from server to the client as the working load. The IP ToS will be BE (0x0) for working load traffic.</dd> 
+<dt><b> --working-load-cca </b></dt> 
+<dd>Set the congestion control algorithm to be used for TCP working loads, exchange with the server</dd> 
+<dt><b>-V</b>, <b>--ipv6_domain</b> </dt> 
+<dd>Set the domain to IPv6 (send packets over IPv6)</dd> 
+<dt><b>-X</b>, <b>--peerdetect</b> </dt> 
+<dd>run peer version detection prior to traffic.</dd> 
+<dt><b>-Z</b>, <b>--linux-congestion</b> <i>algo</i></dt> 
+<dd>set TCP congestion control algorithm (Linux only)</dd>
+</dl> <h2>EXAMPLES</h2>
+<p><b>TCP tests (client)</b> <b>iperf -c &lt;host&gt; -e -i 1</b> <br/> ------------------------------------------------------------ <br/> Client connecting to 192.168.1.35, TCP port 5001 with pid 256370 (1/0 flows/load) <br/> Write buffer size: 131072 Byte <br/> TCP congestion control using cubic <br/> TOS set to 0x0 (dscp=0,ecn=0) (Nagle on) <br/> TCP window size: 100 MByte (default) <br/> ------------------------------------------------------------ <br/> [ 1] local 192.168.1.103%enp4s0 port 41024 connected with 192.168.1.35 port 5001 (sock=3) (icwnd/mss/irtt=14/1448/158) (ct=0.21 ms) on 2024-03-26 10:48:47.867 (PDT) <br/> [ ID] Interval Transfer Bandwidth Write/Err Rtry InF(pkts)/Cwnd(pkts)/RTT(var) NetPwr <br/> [ 1] 0.00-1.00 sec 201 MBytes 1.68 Gbits/sec 1605/0 73 1531K(1083)/1566K(1108)/13336(112) us 15775 <br/> [ 1] 1.00-2.00 sec 101 MBytes 846 Mbits/sec 807/0 0 1670K(1181)/1689K(1195)/14429(83) us 7331 <br/> [ 1] 2.00-3.00 sec 101 MBytes 847 Mbits/sec 808/0 0 1790K(1266)/1790K(1266)/15325(97) us 6911 <br/> [ 1] 3.00-4.00 sec 134 MBytes 1.13 Gbits/sec 1075/0 0 1858K(1314)/1892K(1338)/16188(99) us 8704 <br/> [ 1] 4.00-5.00 sec 101 MBytes 846 Mbits/sec 807/0 1 1350K(955)/1370K(969)/11620(98) us 9103 <br/> [ 1] 5.00-6.00 sec 121 MBytes 1.01 Gbits/sec 966/0 0 1422K(1006)/1453K(1028)/12405(118) us 10207 <br/> [ 1] 6.00-7.00 sec 115 MBytes 962 Mbits/sec 917/0 0 1534K(1085)/1537K(1087)/13135(105) us 9151 <br/> [ 1] 7.00-8.00 sec 101 MBytes 844 Mbits/sec 805/0 0 1532K(1084)/1580K(1118)/13582(136) us 7769 <br/> [ 1] 8.00-9.00 sec 134 MBytes 1.13 Gbits/sec 1076/0 0 1603K(1134)/1619K(1145)/13858(105) us 10177 <br/> [ 1] 9.00-10.00 sec 101 MBytes 846 Mbits/sec 807/0 0 1602K(1133)/1650K(1167)/14113(105) us 7495 <br/> [ 1] 10.00-10.78 sec 128 KBytes 1.34 Mbits/sec 1/0 0 0K(0)/1681K(1189)/14424(111) us 11.64 <br/> [ 1] 0.00-10.78 sec 1.18 GBytes 941 Mbits/sec 9674/0 74 0K(0)/1681K(1189)/14424(111) us 8154</p>
+
+<dl> 
+<dt><b>where (per -e,)</b></dt> 
+<dd><b>ct=</b> TCP connect time (or three way handshake time 3WHS) <br/> <b>Write/Err</b> Total number of successful socket writes. Total number of non-fatal socket write errors <br/> <b>Rtry</b> Total number of TCP retries <br/> <b>Inf(pkts)/Cwnd(pkts)/RTT(var) (*nix only)</b> TCP bytes and packets inflight, congestion window bytes and packets, and round trip time and variance (sampled where NA indicates no value). Inflight is in units of Kbytes and packets where packets_in_flight = (tcp_info_buf.tcpi_unacked - tcp_info_buf.tcpi_sacked - tcp_info_buf.tcpi_lost + tcp_info_buf.tcpi_retrans) RTT (var) is the sampled RTT variance. All stats taken from tcp_info or tcp_connection_info and sampled per the -i reportting interval <br/> <b>NetPwr (*nix only)</b> Network power defined as (throughput / RTT)  </dd> 
+<dt><b>iperf -c host.domain.com -i 1 --bounceback --permit-key=mytest --hide-ips</b></dt> 
+<dd>------------------------------------------------------------ <br/> Client connecting to (**hidden**), TCP port 5001 <br/> Bursting: 100 Byte writes 10 times every 1.00 second(s) <br/> Bounce-back test (size= 100 Byte) (server hold req=0 usecs) <br/> TCP window size: 16.0 KByte (default) <br/> ------------------------------------------------------------ <br/> [mytest(1)] local *.*.*.96 port 38044 connected with *.*.*.123 port 5001 (bb len/hold=100/0) (icwnd/mss/irtt=14/1448/10605) <br/> [ ID] Interval Transfer Bandwidth BB cnt=avg/min/max/stdev Rtry Cwnd/RTT RPS <br/> [mytest(1)] 0.00-1.00 sec 1.95 KBytes 16.0 Kbits/sec 10=11.949/9.662/19.597/3.127 ms 0 14K/10930 us 83 rps <br/> [mytest(1)] 1.00-2.00 sec 1.95 KBytes 16.0 Kbits/sec 10=10.004/9.651/10.322/0.232 ms 0 14K/10244 us 99 rps <br/> [mytest(1)] 2.00-3.00 sec 1.95 KBytes 16.0 Kbits/sec 10=10.582/9.720/14.831/1.573 ms 0 14K/10352 us 94 rps <br/> [mytest(1)] 3.00-4.00 sec 1.95 KBytes 16.0 Kbits/sec 10=11.303/9.940/15.114/2.026 ms 0 14K/10832 us 88 rps <br/> [mytest(1)] 4.00-5.00 sec 1.95 KBytes 16.0 Kbits/sec 10=11.148/9.671/14.803/1.837 ms 0 14K/10858 us 89 rps <br/> [mytest(1)] 5.00-6.00 sec 1.95 KBytes 16.0 Kbits/sec 10=10.207/9.695/10.729/0.356 ms 0 14K/10390 us 97 rps <br/> [mytest(1)] 6.00-7.00 sec 1.95 KBytes 16.0 Kbits/sec 10=10.871/9.770/14.387/1.547 ms 0 14K/10660 us 91 rps <br/> [mytest(1)] 7.00-8.00 sec 1.95 KBytes 16.0 Kbits/sec 10=11.224/9.760/14.993/1.837 ms 0 14K/11027 us 89 rps <br/> [mytest(1)] 8.00-9.00 sec 1.95 KBytes 16.0 Kbits/sec 10=10.719/9.887/14.553/1.455 ms 0 14K/10620 us 93 rps <br/> [mytest(1)] 9.00-10.00 sec 1.95 KBytes 16.0 Kbits/sec 10=10.775/9.689/14.746/1.562 ms 0 14K/10596 us 92 rps <br/> [mytest(1)] 0.00-10.02 sec 19.5 KBytes 16.0 Kbits/sec 100=10.878/9.651/19.597/1.743 ms 0 14K/11676 us 91 rps <br/> [ 1] 0.00-10.02 sec BB8(f)-PDF: bin(w=100us): cnt(100)=97: 5,98: 8,99: 10,100: 8,101: 12,102: 10,103: 6,104: 7,105: 2,106: 2,107: 3,108: 3,109: 2,110: 1,114: 1,115: 1,118: 1,120: 2,121: 1,124: 1,125: 1,128: 1,140: 1,143: 1,144: 1,146: 2,148: 1,149: 2,150: 1,151: 1,152: 1,196: 1 (5.00/95.00/99.7%=97/149/196,Outliers=0,obl/obu=0/0)  </dd> 
+<dt><b>where</b></dt> 
+<dd><b>BB cnt=avg/min/max/stdev</b> Count of bouncebacks, average time, minimum time, maximum time, standard deviation units of ms <br/> <b>Rtry</b> Total number of TCP retries <br/> <b>Cwnd/RTT (*nix only)</b> TCP congestion window and round trip time (sampled where NA indicates no value) <br/> <b>RPS</b> Responses per second  </dd>
+</dl>
+<p><b>TCP tests (server)</b></p>
+<p><b>iperf -s -e -i 1 -l 8K</b> <br/> ------------------------------------------------------------ <br/> Server listening on TCP port 5001 with pid 13430 <br/> Read buffer size: 8.00 KByte <br/> TCP window size: 85.3 KByte (default) <br/> ------------------------------------------------------------ <br/> [ 4] local 45.33.58.123 port 5001 connected with 45.56.85.133 port 49960 <br/> [ ID] Interval Transfer Bandwidth Reads Dist(bin=1.0K) <br/> [ 4] 0.00-1.00 sec 124 MBytes 1.04 Gbits/sec 22249 798:2637:2061:767:2165:1563:589:11669 <br/> [ 4] 1.00-2.00 sec 136 MBytes 1.14 Gbits/sec 24780 946:3227:2227:790:2427:1888:641:12634 <br/> [ 4] 2.00-3.00 sec 137 MBytes 1.15 Gbits/sec 24484 1047:2686:2218:810:2195:1819:728:12981 <br/> [ 4] 3.00-4.00 sec 126 MBytes 1.06 Gbits/sec 20812 863:1353:1546:614:1712:1298:547:12879 <br/> [ 4] 4.00-5.00 sec 117 MBytes 984 Mbits/sec 20266 769:1886:1828:589:1866:1350:476:11502 <br/> [ 4] 5.00-6.00 sec 143 MBytes 1.20 Gbits/sec 24603 1066:1925:2139:822:2237:1827:744:13843 <br/> [ 4] 6.00-7.00 sec 126 MBytes 1.06 Gbits/sec 22635 834:2464:2249:724:2269:1646:608:11841 <br/> [ 4] 7.00-8.00 sec 110 MBytes 921 Mbits/sec 21107 842:2437:2747:592:2871:1903:496:9219 <br/> [ 4] 8.00-9.00 sec 126 MBytes 1.06 Gbits/sec 22804 1038:1784:2639:656:2738:1927:573:11449 <br/> [ 4] 9.00-10.00 sec 133 MBytes 1.11 Gbits/sec 23091 1088:1654:2105:710:2333:1928:723:12550 <br/> [ 4] 0.00-10.02 sec 1.25 GBytes 1.07 Gbits/sec 227306 9316:22088:21792:7096:22893:17193:6138:120790 <br/>
+</p>
+<dl> 
+<dt><b>where (per -e,)</b></dt> 
+<dd><b>Reads</b> Total number of socket reads <br/> <b>Dist(bin=size)</b> Eight bin histogram of the socket reads returned byte count. Bin width is set per size. Bins are separated by a colon. In the example, the bins are 0-1K, 1K-2K, .., 7K-8K.  </dd>
+</dl>
+<p><b>TCP tests (server with --trip-times on client)</b> <b>iperf -s -i 1 -w 4M</b> <br/> ------------------------------------------------------------ <br/> Server listening on TCP port 5001 <br/> TCP window size: 8.00 MByte (WARNING: requested 4.00 MByte) <br/> ------------------------------------------------------------ <br/> [ 4] local 192.168.1.4%eth0 port 5001 connected with 192.168.1.7 port 44798 (trip-times) (MSS=1448) (peer 2.0.14-alpha) <br/> [ ID] Interval Transfer Bandwidth Burst Latency avg/min/max/stdev (cnt/size) inP NetPwr Reads=Dist <br/> [ 4] 0.00-1.00 sec 19.0 MBytes 159 Mbits/sec 52.314/10.238/117.155/19.779 ms (151/131717) 1.05 MByte 380.19 781=306:253:129:48:18:15:8:4 <br/> [ 4] 1.00-2.00 sec 20.0 MBytes 168 Mbits/sec 53.863/21.264/79.252/12.277 ms (160/131080) 1.08 MByte 389.38 771=294:236:126:60:18:24:10:3 <br/> [ 4] 2.00-3.00 sec 18.2 MBytes 153 Mbits/sec 58.718/22.000/137.944/20.397 ms (146/130964) 1.06 MByte 325.64 732=299:231:98:52:18:19:10:5 <br/> [ 4] 3.00-4.00 sec 19.7 MBytes 165 Mbits/sec 50.448/ 8.921/82.728/14.627 ms (158/130588) 997 KByte 409.00 780=300:255:121:58:15:18:7:6 <br/> [ 4] 4.00-5.00 sec 18.8 MBytes 158 Mbits/sec 53.826/11.169/115.316/15.541 ms (150/131420) 1.02 MByte 366.24 761=302:226:134:52:22:17:7:1 <br/> [ 4] 5.00-6.00 sec 19.5 MBytes 164 Mbits/sec 50.943/11.922/76.134/14.053 ms (156/131276) 1.03 MByte 402.00 759=273:246:149:45:16:18:4:8 <br/> [ 4] 6.00-7.00 sec 18.5 MBytes 155 Mbits/sec 57.643/10.039/127.850/18.950 ms (148/130926) 1.05 MByte 336.16 710=262:228:133:37:16:20:8:6 <br/> [ 4] 7.00-8.00 sec 19.6 MBytes 165 Mbits/sec 52.498/12.900/77.045/12.979 ms (157/131003) 1.00 MByte 391.78 742=288:200:135:68:16:23:4:8 <br/> [ 4] 8.00-9.00 sec 18.0 MBytes 151 Mbits/sec 58.370/ 8.026/150.243/21.445 ms (144/131255) 1.06 MByte 323.81 716=268:241:108:51:20:17:8:3 <br/> [ 4] 9.00-10.00 sec 18.4 MBytes 154 Mbits/sec 56.112/12.419/79.790/13.668 ms (147/131194) 1.05 MByte 343.70 822=330:303:120:26:16:14:9:4 <br/> [ 4] 10.00-10.06 sec 1.03 MBytes 146 Mbits/sec 69.880/45.175/78.754/10.823 ms (9/119632) 1.74 MByte 260.40 62=26:30:5:1:0:0:0:0 <br/> [ 4] 0.00-10.06 sec 191 MBytes 159 Mbits/sec 54.183/ 8.026/150.243/16.781 ms (1526/131072) 1.03 MByte 366.98 7636=2948:2449:1258:498:175:185:75:48</p>
+<dl> 
+<dt><b>where (per -e,)</b></dt> 
+<dd><b>Burst Latency</b> One way TCP write() to read() latency in mean/minimum/maximum/standard deviation format (Note: requires the client's and server's system clocks to be synchronized to a common reference, e.g. using precision time protocol PTP. A GPS disciplined OCXO is a recommended reference.) <br/> <b>cnt</b> Number of completed bursts received and used for the burst latency calculations <br/> <b>size</b> Average burst size in bytes (computed average and estimate only) <br/> <b>inP</b> inP, short for in progress, is the average number of bytes in progress or in flight. This is taken from the application level write to read perspective. Note this is a mean value. The parenthesis value is the standard deviation from the mean. (Requires --trip-times on client. See Little's law in NOTES.) <br/> <b>NetPwr</b> Network power defined as (throughput / one way latency)  </dd>
+</dl>
+<p><b>TCP tests (with one way delay sync check -X and --trip-times on the client)</b></p>
+<p><b>iperf -c 192.168.1.4 -X -e --trip-times -i 1 -t 2</b> <br/> ------------------------------------------------------------ <br/> Client connecting to 192.168.1.4, TCP port 5001 with pid 16762 (1 flows) <br/> Write buffer size: 131072 Byte <br/> TCP window size: 85.0 KByte (default) <br/> ------------------------------------------------------------ <br/> <b>[ 1] Clock sync check (ms): RTT/Half=(3.361/1.680) OWD-send/ack/asym=(2.246/1.115/1.131)</b> <br/> [ 1] local 192.168.1.1%ap0 port 47466 connected with 192.168.1.4 port 5001 (MSS=1448) (trip-times) (sock=3) (peer 2.1.4-master) <br/> [ ID] Interval Transfer Bandwidth Write/Err Rtry Cwnd/RTT NetPwr <br/> [ 1] 0.00-1.00 sec 9.50 MBytes 79.7 Mbits/sec 77/0 0 2309K/113914 us 87 <br/> [ 1] 1.00-2.00 sec 7.12 MBytes 59.8 Mbits/sec 57/0 0 2492K/126113 us 59 <br/> [ 1] 2.00-2.42 sec 128 KBytes 2.47 Mbits/sec 2/0 0 2492K/126113 us 2 <br/> [ 1] 0.00-2.42 sec 16.8 MBytes 58.0 Mbits/sec 136/0 0 2492K/126113 us 57</p>
+
+<p><b>UDP tests (client)</b></p>
+<p><b>iperf -c &lt;host&gt; -e -i 1 -u -b 10m</b> <br/> ------------------------------------------------------------ <br/> Client connecting to &lt;host&gt;, UDP port 5001 with pid 5169 <br/> Sending 1470 byte datagrams, IPG target: 1176.00 us (kalman adjust) <br/> UDP buffer size: 208 KByte (default) <br/> ------------------------------------------------------------ <br/> [ 3] local 45.56.85.133 port 32943 connected with 45.33.58.123 port 5001 <br/> [ ID] Interval Transfer Bandwidth Write/Err PPS <br/> [ 3] 0.00-1.00 sec 1.19 MBytes 10.0 Mbits/sec 852/0 851 pps <br/> [ 3] 1.00-2.00 sec 1.19 MBytes 10.0 Mbits/sec 850/0 850 pps <br/> [ 3] 2.00-3.00 sec 1.19 MBytes 10.0 Mbits/sec 850/0 850 pps <br/> [ 3] 3.00-4.00 sec 1.19 MBytes 10.0 Mbits/sec 851/0 850 pps <br/> [ 3] 4.00-5.00 sec 1.19 MBytes 10.0 Mbits/sec 850/0 850 pps <br/> [ 3] 5.00-6.00 sec 1.19 MBytes 10.0 Mbits/sec 850/0 850 pps <br/> [ 3] 6.00-7.00 sec 1.19 MBytes 10.0 Mbits/sec 851/0 850 pps <br/> [ 3] 7.00-8.00 sec 1.19 MBytes 10.0 Mbits/sec 850/0 850 pps <br/> [ 3] 8.00-9.00 sec 1.19 MBytes 10.0 Mbits/sec 851/0 850 pps <br/> [ 3] 0.00-10.00 sec 11.9 MBytes 10.0 Mbits/sec 8504/0 850 pps <br/> [ 3] Sent 8504 datagrams <br/> [ 3] Server Report: <br/> [ 3] 0.00-10.00 sec 11.9 MBytes 10.0 Mbits/sec 0.047 ms 0/ 8504 (0%) 0.537/ 0.392/23.657/ 0.497 ms 850 pps 2329.37 <br/>
+</p>
+<dl> 
+<dt><b>where (per -e,)</b></dt> 
+<dd><b>Write/Err</b> Total number of successful socket writes. Total number of non-fatal socket write errors <br/> <b>PPS</b> Transmit packet rate in packets per second  </dd>
+</dl>
+<p><b>UDP tests (server)</b> <b>iperf -s -i 1 -w 4M -u</b> <br/> ------------------------------------------------------------ <br/> Server listening on UDP port 5001 <br/> Receiving 1470 byte datagrams <br/> UDP buffer size: 8.00 MByte (WARNING: requested 4.00 MByte) <br/> ------------------------------------------------------------ <br/> [ 3] local 192.168.1.4 port 5001 connected with 192.168.1.1 port 60027 (WARN: winsize=8.00 MByte req=4.00 MByte) (trip-times) (0.0) (peer 2.0.14-alpha) <br/> [ ID] Interval Transfer Bandwidth Jitter Lost/Total Latency avg/min/max/stdev PPS inP NetPwr <br/> [ 3] 0.00-1.00 sec 44.5 MBytes 373 Mbits/sec 0.071 ms 52198/83938 (62%) 75.185/ 2.367/85.189/14.430 ms 31854 pps 3.64 MByte 620.58 <br/> [ 3] 1.00-2.00 sec 44.8 MBytes 376 Mbits/sec 0.015 ms 59549/143701 (41%) 79.609/75.603/85.757/ 1.454 ms 31954 pps 3.56 MByte 590.04 <br/> [ 3] 2.00-3.00 sec 44.5 MBytes 373 Mbits/sec 0.017 ms 59494/202975 (29%) 80.006/75.951/88.198/ 1.638 ms 31733 pps 3.56 MByte 583.07 <br/> [ 3] 3.00-4.00 sec 44.5 MBytes 373 Mbits/sec 0.019 ms 59586/262562 (23%) 79.939/75.667/83.857/ 1.145 ms 31767 pps 3.56 MByte 583.57 <br/> [ 3] 4.00-5.00 sec 44.5 MBytes 373 Mbits/sec 0.081 ms 59612/322196 (19%) 79.882/75.400/86.618/ 1.666 ms 31755 pps 3.55 MByte 584.40 <br/> [ 3] 5.00-6.00 sec 44.7 MBytes 375 Mbits/sec 0.064 ms 59571/381918 (16%) 79.767/75.571/85.339/ 1.556 ms 31879 pps 3.56 MByte 588.02 <br/> [ 3] 6.00-7.00 sec 44.6 MBytes 374 Mbits/sec 0.041 ms 58990/440820 (13%) 79.722/75.662/85.938/ 1.087 ms 31820 pps 3.58 MByte 586.73 <br/> [ 3] 7.00-8.00 sec 44.7 MBytes 375 Mbits/sec 0.027 ms 59679/500548 (12%) 79.745/75.704/84.731/ 1.094 ms 31869 pps 3.55 MByte 587.46 <br/> [ 3] 8.00-9.00 sec 44.3 MBytes 371 Mbits/sec 0.078 ms 59230/559499 (11%) 80.346/75.514/94.293/ 2.858 ms 31590 pps 3.58 MByte 577.97 <br/> [ 3] 9.00-10.00 sec 44.4 MBytes 373 Mbits/sec 0.073 ms 58782/618394 (9.5%) 79.125/75.511/93.638/ 1.643 ms 31702 pps 3.55 MByte 588.99 <br/> [ 3] 10.00-10.08 sec 3.53 MBytes 367 Mbits/sec 0.129 ms 6026/595236 (1%) 94.967/80.709/99.685/ 3.560 ms 31107 pps 3.58 MByte 483.12 <br/> [ 3] 0.00-10.08 sec 449 MBytes 374 Mbits/sec 0.129 ms 592717/913046 (65%) 79.453/ 2.367/99.685/ 5.200 ms 31776 pps (null) 587.91</p>
+
+<dl> 
+<dt><b>where (per -e,)</b></dt> 
+<dd><b>Latency</b> End to end latency in mean/minimum/maximum/standard deviation format (Note: requires the client's and server's system clocks to be synchronized to a common reference, e.g. using precision time protocol PTP. A GPS disciplined OCXO is a recommended reference.) <br/> <b>PPS</b> Received packet rate in packets per second <br/> <b>inP</b> inP, short for in progress, is the average number of bytes in progress or in flight. This is taken from an application write to read perspective. (Requires --trip-times on client. See Little's law in NOTES.) <br/> <b>NetPwr</b> Network power defined as (throughput / latency)  </dd>
+</dl>
+<p><b>Isochronous UDP tests (client)</b></p>
+<p><b>iperf -c 192.168.100.33 -u -e -i 1 --isochronous=60:100m,10m --realtime</b> <br/> ------------------------------------------------------------ <br/> Client connecting to 192.168.100.33, UDP port 5001 with pid 14971 <br/> UDP isochronous: 60 frames/sec mean= 100 Mbit/s, stddev=10.0 Mbit/s, Period/IPG=16.67/0.005 ms <br/> UDP buffer size: 208 KByte (default) <br/> ------------------------------------------------------------ <br/> [ 3] local 192.168.100.76 port 42928 connected with 192.168.100.33 port 5001 <br/> [ ID] Interval Transfer Bandwidth Write/Err PPS frames:tx/missed/slips <br/> [ 3] 0.00-1.00 sec 12.0 MBytes 101 Mbits/sec 8615/0 8493 pps 62/0/0 <br/> [ 3] 1.00-2.00 sec 12.0 MBytes 100 Mbits/sec 8556/0 8557 pps 60/0/0 <br/> [ 3] 2.00-3.00 sec 12.0 MBytes 101 Mbits/sec 8586/0 8586 pps 60/0/0 <br/> [ 3] 3.00-4.00 sec 12.1 MBytes 102 Mbits/sec 8687/0 8687 pps 60/0/0 <br/> [ 3] 4.00-5.00 sec 11.8 MBytes 99.2 Mbits/sec 8468/0 8468 pps 60/0/0 <br/> [ 3] 5.00-6.00 sec 11.9 MBytes 99.8 Mbits/sec 8519/0 8520 pps 60/0/0 <br/> [ 3] 6.00-7.00 sec 12.1 MBytes 102 Mbits/sec 8694/0 8694 pps 60/0/0 <br/> [ 3] 7.00-8.00 sec 12.1 MBytes 102 Mbits/sec 8692/0 8692 pps 60/0/0 <br/> [ 3] 8.00-9.00 sec 11.9 MBytes 100 Mbits/sec 8537/0 8537 pps 60/0/0 <br/> [ 3] 9.00-10.00 sec 11.8 MBytes 99.0 Mbits/sec 8450/0 8450 pps 60/0/0 <br/> [ 3] 0.00-10.01 sec 120 MBytes 100 Mbits/sec 85867/0 8574 pps 602/0/0 <br/> [ 3] Sent 85867 datagrams <br/> [ 3] Server Report: <br/> [ 3] 0.00-9.98 sec 120 MBytes 101 Mbits/sec 0.009 ms 196/85867 (0.23%) 0.665/ 0.083/ 1.318/ 0.174 ms 8605 pps 18903.85 <br/>
+</p>
+<dl> 
+<dt><b>where (per -e,)</b></dt> 
+<dd><b>frames:tx/missed/slips</b> Total number of isochronous frames or bursts. Total number of frame ids not sent. Total number of frame slips  </dd>
+</dl>
+<p><b>Isochronous UDP tests (server)</b></p>
+<p><b>iperf -s -e -u --udp-histogram=100u,2000 --realtime</b> <br/> ------------------------------------------------------------ <br/> Server listening on UDP port 5001 with pid 5175 <br/> Receiving 1470 byte datagrams <br/> UDP buffer size: 208 KByte (default) <br/> ------------------------------------------------------------ <br/> [ 3] local 192.168.100.33 port 5001 connected with 192.168.100.76 port 42928 isoch (peer 2.0.13-alpha) <br/> [ ID] Interval Transfer Bandwidth Jitter Lost/Total Latency avg/min/max/stdev PPS NetPwr Frames/Lost <br/> [ 3] 0.00-9.98 sec 120 MBytes 101 Mbits/sec 0.010 ms 196/85867 (0.23%) 0.665/ 0.083/ 1.318/ 0.284 ms 8585 pps 18903.85 601/1 <br/> [ 3] 0.00-9.98 sec T8(f)-PDF: bin(w=100us): cnt(85671)= 1:2,2:844,3: 10034,4: 8493,5: 8967,6: 8733,7: 8823,8: 9023,9: 8901,10: 8816,11: 7730,12: 4563,13: 741,14:1 (5.00/95.00%=3/12,Outliers=0,obl/obu=0/0) <br/> [ 3] 0.00-9.98 sec F8(f)-PDF: bin(w=100us): cnt(598)= 15:2,16:1,17: 27,18: 68,19: 125,20: 136,21: 103,22: 83,23: 22,24: 23,25: 5,26: 3 (5.00/95.00%=17/24,Outliers=0,obl/obu=0/0)</p>
+
+<dl> 
+<dt><b>where,</b></dt> 
+<dd><b>Frames/lost</b> Total number of frames (or bursts) received. Total number of bursts lost or error-ed <br/> <b>T8-PDF(f)</b> Latency histogram for packets <br/> <b>F8-PDF(f)</b> Latency histogram for frames   </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>Note:</b></dt> 
+<dd>The environment variable option settings haven't been maintained well. See the source code if these are of interest.</dd>
+</dl> <h2>NOTES</h2>
+<p><b>Numeric options:</b> Some numeric options support format characters per '&lt;value&gt;<i>c</i>' (e.g. 10M) where the <i>c</i> format characters are k,m,g,K,M,G. Lowercase format characters are 10^3 based and uppercase are 2^n based, e.g. 1k = 1000, 1K = 1024, 1m = 1,000,000 and 1M = 1,048,576</p>
+<p><b>Rate limiting:</b> The -b option supports read and write rate limiting at the application level. The -b option on the client also supports variable offered loads through the &lt;mean&gt;,&lt;standard deviation&gt; format, e.g. -b 100m,10m. The distribution used is log normal. Similar for the isochronous option. The -b on the server rate limits the reads. Socket based pacing is also supported using the --fq-rate long option. This will work with the --reverse and --full-duplex options as well.</p>
+<p><b>IP tos and dscp:</b> Specifies the type-of-service or DSCP class for connections. Accepted values are <b>af11, af12, af13, af21,</b> <b>af22, af23, af31, af32, af33, af41, af42, af43, cs0, cs1, cs2, cs3, cs4, cs5, cs6, cs7, ef, le, nqb, nqb2,</b> <b>ac_be, ac_bk, ac_vi, ac_vo, lowdelay, throughput, reliability</b>, a numeric value, or none to use the operating system default. The ac_xx values are the four access categories defined in WMM for Wi-Fi, and they are aliases for DSCP values that will be mapped to the corresponding ACs under the assumption that the device uses the DSCP-to-UP mapping table specified in IETF RFC 8325.</p>
+<p>One can set the tos byte using: <br/> --dscp on the client <br/> --tos or -S on the client or server though the server side setting has caveats (per next item) <br/> --tos-override for server side reversed traffic (use case is for bleaching the return path)</p>
+<p>The --dscp value on the client is merely a convenience in that the user can set the dscp field's six bits vs set the tos byte. The --tos-override allows one to test the reflected TOS feature of APs. This is when the network bleaches the client side tos setting and the reverse traffic will then have no TOS setting. The AP is expected to apply the upstream traffic's TOS to the reverse traffic. The use case is that the --tos-overide would by zero simulating network bleaching of the tos byte. If there is no --tos setting then the setsockopt will never be called and the default values are used.</p>
+<p><b>--trip-times</b> The --trip-times option enables many one way delay (OWD) metrics. Also note that using --trip-times on a TCP client will cause --tcp-write-prefetch to be set to a small value if tcp-write-prefetch hasn't hasn't also been set. This is done to reduce send side bloat latency (which is unrelated to network induced latency.) Set --tcp-write-prefetch to zero to disable this (which will disable TCP_NOTSENT_LOWAT) and will allow for send side bloat.</p>
+<p><b>Synchronized clocks:</b> The --trip-times option indicates that the client's and server's clocks are synchronized to a common reference. Network Time Protocol (NTP) or Precision Time Protocol (PTP) are commonly used for this. The reference clock(s) error and the synchronization protocols will affect the accuracy of any end to end latency measurements. <b>See bounceback NOTES section on clock unsynchronized detections</b></p>
+<p><b>Histograms and non-parametric statistics:</b> The --histograms option provides the raw data where nothing is averaged. This is useful for non-parametric distributions, e.g. latency. The standard output does use the central limit theorem to produce average, minimum, maximum and variation. This loses information when the underlining distribution is not Gaussian. Histograms are supported so this information is made available.</p>
+<p><b>Histogram output interpretation:</b> Below is an example bounceback histogram and how to interpret it</p>
+<p>[ 1] 0.00-5.10 sec BB8-PDF: <br/> bin(w=100us): cnt(50)=35: 1,37: 1,39: 1,40: 3,41: 4,42: 1,43: 1,52: 1,57: 1,65: 1,68: 1,69: 1,70: 1,72: 2,74: 1,75: 5,78: 1,79: 2,80: 4,81: 3,82: 1,83: 1,88: 2,90: 2,92: 1,94: 1,117: 1,126: 1,369: 1,1000: 1,1922: 1,3710: 1 (5.00/95.00/99.7%=39/1000/3710,Outliers=4,obl/obu=0/0)</p>
+<dl> 
+<dt><b>where,</b></dt> 
+<dd><b>[ 1]</b> The traffic thread number <br/> <b>0.00-5.10 sec</b> The time interval of the histogram <br/> <b>BB8-PDF</b> BB8 is the histogram name and the PDF indicates a histogram raw output <br/> <b>bin(w=100us)</b> provides the bin width. The bin width of this histogram is 100 microseconds <br/> <b>cnt(50)</b> provides the total number of samples in the histogram. There are 50 samples in this histogram <br/> <b>35:1</b> provides the bin no then the number of samples in that bin. Bin 35 with bin width 100us is 3.4 ms - 3.5 ms and there was one sample that landed there <br/> <b>5.00/95.00/99.7%=39/1000/3710</b> provides the bin confidence intervals (per the integrated cumulative distribution function.) 5% landed in 3.9 ms or better (recall bin number multiplies by bin width.) 95% landed in 10 ms or better. 99.7% or 3 standards of deviation landed in 37.1 ms or better <br/> <b>Outliers=4</b> provides the outlier count, similar to 3IQR (3 times the inter quartile range) but uses 10% and 90% for inner &amp; outer fence post, then 3 times that for outlier detection. <br/> <b>obl/obu=0/0</b> out of bounds lower and out of bands upper, provides the number of samples that could not be binned because the value landed outside of all possible bins  </dd>
+</dl>
+<p><b>Binding</b> is done at the logical level of port and ip address (or layer 3) using the -B option and a colon as the separator between port and the ip addr. Binding at the device (or layer 2) level requires the percent (%) as the delimiter (for both the client and the server.) An example for src port and ip address is -B 192.168.1.1:6001. To <b>bind the src port only</b> and let the operating system choose the source ip address use 0.0.0.0, e.g. <b>-B 0.0.0.0:6001</b>. On the client, the -B option affects the <b><a href="/docs/linux/man/2-bind/">bind</a></b>(2) system call, and will set the source ip address and the source port, e.g. iperf -c &lt;host&gt; -B 192.168.100.2:6002. This controls the packet's source values but not routing. These can be confusing in that a route or device lookup may not be that of the device with the configured source IP. So, for example, if the IP address of eth0 is used for -B and the routing table for the destination IP address resolves the output interface to be eth1, then the host will send the packet out device eth1 while using the source IP address of eth0 in the packet. To affect the physical output interface (e.g. dual homed systems) either use -c &lt;host&gt;%&lt;dev&gt; (requires root) which bypasses this host route table lookup, or configure policy routing per each -B source address and set the output interface appropriately in the policy routes. On the server or receive, only packets destined to -B IP address will be received. It's also useful for multicast. For example, iperf -s -B 224.0.0.1<b>%eth0</b> will only accept ip multicast packets with dest ip 224.0.0.1 that are received on the eth0 interface, while iperf -s -B 224.0.0.1 will receive those packets on any interface, Finally, the device specifier is required for v6 link-local, e.g. -c [v6addr]%&lt;dev&gt; -V, to select the output interface.</p>
+<p><b>Reverse, full-duplex, dualtest (-d) and tradeoff (-r):</b> The <b>--reverse</b> (-R) and <b>--full-duplex</b> options can be confusing when compared to the older options of <b>--dualtest (-d)</b> and <b>--tradeoff (-r)</b>. The newer options of <b>--reverse</b> and <b>--full-duplex</b> only open one socket and read and write to the <b>same socket descriptor</b>, i.e. use the socket in full duplex mode. The older -d and -r open second sockets in the opposite direction and do not use a socket in full duplex mode. Note that full duplex applies to the socket and not to the network devices and that full duplex sockets are supported by the operating systems regardless if an underlying network supports full duplex transmission and reception. It's <b>suggested to use --reverse</b> if you want to <b>test through a NAT firewall</b> (or -R on non-windows systems). This applies role reversal of the test after opening the full duplex socket. (Note: Firewall piercing may be required to use -d and -r if a NAT gateway is in the path.)</p>
+<p>Also, the --reverse -b &lt;rate&gt; setting behaves differently for TCP and UDP. For TCP it will rate limit the read side, i.e. the iperf client (role reversed to act as a server) reading from the full duplex socket. This will in turn flow control the reverse traffic per standard TCP congestion control. The --reverse -b &lt;rate&gt; will be applied on transmit (i.e. the server role reversed to act as a client) for UDP since there is no flow control with UDP. There is no option to directly rate limit the writes with TCP testing when using --reverse.</p>
+<p><b>Bounceback</b> The bounceback test allows one to measure network responsiveness (which, in this test, is an inverse of latency.) The units are responses per second or rps. Latency is merely delay in units of time. Latency metrics require one to know the delay of what's being measured. For bounceback it's a client write to a server read followed by a server write and then the client read. The original write is bounce backed. Iperf 2 sets up the socket with TCP_NODELAY and possibly TCP_QUICKACK (unless disabled). The client sends a small write (which defaults to 100 bytes unless -l is set) and issues a read waiting for the &quot;bounceback&quot; from the server. The server waits for a read and then optionally delays before sending the payload back. This repeats until the traffic ends. Results are shown in units of rps and time delays.</p>
+<p>The TCP_QUICKACK socket option will be enabled during bounceback tests when the bounceback-hold is set to a non-zero value. The socket option is applied after every read() on the server and before the hold delay call. It's also applied on the client. Use --bounceback-no-quickack to have TCP run in default mode per the socket (which is most likely TCP_QUICKACK being off.)</p>
+<p><b>Unsynchronized clock detections with --bounceback and --trip-times (as of March 19, 2023):</b> Iperf 2 can detect when the clocks have synchronization errors larger than the bounceback RTT. This is done via the client's send timestamp (clock A), the server's receive timestamp (clock B) and the client's final receive timestamp (clock A.) The check, done on each bounceback, is write(A) &lt; read(B) &lt; read(A). This is supported in bounceback tests with a slight adjustment: clock write(A) &lt; clock read(B) &lt; clock read(A) - (clock write(B) - clock read(B)). All the timestamps are sampled on the initial write or read (not the completion of.) Error output looks as shown below and there is no output for a zero value.</p>
+<p>[ 1] 0.00-10.00 sec Clock sync error count = 100 <br/>
+</p>
+<p><b>TCP Connect times:</b> The TCP connect time (or three way handshake) can be seen on the iperf client when the -e (--enhanced) option is set. Look for the ct=&lt;value&gt; in the connected message, e.g.in '[ 3] local 192.168.1.4 port 48736 connected with 192.168.1.1 port 5001 <b>(ct=1.84 ms)</b>' shows the 3WHS took 1.84 milliseconds.</p>
+<p><b>Port-range</b> Port ranges are supported using the hyphen notation, e.g. 6001-6009. This will cause multiple threads, one per port, on either the listener/server or the client. The user needs to take care that the ports in the port range are available and not already in use per the operating system. The -P is supported on the client and will apply to each destination port within the port range. Finally, this can be used for a workaround for Windows UDP and -P &gt; 1 as Windows doesn't dispatch UDP per a server's connect and the quintuple.</p>
+<p><b>Packet per second (pps) calculation</b> The packets per second calculation is done as a derivative, i.e. number of packets divided by time. The time is taken from the previous last packet to the current last packet. It is not the sample interval time. The last packet can land at different times within an interval. This means that pps does not have to match rx bytes divided by the sample interval. Also, with --trip-times set, the packet time on receive is set by the sender's write time so pps indicates the end to end pps with --trip-times. The RX pps calculation is receive side only when -e is set and --trip-times is not set.</p>
+<p><b>Little's Law</b> in queuing theory is a theorem that determines the average number of items (L) in a stationary queuing system based on the average waiting time (W) of an item within a system and the average number of items arriving at the system per unit of time (lambda). Mathematically, it's L = lambda * W. As used here, the units are bytes. The arrival rate is taken from the writes.</p>
+<p><b>Network power:</b> The network power (NetPwr) metric is <b>experimental</b>. It's a convenience function defined as throughput/delay. For TCP transmits, the delay is the sampled RTT times. For TCP receives, the delay is the write to read latency. For UDP the delay is the end/end latency. Don't confuse this with the physics definition of power (delta energy/delta time) but more of a measure of a desirable property divided by an undesirable property. Also note, one must use -i interval with TCP to get this as that's what sets the RTT sampling rate. The metric is scaled to assist with human readability.</p>
+<p><b>Multicast:</b> Iperf 2 supports multicast with a couple of caveats. First, multicast streams cannot take advantage of the -P option. The server will serialize multicast streams. Also, it's highly encouraged to use a -t on a server that will be used for multicast clients. That is because the single end of traffic packet sent from client to server may get lost and there are no redundant end of traffic packets. Setting -t on the server will kill the server thread in the event this packet is indeed lost.</p>
+<p><b>TCP_QUICKACK:</b> The TCP_QUICKACK socket option will be applied after every read() on the server such that TCP acks are sent immediately, rather than possibly delayed.</p>
+<p><b>TCP_TX_DELAY (--tcp-tx-delay):</b> Iperf 2 flows can set different delays, simulating real world conditions. Units is microseconds. This <b>requires FQ packet scheduler</b> or a EDT-enabled NIC. Note that FQ packet scheduler limits might need some tweaking <br/> man tc-fq <br/> PARAMETERS <br/> limit <br/> Hard limit on the real queue size. When this limit is <br/> reached, new packets are dropped. If the value is lowered, <br/> packets are dropped so that the new limit is met. Default <br/> is 10000 packets.</p>
+<p> <br/> flow_limit <br/> Hard limit on the maximum number of packets queued per <br/> flow. Default value is 100.</p>
+<p>Use of TCP_TX_DELAY option will increase number of skbs in FQ qdisc, so packets would be dropped if any of the previous limit is hit. Using big delays might very well trigger old bugs in TSO auto defer logic and/or sndbuf limited detection.</p>
+<p><b>Fast Sampling:</b> Use <b>./configure --enable-fastsampling</b> and then compile from source to enable four digit (e.g. 1.0000) precision in reports' timestamps. Useful for sub-millisecond sampling.</p> <h2>DIAGNOSTICS</h2>
+<p>Use <b>./configure --enable-thread-debug</b> and then compile from source to enable both asserts and advanced debugging of the tool itself.</p> <h2>BUGS</h2>
+<p>See https://sourceforge.net/p/iperf2/tickets/</p> <h2>AUTHORS</h2>
+<p>Iperf2, based from iperf (originally written by Mark Gates and Alex Warshavsky), has a goal of maintenance with some feature enhancement. Other contributions from Ajay Tirumala, Jim Ferguson, Jon Dugan &lt;jdugan at x1024 dot net&gt;, Feng Qin, Kevin Gibbs, John Estabrook &lt;jestabro at ncsa.uiuc.edu&gt;, Andrew Gallatin &lt;gallatin at gmail.com&gt;, Stephen Hemminger &lt;shemminger at linux-foundation.org&gt;, Tim Auckland &lt;tim.auckland at gmail.com&gt;, Robert J. McMahon &lt;rjmcmahon at rjmcmahon.com&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/2-accept/">accept</a></b>(2),<b><a href="/docs/linux/man/2-bind/">bind</a></b>(2),<b><a href="/docs/linux/man/2-close/">close</a></b>(2),<b><a href="/docs/linux/man/2-connect/">connect</a></b>(2),<b><a href="/docs/linux/man/2-fcntl/">fcntl</a></b>(2),<b><a href="/docs/linux/man/2-getpeername/">getpeername</a></b>(2),<b><a href="/docs/linux/man/2-getsockname/">getsockname</a></b>(2),<b><a href="/docs/linux/man/2-getsockopt/">getsockopt</a></b>(2),<b><a href="/docs/linux/man/2-listen/">listen</a></b>(2),<b><a href="/docs/linux/man/2-read/">read</a></b>(2),<b><a href="/docs/linux/man/2-recv/">recv</a></b>(2),<b><a href="/docs/linux/man/2-select/">select</a></b>(2),<b><a href="/docs/linux/man/2-send/">send</a></b>(2),<b><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></b>(2),<b><a href="/docs/linux/man/2-shutdown/">shutdown</a></b>(2),<b><a href="/docs/linux/man/2-write/">write</a></b>(2),<b><a href="/docs/linux/man/7-ip/">ip</a></b>(7),<b><a href="/docs/linux/man/7-socket/">socket</a></b>(7),<b><a href="/docs/linux/man/7-tcp/">tcp</a></b>(7),<b><a href="/docs/linux/man/7-udp/">udp</a></b>(7)</p>
+<p>Source code at http://sourceforge.net/projects/iperf2/</p>
+<p>&quot;Unix Network Programming, Volume 1: The Sockets Networking API (3rd Edition) 3rd Edition&quot; by W. Richard Stevens (Author), Bill Fenner (Author), Andrew M. Rudoff (Author)</p>

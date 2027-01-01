@@ -5,48 +5,43 @@ name: "ipe"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ipe/"
-description: "ipe – drawing editor for creating figures in PDF or PS formats"
+description: "ipe – drawing editor for creating figures in PDF or EPS formats"
 ---
 
-<p> ipe &#8211; drawing editor for creating figures in PDF or PS formats </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ipe</code> [ <i>Qt options</i> ] [ -debug ] [ -sheet <i>stylesheet</i> ] [ -geom <i>WxH+X+Y</i> ] <i>filename</i> </p>
-<h2>DESCRIPTION</h2>
-<p> Ipe is a program that supports making small figures for inclusion into LaTeX documents as well as making multi-page PDF presentations. </p>
-<p> This manual page only documents the command line options and environment variables. Full documentation for using Ipe can be found in HTML and PDF format; see below. </p>
-<dl>
-<dt><code>-sheet</code> <i>stylesheet</i></dt>
-<dd> add the Ipe style sheet in the indicated file to all newly created Ipe documents.</dd>
-<dt><code>-geom</code> <i>WxH+X+Y</i></dt>
-<dd> display the first Ipe window with the given position and size.</dd>
-<dt><code>-debug</code></dt>
-<dd> display debug output on stderr. </dd>
-</dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> Ipe respects the following environment variables: </p>
-<dl>
-<dt><code>IPELATEXDIR</code></dt>
-<dd> the directory where Ipe runs Pdflatex. </dd>
-<dt><code>IPEPDFLATEX</code></dt>
-<dd> the name of the Pdflatex executable. If Pdflatex is on your path, the value <i>pdflatex</i> is sufficient. </dd>
-<dt><code>IPEBINDIR</code></dt>
-<dd> the directory containing the <i>ipe5toxml</i> program (it is run by Ipe to open Ipe 5 documents). </dd>
-<dt><code>IPEDOCDIR</code></dt>
-<dd> the directory containing the Ipe documentation. </dd>
-<dt><code>IPELANGDIR</code></dt>
-<dd> the directory containing user interface localization for Ipe. (No such localization exists yet.) </dd>
-<dt><code>IPEFONTMAP</code></dt>
-<dd> the complete path of the font map, describing where Ipe can find the 14 standard PDF fonts. </dd>
-<dt><code>IPEBROWSER</code></dt>
-<dd> the name of the HTML browser to be used to display the Ipe on-line manual. (If Ipe was linked with KDE, this value is not used.) </dd>
-<dt><code>IPELETPATH</code></dt>
-<dd> a list of directories where Ipe looks for ipelets. Directories are separated by &quot;:&quot; on Unix, and by &quot;;&quot; on Windows. </dd>
-<dt><code>TEXINPUTS</code></dt>
-<dd> when running Pdflatex, Ipe prepends both the current directory (where Ipe was started) as the directory containing the current document to the <code>TEXINPUTS</code> environment variable. </dd>
-</dl>
-<h2>AUTHOR</h2>
-<p> Otfried Cheong </p>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs using Ipe bugzilla at <i><a rel="nofollow" href="http://tclab.kaist.ac.kr/ipe/bugzilla.html">http://tclab.kaist.ac.kr/ipe/bugzilla.html</a></i> </p>
-<h2>SEE ALSO</h2>
-<p> Ipe is documented fully in <i>The Ipe Manual</i>, which can be found in <i>/usr/share/doc/ipe/manual.html</i> or in pdf format in <i>/usr/share/doc/ipe/manual.pdf</i>. </p>
+<p>ipe – drawing editor for creating figures in PDF or EPS formats</p> <h2>SYNOPSIS</h2>
+<pre><code>ipe [ Qt options ] [ -sheet stylesheet ] filename</code></pre><h2>DESCRIPTION</h2>
+<p>Ipe is a program that supports making small figures for inclusion into LaTeX documents as well as making multi-page PDF presentations.</p>
+
+<p>This manual page only documents the command line options and environment variables. Full documentation for using Ipe can be found in HTML and PDF format; see below.</p>
+
+<dl> 
+<dt><b>-sheet</b> <i>stylesheet</i></dt> 
+<dd>add the Ipe style sheet in the indicated file to all newly created Ipe documents. This option can be used more than once.  </dd>
+</dl> <h2>ENVIRONMENT VARIABLES</h2>
+<p>Ipe respects the following environment variables:</p>
+
+<dl> 
+<dt><b>IPELATEXDIR</b></dt> 
+<dd>the directory where Ipe runs Pdflatex.  </dd> 
+<dt><b>IPELATEXPATH</b></dt> 
+<dd>the directory containing pdflatex and xelatex. If not set, they are searched for on the path.  </dd> 
+<dt><b>IPELETPATH</b> a list of directories, separated by semicolons,</dt> 
+<dd>containing ipelets. You can write a single underscore for the system-wide ipelet directory. If this variable is not set, the default consists of the system-wide ipelet directory, plus <i>~/.ipe/ipelets</i> on Unix, plus <i>~/Library/Ipe/Ipelets</i> on OS X.  </dd> 
+<dt><b>EDITOR</b></dt> 
+<dd>external editor to use for editing text objects.  </dd> 
+<dt><b>IPESTYLES</b> a list of directories, separated by semicolons, where</dt> 
+<dd>Ipe looks for stylesheets. You can write a single underscore for the system-wide stylesheet directory. If this variable is not set, the default consists of the system-wide stylesheet directory, plus <i>~/.ipe/styles</i> on Unix, plus <i>~/Library/Ipe/Styles</i> on OS X.  </dd> 
+<dt><b>IPEDEBUG</b></dt> 
+<dd>set this to 1 for debugging output.  </dd> 
+<dt><b>IPEDOCDIR</b></dt> 
+<dd>the directory containing the Ipe documentation.  </dd> 
+<dt><b>IPEICONDIR</b> directory containing icons for the Ipe user</dt> 
+<dd>interface.  </dd> 
+<dt><b>IPELUAPATH</b></dt> 
+<dd>path for searching for Ipe Lua code.  </dd>
+</dl> <h2>AUTHOR</h2>
+<p>Otfried Cheong</p>
+ <h2>REPORTING BUGS</h2>
+<p>Please report bugs using Ipe bugzilla at <i>http://ipe.otfried.org/bugzilla.html</i></p>
+ <h2>SEE ALSO</h2>
+<p>Ipe is documented fully in <i>The Ipe Manual</i>, which is available online at <i>http://ipe.otfried.org/manual/manual.html .</i></p>

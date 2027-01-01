@@ -5749,15 +5749,15 @@
 {"id": 296792, "section": "1", "name": "inkscape-zh_tw", "url": "/docs/linux/man/1-inkscape-zh_tw/", "title": "inkscape-zh_tw(1)", "description": ""}
 {"id": 296793, "section": "1", "name": "inkview", "url": "/docs/linux/man/1-inkview/", "title": "inkview(1)", "description": "Inkview – an SVG viewer and slideshow program."}
 {"id": 296794, "section": "1", "name": "inl", "url": "/docs/linux/man/1-inl/", "title": "inl(1)", "description": ""}
-{"id": 296795, "section": "1", "name": "inline2test", "url": "/docs/linux/man/1-inline2test/", "title": "inline2test(1)", "description": ""}
+{"id": 296795, "section": "1", "name": "inline2test", "url": "/docs/linux/man/1-inline2test/", "title": "inline2test(1)", "description": "inline2test – The Test::Inline 2 Test Compiler"}
 {"id": 296796, "section": "1", "name": "innconfval", "url": "/docs/linux/man/1-innconfval/", "title": "innconfval(1)", "description": "innconfval – Get configuration parameters from configuration files"}
 {"id": 296797, "section": "1", "name": "innfeed", "url": "/docs/linux/man/1-innfeed/", "title": "innfeed(1)", "description": "innfeed – multi-host, multi-connection, streaming NNTP feeder."}
 {"id": 296798, "section": "1", "name": "innmail", "url": "/docs/linux/man/1-innmail/", "title": "innmail(1)", "description": "innmail – Simple mail-sending program"}
 {"id": 296799, "section": "1", "name": "innochecksum", "url": "/docs/linux/man/1-innochecksum/", "title": "innochecksum(1)", "description": "innochecksum – offline InnoDB file checksum utility"}
 {"id": 296800, "section": "1", "name": "innotop", "url": "/docs/linux/man/1-innotop/", "title": "innotop(1)", "description": "innotop – MySQL and InnoDB transaction/status monitor."}
 {"id": 296801, "section": "1", "name": "inotail", "url": "/docs/linux/man/1-inotail/", "title": "inotail(1)", "description": "inotail – A fast and lightweight version of tail using inotify"}
-{"id": 296802, "section": "1", "name": "inotifywait", "url": "/docs/linux/man/1-inotifywait/", "title": "inotifywait(1)", "description": "inotifywait – wait for changes to files using inotify"}
-{"id": 296803, "section": "1", "name": "inotifywatch", "url": "/docs/linux/man/1-inotifywatch/", "title": "inotifywatch(1)", "description": "inotifywatch – gather filesystem access statistics using inotify"}
+{"id": 296802, "section": "1", "name": "inotifywait", "url": "/docs/linux/man/1-inotifywait/", "title": "inotifywait(1)", "description": "inotifywait, fsnotifywait – wait for changes to files using inotify or fanotify"}
+{"id": 296803, "section": "1", "name": "inotifywatch", "url": "/docs/linux/man/1-inotifywatch/", "title": "inotifywatch(1)", "description": "inotifywatch, fsnotifywatch – gather filesystem access statistics using inotify or fanotify"}
 {"id": 296804, "section": "1", "name": "inputattach", "url": "/docs/linux/man/1-inputattach/", "title": "inputattach(1)", "description": "inputattach – attach a serial line to an input-layer device"}
 {"id": 296805, "section": "1", "name": "insight", "url": "/docs/linux/man/1-insight/", "title": "insight(1)", "description": "insight – GDB/Insight graphical debugger"}
 {"id": 296806, "section": "1", "name": "inspect", "url": "/docs/linux/man/1-inspect/", "title": "inspect(1)", "description": "inspect – Boost code inspection tool"}
@@ -5792,7 +5792,7 @@
 {"id": 296835, "section": "1", "name": "interdiff", "url": "/docs/linux/man/1-interdiff/", "title": "interdiff(1)", "description": "interdiff – show differences between two diff files"}
 {"id": 296836, "section": "1", "name": "intro", "url": "/docs/linux/man/1-intro/", "title": "intro(1)", "description": "intro – introduction to user commands"}
 {"id": 296837, "section": "1", "name": "inw", "url": "/docs/linux/man/1-inw/", "title": "inw(1)", "description": ""}
-{"id": 296838, "section": "1", "name": "inxi", "url": "/docs/linux/man/1-inxi/", "title": "inxi(1)", "description": "inxi – Command line system information script for console and IRC"}
+{"id": 296838, "section": "1", "name": "inxi", "url": "/docs/linux/man/1-inxi/", "title": "inxi(1)", "description": "inxi – Command line system information tool for console and IRC"}
 {"id": 296839, "section": "1", "name": "iodbctest", "url": "/docs/linux/man/1-iodbctest/", "title": "iodbctest(1)", "description": "iodbctest, iodbctestw – iODBC Demonstration programs"}
 {"id": 296840, "section": "1", "name": "iodbctestw", "url": "/docs/linux/man/1-iodbctestw/", "title": "iodbctestw(1)", "description": "iodbctest, iodbctestw – iODBC Demonstration programs"}
 {"id": 296841, "section": "1", "name": "iok", "url": "/docs/linux/man/1-iok/", "title": "iok(1)", "description": "iok– Indic Onscreen Keyboard"}
@@ -5843,16 +5843,16 @@
 {"id": 296886, "section": "1", "name": "ipa-server-upgrade", "url": "/docs/linux/man/1-ipa-server-upgrade/", "title": "ipa-server-upgrade(1)", "description": "ipa-server-upgrade – upgrade IPA server"}
 {"id": 296887, "section": "1", "name": "ipa-winsync-migrate", "url": "/docs/linux/man/1-ipa-winsync-migrate/", "title": "ipa-winsync-migrate(1)", "description": "ipa-winsync-migrate – Seamless migration of AD users created by winsync to native AD users."}
 {"id": 296888, "section": "1", "name": "ipa", "url": "/docs/linux/man/1-ipa/", "title": "ipa(1)", "description": "ipa – IPA command-line interface"}
-{"id": 296889, "section": "1", "name": "ipcalc", "url": "/docs/linux/man/1-ipcalc/", "title": "ipcalc(1)", "description": "ipcalc – perform simple manipulation of IP addresses"}
-{"id": 296890, "section": "1", "name": "ipcluster", "url": "/docs/linux/man/1-ipcluster/", "title": "ipcluster(1)", "description": "ipcluster – start a cluster for IPython parallel computing"}
+{"id": 296889, "section": "1", "name": "ipcalc", "url": "/docs/linux/man/1-ipcalc/", "title": "ipcalc(1)", "description": "ipcalc – An IPv4 Netmask/broadcast/etc calculator"}
+{"id": 296890, "section": "1", "name": "ipcluster", "url": "/docs/linux/man/1-ipcluster/", "title": "ipcluster(1)", "description": "ipcluster – start an IPython cluster"}
 {"id": 296891, "section": "1", "name": "ipcmk", "url": "/docs/linux/man/1-ipcmk/", "title": "ipcmk(1)", "description": "ipcmk – make various IPC resources"}
-{"id": 296892, "section": "1", "name": "ipcontroller", "url": "/docs/linux/man/1-ipcontroller/", "title": "ipcontroller(1)", "description": "ipcontroller – start a controller for IPython parallel computing"}
+{"id": 296892, "section": "1", "name": "ipcontroller", "url": "/docs/linux/man/1-ipcontroller/", "title": "ipcontroller(1)", "description": "ipcontroller – starts an IPython cluster controller"}
 {"id": 296893, "section": "1", "name": "ipcress", "url": "/docs/linux/man/1-ipcress/", "title": "ipcress(1)", "description": "ipcress – In-silico PCR experiment simulation system"}
 {"id": 296894, "section": "1", "name": "ipcrm", "url": "/docs/linux/man/1-ipcrm/", "title": "ipcrm(1)", "description": "ipcrm – remove certain IPC resources"}
 {"id": 296895, "section": "1", "name": "ipcs", "url": "/docs/linux/man/1-ipcs/", "title": "ipcs(1)", "description": "ipcs – show information on IPC facilities"}
-{"id": 296896, "section": "1", "name": "ipe", "url": "/docs/linux/man/1-ipe/", "title": "ipe(1)", "description": "ipe – drawing editor for creating figures in PDF or PS formats"}
-{"id": 296897, "section": "1", "name": "ipengine", "url": "/docs/linux/man/1-ipengine/", "title": "ipengine(1)", "description": "ipengine – IPython parallel computing engine"}
-{"id": 296898, "section": "1", "name": "iperf", "url": "/docs/linux/man/1-iperf/", "title": "iperf(1)", "description": "iperf – perform network throughput tests"}
+{"id": 296896, "section": "1", "name": "ipe", "url": "/docs/linux/man/1-ipe/", "title": "ipe(1)", "description": "ipe – drawing editor for creating figures in PDF or EPS formats"}
+{"id": 296897, "section": "1", "name": "ipengine", "url": "/docs/linux/man/1-ipengine/", "title": "ipengine(1)", "description": "ipengine – start an IPython cluster engine"}
+{"id": 296898, "section": "1", "name": "iperf", "url": "/docs/linux/man/1-iperf/", "title": "iperf(1)", "description": "iperf – perform network traffic tests using network sockets. Metrics include throughput and latency or link capacity and responsiveness."}
 {"id": 296899, "section": "1", "name": "iperf3", "url": "/docs/linux/man/1-iperf3/", "title": "iperf3(1)", "description": "iperf3 – perform network throughput tests"}
 {"id": 296900, "section": "1", "name": "ipetoipe", "url": "/docs/linux/man/1-ipetoipe/", "title": "ipetoipe(1)", "description": "ipetoipe – Convert between Ipe file formats"}
 {"id": 296901, "section": "1", "name": "ipetopng", "url": "/docs/linux/man/1-ipetopng/", "title": "ipetopng(1)", "description": "ipetopng – Save an Ipe document as a bitmap"}
@@ -5868,7 +5868,7 @@
 {"id": 296911, "section": "1", "name": "ipsilon-client-install", "url": "/docs/linux/man/1-ipsilon-client-install/", "title": "ipsilon-client-install(1)", "description": "ipsilon-client-install – Configure an Ipsilon client"}
 {"id": 296912, "section": "1", "name": "ipsilon-server-install", "url": "/docs/linux/man/1-ipsilon-server-install/", "title": "ipsilon-server-install(1)", "description": "ipsilon-server-install – Configure an Ipsilon Identity Provider instance"}
 {"id": 296913, "section": "1", "name": "iptables-xml", "url": "/docs/linux/man/1-iptables-xml/", "title": "iptables-xml(1)", "description": "iptables-xml — Convert iptables-save format to XML"}
-{"id": 296914, "section": "1", "name": "ipv4calc", "url": "/docs/linux/man/1-ipv4calc/", "title": "ipv4calc(1)", "description": "ipv4calc - Calculates IPv4 elements from an address. SYNOPSIS ipv4calc[--network | --broadcast | --netmask | --address | --cidr] addr DESCRIPTION If an option is specified ipv4calc calculates the r..."}
+{"id": 296914, "section": "1", "name": "ipv4calc", "url": "/docs/linux/man/1-ipv4calc/", "title": "ipv4calc(1)", "description": "ipv4calc – If an option is specified ipv4calc calculates the requested element from the address and prints it on stdout."}
 {"id": 296915, "section": "1", "name": "ipython-wx", "url": "/docs/linux/man/1-ipython-wx/", "title": "ipython-wx(1)", "description": "ipython-wx – Graphical frontend that embeds a multithreaded IPython Shell"}
 {"id": 296916, "section": "1", "name": "ipython", "url": "/docs/linux/man/1-ipython/", "title": "ipython(1)", "description": "ipython – Tools for Interactive Computing in Python."}
 {"id": 296917, "section": "1", "name": "ipython3", "url": "/docs/linux/man/1-ipython3/", "title": "ipython3(1)", "description": "ipython – Tools for Interactive Computing in Python."}
@@ -5986,7 +5986,7 @@
 {"id": 297029, "section": "1", "name": "java-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64", "url": "/docs/linux/man/1-java-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64/", "title": "java-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64(1)", "description": "java – Launches a Java application."}
 {"id": 297030, "section": "1", "name": "java-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-java-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "java-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "java – Launches a Java application."}
 {"id": 297031, "section": "1", "name": "java-java-1", "url": "/docs/linux/man/1-java-java-1/", "title": "java-java-1(1)", "description": "java – Launches a Java application."}
-{"id": 297032, "section": "1", "name": "java", "url": "/docs/linux/man/1-java/", "title": "java(1)", "description": "java – Launches a Java application."}
+{"id": 297032, "section": "1", "name": "java", "url": "/docs/linux/man/1-java/", "title": "java(1)", "description": "java – launch a Java application"}
 {"id": 297033, "section": "1", "name": "javac-java-1-6-0-openjdk", "url": "/docs/linux/man/1-javac-java-1-6-0-openjdk/", "title": "javac-java-1-6-0-openjdk(1)", "description": "javac – Java programming language compiler"}
 {"id": 297034, "section": "1", "name": "javac-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-javac-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "javac-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "javac – Java programming language compiler"}
 {"id": 297035, "section": "1", "name": "javac-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug", "url": "/docs/linux/man/1-javac-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug/", "title": "javac-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug(1)", "description": "javac – Reads Java class and interface definitions and compiles them into bytecode and class files."}
@@ -6122,7 +6122,7 @@
 {"id": 297165, "section": "1", "name": "jmtpfs", "url": "/docs/linux/man/1-jmtpfs/", "title": "jmtpfs(1)", "description": "jmtpfs – FUSE based MTP filesystem"}
 {"id": 297166, "section": "1", "name": "jobs", "url": "/docs/linux/man/1-jobs/", "title": "jobs(1)", "description": "jobs – display status of jobs in the current session"}
 {"id": 297167, "section": "1", "name": "jobstats", "url": "/docs/linux/man/1-jobstats/", "title": "jobstats(1)", "description": "jobstats – print historic job information or timeline view"}
-{"id": 297168, "section": "1", "name": "joe", "url": "/docs/linux/man/1-joe/", "title": "joe(1)", "description": "joe – Joe's Own Editor"}
+{"id": 297168, "section": "1", "name": "joe", "url": "/docs/linux/man/1-joe/", "title": "joe(1)", "description": "JOE – Joe´s Own Editor"}
 {"id": 297169, "section": "1", "name": "join-dctrl", "url": "/docs/linux/man/1-join-dctrl/", "title": "join-dctrl(1)", "description": "join-dctrl – perform relational join on data in dctrl format"}
 {"id": 297170, "section": "1", "name": "join", "url": "/docs/linux/man/1-join/", "title": "join(1)", "description": "join – join lines of two files on a common field"}
 {"id": 297171, "section": "1", "name": "josm", "url": "/docs/linux/man/1-josm/", "title": "josm(1)", "description": "josm – Java OpenStreetMap Editor"}

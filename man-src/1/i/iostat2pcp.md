@@ -8,33 +8,41 @@ url: "/docs/linux/man/1-iostat2pcp/"
 description: "iostat2pcp – import iostat data and create a PCP archive"
 ---
 
-<p> <code>iostat2pcp</code> &#8211; import iostat data and create a PCP archive</p>
-<h2>SYNOPSIS</h2>
-<p> <code>iostat2pcp</code> [<code>-v</code>] [<code>-S</code> <i>start</i>] [<code>-t</code> <i>interval</i>] [<code>-Z</code> <i>timezone</i>] <i>infile</i> <i>outfile</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>iostat2pcp</code> reads a text file created with <code><a href="/docs/linux/man/1-iostat/">iostat</a></code>(1) (<i>infile</i>) and translates this into a Performance Co-Pilot (PCP) archive with the basename <i>outfile</i>. If <i>infile</i> is &#8211; then <i>iostat2pcp</i> reads from standard input, allowing easy preprocessing of the <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) output with <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1) or similar. </p>
-<p> The resultant PCP archive may be used with all the PCP client tools to graph subsets of the data using <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1), perform data reduction and reporting, filter with the PCP inference engine <code><a href="/docs/linux/man/1-pmie/">pmie</a></code>(1), etc. </p>
-<p> A series of physical files will be created with the prefix <i>outfile</i>. These are <i>outfile</i><code>.0</code> (the performance data), <i>outfile</i><code>.meta</code> (the metadata that describes the performance data) and <i>outfile</i><code>.index</code> (a temporal index to improve efficiency of replay operations for the archive). If any of these files exists already, then <code>iostat2pcp</code> will <code>not</code> overwrite them and will exit with an error message. </p>
-<p> The first output sample from <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) contains a statistical summary since boot time and is ignored by <i>iostat2pcp</i>, so the first real data set is the second one in the <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) output. </p>
-<p> The best results are obtained when <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) was run with its own <code>-t</code> flag, so each output sample is prefixed with a timestamp. Even better is <code>-t</code> with $<code>S_TIME_FORMAT=ISO</code> set in environment when <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) is run, in which case the timestamp includes the timezone. </p>
-<p> Note that if $<code>S_TIME_FORMAT=ISO</code> is <code>not</code> used with the <code>-t</code> option then <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) may produce a timestamp controlled by <code>LC_TIME</code> from the locale that is in a format <i>iostat2pcp</i> cannot parse. The formats for the timestamp that <i>iostat2pcp</i> accepts are illustrated by these examples:</p>
-<dl>
-<dt><code>2013-07-06T21:34:39+1000</code></dt>
-<dd> (for the $<code>S_TIME_FORMAT=ISO</code>).</dd>
-<dt><code>2013-07-06 21:34:39</code></dt>
-<dd> (for some of the European formats, e.g. de_AT, de_BE, de_LU and en_DK.utf8).</dd>
-<dt><code>06/07/13 21:34:39</code></dt>
-<dd> (for all of the $<code>LC_TIME</code> settings for English locales outside North America, e.g. en_AU, en_GB, en_IE, en_NZ, en_SG and en_ZA, and all the Spanish locales, e.g. es_ES, es_MX and es_AR).</dd></dl>
-<p> In particular, note that some common North American $<code>LC_TIME</code> settings will <code>not</code> work with <i>iostat2pcp</i> (namely, en_US, POSIX and C) because they use the MM/DD format which may be incorrectly converted with the assumed DD/MM format. This is another reason to recommend setting $<code>S_TIME_FORMAT=ISO</code>. </p>
-<p> If there are no timestamps in the input stream, <i>iostat2pcp</i> will try and deduce the sample interval if basic Disk data (<code>-d</code> option for <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1)) is found. If this fails, then the <code>-t</code> option may be used to specify the sample <i>interval</i> in seconds. This option is ignored if timestamps are found in the input stream. </p>
-<p> The <code>-S</code> option may be used to specify as start time for the first real sample in <i>infile</i>, where <i>start</i> must have the format HH:MM:SS. This option is ignored if timestamps are found in the input stream. </p>
-<p> The <code>-Z</code> option may be used to specify a timezone. It must have the format +HHMM (for hours and minutes East of UTC) or -HHMM (for hours and minutes West of UTC). Note in particular that <code>neither</code> the <code>zoneinfo</code> (aka Olson) format, e.g. Europe/Paris, nor the Posix <code>TZ</code> format, e.g. EST+5 is allowed for the <code>-Z</code> option. This option is ignored if ISO timestamps are found in the input stream. If the timezone is not specified and cannot be deduced, it defaults to UTC. </p>
-<p> Some additional diagnostic output is generated with the <code>-v</code> option. </p>
-<p> <code>iostat2pcp</code> is a Perl script that uses the PCP::LogImport Perl wrapper around the PCP <i>libpcp_import</i> library, and as such could be used as an example to develop new tools to import other types of performance data and create PCP archives.</p>
-<h2>CAVEAT</h2>
-<p> <code>iostat2pcp</code> requires <i>infile</i> to have been created by the version of <code><a href="/docs/linux/man/1-iostat/">iostat</a></code>(1) from &lt;<a rel="nofollow" href="http://freshmeat.net/projects/sysstat">http://freshmeat.net/projects/sysstat</a>&gt;. </p>
-<p> <code>iostat2pcp</code> handles the <code>-c</code> (CPU), <code>-d</code> (Disk), <code>-x</code> (eXtended Disk) and <code>-p</code> (Partition) report formats (including their <code>-k</code>, <code>-m</code>, <code>-z</code> and <code>ALL</code> variants), but does not accommodate the <code>-n</code> (Network Filesystem) report format from <code><a href="/docs/linux/man/1-iostat/">iostat</a></code>(1); this is a demand-driven limitation rather than a technical limitation.</p>
-<h2>PCP ENVIRONMENT</h2>
-<p> Environment variables with the prefix <code>PCP_</code> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <code>$PCP_CONF</code> variable may be used to specify an alternative configuration file, as described in <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-iostat/">iostat</a></code>(1), <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1), <code><a href="/docs/linux/man/1-pmie/">pmie</a></code>(1), <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1), <code><a href="/docs/linux/man/1-sed/">sed</a></code>(1), <code>Date::Format</code>(3pm), <code>Date::Parse</code>(3pm), <code>PCP::LogImport</code>(3pm) and <code><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></code>(3). </p>
+<p><b>iostat2pcp</b> - import iostat data and create a PCP archive</p> <h2>SYNOPSIS</h2>
+<pre><code>iostat2pcp [-v] [-S start] [-t interval] [-V version] [-Z timezone] infile outfile</code></pre><h2>DESCRIPTION</h2>
+<p><b>iostat2pcp</b> reads a text file created with <b><a href="/docs/linux/man/1-iostat/">iostat</a></b>(1) (<i>infile</i>) and translates this into a Performance Co-Pilot (PCP) archive with the basename <i>outfile</i>. If <i>infile</i> is ``-'' then <i>iostat2pcp</i> reads from standard input, allowing easy preprocessing of the <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) output with <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1) or similar.</p>
+<p>The resultant PCP archive may be used with all the PCP client tools to graph subsets of the data using <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), perform data reduction and reporting, filter with the PCP inference engine <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1), etc.</p>
+<p>A series of physical files will be created with the prefix <i>outfile</i>. These are <i>outfile</i><b>.0</b> (the performance data), <i>outfile</i><b>.meta</b> (the metadata that describes the performance data) and <i>outfile</i><b>.index</b> (a temporal index to improve efficiency of replay operations for the archive). If any of these files exists already, then <b>iostat2pcp</b> will <b>not</b> overwrite them and will exit with an error message.</p>
+<p>The first output sample from <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) contains a statistical summary since boot time and is ignored by <i>iostat2pcp</i>, so the first real data set is the second one in the <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) output.</p>
+<p>The best results are obtained when <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) was run with its own <b>-t</b> flag, so each output sample is prefixed with a timestamp. Even better is <b>-t</b> with $<b>S_TIME_FORMAT=ISO</b> set in environment when <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) is run, in which case the timestamp includes the timezone.</p>
+<p>Note that if $<b>S_TIME_FORMAT=ISO</b> is <b>not</b> used with the <b>-t</b> option then <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1) may produce a timestamp controlled by <b>LC_TIME</b> from the locale that is in a format <i>iostat2pcp</i> cannot parse. The formats for the timestamp that <i>iostat2pcp</i> accepts are illustrated by these examples:</p>
+<dl> 
+<dt><b>2013-07-06T21:34:39+1000</b></dt> 
+<dd>(for the $<b>S_TIME_FORMAT=ISO</b>).</dd> 
+<dt><b>2013-07-06 21:34:39</b></dt> 
+<dd>(for some of the European formats, e.g. de_AT, de_BE, de_LU and en_DK.utf8).</dd> 
+<dt><b>06/07/13 21:34:39</b></dt> 
+<dd>(for all of the $<b>LC_TIME</b> settings for English locales outside North America, e.g. en_AU, en_GB, en_IE, en_NZ, en_SG and en_ZA, and all the Spanish locales, e.g. es_ES, es_MX and es_AR).</dd>
+</dl>
+<p>In particular, note that some common North American $<b>LC_TIME</b> settings will <b>not</b> work with <i>iostat2pcp</i> (namely, en_US, POSIX and C) because they use the MM/DD format which may be incorrectly converted with the assumed DD/MM format. This is another reason to recommend setting $<b>S_TIME_FORMAT=ISO</b>.</p>
+<p>If there are no timestamps in the input stream, <i>iostat2pcp</i> will try and deduce the sample interval if basic Disk data (<b>-d</b> option for <i><a href="/docs/linux/man/1-iostat/">iostat</a></i>(1)) is found. If this fails, then the <b>-t</b> option may be used to specify the sample <i>interval</i> in seconds. This option is ignored if timestamps are found in the input stream.</p>
+<p>The <b>-S</b> option may be used to specify as start time for the first real sample in <i>infile</i>, where <i>start</i> must have the format HH:MM:SS. This option is ignored if timestamps are found in the input stream.</p>
+<p>The <b>-V</b> option specifies the version for the output PCP archive. By default the archive version <b>$PCP_ARCHIVE_VERSION</b> (set to 3 in current PCP releases) is used, and the only values currently supported for <i>version</i> are 2 or 3.</p>
+<p>The <b>-Z</b> option may be used to specify a timezone. It must have the format +HHMM (for hours and minutes East of UTC) or -HHMM (for hours and minutes West of UTC). Note in particular that <b>neither</b> the <b>zoneinfo</b> (aka Olson) format, e.g. Europe/Paris, nor the Posix <b>TZ</b> format, e.g. EST+5 is allowed for the <b>-Z</b> option. This option is ignored if ISO timestamps are found in the input stream. If the timezone is not specified and cannot be deduced, it defaults to ``UTC''.</p>
+<p>Some additional diagnostic output is generated with the <b>-v</b> option.</p>
+<p><b>iostat2pcp</b> is a Perl script that uses the PCP::LogImport Perl wrapper around the PCP <i>libpcp_import</i> library, and as such could be used as an example to develop new tools to import other types of performance data and create PCP archives.</p> <h2>OPTIONS</h2>
+<p>The available command line options are:</p>
+<dl> 
+<dt><b>-S</b> <i>start</i></dt> 
+<dd>Specify the <i>start</i> time for the first sample.</dd> 
+<dt><b>-t</b> <i>interval</i></dt> 
+<dd>Specify the sample <i>interval</i> in seconds.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Print verbose output.</dd> 
+<dt><b>-Z</b> <i>timezone</i></dt> 
+<dd>Specify the <i>timezone</i> to use, see above.</dd>
+</dl> <h2>CAVEATS</h2>
+<p><b>iostat2pcp</b> requires <i>infile</i> to have been created by the version of <b><a href="/docs/linux/man/1-iostat/">iostat</a></b>(1) from <b>http://freshmeat.net/projects/sysstat</b>.</p>
+<p><b>iostat2pcp</b> handles the <b>-c</b> (CPU), <b>-d</b> (Disk), <b>-x</b> (eXtended Disk) and <b>-p</b> (Partition) report formats (including their <b>-k</b>, <b>-m</b>, <b>-z</b> and <b>ALL</b> variants), but does not accommodate the <b>-n</b> (Network Filesystem) report format from <b><a href="/docs/linux/man/1-iostat/">iostat</a></b>(1); this is a demand-driven limitation rather than a technical limitation.</p> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-iostat/">iostat</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/1-sed/">sed</a></b>(1), <b>Date::Format</b>(3pm), <b>Date::Parse</b>(3pm), <b>PCP::LogImport</b>(3pm) and <b><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></b>(3).</p>

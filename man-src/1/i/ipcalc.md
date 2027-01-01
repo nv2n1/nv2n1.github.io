@@ -5,43 +5,37 @@ name: "ipcalc"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ipcalc/"
-description: "ipcalc – perform simple manipulation of IP addresses"
+description: "ipcalc – An IPv4 Netmask/broadcast/etc calculator"
 ---
 
-<p> ipcalc &#8211; perform simple manipulation of IP addresses</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ipcalc</code> [<i>OPTION</i>]&#8230; &lt;<code>IP address</code>&gt;[<i>/prefix</i>] [<i>netmask</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>ipcalc</code> provides a simple way to calculate IP information for a host. The various options specify what information <code>ipcalc</code> should display on standard out. Multiple options may be specified. An IP address to operate on must always be specified. Most operations also require a netmask or a CIDR prefix as well. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c</code>, <code>--check</code></dt>
-<dd> Validate the IP address under the specified family. If no address family is specified, IPv4 is assumed. </dd>
-<dt><code>-4</code>, <code>--ipv4</code></dt>
-<dd> Specify IPv4 address family (default). </dd>
-<dt><code>-6</code>, <code>--ipv6</code></dt>
-<dd> Specify IPv6 address family. </dd>
-<dt><code>-b</code>, <code>--broadcast</code></dt>
-<dd> Display the broadcast address for the given IP address and netmask. </dd>
-<dt><code>-h</code>, <code>--hostname</code></dt>
-<dd> Display the hostname for the given IP address. </dd>
-<dt><code>-m</code>, <code>--netmask</code></dt>
-<dd> Calculate the netmask for the given IP address. It assumes that the IP address is in a complete class A, B, or C network. Many networks do not use the default netmasks, in which case an inappropriate value will be returned. </dd>
-<dt><code>-p</code>, <code>--prefix</code></dt>
-<dd> Show the prefix for the given mask/IP address. </dd>
-<dt><code>-n</code>, <code>--network</code></dt>
-<dd> Display the network address for the given IP address and netmask. </dd>
-<dt><code>-s</code>, <code>--silent</code></dt>
-<dd> Don&#8217;t ever display error messages. </dd>
-</dl>
-<h2>AUTHORS</h2>
-<pre><code>
-Erik Troan&lt;ewt[at] redhat.com&gt;
-    Preston Brown&lt;pbrown[at] redhat.com&gt;
-        IPv6 supported wedged in by David Cantrell&lt;dcantrell[at] redhat.com&gt;</code></pre>
-</dl>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs at <a rel="nofollow" href="http://bugzilla.redhat.com/">http://bugzilla.redhat.com/</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1997-2008 Red Hat, Inc.<br/>
- This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
+<p>ipcalc – An IPv4 Netmask/broadcast/etc calculator</p> <h2>SYNOPSIS</h2>
+<pre><code>ipcalc [options] ADDRESS[[/]NETMASK] [NETMASK]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ipcalc</b> takes an IPv4 address and netmask and calculates the resulting broadcast, network, Cisco wildcard mask, and host range. By giving a second netmask, you can design sub- and supernetworks. It is also intended to be a teaching tool and presents the results as easy-to-understand binary values.</p>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>Display help usage</dd> 
+<dt><b>-n</b>, <b>--nocolor</b></dt> 
+<dd>Don't display ANSI color codes</dd> 
+<dt><b>-b</b>, <b>--nobinary</b></dt> 
+<dd>Suppress the bitwise output</dd> 
+<dt><b>-c</b>, <b>--class</b></dt> 
+<dd>Just print bit-count-mask of given address</dd> 
+<dt><b>-h</b>, <b>--html</b></dt> 
+<dd>Display results as HTML</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Print Version</dd> 
+<dt><b>-s</b>, <b>--split</b> <i>n1</i> <i>n2</i> <i>n3</i>.</dt> 
+<dd>Split into networks of size n1, n2, n3</dd> 
+<dt><b>-r</b>, <b>--range</b></dt> 
+<dd>Deaggregate address range</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>ipcalc 192.168.0.1/24</p>
+<p>ipcalc 192.168.0.1/255.255.128.0</p>
+<p>ipcalc 192.168.0.1 255.255.128.0 255.255.192.0</p>
+<p>ipcalc 192.168.0.1 0.0.63.255</p>
+<p>deaggregate address range</p>
+<p><b>ipcalc &lt;ADDRESS1&gt; - &lt;ADDRESS2&gt;</b></p>
+<p>split network to subnets where a b c fits in</p>
+<p><b>ipcalc &lt;ADDRESS&gt;/&lt;NETMASK&gt; -s a b c</b></p> <h2>AUTHOR</h2><p> Written by Krischan Jodies &lt;krischan@jodies.de&gt;</p> <h2>SEE ALSO</h2>
+<p><b>ipsc</b>(1) <b>gipsc</b>(1)</p>
+<p>The ipcalc website: http://jodies.de/ipcalc</p>

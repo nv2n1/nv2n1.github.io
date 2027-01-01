@@ -8,81 +8,81 @@ url: "/docs/linux/man/1-irqbalance/"
 description: "irqbalance – distribute hardware interrupts across processors on a multiprocessor system"
 ---
 
-<p> irqbalance &#8211; distribute hardware interrupts across processors on a multiprocessor system </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<code>irqbalance</code>
-</pre>
-<h2>DESCRIPTION</h2>
-<p> The purpose of <code>irqbalance</code> is to distribute hardware interrupts across processors on a multiprocessor system in order to increase performance. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-o, --oneshot</code></dt>
-<dd> Causes irqbalance to be run once, after which the daemon exits.</dd>
-<dd> <code>-d, --debug</code> Causes irqbalance to print extra debug information. Implies --foreground. </dd>
-<dt><code>-f, --foreground</code></dt>
-<dd> Causes irqbalance to run in the foreground (without --debug). </dd>
-<dt><code>-j, --journal</code></dt>
-<dd> Enables log output optimized for systemd-journal. </dd>
-<dt><code>-p, --powerthresh=&lt;threshold&gt;</code></dt>
-<dd> Set the threshold at which we attempt to move a CPU into powersave mode If more than &lt;threshold&gt; CPUs are more than 1 standard deviation below the average CPU softirq workload, and no CPUs are more than 1 standard deviation above (and have more than 1 IRQ assigned to them), attempt to place 1 CPU in powersave mode. In powersave mode, a CPU will not have any IRQs balanced to it, in an effort to prevent that CPU from waking up without need. </dd>
-<dt><code>-i, --banirq=&lt;irqnum&gt;</code></dt>
-<dd> Add the specified IRQ to the set of banned IRQs. irqbalance will not affect the affinity of any IRQs on the banned list, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban IRQs 43 and 44 from balancing, use the following command line: <code>irqbalance --banirq=43 --banirq=44</code> </dd>
-<dt><code>-m, --banmod=&lt;module_name&gt;</code></dt>
-<dd> Add the specified module to the set of banned modules, similar to --banirq. irqbalance will not affect the affinity of any IRQs of given modules, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban all IRQs of module foo and module bar from balancing, use the following command line: <code>irqbalance --banmod=foo --banmod=bar</code> </dd>
-<dt><code>-c, --deepestcache=&lt;integer&gt;</code></dt>
-<dd> This allows a user to specify the cache level at which irqbalance partitions cache domains. Specifying a deeper cache may allow a greater degree of flexibility for irqbalance to assign IRQ affinity to achieve greater performance increases, but setting a cache depth too large on some systems (specifically where all CPUs on a system share the deepest cache level), will cause irqbalance to see balancing as unnecessary. <code>irqbalance --deepestcache=2</code></dd></dl>
-<p> The default value for deepestcache is 2. </p>
-<dl>
-<dt><code>-l, --policyscript=&lt;script&gt;</code></dt>
-<dd> When specified, the referenced script or directory will execute once for each discovered IRQ, with the sysfs device path and IRQ number passed as arguments. Note that the device path argument will point to the parent directory from which the IRQ attributes directory may be directly opened. Policy scripts specified need to be owned and executable by the user of irqbalance process, if a directory is specified, non-executable files will be skipped. The script may specify zero or more key=value pairs that will guide irqbalance in the management of that IRQ. Key=value pairs are printed by the script on stdout and will be captured and interpreted by irqbalance. Irqbalance expects a zero exit code from the provided utility. Recognized key=value pairs are:</dd>
-<dt><i>ban=[true | false]</i></dt>
-<dd> Directs irqbalance to exclude the passed in IRQ from balancing.</dd>
-<dt><i>balance_level=[none | package | cache | core]</i></dt>
-<dd> This allows a user to override the balance level of a given IRQ. By default the balance level is determined automatically based on the pci device class of the device that owns the IRQ.</dd>
-<dt><i>numa_node=&lt;integer&gt;</i></dt>
-<dd> This allows a user to override the NUMA node that sysfs indicates a given device IRQ is local to. Often, systems will not specify this information in ACPI, and as a result devices are considered equidistant from all NUMA nodes in a system. This option allows for that hardware provided information to be overridden, so that irqbalance can bias IRQ affinity for these devices toward its most local node. Note that specifying a -1 here forces irqbalance to consider an interrupt from a device to be equidistant from all nodes.</dd>
-<dt>Note that, if a directory is specified rather than a regular file, all files in</dt>
-<dd> the directory will be considered policy scripts, and executed on adding of an irq to a database. If such a directory is specified, scripts in the directory must additionally exit with one of the following exit codes:</dd>
-<dt><i>0</i></dt>
-<dd> This indicates the script has a policy for the referenced irq, and that further script processing should stop</dd>
-<dt><i>1</i></dt>
-<dd> This indicates that the script has no policy for the referenced irq, and that script processing should continue</dd>
-<dt><i>2</i></dt>
-<dd> This indicates that an error has occurred in the script, and it should be skipped (further processing to continue) </dd>
-<dt><code>-s, --pid=&lt;file&gt;</code></dt>
-<dd> Have irqbalance write its process id to the specified file. By default no pidfile is written. The written pidfile is automatically unlinked when irqbalance exits. It is ignored when used with --debug or --foreground.</dd>
-<dt><code>-t, --interval=&lt;time&gt;</code></dt>
-<dd> Set the measurement time for irqbalance. irqbalance will sleep for &lt;time&gt; seconds between samples of the irq load on the system cpus. Defaults to 10.</dd></dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><code>IRQBALANCE_ONESHOT</code></dt>
-<dd> Same as --oneshot. </dd>
-<dt><code>IRQBALANCE_DEBUG</code></dt>
-<dd> Same as --debug. </dd>
-<dt><code>IRQBALANCE_BANNED_CPUS</code></dt>
-<dd> Provides a mask of CPUs which irqbalance should ignore and never assign interrupts to. If not specified, irqbalance use mask of isolated and adaptive-ticks CPUs on the system as the default value. This is a hexmask without the leading '0x'. On systems with large numbers of processors, each group of eight hex digits is separated by a comma ','. i.e. 'export IRQBALANCE_BANNED_CPUS=fc0' would prevent irqbalance from assigning irqs to the 7th-12th cpus (cpu6-cpu11) or 'export IRQBALANCE_BANNED_CPUS=ff000000,00000001' would prevent irqbalance from assigning irqs to the 1st (cpu0) and 57th-64th cpus (cpu56-cpu63). Notes: This environment variable will be discarded, please use IRQBALANCE_BANNED_CPULIST instead. Before deleting this environment variable, Introduce a deprecation period first for the consider of compatibility. </dd>
-<dt><code>IRQBALANCE_BANNED_CPULIST</code></dt>
-<dd> Provides a cpulist which irqbalance should ignore and never assign interrupts to. If not specified, irqbalance use mask of isolated and adaptive-ticks CPUs on the system as the default value. </dd>
+<p>irqbalance – distribute hardware interrupts across processors on a multiprocessor system</p> <h2>SYNOPSIS</h2>
+<pre><code>irqbalance</code></pre><h2>DESCRIPTION</h2>
+<p>The purpose of <b>irqbalance</b> is to distribute hardware interrupts across processors on a multiprocessor system in order to increase performance.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-o, --oneshot</b></dt> 
+<dd>Causes irqbalance to be run once, after which the daemon exits.</dd> 
+<dt><b>-d, --debug</b></dt> 
+<dd>Causes irqbalance to print extra debug information. Implies --foreground.  </dd> 
+<dt><b>-f, --foreground</b></dt> 
+<dd>Causes irqbalance to run in the foreground (without --debug).  </dd> 
+<dt><b>-j, --journal</b></dt> 
+<dd>Enables log output optimized for systemd-journal.  </dd> 
+<dt><b>-p, --powerthresh=&lt;threshold&gt;</b></dt> 
+<dd>Set the threshold at which we attempt to move a CPU into powersave mode If more than &lt;threshold&gt; CPUs are more than 1 standard deviation below the average CPU softirq workload, and no CPUs are more than 1 standard deviation above (and have more than 1 IRQ assigned to them), attempt to place 1 CPU in powersave mode. In powersave mode, a CPU will not have any IRQs balanced to it, in an effort to prevent that CPU from waking up without need.  </dd> 
+<dt><b>-i, --banirq=&lt;irqnum&gt;</b></dt> 
+<dd>Add the specified IRQ to the set of banned IRQs. irqbalance will not affect the affinity of any IRQs on the banned list, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban IRQs 43 and 44 from balancing, use the following command line: <b>irqbalance --banirq=43 --banirq=44</b>  </dd> 
+<dt><b>-m, --banmod=&lt;module_name&gt;</b></dt> 
+<dd>Add the specified module to the set of banned modules, similar to --banirq. irqbalance will not affect the affinity of any IRQs of given modules, allowing them to be specified manually. This option is additive and can be specified multiple times. For example to ban all IRQs of module foo and module bar from balancing, use the following command line: <b>irqbalance --banmod=foo --banmod=bar</b>  </dd> 
+<dt><b>-c, --deepestcache=&lt;integer&gt;</b></dt> 
+<dd>This allows a user to specify the cache level at which irqbalance partitions cache domains. Specifying a deeper cache may allow a greater degree of flexibility for irqbalance to assign IRQ affinity to achieve greater performance increases, but setting a cache depth too large on some systems (specifically where all CPUs on a system share the deepest cache level), will cause irqbalance to see balancing as unnecessary. <b>irqbalance --deepestcache=2</b></dd>
 </dl>
-<h2>SIGNALS</h2>
-<dl>
-<dt><code>SIGHUP</code></dt>
-<dd> Forces a rescan of the available IRQs and system topology. </dd>
+<p>The default value for deepestcache is 2.</p>
+
+<dl> 
+<dt><b>-l, --policyscript=&lt;script&gt;</b></dt> 
+<dd>When specified, the referenced script or directory will execute once for each discovered IRQ, with the sysfs device path and IRQ number passed as arguments. Note that the device path argument will point to the parent directory from which the IRQ attributes directory may be directly opened. Policy scripts specified need to be owned and executable by the user of irqbalance process, if a directory is specified, non-executable files will be skipped. The script may specify zero or more key=value pairs that will guide irqbalance in the management of that IRQ. Key=value pairs are printed by the script on stdout and will be captured and interpreted by irqbalance. Irqbalance expects a zero exit code from the provided utility. Recognized key=value pairs are:</dd> 
+<dt><i>ban=[true | false]</i></dt> 
+<dd>Directs irqbalance to exclude the passed in IRQ from balancing.</dd> 
+<dt><i>balance_level=[none | package | cache | core]</i></dt> 
+<dd>This allows a user to override the balance level of a given IRQ. By default the balance level is determined automatically based on the pci device class of the device that owns the IRQ.</dd> 
+<dt><i>numa_node=&lt;integer&gt;</i></dt> 
+<dd>This allows a user to override the NUMA node that sysfs indicates a given device IRQ is local to. Often, systems will not specify this information in ACPI, and as a result devices are considered equidistant from all NUMA nodes in a system. This option allows for that hardware provided information to be overridden, so that irqbalance can bias IRQ affinity for these devices toward its most local node. Note that specifying a -1 here forces irqbalance to consider an interrupt from a device to be equidistant from all nodes.</dd> 
+<dt>Note that, if a directory is specified rather than a regular file, all files in</dt> 
+<dd>the directory will be considered policy scripts, and executed on adding of an irq to a database. If such a directory is specified, scripts in the directory must additionally exit with one of the following exit codes:</dd> 
+<dt><i>0</i></dt> 
+<dd>This indicates the script has a policy for the referenced irq, and that further script processing should stop</dd> 
+<dt><i>1</i></dt> 
+<dd>This indicates that the script has no policy for the referenced irq, and that script processing should continue</dd> 
+<dt><i>2</i></dt> 
+<dd>This indicates that an error has occurred in the script, and it should be skipped (further processing to continue)  </dd> 
+<dt><b>--migrateval, -e &lt;val&gt;</b></dt> 
+<dd>Specify a minimum migration ratio to trigger a rebalancing Normally any improvement in load distribution will trigger the migration of an irq, as long as preforming the migration will not simply move the load to a new cpu. By specifying a migration value, the load balance improvement is subject to hysteresis defined by this value, which is inversely propotional to the value. For example, a value of 2 in this option tells irqbalance that the improvement in load distribution must be at least 50%, a value of 4 indicates the load distribution improvement must be at least 25%, etc  </dd> 
+<dt><b>-s, --pid=&lt;file&gt;</b></dt> 
+<dd>Have irqbalance write its process id to the specified file. By default no pidfile is written. The written pidfile is automatically unlinked when irqbalance exits. It is ignored when used with --debug or --foreground.</dd> 
+<dt><b>-t, --interval=&lt;time&gt;</b></dt> 
+<dd>Set the measurement time for irqbalance. irqbalance will sleep for &lt;time&gt; seconds between samples of the irq load on the system cpus. Defaults to 10.</dd>
+</dl> <h2>ENVIRONMENT VARIABLES</h2>
+<dl> 
+<dt><b>IRQBALANCE_ONESHOT</b></dt> 
+<dd>Same as --oneshot.  </dd> 
+<dt><b>IRQBALANCE_DEBUG</b></dt> 
+<dd>Same as --debug.  </dd> 
+<dt><b>IRQBALANCE_BANNED_CPUS</b></dt> 
+<dd>Provides a mask of CPUs which irqbalance should ignore and never assign interrupts to. If not specified, irqbalance use mask of isolated and adaptive-ticks CPUs on the system as the default value. The &quot;isolcpus=&quot; boot parameter specifies the isolated CPUs. The &quot;nohz_full=&quot; boot parameter specifies the adaptive-ticks CPUs. By default, no CPU will be an isolated or adaptive-ticks CPU. This is a hexmask without the leading ’0x’. On systems with large numbers of processors, each group of eight hex digits is separated by a comma ’,’. i.e. ‘export IRQBALANCE_BANNED_CPUS=fc0‘ would prevent irqbalance from assigning irqs to the 7th-12th cpus (cpu6-cpu11) or ‘export IRQBALANCE_BANNED_CPUS=ff000000,00000001‘ would prevent irqbalance from assigning irqs to the 1st (cpu0) and 57th-64th cpus (cpu56-cpu63). Notes: This environment variable will be discarded, please use IRQBALANCE_BANNED_CPULIST instead. Before deleting this environment variable, Introduce a deprecation period first for the consider of compatibility.  </dd> 
+<dt><b>IRQBALANCE_BANNED_CPULIST</b></dt> 
+<dd>Provides a cpulist which irqbalance should ignore and never assign interrupts to. If not specified, irqbalance use mask of isolated and adaptive-ticks CPUs on the system as the default value.  </dd>
+</dl> <h2>SIGNALS</h2>
+<dl> 
+<dt><b>SIGHUP</b></dt> 
+<dd>Forces a rescan of the available IRQs and system topology.  </dd>
+</dl> <h2>API</h2>
+<p>irqbalance is able to communicate via socket and return it's current assignment tree and setup, as well as set new settings based on sent values. Socket is abstract, with a name in form of <b>irqbalance&lt;PID&gt;.sock</b> , where &lt;PID&gt; is the process ID of irqbalance instance to communicate with. Possible values to send:</p>
+<dl> 
+<dt><b>stats</b></dt> 
+<dd>Retrieve assignment tree of IRQs to CPUs, in recursive manner. For each CPU node in tree, it's type, number, load and whether the save mode is active are sent. For each assigned IRQ type, it's number, load, number of IRQs since last rebalancing and it's class are sent. Refer to types.h file for explanation of defines.</dd> 
+<dt><b>setup</b></dt> 
+<dd>Get the current value of sleep interval, mask of banned CPUs and list of banned IRQs.</dd> 
+<dt><b>settings sleep &lt;s&gt;</b></dt> 
+<dd>Set new value of sleep interval, &lt;s&gt; &gt;= 1.</dd> 
+<dt><b>settings cpus &lt;cpu_number1&gt; &lt;cpu_number2&gt; ...</b></dt> 
+<dd>Ban listed CPUs from IRQ handling, all old values of banned CPUs are forgotten.</dd> 
+<dt><b>settings ban irqs &lt;irq1&gt; &lt;irq2&gt; ...</b></dt> 
+<dd>Ban listed IRQs from being balanced, all old values of banned IRQs are forgotten.</dd>
 </dl>
-<h2>API</h2>
-<p> irqbalance is able to communicate via socket and return it&#8217;s current assignment tree and setup, as well as set new settings based on sent values. Socket is abstract, with a name in form of <code>irqbalance&lt;PID&gt;.sock</code> , where &lt;PID&gt; is the process ID of irqbalance instance to communicate with. Possible values to send:</p>
-<dl>
-<dt><code>stats</code></dt>
-<dd> Retrieve assignment tree of IRQs to CPUs, in recursive manner. For each CPU node in tree, it&#8217;s type, number, load and whether the save mode is active are sent. For each assigned IRQ type, it&#8217;s number, load, number of IRQs since last rebalancing and it&#8217;s class are sent. Refer to types.h file for explanation of defines.</dd>
-<dt><code>setup</code></dt>
-<dd> Get the current value of sleep interval, mask of banned CPUs and list of banned IRQs.</dd>
-<dt><code>settings sleep &lt;s&gt;</code></dt>
-<dd> Set new value of sleep interval, &lt;s&gt; &gt;= 1.</dd>
-<dt><code>settings cpus &lt;cpu_number1&gt; &lt;cpu_number2&gt; &#8230;</code></dt>
-<dd> Ban listed CPUs from IRQ handling, all old values of banned CPUs are forgotten.</dd>
-<dt><code>settings ban irqs &lt;irq1&gt; &lt;irq2&gt; &#8230;</code></dt>
-<dd> Ban listed IRQs from being balanced, all old values of banned IRQs are forgotten.</dd></dl>
-<p> irqbalance checks SCM_CREDENTIALS of sender (only root user is allowed to interact). Based on chosen tools, ancillary message with credentials needs to be sent with request. </p>
-<h2>HOMEPAGE</h2>
-<p> <a rel="nofollow" href="https://github.com/Irqbalance/irqbalance">https://github.com/Irqbalance/irqbalance</a> </p>
+<p>irqbalance checks SCM_CREDENTIALS of sender (only root user is allowed to interact). Based on chosen tools, ancillary message with credentials needs to be sent with request.</p>
+ <h2>HOMEPAGE</h2>
+<p>https://github.com/Irqbalance/irqbalance</p>
