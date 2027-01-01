@@ -5,149 +5,36 @@ name: "mkdssp"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mkdssp/"
-description: "mkdssp – Calculate secondary structure for proteins in a PDB file"
+description: "mkdssp – Assign secondary structure to proteins"
 ---
 
-<p> mkdssp &#8211; Calculate secondary structure for proteins in a PDB file</p>
-<h2>SYNOPSIS</h2>
-<p> <code>mkdssp</code> [OPTION] pdbfile [dsspfile]</p>
-<h2>DESCRIPTION</h2>
-<p> The <i>mkdssp</i> program was originally designed by Wolfgang Kabsch and Chris Sander to standardize secondary structure assignment. DSSP is a database of secondary structure assignments (and much more) for all protein entries in the Protein Data Bank (PDB) and <i>mkdssp</i> is the application that calculates the DSSP entries from PDB entries. Please note that <i>mkdssp</i> <code>does not predict</code> secondary structure.</p>
-<h2>OPTIONS</h2>
-<p> If you invoke <i>mkdssp</i> with only one parameter, it will be interpreted as the PDB file to process and output will be sent to stdout. If a second parameter is specified this is interpreted as the name of the DSSP file to create. Both the input and the output file names may have either .gz or .bz2 as extension resulting in the proper compression.</p>
-<dl>
-<dt><code>-i</code>, <code>--input</code> filename</dt>
-<dd> The file name of a <i>PDB</i> formatted file containing the protein structure data. This file may be a file compressed by gzip or bzip2.</dd>
-<dt><code>-o</code>, <code>--output</code> filename</dt>
-<dd> The file name of a <i>DSSP</i> file to create. If the filename ends in .gz or .bz2 a compressed file is created.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Write out diagnositic information.</dd>
-<dt><code>--version</code></dt>
-<dd> Print the version number and exit.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Print the help message and exit. The directory containing the parser scripts for mrs.</dd></dl>
-<h2>THEORY</h2>
-<p> The DSSP program works by calculating the most likely secondary structure assignment given the 3D structure of a protein. It does this by reading the position of the atoms in a protein (the ATOM records in a PDB file) followed by calculation of the H-bond energy between all atoms. The best two H-bonds for each atom are then used to determine the most likely class of secondary structure for each residue in the protein. </p>
-<p> This means you do need to have a full and valid 3D structure for a protein to be able to calculate the secondary structure. There&#8217;s no magic in DSSP, so e.g. it cannot guess the secondary structure for a mutated protein for which you don&#8217;t have the 3D structure.</p>
-<h2>DSSP FILE FORMAT</h2>
-<p> The header part of each DSSP file is self explaining, it contains some of the information copied over from the PDB file and there are some statistics gathered while calculating the secondary structure. </p>
-<p> The second half of the file contains the calculated secondary structure information per residue. What follows is a brief explanation for each column. </p>
-<table>
-<tr VALIGN=top>
-<td><code>Column Name</code></td>
-<td COLSPAN=2><code>Description</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>#</td>
-<td COLSPAN=2>The residue number as counted by mkdssp
-</td>
-</tr>
-<tr VALIGN=top>
-<td>RESIDUE</td>
-<td COLSPAN=2> The residue number as specified by the PDB file followed by a chain identifier.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>AA</td>
-<td COLSPAN=2> The one letter code for the amino acid. If this letter is lower case this means this is a cysteine that form a sulfur bridge with the other amino acid in this column with the same lower case letter.
-</td>
-</tr>
-<tr VALIGN=top>
-<td ROWSPAN=2>STRUCTURE</td>
-<td COLSPAN=2> This is a complex column containing multiple sub columns. The first column contains a letter indicating the secondary structure assigned to this residue. Valid values are:
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center><code>Code</code></td>
-<td><code>Description</code></td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>H</td>
-<td>Alpha Helix</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>B</td>
-<td>Beta Bridge</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>E</td>
-<td>Strand</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>G</td>
-<td>Helix-3</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>I</td>
-<td>Helix-5</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>T</td>
-<td>Turn</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center>S</td>
-<td>Bend</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2> What follows are three column indicating for each of the three helix types (3, 4 and 5) whether this residue is a candidate in forming this helix. A <code>&gt;</code> character indicates it starts a helix, a number indicates it is inside such a helix and a <code>&lt;</code> character means it ends the helix. </td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2> The next column contains a S character if this residue is a possible bend. </td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2> Then there&#8217;s a column indicating the chirality and this can either be positive or negative (i.e. the alpha torsion is either positive or negative). </td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2> The last two columns contain beta bridge labels. Lower case here means parallel bridge and thus upper case means anti parallel. </td>
-</tr>
-<tr VALIGN=top>
-<td>BP1 and BP2</td>
-<td COLSPAN=2> The first and second bridge pair candidate, this is followed by a letter indicating the sheet.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>ACC</td>
-<td COLSPAN=2> The accessibility of this residue, this is the surface area expressed in square Ångstrom that can be accessed by a water molecule.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>N-H&#8211;&gt;O..O&#8211;&gt;H-N</td>
-<td COLSPAN=2> Four columns, they give for each residue the H-bond energy with another residue where the current residue is either acceptor or donor. Each column contains two numbers, the first is an offset from the current residue to the partner residue in this H-bond (in DSSP numbering), the second number is the calculated energy for this H-bond.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>TCO</td>
-<td COLSPAN=2> The cosine of the angle between C=O of the current residue and C=O of previous residue. For alpha-helices, TCO is near +1, for beta-sheets TCO is near -1. Not used for structure definition.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>Kappa</td>
-<td COLSPAN=2> The virtual bond angle (bend angle) defined by the three C-alpha atoms of the residues current &#8211; 2, current and current + 2. Used to define bend (structure code &#8216;S&#8217;).
-</td>
-</tr>
-<tr VALIGN=top>
-<td>PHI and PSI</td>
-<td COLSPAN=2> IUPAC peptide backbone torsion angles.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>X-CA, Y-CA and Z-CA</td>
-<td COLSPAN=2> The C-alpha coordinates
-</td>
-</tr>
-</table>
-<h2>HISTORY</h2>
-<p> The original DSSP application was written by Wolfgang Kabsch and Chris Sander in Pascal. This version is a complete rewrite in C++ based on the original source code. A few bugs have been fixed since and the algorithms have been tweaked here and there.</p>
-<h2>TODO</h2>
-<p> The code desperately needs an update. The first thing that needs implementing is the improved recognition of pi-helices. A second improvement would be to use angle dependent H-bond energy calculation.</p>
-<h2>BUGS</h2>
-<p> If you find any, please let me know.</p>
-<h2>AUTHOR</h2>
-<p> Maarten L. Hekkelman (m.hekkelman (at) cmbi.ru.nl) </p>
+<p>mkdssp – Assign secondary structure to proteins</p> <h2>SYNOPSIS</h2>
+<pre><code>mkdssp [OPTION] input [output]</code></pre><h2>DESCRIPTION</h2>
+<p>The DSSP program was designed by Wolfgang Kabsch and Chris Sander to standardize secondary structure assignment. DSSP is a database of secondary structure assignments (and much more) for all protein entries in the Protein Data Bank (PDB). mkdssp is the program that calculates DSSP entries from PDB entries. mkdssp does <b>not</b> predict secondary structure.</p>
+<p>The original DSSP program wrote output in a fixed format, this version by default writes annotated mmCIF files, storing the secondary structure information in the _struct_conf category.</p>
+<p>Since version 4.0 the mkdssp program also assigns PPII helices.</p> <h2>OPTIONS</h2>
+<p>The input file can be either mmCIF or PDB format and the file may be gzip compressed. Note that input files must be formatted correctly. E.g. PDB files must have a CRYST1 record. More info: https://www.wwpdb.org/documentation/file-format-content/format33/sect8.html#CRYST1</p>
+<p>The output is optional, if omitted the output is written to <i>stdout</i>. If the name of the output file ends with either <i>.gz</i> or <i>.bz2</i> the output is compressed accordingly.</p>
+<dl> 
+<dt><b>--output-format</b>=[dssp|mmcif]</dt> 
+<dd>If an output file is specified, the extension of the filename is used to choose to output format, but if it is unclear, mmcif is the default. Use this option to force output in either the old fixed column DSSP format or the new annotated mmCIF format.</dd> 
+<dt><b>--no-dssp-categories</b></dt> 
+<dd>When writing mmCIF files, suppress the output of all dssp_ categories.</dd> 
+<dt><b>--min-pp-stretch</b></dt> 
+<dd>This option can be used to define the minimal number of residues with PHI/PSI angles within the range required to assing a PP helix.</dd> 
+<dt><b>--write-other</b></dt> 
+<dd>By default the new format does not write the structure information for OTHER. Use this flag to change that.</dd> 
+<dt><b>--components</b></dt> 
+<dd>The knowledge of compounds is loaded from the CCD file <i>components.cif</i> that should have been installed by <i>libcifpp</i>. You can override that file by using this option.</dd> 
+<dt><b>--extra-compounds</b></dt> 
+<dd>As an addition to the standard <i>components.cif</i> file, you can add more files using this option. Files should be either in CCD format or should be CCP4 restraints files.</dd> 
+<dt><b>--mmcif-dictionary</b></dt> 
+<dd>The default mmCIF dictionary file is installed by the <i>libcifpp</i> library but you can override it using this option.</dd>
+</dl> <h2>DETAILS</h2>
+<p>The DSSP algorithm assings secondary structure based on the energy calculated for H-bonds. <br/> <b>Table 1. Secondary Structures recognized</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="text-align: center;"><b>DSSP Code</b></td> <td style="text-align: center;"><b>mmCIF Code</b></td> <td style="text-align: center;"><b>Description</b></td> </tr> <tr> <td>H</td> <td>HELX_RH_AL_P</td> <td>Alphahelix</td> </tr> <tr> <td>B</td> <td>STRN</td> <td>Betabridge</td> </tr> <tr> <td>E</td> <td>STRN</td> <td>Strand</td> </tr> <tr> <td>G</td> <td>HELX_RH_3T_P</td> <td>Helix_3</td> </tr> <tr> <td>I</td> <td>HELX_RH_PI_P</td> <td>Helix_5</td> </tr> <tr> <td>P</td> <td>HELX_LH_PP_P</td> <td>Helix_PPII</td> </tr> <tr> <td>T</td> <td>TURN_TY1_P</td> <td>Turn</td> </tr> <tr> <td>S</td> <td>BEND</td> <td>Bend</td> </tr> <tr> <td>' ' (space)</td> <td>OTHER</td> <td>Loop</td> </tr>
+</table> <h2>BUGS</h2>
+<p>The mmCIF format currently lacks a lot of information that was available in the old format like information about the bridge pairs or the span of the various helices recognized. Also the accessibility information is left out.</p>
+<p>If you think this information should be part of the output, please contact the author.</p> <h2>AUTHOR</h2>
+<p>Written by Maarten L. Hekkelman &lt;maarten@hekkelman.com&gt;</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs at https://github.com/PDB-REDO/dssp/issues</p>

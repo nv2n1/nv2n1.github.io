@@ -7067,7 +7067,7 @@
 {"id": 298115, "section": "1", "name": "mc-tool", "url": "/docs/linux/man/1-mc-tool/", "title": "mc-tool(1)", "description": "mc-tool – manipulate Mission Control accounts from the command line"}
 {"id": 298116, "section": "1", "name": "mc-wait-for-name", "url": "/docs/linux/man/1-mc-wait-for-name/", "title": "mc-wait-for-name(1)", "description": "mc-wait-for-name – run until a D-Bus name appears on the session bus"}
 {"id": 298117, "section": "1", "name": "mc", "url": "/docs/linux/man/1-mc/", "title": "mc(1)", "description": "mc – Visual shell for Unix-like systems."}
-{"id": 298118, "section": "1", "name": "mcabber", "url": "/docs/linux/man/1-mcabber/", "title": "mcabber(1)", "description": ""}
+{"id": 298118, "section": "1", "name": "mcabber", "url": "/docs/linux/man/1-mcabber/", "title": "mcabber(1)", "description": "mcabber – a simple Jabber (XMPP) console client"}
 {"id": 298119, "section": "1", "name": "mcat", "url": "/docs/linux/man/1-mcat/", "title": "mcat(1)", "description": "mcat – dump raw disk image"}
 {"id": 298120, "section": "1", "name": "mcd", "url": "/docs/linux/man/1-mcd/", "title": "mcd(1)", "description": "mcd – change MSDOS directory"}
 {"id": 298121, "section": "1", "name": "mcdiff", "url": "/docs/linux/man/1-mcdiff/", "title": "mcdiff(1)", "description": "mc – Visual shell for Unix-like systems."}
@@ -7080,11 +7080,11 @@
 {"id": 298128, "section": "1", "name": "mcookie", "url": "/docs/linux/man/1-mcookie/", "title": "mcookie(1)", "description": "mcookie – generate magic cookies for xauth"}
 {"id": 298129, "section": "1", "name": "mcopy", "url": "/docs/linux/man/1-mcopy/", "title": "mcopy(1)", "description": "mcopy – copy MSDOS files to/from Unix"}
 {"id": 298130, "section": "1", "name": "mcpp", "url": "/docs/linux/man/1-mcpp/", "title": "mcpp(1)", "description": "mcpp – Matsui CPP, an alternative C preprocessor"}
-{"id": 298131, "section": "1", "name": "mcrypt", "url": "/docs/linux/man/1-mcrypt/", "title": "mcrypt(1)", "description": "mcrypt, mdecrypt – encrypt or decrypt files"}
+{"id": 298131, "section": "1", "name": "mcrypt", "url": "/docs/linux/man/1-mcrypt/", "title": "mcrypt(1)", "description": "crypt, mcrypt, mdecrypt – encrypt or decrypt files"}
 {"id": 298132, "section": "1", "name": "mcs", "url": "/docs/linux/man/1-mcs/", "title": "mcs(1)", "description": "mcs – Turbo C# Compiler"}
-{"id": 298133, "section": "1", "name": "mcu8051ide", "url": "/docs/linux/man/1-mcu8051ide/", "title": "mcu8051ide(1)", "description": "MCU 8051 IDE – Itegrated development enviroment for MCS-51 based microcontrollers"}
+{"id": 298133, "section": "1", "name": "mcu8051ide", "url": "/docs/linux/man/1-mcu8051ide/", "title": "mcu8051ide(1)", "description": "mcu8051ide – MCU 8051 IDE is tool for developing programs in assembly language and C language (with SDCC) for micronstollers based on industrial standard MCS-51."}
 {"id": 298134, "section": "1", "name": "mcview", "url": "/docs/linux/man/1-mcview/", "title": "mcview(1)", "description": "mcview – Internal file viewer of GNU Midnight Commander."}
-{"id": 298135, "section": "1", "name": "md2html", "url": "/docs/linux/man/1-md2html/", "title": "md2html(1)", "description": "md2html – Convert markdown to HTML"}
+{"id": 298135, "section": "1", "name": "md2html", "url": "/docs/linux/man/1-md2html/", "title": "md2html(1)", "description": "md2html – convert Markdown to HTML"}
 {"id": 298136, "section": "1", "name": "md5deep", "url": "/docs/linux/man/1-md5deep/", "title": "md5deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep - Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 298137, "section": "1", "name": "md5pass", "url": "/docs/linux/man/1-md5pass/", "title": "md5pass(1)", "description": "md5pass – Create an MD5 password hash"}
 {"id": 298138, "section": "1", "name": "md5sum", "url": "/docs/linux/man/1-md5sum/", "title": "md5sum(1)", "description": "md5sum – compute and check MD5 message digest"}
@@ -7126,8 +7126,8 @@
 {"id": 298174, "section": "1", "name": "me-tv", "url": "/docs/linux/man/1-me-tv/", "title": "me-tv(1)", "description": "me-tv – a digital television (DVB) viewer for GNOME"}
 {"id": 298175, "section": "1", "name": "meanbias", "url": "/docs/linux/man/1-meanbias/", "title": "meanbias(1)", "description": "meanbias – CCD bias frame composition"}
 {"id": 298176, "section": "1", "name": "meandark", "url": "/docs/linux/man/1-meandark/", "title": "meandark(1)", "description": "meandark – CCD dark-frame composition"}
-{"id": 298177, "section": "1", "name": "mecab", "url": "/docs/linux/man/1-mecab/", "title": "mecab(1)", "description": "mecab – manual page for mecab of 0.98pre1"}
-{"id": 298178, "section": "1", "name": "mech-dump", "url": "/docs/linux/man/1-mech-dump/", "title": "mech-dump(1)", "description": ""}
+{"id": 298177, "section": "1", "name": "mecab", "url": "/docs/linux/man/1-mecab/", "title": "mecab(1)", "description": "mecab – Yet Another Part-of-Speech and Morphological Analyzer"}
+{"id": 298178, "section": "1", "name": "mech-dump", "url": "/docs/linux/man/1-mech-dump/", "title": "mech-dump(1)", "description": "mech-dump – Dumps information about a web page"}
 {"id": 298179, "section": "1", "name": "med", "url": "/docs/linux/man/1-med/", "title": "med(1)", "description": "med – NCAR CGM metafile frame editor"}
 {"id": 298180, "section": "1", "name": "mediatomb", "url": "/docs/linux/man/1-mediatomb/", "title": "mediatomb(1)", "description": "mediatomb – UPnP MediaServer"}
 {"id": 298181, "section": "1", "name": "medusa", "url": "/docs/linux/man/1-medusa/", "title": "medusa(1)", "description": "MEDUSA – Parallel Network Login Auditor"}
@@ -7174,7 +7174,7 @@
 {"id": 298222, "section": "1", "name": "mergerepo", "url": "/docs/linux/man/1-mergerepo/", "title": "mergerepo(1)", "description": "mergerepo – Merge multiple repositories together"}
 {"id": 298223, "section": "1", "name": "mergesolv", "url": "/docs/linux/man/1-mergesolv/", "title": "mergesolv(1)", "description": "mergesolv – merge multiple files in solv format into a single one"}
 {"id": 298224, "section": "1", "name": "mesg", "url": "/docs/linux/man/1-mesg/", "title": "mesg(1)", "description": "mesg – permit or deny messages"}
-{"id": 298225, "section": "1", "name": "meshlab", "url": "/docs/linux/man/1-meshlab/", "title": "meshlab(1)", "description": ""}
+{"id": 298225, "section": "1", "name": "meshlab", "url": "/docs/linux/man/1-meshlab/", "title": "meshlab(1)", "description": "meshlab – The open source mesh processing system."}
 {"id": 298226, "section": "1", "name": "meshlabserver", "url": "/docs/linux/man/1-meshlabserver/", "title": "meshlabserver(1)", "description": "MeshLab – a tool for mesh inspection, processing, and conversion"}
 {"id": 298227, "section": "1", "name": "meson", "url": "/docs/linux/man/1-meson/", "title": "meson(1)", "description": "meson – a high productivity build system"}
 {"id": 298228, "section": "1", "name": "messages-mailutils", "url": "/docs/linux/man/1-messages-mailutils/", "title": "messages-mailutils(1)", "description": "messages.mailutils – count the number of messages in a mailbox"}
@@ -7182,7 +7182,7 @@
 {"id": 298230, "section": "1", "name": "metacity-message", "url": "/docs/linux/man/1-metacity-message/", "title": "metacity-message(1)", "description": "METACITY-MESSAGE – a command to send a message to Metacity"}
 {"id": 298231, "section": "1", "name": "metacity-theme-viewer", "url": "/docs/linux/man/1-metacity-theme-viewer/", "title": "metacity-theme-viewer(1)", "description": "metacity-theme-viewer – view metacity themes"}
 {"id": 298232, "section": "1", "name": "metacity-window-demo", "url": "/docs/linux/man/1-metacity-window-demo/", "title": "metacity-window-demo(1)", "description": "metacity-window-demo – demo of window features"}
-{"id": 298233, "section": "1", "name": "metacity", "url": "/docs/linux/man/1-metacity/", "title": "metacity(1)", "description": "METACITY – minimal GTK2 Window Manager"}
+{"id": 298233, "section": "1", "name": "metacity", "url": "/docs/linux/man/1-metacity/", "title": "metacity(1)", "description": "METACITY – minimal GTK3 Window Manager"}
 {"id": 298234, "section": "1", "name": "metaflac", "url": "/docs/linux/man/1-metaflac/", "title": "metaflac(1)", "description": "metaflac – program to list, add, remove, or edit metadata in one or more FLAC files."}
 {"id": 298235, "section": "1", "name": "metalink", "url": "/docs/linux/man/1-metalink/", "title": "metalink(1)", "description": "metalink — commandline metalink generator"}
 {"id": 298236, "section": "1", "name": "metapixel", "url": "/docs/linux/man/1-metapixel/", "title": "metapixel(1)", "description": "metapixel – generator for photomosaics"}
@@ -7191,7 +7191,7 @@
 {"id": 298239, "section": "1", "name": "mewdecode", "url": "/docs/linux/man/1-mewdecode/", "title": "mewdecode(1)", "description": "mewencode, mewdecode, mewcat – MIME encoder/decoder"}
 {"id": 298240, "section": "1", "name": "mewencode", "url": "/docs/linux/man/1-mewencode/", "title": "mewencode(1)", "description": "mewencode, mewdecode, mewcat – MIME encoder/decoder"}
 {"id": 298241, "section": "1", "name": "mewl", "url": "/docs/linux/man/1-mewl/", "title": "mewl(1)", "description": "mewl – Message scanner for Mew 4 or later"}
-{"id": 298242, "section": "1", "name": "mex", "url": "/docs/linux/man/1-mex/", "title": "mex(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 298242, "section": "1", "name": "mex", "url": "/docs/linux/man/1-mex/", "title": "mex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 298243, "section": "1", "name": "mf-nowin", "url": "/docs/linux/man/1-mf-nowin/", "title": "mf-nowin(1)", "description": "mf, inimf, mf-nowin – Metafont, a language for font and logo design"}
 {"id": 298244, "section": "1", "name": "mf", "url": "/docs/linux/man/1-mf/", "title": "mf(1)", "description": "mf, inimf, mf-nowin – Metafont, a language for font and logo design"}
 {"id": 298245, "section": "1", "name": "mflua", "url": "/docs/linux/man/1-mflua/", "title": "mflua(1)", "description": "MFLua – manual page for MFLua 2.71828182-1.0.1-alpha (TeX Live 2026)"}
@@ -7239,7 +7239,7 @@
 {"id": 298287, "section": "1", "name": "mid3v2", "url": "/docs/linux/man/1-mid3v2/", "title": "mid3v2(1)", "description": "mid3v2 – audio tag editor similar to 'id3v2'"}
 {"id": 298288, "section": "1", "name": "midi-disasm", "url": "/docs/linux/man/1-midi-disasm/", "title": "midi-disasm(1)", "description": "midi-disasm – disassemble midi files"}
 {"id": 298289, "section": "1", "name": "midi2abc", "url": "/docs/linux/man/1-midi2abc/", "title": "midi2abc(1)", "description": "midi2abc – program to convert MIDI format files to abc notation"}
-{"id": 298290, "section": "1", "name": "midi2ly", "url": "/docs/linux/man/1-midi2ly/", "title": "midi2ly(1)", "description": "midi2ly – manual page for midi2ly (LilyPond) 2.12.2"}
+{"id": 298290, "section": "1", "name": "midi2ly", "url": "/docs/linux/man/1-midi2ly/", "title": "midi2ly(1)", "description": "midi2ly – manual page for midi2ly (LilyPond) 2.24.4"}
 {"id": 298291, "section": "1", "name": "midicopy", "url": "/docs/linux/man/1-midicopy/", "title": "midicopy(1)", "description": "midicopy – Copy selected track, channel, time interval of a MIDI file to another MIDI file"}
 {"id": 298292, "section": "1", "name": "migrate-pubring-from-classic-gpg", "url": "/docs/linux/man/1-migrate-pubring-from-classic-gpg/", "title": "migrate-pubring-from-classic-gpg(1)", "description": "migrate-pubring-from-classic-gpg – Migrate a public keyring from \"classic\" to \"modern\" GnuPG"}
 {"id": 298293, "section": "1", "name": "migratecred", "url": "/docs/linux/man/1-migratecred/", "title": "migratecred(1)", "description": "migratecred – Migrate credentials from one instance of Directory Server to another"}
@@ -7275,18 +7275,18 @@
 {"id": 298323, "section": "1", "name": "mkbindic", "url": "/docs/linux/man/1-mkbindic/", "title": "mkbindic(1)", "description": "mkbindic – Convert a text-form dictionary into a binary-form dictionary"}
 {"id": 298324, "section": "1", "name": "mkbitmap", "url": "/docs/linux/man/1-mkbitmap/", "title": "mkbitmap(1)", "description": "mkbitmap – transform images into bitmaps with scaling and filtering"}
 {"id": 298325, "section": "1", "name": "mkbundle", "url": "/docs/linux/man/1-mkbundle/", "title": "mkbundle(1)", "description": "mkbundle, mkbundle2 – Creates a bundled executable."}
-{"id": 298326, "section": "1", "name": "mkcamlp5", "url": "/docs/linux/man/1-mkcamlp5/", "title": "mkcamlp5(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt – Create custom camlp5 (native code) ocpp5 – Universal preprocessor"}
+{"id": 298326, "section": "1", "name": "mkcamlp5", "url": "/docs/linux/man/1-mkcamlp5/", "title": "mkcamlp5(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for ocaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt - Create custom camlp5 (native code) ocpp5 - Universal preprocessor"}
 {"id": 298327, "section": "1", "name": "mkdic", "url": "/docs/linux/man/1-mkdic/", "title": "mkdic(1)", "description": "mkdic – Tool for creating a user dictionary"}
 {"id": 298328, "section": "1", "name": "mkdirhier", "url": "/docs/linux/man/1-mkdirhier/", "title": "mkdirhier(1)", "description": "mkdirhier – makes a directory hierarchy"}
 {"id": 298329, "section": "1", "name": "mkdiskimage", "url": "/docs/linux/man/1-mkdiskimage/", "title": "mkdiskimage(1)", "description": "mkdiskimage – Create a blank MS-DOS formatted hard disk image"}
-{"id": 298330, "section": "1", "name": "mkdocs", "url": "/docs/linux/man/1-mkdocs/", "title": "mkdocs(1)", "description": "mkdocs – Create HTML documentation from markdown sources"}
-{"id": 298331, "section": "1", "name": "mkdssp", "url": "/docs/linux/man/1-mkdssp/", "title": "mkdssp(1)", "description": "mkdssp – Calculate secondary structure for proteins in a PDB file"}
+{"id": 298330, "section": "1", "name": "mkdocs", "url": "/docs/linux/man/1-mkdocs/", "title": "mkdocs(1)", "description": "mkdocs – Project documentation with Markdown"}
+{"id": 298331, "section": "1", "name": "mkdssp", "url": "/docs/linux/man/1-mkdssp/", "title": "mkdssp(1)", "description": "mkdssp – Assign secondary structure to proteins"}
 {"id": 298332, "section": "1", "name": "mkfifo", "url": "/docs/linux/man/1-mkfifo/", "title": "mkfifo(1)", "description": "mkfifo – make FIFOs (named pipes)"}
 {"id": 298333, "section": "1", "name": "mkfontdir", "url": "/docs/linux/man/1-mkfontdir/", "title": "mkfontdir(1)", "description": "mkfontdir – create an index of X font files in a directory"}
 {"id": 298334, "section": "1", "name": "mkfontscale", "url": "/docs/linux/man/1-mkfontscale/", "title": "mkfontscale(1)", "description": "mkfontscale – create an index of scalable font files for X"}
 {"id": 298335, "section": "1", "name": "mkfs", "url": "/docs/linux/man/1-mkfs/", "title": "mkfs(1)", "description": "mkfs.jffs2 – Create a JFFS2 file system image from directory"}
 {"id": 298336, "section": "1", "name": "mkhtmlindex", "url": "/docs/linux/man/1-mkhtmlindex/", "title": "mkhtmlindex(1)", "description": "mkhtmlindex – generate index files for HTML man pages"}
-{"id": 298337, "section": "1", "name": "mkimage", "url": "/docs/linux/man/1-mkimage/", "title": "mkimage(1)", "description": "mkimage – Generate image for U-Boot"}
+{"id": 298337, "section": "1", "name": "mkimage", "url": "/docs/linux/man/1-mkimage/", "title": "mkimage(1)", "description": "mkimage – generate images for U-Boot"}
 {"id": 298338, "section": "1", "name": "mkindex", "url": "/docs/linux/man/1-mkindex/", "title": "mkindex(1)", "description": "mkindex – script to process LaTeX index and glossary files"}
 {"id": 298339, "section": "1", "name": "mkisofs", "url": "/docs/linux/man/1-mkisofs/", "title": "mkisofs(1)", "description": "genisoimage – create ISO9660/Joliet/HFS filesystem with optional Rock Ridge attributes"}
 {"id": 298340, "section": "1", "name": "mkjobtexmf", "url": "/docs/linux/man/1-mkjobtexmf/", "title": "mkjobtexmf(1)", "description": "mkjobtexmf – Generate a texmf tree for a particular job"}
@@ -7333,10 +7333,10 @@
 {"id": 298381, "section": "1", "name": "mlprof", "url": "/docs/linux/man/1-mlprof/", "title": "mlprof(1)", "description": "mlprof – display profiling information for a MLton-compiled executable"}
 {"id": 298382, "section": "1", "name": "mltex", "url": "/docs/linux/man/1-mltex/", "title": "mltex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 298383, "section": "1", "name": "mlton", "url": "/docs/linux/man/1-mlton/", "title": "mlton(1)", "description": "mlton – whole-program compiler for the Standard ML (SML) programming language"}
-{"id": 298384, "section": "1", "name": "mm-common-prepare", "url": "/docs/linux/man/1-mm-common-prepare/", "title": "mm-common-prepare(1)", "description": "mm-common-prepare – Prepare a C++ binding module to use mm-common"}
+{"id": 298384, "section": "1", "name": "mm-common-prepare", "url": "/docs/linux/man/1-mm-common-prepare/", "title": "mm-common-prepare(1)", "description": "mm-common-prepare – Prepare a C++ binding module to use mm-common and Autotools"}
 {"id": 298385, "section": "1", "name": "mm-config", "url": "/docs/linux/man/1-mm-config/", "title": "mm-config(1)", "description": "mm-config – OSSP mm library configuration/build utility"}
 {"id": 298386, "section": "1", "name": "mm2gv", "url": "/docs/linux/man/1-mm2gv/", "title": "mm2gv(1)", "description": "mm2gv – Matrix Market-DOT converters"}
-{"id": 298387, "section": "1", "name": "mm3d", "url": "/docs/linux/man/1-mm3d/", "title": "mm3d(1)", "description": "mm3d – Misfit Model 3D"}
+{"id": 298387, "section": "1", "name": "mm3d", "url": "/docs/linux/man/1-mm3d/", "title": "mm3d(1)", "description": "mm3d – Maverick Model 3D"}
 {"id": 298388, "section": "1", "name": "mmafm", "url": "/docs/linux/man/1-mmafm/", "title": "mmafm(1)", "description": "mmafm – creates AFM font metrics for multiple master fonts"}
 {"id": 298389, "section": "1", "name": "mmcat", "url": "/docs/linux/man/1-mmcat/", "title": "mmcat(1)", "description": "mmcat – Output the contents of a partition to stdout"}
 {"id": 298390, "section": "1", "name": "mmcli", "url": "/docs/linux/man/1-mmcli/", "title": "mmcli(1)", "description": "mmcli – Control and monitor the ModemManager"}
@@ -7349,8 +7349,8 @@
 {"id": 298397, "section": "1", "name": "mmpfb", "url": "/docs/linux/man/1-mmpfb/", "title": "mmpfb(1)", "description": "mmpfb – creates single-master fonts from multiple master fonts"}
 {"id": 298398, "section": "1", "name": "mmroff", "url": "/docs/linux/man/1-mmroff/", "title": "mmroff(1)", "description": "mmroff – reference- and PostScript inclusion-handling front end for GNU roff mm macro package"}
 {"id": 298399, "section": "1", "name": "mmstat", "url": "/docs/linux/man/1-mmstat/", "title": "mmstat(1)", "description": "mmstat – Display details about the volume system (partition tables)"}
-{"id": 298400, "section": "1", "name": "mmv", "url": "/docs/linux/man/1-mmv/", "title": "mmv(1)", "description": "mmv – move/copy/append/link multiple files by wildcard patterns"}
-{"id": 298401, "section": "1", "name": "moar", "url": "/docs/linux/man/1-moar/", "title": "moar(1)", "description": ""}
+{"id": 298400, "section": "1", "name": "mmv", "url": "/docs/linux/man/1-mmv/", "title": "mmv(1)", "description": "mmv – move/copy/link multiple files by wildcard patterns"}
+{"id": 298401, "section": "1", "name": "moar", "url": "/docs/linux/man/1-moar/", "title": "moar(1)", "description": "moar – a runtime for Raku"}
 {"id": 298402, "section": "1", "name": "mock", "url": "/docs/linux/man/1-mock/", "title": "mock(1)", "description": "mock – build SRPMs in a chroot"}
 {"id": 298403, "section": "1", "name": "mockchain", "url": "/docs/linux/man/1-mockchain/", "title": "mockchain(1)", "description": "mockchain – chain package builder."}
 {"id": 298404, "section": "1", "name": "mod-mono-server", "url": "/docs/linux/man/1-mod-mono-server/", "title": "mod-mono-server(1)", "description": "XSP – Mono ASP.NET Web Server (xsp and xsp2)"}

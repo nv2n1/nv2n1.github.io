@@ -5,60 +5,58 @@ name: "mecab"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mecab/"
-description: "mecab – manual page for mecab of 0.98pre1"
+description: "mecab – Yet Another Part-of-Speech and Morphological Analyzer"
 ---
 
-<p> mecab &#8211; manual page for mecab of 0.98pre1</p>
-<h2>SYNOPSIS</h2>
-<p> <code>mecab</code> [<i>options</i>] <i>files</i></p>
-<h2>DESCRIPTION</h2>
-<p> MeCab: Yet Another Part-of-Speech and Morphological Analyzer </p>
-<p> Copyright(C) 2001-2008 Taku Kudo Copyright(C) 2004-2008 Nippon Telegraph and Telephone Corporation</p>
-<dl>
-<dt><code>-r</code>, <code>--rcfile</code>=<i>FILE</i></dt>
-<dd> use FILE as resource file</dd>
-<dt><code>-d</code>, <code>--dicdir</code>=<i>DIR</i></dt>
-<dd> set DIR as a system dicdir</dd>
-<dt><code>-u</code>, <code>--userdic</code>=<i>FILE</i></dt>
-<dd> use FILE as a user dictionary</dd>
-<dt><code>-l</code>, <code>--lattice-level</code>=<i>INT</i></dt>
-<dd> lattice information level (default 0)</dd>
-<dt><code>-D</code>, <code>--dictionary-info</code></dt>
-<dd> show dictionary information and exit</dd>
-<dt><code>-a</code>, <code>--all-morphs</code></dt>
-<dd> output all morphs(default false)</dd>
-<dt><code>-O</code>, <code>--output-format-type</code>=<i>TYPE</i></dt>
-<dd> set output format type (wakati,none,&#8230;)</dd>
-<dt><code>-p</code>, <code>--partial</code></dt>
-<dd> partial parsing mode</dd>
-<dt><code>-F</code>, <code>--node-format</code>=<i>STR</i></dt>
-<dd> use STR as the user-defined node format</dd>
-<dt><code>-U</code>, <code>--unk-format</code>=<i>STR</i></dt>
-<dd> use STR as the user-defined unk format</dd>
-<dt><code>-B</code>, <code>--bos-format</code>=<i>STR</i></dt>
-<dd> use STR as the user-defined bos format</dd>
-<dt><code>-E</code>, <code>--eos-format</code>=<i>STR</i></dt>
-<dd> use STR as the user-defined eos format</dd>
-<dt><code>-x</code>, <code>--unk-feature</code>=<i>STR</i></dt>
-<dd> use STR as the feature for unknown word</dd>
-<dt><code>-b</code>, <code>--input-buffer-size</code>=<i>INT</i></dt>
-<dd> set input buffer size (default 8192)</dd>
-<dt><code>-P</code>, <code>--dump-config</code></dt>
-<dd> dump MeCab parameters</dd>
-<dt><code>-M</code>, <code>--open-mutable-dictionary</code></dt>
-<dd> open dictioanry with mutable mode (experimental)</dd>
-<dt><code>-C</code>, <code>--allocate-sentence</code></dt>
-<dd> allocate new memory for input sentence</dd>
-<dt><code>-N</code>, <code>--nbest</code>=<i>INT</i></dt>
-<dd> output N best results (default 1)</dd>
-<dt><code>-t</code>, <code>--theta</code>=<i>FLOAT</i></dt>
-<dd> set temparature parameter theta (default 0.75)</dd>
-<dt><code>-c</code>, <code>--cost-factor</code>=<i>INT</i></dt>
-<dd> set cost factor (default 700)</dd>
-<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
-<dd> set the output file name</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> show the version and exit.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> show this help and exit. </dd>
+<p>mecab – Yet Another Part-of-Speech and Morphological Analyzer</p> <h2>SYNOPSIS</h2>
+<pre><code>mecab [options] files</code></pre><h2>DESCRIPTION</h2>
+<p>MeCab: Yet Another Part-of-Speech and Morphological Analyzer</p>
+<p>Copyright(C) 2001-2008 Taku Kudo Copyright(C) 2004-2008 Nippon Telegraph and Telephone Corporation</p>
+<dl> 
+<dt><b>-r</b>, <b>--rcfile</b>=<i>FILE</i></dt> 
+<dd>use FILE as resource file</dd> 
+<dt><b>-d</b>, <b>--dicdir</b>=<i>DIR</i></dt> 
+<dd>set DIR as a system dicdir</dd> 
+<dt><b>-u</b>, <b>--userdic</b>=<i>FILE</i></dt> 
+<dd>use FILE as a user dictionary</dd> 
+<dt><b>-l</b>, <b>--lattice-level</b>=<i>INT</i></dt> 
+<dd>lattice information level (default 0)</dd> 
+<dt><b>-D</b>, <b>--dictionary-info</b></dt> 
+<dd>show dictionary information and exit</dd> 
+<dt><b>-a</b>, <b>--all-morphs</b></dt> 
+<dd>output all morphs(default false)</dd> 
+<dt><b>-O</b>, <b>--output-format-type</b>=<i>TYPE</i></dt> 
+<dd>set output format type (wakati,none,...)</dd> 
+<dt><b>-p</b>, <b>--partial</b></dt> 
+<dd>partial parsing mode</dd> 
+<dt><b>-F</b>, <b>--node-format</b>=<i>STR</i></dt> 
+<dd>use STR as the user-defined node format</dd> 
+<dt><b>-U</b>, <b>--unk-format</b>=<i>STR</i></dt> 
+<dd>use STR as the user-defined unk format</dd> 
+<dt><b>-B</b>, <b>--bos-format</b>=<i>STR</i></dt> 
+<dd>use STR as the user-defined bos format</dd> 
+<dt><b>-E</b>, <b>--eos-format</b>=<i>STR</i></dt> 
+<dd>use STR as the user-defined eos format</dd> 
+<dt><b>-x</b>, <b>--unk-feature</b>=<i>STR</i></dt> 
+<dd>use STR as the feature for unknown word</dd> 
+<dt><b>-b</b>, <b>--input-buffer-size</b>=<i>INT</i></dt> 
+<dd>set input buffer size (default 8192)</dd> 
+<dt><b>-P</b>, <b>--dump-config</b></dt> 
+<dd>dump MeCab parameters</dd> 
+<dt><b>-M</b>, <b>--open-mutable-dictionary</b></dt> 
+<dd>open dictioanry with mutable mode (experimental)</dd> 
+<dt><b>-C</b>, <b>--allocate-sentence</b></dt> 
+<dd>allocate new memory for input sentence</dd> 
+<dt><b>-N</b>, <b>--nbest</b>=<i>INT</i></dt> 
+<dd>output N best results (default 1)</dd> 
+<dt><b>-t</b>, <b>--theta</b>=<i>FLOAT</i></dt> 
+<dd>set temparature parameter theta (default 0.75)</dd> 
+<dt><b>-c</b>, <b>--cost-factor</b>=<i>INT</i></dt> 
+<dd>set cost factor (default 700)</dd> 
+<dt><b>-o</b>, <b>--output</b>=<i>FILE</i></dt> 
+<dd>set the output file name</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>show the version and exit.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>show this help and exit.</dd>
 </dl>
