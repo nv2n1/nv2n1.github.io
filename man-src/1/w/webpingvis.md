@@ -1,0 +1,50 @@
+---
+title: "webpingvis(1)"
+name: "webpingvis"
+section: "1"
+letter: "w"
+url: "/docs/linux/man/1-webpingvis/"
+description: "webpingvis – visualize Web server response time"
+---
+
+<p><b>webpingvis</b> - visualize Web server response time</p> <h2>SYNOPSIS</h2>
+<pre><code>webpingvis [-CiVz] [-A align] [-a archive] [-h host] [-m max] [-n pmnsfile] [-O time] [-p port] [-S time] [-T time] [-t interval] [-x version] [-Z timezone]</code></pre><h2>DESCRIPTION</h2>
+<p><b>webpingvis</b> displays a summary of Web server response-time statistics collected from the Performance Co-Pilot (PCP) infrastructure. The display is modulated by the values of performance metrics retrieved from the target <i>host</i> (which is running <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) and the <b>pmdawebping</b>(1) Performance Metrics Domain Agent) or from the PCP archive log identified by <i>archive</i>. The display is updated every <i>interval</i> seconds (default 2 seconds).</p>
+<p>As in all <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) scenes, when the mouse is moved over one of the bars, the current value and metric information for that bar will be shown in the text box near the top of the display. The height of the bars is proportional to the performance metric values relative to the maximum, as controlled by size of the URLs being fetched by <b>pmdawebping</b>(1), and the <b>-m</b> option (see below).</p>
+<p>The bars in the <b>webpingvis</b> scene represent the following information:</p>
+<dl> 
+<dt><b>Size</b></dt> 
+<dd>The green bars indicate the relative sizes of the results returned for each URL in the <b>pmdawebping</b> workload.</dd> 
+<dt><b>Response</b></dt> 
+<dd>For each URL in the <b>pmdawebping</b> workload, the components of the Web server response-time (connect, head and body) and the total response-time is displayed.</dd>
+</dl> <p>To the right, the component and total times are summed over all URLs in the <b>pmdawebping</b> workload.</p> <dl> 
+<dt><b>Errors</b></dt> 
+<dd>The four red error bars indicate the number of socket, HTTP, HTML or other errors that occurred in the last iteration of the <b>pmdawebping</b> workload. Any of these errors will terminate the request for a URL.</dd>
+</dl>
+<p><b>webpingvis</b> uses <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), and so the user interface follows that described for <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), which in turn displays the scene within an Inventor examiner viewer. For generic control of the viewer, see <b>ivview</b>(1).</p>
+<p><b>webpingvis</b> passes most command line options to <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1). Therefore, the command line options <b>-A</b>, <b>-a</b>, <b>-C</b>, <b>-h</b>, <b>-n</b>, <b>-O</b>, <b>-p</b>, <b>-S</b>, <b>-t</b>, <b>-T</b>, <b>-x</b>, <b>-Z</b> and <b>-z</b>, and the user interface are described in the <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) man page.</p>
+<p>Options specific to <b>webpingvis</b> are:</p>
+<dl> 
+<dt><b>-i</b></dt> 
+<dd>The URL names are not included as labels in the scene by default. The <b>-i</b> option forces them to be included.</dd>
+</dl>
+<dl> 
+<dt><b>-m</b><i> max</i></dt> 
+<dd>Change the normalization factor for the response-time bars. The value for <i>max</i> is in units of milliseconds, and should be the expected maximum value for the total response-time aggregated over all URLs in the <b>pmdawebping</b> workload. The default value is 1000 milliseconds.</dd>
+</dl>
+<dl> 
+<dt><b>-V</b></dt> 
+<dd>The derived configuration file for <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) is written on standard output. This may be saved and used directly with <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) if the user wishes to customize the display, or modify some of the normalization parameters.</dd>
+</dl> <h2>CAVEATS</h2>
+<p>As <b>webpingvis</b> sorts the configured URLs by size, running <b>webpingvis</b> shortly after starting <b>pmdawebping</b>(1) may result in the URLs being sorted incorrectly as they may not have been fetched.</p>
+<p>The <b>~</b> character may not be parsed correctly by <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1). Therefore, if <b>pmdawebping</b>(1) is fetching any URLs containing <b>~</b> then <b>webpingvis</b> will not launch.</p> <h2>FILES</h2>
+<dl> 
+<dt><i>$PCP_VAR_DIR/pmns/</i>*</dt> 
+<dd>default PMNS specification files</dd> 
+<dt><i>$PCP_VAR_DIR/config/pmlogger/config.webpingvis</i></dt> 
+<dd><b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) configuration file that can be used to create a PCP archive suitable for display with <b>webpingvis</b></dd> 
+<dt><i>$PCP_VAR_DIR/config/pmchart/Web.Response</i></dt> 
+<dd>A <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1) configuration file for monitoring Web server response time</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b>pcp.conf</b>(4).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b>pmdawebping</b>(1), <b><a href="/docs/linux/man/1-pmdumplog/">pmdumplog</a></b>(1), <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b>pmval</b>(1), <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), <b>weblogvis</b>(1) and <b>webvis</b>(1).</p>

@@ -1,0 +1,79 @@
+---
+title: "webvis(1)"
+name: "webvis"
+section: "1"
+letter: "w"
+url: "/docs/linux/man/1-webvis/"
+description: "webvis – visualize system-level Web server activity"
+---
+
+<p><b>webvis</b> - visualize system-level Web server activity</p> <h2>SYNOPSIS</h2>
+<pre><code>webvis [-CVz] [-A align] [-a archive] [-b maxbusy] [-h host] [-i maxio] [-m max] [-n pmnsfile] [-O time] [-p port] [-r maxreq] [-S time] [-T time] [-t interval] [-x version] [-Z timezone] [interface ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>webvis</b> displays an overview of system level Web server performance statistics collected from the Performance Co-Pilot (PCP) infrastructure. The display is modulated by the values of the performance metrics retrieved from the target <i>host</i> (which is running <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) and the <b><a href="/docs/linux/man/1-pmdaweblog/">pmdaweblog</a></b>(1) Performance Metrics Domain Agent) or from the PCP archive log identified by <i>archive</i>. The display is updated every <i>interval</i> seconds (default 2 seconds).</p>
+<p>As in all <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) scenes, when the mouse is moved over one of the bars, the current value and metric information for that bar will be shown in the text box near the top of the display.</p>
+<p>The height of the web request and network activity bars is proportional to the performance metric values relative to the maximum expected activity, as controlled by the <b>-m</b> and <b>-r</b> options (see below). Similarly the <b>-b</b> and <b>-i</b> options control the scaling for disk activity bars.</p>
+<p>The bars in the <b>webvis</b> scene represent the following information;</p>
+<dl> 
+<dt><b>Requests by Size</b></dt> 
+<dd>At the front of the scene, the &quot;Requests by Size&quot; row of bars shows the rate of requests for different size requests (the histograms are defined by the following byte counts: 0, 3 Kbytes, 10 Kbytes, 30 Kbytes, 100 Kbytes, 300 Kbytes, 1 Mbyte, 3 Mbytes and larger than 3 Mbytes). Notice that the size divisions are not evenly distributed. The &quot;size&quot; is the data portion of the response to each Web server request. These rates are aggregated across all monitored Web servers.</dd> 
+<dt><b>Requests by Type</b></dt> 
+<dd>This row of bars shows the request rate for each type of HTTP request (get, post, head and other), aggregated across all monitored Web servers. For a detailed display showing the break down of requests <i>per Web server</i>, see <b>weblogvis</b>(1).</dd> 
+<dt><b>Network</b></dt> 
+<dd>For every network interface there are two stacked bars. One of the bars shows the input traffic while the other bar shows the output traffic. The stacks are composed of the number of errors (red), the number of drops (orange) and the number of packets (green). In general, if there are any &quot;dropped input packets&quot; then the corresponding network interface is saturated, or there are insufficient network resources available in the kernel to adequately service the input request load. If this is the case then the <b>Alarm Conditions</b> rows (see below) may provide more detail into the source of the problem.</dd> 
+<dt><b>Alarm Conditions</b></dt> 
+<dd>The red row of bars shows an assortment of TCP error conditions (aggregated for all network interfaces), the orange bars show critical kernel buffer allocation problems, and the yellow bar shows severe paging conditions. If any of these bars have a non-zero height then the system being monitored may require kernel parameter tuning, software reconfiguration or more hardware resources. The performance metrics behind the bars are:</dd>
+</dl> <dl> 
+<dt><b>network.tcp.drops</b></dt> 
+<dd>- rate of dropped connections</dd> 
+<dt><b>network.tcp.conndrops</b></dt> 
+<dd>- rate of embryonic connections dropped</dd> 
+<dt><b>network.tcp.timeoutdrop</b></dt> 
+<dd>- rate of connections dropped by rexmit timeout</dd> 
+<dt><b>network.tcp.rcvbadsum</b></dt> 
+<dd>- rate of packets discarded for bad checksums</dd> 
+<dt><b>network.tcp.rexmttimeo</b></dt> 
+<dd>- rate of retransmit timeouts</dd> 
+<dt><b>network.tcp.sndrexmitpack</b></dt> 
+<dd>- rate of data packets retransmitted</dd> 
+<dt><b>swap.pagesout</b></dt> 
+<dd>- page swap out rate (indicating insufficient memory)</dd> 
+<dt><b>network.mbuf.failed</b></dt> 
+<dd>- rate of incidents where the kernel failed to find mbuf space</dd> 
+<dt><b>network.mbuf.waited</b></dt> 
+<dd>- rate of incidents where the kernel waited to find mbuf space</dd>
+</dl> <dl> 
+<dt><b>CPU</b></dt> 
+<dd>This column shows CPU utilization, aggregated over all CPUs. (CPU idle time is not included in the column).</dd> 
+<dt><b>Disk</b></dt> 
+
+</dl>
+<p>There are two cylinders showing disk metrics. The first cylinder shows the rate of read (yellow) and write (violet) operations, aggregated over all disk spindles. The second cylinder shows the average (over all disks) percentage of time for which a disk is busy or active. This metric is not available in PCP1.x versions, therefore if <b>webvis</b> is being used to monitor a host running PCP1.x this cylinder will not be displayed.</p><p>To adjust the scaling of these objects, refer to the <b>-b</b> and <b>-i</b> options described below.</p> <dl> 
+<dt><b>Mem</b></dt> 
+<dd>There are two bars showing memory metrics. The first bar shows utilized memory, with different colors representing different types of utilization (kernel, user, etc), while the second bar shows the amount of free memory. If <b>webvis</b> is being used to monitor a host running PCP1.x then only the bar showing free memory will be displayed.</dd>
+</dl>
+<p>If any optional <i>interface</i> arguments are specified in the command line, then just the network interfaces matching the <i>interface</i> arguments will appear in the <b>Network</b> section. By default, <b>all</b> interfaces will be used. The <i>interface</i> arguments are used as patterns for <b><a href="/docs/linux/man/1-egrep/">egrep</a></b>(1) matching against the interface names, so <b>ec</b> would select all external Ethernet interfaces for a Challenge S.</p>
+<p><b>webvis</b> uses <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), and so the user interface follows that described for <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), which in turn displays the scene within an Inventor examiner viewer.</p>
+<p><b>webvis</b> passes most command line options to <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1). Therefore, the command line options <b>-A</b>, <b>-a</b>, <b>-C</b>, <b>-h</b>, <b>-n</b>, <b>-O</b>, <b>-p</b>, <b>-S</b>, <b>-t</b>, <b>-T</b>, <b>-x</b>, <b>-Z</b> and <b>-z</b>, and the user interface are described in the <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) man page.</p>
+<p>Options specific to <b>webvis</b> are:</p>
+<dl> 
+<dt><b>-b</b><i> maxbusy</i></dt> 
+<dd>Controls the maximum (normalization) value for the average percentage of the time active over all disks. The default value is 30% active.</dd> 
+<dt><b>-i</b><i> maxio</i></dt> 
+<dd>Controls the maximum (normalization) value for the sume of the aggregate disk read and disk write rates. The default value is 100 I/Os per second.</dd> 
+<dt><b>-m</b><i> max</i></dt> 
+<dd>Controls the maximum (normalization) value for the packet input and packet output rates. The default value is 750 packets/second.</dd> 
+<dt><b>-r</b><i> maxreq</i></dt> 
+<dd>Controls the maximum Web request rate. The default is 5% of the maximum packet rate (i.e. 38 requests/second by default). The maximum Web error rate is fixed at 20% of the maximum Web request rate (i.e. 7 errors/second by default).</dd>
+</dl>
+<dl> 
+<dt><b>-V</b></dt> 
+<dd>The derived configuration file for <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1) is written on standard output. This may be saved and used directly with <b>pmview</b> if the user wishes to customize the display, or modify some of the normalization parameters.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>$PCP_VAR_DIR/pmns/</i>*</dt> 
+<dd>default PMNS specification files</dd> 
+<dt><i>$PCP_VAR_DIR/config/pmlogger/config.web</i></dt> 
+<dd><b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) configuration file that can be used to create a PCP archive suitable for display with <b>webvis</b></dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b>pcp.conf</b>(4).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b><a href="/docs/linux/man/1-pmdaweblog/">pmdaweblog</a></b>(1), <b>pmdawebping</b>(1), <b><a href="/docs/linux/man/1-pmdumplog/">pmdumplog</a></b>(1), <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b>pmval</b>(1), <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), <b>weblogvis</b>(1), <b>webpingvis</b>(1), <b>pcp.conf</b>(4) and <b>pcp.env</b>(4).</p>
