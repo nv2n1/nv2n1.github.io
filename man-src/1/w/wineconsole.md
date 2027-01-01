@@ -5,18 +5,12 @@ name: "wineconsole"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wineconsole/"
-description: "wineconsole – The Wine console"
+description: "wineconsole – Wine console manager"
 ---
 
-<p> wineconsole &#8211; The Wine console </p>
-<h2>SYNOPSIS</h2>
-<p> <code>wineconsole</code> [<i>option</i>] <i>command</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>wineconsole</code> is the Wine console manager, used to run console commands and applications. It allows running the console either in the current terminal (<i>curses</i>) or in a newly made window (<i>user</i>).</p>
-<h2>BUGS</h2>
-<p> Bugs can be reported on the <code>Wine bug tracker</code></p>
-<h2>AVAILABILITY</h2>
-<p> <code>wineconsole</code> is part of the Wine distribution, which is available through WineHQ, the <code>Wine development headquarters</code></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-wine/">wine</a></code>(1),<br/>
- <code>Wine documentation and support</code> </p>
+<p>wineconsole – Wine console manager</p> <h2>SYNOPSIS</h2>
+<pre><code>wineconsole [command]</code></pre><h2>DESCRIPTION</h2>
+<p><b>wineconsole</b> is the Wine console manager, used to run console commands and applications. It allows running the console in a newly made window.</p> <h2>BUGS</h2>
+<p>Bugs can be reported on the <a href="https://bugs.winehq.org"><b>Wine bug tracker</b></a>.</p> <h2>AVAILABILITY</h2>
+<p><b>wineconsole</b> is part of the Wine distribution, which is available through WineHQ, the <a href="https://www.winehq.org/"><b>Wine development headquarters</b></a>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-wine/">wine</a></b>(1), <br/> <a href="https://www.winehq.org/help"><b>Wine documentation and support</b></a>.</p>

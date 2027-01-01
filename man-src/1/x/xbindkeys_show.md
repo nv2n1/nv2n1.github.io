@@ -8,35 +8,28 @@ url: "/docs/linux/man/1-xbindkeys_show/"
 description: "xbindkeys_show – a program to show the grabbing keys used in xbindkeys"
 ---
 
-<p> xbindkeys_show &#8211; a program to show the grabbing keys used in xbindkeys </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xbindkeys_show</code> </p>
-<h2>DESCRIPTION</h2>
-<p> <i>XbindKeys_Show</i> is a program that show the grabbing keys used in xbindkeys. </p>
-<h2>COMMAND LINE OPTIONS</h2>
-<p> Available command line options are as follows:</p>
-<dl>
-<dt><code>-f, --file</code></dt>
-<dd> Use an alternative rc file</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Short help on options plus version/author info. </dd>
-</dl>
-<h2>BUGS</h2>
-<p> If you find a bug, please send a mail to &lt;hocwp [at] free.fr&gt; </p>
-<h2>HOMEPAGE</h2>
-<pre>
-<a rel="nofollow" href="http://hocwp.free.fr/xbindkeys">http://hocwp.free.fr/xbindkeys</a>
-</pre>
-<h2>AUTHOR</h2>
-<p> Philippe Brochard &lt;hocwp [at] free.fr&gt; </p>
-<h2>SEE ALSO</h2>
-<pre>
-<code>xbindkeys</code>
+<p>xbindkeys_show – a program to show the grabbing keys used in xbindkeys</p> <h2>SYNOPSIS</h2>
+<pre><code>xbindkeys_show</code></pre><h2>DESCRIPTION</h2>
+<p><i>XbindKeys_Show</i> is a program that show the grabbing keys used in xbindkeys.</p>
+ <h2>COMMAND LINE OPTIONS</h2>
+<p>Available command line options are as follows:</p>
+<dl> 
+<dt><b>-f, --file</b></dt> 
+<dd>Use an alternative rc file</dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Short help on options plus version/author info.  </dd>
+</dl> <h2>BUGS</h2>
+<p>If you find a bug, please send a mail to &lt;hocwp@free.fr&gt;</p> <h2>HOMEPAGE</h2>
+<pre>https://www.nongnu.org/xbindkeys/</pre>
+ <h2>AUTHOR</h2>
+<p>Philippe Brochard &lt;hocwp@free.fr&gt;</p>
+ <h2>SEE ALSO</h2>
+<pre><b>xbindkeys</b>
     A grabbing keys program for X.
-<code>xmodmap(1x)</code>
+<b>xmodmap(1x)</b>
     Utility for modifying keymap &amp; button mappings in X.
-<code>xev(1x)</code>
+<b>xev(1x)</b>
     Print contents of X events.
-<code>/usr/include/X11/keysymdef.h</code>
+<b>/usr/include/X11/keysymdef.h</b>
     X11 KeySym definitions.
 </pre>

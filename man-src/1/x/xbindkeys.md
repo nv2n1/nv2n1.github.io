@@ -8,129 +8,113 @@ url: "/docs/linux/man/1-xbindkeys/"
 description: "xbindkeys – a grabbing keys program for X"
 ---
 
-<p> xbindkeys &#8211; a grabbing keys program for X </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xbindkeys</code> [ <i>options</i> ] </p>
-<h2>DESCRIPTION</h2>
-<p> <i>XbindKeys</i> is a program that grab keys and mouse button events in X and starts associated shell command. </p>
-<h2>COMMAND LINE OPTIONS</h2>
-<p> Available command line options are as follows:</p>
-<dl>
-<dt><code>-d, --defaults</code></dt>
-<dd> Print a default rc file</dd>
-<dt><code>-f, --file</code></dt>
-<dd> Use an alternative rc file</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Short help on options plus version/author info.</dd>
-<dt><code>-X, --display</code></dt>
-<dd> Set X display to use</dd>
-<dt><code>-v, --verbose</code></dt>
-<dd> More information on xbindkeys when it run </dd>
-<dt><code>-k, --key</code></dt>
-<dd> Identify one key pressed (useful to fill the configuration file) </dd>
-<dt><code>-mk, --multikey</code></dt>
-<dd> Identify multi key pressed (useful to fill the configuration file) </dd>
-<dt><code>-g, --geometry</code></dt>
-<dd> size and position of window with -k|-mk option </dd>
-<dt><code>-n, --nodaemon</code></dt>
-<dd> don&#8217;t start as daemon </dd>
+<p>xbindkeys – a grabbing keys program for X</p> <h2>SYNOPSIS</h2>
+<pre><code>xbindkeys [ options ]</code></pre><h2>DESCRIPTION</h2>
+<p><i>XbindKeys</i> is a program that grabs key and mouse button events in X and starts associated shell commands.</p>
+ <h2>COMMAND LINE OPTIONS</h2>
+<p>Available command line options are as follows:</p>
+<dl> 
+<dt><b>-d, --defaults</b></dt> 
+<dd>Print a default rc file</dd> 
+<dt><b>-f, --file</b></dt> 
+<dd>Use an alternative rc file</dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Short help on options plus version/author info.</dd> 
+<dt><b>-X, --display</b></dt> 
+<dd>Set X display to use</dd> 
+<dt><b>-v, --verbose</b></dt> 
+<dd>More information on xbindkeys when it runs  </dd> 
+<dt><b>-k, --key</b></dt> 
+<dd>Identify one key pressed (useful for configuration)  </dd> 
+<dt><b>-mk, --multikey</b></dt> 
+<dd>Identify multi key pressed (useful for configuration)  </dd> 
+<dt><b>-g, --geometry</b></dt> 
+<dd>size and position of window with -k|-mk option  </dd> 
+<dt><b>-n, --nodaemon</b></dt> 
+<dd>don't start as daemon  </dd>
 </dl>
-<p> If guile support have not been disabled:</p>
-<dl>
-<dt><code>-dg, --defaults-guile</code></dt>
-<dd> Print a default guile configuration file </dd>
-<dt><code>-fg, --file-guile</code></dt>
-<dd> Use an alternative guile configuration file </dd>
-</dl>
-<h2>XBINDKEYSRC</h2>
-<p> XBindKeys uses a configuration files. This file is $HOME/.xbindkeysrc, used only for one user. All whitespace is ignored in the files except for within the commands names double quotes. </p>
-<p> The configuration file consists of commands names in double quotes, and associated keys in the next line. </p>
-<p> Comments are started with a pound (#) and extend to the end of the line. </p>
-<p> You can see a default file with the --defaults option or create a default $HOME/.xbindkeysrc with </p>
-<pre>
- 'xbindkeys --defaults &gt; $HOME/.xbindkeysrc'.
-</pre>
-<h2>KEYSYMS</h2>
-<p> The program expects combinations of keysyms to be used by using plus(+) characters to combine them together. </p>
-<p> The format of a command line is: </p>
-<pre>
-    &quot;command to start &amp;&quot;
-       associated key
-</pre>
-<p> To specify an associated key, you can use &#8216;xbindkeys --key&#8217; or<br/>
-&nbsp;&#8216;xbindkeys --multikey&#8217;&nbsp;and put one of the two lines in the&nbsp; configuration file. </p>
-<p> A list of keys is in /usr/include/X11/keysym.h and in /usr/include/X11/keysymdef.h. The XK_ is not needed. </p>
-<p> List of modifiers: </p>
-<pre>
-    Release, Control, Shift, Mod1 (Alt), Mod2 (NumLock),
-    Mod3 (CapsLock), Mod4, Mod5 (Scroll).
-</pre>
-<p> The release modifier is not a standard X modifier, but you can use it if you want to catch release events instead of press events. </p>
-<p> By defaults, xbindkeys does not pay attention with the modifiers NumLock, CapsLock and ScrollLock. Add the lines above in the configuration file, if you want to pay attention to them. </p>
-<p>&nbsp;keystate_numlock&nbsp;=&nbsp;enable </p>
-<pre>
-    keystate_capslock = enable
+<p>If guile support has not been disabled:</p>
+<dl> 
+<dt><b>-dg, --defaults-guile</b></dt> 
+<dd>Print a default guile configuration file  </dd> 
+<dt><b>-fg, --file-guile</b></dt> 
+<dd>Use an alternative guile configuration file  </dd>
+</dl> <h2>XBINDKEYSRC</h2>
+<p>XBindKeys default configuration file is at $HOME/.xbindkeysrc, used only for one user.</p>
+<p>The configuration file consists of commands in double quotes, and associated keys in the next line.</p>
+<p>Comments are started with a pound (#) and extend to the end of the line.</p>
+<p>You can see a default configuration with --defaults</p>
+
+ <h2>KEYSYMS</h2>
+<p>The program expects combinations of keysyms to be used by using plus (+) characters to combine them together.</p>
+<p>The format of a command line is:</p>
+<pre>    &quot;command to start &amp;&quot;
+
+       associated key</pre>
+<p>To specify an associated key, you can use `xbindkeys --key` or
+<br/> `xbindkeys --multikey` and put one of the two lines in the configuration file.</p><p>A list of keys is in /usr/include/X11/keysym.h and in /usr/include/X11/keysymdef.h. The XK_ is not needed.</p>
+<p>List of modifiers:</p>
+<pre>    Release, Control, Shift, Mod1 (Alt), Mod2 (NumLock),
+
+    Mod3 (CapsLock), Mod4, Mod5 (Scroll).</pre>
+<p>The release modifier is not a standard X modifier, but you can use it if you want to catch release events instead of press events. Modifiers are not case sensitive.</p><p>By defaults, xbindkeys does not pay attention to the modifiers NumLock, CapsLock and ScrollLock. Add the lines below in the configuration file if you want to pay attention to them.</p>
+<p> <br/> keystate_numlock = enable</p>
+<pre>    keystate_capslock = enable
+
     keystate_scrolllock= enable
-</pre>
-<h2>EXAMPLES</h2>
-<p> # control+shift+d starts an xterm (it&#8217;s a comment) </p>
-<pre>
-&quot;xterm&quot; 
-  control+shift + q
-# Menu key starts xbindkeys_show
+</pre> <h2>EXAMPLES</h2>
+<p># control+shift+q starts xterm</p>
+<pre>&quot;xterm&quot;
+
+  control+shift + q</pre>
+<pre># Menu key starts xbindkeys_show
 &quot;xbindkeys_show&quot;
-  Menu
-# Control + mouse button 1 starts an xterm
+
+  Menu</pre>
+<pre># Control + mouse button 1 starts xterm
 &quot;xterm&quot;
-  Control + b:1
-# Control+Shift+a  release event starts rxvt
+
+  Control + b:1</pre>
+<pre># Control+Shift+a  release event starts rxvt
 &quot;rxvt&quot;
-  release+control+shift + a
-# Control + mouse button 2 release event starts rxvt
+
+  release+control+shift + a</pre>
+<pre># Control + mouse button 2 release event starts rxvt
 &quot;rxvt&quot;
+
   Control + b:2 + Release
-</pre>
-<h2>SCHEME CONFIGURATION STYLE</h2>
-<p> If the guile support have not been disabled, you can use an alternate configuration file written in scheme. xbindkeys read first the scheme configuration file, and if this file doesn&#8217;t exist, it read the standard configuration file. </p>
-<p> For more details, please see here </p>
-<pre><code>
-  http://www.gnu.org/software/guile/guile.html
-Note: The guile configuration file is the prefered way if you have a non trivial
-configuration like for example double click, timed click or keys combinations.
-The defaults is ~/.xbindkeysrc.scm
-Use xbindkeys --defaults-guile for more details.
-And xbindkeys --defaults-guile &gt; ~/.xbindkeysrc.scm to use this method.
-</code></pre>
-<h2>NOTE</h2>
-<p> xbindkeys reload its configuration file each time it has changed. But if you want to force it reloading its configuration file, you can send a HUP signal: </p>
-<p> killall -HUP xbindkeys </p>
-<p> When HUP signal is send to xbindkeys, changes in $HOME/.xbindkeysrc takes effect only after moving mouse. </p>
-<h2>BUGS</h2>
-<p> If you find a bug, please send a mail to &lt;hocwp [at] free.fr&gt; </p>
-<h2>HOMEPAGE</h2>
-<pre>
-<a rel="nofollow" href="http://hocwp.free.fr/xbindkeys">http://hocwp.free.fr/xbindkeys</a>
-</pre>
-<h2>AUTHOR</h2>
-<p> Philippe Brochard &lt;hocwp [at] free.fr&gt; </p>
-<pre>
-Marcello Mathias Herreshoff for the guile support &lt;marcello [at] hummer.stanford.edu&gt;
-</pre>
-<h2>FILES</h2>
-<pre>
-$HOME/.xbindkeysrc
-        The users configuration file.
-$HOME/.xbindkeysrc.scm
-        The users configuration file in scheme style (if guile support have not been disabled).
-</pre>
-<h2>SEE ALSO</h2>
-<pre>
-<code>xbindkeys_show</code>
+</pre> <h2>SCHEME CONFIGURATION STYLE</h2>
+<p>A scheme configuration can be used if guile support has not been disabled. The standard configuration is loaded only if the scheme configuration is not available.</p>
+<p>For more details, please see here</p>
+<pre>  http://www.gnu.org/software/guile/guile.html</pre>
+<pre><b>Note: The guile configuration file is prefered for non trivial</b>
+<b>configurations, for example double click, timed click or key combinations.</b></pre>
+<pre>The default location is ~/.xbindkeysrc.scm</pre>
+<pre>Use xbindkeys --defaults-guile for more details.</pre>
+<pre>And xbindkeys --defaults-guile &gt; ~/.xbindkeysrc.scm to use this method.
+</pre> <h2>NOTE</h2>
+<p>xbindkeys reloads the configuration file if modified. Send a HUP signal to force reloading:</p>
+<p>killall -HUP xbindkeys</p>
+<p>When a HUP signal is sent to xbindkeys, changes take effect only after moving the mouse.</p>
+ <h2>BUGS</h2>
+<p>If you find a bug, please send mail to &lt;xbindkeys-devel@nongnu.org&gt;</p> <h2>HOMEPAGE</h2>
+<pre>https://www.nongnu.org/xbindkeys/</pre>
+ <h2>AUTHOR</h2>
+<p>Philippe Brochard &lt;hocwp@free.fr&gt;</p>
+<pre>Marcello Mathias Herreshoff for guile support &lt;marcello@hummer.stanford.edu&gt;
+</pre> <h2>FILES</h2>
+<pre>$HOME/.xbindkeysrc
+        The users configuration file.</pre>
+<pre>$HOME/.xbindkeysrc.scm
+        The users configuration file in scheme
+        (if guile support has not been disabled).</pre>
+ <h2>SEE ALSO</h2>
+<pre><b>xbindkeys_show</b>
     Utility for showing the actual keybinding with xbindkeys
-<code>xmodmap(1x)</code>
+<b>xmodmap(1x)</b>
     Utility for modifying keymap &amp; button mappings in X.
-<code>xev(1x)</code>
+<b>xev(1x)</b>
     Print contents of X events.
-<code>/usr/include/X11/keysymdef.h</code>
+<b>/usr/include/X11/keysymdef.h</b>
     X11 KeySym definitions.
 </pre>
