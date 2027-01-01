@@ -1,4 +1,4 @@
-# bulk-608.state - 250 changed (0 updated, 250 added, 41146 lines)
+# bulk-608.state - 249 changed (0 updated, 249 added, 41136 lines)
 3:copy
 3:copyChar
 3:copyCharList
@@ -43,7 +43,6 @@
 3:CPANPLUS::Internals::Search
 3:CPANPLUS::Internals::Source
 3:CPANPLUS::Internals::Source::Memory
-3:CPANPLUS::Internals::Source::SQLite
 3:CPANPLUS::Internals::Utils
 3:CPANPLUS::Module
 3:CPANPLUS::Module::Author
