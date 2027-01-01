@@ -1,0 +1,154 @@
+---
+title: "Crypt::Digest::Keccak384(3)"
+name: "crypt-digest-keccak384"
+section: "3"
+letter: "c"
+url: "/docs/linux/man/3-crypt-digest-keccak384/"
+description: "Crypt::Digest::Keccak384 – Hash function Keccak-384 [size: 384 bits]"
+---
+
+<p>Crypt::Digest::Keccak384 – Hash function Keccak-384 [size: 384 bits]</p> <h2>SYNOPSIS</h2>
+<pre><code>   ### Functional interface:
+   use Crypt::Digest::Keccak384 qw( keccak384 keccak384_hex keccak384_b64 keccak384_b64u
+                                keccak384_file keccak384_file_hex keccak384_file_b64 keccak384_file_b64u );
+   # calculate digest from string/buffer
+   my $data = 'data string';
+   my $keccak384_raw  = keccak384($data);
+   my $keccak384_hex  = keccak384_hex($data);
+   my $keccak384_b64  = keccak384_b64($data);
+   my $keccak384_b64u = keccak384_b64u($data);
+   # or from file
+   my $keccak384_file_raw  = keccak384_file('filename.dat');
+   my $keccak384_file_hex  = keccak384_file_hex('filename.dat');
+   my $keccak384_file_b64  = keccak384_file_b64('filename.dat');
+   my $keccak384_file_b64u = keccak384_file_b64u('filename.dat');
+   # or from filehandle
+   my $filehandle = ...; # existing binary-mode filehandle
+   my $keccak384_fh_raw  = keccak384_file($filehandle);
+   my $keccak384_fh_hex  = keccak384_file_hex($filehandle);
+   my $keccak384_fh_b64  = keccak384_file_b64($filehandle);
+   my $keccak384_fh_b64u = keccak384_file_b64u($filehandle);
+   ### OO interface:
+   use Crypt::Digest::Keccak384;
+   my $d = Crypt::Digest::Keccak384-&gt;new;
+   $d-&gt;add('any data');
+   my $result_raw  = $d-&gt;digest;     # raw bytes
+   my $result_hex  = $d-&gt;hexdigest;  # hexadecimal form
+   my $result_b64  = $d-&gt;b64digest;  # Base64 form
+   my $result_b64u = $d-&gt;b64udigest; # Base64 URL-safe form
+   # or hash a file instead
+   my $file_result_raw = Crypt::Digest::Keccak384-&gt;new-&gt;addfile('filename.dat')-&gt;digest;</code></pre><h2>DESCRIPTION</h2>
+<p><i>Since: CryptX-0.059</i></p>
+<p>Provides an interface to the Keccak384 digest algorithm.</p> <h2>EXPORT</h2>
+<p>Nothing is exported by default.</p>
+<p>You can export selected functions:</p>
+
+<pre>  use Crypt::Digest::Keccak384 qw(keccak384 keccak384_hex keccak384_b64 keccak384_b64u
+                                      keccak384_file keccak384_file_hex keccak384_file_b64 keccak384_file_b64u);
+</pre>
+<p>Or all of them at once:</p>
+
+<pre>  use Crypt::Digest::Keccak384 ':all';
+</pre> <h2>FUNCTIONS</h2> <h3>keccak384</h3>
+<p>Joins all arguments into a single string and returns its Keccak384 digest encoded as a binary string.</p>
+<p>Data arguments for the functional helpers are converted to byte strings using Perl's usual scalar stringification. Defined scalars, including numbers and string-overloaded objects, are accepted. &quot;undef&quot; is treated as an empty string and may emit Perl's usual &quot;uninitialized value&quot; warning. The same rules apply to &quot;keccak384_hex&quot;, &quot;keccak384_b64&quot;, and &quot;keccak384_b64u&quot;.</p>
+
+<pre> my $keccak384_raw = keccak384('data string');
+ #or
+ my $keccak384_raw = keccak384('any data', 'more data', 'even more data');
+</pre> <h3>keccak384_hex</h3>
+<p>Joins all arguments into a single string and returns its Keccak384 digest encoded as a hexadecimal string.</p>
+
+<pre> my $keccak384_hex = keccak384_hex('data string');
+ #or
+ my $keccak384_hex = keccak384_hex('any data', 'more data', 'even more data');
+</pre> <h3>keccak384_b64</h3>
+<p>Joins all arguments into a single string and returns its Keccak384 digest encoded as a Base64 string, <b>with</b> trailing '=' padding.</p>
+
+<pre> my $keccak384_b64 = keccak384_b64('data string');
+ #or
+ my $keccak384_b64 = keccak384_b64('any data', 'more data', 'even more data');
+</pre> <h3>keccak384_b64u</h3>
+<p>Joins all arguments into a single string and returns its Keccak384 digest encoded as a Base64 URL-safe string (see RFC 4648 section 5).</p>
+
+<pre> my $keccak384_b64url = keccak384_b64u('data string');
+ #or
+ my $keccak384_b64url = keccak384_b64u('any data', 'more data', 'even more data');
+</pre> <h3>keccak384_file</h3>
+<p>Reads a file given by a filename or filehandle and returns its Keccak384 digest encoded as a binary string.</p>
+
+<pre> my $keccak384_raw = keccak384_file('filename.dat');
+ #or
+ my $filehandle = ...; # existing binary-mode filehandle
+ my $keccak384_raw = keccak384_file($filehandle);
+</pre> <h3>keccak384_file_hex</h3>
+<p>Reads a file given by a filename or filehandle and returns its Keccak384 digest encoded as a hexadecimal string.</p>
+
+<pre> my $keccak384_hex = keccak384_file_hex('filename.dat');
+ #or
+ my $filehandle = ...; # existing binary-mode filehandle
+ my $keccak384_hex = keccak384_file_hex($filehandle);
+</pre>
+<p><b>Note:</b> The filehandle must be in binary mode before you pass it to addfile().</p> <h3>keccak384_file_b64</h3>
+<p>Reads a file given by a filename or filehandle and returns its Keccak384 digest encoded as a Base64 string, <b>with</b> trailing '=' padding.</p>
+
+<pre> my $keccak384_b64 = keccak384_file_b64('filename.dat');
+ #or
+ my $filehandle = ...; # existing binary-mode filehandle
+ my $keccak384_b64 = keccak384_file_b64($filehandle);
+</pre> <h3>keccak384_file_b64u</h3>
+<p>Reads a file given by a filename or filehandle and returns its Keccak384 digest encoded as a Base64 URL-safe string (see RFC 4648 section 5).</p>
+
+<pre> my $keccak384_b64url = keccak384_file_b64u('filename.dat');
+ #or
+ my $filehandle = ...; # existing binary-mode filehandle
+ my $keccak384_b64url = keccak384_file_b64u($filehandle);
+</pre> <h2>METHODS</h2>
+<p>The OO interface provides the same set of functions as Crypt::Digest. Unless noted otherwise, assume $d is an existing digest object created via &quot;new&quot;, for example:</p>
+
+<pre> my $d = Crypt::Digest::Keccak384-&gt;new();
+</pre> <h3>new</h3>
+<pre> my $d = Crypt::Digest::Keccak384-&gt;new();
+</pre> <h3>clone</h3>
+<pre> $d-&gt;clone();
+</pre> <h3>reset</h3>
+<pre> $d-&gt;reset();
+</pre> <h3>add</h3>
+<p>Appends data to the message. Returns the object itself (for chaining).</p>
+<p>Each argument is converted to bytes using Perl's usual scalar stringification. Defined scalars, including numbers and string-overloaded objects, are accepted. &quot;undef&quot; is treated as an empty string and may emit Perl's usual &quot;uninitialized value&quot; warning.</p>
+
+<pre> $d-&gt;add('any data');
+ #or
+ $d-&gt;add('any data', 'more data', 'even more data');
+</pre> <h3>addfile</h3>
+<p>Reads the file content and appends it to the message. Returns the object itself (for chaining).</p>
+
+<pre> $d-&gt;addfile('filename.dat');
+ #or
+ my $filehandle = ...; # existing binary-mode filehandle
+ $d-&gt;addfile($filehandle);
+</pre> <h3>hashsize</h3>
+<pre> $d-&gt;hashsize;
+ #or
+ Crypt::Digest::Keccak384-&gt;hashsize();
+ #or
+ Crypt::Digest::Keccak384::hashsize();
+</pre> <h3>digest</h3>
+<p>Returns the binary digest (raw bytes). The first call finalizes the digest object. Any later add(), addfile(), digest(), hexdigest(), b64digest(), or b64udigest() call will fail until you call reset().</p>
+
+<pre> my $result_raw = $d-&gt;digest();
+</pre> <h3>hexdigest</h3>
+<p>Returns the digest encoded as a lowercase hexadecimal string. Like digest(), the first call finalizes the digest object.</p>
+
+<pre> my $result_hex = $d-&gt;hexdigest();
+</pre> <h3>b64digest</h3>
+<p>Returns the digest encoded as a Base64 string with trailing &quot;=&quot; padding. Like digest(), the first call finalizes the digest object.</p>
+
+<pre> my $result_b64 = $d-&gt;b64digest();
+</pre> <h3>b64udigest</h3>
+<p>Returns the digest encoded as a Base64 URL-safe string (no trailing &quot;=&quot;). Like digest(), the first call finalizes the digest object.</p>
+
+<pre> my $result_b64url = $d-&gt;b64udigest();
+</pre> <h2>SEE ALSO</h2>
+<ul> <li>CryptX, Crypt::Digest</li> <li>&lt;https://keccak.team/index.html&gt;</li>
+</ul>
