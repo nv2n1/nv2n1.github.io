@@ -88504,3 +88504,139 @@
 {"id": 383696, "section": "3", "name": "la_wwaddw", "url": "/docs/linux/man/3-la_wwaddw/", "title": "la_wwaddw(3)", "description": "la_wwaddw – la_wwaddw: add to double-double or single-single vector"}
 {"id": 383697, "section": "3", "name": "la_xisnan_la_isnan", "url": "/docs/linux/man/3-la_xisnan_la_isnan/", "title": "la_xisnan_la_isnan(3)", "description": "la_xisnan::la_isnan"}
 {"id": 383698, "section": "3", "name": "labad", "url": "/docs/linux/man/3-labad/", "title": "labad(3)", "description": "labad – labad: over/underflow on obsolete pre-IEEE machines"}
+{"id": 383699, "section": "3", "name": "labrd", "url": "/docs/linux/man/3-labrd/", "title": "labrd(3)", "description": "labrd – labrd: step in gebrd"}
+{"id": 383700, "section": "3", "name": "lacgv", "url": "/docs/linux/man/3-lacgv/", "title": "lacgv(3)", "description": "lacgv – lacgv: conjugate vector"}
+{"id": 383701, "section": "3", "name": "lacn2", "url": "/docs/linux/man/3-lacn2/", "title": "lacn2(3)", "description": "lacn2 – lacn2: 1-norm estimate, e.g., || A^{-1} ||_1 in gecon"}
+{"id": 383702, "section": "3", "name": "lacon", "url": "/docs/linux/man/3-lacon/", "title": "lacon(3)", "description": "lacon – lacon: 1-norm estimate, e.g., || A^{-1} ||_1 in gecon, old"}
+{"id": 383703, "section": "3", "name": "lacp2", "url": "/docs/linux/man/3-lacp2/", "title": "lacp2(3)", "description": "lacp2 – lacp2: general matrix, convert real to complex"}
+{"id": 383704, "section": "3", "name": "lacpy", "url": "/docs/linux/man/3-lacpy/", "title": "lacpy(3)", "description": "lacpy – lacpy: copy matrix"}
+{"id": 383705, "section": "3", "name": "lacrm", "url": "/docs/linux/man/3-lacrm/", "title": "lacrm(3)", "description": "lacrm – lacrm: complex * real matrix-matrix multiply"}
+{"id": 383706, "section": "3", "name": "lacrt", "url": "/docs/linux/man/3-lacrt/", "title": "lacrt(3)", "description": "lacrt – lacrt: apply plane rotation (unused?)"}
+{"id": 383707, "section": "3", "name": "ladiv", "url": "/docs/linux/man/3-ladiv/", "title": "ladiv(3)", "description": "ladiv – ladiv: complex divide"}
+{"id": 383708, "section": "3", "name": "lae2", "url": "/docs/linux/man/3-lae2/", "title": "lae2(3)", "description": "lae2 – lae2: 2x2 eig, step in steqr, stemr"}
+{"id": 383709, "section": "3", "name": "laebz", "url": "/docs/linux/man/3-laebz/", "title": "laebz(3)", "description": "laebz – laebz: counts eigvals <= value"}
+{"id": 383710, "section": "3", "name": "laed0", "url": "/docs/linux/man/3-laed0/", "title": "laed0(3)", "description": "laed0 – laed0: D&C step: top level solver"}
+{"id": 383711, "section": "3", "name": "laed1", "url": "/docs/linux/man/3-laed1/", "title": "laed1(3)", "description": "laed1 – laed1: D&C step: merge subproblems"}
+{"id": 383712, "section": "3", "name": "laed2", "url": "/docs/linux/man/3-laed2/", "title": "laed2(3)", "description": "laed2 – laed2: D&C step: deflation"}
+{"id": 383713, "section": "3", "name": "laed3", "url": "/docs/linux/man/3-laed3/", "title": "laed3(3)", "description": "laed3 – laed3: D&C step: secular equation"}
+{"id": 383714, "section": "3", "name": "laed4", "url": "/docs/linux/man/3-laed4/", "title": "laed4(3)", "description": "laed4 – laed4: D&C step: secular equation nonlinear solver"}
+{"id": 383715, "section": "3", "name": "laed5", "url": "/docs/linux/man/3-laed5/", "title": "laed5(3)", "description": "laed5 – laed5: D&C step: secular equation, 2x2"}
+{"id": 383716, "section": "3", "name": "laed6", "url": "/docs/linux/man/3-laed6/", "title": "laed6(3)", "description": "laed6 – laed6: D&C step: secular equation Newton step"}
+{"id": 383717, "section": "3", "name": "laed7", "url": "/docs/linux/man/3-laed7/", "title": "laed7(3)", "description": "laed7 – laed7: D&C step: merge subproblems"}
+{"id": 383718, "section": "3", "name": "laed8", "url": "/docs/linux/man/3-laed8/", "title": "laed8(3)", "description": "laed8 – laed8: D&C step: deflation"}
+{"id": 383719, "section": "3", "name": "laed9", "url": "/docs/linux/man/3-laed9/", "title": "laed9(3)", "description": "laed9 – laed9: D&C step: secular equation"}
+{"id": 383720, "section": "3", "name": "laed_comp2", "url": "/docs/linux/man/3-laed_comp2/", "title": "laed_comp2(3)", "description": "laed_comp2 – --- eig value only or update Q ---"}
+{"id": 383721, "section": "3", "name": "laed_comp_grp", "url": "/docs/linux/man/3-laed_comp_grp/", "title": "laed_comp_grp(3)", "description": "laed_comp_grp – tridiag divide and conquer (D&C) routines"}
+{"id": 383722, "section": "3", "name": "laeda", "url": "/docs/linux/man/3-laeda/", "title": "laeda(3)", "description": "laeda – laeda: D&C step: z vector"}
+{"id": 383723, "section": "3", "name": "laein", "url": "/docs/linux/man/3-laein/", "title": "laein(3)", "description": "laein – laein: eigvec by Hessenberg inverse iteration"}
+{"id": 383724, "section": "3", "name": "laesy", "url": "/docs/linux/man/3-laesy/", "title": "laesy(3)", "description": "laesy – laesy: 2x2 eig"}
+{"id": 383725, "section": "3", "name": "laev2", "url": "/docs/linux/man/3-laev2/", "title": "laev2(3)", "description": "laev2 – laev2: 2x2 eig"}
+{"id": 383726, "section": "3", "name": "laexc", "url": "/docs/linux/man/3-laexc/", "title": "laexc(3)", "description": "laexc – laexc: reorder Schur form"}
+{"id": 383727, "section": "3", "name": "lag2", "url": "/docs/linux/man/3-lag2/", "title": "lag2(3)", "description": "lag2 – lag2: 2x2 eig"}
+{"id": 383728, "section": "3", "name": "lags2", "url": "/docs/linux/man/3-lags2/", "title": "lags2(3)", "description": "lags2 – lags2: 2x2 orthogonal factor, step in tgsja"}
+{"id": 383729, "section": "3", "name": "lagtf", "url": "/docs/linux/man/3-lagtf/", "title": "lagtf(3)", "description": "lagtf – lagtf: LU factor of (T - λI)"}
+{"id": 383730, "section": "3", "name": "lagtm", "url": "/docs/linux/man/3-lagtm/", "title": "lagtm(3)", "description": "lagtm – lagtm: tridiagonal matrix-matrix multiply"}
+{"id": 383731, "section": "3", "name": "lagts", "url": "/docs/linux/man/3-lagts/", "title": "lagts(3)", "description": "lagts – lagts: LU solve of (T - λI) x = y"}
+{"id": 383732, "section": "3", "name": "lagv2", "url": "/docs/linux/man/3-lagv2/", "title": "lagv2(3)", "description": "lagv2 – lagv2: 2x2 generalized Schur factor"}
+{"id": 383733, "section": "3", "name": "lahef", "url": "/docs/linux/man/3-lahef/", "title": "lahef(3)", "description": "lahef – la{he,sy}f: step in hetrf"}
+{"id": 383734, "section": "3", "name": "lahef_aa", "url": "/docs/linux/man/3-lahef_aa/", "title": "lahef_aa(3)", "description": "lahef_aa – la{he,sy}f_aa: triangular factor partial factor"}
+{"id": 383735, "section": "3", "name": "lahef_rk", "url": "/docs/linux/man/3-lahef_rk/", "title": "lahef_rk(3)", "description": "lahef_rk – la{he,sy}f_rk: triangular factor step"}
+{"id": 383736, "section": "3", "name": "lahef_rook", "url": "/docs/linux/man/3-lahef_rook/", "title": "lahef_rook(3)", "description": "lahef_rook – la{he,sy}f_rook: triangular factor step"}
+{"id": 383737, "section": "3", "name": "lahqr", "url": "/docs/linux/man/3-lahqr/", "title": "lahqr(3)", "description": "lahqr – lahqr: eig of Hessenberg, step in hseqr"}
+{"id": 383738, "section": "3", "name": "lahr2", "url": "/docs/linux/man/3-lahr2/", "title": "lahr2(3)", "description": "lahr2 – lahr2: step in gehrd"}
+{"id": 383739, "section": "3", "name": "laic1", "url": "/docs/linux/man/3-laic1/", "title": "laic1(3)", "description": "laic1 – laic1: condition estimate, step in gelsy"}
+{"id": 383740, "section": "3", "name": "laisnan", "url": "/docs/linux/man/3-laisnan/", "title": "laisnan(3)", "description": "laisnan – laisnan: test for NaN, unoptimized"}
+{"id": 383741, "section": "3", "name": "laln2", "url": "/docs/linux/man/3-laln2/", "title": "laln2(3)", "description": "laln2 – laln2: 1x1 or 2x2 solve, step in trevc"}
+{"id": 383742, "section": "3", "name": "lals0", "url": "/docs/linux/man/3-lals0/", "title": "lals0(3)", "description": "lals0 – lals0: back multiplying factors, step in gelsd"}
+{"id": 383743, "section": "3", "name": "lalsa", "url": "/docs/linux/man/3-lalsa/", "title": "lalsa(3)", "description": "lalsa – lalsa: SVD of coefficient matrix, step in gelsd"}
+{"id": 383744, "section": "3", "name": "lalsd", "url": "/docs/linux/man/3-lalsd/", "title": "lalsd(3)", "description": "lalsd – lalsd: uses SVD for least squares, step in gelsd"}
+{"id": 383745, "section": "3", "name": "lamc1", "url": "/docs/linux/man/3-lamc1/", "title": "lamc1(3)", "description": "lamc1 – lamc1: ??"}
+{"id": 383746, "section": "3", "name": "lamc2", "url": "/docs/linux/man/3-lamc2/", "title": "lamc2(3)", "description": "lamc2 – lamc2: ??"}
+{"id": 383747, "section": "3", "name": "lamc3", "url": "/docs/linux/man/3-lamc3/", "title": "lamc3(3)", "description": "lamc3 – lamc3: ??"}
+{"id": 383748, "section": "3", "name": "lamc4", "url": "/docs/linux/man/3-lamc4/", "title": "lamc4(3)", "description": "lamc4 – lamc4: ??"}
+{"id": 383749, "section": "3", "name": "lamc5", "url": "/docs/linux/man/3-lamc5/", "title": "lamc5(3)", "description": "lamc5 – lamc5: ??"}
+{"id": 383750, "section": "3", "name": "lamch", "url": "/docs/linux/man/3-lamch/", "title": "lamch(3)", "description": "lamch – lamch: machine parameters"}
+{"id": 383751, "section": "3", "name": "lamrg", "url": "/docs/linux/man/3-lamrg/", "title": "lamrg(3)", "description": "lamrg – lamrg: permutation to merge 2 sorted lists"}
+{"id": 383752, "section": "3", "name": "lamswlq", "url": "/docs/linux/man/3-lamswlq/", "title": "lamswlq(3)", "description": "lamswlq – lamswlq: multiply by Q from laswlq"}
+{"id": 383753, "section": "3", "name": "lamtsqr", "url": "/docs/linux/man/3-lamtsqr/", "title": "lamtsqr(3)", "description": "lamtsqr – lamtsqr: multiply by Q from latsqr"}
+{"id": 383754, "section": "3", "name": "laneg", "url": "/docs/linux/man/3-laneg/", "title": "laneg(3)", "description": "laneg – laneg: Sturm count"}
+{"id": 383755, "section": "3", "name": "langb", "url": "/docs/linux/man/3-langb/", "title": "langb(3)", "description": "langb – langb: general matrix, banded"}
+{"id": 383756, "section": "3", "name": "lange", "url": "/docs/linux/man/3-lange/", "title": "lange(3)", "description": "lange – lange: general matrix"}
+{"id": 383757, "section": "3", "name": "langt", "url": "/docs/linux/man/3-langt/", "title": "langt(3)", "description": "langt – langt: general matrix, tridiagonal"}
+{"id": 383758, "section": "3", "name": "lanhb", "url": "/docs/linux/man/3-lanhb/", "title": "lanhb(3)", "description": "lanhb – lan{hb,sb}: Hermitian/symmetric matrix, banded"}
+{"id": 383759, "section": "3", "name": "lanhe", "url": "/docs/linux/man/3-lanhe/", "title": "lanhe(3)", "description": "lanhe – lan{he,sy}: Hermitian/symmetric matrix"}
+{"id": 383760, "section": "3", "name": "lanhf", "url": "/docs/linux/man/3-lanhf/", "title": "lanhf(3)", "description": "lanhf – lan{hf,sf}: Hermitian/symmetric matrix, RFP"}
+{"id": 383761, "section": "3", "name": "lanhp", "url": "/docs/linux/man/3-lanhp/", "title": "lanhp(3)", "description": "lanhp – lan{hp,sp}: Hermitian/symmetric matrix, packed"}
+{"id": 383762, "section": "3", "name": "lanhs", "url": "/docs/linux/man/3-lanhs/", "title": "lanhs(3)", "description": "lanhs – lanhs: Hessenberg"}
+{"id": 383763, "section": "3", "name": "lanht", "url": "/docs/linux/man/3-lanht/", "title": "lanht(3)", "description": "lanht – lan{ht,st}: Hermitian/symmetric matrix, tridiagonal"}
+{"id": 383764, "section": "3", "name": "lantb", "url": "/docs/linux/man/3-lantb/", "title": "lantb(3)", "description": "lantb – lantb: triangular matrix, banded"}
+{"id": 383765, "section": "3", "name": "lantp", "url": "/docs/linux/man/3-lantp/", "title": "lantp(3)", "description": "lantp – lantp: triangular matrix, packed"}
+{"id": 383766, "section": "3", "name": "lantr", "url": "/docs/linux/man/3-lantr/", "title": "lantr(3)", "description": "lantr – lantr: triangular matrix"}
+{"id": 383767, "section": "3", "name": "lanv2", "url": "/docs/linux/man/3-lanv2/", "title": "lanv2(3)", "description": "lanv2 – lanv2: 2x2 Schur factor"}
+{"id": 383768, "section": "3", "name": "lapack_top", "url": "/docs/linux/man/3-lapack_top/", "title": "lapack_top(3)", "description": "lapack_top – LAPACK"}
+{"id": 383769, "section": "3", "name": "lapll", "url": "/docs/linux/man/3-lapll/", "title": "lapll(3)", "description": "lapll – lapll: linear dependence of 2 vectors"}
+{"id": 383770, "section": "3", "name": "lapmr", "url": "/docs/linux/man/3-lapmr/", "title": "lapmr(3)", "description": "lapmr – lapmr: permute rows"}
+{"id": 383771, "section": "3", "name": "lapmt", "url": "/docs/linux/man/3-lapmt/", "title": "lapmt(3)", "description": "lapmt – lapmt: permute cols"}
+{"id": 383772, "section": "3", "name": "lapy2", "url": "/docs/linux/man/3-lapy2/", "title": "lapy2(3)", "description": "lapy2 – lapy2: robust sqrt( x^2 + y^2 )"}
+{"id": 383773, "section": "3", "name": "lapy3", "url": "/docs/linux/man/3-lapy3/", "title": "lapy3(3)", "description": "lapy3 – lapy3: robust sqrt( x^2 + y^2 + z^2 )"}
+{"id": 383774, "section": "3", "name": "laqgb", "url": "/docs/linux/man/3-laqgb/", "title": "laqgb(3)", "description": "laqgb – laqgb: row/col scale matrix"}
+{"id": 383775, "section": "3", "name": "laqge", "url": "/docs/linux/man/3-laqge/", "title": "laqge(3)", "description": "laqge – laqge: row/col scale matrix"}
+{"id": 383776, "section": "3", "name": "laqhb", "url": "/docs/linux/man/3-laqhb/", "title": "laqhb(3)", "description": "laqhb – laqhb: row/col scale matrix"}
+{"id": 383777, "section": "3", "name": "laqhe", "url": "/docs/linux/man/3-laqhe/", "title": "laqhe(3)", "description": "laqhe – laqhe: row/col scale matrix"}
+{"id": 383778, "section": "3", "name": "laqhp", "url": "/docs/linux/man/3-laqhp/", "title": "laqhp(3)", "description": "laqhp – laqhp: row/col scale matrix"}
+{"id": 383779, "section": "3", "name": "laqp2", "url": "/docs/linux/man/3-laqp2/", "title": "laqp2(3)", "description": "laqp2 – laqp2: step of geqp3"}
+{"id": 383780, "section": "3", "name": "laqps", "url": "/docs/linux/man/3-laqps/", "title": "laqps(3)", "description": "laqps – laqps: step of geqp3"}
+{"id": 383781, "section": "3", "name": "laqr0", "url": "/docs/linux/man/3-laqr0/", "title": "laqr0(3)", "description": "laqr0 – laqr0: eig of Hessenberg, step in hseqr"}
+{"id": 383782, "section": "3", "name": "laqr1", "url": "/docs/linux/man/3-laqr1/", "title": "laqr1(3)", "description": "laqr1 – laqr1: step in hseqr"}
+{"id": 383783, "section": "3", "name": "laqr2", "url": "/docs/linux/man/3-laqr2/", "title": "laqr2(3)", "description": "laqr2 – laqr2: step in hseqr"}
+{"id": 383784, "section": "3", "name": "laqr3", "url": "/docs/linux/man/3-laqr3/", "title": "laqr3(3)", "description": "laqr3 – laqr3: step in hseqr"}
+{"id": 383785, "section": "3", "name": "laqr4", "url": "/docs/linux/man/3-laqr4/", "title": "laqr4(3)", "description": "laqr4 – laqr4: eig of Hessenberg, step in hseqr"}
+{"id": 383786, "section": "3", "name": "laqr5", "url": "/docs/linux/man/3-laqr5/", "title": "laqr5(3)", "description": "laqr5 – laqr5: step in hseqr"}
+{"id": 383787, "section": "3", "name": "laqr_group", "url": "/docs/linux/man/3-laqr_group/", "title": "laqr_group(3)", "description": "laqr_group – --- hseqr auxiliary ---"}
+{"id": 383788, "section": "3", "name": "laqtr", "url": "/docs/linux/man/3-laqtr/", "title": "laqtr(3)", "description": "laqtr – laqtr: quasi-triangular solve"}
+{"id": 383789, "section": "3", "name": "laqz0", "url": "/docs/linux/man/3-laqz0/", "title": "laqz0(3)", "description": "laqz0 – laqz0: step in ggev3, gges3"}
+{"id": 383790, "section": "3", "name": "laqz1", "url": "/docs/linux/man/3-laqz1/", "title": "laqz1(3)", "description": "laqz1 – laqz1: step in ggev3, gges3"}
+{"id": 383791, "section": "3", "name": "laqz2", "url": "/docs/linux/man/3-laqz2/", "title": "laqz2(3)", "description": "laqz2 – laqz2: step in ggev3, gges3"}
+{"id": 383792, "section": "3", "name": "laqz3", "url": "/docs/linux/man/3-laqz3/", "title": "laqz3(3)", "description": "laqz3 – laqz3: step in ggev3, gges3"}
+{"id": 383793, "section": "3", "name": "laqz4", "url": "/docs/linux/man/3-laqz4/", "title": "laqz4(3)", "description": "laqz4 – laqz4: step in ggev3, gges3"}
+{"id": 383794, "section": "3", "name": "laqz_group", "url": "/docs/linux/man/3-laqz_group/", "title": "laqz_group(3)", "description": "laqz_group – --- ggev3, gges3 auxiliary ---"}
+{"id": 383795, "section": "3", "name": "lar1v", "url": "/docs/linux/man/3-lar1v/", "title": "lar1v(3)", "description": "lar1v – lar1v: step in larrv, hence stemr & stegr"}
+{"id": 383796, "section": "3", "name": "lar2v", "url": "/docs/linux/man/3-lar2v/", "title": "lar2v(3)", "description": "lar2v – lar2v: apply vector of plane rotations to 2x2 matrices"}
+{"id": 383797, "section": "3", "name": "larcm", "url": "/docs/linux/man/3-larcm/", "title": "larcm(3)", "description": "larcm – larcm: real * complex matrix-matrix multiply"}
+{"id": 383798, "section": "3", "name": "larf", "url": "/docs/linux/man/3-larf/", "title": "larf(3)", "description": "larf – larf: apply Householder reflector"}
+{"id": 383799, "section": "3", "name": "larfb", "url": "/docs/linux/man/3-larfb/", "title": "larfb(3)", "description": "larfb – larfb: apply block Householder reflector"}
+{"id": 383800, "section": "3", "name": "larfb_gett", "url": "/docs/linux/man/3-larfb_gett/", "title": "larfb_gett(3)", "description": "larfb_gett – larfb_gett: step in ungtsqr_row"}
+{"id": 383801, "section": "3", "name": "larfg", "url": "/docs/linux/man/3-larfg/", "title": "larfg(3)", "description": "larfg – larfg: generate Householder reflector"}
+{"id": 383802, "section": "3", "name": "larfgp", "url": "/docs/linux/man/3-larfgp/", "title": "larfgp(3)", "description": "larfgp – larfgp: generate Householder reflector, beta ≥ 0"}
+{"id": 383803, "section": "3", "name": "larft", "url": "/docs/linux/man/3-larft/", "title": "larft(3)", "description": "larft – larft: generate T matrix"}
+{"id": 383804, "section": "3", "name": "larfx", "url": "/docs/linux/man/3-larfx/", "title": "larfx(3)", "description": "larfx – larfx: apply Householder reflector, unrolled"}
+{"id": 383805, "section": "3", "name": "larfy", "url": "/docs/linux/man/3-larfy/", "title": "larfy(3)", "description": "larfy – larfy: apply Householder reflector symmetrically (2-sided)"}
+{"id": 383806, "section": "3", "name": "largv", "url": "/docs/linux/man/3-largv/", "title": "largv(3)", "description": "largv – largv: generate vector of plane rotations"}
+{"id": 383807, "section": "3", "name": "larmm", "url": "/docs/linux/man/3-larmm/", "title": "larmm(3)", "description": "larmm – larmm: scale factor to avoid overflow, step in latrs"}
+{"id": 383808, "section": "3", "name": "larnv", "url": "/docs/linux/man/3-larnv/", "title": "larnv(3)", "description": "larnv – larnv: random vector"}
+{"id": 383809, "section": "3", "name": "larr_comp_grp", "url": "/docs/linux/man/3-larr_comp_grp/", "title": "larr_comp_grp(3)", "description": "larr_comp_grp – tridiag RRR routines"}
+{"id": 383810, "section": "3", "name": "larra", "url": "/docs/linux/man/3-larra/", "title": "larra(3)", "description": "larra – larra: step in stemr"}
+{"id": 383811, "section": "3", "name": "larrb", "url": "/docs/linux/man/3-larrb/", "title": "larrb(3)", "description": "larrb – larrb: step in stemr"}
+{"id": 383812, "section": "3", "name": "larrc", "url": "/docs/linux/man/3-larrc/", "title": "larrc(3)", "description": "larrc – larrc: step in stemr"}
+{"id": 383813, "section": "3", "name": "larrd", "url": "/docs/linux/man/3-larrd/", "title": "larrd(3)", "description": "larrd – larrd: step in stemr, tridiag eig"}
+{"id": 383814, "section": "3", "name": "larre", "url": "/docs/linux/man/3-larre/", "title": "larre(3)", "description": "larre – larre: step in stemr"}
+{"id": 383815, "section": "3", "name": "larrf", "url": "/docs/linux/man/3-larrf/", "title": "larrf(3)", "description": "larrf – larrf: step in stemr, find relative robust representation (RRR)"}
+{"id": 383816, "section": "3", "name": "larrj", "url": "/docs/linux/man/3-larrj/", "title": "larrj(3)", "description": "larrj – larrj: step in stemr, refine eigval estimates"}
+{"id": 383817, "section": "3", "name": "larrk", "url": "/docs/linux/man/3-larrk/", "title": "larrk(3)", "description": "larrk – larrk: step in stemr, compute one eigval"}
+{"id": 383818, "section": "3", "name": "larrr", "url": "/docs/linux/man/3-larrr/", "title": "larrr(3)", "description": "larrr – larrr: step in stemr, test to do expensive tridiag eig algorithm"}
+{"id": 383819, "section": "3", "name": "larrv", "url": "/docs/linux/man/3-larrv/", "title": "larrv(3)", "description": "larrv – larrv: eig tridiagonal, step in stemr & stegr"}
+{"id": 383820, "section": "3", "name": "larscl2", "url": "/docs/linux/man/3-larscl2/", "title": "larscl2(3)", "description": "larscl2 – larscl2: reciprocal diagonal scale matrix, A = D^{-1} A"}
+{"id": 383821, "section": "3", "name": "lartg", "url": "/docs/linux/man/3-lartg/", "title": "lartg(3)", "description": "lartg – lartg: generate plane rotation, more accurate than BLAS rot"}
+{"id": 383822, "section": "3", "name": "lartgp", "url": "/docs/linux/man/3-lartgp/", "title": "lartgp(3)", "description": "lartgp – lartgp: generate plane rotation, more accurate than BLAS rot"}
+{"id": 383823, "section": "3", "name": "lartgs", "url": "/docs/linux/man/3-lartgs/", "title": "lartgs(3)", "description": "lartgs – lartgs: generate plane rotation for bidiag SVD"}
+{"id": 383824, "section": "3", "name": "lartv", "url": "/docs/linux/man/3-lartv/", "title": "lartv(3)", "description": "lartv – lartv: apply vector of plane rotations to vectors"}
+{"id": 383825, "section": "3", "name": "laruv", "url": "/docs/linux/man/3-laruv/", "title": "laruv(3)", "description": "laruv – laruv: random uniform vector"}
+{"id": 383826, "section": "3", "name": "larz", "url": "/docs/linux/man/3-larz/", "title": "larz(3)", "description": "larz – larz: apply reflector"}
+{"id": 383827, "section": "3", "name": "larzb", "url": "/docs/linux/man/3-larzb/", "title": "larzb(3)", "description": "larzb – larzb: apply block reflector"}
+{"id": 383828, "section": "3", "name": "larzt", "url": "/docs/linux/man/3-larzt/", "title": "larzt(3)", "description": "larzt – larzt: generate T matrix"}
+{"id": 383829, "section": "3", "name": "las2", "url": "/docs/linux/man/3-las2/", "title": "las2(3)", "description": "las2 – las2: 2x2 triangular SVD"}
+{"id": 383830, "section": "3", "name": "lascl", "url": "/docs/linux/man/3-lascl/", "title": "lascl(3)", "description": "lascl – lascl: scale matrix"}
+{"id": 383831, "section": "3", "name": "lascl2", "url": "/docs/linux/man/3-lascl2/", "title": "lascl2(3)", "description": "lascl2 – lascl2: diagonal scale matrix, A = D A"}
+{"id": 383832, "section": "3", "name": "lasd0", "url": "/docs/linux/man/3-lasd0/", "title": "lasd0(3)", "description": "lasd0 – lasd0: D&C step: top level solver"}
+{"id": 383833, "section": "3", "name": "lasd1", "url": "/docs/linux/man/3-lasd1/", "title": "lasd1(3)", "description": "lasd1 – lasd1: D&C step: merge subproblems"}
+{"id": 383834, "section": "3", "name": "lasd2", "url": "/docs/linux/man/3-lasd2/", "title": "lasd2(3)", "description": "lasd2 – lasd2: D&C step: deflation"}
