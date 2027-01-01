@@ -1,0 +1,72 @@
+---
+title: "clCreateFromDX9MediaSurfaceKHR(3)"
+name: "clcreatefromdx9mediasurfacekhr"
+section: "3"
+letter: "c"
+url: "/docs/linux/man/3-clcreatefromdx9mediasurfacekhr/"
+description: "clCreateFromDX9MediaSurfaceKHR – Creates an OpenCL image object from a media surface."
+---
+
+<p>clCreateFromDX9MediaSurfaceKHR – Creates an OpenCL image object from a media surface.</p> <h2></h2>
+<p><b>cl_mem clCreateFromDX9MediaSurfaceKHR(cl_context </b><i>context</i><b>, cl_mem_flags </b><i>flags</i><b>, cl_dx9_media_adapter_type_khr </b><i>adapter_type</i><b>, void *</b><i>surface_info</i><b>, cl_uint </b><i>plane</i><b>, cl_int *</b><i>errcode_ret</i><b>);</b></p> <h2>PARAMETERS</h2>
+<p><i>context</i></p>
+<p>A valid OpenCL context created from a media adapter.</p>
+<p><i>flags</i></p>
+<p>A bit-field that is used to specify usage information. Refer to the table of allowed values for <i>flags</i> for <b>clCreateBuffer</b>(3clc). Only <b>CL_MEM_READ_ONLY</b>, <b>CL_MEM_WRITE_ONLY</b>, and <b>CL_MEM_READ_WRITE</b> values specified in the table of allowed values for <i>flags</i> for <b>clCreateBuffer</b>(3clc) can be used.</p>
+<p><i>adapter_type</i></p>
+<p>A value from enumeration of supported adapters described in the table of <i>cl_dx9_media_adapter_type_khr</i> values for <b>clGetDeviceIDsFromDX9MediaAdapterKHR</b>(3clc). The type of <i>surface_info</i> is determined by the adapter type. The implementation does not need to support all adapter types. This approach provides flexibility to support additional adapter types in the future. Supported adapter types are <b>CL_ADAPTER_D3D9_KHR</b>, <b>CL_ADAPTER_D3D9EX_KHR</b>, and <b>CL_ADAPTER_DXVA_KHR</b>.</p><p>If <i>adapter_type</i> is <b>CL_ADAPTER_D3D9_KHR</b>, <b>CL_ADAPTER_D3D9EX_KHR</b>, or <b>CL_ADAPTER_DXVA_KHR</b>, the <i>surface_info</i> points to the following structure:</p>
+
+<p>For D3D9 surfaces, we need both the handle to the resource and the resource itself to have a sufficient amount of information to eliminate a copy of the surface for sharing in cases where this is possible. Elimination of the copy is driver dependent. <i>shared_handle</i> may be NULL and this may result in sub-optimal performance.</p> <p><i>surface_info</i></p>
+<p>A pointer to one of the structures defined in the <i>adapter_type</i> description above passed in as a <b>void</b> *.</p>
+<p><i>plane</i></p>
+<p>The plane of resource to share for planar surface formats. For planar formats, we use the plane parameter to obtain a handle to thie specific plane (Y, U or V for example). For nonplanar formats used by media, <i>plane</i> must be 0.</p>
+<p><i>errcode_ret</i></p>
+<p>An appropriate error code. If <i>errcode_ret</i> is NULL, no error code is returned.</p> <h2>NOTES</h2>
+<p>The width and height of the returned OpenCL 2D image object are determined by the width and height of the plane of resource. The channel type and order of the returned image object is determined by the format and plane of resource and are described in tables 9.10.3 and 9.10.4.</p>
+<p>This call will increment the internal media surface count on <i>resource</i>. The internal media surface reference count on <i>resource</i> will be decremented when the OpenCL reference count on the returned OpenCL memory object drops to zero. DX9 Media Surface Sharing. The goal of this extension is to allow applications to use media surfaces as OpenCL memory objects. This allows efficient sharing of data between OpenCL and selected adapter APIs (only DX9 for now). If this extension is supported, an OpenCL image object can be created from a media surface and the OpenCL API can be used to execute kernels that read and/or write memory objects that are media surfaces. Note that OpenCL memory objects may be created from the adapter media surface if and only if the OpenCL context has been created from that adapter.</p>
+<p>If this extension is supported by an implementation, the string &quot;cl_khr_media_sharing&quot; will be present in the <b>CL_PLATFORM_EXTENSIONS</b> or <b>CL_DEVICE_EXTENSIONS</b> string described in the table of allowed values for <i>param_name</i> for <b>clGetDeviceInfo</b>(3clc).</p>
+<p>As currently proposed the interfaces for this extension would be provided in cl_dx9_media_sharing.h.</p>
+<p>This section includes the D3D surface formats that are supported when the adapter type is one of the Direct 3D lineage . Using a D3D surface format not listed here is an error. To extend the use of this extension to support media adapters beyond DirectX9 tables similar to the ones in this section will need to be defined for the surface formats supported by the new media adapter. All implementations that support this extension are required to support the NV12 surface format, the other surface formats supported are the same surface formats that the adapter you are sharing with supports as long as they are listed in the two tables below.</p>
+<table border="1" style="border-style: solid;"> <tr> <td style="text-align: center;"><b>FOUR CC code</b></td> <td style="text-align: center;"><b>CL image format (channel order, channel data type)</b></td> </tr> <tr> <td style="text-align: center;">FOURCC('N', 'V', '1', '2'), Plane 0</td> <td style="text-align: center;"><b>CL_R, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">FOURCC('N', 'V', '1', '2'), Plane 1</td> <td style="text-align: center;"><b>CL_RG, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">FOURCC('Y', 'V', '1', '2'), Plane 0</td> <td style="text-align: center;"><b>CL_R, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">FOURCC('Y', 'V', '1', '2'), Plane 1</td> <td style="text-align: center;"><b>CL_R, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">FOURCC('Y', 'V', '1', '2'), Plane 2</td> <td style="text-align: center;"><b>CL_R, CL_UNORM_INT8</b></td> </tr>
+</table>
+
+<p>In the table above, NV12 Plane 0 corresponds to the luminance (Y) channel and Plane 1 corresponds to the UV channels. The YV12 Plane 0 corresponds to the Y channel, Plane 1 to the U channel and Plane 2 to the V channel. Note that the YUV formats map to <b>CL_R</b> and <b>CL_RG</b> but do not perform any YUV to RGB conversion and vice-versa.</p>
+<table border="1" style="border-style: solid;"> <tr> <td style="text-align: center;"><b>D3D format</b></td> <td style="text-align: center;"><b>CL image format (channel order, channel data type)</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_R32F</td> <td style="text-align: center;"><b>CL_R, CL_FLOAT</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_R16F</td> <td style="text-align: center;"><b>CL_R, CL_HALF_FLOAT</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_L16</td> <td style="text-align: center;"><b>CL_R, CL_UNORM_INT16</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A8</td> <td style="text-align: center;"><b>CL_A, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_L8</td> <td style="text-align: center;"><b>CL_R, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_G32R32F</td> <td style="text-align: center;"><b>CL_RG, CL_FLOAT</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_G16R16F</td> <td style="text-align: center;"><b>CL_RG, CL_HALF_FLOAT</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_G16R16</td> <td style="text-align: center;"><b>CL_RG, CL_UNORM_INT16</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A8L8</td> <td style="text-align: center;"><b>CL_RG, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A32B32G32R32F</td> <td style="text-align: center;"><b>CL_RGBA, CL_FLOAT</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A16B16G16R16F</td> <td style="text-align: center;"><b>CL_RGBA, CL_HALF_FLOAT</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A16B16G16R16</td> <td style="text-align: center;"><b>CL_RGBA, CL_UNORM_INT16</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A8B8G8R8</td> <td style="text-align: center;"><b>CL_RGBA, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_X8B8G8R8</td> <td style="text-align: center;"><b>CL_RGBA, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_A8R8G8B8</td> <td style="text-align: center;"><b>CL_BGRA, CL_UNORM_INT8</b></td> </tr> <tr> <td style="text-align: center;">D3DFMT_X8R8G8B8</td> <td style="text-align: center;"><b>CL_BGRA, CL_UNORM_INT8</b></td> </tr>
+</table>
+
+<p>Note that D3D9 format names seem to imply that the order of the color channels are switched relative to OpenCL but this is not the case. For example, layout of channels for each pixel for D3DFMT_A32FB32FG32FR32F is the same as <b>CL_RGBA</b>, <b>CL_FLOAT</b>.</p>
+<p>Properties of media surface objects may be queried using <b>clGetMemObjectInfo</b>(3clc) and <b>clGetImageInfo</b>(3clc) with <i>param_name</i> <b>CL_MEM_MEDIA_ADAPTER_TYPE_KHR</b>, <b>CL_MEM_MEDIA_SURFACE_INFO_KHR</b> and <b>CL_IMAGE_MEDIA_SURFACE_PLANE_KHR</b> as described for <b>clGetImageInfo</b>(3clc) and in the information below about accessing mapped regions of a memory object. Accessing mapped regions of a memory object. This section describes the behavior of OpenCL commands that access mapped regions of a memory object.</p>
+<p>The contents of the region of a memory object and associated memory objects (sub-buffer objects or 1D image buffer objects that overlap this region) mapped for writing (i.e. <b>CL_MAP_WRITE</b> or <b>CL_MAP_WRITE_INVALIDATE_REGION</b> is set in <i>map_flags</i> argument to <b>clEnqueueMapBuffer</b>(3clc) or <b>clEnqueueMapImage</b>(3clc)) are considered to be undefined until this region is unmapped.</p>
+<p>Multiple commands in command-queues can map a region or overlapping regions of a memory object and associated memory objects (sub-buffer objects or 1D image buffer objects that overlap this region) for reading (i.e. <i>map_flags</i> = <b>CL_MAP_READ</b>). The contents of the regions of a memory object mapped for reading can also be read by kernels and other OpenCL commands (such as <b>clEnqueueCopyBuffer</b>(3clc)) executing on a device(s).</p>
+<p>Mapping (and unmapping) overlapped regions in a memory object and/or associated memory objects (sub-buffer objects or 1D image buffer objects that overlap this region) for writing is an error and will result in <b>CL_INVALID_OPERATION</b> error returned by <b>clEnqueueMapBuffer</b>(3clc) or <b>clEnqueueMapImage</b>(3clc).</p>
+<p>If a memory object is currently mapped for writing, the application must ensure that the memory object is unmapped before any enqueued kernels or commands that read from or write to this memory object or any of its associated memory objects (sub-buffer or 1D image buffer objects) or its parent object (if the memory object is a sub-buffer or 1D image buffer object) begin execution; otherwise the behavior is undefined.</p>
+<p>If a memory object is currently mapped for reading, the application must ensure that the memory object is unmapped before any enqueued kernels or commands that write to this memory object or any of its associated memory objects (sub-buffer or 1D image buffer objects) or its parent object (if the memory object is a sub-buffer or 1D image buffer object) begin execution; otherwise the behavior is undefined.</p>
+<p>Accessing the contents of the memory region referred to by the mapped pointer that has been unmapped is undefined.</p>
+<p>The mapped pointer returned by <b>clEnqueueMapBuffer</b>(3clc) or <b>clEnqueueMapImage</b>(3clc) can be used as <i>ptr</i> argument value to <b>clEnqueueReadBuffer</b>(3clc), <b>clEnqueueWriteBuffer</b>(3clc), <b>clEnqueueReadBufferRect</b>(3clc), <b>clEnqueueWriteBufferRect</b>(3clc), <b>clEnqueueReadImage</b>(3clc), and <b>clEnqueueWriteImage</b>(3clc), provided the rules described above are adhered to.</p> <h2>ERRORS</h2>
+<p>Returns CL_SUCCESS returns a valid non-zero 2D image object and <i>errcode_ret</i> is set to CL_SUCCESS if the 2D image object is created successfully. Otherwise, it returns a NULL value with one of the following error values returned in <i>errcode_ret</i>:</p>
+
+<p>•CL_INVALID_CONTEXT if <i>context</i> is not a valid context.</p>
+
+<p>•CL_INVALID_VALUE if values specified in <i>flags</i> are not valid or if plane is not a valid plane of <i>resource</i> specified in <i>surface_info</i>..</p>
+
+<p>•CL_INVALID_DX9_MEDIA_SURFACE_KHR if <i>resource</i> specified in <i>surface_info</i> is not a valid resource or is not associated with <i>adapter_type</i> (e.g., <i>adapter_type</i> is set to <b>CL_ADAPTER_D3D9_KHR</b> and <i>resource</i> is not a Direct3D 9 surface created in <b>D3DPOOL_DEFAULT</b>).</p>
+
+<p>•CL_INVALID_DX9_MEDIA_SURFACE_KHR if <i>shared_handle</i> specified in <i>surface_info</i> is not NULL or a valid handle value.</p>
+
+<p>•CL_INVALID_IMAGE_FORMAT_DESCRIPTOR if the texture format of <i>resource</i> is not listed in tables 9.10.3 and 9.10.4.</p>
+
+<p>•CL_INVALID_OPERATION if there are no devices in <i>context</i> that support <i>adapter_type</i>.</p>
+
+<p>•CL_OUT_OF_RESOURCES if there is a failure to allocate resources required by the OpenCL implementation on the device.</p>
+
+<p>•CL_OUT_OF_HOST_MEMORY if there is a failure to allocate resources required by the OpenCL implementation on the host.</p> <h2>SPECIFICATION</h2>
+<p><b>OpenCL Specification</b>[1]</p> <h2>SEE ALSO</h2>
+<p><b>cl_khr_dx9_media_sharing</b>(3clc), <b>clGetDeviceIDsFromDX9MediaAdapterKHR</b>(3clc), <b>clEnqueueAcquireDX9MediaSurfacesKHR</b>(3clc), <b>clEnqueueReleaseDX9MediaSurfacesKHR</b>(3clc)</p> <h2>AUTHORS</h2>
+<p><b>The Khronos Group</b></p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2007-2011 The Khronos Group Inc. <br/> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and/or associated documentation files (the &quot;Materials&quot;), to deal in the Materials without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Materials, and to permit persons to whom the Materials are furnished to do so, subject to the condition that this copyright notice and permission notice shall be included in all copies or substantial portions of the Materials.</p>
+ <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>OpenCL Specification</dd>
+</dl>
+<p>page 89, section 9.10.7.2 Creating Media Resources as OpenCL Image Objects</p>
