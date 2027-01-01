@@ -1,0 +1,416 @@
+---
+title: "trmv(3)"
+name: "trmv"
+section: "3"
+letter: "t"
+url: "/docs/linux/man/3-trmv/"
+description: "trmv – trmv: triangular matrix-vector multiply"
+---
+
+<p>trmv – trmv: triangular matrix-vector multiply</p> <h2>SYNOPSIS</h2>
+<h3>Functions</h3><p>subroutine ctrmv (uplo, trans, diag, n, a, lda, x, incx) CTRMV subroutine dtrmv (uplo, trans, diag, n, a, lda, x, incx) DTRMV subroutine strmv (uplo, trans, diag, n, a, lda, x, incx) STRMV subroutine ztrmv (uplo, trans, diag, n, a, lda, x, incx) ZTRMV</p> <h2>Function Documentation</h2> <h3>subroutine ctrmv (character uplo, character trans, character diag, integer n, complex, dimension(lda,*) a, integer lda, complex, dimension(*) x, integer incx)</h3>
+<p><b>CTRMV</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt; CTRMV  performs one of the matrix-vector operations
+!&gt;
+!&gt;    x := A*x,   or   x := A**T*x,   or   x := A**H*x,
+!&gt;
+!&gt; where x is an n element vector and  A is an n by n unit, or non-unit,
+!&gt; upper or lower triangular matrix.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>UPLO</i></p>
+<pre>!&gt;          UPLO is CHARACTER*1
+!&gt;           On entry, UPLO specifies whether the matrix is an upper or
+!&gt;           lower triangular matrix as follows:
+!&gt;
+!&gt;              UPLO = 'U' or 'u'   A is an upper triangular matrix.
+!&gt;
+!&gt;              UPLO = 'L' or 'l'   A is a lower triangular matrix.
+!&gt; </pre>
+<p><i>TRANS</i></p>
+
+<pre>!&gt;          TRANS is CHARACTER*1
+!&gt;           On entry, TRANS specifies the operation to be performed as
+!&gt;           follows:
+!&gt;
+!&gt;              TRANS = 'N' or 'n'   x := A*x.
+!&gt;
+!&gt;              TRANS = 'T' or 't'   x := A**T*x.
+!&gt;
+!&gt;              TRANS = 'C' or 'c'   x := A**H*x.
+!&gt; </pre>
+<p><i>DIAG</i></p>
+
+<pre>!&gt;          DIAG is CHARACTER*1
+!&gt;           On entry, DIAG specifies whether or not A is unit
+!&gt;           triangular as follows:
+!&gt;
+!&gt;              DIAG = 'U' or 'u'   A is assumed to be unit triangular.
+!&gt;
+!&gt;              DIAG = 'N' or 'n'   A is not assumed to be unit
+!&gt;                                  triangular.
+!&gt; </pre>
+<p><i>N</i></p>
+
+<pre>!&gt;          N is INTEGER
+!&gt;           On entry, N specifies the order of the matrix A.
+!&gt;           N must be at least zero.
+!&gt; </pre>
+<p><i>A</i></p>
+
+<pre>!&gt;          A is COMPLEX array, dimension ( LDA, N ).
+!&gt;           Before entry with  UPLO = 'U' or 'u', the leading n by n
+!&gt;           upper triangular part of the array A must contain the upper
+!&gt;           triangular matrix and the strictly lower triangular part of
+!&gt;           A is not referenced.
+!&gt;           Before entry with UPLO = 'L' or 'l', the leading n by n
+!&gt;           lower triangular part of the array A must contain the lower
+!&gt;           triangular matrix and the strictly upper triangular part of
+!&gt;           A is not referenced.
+!&gt;           Note that when  DIAG = 'U' or 'u', the diagonal elements of
+!&gt;           A are not referenced either, but are assumed to be unity.
+!&gt; </pre>
+<p><i>LDA</i></p>
+
+<pre>!&gt;          LDA is INTEGER
+!&gt;           On entry, LDA specifies the first dimension of A as declared
+!&gt;           in the calling (sub) program. LDA must be at least
+!&gt;           max( 1, n ).
+!&gt; </pre>
+<p><i>X</i></p>
+
+<pre>!&gt;          X is COMPLEX array, dimension at least
+!&gt;           ( 1 + ( n - 1 )*abs( INCX ) ).
+!&gt;           Before entry, the incremented array X must contain the n
+!&gt;           element vector x. On exit, X is overwritten with the
+!&gt;           transformed vector x.
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;           On entry, INCX specifies the increment for the elements of
+!&gt;           X. INCX must not be zero.
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;  Level 2 Blas routine.
+!&gt;  The vector and matrix arguments are not referenced when N = 0, or M = 0
+!&gt;
+!&gt;  -- Written on 22-October-1986.
+!&gt;     Jack Dongarra, Argonne National Lab.
+!&gt;     Jeremy Du Croz, Nag Central Office.
+!&gt;     Sven Hammarling, Nag Central Office.
+!&gt;     Richard Hanson, Sandia National Labs.
+!&gt; </pre> <h3>subroutine dtrmv (character uplo, character trans, character diag, integer n, double precision, dimension(lda,*) a, integer lda, double precision, dimension(*) x, integer incx)</h3>
+<p><b>DTRMV</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt; DTRMV  performs one of the matrix-vector operations
+!&gt;
+!&gt;    x := A*x,   or   x := A**T*x,
+!&gt;
+!&gt; where x is an n element vector and  A is an n by n unit, or non-unit,
+!&gt; upper or lower triangular matrix.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>UPLO</i></p>
+<pre>!&gt;          UPLO is CHARACTER*1
+!&gt;           On entry, UPLO specifies whether the matrix is an upper or
+!&gt;           lower triangular matrix as follows:
+!&gt;
+!&gt;              UPLO = 'U' or 'u'   A is an upper triangular matrix.
+!&gt;
+!&gt;              UPLO = 'L' or 'l'   A is a lower triangular matrix.
+!&gt; </pre>
+<p><i>TRANS</i></p>
+
+<pre>!&gt;          TRANS is CHARACTER*1
+!&gt;           On entry, TRANS specifies the operation to be performed as
+!&gt;           follows:
+!&gt;
+!&gt;              TRANS = 'N' or 'n'   x := A*x.
+!&gt;
+!&gt;              TRANS = 'T' or 't'   x := A**T*x.
+!&gt;
+!&gt;              TRANS = 'C' or 'c'   x := A**T*x.
+!&gt; </pre>
+<p><i>DIAG</i></p>
+
+<pre>!&gt;          DIAG is CHARACTER*1
+!&gt;           On entry, DIAG specifies whether or not A is unit
+!&gt;           triangular as follows:
+!&gt;
+!&gt;              DIAG = 'U' or 'u'   A is assumed to be unit triangular.
+!&gt;
+!&gt;              DIAG = 'N' or 'n'   A is not assumed to be unit
+!&gt;                                  triangular.
+!&gt; </pre>
+<p><i>N</i></p>
+
+<pre>!&gt;          N is INTEGER
+!&gt;           On entry, N specifies the order of the matrix A.
+!&gt;           N must be at least zero.
+!&gt; </pre>
+<p><i>A</i></p>
+
+<pre>!&gt;          A is DOUBLE PRECISION array, dimension ( LDA, N )
+!&gt;           Before entry with  UPLO = 'U' or 'u', the leading n by n
+!&gt;           upper triangular part of the array A must contain the upper
+!&gt;           triangular matrix and the strictly lower triangular part of
+!&gt;           A is not referenced.
+!&gt;           Before entry with UPLO = 'L' or 'l', the leading n by n
+!&gt;           lower triangular part of the array A must contain the lower
+!&gt;           triangular matrix and the strictly upper triangular part of
+!&gt;           A is not referenced.
+!&gt;           Note that when  DIAG = 'U' or 'u', the diagonal elements of
+!&gt;           A are not referenced either, but are assumed to be unity.
+!&gt; </pre>
+<p><i>LDA</i></p>
+
+<pre>!&gt;          LDA is INTEGER
+!&gt;           On entry, LDA specifies the first dimension of A as declared
+!&gt;           in the calling (sub) program. LDA must be at least
+!&gt;           max( 1, n ).
+!&gt; </pre>
+<p><i>X</i></p>
+
+<pre>!&gt;          X is DOUBLE PRECISION array, dimension at least
+!&gt;           ( 1 + ( n - 1 )*abs( INCX ) ).
+!&gt;           Before entry, the incremented array X must contain the n
+!&gt;           element vector x. On exit, X is overwritten with the
+!&gt;           transformed vector x.
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;           On entry, INCX specifies the increment for the elements of
+!&gt;           X. INCX must not be zero.
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;  Level 2 Blas routine.
+!&gt;  The vector and matrix arguments are not referenced when N = 0, or M = 0
+!&gt;
+!&gt;  -- Written on 22-October-1986.
+!&gt;     Jack Dongarra, Argonne National Lab.
+!&gt;     Jeremy Du Croz, Nag Central Office.
+!&gt;     Sven Hammarling, Nag Central Office.
+!&gt;     Richard Hanson, Sandia National Labs.
+!&gt; </pre> <h3>subroutine strmv (character uplo, character trans, character diag, integer n, real, dimension(lda,*) a, integer lda, real, dimension(*) x, integer incx)</h3>
+<p><b>STRMV</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt; STRMV  performs one of the matrix-vector operations
+!&gt;
+!&gt;    x := A*x,   or   x := A**T*x,
+!&gt;
+!&gt; where x is an n element vector and  A is an n by n unit, or non-unit,
+!&gt; upper or lower triangular matrix.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>UPLO</i></p>
+<pre>!&gt;          UPLO is CHARACTER*1
+!&gt;           On entry, UPLO specifies whether the matrix is an upper or
+!&gt;           lower triangular matrix as follows:
+!&gt;
+!&gt;              UPLO = 'U' or 'u'   A is an upper triangular matrix.
+!&gt;
+!&gt;              UPLO = 'L' or 'l'   A is a lower triangular matrix.
+!&gt; </pre>
+<p><i>TRANS</i></p>
+
+<pre>!&gt;          TRANS is CHARACTER*1
+!&gt;           On entry, TRANS specifies the operation to be performed as
+!&gt;           follows:
+!&gt;
+!&gt;              TRANS = 'N' or 'n'   x := A*x.
+!&gt;
+!&gt;              TRANS = 'T' or 't'   x := A**T*x.
+!&gt;
+!&gt;              TRANS = 'C' or 'c'   x := A**T*x.
+!&gt; </pre>
+<p><i>DIAG</i></p>
+
+<pre>!&gt;          DIAG is CHARACTER*1
+!&gt;           On entry, DIAG specifies whether or not A is unit
+!&gt;           triangular as follows:
+!&gt;
+!&gt;              DIAG = 'U' or 'u'   A is assumed to be unit triangular.
+!&gt;
+!&gt;              DIAG = 'N' or 'n'   A is not assumed to be unit
+!&gt;                                  triangular.
+!&gt; </pre>
+<p><i>N</i></p>
+
+<pre>!&gt;          N is INTEGER
+!&gt;           On entry, N specifies the order of the matrix A.
+!&gt;           N must be at least zero.
+!&gt; </pre>
+<p><i>A</i></p>
+
+<pre>!&gt;          A is REAL array, dimension ( LDA, N )
+!&gt;           Before entry with  UPLO = 'U' or 'u', the leading n by n
+!&gt;           upper triangular part of the array A must contain the upper
+!&gt;           triangular matrix and the strictly lower triangular part of
+!&gt;           A is not referenced.
+!&gt;           Before entry with UPLO = 'L' or 'l', the leading n by n
+!&gt;           lower triangular part of the array A must contain the lower
+!&gt;           triangular matrix and the strictly upper triangular part of
+!&gt;           A is not referenced.
+!&gt;           Note that when  DIAG = 'U' or 'u', the diagonal elements of
+!&gt;           A are not referenced either, but are assumed to be unity.
+!&gt; </pre>
+<p><i>LDA</i></p>
+
+<pre>!&gt;          LDA is INTEGER
+!&gt;           On entry, LDA specifies the first dimension of A as declared
+!&gt;           in the calling (sub) program. LDA must be at least
+!&gt;           max( 1, n ).
+!&gt; </pre>
+<p><i>X</i></p>
+
+<pre>!&gt;          X is REAL array, dimension at least
+!&gt;           ( 1 + ( n - 1 )*abs( INCX ) ).
+!&gt;           Before entry, the incremented array X must contain the n
+!&gt;           element vector x. On exit, X is overwritten with the
+!&gt;           transformed vector x.
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;           On entry, INCX specifies the increment for the elements of
+!&gt;           X. INCX must not be zero.
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;  Level 2 Blas routine.
+!&gt;  The vector and matrix arguments are not referenced when N = 0, or M = 0
+!&gt;
+!&gt;  -- Written on 22-October-1986.
+!&gt;     Jack Dongarra, Argonne National Lab.
+!&gt;     Jeremy Du Croz, Nag Central Office.
+!&gt;     Sven Hammarling, Nag Central Office.
+!&gt;     Richard Hanson, Sandia National Labs.
+!&gt; </pre> <h3>subroutine ztrmv (character uplo, character trans, character diag, integer n, complex*16, dimension(lda,*) a, integer lda, complex*16, dimension(*) x, integer incx)</h3>
+<p><b>ZTRMV</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt; ZTRMV  performs one of the matrix-vector operations
+!&gt;
+!&gt;    x := A*x,   or   x := A**T*x,   or   x := A**H*x,
+!&gt;
+!&gt; where x is an n element vector and  A is an n by n unit, or non-unit,
+!&gt; upper or lower triangular matrix.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>UPLO</i></p>
+<pre>!&gt;          UPLO is CHARACTER*1
+!&gt;           On entry, UPLO specifies whether the matrix is an upper or
+!&gt;           lower triangular matrix as follows:
+!&gt;
+!&gt;              UPLO = 'U' or 'u'   A is an upper triangular matrix.
+!&gt;
+!&gt;              UPLO = 'L' or 'l'   A is a lower triangular matrix.
+!&gt; </pre>
+<p><i>TRANS</i></p>
+
+<pre>!&gt;          TRANS is CHARACTER*1
+!&gt;           On entry, TRANS specifies the operation to be performed as
+!&gt;           follows:
+!&gt;
+!&gt;              TRANS = 'N' or 'n'   x := A*x.
+!&gt;
+!&gt;              TRANS = 'T' or 't'   x := A**T*x.
+!&gt;
+!&gt;              TRANS = 'C' or 'c'   x := A**H*x.
+!&gt; </pre>
+<p><i>DIAG</i></p>
+
+<pre>!&gt;          DIAG is CHARACTER*1
+!&gt;           On entry, DIAG specifies whether or not A is unit
+!&gt;           triangular as follows:
+!&gt;
+!&gt;              DIAG = 'U' or 'u'   A is assumed to be unit triangular.
+!&gt;
+!&gt;              DIAG = 'N' or 'n'   A is not assumed to be unit
+!&gt;                                  triangular.
+!&gt; </pre>
+<p><i>N</i></p>
+
+<pre>!&gt;          N is INTEGER
+!&gt;           On entry, N specifies the order of the matrix A.
+!&gt;           N must be at least zero.
+!&gt; </pre>
+<p><i>A</i></p>
+
+<pre>!&gt;          A is COMPLEX*16 array, dimension ( LDA, N ).
+!&gt;           Before entry with  UPLO = 'U' or 'u', the leading n by n
+!&gt;           upper triangular part of the array A must contain the upper
+!&gt;           triangular matrix and the strictly lower triangular part of
+!&gt;           A is not referenced.
+!&gt;           Before entry with UPLO = 'L' or 'l', the leading n by n
+!&gt;           lower triangular part of the array A must contain the lower
+!&gt;           triangular matrix and the strictly upper triangular part of
+!&gt;           A is not referenced.
+!&gt;           Note that when  DIAG = 'U' or 'u', the diagonal elements of
+!&gt;           A are not referenced either, but are assumed to be unity.
+!&gt; </pre>
+<p><i>LDA</i></p>
+
+<pre>!&gt;          LDA is INTEGER
+!&gt;           On entry, LDA specifies the first dimension of A as declared
+!&gt;           in the calling (sub) program. LDA must be at least
+!&gt;           max( 1, n ).
+!&gt; </pre>
+<p><i>X</i></p>
+
+<pre>!&gt;          X is COMPLEX*16 array, dimension at least
+!&gt;           ( 1 + ( n - 1 )*abs( INCX ) ).
+!&gt;           Before entry, the incremented array X must contain the n
+!&gt;           element vector x. On exit, X is overwritten with the
+!&gt;           transformed vector x.
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;           On entry, INCX specifies the increment for the elements of
+!&gt;           X. INCX must not be zero.
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;  Level 2 Blas routine.
+!&gt;  The vector and matrix arguments are not referenced when N = 0, or M = 0
+!&gt;
+!&gt;  -- Written on 22-October-1986.
+!&gt;     Jack Dongarra, Argonne National Lab.
+!&gt;     Jeremy Du Croz, Nag Central Office.
+!&gt;     Sven Hammarling, Nag Central Office.
+!&gt;     Richard Hanson, Sandia National Labs.
+!&gt; </pre> <h2>Author</h2>
+<p>Generated automatically by Doxygen for LAPACK from the source code.</p>
