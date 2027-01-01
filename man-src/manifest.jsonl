@@ -49183,15 +49183,15 @@
 {"id": 344082, "section": "8", "name": "arptables-nft-restore", "url": "/docs/linux/man/8-arptables-nft-restore/", "title": "arptables-nft-restore(8)", "description": "arptables-restore – Restore ARP Tables (nft-based)"}
 {"id": 344083, "section": "8", "name": "arptables-nft-save", "url": "/docs/linux/man/8-arptables-nft-save/", "title": "arptables-nft-save(8)", "description": "arptables-save – dump arptables rules to stdout (nft-based)"}
 {"id": 344084, "section": "8", "name": "arptables-nft", "url": "/docs/linux/man/8-arptables-nft/", "title": "arptables-nft(8)", "description": "arptables – ARP table administration (nft-based)"}
-{"id": 344085, "section": "8", "name": "arptables-restore", "url": "/docs/linux/man/8-arptables-restore/", "title": "arptables-restore(8)", "description": "arptables-restore — Restore ARP Tables"}
-{"id": 344086, "section": "8", "name": "arptables-save", "url": "/docs/linux/man/8-arptables-save/", "title": "arptables-save(8)", "description": "arptables-save — dump arptables rules to stdout"}
+{"id": 344085, "section": "8", "name": "arptables-restore", "url": "/docs/linux/man/8-arptables-restore/", "title": "arptables-restore(8)", "description": "arptables-restore – Restore ARP Tables"}
+{"id": 344086, "section": "8", "name": "arptables-save", "url": "/docs/linux/man/8-arptables-save/", "title": "arptables-save(8)", "description": "arptables-save – dump arptables rules to stdout"}
 {"id": 344087, "section": "8", "name": "arptables", "url": "/docs/linux/man/8-arptables/", "title": "arptables(8)", "description": "arptables – ARP table administration"}
 {"id": 344088, "section": "8", "name": "arpwatch", "url": "/docs/linux/man/8-arpwatch/", "title": "arpwatch(8)", "description": "arpwatch – keep track of ethernet/ip address pairings"}
 {"id": 344089, "section": "8", "name": "arpwatch_selinux", "url": "/docs/linux/man/8-arpwatch_selinux/", "title": "arpwatch_selinux(8)", "description": "arpwatch_selinux – Security Enhanced Linux Policy for the arpwatch processes"}
 {"id": 344090, "section": "8", "name": "aspell-autobuildhash", "url": "/docs/linux/man/8-aspell-autobuildhash/", "title": "aspell-autobuildhash(8)", "description": "aspell-autobuildhash – Autobuilding aspell hash files for some dicts"}
 {"id": 344091, "section": "8", "name": "asterisk", "url": "/docs/linux/man/8-asterisk/", "title": "asterisk(8)", "description": "asterisk – All-purpose telephony server."}
 {"id": 344092, "section": "8", "name": "asterisk_selinux", "url": "/docs/linux/man/8-asterisk_selinux/", "title": "asterisk_selinux(8)", "description": "asterisk_selinux – Security Enhanced Linux Policy for the asterisk processes"}
-{"id": 344093, "section": "8", "name": "astgenkey", "url": "/docs/linux/man/8-astgenkey/", "title": "astgenkey(8)", "description": "astgenkey — generates keys for for Asterisk IAX2 RSA authentication"}
+{"id": 344093, "section": "8", "name": "astgenkey", "url": "/docs/linux/man/8-astgenkey/", "title": "astgenkey(8)", "description": "astgenkey – generates keys for for Asterisk IAX2 RSA authentication"}
 {"id": 344094, "section": "8", "name": "astraceroute", "url": "/docs/linux/man/8-astraceroute/", "title": "astraceroute(8)", "description": "astraceroute – autonomous system trace route utility"}
 {"id": 344095, "section": "8", "name": "atalkd", "url": "/docs/linux/man/8-atalkd/", "title": "atalkd(8)", "description": "atalkd – userland AppleTalk network manager daemon"}
 {"id": 344096, "section": "8", "name": "atd", "url": "/docs/linux/man/8-atd/", "title": "atd(8)", "description": "atd – run jobs queued for later execution"}
@@ -49235,7 +49235,7 @@
 {"id": 344134, "section": "8", "name": "automount", "url": "/docs/linux/man/8-automount/", "title": "automount(8)", "description": "automount – manage autofs mount points"}
 {"id": 344135, "section": "8", "name": "automount2amd", "url": "/docs/linux/man/8-automount2amd/", "title": "automount2amd(8)", "description": "automount2amd – converts old Sun automount maps to Amd maps"}
 {"id": 344136, "section": "8", "name": "automount_selinux", "url": "/docs/linux/man/8-automount_selinux/", "title": "automount_selinux(8)", "description": "automount_selinux – Security Enhanced Linux Policy for the automount processes"}
-{"id": 344137, "section": "8", "name": "autosupport", "url": "/docs/linux/man/8-autosupport/", "title": "autosupport(8)", "description": "autosupport — interactive script to provide Digium[tm]'s support with information"}
+{"id": 344137, "section": "8", "name": "autosupport", "url": "/docs/linux/man/8-autosupport/", "title": "autosupport(8)", "description": "autosupport – interactive script to provide Digium[tm]'s support with information"}
 {"id": 344138, "section": "8", "name": "autotrust", "url": "/docs/linux/man/8-autotrust/", "title": "autotrust(8)", "description": "autotrust – automated updates of DNSSEC trust anchors."}
 {"id": 344139, "section": "8", "name": "autrace", "url": "/docs/linux/man/8-autrace/", "title": "autrace(8)", "description": "autrace – a program similar to strace"}
 {"id": 344140, "section": "8", "name": "auvirt", "url": "/docs/linux/man/8-auvirt/", "title": "auvirt(8)", "description": "auvirt – a program that shows data related to virtual machines"}
@@ -49254,7 +49254,7 @@
 {"id": 344153, "section": "8", "name": "ax25ipd", "url": "/docs/linux/man/8-ax25ipd/", "title": "ax25ipd(8)", "description": "ax25ipd – AX.25 into IP Encapsulator"}
 {"id": 344154, "section": "8", "name": "ax25mond", "url": "/docs/linux/man/8-ax25mond/", "title": "ax25mond(8)", "description": "ax25mond – dump the AX.25 network traffic and and provide sockets where the received data will be retransmitted"}
 {"id": 344155, "section": "8", "name": "axctl", "url": "/docs/linux/man/8-axctl/", "title": "axctl(8)", "description": "axctl – Configure/Kill running AX.25 connections."}
-{"id": 344156, "section": "8", "name": "axfrdns", "url": "/docs/linux/man/8-axfrdns/", "title": "axfrdns(8)", "description": ""}
+{"id": 344156, "section": "8", "name": "axfrdns", "url": "/docs/linux/man/8-axfrdns/", "title": "axfrdns(8)", "description": "axfrdns – a DNS zone-transfer server."}
 {"id": 344157, "section": "8", "name": "axparms", "url": "/docs/linux/man/8-axparms/", "title": "axparms(8)", "description": "axparms – Configure AX.25 interfaces."}
 {"id": 344158, "section": "8", "name": "axspawn", "url": "/docs/linux/man/8-axspawn/", "title": "axspawn(8)", "description": "axspawn – Allow automatic login to a Linux system."}
 {"id": 344159, "section": "8", "name": "backup-manager-purge", "url": "/docs/linux/man/8-backup-manager-purge/", "title": "backup-manager-purge(8)", "description": "backup-manager-purge – backup-manager's wrapper for outdating files"}
@@ -49312,7 +49312,7 @@
 {"id": 344211, "section": "8", "name": "bestuferrups", "url": "/docs/linux/man/8-bestuferrups/", "title": "bestuferrups(8)", "description": "bestuferrups – Driver for Best Power Micro-Ferrups"}
 {"id": 344212, "section": "8", "name": "bestups", "url": "/docs/linux/man/8-bestups/", "title": "bestups(8)", "description": "bestups – Driver for Best Power / SOLA (Phoenixtec protocol) UPS equipment"}
 {"id": 344213, "section": "8", "name": "bextract", "url": "/docs/linux/man/8-bextract/", "title": "bextract(8)", "description": "bextract – Bacula's 'Extract from tape'"}
-{"id": 344214, "section": "8", "name": "bgpd", "url": "/docs/linux/man/8-bgpd/", "title": "bgpd(8)", "description": "bgpd – a BGPv4, BGPv4+, BGPv4- routing engine for use with Quagga routing software"}
+{"id": 344214, "section": "8", "name": "bgpd", "url": "/docs/linux/man/8-bgpd/", "title": "bgpd(8)", "description": "bgpd – Border Gateway Protocol (BGP) routing daemon"}
 {"id": 344215, "section": "8", "name": "bind_selinux", "url": "/docs/linux/man/8-bind_selinux/", "title": "bind_selinux(8)", "description": "named_selinux – Security Enhanced Linux Policy for the named processes"}
 {"id": 344216, "section": "8", "name": "bing", "url": "/docs/linux/man/8-bing/", "title": "bing(8)", "description": "bing – compute point to point throughput using two sizes of ICMP ECHO_REQUEST packets to pairs of remote hosts."}
 {"id": 344217, "section": "8", "name": "biosdecode", "url": "/docs/linux/man/8-biosdecode/", "title": "biosdecode(8)", "description": "biosdecode – BIOS information decoder"}
@@ -49561,8 +49561,8 @@
 {"id": 344460, "section": "8", "name": "cmsd", "url": "/docs/linux/man/8-cmsd/", "title": "cmsd(8)", "description": "cmsd – Cluster Management Services daemon"}
 {"id": 344461, "section": "8", "name": "cnfsheadconf", "url": "/docs/linux/man/8-cnfsheadconf/", "title": "cnfsheadconf(8)", "description": "cnfsheadconf – Read and write CNFS headers"}
 {"id": 344462, "section": "8", "name": "cnfsstat", "url": "/docs/linux/man/8-cnfsstat/", "title": "cnfsstat(8)", "description": "cnfsstat – Show usage of CNFS buffers"}
-{"id": 344463, "section": "8", "name": "cnid_dbd", "url": "/docs/linux/man/8-cnid_dbd/", "title": "cnid_dbd(8)", "description": "cnid_dbd – implement access to CNID databases through a dedicated daemon process"}
-{"id": 344464, "section": "8", "name": "cnid_metad", "url": "/docs/linux/man/8-cnid_metad/", "title": "cnid_metad(8)", "description": "cnid_metad – start cnid_dbd daemons on request"}
+{"id": 344463, "section": "8", "name": "cnid_dbd", "url": "/docs/linux/man/8-cnid_dbd/", "title": "cnid_dbd(8)", "description": "cnid_dbd – CNID database access daemon"}
+{"id": 344464, "section": "8", "name": "cnid_metad", "url": "/docs/linux/man/8-cnid_metad/", "title": "cnid_metad(8)", "description": "cnid_metad – daemon for starting cnid_dbd daemons on demand"}
 {"id": 344465, "section": "8", "name": "cns_ssi", "url": "/docs/linux/man/8-cns_ssi/", "title": "cns_ssi(8)", "description": "cns_ssi – administer a server side inventory"}
 {"id": 344466, "section": "8", "name": "cobblerd_selinux", "url": "/docs/linux/man/8-cobblerd_selinux/", "title": "cobblerd_selinux(8)", "description": "cobblerd_selinux – Security Enhanced Linux Policy for the cobblerd processes"}
 {"id": 344467, "section": "8", "name": "cockpit-ws", "url": "/docs/linux/man/8-cockpit-ws/", "title": "cockpit-ws(8)", "description": "cockpit-ws – Cockpit web service"}

@@ -7,219 +7,230 @@ url: "/docs/linux/man/8-conntrack/"
 description: "conntrack – command line interface for netfilter connection tracking"
 ---
 
-<p>conntrack &#8211; command line interface for netfilter connection tracking</p>
-<h2>Synopsis</h2>
-<p><code>conntrack -L [table] [options] [-z]</code><br/>
- <code>conntrack -G [table] parameters</code><br/>
- <code>conntrack -D [table] parameters</code><br/>
- <code>conntrack -I [table] parameters</code><br/>
- <code>conntrack -U [table] parameters</code><br/>
- <code>conntrack -E [table] [options]</code><br/>
- <code>conntrack -F [table]</code><br/>
- <code>conntrack -C [table]</code><br/>
- <code>conntrack -S </code></p>
-<h2>Description</h2>
-<p>The <code>conntrack</code> utilty provides a full featured userspace interface to the Netfilter connection tracking system that is intended to replace the old /proc/net/ip_conntrack interface. This tool can be used to search, list, inspect and maintain the connection tracking subsystem of the Linux kernel. Using <code>conntrack</code>, you can dump a list of all (or a filtered selection of) currently tracked connections, delete connections from the state table, and even add new ones. In addition, you can also monitor connection tracking events, e.g. show an event message (one line) per newly established connection. </p>
-<h2>Tables</h2>
+<p>conntrack – command line interface for netfilter connection tracking</p> <h2>SYNOPSIS</h2>
+<pre><code>conntrack -L [table] [options] [-z]
+conntrack -G [table] parameters
+conntrack -D [table] parameters
+conntrack -I [table] parameters
+conntrack -A [table] parameters
+conntrack -U [table] parameters
+conntrack -E [table] [options]
+conntrack -F [table]
+conntrack -C [table]
+conntrack -S
+conntrack -R file</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>conntrack</b> utility provides a full-featured userspace interface to the Netfilter connection tracking system that is intended to replace the old /proc/net/ip_conntrack interface. This tool can be used to search, list, inspect and maintain the connection tracking subsystem of the Linux kernel.</p>
+<p>Using <b>conntrack</b>, you can dump a list of all (or a filtered selection of) currently tracked connections, delete connections from the state table, and even add new ones.</p>
+<p>In addition, you can also monitor connection tracking events, e.g. show an event message (one line) per newly established connection.</p>
+ <h2>TABLES</h2>
 <p>The connection tracking subsystem maintains several internal tables:</p>
-<dl>
-<dt><code>conntrack</code>:</dt>
-<dd>This is the default table. It contains a list of all currently tracked connections through the system. If you don&#8217;t use connection tracking exemptions (NOTRACK iptables target), this means all connections that go through the system.</dd>
-<dt><code>expect</code>:</dt>
-<dd>This is the table of expectations. Connection tracking expectations are the mechanism used to &quot;expect&quot; <code>RELATED</code> connections to existing ones. Expectations are generally used by &quot;connection tracking helpers&quot; (sometimes called application level gateways [ALGs]) for more complex protocols such as FTP, SIP or H.323.</dd>
-<dt><code>dying</code>:</dt>
-<dd>This table shows the conntrack entries, that have expired and that have been destroyed by the connection tracking system itself, or via the <code>conntrack</code> utility.</dd>
-<dt><code>unconfirmed</code>:</dt>
-<dd>This table shows new entries, that are not yet inserted into the conntrack table. These entries are attached to packets that are traversing the stack, but did not reach the confirmation point at the postrouting hook. </dd>
-<p> The tables &quot;dying&quot; and &quot;unconfirmed&quot; are basically only useful for debugging purposes. Under normal operation, it is hard to see entries in any of them. There are corner cases, where it is valid to see entries in the unconfirmed table, eg. when packets that are enqueued via nfqueue, and the dying table, eg. when <code><a href="/docs/linux/man/8-conntrackd/">conntrackd</a>(8)</code> runs in event reliable mode. </p>
-</dl>
-<h2>Options</h2>
-<p>The options recognized by <code>conntrack</code> can be divided into several different groups.</p>
-<h3>Commands</h3>
+<dl> 
+<dt><b>conntrack</b>:</dt> 
+<dd>This is the default table. It contains a list of all currently tracked connections through the system. If you don't use connection tracking exemptions (NOTRACK iptables target), this means all connections that go through the system.</dd> 
+<dt><b>expect</b>:</dt> 
+<dd>This is the table of expectations. Connection tracking expectations are the mechanism used to &quot;expect&quot; <b>RELATED</b> connections to existing ones. Expectations are generally used by &quot;connection tracking helpers&quot; (sometimes called application level gateways [ALGs]) for more complex protocols such as FTP, SIP or H.323.</dd> 
+<dt><b>dying</b>:</dt> 
+<dd>This table shows the conntrack entries, that have expired and that have been destroyed by the connection tracking system itself, or via the <b>conntrack</b> utility.</dd> 
+<dt><b>unconfirmed</b>:</dt> 
+<dd>This table shows new entries, that are not yet inserted into the conntrack table. These entries are attached to packets that are traversing the stack, but did not reach the confirmation point at the postrouting hook. <p>The tables &quot;dying&quot; and &quot;unconfirmed&quot; are basically only useful for debugging purposes. Under normal operation, it is hard to see entries in any of them. There are corner cases, where it is valid to see entries in the unconfirmed table, eg. when packets that are enqueued via nfqueue, and the dying table, eg. when <b><a href="/docs/linux/man/8-conntrackd/">conntrackd</a>(8)</b> runs in event reliable mode.</p>  </dd>
+</dl> <h2>OPTIONS</h2>
+<p>The options recognized by <b>conntrack</b> can be divided into several different groups.</p>
+ <h3>COMMANDS</h3>
 <p>These options specify the particular operation to perform. Only one of them can be specified at any given time.</p>
-<dl>
-<dt><code>-L --dump </code></dt>
-<dd>List connection tracking or expectation table</dd>
-<dt><code>-G, --get </code></dt>
-<dd>Search for and show a particular (matching) entry in the given table.</dd>
-<dt><code>-D, --delete </code></dt>
-<dd>Delete an entry from the given table.</dd>
-<dt><code>-I, --create </code></dt>
-<dd>Create a new entry from the given table.</dd>
-<dt><code>-U, --update </code></dt>
-<dd>Update an entry from the given table.</dd>
-<dt><code>-E, --event </code></dt>
-<dd>Display a real-time event log.</dd>
-<dt><code>-F, --flush </code></dt>
-<dd>Flush the whole given table</dd>
-<dt><code>-C, --count </code></dt>
-<dd>Show the table counter.</dd>
-<dt><code>-S, --stats </code></dt>
-<dd>Show the in-kernel connection tracking system statistics. </dd>
-</dl>
-<h3>Parameters</h3>
-<dl>
-<dt><code>-z, --zero </code></dt>
-<dd>Atomically zero counters after reading them. This option is only valid in combination with the &quot;-L, --dump&quot; command options.</dd>
-<dt><code>-o, --output [extended,xml,timestamp,id,ktimestamp,labels] </code></dt>
-<dd>Display output in a certain format. With the extended output option, this tool displays the layer 3 information. With ktimestamp, it displays the in-kernel timestamp available since 2.6.38 (you can enable it via the <code><a href="/docs/linux/man/8-sysctl/">sysctl</a>(8)</code> key <code>net.netfilter.nf_conntrack_timestamp</code>). The labels output option tells <code>conntrack</code> to show the names of connection tracking labels that might be present.</dd>
-<dt><code>-e, --event-mask </code><i>[ALL|NEW|UPDATES|DESTROY][,&#8230;]</i></dt>
-<dd>Set the bitmask of events that are to be generated by the in-kernel ctnetlink event code. Using this parameter, you can reduce the event messages generated by the kernel to those types to those that you are actually interested in. This option can only be used in conjunction with &quot;-E, --event&quot;.</dd>
-<dt><code>-b, --buffer-size </code><i>value</i></dt>
-<dd>Set the Netlink socket buffer size in bytes. This option is useful if the command line tool reports ENOBUFS errors. If you do not pass this option, the default value available at <code><a href="/docs/linux/man/8-sysctl/">sysctl</a>(8)</code> key <code>net.core.rmem_default</code> is used. The tool reports this problem if your process is too slow to handle all the event messages or, in other words, if the amount of events are big enough to overrun the socket buffer. Note that using a big buffer reduces the chances to hit ENOBUFS, however, this results in more memory consumption. This option can only be used in conjunction with &quot;-E, --event&quot;. </dd>
-</dl>
-<h3>Filter Parameters</h3>
-<dl>
-<dt><code>-s, --src, --orig-src </code><i>IP_ADDRESS</i></dt>
-<dd>Match only entries whose source address in the original direction equals the one specified as argument. Implies &quot;&#8211;mask-src&quot; when CIDR notation is used.</dd>
-<dt><code>-d, --dst, --orig-dst </code><i>IP_ADDRESS</i></dt>
-<dd>Match only entries whose destination address in the original direction equals the one specified as argument. Implies &quot;&#8211;mask-dst&quot; when CIDR notation is used.</dd>
-<dt><code>-r, --reply-src </code><i>IP_ADDRESS</i></dt>
-<dd>Match only entries whose source address in the reply direction equals the one specified as argument.</dd>
-<dt><code>-q, --reply-dst </code><i>IP_ADDRESS</i></dt>
-<dd>Match only entries whose destination address in the reply direction equals the one specified as argument.</dd>
-<dt><code>-p, --proto </code><i>PROTO </i></dt>
-<dd>Specify layer four (TCP, UDP, &#8230;) protocol.</dd>
-<dt><code>-f, --family </code><i>PROTO</i></dt>
-<dd>Specify layer three (ipv4, ipv6) protocol This option is only required in conjunction with &quot;-L, --dump&quot;. If this option is not passed, the default layer 3 protocol will be IPv4.</dd>
-<dt><code>-t, --timeout </code><i>TIMEOUT</i></dt>
-<dd>Specify the timeout.</dd>
-<dt><code>-m, --mark </code><i>MARK[/MASK]</i></dt>
-<dd>Specify the conntrack mark. Optionally, a mask value can be specified. In &quot;&#8211;update&quot; mode, this mask specifies the bits that should be zeroed before XORing the MARK value into the ctmark. Otherwise, the mask is logically ANDed with the existing mark before the comparision. In &quot;&#8211;create&quot; mode, the mask is ignored.</dd>
-<dt><code>-l, --label </code><i>LABEL</i></dt>
-<dd>Specify a conntrack label. This option is only available in conjunction with &quot;-L, --dump&quot;, &quot;-E, --event&quot;, &quot;-U --update&quot; or &quot;-D --delete&quot;. Match entries whose labels match at least those specified. Use multiple -l commands to specify multiple labels that need to be set. Match entries whose labels matches at least those specified as arguments.</dd>
-<dt><code>--label-add </code><i>LABEL</i></dt>
-<dd>Specify the conntrack label to add to to the selected conntracks. This option is only available in conjunction with &quot;-I, --create&quot; or &quot;-U, --update&quot;.</dd>
-<dt><code>--label-del </code><i>[LABEL]</i></dt>
-<dd>Specify the conntrack label to delete from the selected conntracks. If no label is given, all labels are deleted. This option is only available in conjunction with &quot;-U, --update&quot;.</dd>
-<dt><code>-c, --secmark </code><i>SECMARK</i></dt>
-<dd>Specify the conntrack selinux security mark.</dd>
-<dt><code>-u, --status </code><i>[ASSURED|SEEN_REPLY|FIXED_TIMEOUT|EXPECTED|UNSET][,&#8230;]</i></dt>
-<dd>Specify the conntrack status.</dd>
-<dt><code>-n, --src-nat </code></dt>
-<dd>Filter source NAT connections.</dd>
-<dt><code>-g, --dst-nat </code></dt>
-<dd>Filter destination NAT connections.</dd>
-<dt><code>-j, --any-nat </code></dt>
-<dd>Filter any NAT connections.</dd>
-<dt><code>-w, --zone </code></dt>
-<dd>Filter by conntrack zone. See iptables CT target for more information.</dd>
-<dt><code>--orig-zone </code></dt>
-<dd>Filter by conntrack zone in original direction. See iptables CT target for more information.</dd>
-<dt><code>--reply-zone </code></dt>
-<dd>Filter by conntrack zone in reply direction. See iptables CT target for more information.</dd>
-<dt><code>--tuple-src </code><i>IP_ADDRESS</i></dt>
-<dd>Specify the tuple source address of an expectation. Implies &quot;&#8211;mask-src&quot; when CIDR notation is used.</dd>
-<dt><code>--tuple-dst </code><i>IP_ADDRESS</i></dt>
-<dd>Specify the tuple destination address of an expectation. Implies &quot;&#8211;mask-dst&quot; when CIDR notation is used.</dd>
-<dt><code>--mask-src </code><i>IP_ADDRESS</i></dt>
-<dd>Specify the source address mask. For conntracks this option is only available in conjunction with &quot;-L, --dump&quot;, &quot;-E, --event&quot;, &quot;-U --update&quot; or &quot;-D --delete&quot;. For expectations this option is only available in conjunction with &quot;-I, --create&quot;.</dd>
-<dt><code>--mask-dst </code><i>IP_ADDRESS</i></dt>
-<dd>Specify the destination address mask. Same limitations as for &quot;&#8211;mask-src&quot;. </dd>
-</dl>
-<h3>Protocol Filter Parameters</h3>
-<dl>
-<dt>TCP-specific fields:</dt>
-<dt><code>--sport, --orig-port-src </code><i>PORT</i></dt>
-<dd>Source port in original direction</dd>
-<dt><code>--dport, --orig-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in original direction</dd>
-<dt><code>--reply-port-src </code><i>PORT</i></dt>
-<dd>Source port in reply direction</dd>
-<dt><code>--reply-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in reply direction</dd>
-<dt><code>--state </code><i>state</i></dt>
-<dd>TCP state, one of NONE, SYN_SENT, SYN_RECV, ESTABLISHED, FIN_WAIT, CLOSE_WAIT, LAST_ACK, TIME_WAIT, CLOSE or LISTEN. </dd>
-<dt>UDP-specific fields:</dt>
-<dt><code>--sport, --orig-port-src </code><i>PORT</i></dt>
-<dd>Source port in original direction</dd>
-<dt><code>--dport, --orig-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in original direction</dd>
-<dt><code>--reply-port-src </code><i>PORT</i></dt>
-<dd>Source port in reply direction</dd>
-<dt><code>--reply-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in reply direction </dd>
-<dt>ICMP-specific fields:</dt>
-<dt><code>--icmp-type </code><i>TYPE</i></dt>
-<dd>ICMP Type. Has to be specified numerically.</dd>
-<dt><code>--icmp-code </code><i>CODE</i></dt>
-<dd>ICMP Code. Has to be specified numerically.</dd>
-<dt><code>--icmp-id </code><i>ID</i></dt>
-<dd>ICMP Id. Has to be specified numerically (non-mandatory) </dd>
-<dt>UDPlite-specific fields:</dt>
-<dt><code>--sport, --orig-port-src </code><i>PORT</i></dt>
-<dd>Source port in original direction</dd>
-<dt><code>--dport, --orig-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in original direction</dd>
-<dt><code>--reply-port-src </code><i>PORT</i></dt>
-<dd>Source port in reply direction</dd>
-<dt><code>--reply-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in reply direction </dd>
-<dt>SCTP-specific fields:</dt>
-<dt><code>--sport, --orig-port-src </code><i>PORT</i></dt>
-<dd>Source port in original direction</dd>
-<dt><code>--dport, --orig-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in original direction</dd>
-<dt><code>--reply-port-src </code><i>PORT</i></dt>
-<dd>Source port in reply direction</dd>
-<dt><code>--reply-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in reply direction</dd>
-<dt><code>--state </code><i>state</i></dt>
-<dd>SCTP state, one of NONE, CLOSED, COOKIE_WAIT, COOKIE_ECHOED, ESTABLISHED, SHUTDOWN_SENT, SHUTDOWN_RECD, SHUTDOWN_ACK_SENT.</dd>
-<dt><code>--orig-vtag </code><i>value</i></dt>
-<dd>Verification tag (32-bits value) in the original direction</dd>
-<dt><code>--reply-vtag </code><i>value</i></dt>
-<dd>Verification tag (32-bits value) in the reply direction </dd>
-<dt>DCCP-specific fields (needs Linux &gt;= 2.6.30):</dt>
-<dt><code>--sport, --orig-port-src </code><i>PORT</i></dt>
-<dd>Source port in original direction</dd>
-<dt><code>--dport, --orig-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in original direction</dd>
-<dt><code>--reply-port-src </code><i>PORT</i></dt>
-<dd>Source port in reply direction</dd>
-<dt><code>--reply-port-dst </code><i>PORT</i></dt>
-<dd>Destination port in reply direction</dd>
-<dt><code>--state </code><i>state</i></dt>
-<dd>DCCP state, one of NONE, REQUEST, RESPOND, PARTOPEN, OPEN, CLOSEREQ, CLOSING, TIMEWAIT.</dd>
-<dt><code>--role </code><i>[client|server]</i></dt>
-<dd>Role that the original conntrack tuple is tracking </dd>
-<dt>GRE-specific fields:</dt>
-<dt><code>--srckey, --orig-key-src </code><i>KEY</i></dt>
-<dd>Source key in original direction (in hexadecimal or decimal)</dd>
-<dt><code>--dstkey, --orig-key-dst </code><i>KEY</i></dt>
-<dd>Destination key in original direction (in hexadecimal or decimal)</dd>
-<dt><code>--reply-key-src </code><i>KEY</i></dt>
-<dd>Source key in reply direction (in hexadecimal or decimal)</dd>
-<dt><code>--reply-key-dst </code><i>KEY</i></dt>
-<dd>Destination key in reply direction (in hexadecimal or decimal) </dd>
-</dl>
-<h2>Diagnostics</h2>
+<dl> 
+<dt><b>-L --dump </b></dt> 
+<dd>List connection tracking or expectation table</dd> 
+<dt><b>-G, --get </b></dt> 
+<dd>Search for and show a particular (matching) entry in the given table.</dd> 
+<dt><b>-D, --delete </b></dt> 
+<dd>Delete an entry from the given table.</dd> 
+<dt><b>-I, --create </b></dt> 
+<dd>Create a new entry from the given table, it fails if it already exists.</dd> 
+<dt><b>-A, --add </b></dt> 
+<dd>Add a new entry from the given table.</dd> 
+<dt><b>-U, --update </b></dt> 
+<dd>Update an entry from the given table.</dd> 
+<dt><b>-E, --event </b></dt> 
+<dd>Display a real-time event log.</dd> 
+<dt><b>-F, --flush </b></dt> 
+<dd>Flush the whole given table</dd> 
+<dt><b>-C, --count </b></dt> 
+<dd>Show the table counter.</dd> 
+<dt><b>-S, --stats </b></dt> 
+<dd>Show the in-kernel connection tracking system statistics.</dd> 
+<dt><b>-R, --load-file </b></dt> 
+<dd>Load entries from a given file. To read from stdin, &quot;-&quot; should be specified.  </dd>
+</dl> <h3>PARAMETERS</h3>
+<dl> 
+<dt><b>-z, --zero </b></dt> 
+<dd>Atomically zero counters after reading them. This option is only valid in combination with the &quot;-L, --dump&quot; command options.</dd> 
+<dt><b>-o, --output [extended,xml,save,timestamp,id,ktimestamp,labels] </b></dt> 
+<dd>Display output in a certain format. With the extended output option, this tool displays the layer 3 information. With ktimestamp, it displays the in-kernel timestamp available since 2.6.38 (you can enable it via the <b><a href="/docs/linux/man/8-sysctl/">sysctl</a>(8)</b> key <b>net.netfilter.nf_conntrack_timestamp</b>). The labels output option tells <b>conntrack</b> to show the names of connection tracking labels that might be present. The userspace output option tells if the event has been triggered by a process.</dd> 
+<dt><b>-e, --event-mask </b><i>[ALL|NEW|UPDATES|DESTROY][,...]</i></dt> 
+<dd>Set the bitmask of events that are to be generated by the in-kernel ctnetlink event code. Using this parameter, you can reduce the event messages generated by the kernel to the types that you are actually interested in. This option can only be used in conjunction with &quot;-E, --event&quot;.</dd> 
+<dt><b>-b, --buffer-size </b><i>value</i></dt> 
+<dd>Set the Netlink socket buffer size in bytes. This option is useful if the command line tool reports ENOBUFS errors. If you do not pass this option, the default value available at <b><a href="/docs/linux/man/8-sysctl/">sysctl</a>(8)</b> key <b>net.core.rmem_default</b> is used. The tool reports this problem if your process is too slow to handle all the event messages or, in other words, if the amount of events is big enough to overrun the socket buffer. Note that using a big buffer reduces the chances to hit ENOBUFS, however, this results in more memory consumption. This option can only be used in conjunction with &quot;-E, --event&quot;.  </dd>
+</dl> <h3>FILTER PARAMETERS</h3>
+<dl> 
+<dt><b>-s, --src, --orig-src </b><i>IP_ADDRESS</i></dt> 
+<dd>Match only entries whose source address in the original direction equals the one specified as argument. Implies &quot;--mask-src&quot; when CIDR notation is used.</dd> 
+<dt><b>-d, --dst, --orig-dst </b><i>IP_ADDRESS</i></dt> 
+<dd>Match only entries whose destination address in the original direction equals the one specified as argument. Implies &quot;--mask-dst&quot; when CIDR notation is used.</dd> 
+<dt><b>-r, --reply-src </b><i>IP_ADDRESS</i></dt> 
+<dd>Match only entries whose source address in the reply direction equals the one specified as argument.</dd> 
+<dt><b>-q, --reply-dst </b><i>IP_ADDRESS</i></dt> 
+<dd>Match only entries whose destination address in the reply direction equals the one specified as argument.</dd> 
+<dt><b>-p, --proto </b><i>PROTO </i></dt> 
+<dd>Specify layer four (TCP, UDP, ...) protocol.</dd> 
+<dt><b>-f, --family </b><i>PROTO</i></dt> 
+<dd>Specify layer three (ipv4, ipv6) protocol. This option is only required in conjunction with &quot;-L, --dump&quot;. If this option is not passed, the default layer 3 protocol will be IPv4.</dd> 
+<dt><b>-t, --timeout </b><i>TIMEOUT</i></dt> 
+<dd>Specify the timeout.</dd> 
+<dt><b>-m, --mark </b><i>MARK[/MASK]</i></dt> 
+<dd>Specify the conntrack mark. Optionally, a mask value can be specified. In &quot;--update&quot; mode, this mask specifies the bits that should be zeroed before XORing the MARK value into the ctmark. Otherwise, the mask is logically ANDed with the existing mark before the comparison. In &quot;--create&quot; mode, the mask is ignored.</dd> 
+<dt><b>-l, --label </b><i>LABEL</i></dt> 
+<dd>Specify a conntrack label. This option is only available in conjunction with &quot;-L, --dump&quot;, &quot;-E, --event&quot;, &quot;-U --update&quot; or &quot;-D --delete&quot;. Match entries whose labels include those specified as arguments. Use multiple -l options to specify multiple labels that need to be set.</dd> 
+<dt><b>--labelmap </b><i>PATH</i></dt> 
+<dd>Specify the path to a connlabel.conf file to load instead of the default one. This option is only available in conjunction with &quot;-L, --dump&quot;, &quot;-E, --event&quot;, &quot;-U --update&quot; or &quot;-D --delete&quot;.</dd> 
+<dt><b>--label-add </b><i>LABEL</i></dt> 
+<dd>Specify the conntrack label to add to the selected conntracks. This option is only available in conjunction with &quot;-I, --create&quot;, &quot;-A, --add&quot; or &quot;-U, --update&quot;. As a rule of thumb, you must use either the 'connlabel' match in your iptables ruleset or the 'ct label' statement in your nftables ruleset, this turns on the ct label support in the kernel and it allows you to update labels via &quot;-U, --update&quot;, otherwise label updates are ignored.</dd> 
+<dt><b>--label-del </b><i>[LABEL]</i></dt> 
+<dd>Specify the conntrack label to delete from the selected conntracks. If no label is given, all labels are deleted. This option is only available in conjunction with &quot;-U, --update&quot;.</dd> 
+<dt><b>-c, --secmark </b><i>SECMARK</i></dt> 
+<dd>Specify the conntrack selinux security mark.</dd> 
+<dt><b>-u, --status </b><i>[ASSURED|SEEN_REPLY|FIXED_TIMEOUT|EXPECTED|OFFLOAD|UNSET][,...]</i></dt> 
+<dd>Specify the conntrack status.</dd> 
+<dt><b>-n, --src-nat </b></dt> 
+<dd>Filter source NAT connections.</dd> 
+<dt><b>-g, --dst-nat </b></dt> 
+<dd>Filter destination NAT connections.</dd> 
+<dt><b>-j, --any-nat </b></dt> 
+<dd>Filter any NAT connections.</dd> 
+<dt><b>-w, --zone </b></dt> 
+<dd>Filter by conntrack zone. See iptables CT target for more information.</dd> 
+<dt><b>--orig-zone </b></dt> 
+<dd>Filter by conntrack zone in original direction. See iptables CT target for more information.</dd> 
+<dt><b>--reply-zone </b></dt> 
+<dd>Filter by conntrack zone in reply direction. See iptables CT target for more information.</dd> 
+<dt><b>--tuple-src </b><i>IP_ADDRESS</i></dt> 
+<dd>Specify the tuple source address of an expectation. Implies &quot;--mask-src&quot; when CIDR notation is used.</dd> 
+<dt><b>--tuple-dst </b><i>IP_ADDRESS</i></dt> 
+<dd>Specify the tuple destination address of an expectation. Implies &quot;--mask-dst&quot; when CIDR notation is used.</dd> 
+<dt><b>--mask-src </b><i>IP_ADDRESS</i></dt> 
+<dd>Specify the source address mask. For conntracks this option is only available in conjunction with &quot;-L, --dump&quot;, &quot;-E, --event&quot;, &quot;-U --update&quot; or &quot;-D --delete&quot;. For expectations this option is only available in conjunction with &quot;-I, --create&quot;.</dd> 
+<dt><b>--mask-dst </b><i>IP_ADDRESS</i></dt> 
+<dd>Specify the destination address mask. Same limitations as for &quot;--mask-src&quot;.  </dd>
+</dl> <h3>PROTOCOL FILTER PARAMETERS</h3>
+<dl> 
+<dt>TCP-specific fields:</dt> 
+ 
+<dt><b>--sport, --orig-port-src </b><i>PORT</i></dt> 
+<dd>Source port in original direction</dd> 
+<dt><b>--dport, --orig-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in original direction</dd> 
+<dt><b>--reply-port-src </b><i>PORT</i></dt> 
+<dd>Source port in reply direction</dd> 
+<dt><b>--reply-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in reply direction</dd> 
+<dt><b>--state </b><i>state</i></dt> 
+<dd>TCP state, one of NONE, SYN_SENT, SYN_RECV, ESTABLISHED, FIN_WAIT, CLOSE_WAIT, LAST_ACK, TIME_WAIT, CLOSE or LISTEN.  </dd> 
+<dt>UDP-specific fields:</dt> 
+ 
+<dt><b>--sport, --orig-port-src </b><i>PORT</i></dt> 
+<dd>Source port in original direction</dd> 
+<dt><b>--dport, --orig-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in original direction</dd> 
+<dt><b>--reply-port-src </b><i>PORT</i></dt> 
+<dd>Source port in reply direction</dd> 
+<dt><b>--reply-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in reply direction  </dd> 
+<dt>ICMP-specific fields:</dt> 
+ 
+<dt><b>--icmp-type </b><i>TYPE</i></dt> 
+<dd>ICMP Type. Has to be specified numerically.</dd> 
+<dt><b>--icmp-code </b><i>CODE</i></dt> 
+<dd>ICMP Code. Has to be specified numerically.</dd> 
+<dt><b>--icmp-id </b><i>ID</i></dt> 
+<dd>ICMP Id. Has to be specified numerically (non-mandatory)  </dd> 
+<dt>UDPlite-specific fields:</dt> 
+ 
+<dt><b>--sport, --orig-port-src </b><i>PORT</i></dt> 
+<dd>Source port in original direction</dd> 
+<dt><b>--dport, --orig-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in original direction</dd> 
+<dt><b>--reply-port-src </b><i>PORT</i></dt> 
+<dd>Source port in reply direction</dd> 
+<dt><b>--reply-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in reply direction  </dd> 
+<dt>SCTP-specific fields:</dt> 
+ 
+<dt><b>--sport, --orig-port-src </b><i>PORT</i></dt> 
+<dd>Source port in original direction</dd> 
+<dt><b>--dport, --orig-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in original direction</dd> 
+<dt><b>--reply-port-src </b><i>PORT</i></dt> 
+<dd>Source port in reply direction</dd> 
+<dt><b>--reply-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in reply direction</dd> 
+<dt><b>--state </b><i>state</i></dt> 
+<dd>SCTP state, one of NONE, CLOSED, COOKIE_WAIT, COOKIE_ECHOED, ESTABLISHED, SHUTDOWN_SENT, SHUTDOWN_RECD, SHUTDOWN_ACK_SENT.</dd> 
+<dt><b>--orig-vtag </b><i>value</i></dt> 
+<dd>Verification tag (32-bits value) in the original direction</dd> 
+<dt><b>--reply-vtag </b><i>value</i></dt> 
+<dd>Verification tag (32-bits value) in the reply direction  </dd> 
+<dt>DCCP-specific fields (needs Linux &gt;= 2.6.30):</dt> 
+ 
+<dt><b>--sport, --orig-port-src </b><i>PORT</i></dt> 
+<dd>Source port in original direction</dd> 
+<dt><b>--dport, --orig-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in original direction</dd> 
+<dt><b>--reply-port-src </b><i>PORT</i></dt> 
+<dd>Source port in reply direction</dd> 
+<dt><b>--reply-port-dst </b><i>PORT</i></dt> 
+<dd>Destination port in reply direction</dd> 
+<dt><b>--state </b><i>state</i></dt> 
+<dd>DCCP state, one of NONE, REQUEST, RESPOND, PARTOPEN, OPEN, CLOSEREQ, CLOSING, TIMEWAIT.</dd> 
+<dt><b>--role </b><i>[client|server]</i></dt> 
+<dd>Role that the original conntrack tuple is tracking  </dd> 
+<dt>GRE-specific fields:</dt> 
+ 
+<dt><b>--srckey, --orig-key-src </b><i>KEY</i></dt> 
+<dd>Source key in original direction (in hexadecimal or decimal)</dd> 
+<dt><b>--dstkey, --orig-key-dst </b><i>KEY</i></dt> 
+<dd>Destination key in original direction (in hexadecimal or decimal)</dd> 
+<dt><b>--reply-key-src </b><i>KEY</i></dt> 
+<dd>Source key in reply direction (in hexadecimal or decimal)</dd> 
+<dt><b>--reply-key-dst </b><i>KEY</i></dt> 
+<dd>Destination key in reply direction (in hexadecimal or decimal)  </dd>
+</dl> <h2>DIAGNOSTICS</h2>
 <p>The exit code is 0 for correct function. Errors which appear to be caused by invalid command line parameters cause an exit code of 2. Any other errors cause an exit code of 1.</p>
-<h2>Examples</h2>
-<dl>
-<dt><code>conntrack -L</code></dt>
-<dd>Show the connection tracking table in /proc/net/ip_conntrack format</dd>
-<dt><code>conntrack -L -o extended</code></dt>
-<dd>Show the connection tracking table in /proc/net/nf_conntrack format, with additional information.</dd>
-<dt><code>conntrack -L -o xml</code></dt>
-<dd>Show the connection tracking table in XML</dd>
-<dt><code>conntrack -L -f ipv6 -o extended</code></dt>
-<dd>Only dump IPv6 connections in /proc/net/nf_conntrack format, with additional information.</dd>
-<dt><code>conntrack -L --src-nat</code></dt>
-<dd>Show source NAT connections</dd>
-<dt><code>conntrack -E -o timestamp</code></dt>
-<dd>Show connection events together with the timestamp</dd>
-<dt><code>conntrack -D -s 1.2.3.4</code></dt>
-<dd>Delete all flow whose source address is 1.2.3.4</dd>
-<dt><code>conntrack -U -s 1.2.3.4 -m 1</code></dt>
-<dd>Set connmark to 1 of all the flows whose source address is 1.2.3.4 </dd>
-<h2>Bugs</h2>
-<p>Please, report them to netfilter-devel [at] vger.kernel.org or file a bug in Netfilter&#8217;s bugzilla (<a rel="nofollow" href="https://bugzilla.netfilter.org">https://bugzilla.netfilter.org</a>). </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-nftables/">nftables</a></code>(8),<code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8),<code><a href="/docs/linux/man/8-conntrackd/">conntrackd</a>(8)</code><br/>
- See <code><a rel="nofollow" href="http://conntrack-tools.netfilter.org">http://conntrack-tools.netfilter.org</a></code> </p>
-<h2>Authors</h2>
-<p>Jay Schulist, Patrick McHardy, Harald Welte and Pablo Neira Ayuso wrote the kernel-level &quot;ctnetlink&quot; interface that is used by the conntrack tool. </p>
-<p> Pablo Neira Ayuso wrote and maintain the conntrack tool, Harald Welte added support for conntrack based accounting counters. </p>
-<p> Man page written by Harald Welte &lt;laforge [at] netfilter.org&gt; and Pablo Neira Ayuso &lt;pablo [at] netfilter.org&gt;.</p>
-</dl>
+ <h2>EXAMPLES</h2>
+<dl> 
+<dt><b>conntrack -L</b></dt> 
+<dd>Show the connection tracking table in /proc/net/ip_conntrack format</dd> 
+<dt><b>conntrack -L -o extended</b></dt> 
+<dd>Show the connection tracking table in /proc/net/nf_conntrack format, with additional information.</dd> 
+<dt><b>conntrack -L -o xml</b></dt> 
+<dd>Show the connection tracking table in XML</dd> 
+<dt><b>conntrack -L -o save</b></dt> 
+<dd>Show the connection tracking table in conntrack syntax format</dd> 
+<dt><b>conntrack -L -f ipv6 -o extended</b></dt> 
+<dd>Only dump IPv6 connections in /proc/net/nf_conntrack format, with additional information.</dd> 
+<dt><b>conntrack -L --src-nat</b></dt> 
+<dd>Show source NAT connections</dd> 
+<dt><b>conntrack -E -o timestamp</b></dt> 
+<dd>Show connection events together with the timestamp</dd> 
+<dt><b>conntrack -D -s 1.2.3.4</b></dt> 
+<dd>Delete all flows whose source address is 1.2.3.4</dd> 
+<dt><b>conntrack -U -s 1.2.3.4 -m 1</b></dt> 
+<dd>Set connmark to 1 of all the flows whose source address is 1.2.3.4</dd> 
+<dt><b>conntrack -L -w 11 -o save | sed s/-w 11/-w 12/g | conntrack --load-file -</b></dt> 
+<dd>Copy all entries from ct zone 11 to ct zone 12  </dd>
+</dl> <h2>BUGS</h2>
+<p>Please, report them to netfilter-devel@vger.kernel.org or file a bug in Netfilter's bugzilla (https://bugzilla.netfilter.org).</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-nftables/">nftables</a></b>(8),<b><a href="/docs/linux/man/8-iptables/">iptables</a></b>(8),<b><a href="/docs/linux/man/8-conntrackd/">conntrackd</a>(8)</b> <br/> See <b>http://conntrack-tools.netfilter.org</b></p>
+ <h2>AUTHORS</h2>
+<p>Jay Schulist, Patrick McHardy, Harald Welte and Pablo Neira Ayuso wrote the kernel-level &quot;ctnetlink&quot; interface that is used by the conntrack tool.</p>
+<p>Pablo Neira Ayuso wrote and maintains the conntrack tool, Harald Welte added support for conntrack-based accounting counters.</p>
+<p>Man page written by Harald Welte &lt;laforge@netfilter.org&gt; and Pablo Neira Ayuso &lt;pablo@netfilter.org&gt;.</p>

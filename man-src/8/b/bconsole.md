@@ -7,33 +7,31 @@ url: "/docs/linux/man/8-bconsole/"
 description: "bconsole – Bacula's management Console"
 ---
 
-<p>&nbsp;bconsole &#8211; Bacula&#8217;s management Console</p>
-<h2>Synopsis</h2>
-<p><code>bconsole</code> [options]</p>
-<h2>Description</h2>
-<p>This manual page documents briefly the <code>bconsole</code> command. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-D&nbsp;</code><i>dir</i></dt>
-<dd>Select a Director.</dd>
-<dt><code>-l</code></dt>
-<dd>List defined Directors.</dd>
-<dt><code>-c&nbsp;</code><i>config</i></dt>
-<dd>Specify configuration file.</dd>
-<dt><code>-d&nbsp;</code><i>nn</i></dt>
-<dd>Set debug level to <i>nn</i>.</dd>
-<dt><code>-dt</code></dt>
-<dd>Print timestamp in debug output.</dd>
-<dt><code>-n</code></dt>
-<dd>No conio (for scripting).</dd>
-<dt><code>-s</code></dt>
-<dd>No signals (for debugging).</dd>
-<dd>Set command execution timeout to <i>nn</i> seconds</dd>
-<dt><code>-t</code></dt>
-<dd>Test the configuration file and report errors.</dd>
-<dt><code>-?</code></dt>
-<dd>Show version and usage of program.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-bacula-dir/">bacula-dir</a></code>(8), <code>bls</code>(1), <code>bextract</code>(1).</p>
-<h2>Author</h2>
-<p>This manual page was written by Jose Luis Tallon &lt;jltallon [at] adv-solutions.net&gt;.</p>
+<p> bconsole – Bacula's management Console</p> <h2>SYNOPSIS</h2>
+<pre><code>bconsole [options]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>bconsole</b> command.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-D </b><i>dir</i></dt> 
+<dd>Select a Director.</dd> 
+<dt><b>-l</b></dt> 
+<dd>List defined Directors.</dd> 
+<dt><b>-c </b><i>config</i></dt> 
+<dd>Specify configuration file.</dd> 
+<dt><b>-d </b><i>nn</i></dt> 
+<dd>Set debug level to <i>nn</i>.</dd> 
+<dt><b>-dt</b></dt> 
+<dd>Print timestamp in debug output.</dd> 
+<dt><b>-n</b></dt> 
+<dd>No conio (for scripting).</dd> 
+<dt><b>-s</b></dt> 
+<dd>No signals (for debugging).</dd> 
+<dt><b>-u  nn</b></dt> 
+<dd>Set command execution timeout to <i>nn</i> seconds.</dd> 
+<dt><b>-t</b></dt> 
+<dd>Test the configuration file and report errors.</dd> 
+<dt><b>-?</b></dt> 
+<dd>Show version and usage of program.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-bacula-dir/">bacula-dir</a></b>(8), <b>bls</b>(1), <b>bextract</b>(1).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Jose Luis Tallon &lt;jltallon@adv-solutions.net&gt;.</p> <h2>COPYRIGHT</h2>
+<p>This man page document is released under the BSD 2-Clause license.</p>

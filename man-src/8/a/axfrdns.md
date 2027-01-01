@@ -5,31 +5,30 @@ name: "axfrdns"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-axfrdns/"
-description: "axfrdns [OPTIONS]"
+description: "axfrdns – a DNS zone-transfer server."
 ---
 
-<dl>
-<dt><code>axfrdns</code> [OPTIONS]</dt>
-<dd>
-<h2>Description</h2>
-<p><code>axfrdns</code> is a zone transfer server. It reads a zone transfer request in DNS-over-TCP format from its standard input and responds with a locally configured information. <code>axfrdns</code> looks up zone-transfer results in data.cdb, a binary file created by <a href="/docs/linux/man/1-tinydns-data/">tinydns-data</a>(1). It also responds to normal client queries such as SOA queries, which usually precede zone transfer requests. <code>axfrdns</code> allows zone transfer for any zone listed in the $AXFR variable. AXFR is a slash separated list of domain names. If AXFR is not set, <code>axfrdns</code> allows zone transfer for all zone available in data.cdb. </p>
-<h2>Options</h2>
-</dd><dl>
-<dt><code>-d &lt;value&gt;</code></dt>
-<dd>&nbsp;print debug messages</dd>
-<dt><code>-D</code></dt>
-<dd>&nbsp;run as daemon</dd>
-<dt><code>-h --help</code></dt>
-<dd>&nbsp;print this help</dd>
-<dt><code>-v --version</code></dt>
-<dd>&nbsp;print version information </dd>
-</dl>
-<h2>Files</h2>
-<p>&nbsp;/etc/axfrdns.conf</p>
-<h2>See</h2>
-<p><a rel="nofollow" href="http://cr.yp.to/djbdns/axfrdns.html">http://cr.yp.to/djbdns/axfrdns.html</a></p>
-<h2>Bugs</h2>
-<p>Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>
-<h2>Manual Author</h2>
-<p>Prasad J Pandit</p>
-</dl>
+<p>axfrdns – a DNS zone-transfer server.</p>
+ <h2>DESCRIPTION</h2>
+<p><b>axfrdns</b> reads a zone-transfer request in DNS-over-TCP format from its standard input, and responds with locally configured information.</p>
+ <h2>Configuration</h2>
+<p>Normally <b>axfrdns</b> is set up by the <b>axfrdns-conf</b>(8) program.</p>
+<p><b>axfrdns</b> runs chrooted in the directory specified by the <i>$ROOT</i> environment variable, under the uid and gid specified by the <i>$UID</i> and <i>$GID</i> environment variables.</p>
+<p>Normally <b>axfrdns</b> runs under <b>tcpserver</b>(1) to handle TCP connections on port 53 of a local IP address.</p>
+<p><b>tcpserver</b>(1) is responsible for rejecting connections from hosts not authorized to perform zone transfers.</p>
+<p><b>axfrdns</b> can also run under secure connection tools offering an UCSPI-compliant interface.</p>
+<p><b>axfrdns</b> looks up zone-transfer results in <i>data.cdb</i>, a binary file created by <b>tinydns-data</b>(8). It also responds to normal client queries, such as SOA queries, which usually precede zone-transfer requests.</p>
+<p><b>axfrdns</b> allows zone transfers for any zone listed in the <i>$AXFR</i> environment variable.</p>
+<p><i>$AXFR</i> is a slash-separated list of domain names. If <i>$AXFR</i> is not set, <b>axfrdns</b> allows zone transfers for all zones available in <i>data.cdb</i>.</p>
+<p><b>axfrdns</b> aborts if it runs out of memory, or has trouble reading <i>data.cdb</i>, or receives a request larger than 512 bytes, or receives a truncated request, or receives a zone-transfer request disallowed by <i>$AXFR</i>, or receives a request not answered by <i>data.cdb</i>, or waits 60 seconds with nothing happening.</p>
+ <h2>Further notes on zone transfers</h2>
+<p><b>axfrdns</b> provides every record it can find inside the target domain. This may include records in child zones. Some of these records (such as glue inside a child zone) are essential; others are not. It is up to the client to decide which out-of-zone records to keep.</p>
+<p><b>axfrdns</b> does not provide glue records outside the target domain.</p>
+<p>The zone-transfer protocol does not support timestamps. If a record is scheduled to be created in the future, <b>axfrdns</b> does not send it; after the starting time, the zone-transfer client will continue claiming that the record doesn't exist, until it contacts <b>axfrdns</b> again. Similarly, if a record is scheduled to die in the future, <b>axfrdns</b> sends it (with a 2-second TTL); after the ending time, the zone-transfer client will continue providing the old record, until it contacts <b>axfrdns</b> again.</p>
+<p>Zone-transfer clients rely on zone serial numbers changing for every zone modification.</p>
+<p><b>tinydns-data</b>(8) uses the modification time of the <i>data</i> file as its serial number for all zones. Do not make more than one modification per second.</p>
+<p>BIND's zone-transfer client, <b>named-xfer</b>, converts zone-transfer data to zone-file format. Beware that zone-file format has no generic mechanism to express records of arbitrary types;</p>
+<p><b>named-xfer</b> chokes if it does not recognize a record type used in <i>data.cdb</i>.</p>
+ <h2>SEE ALSO</h2>
+<p>axfrdns-conf(8), tinydns-data(8), tcpserver(1)</p>
+<p>http://cr.yp.to/djbdns.html</p>
