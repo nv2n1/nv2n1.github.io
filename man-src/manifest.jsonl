@@ -11611,9 +11611,9 @@
 {"id": 302669, "section": "1", "name": "tcpreen", "url": "/docs/linux/man/1-tcpreen/", "title": "tcpreen(1)", "description": "tcpreen – TCP stream monitoring tool"}
 {"id": 302670, "section": "1", "name": "tcprobe", "url": "/docs/linux/man/1-tcprobe/", "title": "tcprobe(1)", "description": "tcprobe – probe multimedia streams from medium and print information on the standard output"}
 {"id": 302671, "section": "1", "name": "tcprules", "url": "/docs/linux/man/1-tcprules/", "title": "tcprules(1)", "description": "tcprules – compiles rules for tcpserver(1)."}
-{"id": 302672, "section": "1", "name": "tcpspray", "url": "/docs/linux/man/1-tcpspray/", "title": "tcpspray(1)", "description": "tcpspray – TCP/IP bandwidth measurement tool (Discard and Echo client)"}
+{"id": 302672, "section": "1", "name": "tcpspray", "url": "/docs/linux/man/1-tcpspray/", "title": "tcpspray(1)", "description": "tcpspray – print average throughput for a tcp connection"}
 {"id": 302673, "section": "1", "name": "tcpvmexportd", "url": "/docs/linux/man/1-tcpvmexportd/", "title": "tcpvmexportd(1)", "description": "tcpvmexportd – transcode PVM3 export interface"}
-{"id": 302674, "section": "1", "name": "tcpxtract", "url": "/docs/linux/man/1-tcpxtract/", "title": "tcpxtract(1)", "description": "tcpxtract – manual page for tcpxtract v1.0.1"}
+{"id": 302674, "section": "1", "name": "tcpxtract", "url": "/docs/linux/man/1-tcpxtract/", "title": "tcpxtract(1)", "description": "tcpxtract – extract files from captured network packets"}
 {"id": 302675, "section": "1", "name": "tcscan", "url": "/docs/linux/man/1-tcscan/", "title": "tcscan(1)", "description": "tcscan – scan multimedia streams from medium and print information on the standard output"}
 {"id": 302676, "section": "1", "name": "tcsh", "url": "/docs/linux/man/1-tcsh/", "title": "tcsh(1)", "description": "tcsh – C shell with file name completion and command line editing"}
 {"id": 302677, "section": "1", "name": "tctmgr", "url": "/docs/linux/man/1-tctmgr/", "title": "tctmgr(1)", "description": "tctmgr – the command line utility of the table database API"}
@@ -11626,7 +11626,7 @@
 {"id": 302684, "section": "1", "name": "teachjove", "url": "/docs/linux/man/1-teachjove/", "title": "teachjove(1)", "description": "teachjove – learn how to use the JOVE editor"}
 {"id": 302685, "section": "1", "name": "teckit_compile", "url": "/docs/linux/man/1-teckit_compile/", "title": "teckit_compile(1)", "description": "teckit_compile – manual page for command line error at --version"}
 {"id": 302686, "section": "1", "name": "tee", "url": "/docs/linux/man/1-tee/", "title": "tee(1)", "description": "tee – read from standard input and write to standard output and files"}
-{"id": 302687, "section": "1", "name": "tegrarcm", "url": "/docs/linux/man/1-tegrarcm/", "title": "tegrarcm(1)", "description": "tegrarcm – tegra firmware download utility"}
+{"id": 302687, "section": "1", "name": "tegrarcm", "url": "/docs/linux/man/1-tegrarcm/", "title": "tegrarcm(1)", "description": "tegrarcm – Tegra firmware download utility"}
 {"id": 302688, "section": "1", "name": "tek2plot", "url": "/docs/linux/man/1-tek2plot/", "title": "tek2plot(1)", "description": "tek2plot – translate Tektronix files to other graphics formats"}
 {"id": 302689, "section": "1", "name": "telegram-desktop", "url": "/docs/linux/man/1-telegram-desktop/", "title": "telegram-desktop(1)", "description": "telegram-desktop – official telegram messaging application"}
 {"id": 302690, "section": "1", "name": "telescope", "url": "/docs/linux/man/1-telescope/", "title": "telescope(1)", "description": "Telescope mount position control"}
@@ -11635,9 +11635,9 @@
 {"id": 302693, "section": "1", "name": "telnet", "url": "/docs/linux/man/1-telnet/", "title": "telnet(1)", "description": "telnet – user interface to the TELNET protocol"}
 {"id": 302694, "section": "1", "name": "tempfile", "url": "/docs/linux/man/1-tempfile/", "title": "tempfile(1)", "description": "tempfile – create a temporary file in a safe manner"}
 {"id": 302695, "section": "1", "name": "teredo-mire", "url": "/docs/linux/man/1-teredo-mire/", "title": "teredo-mire(1)", "description": "teredo-mire – Stateless Teredo IPv6 responder"}
-{"id": 302696, "section": "1", "name": "terminator", "url": "/docs/linux/man/1-terminator/", "title": "terminator(1)", "description": "Terminator – Multiple GNOME terminals in one window"}
+{"id": 302696, "section": "1", "name": "terminator", "url": "/docs/linux/man/1-terminator/", "title": "terminator(1)", "description": "terminator – multiple GNOME terminals in one window"}
 {"id": 302697, "section": "1", "name": "termscu", "url": "/docs/linux/man/1-termscu/", "title": "termscu(1)", "description": "termscu – DICOM termination SCU"}
-{"id": 302698, "section": "1", "name": "teseq", "url": "/docs/linux/man/1-teseq/", "title": "teseq(1)", "description": "teseq – manual page for teseq 1.0.0"}
+{"id": 302698, "section": "1", "name": "teseq", "url": "/docs/linux/man/1-teseq/", "title": "teseq(1)", "description": "teseq – Format text with terminal escapes and control sequences for human consumption."}
 {"id": 302699, "section": "1", "name": "tesseract", "url": "/docs/linux/man/1-tesseract/", "title": "tesseract(1)", "description": "tesseract – command-line OCR engine"}
 {"id": 302700, "section": "1", "name": "test", "url": "/docs/linux/man/1-test/", "title": "test(1)", "description": "test – check file types and compare values"}
 {"id": 302701, "section": "1", "name": "testdisk", "url": "/docs/linux/man/1-testdisk/", "title": "testdisk(1)", "description": "testdisk – Scan and repair disk partitions"}
@@ -11672,7 +11672,7 @@
 {"id": 302730, "section": "1", "name": "texlogsieve", "url": "/docs/linux/man/1-texlogsieve/", "title": "texlogsieve(1)", "description": "texlogsieve – filter and summarize LaTeX log files"}
 {"id": 302731, "section": "1", "name": "texlua", "url": "/docs/linux/man/1-texlua/", "title": "texlua(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
 {"id": 302732, "section": "1", "name": "texluac", "url": "/docs/linux/man/1-texluac/", "title": "texluac(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
-{"id": 302733, "section": "1", "name": "texmacs", "url": "/docs/linux/man/1-texmacs/", "title": "texmacs(1)", "description": "GNU TeXmacs – a WYSIWYG mathematical text editor"}
+{"id": 302733, "section": "1", "name": "texmacs", "url": "/docs/linux/man/1-texmacs/", "title": "texmacs(1)", "description": "texmacs – GNU project TeXmacs WYSIWYG scientific text editor"}
 {"id": 302734, "section": "1", "name": "texmfstart", "url": "/docs/linux/man/1-texmfstart/", "title": "texmfstart(1)", "description": "mtxrun – ConTeXt TDS Runner Tool"}
 {"id": 302735, "section": "1", "name": "texsis", "url": "/docs/linux/man/1-texsis/", "title": "texsis(1)", "description": "TeXsis – TeX macros for Physicists"}
 {"id": 302736, "section": "1", "name": "text2html", "url": "/docs/linux/man/1-text2html/", "title": "text2html(1)", "description": "text2html – convert plain text to HTML"}
@@ -11690,15 +11690,15 @@
 {"id": 302748, "section": "1", "name": "tgatoppm", "url": "/docs/linux/man/1-tgatoppm/", "title": "tgatoppm(1)", "description": "tgatoppm – convert TrueVision Targa file to a PPM image"}
 {"id": 302749, "section": "1", "name": "tgz", "url": "/docs/linux/man/1-tgz/", "title": "tgz(1)", "description": "tgz – makes a gzip'd tar archive"}
 {"id": 302750, "section": "1", "name": "thinkjettopbm", "url": "/docs/linux/man/1-thinkjettopbm/", "title": "thinkjettopbm(1)", "description": "thinkjettopbm – convert HP ThinkJet printer commands file to PBM"}
-{"id": 302751, "section": "1", "name": "thrift", "url": "/docs/linux/man/1-thrift/", "title": "thrift(1)", "description": "thrift – program to do something"}
+{"id": 302751, "section": "1", "name": "thrift", "url": "/docs/linux/man/1-thrift/", "title": "thrift(1)", "description": "thrift – code generator/compiler for Thrift IDL"}
 {"id": 302752, "section": "1", "name": "thumbnail", "url": "/docs/linux/man/1-thumbnail/", "title": "thumbnail(1)", "description": "thumbnail – create a TIFF file with thumbnail images"}
 {"id": 302753, "section": "1", "name": "thumbpdf", "url": "/docs/linux/man/1-thumbpdf/", "title": "thumbpdf(1)", "description": "thumbpdf – generate thumbnail images for a PDF file created with pdftex"}
 {"id": 302754, "section": "1", "name": "thunar-settings", "url": "/docs/linux/man/1-thunar-settings/", "title": "thunar-settings(1)", "description": "thunar-settings – display thunar(1) preferences dialog"}
-{"id": 302755, "section": "1", "name": "thunar-volman-settings", "url": "/docs/linux/man/1-thunar-volman-settings/", "title": "thunar-volman-settings(1)", "description": ""}
+{"id": 302755, "section": "1", "name": "thunar-volman-settings", "url": "/docs/linux/man/1-thunar-volman-settings/", "title": "thunar-volman-settings(1)", "description": "thunar-volman-settings – controls configuration of thunar's removable media"}
 {"id": 302756, "section": "1", "name": "thunar-volman", "url": "/docs/linux/man/1-thunar-volman/", "title": "thunar-volman(1)", "description": "thunar-volman – controls configuration of thunar's removable media"}
 {"id": 302758, "section": "1", "name": "tic", "url": "/docs/linux/man/1-tic/", "title": "tic(1)", "description": ""}
-{"id": 302759, "section": "1", "name": "tidy", "url": "/docs/linux/man/1-tidy/", "title": "tidy(1)", "description": ""}
-{"id": 302760, "section": "1", "name": "tidy_changelog", "url": "/docs/linux/man/1-tidy_changelog/", "title": "tidy_changelog(1)", "description": ""}
+{"id": 302759, "section": "1", "name": "tidy", "url": "/docs/linux/man/1-tidy/", "title": "tidy(1)", "description": "tidy – check, correct, and pretty-print HTML(5) files"}
+{"id": 302760, "section": "1", "name": "tidy_changelog", "url": "/docs/linux/man/1-tidy_changelog/", "title": "tidy_changelog(1)", "description": "tidy_changelog – command-line tool for CPAN::Changes"}
 {"id": 302761, "section": "1", "name": "tie", "url": "/docs/linux/man/1-tie/", "title": "tie(1)", "description": "tie – merge or apply WEB change files"}
 {"id": 302762, "section": "1", "name": "tiff2bw", "url": "/docs/linux/man/1-tiff2bw/", "title": "tiff2bw(1)", "description": "tiff2bw – convert a color TIFF image to greyscale"}
 {"id": 302763, "section": "1", "name": "tiff2pdf", "url": "/docs/linux/man/1-tiff2pdf/", "title": "tiff2pdf(1)", "description": "tiff2pdf – convert a TIFF image to a PDF document"}
@@ -11739,7 +11739,7 @@
 {"id": 302798, "section": "1", "name": "tinyca2", "url": "/docs/linux/man/1-tinyca2/", "title": "tinyca2(1)", "description": "tinyca2 – Very simple Certification Authority"}
 {"id": 302799, "section": "1", "name": "tinydns-data", "url": "/docs/linux/man/1-tinydns-data/", "title": "tinydns-data(1)", "description": "tinydns-data"}
 {"id": 302800, "section": "1", "name": "tinydns-edit", "url": "/docs/linux/man/1-tinydns-edit/", "title": "tinydns-edit(1)", "description": "tinydns-edit"}
-{"id": 302801, "section": "1", "name": "tinydns-get", "url": "/docs/linux/man/1-tinydns-get/", "title": "tinydns-get(1)", "description": "tinydns-get – get the tinydns server records"}
+{"id": 302801, "section": "1", "name": "tinydns-get", "url": "/docs/linux/man/1-tinydns-get/", "title": "tinydns-get(1)", "description": "tinydns-get – is like dnsq(1), but obtains its results from data.cdb in the current directory"}
 {"id": 302802, "section": "1", "name": "tipc-config", "url": "/docs/linux/man/1-tipc-config/", "title": "tipc-config(1)", "description": ""}
 {"id": 302803, "section": "1", "name": "tipc-pipe", "url": "/docs/linux/man/1-tipc-pipe/", "title": "tipc-pipe(1)", "description": ""}
 {"id": 302804, "section": "1", "name": "tiptop", "url": "/docs/linux/man/1-tiptop/", "title": "tiptop(1)", "description": "tiptop – display hardware performance counters for Linux tasks"}
@@ -11774,9 +11774,9 @@
 {"id": 302833, "section": "1", "name": "tnameserv-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64", "url": "/docs/linux/man/1-tnameserv-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64/", "title": "tnameserv-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64(1)", "description": "tnameserv – Interface Definition Language (IDL)."}
 {"id": 302834, "section": "1", "name": "tnameserv-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-tnameserv-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "tnameserv-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "tnameserv – Interface Definition Language (IDL)."}
 {"id": 302835, "section": "1", "name": "tnameserv-java-1", "url": "/docs/linux/man/1-tnameserv-java-1/", "title": "tnameserv-java-1(1)", "description": "tnameserv – Interface Definition Language (IDL)."}
-{"id": 302836, "section": "1", "name": "tnef", "url": "/docs/linux/man/1-tnef/", "title": "tnef(1)", "description": "tnef - decode Microsoft's Transport Neutral Encapsulation Format SYNOPSIS tnef [options] [FILE]"}
+{"id": 302836, "section": "1", "name": "tnef", "url": "/docs/linux/man/1-tnef/", "title": "tnef(1)", "description": "tnef – This manual page documents the tnef filter."}
 {"id": 302837, "section": "1", "name": "tnftp", "url": "/docs/linux/man/1-tnftp/", "title": "tnftp(1)", "description": "tnftp – Internet file transfer program"}
-{"id": 302838, "section": "1", "name": "toast", "url": "/docs/linux/man/1-toast/", "title": "toast(1)", "description": "toast — GSM 06.10 lossy sound compression"}
+{"id": 302838, "section": "1", "name": "toast", "url": "/docs/linux/man/1-toast/", "title": "toast(1)", "description": "toast – GSM 06.10 lossy sound compression"}
 {"id": 302839, "section": "1", "name": "toc2cddb", "url": "/docs/linux/man/1-toc2cddb/", "title": "toc2cddb(1)", "description": "toc2cddb – translates a TOC file of cdrdao(1) into a cddb file and prints it to stdout"}
 {"id": 302840, "section": "1", "name": "toc2cue", "url": "/docs/linux/man/1-toc2cue/", "title": "toc2cue(1)", "description": "toc2cue – converts a TOC files of cdrdao(1) into a .cue file"}
 {"id": 302841, "section": "1", "name": "todocli", "url": "/docs/linux/man/1-todocli/", "title": "todocli(1)", "description": "todocli – Command line To Do application"}
@@ -11791,7 +11791,7 @@
 {"id": 302850, "section": "1", "name": "toshset", "url": "/docs/linux/man/1-toshset/", "title": "toshset(1)", "description": "toshset – manipulate bios and hardware settings of Toshiba laptops"}
 {"id": 302851, "section": "1", "name": "totem-audio-preview", "url": "/docs/linux/man/1-totem-audio-preview/", "title": "totem-audio-preview(1)", "description": "totem-audio-preview – play audio files"}
 {"id": 302852, "section": "1", "name": "totem-video-thumbnailer", "url": "/docs/linux/man/1-totem-video-thumbnailer/", "title": "totem-video-thumbnailer(1)", "description": "totem-video-thumbnailer – video thumbnailer for the GNOME desktop"}
-{"id": 302853, "section": "1", "name": "totem", "url": "/docs/linux/man/1-totem/", "title": "totem(1)", "description": "Totem – GNOME desktop movie player based on GStreamer"}
+{"id": 302853, "section": "1", "name": "totem", "url": "/docs/linux/man/1-totem/", "title": "totem(1)", "description": "GNOME Videos – Movie player"}
 {"id": 302854, "section": "1", "name": "touch", "url": "/docs/linux/man/1-touch/", "title": "touch(1)", "description": "touch – create file, or change file timestamps"}
 {"id": 302855, "section": "1", "name": "tp-magic-config", "url": "/docs/linux/man/1-tp-magic-config/", "title": "tp-magic-config(1)", "description": "tp-magic-config — Helps creating 'Magic' tool plugins for Tux Paint(1)"}
 {"id": 302856, "section": "1", "name": "tpage", "url": "/docs/linux/man/1-tpage/", "title": "tpage(1)", "description": "Template::Tools::tpage – Process templates from command line"}
