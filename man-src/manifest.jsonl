@@ -4604,7 +4604,7 @@
 {"id": 295629, "section": "1", "name": "gmond", "url": "/docs/linux/man/1-gmond/", "title": "gmond(1)", "description": "gmond – manual page for Ganglia Monitor Daemon"}
 {"id": 295630, "section": "1", "name": "gmp-ecm", "url": "/docs/linux/man/1-gmp-ecm/", "title": "gmp-ecm(1)", "description": "ecm – integer factorization using ECM, P-1 or P+1"}
 {"id": 295631, "section": "1", "name": "gmpc-remote", "url": "/docs/linux/man/1-gmpc-remote/", "title": "gmpc-remote(1)", "description": "gmpc-remote [OPTION]"}
-{"id": 295632, "section": "1", "name": "gmpc", "url": "/docs/linux/man/1-gmpc/", "title": "gmpc(1)", "description": "gmpc [OPTION]"}
+{"id": 295632, "section": "1", "name": "gmpc", "url": "/docs/linux/man/1-gmpc/", "title": "gmpc(1)", "description": "GMPC – Gnome Music Player Client"}
 {"id": 295634, "section": "1", "name": "gmt2bin", "url": "/docs/linux/man/1-gmt2bin/", "title": "gmt2bin(1)", "description": "gmt2bin – Create bin-index files from gmt files"}
 {"id": 295635, "section": "1", "name": "gmt2dat", "url": "/docs/linux/man/1-gmt2dat/", "title": "gmt2dat(1)", "description": "gmt2dat – Convert a binary gmt file to an ASCII file"}
 {"id": 295636, "section": "1", "name": "gmt2kml", "url": "/docs/linux/man/1-gmt2kml/", "title": "gmt2kml(1)", "description": "gmt2kml – Convert GMT data tables to KML files for Google Earth"}
@@ -4660,7 +4660,7 @@
 {"id": 295686, "section": "1", "name": "gnome-documents", "url": "/docs/linux/man/1-gnome-documents/", "title": "gnome-documents(1)", "description": "gnome-documents – A document manager application for GNOME"}
 {"id": 295687, "section": "1", "name": "gnome-extensions", "url": "/docs/linux/man/1-gnome-extensions/", "title": "gnome-extensions(1)", "description": "gnome-extensions – Command line tool for managing GNOME extensions"}
 {"id": 295688, "section": "1", "name": "gnome-globalmenu", "url": "/docs/linux/man/1-gnome-globalmenu/", "title": "gnome-globalmenu(1)", "description": "gnome-globalmenu – Global Menu for GNOME"}
-{"id": 295689, "section": "1", "name": "gnome-help", "url": "/docs/linux/man/1-gnome-help/", "title": "gnome-help(1)", "description": ""}
+{"id": 295689, "section": "1", "name": "gnome-help", "url": "/docs/linux/man/1-gnome-help/", "title": "gnome-help(1)", "description": "yelp – browse system documentation"}
 {"id": 295690, "section": "1", "name": "gnome-keyring-3", "url": "/docs/linux/man/1-gnome-keyring-3/", "title": "gnome-keyring-3(1)", "description": "gnome-keyring – The gnome-keyring commandline tool"}
 {"id": 295691, "section": "1", "name": "gnome-keyring-daemon", "url": "/docs/linux/man/1-gnome-keyring-daemon/", "title": "gnome-keyring-daemon(1)", "description": "gnome-keyring-daemon – The gnome-keyring daemon"}
 {"id": 295692, "section": "1", "name": "gnome-keyring", "url": "/docs/linux/man/1-gnome-keyring/", "title": "gnome-keyring(1)", "description": "gnome-keyring – The gnome-keyring commandline tool"}
@@ -4682,7 +4682,7 @@
 {"id": 295709, "section": "1", "name": "gnome-search-tool", "url": "/docs/linux/man/1-gnome-search-tool/", "title": "gnome-search-tool(1)", "description": "gnome-search-tool – the GNOME Search Tool"}
 {"id": 295710, "section": "1", "name": "gnome-session-cinnamon", "url": "/docs/linux/man/1-gnome-session-cinnamon/", "title": "gnome-session-cinnamon(1)", "description": "gnome-session – Start the GNOME desktop environment"}
 {"id": 295711, "section": "1", "name": "gnome-session-cinnamon2d", "url": "/docs/linux/man/1-gnome-session-cinnamon2d/", "title": "gnome-session-cinnamon2d(1)", "description": "gnome-session – Start the GNOME desktop environment"}
-{"id": 295712, "section": "1", "name": "gnome-session-inhibit", "url": "/docs/linux/man/1-gnome-session-inhibit/", "title": "gnome-session-inhibit(1)", "description": "gnome-session-inhibit – inhibit gnome-session functionality"}
+{"id": 295712, "section": "1", "name": "gnome-session-inhibit", "url": "/docs/linux/man/1-gnome-session-inhibit/", "title": "gnome-session-inhibit(1)", "description": "gnome-session-inhibit – Inhibit gnome-session functionality"}
 {"id": 295713, "section": "1", "name": "gnome-session-properties", "url": "/docs/linux/man/1-gnome-session-properties/", "title": "gnome-session-properties(1)", "description": "gnome-session-properties – Configure applications to start on login"}
 {"id": 295714, "section": "1", "name": "gnome-session-quit", "url": "/docs/linux/man/1-gnome-session-quit/", "title": "gnome-session-quit(1)", "description": "gnome-session-quit – End the current GNOME session"}
 {"id": 295715, "section": "1", "name": "gnome-session-remmina", "url": "/docs/linux/man/1-gnome-session-remmina/", "title": "gnome-session-remmina(1)", "description": "gnome-session-remmina – GNOME Shell session script for Remmina"}
@@ -4692,11 +4692,11 @@
 {"id": 295719, "section": "1", "name": "gnome-settings-daemon", "url": "/docs/linux/man/1-gnome-settings-daemon/", "title": "gnome-settings-daemon(1)", "description": "gnome-settings-daemon – GNOME settings daemon"}
 {"id": 295720, "section": "1", "name": "gnome-shell", "url": "/docs/linux/man/1-gnome-shell/", "title": "gnome-shell(1)", "description": "gnome-shell – Graphical shell for the GNOME desktop"}
 {"id": 295721, "section": "1", "name": "gnome-software-editor", "url": "/docs/linux/man/1-gnome-software-editor/", "title": "gnome-software-editor(1)", "description": "gnome-software-editor – Design the featured banners for GNOME Software"}
-{"id": 295722, "section": "1", "name": "gnome-software", "url": "/docs/linux/man/1-gnome-software/", "title": "gnome-software(1)", "description": "gnome-software – Install applications"}
+{"id": 295722, "section": "1", "name": "gnome-software", "url": "/docs/linux/man/1-gnome-software/", "title": "gnome-software(1)", "description": "gnome-software – Install and update apps"}
 {"id": 295723, "section": "1", "name": "gnome-ssh-askpass", "url": "/docs/linux/man/1-gnome-ssh-askpass/", "title": "gnome-ssh-askpass(1)", "description": "gnome-ssh-askpass – prompts a user for a passphrase using GNOME"}
 {"id": 295724, "section": "1", "name": "gnome-subtitles", "url": "/docs/linux/man/1-gnome-subtitles/", "title": "gnome-subtitles(1)", "description": "gnome-subtitles – video subtitling for the GNOME desktop"}
 {"id": 295725, "section": "1", "name": "gnome-system-log", "url": "/docs/linux/man/1-gnome-system-log/", "title": "gnome-system-log(1)", "description": "gnome-system-log – the GNOME System Log Viewer"}
-{"id": 295726, "section": "1", "name": "gnome-system-monitor", "url": "/docs/linux/man/1-gnome-system-monitor/", "title": "gnome-system-monitor(1)", "description": "gnome-system-monitor — view and control processes"}
+{"id": 295726, "section": "1", "name": "gnome-system-monitor", "url": "/docs/linux/man/1-gnome-system-monitor/", "title": "gnome-system-monitor(1)", "description": "gnome-system-monitor – view and control processes"}
 {"id": 295727, "section": "1", "name": "gnome-terminal", "url": "/docs/linux/man/1-gnome-terminal/", "title": "gnome-terminal(1)", "description": "gnome-terminal – A terminal emulator for GNOME"}
 {"id": 295728, "section": "1", "name": "gnome-terminal-wrapper", "url": "/docs/linux/man/1-gnome-terminal-wrapper/", "title": "gnome-terminal-wrapper(1)", "description": "gnome-terminal – A terminal emulator for GNOME"}
 {"id": 295729, "section": "1", "name": "gnome-text-editor", "url": "/docs/linux/man/1-gnome-text-editor/", "title": "gnome-text-editor(1)", "description": "gedit – text editor for the GNOME Desktop"}

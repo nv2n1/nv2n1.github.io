@@ -8,88 +8,42 @@ url: "/docs/linux/man/1-gnome-session/"
 description: "gnome-session – Start the GNOME desktop environment"
 ---
 
-<p> gnome-session &#8211; Start the GNOME desktop environment </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gnome-session [-a|--autostart=DIR] [--session=SESSION] [--failsafe|-f] [--debug] [--whale]</code></p>
-<h2>DESCRIPTION</h2>
-<p> The <i>gnome-session</i> program starts up the GNOME desktop environment. This command is typically executed by your login manager (either gdm, xdm, or from your X startup scripts). It will load either your saved session, or it will provide a default session for the user as defined by the system administrator (or the default GNOME installation on your system). Note that <i>gnome-session</i> is a wrapper script for <i>gnome-session-binary</i>. </p>
-<p> The default session is defined in <code>gnome.session</code>, a .desktop-like file that is looked for in <code>$XDG_CONFIG_HOME/gnome-session/sessions</code>, <code>$XDG_CONFIG_DIRS/gnome-session/sessions</code> and <code>$XDG_DATA_DIRS/gnome-session/sessions</code>. </p>
-<p> When saving a session, <i>gnome-session</i> saves the currently running applications in the <code>$XDG_CONFIG_HOME/gnome-session/saved-session</code> directory. Saving sessions is only supported with the legacy non-systemd startup method. </p>
-<p> <i>gnome-session</i> is an X11R6 session manager. It can manage GNOME applications as well as any X11R6 SM compliant application.</p>
-<h2>OPTIONS</h2>
-<p> The following options are supported:</p>
-<dl>
-<dt><i>--autostart=DIR</i></dt>
-<dd> The directory <code>DIR</code> to be searched for autostart .desktop files. This option can be used multiple times. When this option is present, then default autostart directories will not be searched.</dd>
-<dt><i>--session=SESSION</i></dt>
-<dd> Use the applications defined in <code>SESSION.session</code>. If not specified, <code>gnome.session</code> will be used.</dd>
-<dt><i>--builtin</i></dt>
-<dd> Use the legacy non-systemd method of managing the user session. This is the opposite of the <i>--systemd</i> option.</dd>
-<dt><i>--systemd</i></dt>
-<dd> Use the systemd method of managing the user session. This is the opposite of the <i>--builtin</i> option.</dd>
-<dt><i>--failsafe</i></dt>
-<dd> Run in fail-safe mode. User-specified applications will not be started.</dd>
-<dt><i>--debug</i></dt>
-<dd> Enable debugging code.</dd>
-<dt><i>--whale</i></dt>
-<dd> Show the fail whale in a dialog for debugging it.</dd></dl>
-<h2>SESSION DEFINITION</h2>
-<p> Sessions are defined in <code>.session</code> files, that are using a .desktop-like format, with the following keys in the <code>GNOME Session</code> group:</p>
-<dl>
-<dt><i>Name</i></dt>
-<dd> Name of the session. This can be localized.</dd>
-<dt><i>RequiredComponents</i></dt>
-<dd> List of component identifiers (desktop files) that are required by the session. The required components will always run in the session.</dd></dl>
-<p> Here is an example of a session definition: </p>
-<pre><code>
-[GNOME Session] Name = GNOME
-    RequiredComponents = gnome - shell;
-gnome - settings - daemon;
-</code></pre>
-<p> In <code>systemd</code> managed sessions the RequiredComponents may be provided by systemd units instead. In this case the corresponding <code>.desktop</code> file needs to contain <code>X-GNOME-HiddenUnderSystemd=true</code>. <i>gnome-session</i> will ignore these components and rely on <i>systemd</i> to manage them appropriately, see the <i>systemd</i> for more information on how this works. </p>
-<p> The <code>.session</code> files are looked for in <code>$XDG_CONFIG_HOME/gnome-session/sessions</code>, <code>$XDG_CONFIG_DIRS/gnome-session/sessions</code> and <code>$XDG_DATA_DIRS/gnome-session/sessions</code>.</p>
-<h2>systemd</h2>
-<p> <i>gnome-session</i> can pass much of the session management over to systemd (see the <i>--systemd</i> option which may be the default since 3.34). In this case, startup components that have <code>X-GNOME-HiddenUnderSystemd=true</code> set in their <code>.desktop</code> file will be ignored by <i>gnome-session</i>. It instead relies on the fact that these components are managed by systemd. </p>
-<p> As of GNOME 3.34 the systemd support is new and the customizing the configuration is not yet easily possible. With GNOME 3.34 it may be best to use <i>--builtin</i> if session customizations are required. This is due to the way that GNOME currently defines the components that will be started on each session type. </p>
-<p> <code>systemd</code> provides the two special targets <code>graphical-session.target</code> and <code>graphical-session-pre.target</code> which are fully functional and should be used. <i>gnome-session</i> provides the following main targets:</p>
-<dl>
-<dt><i>gnome-session.target</i></dt>
-<dd> Generic unit that will be active throughout the session. Similar to <code>graphical-session.target</code>.</dd>
-<dt><i>gnome-session-pre.target</i></dt>
-<dd> Used for tasks that need to be done before session startup. Similar to <code>graphical-session-pre.target</code>.</dd>
-<dt><i>gnome-session-x11 [at] SESSION.target gnome-session-wayland [at] SESSION.target</i></dt>
-<dd> Main unit started for X11/wayland based session. <code>SESSION</code> is set according to the session that is passed in <i>--session</i>.</dd>
-<dt><i>gnome-session-x11.target gnome-session-wayland.target</i></dt>
-<dd> Convenience units without the session embedded into the target.</dd>
-<dt><i>gnome-session [at] SESSION.target</i></dt>
-<dd> Convenience unit with just the <code>SESSION</code> information embedded.</dd>
-<dt><i>gnome-session-x11-services.target</i></dt>
-<dd> Special unit started when X11 services are needed. This will be used from GNOME 3.36 onwards. Programs will need to use the special <code>GNOME_SETUP_DISPLAY</code> environment variable instead of <i>DISPLAY</i>.</dd></dl>
-<p> Note that care must be taken to set appropriate <code>After=</code> rules. It is also strongly recommended to always do this in combination with <code>BindsTo=</code> or <code>PartOf=</code> on one of the core targets (e.g. <code>graphical-session.target</code>). </p>
-<p> Units are required to set <code>CollectMode=inactive-or-failed</code>. In addition, it is strongly recommended to set <code>TimeoutStopSec=5</code> so that logout will not be delayed indefinitely in case the process does not stop properly.</p>
-<h2>ENVIRONMENT</h2>
-<p> <i>gnome-session</i> sets several environment variables for the use of its child processes: </p>
-<p> <code>SESSION_MANAGER</code></p>
-<dl>
-<dd> This variable is used by session-manager aware clients to contact gnome-session.</dd></dl>
-<p> <code>DISPLAY</code></p>
-<dl>
-<dd> This variable is set to the X display being used by <i>gnome-session</i>. Note that if the <i>--display</i> option is used this might be different from the setting of the environment variable when gnome-session is invoked.</dd></dl>
-<p> Behavior of <i>gnome-session</i> ifself can be modified via the following environment variable: </p>
-<p> <code>GNOME_SESSION_AUTOSTART_DIR</code></p>
-<dl>
-<dd> This variable specifies a list of directories to the searched for autostart files. This variable overrides all directories specified via the <i>--autostart</i> option, as well as all default autostart directories.</dd></dl>
-<h2>FILES</h2>
-<p> <code>$XDG_CONFIG_HOME/autostart</code> <code>$XDG_CONFIG_DIRS/autostart</code> <code>/usr/share/gnome/autostart</code></p>
-<dl>
-<dd> Applications defined via .desktop files in those directories will be started on login. <i><a href="/docs/linux/man/1-gnome-session-properties/">gnome-session-properties</a>(1)</i> can be used to easily configure them.</dd></dl>
-<p> <code>$XDG_CONFIG_HOME/gnome-session/sessions</code> <code>$XDG_CONFIG_DIRS/gnome-session/sessions</code> <code>$XDG_DATA_DIRS/gnome-session/sessions</code></p>
-<dl>
-<dd> These directories contain the <code>.session</code> files that can be used with the <i>--session</i> option.</dd></dl>
-<p> <code>$XDG_CONFIG_HOME/gnome-session/saved-session</code></p>
-<dl>
-<dd> This directory contains the list of applications of the saved session.</dd></dl>
-<h2>BUGS</h2>
-<p> If you find bugs in the <i>gnome-session</i> program, please report these on <a rel="nofollow" href="https://gitlab.gnome.org/GNOME/gnome-session/issues.">https://gitlab.gnome.org/GNOME/gnome-session/issues.</a></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gnome-session-properties/">gnome-session-properties</a>(1)</code> <code><a href="/docs/linux/man/1-gnome-session-quit/">gnome-session-quit</a>(1)</code> </p>
+<p>gnome-session – Start the GNOME desktop environment</p> <h2>SYNOPSIS</h2>
+<pre><code>gnome-session [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>gnome-session</b> program starts up the GNOME desktop environment. This command is typically executed by your login manager (either GDM, SDDM, lightdm, or other). It will load either your saved session, or it will provide a default session for the user as defined by the system administrator (or the default GNOME installation on your system).</p>
+<p>The default session is defined in gnome.session, a .desktop-like file that is looked for in $XDG_CONFIG_HOME/gnome-session/sessions, $XDG_CONFIG_DIRS/gnome-session/sessions and $XDG_DATA_DIRS/gnome-session/sessions.</p> <h2>OPTIONS</h2>
+<p><b>--session</b>=SESSION</p>
+<p>Use the applications defined in SESSION.session. If not specified, gnome.session will be used.</p>
+<p><b>--debug</b></p>
+<p>Enable debugging code.</p> <h2>SYSTEMD</h2>
+<p><b>gnome-session</b> uses <b>systemd</b> for the bulk of its service management. <b>systemd</b> provides the two special targets for desktop integration: graphical-session.target and graphical-session-pre.target. These work across desktop environments, and should be used if possible. <b>gnome-session</b> provides the following additional GNOME-specific targets:</p>
+<p>gnome-session.target</p>
+<p>Generic unit that will be active throughout the session. Similar to graphical-session.target.</p>
+<p>gnome-session-pre.target</p>
+<p>Used for tasks that need to be done before session startup. Similar to graphical-session-pre.target.</p>
+<p>gnome-session@SESSION.target</p>
+<p>Main unit started for the session. <i>SESSION</i> is set according to the session that is passed in via <b>--session</b>.</p>
+<p>gnome-session-basic-services.target</p>
+<p>Special unit that lists basic services that are needed by any GNOME session built around <b>gnome-shell</b>. This allows for convenient reuse by kiosk sessions like the GDM login screen.</p>
+<p>gnome-session-x11-services.target</p>
+<p>Special unit started when X11 services are needed. Programs will need to use the special <i>GNOME_SETUP_DISPLAY</i> environment variable instead of <i>DISPLAY</i>.</p>
+<p>Note that care must be taken to set appropriate <i>After=</i> rules. It is also strongly recommended to always do this in combination with <i>BindsTo=</i> or <i>PartOf=</i> on one of the core targets (e.g. graphical-session.target).</p>
+<p>Units are required to set <i>CollectMode=inactive-or-failed</i>. In addition, it is strongly recommended to set <i>TimeoutStopSec=5</i> so that logout will not be delayed indefinitely in case the process does not stop properly.</p> <h2>SESSION DEFINITION</h2>
+<p>Sessions are defined in .session files, that are using a .desktop-like format, with the following keys in the GNOME Session group:</p>
+<p><i>Name</i></p>
+<p>Name of the session. This can be localized.</p>
+<p><i>Kiosk</i></p>
+<p>Kiosk sessions are special single-purpose sessions that are built around starting some specific app. For instance, a kiosk session may run a full-screen web browser that's locked to a specific page. In GNOME, we use kiosk sessions for the login screen (where the app is the login screen UI) and the initial-setup first boot experience. When set to true, <b>gnome-session</b> will make no attempt to autostart any .desktop files, and will instead require that the session configures all required functionality via systemd.</p>
+<p>Here is an example of a session definition:</p>
+ <pre>[GNOME Session]
+Name=GNOME</pre> <p>The .session files are loaded from $XDG_CONFIG_HOME/gnome-session/sessions, $XDG_CONFIG_DIRS/gnome-session/sessions and $XDG_DATA_DIRS/gnome-session/sessions.</p>
+<p>Session definitions don't do anything on their own, and they need to be accompanied by <b>systemd</b> configuration to provide some functionality (i.e. launch services). The recommended way to do that is by hooking into one of the targets described above. For instance: when defining a session named foobar, you can create a systemd drop-in file in /etc/systemd/user/gnome-session@foobar.target.d/session.conf and define Requires= and Wants= dependencies to tell systemd what services it needs to start when launching this session.</p> <h2>FILES</h2> <pre>      $XDG_CONFIG_HOME/autostart
+      $XDG_CONFIG_DIRS/autostart
+      /usr/share/gnome/autostart
+    </pre> <p>Applications defined via .desktop files in those directories will be started on login. Note that previous versions of <b>gnome-session</b> would launch services from here, but this is no longer the case. Services should now be configured via <b>systemd</b> unit files</p>
+ <pre>      $XDG_CONFIG_HOME/gnome-session/sessions
+      $XDG_CONFIG_DIRS/gnome-session/sessions
+      $XDG_DATA_DIRS/gnome-session/sessions
+    </pre> <p>These directories contain the .session files that can be used with the <b>--session</b> option.</p> <h2>BUGS</h2>
+<p>If you find bugs in the <b>gnome-session</b> program, please report these on https://gitlab.gnome.org/GNOME/gnome-session/issues.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-gnome-session-quit/">gnome-session-quit</a></b>(1)</p>

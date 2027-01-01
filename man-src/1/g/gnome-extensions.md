@@ -8,152 +8,40 @@ url: "/docs/linux/man/1-gnome-extensions/"
 description: "gnome-extensions – Command line tool for managing GNOME extensions"
 ---
 
-<p> gnome-extensions &#8211; Command line tool for managing GNOME extensions </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gnome-extensions</code> help [<i>COMMAND</i>] </p>
-<p> <code>gnome-extensions</code> version </p>
-<p> <code>gnome-extensions</code> enable <i>UUID</i> </p>
-<p> <code>gnome-extensions</code> disable <i>UUID</i> </p>
-<p> <code>gnome-extensions</code> reset <i>UUID</i> </p>
-<p> <code>gnome-extensions</code> info <i>UUID</i> </p>
-<p> <code>gnome-extensions</code> show <i>UUID</i> </p>
-<p> <code>gnome-extensions</code> list [<i>OPTION</i>&#8230;] </p>
-<p> <code>gnome-extensions</code> prefs <i>UUID</i> </p>
-<p> <code>gnome-extensions</code> create [<i>OPTION</i>&#8230;] </p>
-<p> <code>gnome-extensions</code> pack [<i>OPTION</i>&#8230;] </p>
-<p> <code>gnome-extensions</code> install [<i>OPTION</i>&#8230;] <i>PACK</i> </p>
-<p> <code>gnome-extensions</code> uninstall <i>UUID</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>gnome-extensions</code> is a utility that makes some common GNOME extensions operations available on the command line.</p>
-<h2>COMMON OPTIONS</h2>
-<p> All commands except for <code>help</code> and <code>version</code> handle the following options: </p>
-<p> <code>--quiet</code>, <code>-q</code></p>
-<dl>
-<dd> Do not print error messages</dd></dl>
-<h2>COMMANDS</h2>
-<p> <code>help</code> [<i>COMMAND</i>]</p>
-<dl>
-<dd> Displays a short synopsis of the available commands or provides detailed help on a specific command.</dd></dl>
-<p> <code>version</code></p>
-<dl>
-<dd> Prints the program version.</dd></dl>
-<p> <code>enable</code> <i>UUID</i></p>
-<dl>
-<dd> Enables the extension identified by <i>UUID</i>. </dd>
-<p> The command will not detect any errors from the extension itself, use the <code>info</code> command to confirm that the extension state is <code>ENABLED</code>. </p>
-<p> If the extension is already enabled, the command will do nothing.</dl>
-<p> <code>disable</code> <i>UUID</i></p>
-<dl>
-<dd> Disables the extension identified by <i>UUID</i>. </dd>
-<p> If the extension is not enabled, the command will do nothing.</dl>
-<p> <code>reset</code> <i>UUID</i></p>
-<dl>
-<dd> Reset the extension identified by <i>UUID</i>. </dd>
-<p> The extension will be disabled in GNOME, but may be enabled by other sessions like GNOME Classic.</dl>
-<p> <code>info</code> <i>UUID</i></p>
-<dl>
-<dd> Show details of the extension identified by <i>UUID</i>, including name, description and state.</dd></dl>
-<p> <code>show</code> <i>UUID</i></p>
-<dl>
-<dd> Synonym of info.</dd></dl>
-<p> <code>list</code> [<i>OPTION</i>&#8230;]</p>
-<dl>
-<dd> Displays a list of installed extensions. </dd>
-<p> <code>Options</code></p>
-<dl>
-<dd> <code>--user</code></dd>
-<dl>
-<dd> Include extensions installed in the user&#8217;s <code>$HOME</code></dd></dl>
-<p> <code>--system</code></p>
-<dl>
-<dd> Include extensions installed in the system</dd></dl>
-<p> <code>--enabled</code></p>
-<dl>
-<dd> Include enabled extensions</dd></dl>
-<p> <code>--disabled</code></p>
-<dl>
-<dd> Include disabled extensions</dd></dl>
-<p> <code>--prefs</code></p>
-<dl>
-<dd> Only include extensions with preferences</dd></dl>
-<p> <code>--updates</code></p>
-<dl>
-<dd> Only include extensions with pending updates</dd></dl>
-<p> <code>-d</code>, <code>--details</code></p>
-<dl>
-<dd> Show some extra information for each extension</dd></dl>
-</dl>
-</dl>
-<p> <code>prefs</code> <i>UUID</i></p>
-<dl>
-<dd> Open the preference dialog of the extension identified by <i>UUID</i>.</dd></dl>
-<p> <code>create</code> [<i>OPTION</i>&#8230;]</p>
-<dl>
-<dd> Creates a new extension from a template. </dd>
-<p> <code>Options</code></p>
-<dl>
-<dd> <code>--name</code>=<i>NAME</i></dd>
-<dl>
-<dd> Set the user-visible name in the extension&#8217;s metadata to <i>NAME</i></dd></dl>
-<p> <code>--description</code>=<i>DESC</i></p>
-<dl>
-<dd> Set the description in the extension&#8217;s metadata to <i>DESC</i></dd></dl>
-<p> <code>--uuid</code>=<i>UUID</i></p>
-<dl>
-<dd> Set the unique extension ID in the metadata to <i>UUID</i></dd></dl>
-<p> <code>--template</code>=<i>TEMPLATE</i></p>
-<dl>
-<dd> Use <i>TEMPLATE</i> as base for the new extension</dd></dl>
-<p> <code>-i</code>, <code>--interactive</code></p>
-<dl>
-<dd> Prompt for any extension metadata that hasn&#8217;t been provided on the command line</dd></dl>
-</dl>
-</dl>
-<p> <code>pack</code> [<i>OPTION</i>&#8230;] [<i>SOURCE-DIRECTORY</i>]</p>
-<dl>
-<dd> Creates an extension bundle that is suitable for publishing. </dd>
-<p> The bundle will always include the required files extension.js and metadata.json, as well as the optional stylesheet.css and prefs.js if found. Each additional source that should be included must be specified with <code>--extra-source</code>. </p>
-<p> If the extension includes one or more GSettings schemas, they can either be placed in a schemas/ folder to be picked up automatically, or be specified with <code>--schema</code>. </p>
-<p> Similarily, translations are included automatically when they are located in a po/ folder, otherwise the <code>--podir</code> option can be used to point to the correct directory. If no gettext domain is provided on the command line, the value of the <code>gettext-domain</code> metadata field is used if it exists, and the extension UUID if not. </p>
-<p> All files are searched in <i>SOURCE-DIRECTORY</i> if specified, or the current directory otherwise. </p>
-<p> <code>Options</code></p>
-<dl>
-<dd> <code>--extra-source</code>=<i>FILE</i></dd>
-<dl>
-<dd> Additional source to include in the bundle</dd></dl>
-<p> <code>--schema</code>=<i>SCHEMA</i></p>
-<dl>
-<dd> A GSettings schema that should be compiled and included</dd></dl>
-<p> <code>--podir</code>=<i>PODIR</i></p>
-<dl>
-<dd> A directory with translations that should be compiled and included</dd></dl>
-<p> <code>--gettext-domain</code>=<i>DOMAIN</i></p>
-<dl>
-<dd> The gettext domain to use for translations</dd></dl>
-<p> <code>-f</code>, <code>--force</code></p>
-<dl>
-<dd> Overwrite an existing pack</dd></dl>
-<p> <code>-o</code>, <code>--out-dir</code>=<i>DIRECTORY</i></p>
-<dl>
-<dd> The directory where the pack should be created</dd></dl>
-</dl>
-</dl>
-<p> <code>install</code> [<i>OPTION</i>&#8230;] <i>PACK</i></p>
-<dl>
-<dd> Installs an extension from the bundle <i>PACK</i>. </dd>
-<p> The command unpacks the extension files and moves them to the expected location in the user&#8217;s <code>$HOME</code>, so that it will be loaded in the next session. </p>
-<p> It is mainly intended for testing, not as a replacement for the extension website. As extensions have privileged access to the user&#8217;s session, it is advised to never load extensions from untrusted sources without carefully reviewing their content. </p>
-<p> <code>Options</code></p>
-<dl>
-<dd> <code>--force</code></dd>
-<dl>
-<dd> Override an existing extension</dd></dl>
-</dl>
-</dl>
-<p> <code>uninstall</code> <i>UUID</i></p>
-<dl>
-<dd> Uninstalls the extension identified by <i>UUID</i>.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> On success 0 is returned, a non-zero failure code otherwise.</p>
-<h2>BUGS</h2>
-<p> The tool is part of the gnome-shell project, and bugs should be reported in its issue tracker at m[blue]<code><a rel="nofollow" href="https://gitlab.gnome.org/GNOME/gnome-shell/issues">https://gitlab.gnome.org/GNOME/gnome-shell/issues</a></code>m[]. </p>
+<p>gnome-extensions - Command line tool for managing GNOME extensions</p> <h2>SYNOPSIS</h2>
+<pre><code>gnome-extensions help [COMMAND]
+gnome-extensions version
+gnome-extensions enable UUID
+gnome-extensions disable UUID
+gnome-extensions reset UUID
+gnome-extensions info UUID
+gnome-extensions show UUID
+gnome-extensions list [OPTION...]
+gnome-extensions prefs UUID
+gnome-extensions create [OPTION...]
+gnome-extensions pack [OPTION...]
+gnome-extensions install [OPTION...] PACK
+gnome-extensions uninstall UUID
+gnome-extensions upload [OPTION...] PACK...</code></pre><h2>DESCRIPTION</h2>
+<p><b>gnome-extensions</b> is a utility that makes some common GNOME extensions operations available on the command line.</p> <h2>COMMON OPTIONS</h2>
+<p>All commands except for <b>help</b> and <b>version</b> handle the following options:</p>
+<p><b>--quiet</b>, <b>-q</b></p> <p>Do not print error messages</p><h2>COMMANDS</h2>
+<p><b>help</b> [<i>COMMAND</i>]</p> <p>Displays a short synopsis of the available commands or provides detailed help on a specific command.</p><p><b>version</b></p> <p>Prints the program version.</p><p><b>enable</b> <i>UUID</i></p> <p>Enables the extension identified by <i>UUID</i>.</p><p>The command will not detect any errors from the extension itself, use the <b>info</b> command to confirm that the extension state is <i>ACTIVE</i>.</p>
+<p>If the extension is already enabled, the command will do nothing.</p>
+<p><b>disable</b> <i>UUID</i></p> <p>Disables the extension identified by <i>UUID</i>.</p><p>If the extension is not enabled, the command will do nothing.</p>
+<p><b>reset</b> <i>UUID</i></p> <p>Reset the extension identified by <i>UUID</i>.</p><p>The extension will be disabled in GNOME, but may be enabled by other sessions like GNOME Classic.</p>
+<p><b>info</b> <i>UUID</i></p> <p>Show details of the extension identified by <i>UUID</i>, including name, description and state.</p><p><b>show</b> <i>UUID</i></p> <p>Synonym of info.</p><p><b>list</b> [<i>OPTION</i>...]</p> <p>Displays a list of installed extensions.</p><p><b>Options</b></p> <p><b>--user</b></p>
+<p>Include extensions installed in the user's <b>$HOME</b></p><p><b>--system</b></p> <p>Include extensions installed in the system</p><p><b>--enabled</b></p> <p>Include enabled extensions</p><p><b>--disabled</b></p> <p>Include disabled extensions</p><p><b>--active</b></p> <p>Only include extensions in active state</p><p><b>--inactive</b></p> <p>Only include extensions in inactive state</p><p><b>--prefs</b></p> <p>Only include extensions with preferences</p><p><b>--updates</b></p> <p>Only include extensions with pending updates</p><p><b>-d</b>, <b>--details</b></p> <p>Show some extra information for each extension</p><p><b>prefs</b> <i>UUID</i></p> <p>Open the preference dialog of the extension identified by <i>UUID</i>.</p><p><b>create</b> [<i>OPTION</i>...]</p> <p>Creates a new extension from a template.</p><p><b>Options</b></p> <p><b>--name</b>=<i>NAME</i></p>
+<p>Set the user-visible name in the extension's metadata to <i>NAME</i></p><p><b>--description</b>=<i>DESC</i></p> <p>Set the description in the extension's metadata to <i>DESC</i></p><p><b>--uuid</b>=<i>UUID</i></p> <p>Set the unique extension ID in the metadata to <i>UUID</i></p><p><b>--gettext-domain</b>=<i>DOMAIN</i></p> <p>Set the gettext domain used by the extension</p><p><b>--settings-schema</b>=<i>SCHEMA</i></p> <p>Set the GSettings schema used by the extension</p><p><b>--template</b>=<i>TEMPLATE</i></p> <p>Use <i>TEMPLATE</i> as base for the new extension</p><p><b>--prefs</b></p> <p>Include a prefs.js template</p><p><b>-i</b>, <b>--interactive</b></p> <p>Prompt for any extension metadata that hasn't been provided on the command line</p><p><b>pack</b> [<i>OPTION</i>...] [<i>SOURCE-DIRECTORY</i>]</p> <p>Creates an extension bundle that is suitable for publishing.</p><p>The bundle will always include the required files extension.js and metadata.json, as well as any of the optional stylesheet.css, stylesheet-dark.css, stylesheet-light.css or prefs.js if found. Each additional source that should be included must be specified with <b>--extra-source</b>.</p>
+<p>If the extension includes one or more GSettings schemas, they can either be placed in a schemas/ folder to be picked up automatically, or be specified with <b>--schema</b>.</p>
+<p>Similarily, translations are included automatically when they are located in a po/ folder, otherwise the <b>--podir</b> option can be used to point to the correct directory. If no gettext domain is provided on the command line, the value of the <b>gettext-domain</b> metadata field is used if it exists, and the extension UUID if not.</p>
+<p>All files are searched in <i>SOURCE-DIRECTORY</i> if specified, or the current directory otherwise.</p>
+<p><b>Options</b></p> <p><b>--extra-source</b>=<i>FILE</i></p>
+<p>Additional source to include in the bundle</p><p><b>--schema</b>=<i>SCHEMA</i></p> <p>A GSettings schema that should be included</p><p><b>--podir</b>=<i>PODIR</i></p> <p>A directory with translations that should be compiled and included</p><p><b>--gettext-domain</b>=<i>DOMAIN</i></p> <p>The gettext domain to use for translations</p><p><b>-f</b>, <b>--force</b></p> <p>Overwrite an existing pack</p><p><b>-o</b>, <b>--out-dir</b>=<i>DIRECTORY</i></p> <p>The directory where the pack should be created</p><p><b>install</b> [<i>OPTION</i>...] <i>PACK</i></p> <p>Installs an extension from the bundle <i>PACK</i>.</p><p>The command unpacks the extension files and moves them to the expected location in the user's <b>$HOME</b>, so that it will be loaded in the next session.</p>
+<p>It is mainly intended for testing, not as a replacement for the extension website. As extensions have privileged access to the user's session, it is advised to never load extensions from untrusted sources without carefully reviewing their content.</p>
+<p><b>Options</b></p> <p><b>--force</b></p>
+<p>Override an existing extension</p><p><b>uninstall</b> <i>UUID</i></p> <p>Uninstalls the extension identified by <i>UUID</i>.</p><p><b>upload</b> [<i>OPTION</i>...] <i>PACK</i>...</p> <p>Upload one or more extension packs to &lt;https://extensions.gnome.org&gt;.</p><p>If login credentials are required, they can be entered interactively when prompted. This is generally preferred over the <b>--password</b> or <b>--password-file</b> options, which risk exposing the password in logs, the environment or filesystem (depending on how it was provided).</p>
+<p><b>Options</b></p> <p><b>--accept-tos</b></p>
+<p>Accept the terms of service at &lt;https://extensions.gnome.org/upload/&gt;</p><p><b>--user</b>=<i>USER</i></p> <p>Username to log into &lt;https://extensions.gnome.org&gt;</p><p><b>--password</b>=<i>PASSWORD</i></p> <p>Password to log into &lt;https://extensions.gnome.org&gt;</p><p><b>--password-file</b>=<i>FILE</i></p> <p>File to read &lt;https://extensions.gnome.org&gt; password from</p><h2>EXIT STATUS</h2>
+<p>On success 0 is returned, a non-zero failure code otherwise.</p> <h2>BUGS</h2>
+<p>The tool is part of the gnome-shell project, and bugs should be reported in its issue tracker at &lt;https://gitlab.gnome.org/GNOME/gnome-shell/issues&gt;.</p>
