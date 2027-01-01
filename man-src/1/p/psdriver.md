@@ -5,48 +5,31 @@ name: "psdriver"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-psdriver/"
-description: "PS driver – driver to create PostScript files (drivers)"
+description: "psdriver – The PS driver generates a PostScript file from GRASS display commands."
 ---
 
-<p> <i></i><code> PS driver</code> &#8211; driver to create PostScript files<br/>
- <i>(drivers)</i></p>
-<h2>DESCRIPTION</h2>
-<p> The PS driver generates a PostScript file from GRASS display commands. The driver is started as &#8216;pseudo&#8217; monitor (PS file instead) and when stopped, all output from previously used display commands are written to the PostScript file.</p>
-<h2>USAGE</h2>
-<h3>Environment variables</h3>
-<p> Several environment variables effect the operation of the PS driver: </p>
-<p> GRASS_PSFILE </p>
-<p>&nbsp;&nbsp;name of output file. If it ends with&nbsp;&quot;.eps&quot;&nbsp;an EPS file will be created. </p>
-<p> GRASS_PAPER </p>
-<p>&nbsp;&nbsp;sets the screen dimensions and margins to fit a standard paper size, see also GRASS_WIDTH, GRASS_HEIGHT. </p>
-<p> GRASS_WIDTH </p>
-<p>&nbsp;&nbsp;defines the width of the screen, see also GRASS_HEIGHT </p>
-<p> GRASS_HEIGHT </p>
-<p>&nbsp;&nbsp;defines the height of the screen, see also GRASS_WIDTH </p>
-<p> GRASS_TRUECOLOR </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the PS driver generates color output, otherwise monochrome. </p>
-<p> GRASS_LANDSCAPE </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the screen is rotated 90 degrees counter-clockwise so that a &quot;landscape&quot; screen fits better on dqportrait&quot; paper. </p>
-<p> GRASS_PS_HEADER </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;FALSE&quot;, the output is appended to any existing file, and no prolog or setup sections are generated. </p>
-<p> GRASS_PS_TRAILER </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;FALSE&quot;, no trailer section is generated.</p>
-<h3>Example</h3>
-<p>&nbsp;&nbsp;&nbsp;d.mon start=PS<br/>
- Display raster map and vector polygons </p>
-<p>&nbsp;&nbsp;&nbsp;d.rast&nbsp;<i>somerastermap</i> </p>
-<p>&nbsp;&nbsp;&nbsp;d.vect map=<i>somevectormap</i>&nbsp;color=red<br/>
- Stop the driver subsequently. This will write a file named <i>map.ps</i> to be created in your current directory: </p>
-<p>&nbsp;&nbsp;&nbsp;d.mon stop=PS </p>
-<h2>NOTES</h2>
-<p> The resolution of the <i>PS</i> raster map is defined by the map extents. Use <i>g.region -p</i> to get the number of rows and cols and use the environment variables to set the PS size. If you would like a larger image, multiply both rows and cols by the same whole number to preserve the aspect ratio. </p>
-<p> GRASS_TRUECOLOR requires either PostScript level 2 or level 1 plus the colorimage and setrgbcolor operators (this is the case for colour printers which pre-date level 2 PostScript). </p>
-<p> Only masked images (d.rast -o, d.rgb -o, d.his -n) require PostScript level 3.</p>
-<h2>SEE ALSO</h2>
-<p> <i> HTML map driver, PNG driver, XDRIVER<br/>
- d.frame, d.out.file, d.mon, d.rast, d.vect </i></p>
-<h2>AUTHOR</h2>
-<p> Glynn Clements, 2007 </p>
-<p> <i>Last changed: $Date: 2007-08-23 15:39:39 +0200 (Thu, 23 Aug 2007) $</i> </p>
-<p> Full index </p>
-<p> � 2003-2008 GRASS Development Team </p>
+<h2>PostScript DISPLAY DRIVER</h2>
+<p><i>PS display driver</i> to create PostScript files.</p> <h2>DESCRIPTION</h2>
+<p>The PS driver generates a PostScript file from GRASS display commands.</p> <h2>USAGE</h2> <h3>Environment variables</h3>
+<p>The PS driver can be enabled by setting <b>GRASS_RENDER_IMMEDIATE</b> variable, eg. <br/>
+</p>
+<pre>export GRASS_RENDER_IMMEDIATE=ps
+</pre>
+<p>Several environment variables affect the operation of the PS driver:</p> <ul> <li><b>GRASS_RENDER_WIDTH=xxx</b> <br/> the width of the image map (default is 640).</li> <li><b>GRASS_RENDER_HEIGHT=yyy</b> <br/> the height of the image map (default is 480).</li> <li><b>GRASS_RENDER_TRUECOLOR=[TRUE|FALSE]</b> <br/> sets true-color support. Default is FALSE.</li> <li><b>GRASS_RENDER_FILE</b> <br/> name of output file. If it ends with &quot;.eps&quot; an EPS file will be created.</li> <li><b>GRASS_RENDER_PS_PAPER</b> <br/> sets the screen dimensions and margins to fit a standard paper size, see also GRASS_RENDER_WIDTH, GRASS_RENDER_HEIGHT.</li> <li><b>GRASS_RENDER_PS_LANDSCAPE</b> <br/> if TRUE, the screen is rotated 90 degrees counter-clockwise so that a &quot;landscape&quot; screen fits better on &quot;portrait&quot; paper.</li> <li><b>GRASS_RENDER_PS_HEADER</b> <br/> if FALSE, the output is appended to any existing file, and no prolog or setup sections are generated.</li> <li><b>GRASS_RENDER_PS_TRAILER</b> <br/> if FALSE, no trailer section is generated.</li>
+</ul> <h3>Example</h3>
+<pre>export GRASS_RENDER_IMMEDIATE=ps
+export GRASS_RENDER_TRUECOLOR=TRUE
+g.region raster=elevation
+d.rast elevation
+d.vect roadsmajor color=red
+</pre>
+<p>This writes a file named map.ps in your current directory.</p> <h2>NOTES</h2>
+<p>The resolution of the output files is defined by current region extents. Use g.region -p to get the number of rows and cols and use the environment variables to set the image size. If you would like a larger image, multiply both rows and cols by the same whole number to preserve the aspect ratio.</p>
+<p>GRASS_RENDER_TRUECOLOR requires either PostScript level 2 or level 1 plus the colorimage and setrgbcolor operators (this is the case for colour printers which pre-date level 2 PostScript).</p>
+<p>Masked images (d.rast, d.rgb, d.his -n) require PostScript level 3.</p> <h2>SEE ALSO</h2>
+<p><i></i> <i>Cairo driver,</i> <i>PNG driver,</i> <i>HTML driver,</i> <i>variables</i> <i></i> <br/> <i></i> <i>d.rast,</i> <i>d.vect,</i> <i>d.mon,</i> <i>d.erase,</i> <i>d.redraw</i> <i></i></p> <h2>AUTHOR</h2>
+<p>Glynn Clements, 2007</p> <h2>SOURCE CODE</h2>
+<p>Available at: PostScript DISPLAY DRIVER source code (history)</p>
+<p>Accessed: Tuesday Sep 08 11:53:12 2026</p>
+<p>Main index | Topics index | Keywords index | Graphical index | Full index</p>
+<p>© 2003-2026 GRASS Development Team, GRASS 8.5.0 Reference Manual</p>
