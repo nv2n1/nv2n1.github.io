@@ -11916,7 +11916,7 @@
 {"id": 302975, "section": "1", "name": "tsk_gettimes", "url": "/docs/linux/man/1-tsk_gettimes/", "title": "tsk_gettimes(1)", "description": "tsk_gettimes – Collect MAC times from a disk image into a body file."}
 {"id": 302976, "section": "1", "name": "tsk_loaddb", "url": "/docs/linux/man/1-tsk_loaddb/", "title": "tsk_loaddb(1)", "description": "tsk_loaddb – populate a SQLite database with metadata from a disk image"}
 {"id": 302977, "section": "1", "name": "tsk_recover", "url": "/docs/linux/man/1-tsk_recover/", "title": "tsk_recover(1)", "description": "tsk_recover – Export files from an image into a local directory"}
-{"id": 302978, "section": "1", "name": "tsocks", "url": "/docs/linux/man/1-tsocks/", "title": "tsocks(1)", "description": "tsocks – Shell wrapper to simplify the use of the"}
+{"id": 302978, "section": "1", "name": "tsocks", "url": "/docs/linux/man/1-tsocks/", "title": "tsocks(1)", "description": "tsocks – Shell wrapper to simplify the use of the tsocks(8) library to transparently allow an application to use a SOCKS proxy"}
 {"id": 302979, "section": "1", "name": "tsort", "url": "/docs/linux/man/1-tsort/", "title": "tsort(1)", "description": "tsort – perform topological sort"}
 {"id": 302980, "section": "1", "name": "tsplot", "url": "/docs/linux/man/1-tsplot/", "title": "tsplot(1)", "description": "tsplot – Plot several tsung logs on the same charts, for comparison purpose."}
 {"id": 302981, "section": "1", "name": "tsql", "url": "/docs/linux/man/1-tsql/", "title": "tsql(1)", "description": "tsql – utility to test FreeTDS connections and queries"}
@@ -11933,21 +11933,21 @@
 {"id": 302992, "section": "1", "name": "ttfdump", "url": "/docs/linux/man/1-ttfdump/", "title": "ttfdump(1)", "description": "ttfdump – Dumping the contents of a TrueType Font file"}
 {"id": 302993, "section": "1", "name": "ttftotype42", "url": "/docs/linux/man/1-ttftotype42/", "title": "ttftotype42(1)", "description": "ttftotype42 – create PostScript Type 42 wrapper of TrueType font"}
 {"id": 302994, "section": "1", "name": "ttmkfdir", "url": "/docs/linux/man/1-ttmkfdir/", "title": "ttmkfdir(1)", "description": "ttmkfdir – Utility to create fonts.scale files for truetype fonts"}
-{"id": 302995, "section": "1", "name": "ttree", "url": "/docs/linux/man/1-ttree/", "title": "ttree(1)", "description": ""}
+{"id": 302995, "section": "1", "name": "ttree", "url": "/docs/linux/man/1-ttree/", "title": "ttree(1)", "description": "Template::Tools::ttree – Process entire directory trees of templates"}
 {"id": 302996, "section": "1", "name": "ttv", "url": "/docs/linux/man/1-ttv/", "title": "ttv(1)", "description": "ttv – display TV/video on a tty"}
 {"id": 302997, "section": "1", "name": "ttx", "url": "/docs/linux/man/1-ttx/", "title": "ttx(1)", "description": "ttx – tool for manipulating TrueType and OpenType fonts"}
 {"id": 302998, "section": "1", "name": "ttx2xgf", "url": "/docs/linux/man/1-ttx2xgf/", "title": "ttx2xgf(1)", "description": "ttx2xgf – extracts instructions from a TTX file and creates an Xgridfit program."}
 {"id": 302999, "section": "1", "name": "tty", "url": "/docs/linux/man/1-tty/", "title": "tty(1)", "description": "tty – print the file name of the terminal connected to standard input"}
-{"id": 303000, "section": "1", "name": "tuxpaint-import", "url": "/docs/linux/man/1-tuxpaint-import/", "title": "tuxpaint-import(1)", "description": "tuxpaint-import — Import image files into Tux Paint(1)"}
-{"id": 303001, "section": "1", "name": "tuxpaint", "url": "/docs/linux/man/1-tuxpaint/", "title": "tuxpaint(1)", "description": "tuxpaint — \"Tux Paint\", a drawing program for young children."}
+{"id": 303000, "section": "1", "name": "tuxpaint-import", "url": "/docs/linux/man/1-tuxpaint-import/", "title": "tuxpaint-import(1)", "description": "tuxpaint-import – Import image files into Tux Paint(1)"}
+{"id": 303001, "section": "1", "name": "tuxpaint", "url": "/docs/linux/man/1-tuxpaint/", "title": "tuxpaint(1)", "description": "tuxpaint – \"Tux Paint\", a drawing program for young children."}
 {"id": 303002, "section": "1", "name": "tuxtype", "url": "/docs/linux/man/1-tuxtype/", "title": "tuxtype(1)", "description": "tuxtype – TuxTyping typing tutor"}
 {"id": 303003, "section": "1", "name": "tv_augment_tz", "url": "/docs/linux/man/1-tv_augment_tz/", "title": "tv_augment_tz(1)", "description": "tv_augment_tz – Convert floating time to explicit time."}
 {"id": 303004, "section": "1", "name": "tv_cat", "url": "/docs/linux/man/1-tv_cat/", "title": "tv_cat(1)", "description": "tv_cat – Concatenate XMLTV listings files."}
 {"id": 303005, "section": "1", "name": "tv_check", "url": "/docs/linux/man/1-tv_check/", "title": "tv_check(1)", "description": "tv_check – Check TV guide listings"}
-{"id": 303006, "section": "1", "name": "tv_count", "url": "/docs/linux/man/1-tv_count/", "title": "tv_count(1)", "description": ""}
+{"id": 303006, "section": "1", "name": "tv_count", "url": "/docs/linux/man/1-tv_count/", "title": "tv_count(1)", "description": "tv_count – Count (and print) the number of channels and programmes in an XMLTV file."}
 {"id": 303007, "section": "1", "name": "tv_extractinfo_ar", "url": "/docs/linux/man/1-tv_extractinfo_ar/", "title": "tv_extractinfo_ar(1)", "description": "tv_extractinfo_ar – read Spanish (Argentinean) language listings and extract info from programme descriptions."}
 {"id": 303008, "section": "1", "name": "tv_extractinfo_en", "url": "/docs/linux/man/1-tv_extractinfo_en/", "title": "tv_extractinfo_en(1)", "description": "tv_extractinfo_en – read English-language listings and extract info from programme descriptions."}
-{"id": 303009, "section": "1", "name": "tv_find_grabbers", "url": "/docs/linux/man/1-tv_find_grabbers/", "title": "tv_find_grabbers(1)", "description": ""}
+{"id": 303009, "section": "1", "name": "tv_find_grabbers", "url": "/docs/linux/man/1-tv_find_grabbers/", "title": "tv_find_grabbers(1)", "description": "tv_find_grabbers – Find all XMLTV grabbers that are installed on the system."}
 {"id": 303010, "section": "1", "name": "tv_grab_ch_search", "url": "/docs/linux/man/1-tv_grab_ch_search/", "title": "tv_grab_ch_search(1)", "description": "tv_grab_ch_search – Grab TV listings for Switzerland (from tv.search.ch webpage)."}
 {"id": 303011, "section": "1", "name": "tv_grab_combiner", "url": "/docs/linux/man/1-tv_grab_combiner/", "title": "tv_grab_combiner(1)", "description": "tv_grab_combiner – Grab listings by combining data from several grabbers."}
 {"id": 303012, "section": "1", "name": "tv_grab_es_laguiatv", "url": "/docs/linux/man/1-tv_grab_es_laguiatv/", "title": "tv_grab_es_laguiatv(1)", "description": "tv_grab_es_laguiatv – Alternative TV grabber for Spain."}
@@ -11958,11 +11958,11 @@
 {"id": 303017, "section": "1", "name": "tv_grab_fr", "url": "/docs/linux/man/1-tv_grab_fr/", "title": "tv_grab_fr(1)", "description": "tv_grab_fr – Grab TV listings for France."}
 {"id": 303018, "section": "1", "name": "tv_grab_fr_kazer", "url": "/docs/linux/man/1-tv_grab_fr_kazer/", "title": "tv_grab_fr_kazer(1)", "description": "tv_grab_fr_kazer – Grab TV listings from Kazer in France."}
 {"id": 303019, "section": "1", "name": "tv_grab_hr", "url": "/docs/linux/man/1-tv_grab_hr/", "title": "tv_grab_hr(1)", "description": "tv_grab_hr – Grab TV listings for Croatia."}
-{"id": 303020, "section": "1", "name": "tv_grab_huro", "url": "/docs/linux/man/1-tv_grab_huro/", "title": "tv_grab_huro(1)", "description": "tv_grab_huro – Grab TV listings for Hungary or Romania."}
+{"id": 303020, "section": "1", "name": "tv_grab_huro", "url": "/docs/linux/man/1-tv_grab_huro/", "title": "tv_grab_huro(1)", "description": "tv_grab_huro – Grab TV listings for Hungary."}
 {"id": 303021, "section": "1", "name": "tv_grab_il", "url": "/docs/linux/man/1-tv_grab_il/", "title": "tv_grab_il(1)", "description": "tv_grab_il – Grab TV listings for Israel."}
 {"id": 303022, "section": "1", "name": "tv_grab_is", "url": "/docs/linux/man/1-tv_grab_is/", "title": "tv_grab_is(1)", "description": "tv_grab_is – Grab TV listings for Iceland."}
 {"id": 303023, "section": "1", "name": "tv_grab_it", "url": "/docs/linux/man/1-tv_grab_it/", "title": "tv_grab_it(1)", "description": "tv_grab_it – Grab TV listings for Italy."}
-{"id": 303024, "section": "1", "name": "tv_grab_na_dd", "url": "/docs/linux/man/1-tv_grab_na_dd/", "title": "tv_grab_na_dd(1)", "description": "tv_grab_na_dd – Grab TV listings for North America using Schedules Direct"}
+{"id": 303024, "section": "1", "name": "tv_grab_na_dd", "url": "/docs/linux/man/1-tv_grab_na_dd/", "title": "tv_grab_na_dd(1)", "description": "tv_grab_na_dd – Grab TV listings for North America using Schedules Direct http://www.schedulesdirect.org"}
 {"id": 303025, "section": "1", "name": "tv_grab_na_dtv", "url": "/docs/linux/man/1-tv_grab_na_dtv/", "title": "tv_grab_na_dtv(1)", "description": "tv_grab_na_dtv – Grab TV listings from DirecTV."}
 {"id": 303026, "section": "1", "name": "tv_grab_no_gfeed", "url": "/docs/linux/man/1-tv_grab_no_gfeed/", "title": "tv_grab_no_gfeed(1)", "description": "tv_grab_no_gfeed – Grab TV listings for Norway."}
 {"id": 303027, "section": "1", "name": "tv_grab_pt", "url": "/docs/linux/man/1-tv_grab_pt/", "title": "tv_grab_pt(1)", "description": "tv_grab_pt – Grab TV listings for Portugal."}
@@ -11996,10 +11996,10 @@
 {"id": 303055, "section": "1", "name": "txt2man", "url": "/docs/linux/man/1-txt2man/", "title": "txt2man(1)", "description": "txt2man – convert flat ASCII text to man page format"}
 {"id": 303056, "section": "1", "name": "txt2mb", "url": "/docs/linux/man/1-txt2mb/", "title": "txt2mb(1)", "description": "mb2txt, txt2mb – fcitx table related tools"}
 {"id": 303057, "section": "1", "name": "txt2po", "url": "/docs/linux/man/1-txt2po/", "title": "txt2po(1)", "description": "txt2po – Convert plain text (.txt) files to Gettext PO localization files."}
-{"id": 303058, "section": "1", "name": "txt2regex", "url": "/docs/linux/man/1-txt2regex/", "title": "txt2regex(1)", "description": "txt2regex – a Regular Expression Wizard, written with bash2 builtins"}
+{"id": 303058, "section": "1", "name": "txt2regex", "url": "/docs/linux/man/1-txt2regex/", "title": "txt2regex(1)", "description": "txt2regex – console regular expression wizard"}
 {"id": 303059, "section": "1", "name": "txtconv", "url": "/docs/linux/man/1-txtconv/", "title": "txtconv(1)", "description": "txtconv – A tool to apply TECkit mappings to convert the encoding of a plain text file"}
 {"id": 303060, "section": "1", "name": "type", "url": "/docs/linux/man/1-type/", "title": "type(1)", "description": "type – write a description of command type"}
-{"id": 303061, "section": "1", "name": "typefortune", "url": "/docs/linux/man/1-typefortune/", "title": "typefortune(1)", "description": "typefortune – manual page for typefortune (part of gtypist)"}
+{"id": 303061, "section": "1", "name": "typefortune", "url": "/docs/linux/man/1-typefortune/", "title": "typefortune(1)", "description": "typefortune – generate a .typ file and call gtypist to run this file"}
 {"id": 303062, "section": "1", "name": "typeset", "url": "/docs/linux/man/1-typeset/", "title": "typeset(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 303063, "section": "1", "name": "tz_convert", "url": "/docs/linux/man/1-tz_convert/", "title": "tz_convert(1)", "description": "tz_convert – Timezone converter from operating system tz format into libical format used by Orage and several other calander tools."}
 {"id": 303064, "section": "1", "name": "tzselect", "url": "/docs/linux/man/1-tzselect/", "title": "tzselect(1)", "description": "tzselect – view timezones"}
@@ -12012,7 +12012,7 @@
 {"id": 303071, "section": "1", "name": "ucf", "url": "/docs/linux/man/1-ucf/", "title": "ucf(1)", "description": "ucf – Update Configuration File: preserve user changes in configuration files"}
 {"id": 303072, "section": "1", "name": "ucfq", "url": "/docs/linux/man/1-ucfq/", "title": "ucfq(1)", "description": "ucfq – query ucf database"}
 {"id": 303073, "section": "1", "name": "ucfr", "url": "/docs/linux/man/1-ucfr/", "title": "ucfr(1)", "description": "ucfr – Update Configuration File Registry: associate packages with configuration files"}
-{"id": 303074, "section": "1", "name": "uchardet", "url": "/docs/linux/man/1-uchardet/", "title": "uchardet(1)", "description": "uchardet – universalchardet (Universal Charset Detector)"}
+{"id": 303074, "section": "1", "name": "uchardet", "url": "/docs/linux/man/1-uchardet/", "title": "uchardet(1)", "description": "uchardet – Universal Charset Detector"}
 {"id": 303075, "section": "1", "name": "uclampset", "url": "/docs/linux/man/1-uclampset/", "title": "uclampset(1)", "description": "uclampset – manipulate the utilization clamping attributes of the system or a process"}
 {"id": 303076, "section": "1", "name": "ucmatose", "url": "/docs/linux/man/1-ucmatose/", "title": "ucmatose(1)", "description": "ucmatose – RDMA CM connection and simple ping-pong test."}
 {"id": 303077, "section": "1", "name": "uconv", "url": "/docs/linux/man/1-uconv/", "title": "uconv(1)", "description": "uconv – convert data from one encoding to another"}

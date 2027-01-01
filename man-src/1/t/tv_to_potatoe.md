@@ -8,14 +8,10 @@ url: "/docs/linux/man/1-tv_to_potatoe/"
 description: "tv_to_potatoe – Convert XMLTV listings to potatoe format."
 ---
 
-<p> tv_to_potatoe &#8211; Convert XMLTV listings to potatoe format. </p>
-<h2>SYNOPSIS</h2>
-<p> tv_to_potatoe [--help] [--outdir PATH] [--lang LANGUAGE] [FILE&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> Read XMLTV data and output potatoe files to either the current working directory or the specified one. </p>
-<p> <code>--outdir </code><code>PATH</code> write to PATH rather than current working directory </p>
-<p> <code>--lang </code><code>LANGUAGE</code> the LANGUAGE you prefer. This argument may be specified multiple times. If no <code>--lang</code> arguments are provided, German is used as the language of choice, followed by English.</p>
-<h2>SEE ALSO</h2>
-<p> <i>xmltv</i>(5).</p>
-<h2>AUTHOR</h2>
-<p> Stefan Siegl, ssiegl [at] gmx.de </p>
+<p>tv_to_potatoe – Convert XMLTV listings to potatoe format.</p> <h2>SYNOPSIS</h2>
+<pre><code>tv_to_potatoe [--help] [--outdir PATH] [--lang LANGUAGE] [FILE...]</code></pre><h2>DESCRIPTION</h2>
+<p>Read XMLTV data and output potatoe files to either the current working directory or the specified one.</p>
+<p><b>--outdir PATH</b> write to PATH rather than current working directory</p>
+<p><b>--lang LANGUAGE</b> the LANGUAGE you prefer. This argument may be specified multiple times. If no <b>--lang</b> arguments are provided, German is used as the language of choice, followed by English.</p> <h2>SEE ALSO</h2>
+<p><b>xmltv</b>(5).</p> <h2>AUTHOR</h2>
+<p>Stefan Siegl, ssiegl@gmx.de</p>
