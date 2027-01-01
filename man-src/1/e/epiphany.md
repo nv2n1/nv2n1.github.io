@@ -5,39 +5,12 @@ name: "epiphany"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-epiphany/"
-description: "epiphany – simple to use web browser for GNOME"
+description: "epiphany – A simple, clean, beautiful view of the web"
 ---
 
-<p> epiphany &#8211; simple to use web browser for GNOME</p>
-<h2>SYNOPSIS</h2>
-<p> <code>epiphany</code> [<i>OPTION</i>&#8230;] [url]</p>
-<h2>DESCRIPTION</h2>
-<p> Help options</p>
-<dl>
-<dt>-?, <code>--help</code></dt>
-<dd> Show help options</dd></dl>
-<p> Application options</p>
-<dl>
-<dt><code>-n</code>, <code>--new-tab</code></dt>
-<dd> Open a new tab in an existing browser window</dd>
-<dt><code>--new-window</code></dt>
-<dd> Open a new browser window</dd>
-<dt><code>-b</code>, <code>--bookmarks-editor</code></dt>
-<dd> Launch the bookmarks editor</dd>
-<dt><code>--import-bookmarks</code>=<i>FILE</i></dt>
-<dd> Import bookmarks from the given file</dd>
-<dt><code>-l</code>, <code>--load-session</code>=<i>FILE</i></dt>
-<dd> Load the given session file</dd>
-<dt><code>-t</code>, <code>--add-bookmark</code>=<i>URL</i></dt>
-<dd> Add a bookmark</dd>
-<dt><code>--private-instance</code></dt>
-<dd> Start a private instance</dd>
-<dt><code>--profile</code>=<i>FILE</i></dt>
-<dd> Profile directory to use in the private instance</dd>
-<dt><code>--display</code>=<i>DISPLAY</i></dt>
-<dd> X display to use</dd>
-<dt><code>--version</code></dt>
-<dd> Show version</dd></dl>
-<p> Epiphany has a comprehensive help system. Run the browser and select <code>Help</code> from the menu.</p>
-<h2>AUTHOR</h2>
-<p> Written by Marco Pesenti Gritti, Christian Persch and others. </p>
+<p>epiphany - A simple, clean, beautiful view of the web</p> <h2>SYNOPSIS</h2>
+<pre><code>epiphany [OPTION...] [URL...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>epiphany</b> is the codename of GNOME Web, the web browser designed for the GNOME desktop. It offers first-class GNOME integration, using WebKitGTK for web rendering.</p> <h2>OPTIONS</h2>
+<p><b>--new-window</b></p> <p>Open a new browser window instead of a new tab</p><p><b>-l</b>, <b>--load-session</b>=<i>FILE</i></p> <p>Load the given session state file</p><p><b>-i</b>, <b>--incognito-mode</b></p> <p>Start an instance with read-only user data, for browsing without storing history on your computer</p><p><b>-p</b>, <b>--private-instance</b></p> <p>Start a temporary instance without any user data, for testing</p><p><b>-a</b>, <b>--application-mode</b>=<i>BASENAME</i></p> <p>Start a private instance in web application mode (requires passing either desktop file basename or <b>--profile</b>)</p><p><b>--automation-mode</b></p> <p>Start a private instance for WebDriver control</p><p><b>--profile</b>=<i>FILE</i></p> <p>Start using a custom profile directory for user data</p><p><b>--search</b>=<i>TERM</i></p> <p>Initiate search with given search term</p><p><b>-?</b>, <b>--help</b></p> <p>Show help options</p><p><b>--version</b></p> <p>Show version</p><p>Epiphany has a comprehensive help system. Run the browser and select <b>Help</b> from the menu.</p> <h2>AUTHOR</h2>
+<p>Epiphany has been developed by Marco Pesenti Gritti (in memoriam), Christian Persch, Xan Lopez, Carlos Garcia Campos, Claudio Saavedra, Michael Catanzaro, Jan-Michael Brummer, Alice Mikhaylenko, Patrick Griffis, and many others.</p> <h2>Copyright</h2>
+<p>Copyright 2006-2025 GNOME Foundation</p>

@@ -8,77 +8,45 @@ url: "/docs/linux/man/1-ecpg/"
 description: "ecpg – embedded SQL C preprocessor"
 ---
 
-<p> ecpg &#8211; embedded SQL C preprocessor </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>ecpg</code> [<i>option</i>&#8230;] <i>file</i>&#8230;</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>ecpg</code></p>
-<dd>is the embedded SQL preprocessor for C programs. It converts C programs with embedded SQL statements to normal C code by replacing the SQL invocations with special function calls. The output files can then be processed with any C compiler tool chain. </dd>
-<p> <code>ecpg</code> will convert each input file given on the command line to the corresponding C output file. Input files preferably have the extension .pgc, in which case the extension will be replaced by .c to determine the output file name. If the extension of the input file is not .pgc, then the output file name is computed by appending .c to the full file name. The output file name can also be overridden using the <code>-o</code> option. </p>
-<p> This reference page does not describe the embedded SQL language. See Chapter 33, ECPG &#8211; Embedded SQL in C, in the documentation for more information on that topic.</p>
-<h2>OPTIONS</h2>
-<p> <code>ecpg</code> accepts the following command-line arguments: </p>
-<p> <code>-c</code></p>
-<dl>
-<dd> Automatically generate certain C code from SQL code. Currently, this works for EXEC SQL TYPE.</dd></dl>
-<p> <code>-C </code><i>mode</i></p>
-<dl>
-<dd> Set a compatibility mode. <i>mode</i> can be INFORMIX or INFORMIX_SE.</dd></dl>
-<p> <code>-D </code><i>symbol</i></p>
-<dl>
-<dd> Define a C preprocessor symbol.</dd></dl>
-<p> <code>-h </code></p>
-<dl>
-<dd> Parse a header file, this option includes otion <code>-c</code>.</dd></dl>
-<p> <code>-i</code></p>
-<dl>
-<dd> Parse system include files as well.</dd></dl>
-<p> <code>-I </code><i>directory</i></p>
-<dl>
-<dd> Specify an additional include path, used to find files included via EXEC SQL INCLUDE. Defaults are . (current directory), /usr/local/include, the PostgreSQL include directory which is defined at compile time (default: /usr/local/pgsql/include), and /usr/include, in that order.</dd></dl>
-<p> <code>-o </code><i>filename</i></p>
-<dl>
-<dd> Specifies that <code>ecpg</code> should write all its output to the given <i>filename</i>.</dd></dl>
-<p> <code>-r </code><i>option</i></p>
-<dl>
-<dd> Selects run-time behavior. <i>Option</i> can be one of the following: </dd>
-<p> <code>no_indicator</code></p>
-<dl>
-<dd> Do not use indicators but instead use special values to represent null values. Historically there have been databases using this approach.</dd></dl>
-<p> <code>prepare</code></p>
-<dl>
-<dd> Prepare all statements before using them. Libecpg will keep a cache of prepared statements and reuse a statement if it gets executed again. If the cache runs full, libecpg will free the least used statement.</dd></dl>
-<p> <code>questionmarks</code></p>
-<dl>
-<dd> Allow question mark as placeholder for compatibility reasons. This used to be the default long ago.</dd></dl>
-</dl>
-<p> <code>--regression</code></p>
-<dl>
-<dd> Run in regression testing mode.</dd></dl>
-<p> <code>-t</code></p>
-<dl>
-<dd> Turn on autocommit of transactions. In this mode, each SQL command is automatically committed unless it is inside an explicit transaction block. In the default mode, commands are committed only when <code>EXEC SQL COMMIT</code> is issued.</dd></dl>
-<p> <code>-v</code></p>
-<dl>
-<dd> Print additional information including the version and the &quot;include&quot; path.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Print the ecpg version and exit.</dd></dl>
-<p> <code>-?</code>, <code>--help</code></p>
-<dl>
-<dd> Show help about ecpg command line arguments, and exit.</dd></dl>
-<h2>NOTES</h2>
-<p> When compiling the preprocessed C code files, the compiler needs to be able to find the ECPG header files in the PostgreSQL include directory. Therefore, you might have to use the <code>-I</code> option when invoking the compiler (e.g., -I/usr/local/pgsql/include). </p>
-<p> Programs using C code with embedded SQL have to be linked against the libecpg library, for example using the linker options -L/usr/local/pgsql/lib -lecpg. </p>
-<p> The value of either of these directories that is appropriate for the installation can be found out using <code><a href="/docs/linux/man/1-pg_config/">pg_config</a></code>(1).</p>
-<h2>EXAMPLES</h2>
-<p> If you have an embedded SQL C source file named prog1.pgc, you can create an executable program using the following sequence of commands: </p>
-<dl>
-<dd>
-<pre>
-ecpg prog1.pgc
+<p>ecpg – embedded SQL C preprocessor</p> <h2>SYNOPSIS</h2>
+<pre><code>ecpg [option...] file...</code></pre><h2>DESCRIPTION</h2>
+<p><b>ecpg</b> is the embedded SQL preprocessor for C programs. It converts C programs with embedded SQL statements to normal C code by replacing the SQL invocations with special function calls. The output files can then be processed with any C compiler tool chain.</p>
+<p><b>ecpg</b> will convert each input file given on the command line to the corresponding C output file. If an input file name does not have any extension, .pgc is assumed. The file's extension will be replaced by .c to construct the output file name. But the output file name can be overridden using the <b>-o</b> option.</p>
+<p>If an input file name is just -, <b>ecpg</b> reads the program from standard input (and writes to standard output, unless that is overridden with <b>-o</b>).</p>
+<p>This reference page does not describe the embedded SQL language. See Chapter 34 for more information on that topic.</p> <h2>OPTIONS</h2>
+<p><b>ecpg</b> accepts the following command-line arguments:</p>
+<p><b>-c</b></p>
+<p>Automatically generate certain C code from SQL code. Currently, this works for EXEC SQL TYPE.</p>
+<p><b>-C </b><b></b><i>mode</i></p>
+<p>Set a compatibility mode. <i>mode</i> can be INFORMIX, INFORMIX_SE, or ORACLE.</p>
+<p><b>-D </b><b></b><i>symbol</i><b>[=</b><b></b><i>value</i><b>]</b></p>
+<p>Define a preprocessor symbol, equivalently to the <b>EXEC SQL DEFINE</b> directive. If no <i>value</i> is specified, the symbol is defined with the value 1.</p>
+<p><b>-h</b></p>
+<p>Process header files. When this option is specified, the output file extension becomes .h not .c, and the default input file extension is .pgh not .pgc. Also, the <b>-c</b> option is forced on.</p>
+<p><b>-i</b></p>
+<p>Parse system include files as well.</p>
+<p><b>-I </b><b></b><i>directory</i></p>
+<p>Specify an additional include path, used to find files included via EXEC SQL INCLUDE. Defaults are . (current directory), /usr/local/include, the PostgreSQL include directory which is defined at compile time (default: /usr/local/pgsql/include), and /usr/include, in that order.</p>
+<p><b>-o </b><b></b><i>filename</i></p>
+<p>Specifies that <b>ecpg</b> should write all its output to the given <i>filename</i>. Write -o - to send all output to standard output.</p>
+<p><b>-r </b><b></b><i>option</i></p>
+<p>Selects run-time behavior. <i>Option</i> can be one of the following:</p><p><b>no_indicator</b></p>
+<p>Do not use indicators but instead use special values to represent null values. Historically there have been databases using this approach.</p>
+<p><b>prepare</b></p>
+<p>Prepare all statements before using them. Libecpg will keep a cache of prepared statements and reuse a statement if it gets executed again. If the cache runs full, libecpg will free the least used statement.</p>
+<p><b>questionmarks</b></p>
+<p>Allow question mark as placeholder for compatibility reasons. This used to be the default long ago.</p> <p><b>-t</b></p>
+<p>Turn on autocommit of transactions. In this mode, each SQL command is automatically committed unless it is inside an explicit transaction block. In the default mode, commands are committed only when <b>EXEC SQL COMMIT</b> is issued.</p>
+<p><b>-v</b></p>
+<p>Print additional information including the version and the &quot;include&quot; path.</p>
+<p><b>--version</b></p>
+<p>Print the ecpg version and exit.</p>
+<p><b>-?</b> <br/> <b>--help</b></p>
+<p>Show help about ecpg command line arguments, and exit.</p> <h2>NOTES</h2>
+<p>When compiling the preprocessed C code files, the compiler needs to be able to find the ECPG header files in the PostgreSQL include directory. Therefore, you might have to use the <b>-I</b> option when invoking the compiler (e.g., -I/usr/local/pgsql/include).</p>
+<p>Programs using C code with embedded SQL have to be linked against the libecpg library, for example using the linker options -L/usr/local/pgsql/lib -lecpg.</p>
+<p>The value of either of these directories that is appropriate for the installation can be found out using <b><a href="/docs/linux/man/1-pg_config/">pg_config</a></b>(1).</p> <h2>EXAMPLES</h2>
+<p>If you have an embedded SQL C source file named prog1.pgc, you can create an executable program using the following sequence of commands:</p>
+ <pre>ecpg prog1.pgc
 cc -I/usr/local/pgsql/include -c prog1.c
-cc -o prog1 prog1.o -L/usr/local/pgsql/lib -lecpg
-</pre>
-</dd></dl>
+cc -o prog1 prog1.o -L/usr/local/pgsql/lib -lecpg</pre>

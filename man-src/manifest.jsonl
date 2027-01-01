@@ -2586,7 +2586,7 @@
 {"id": 293593, "section": "1", "name": "dvdisaster", "url": "/docs/linux/man/1-dvdisaster/", "title": "dvdisaster(1)", "description": "DVDISASTER – data loss/scratch/aging protection for optical media"}
 {"id": 293594, "section": "1", "name": "dvdunauthor", "url": "/docs/linux/man/1-dvdunauthor/", "title": "dvdunauthor(1)", "description": "dvdunauthor – Decodes DVD-Video file structure"}
 {"id": 293595, "section": "1", "name": "dvdxchap", "url": "/docs/linux/man/1-dvdxchap/", "title": "dvdxchap(1)", "description": "dvdxchap – Extract chapter information from DVDs"}
-{"id": 293596, "section": "1", "name": "dvgrab", "url": "/docs/linux/man/1-dvgrab/", "title": "dvgrab(1)", "description": "dvgrab — Capture DV or MPEG-2 Transport Stream (HDV) video and audio data from FireWire"}
+{"id": 293596, "section": "1", "name": "dvgrab", "url": "/docs/linux/man/1-dvgrab/", "title": "dvgrab(1)", "description": "dvgrab – Capture DV or MPEG-2 Transport Stream (HDV) video and audio data from FireWire"}
 {"id": 293597, "section": "1", "name": "dvi2fax", "url": "/docs/linux/man/1-dvi2fax/", "title": "dvi2fax(1)", "description": "dvi2fax – convert a TeX DVI file to G3 fax format"}
 {"id": 293598, "section": "1", "name": "dvi2tty", "url": "/docs/linux/man/1-dvi2tty/", "title": "dvi2tty(1)", "description": "dvi2tty – preview a TeX DVI file on an ordinary ASCII terminal"}
 {"id": 293599, "section": "1", "name": "dviasm", "url": "/docs/linux/man/1-dviasm/", "title": "dviasm(1)", "description": "DVIasm – a TeX utility program for editing DVI files directly"}
@@ -2652,8 +2652,8 @@
 {"id": 293659, "section": "1", "name": "echoping_postgresql", "url": "/docs/linux/man/1-echoping_postgresql/", "title": "echoping_postgresql(1)", "description": "echoping_postgresql – echoping plugin which connects to a PostgreSQL RDBMS server"}
 {"id": 293660, "section": "1", "name": "echoping_whois", "url": "/docs/linux/man/1-echoping_whois/", "title": "echoping_whois(1)", "description": "echoping_whois – echoping plugin which connects to a whois server"}
 {"id": 293661, "section": "1", "name": "echoscu", "url": "/docs/linux/man/1-echoscu/", "title": "echoscu(1)", "description": "echoscu – DICOM verification (C-ECHO) SCU"}
-{"id": 293662, "section": "1", "name": "ecl-config", "url": "/docs/linux/man/1-ecl-config/", "title": "ecl-config(1)", "description": "ecl-config – Embeddable Common LISP configuration query"}
-{"id": 293663, "section": "1", "name": "ecl", "url": "/docs/linux/man/1-ecl/", "title": "ecl(1)", "description": "ecl – Embeddable Common LISP"}
+{"id": 293662, "section": "1", "name": "ecl-config", "url": "/docs/linux/man/1-ecl-config/", "title": "ecl-config(1)", "description": "ecl-config – Embeddable Common Lisp configuration query"}
+{"id": 293663, "section": "1", "name": "ecl", "url": "/docs/linux/man/1-ecl/", "title": "ecl(1)", "description": "ecl – Embeddable Common Lisp"}
 {"id": 293664, "section": "1", "name": "ecpg", "url": "/docs/linux/man/1-ecpg/", "title": "ecpg(1)", "description": "ecpg – embedded SQL C preprocessor"}
 {"id": 293665, "section": "1", "name": "ecryptfs-add-passphrase", "url": "/docs/linux/man/1-ecryptfs-add-passphrase/", "title": "ecryptfs-add-passphrase(1)", "description": "ecryptfs-add-passphrase – add an eCryptfs mount passphrase to the kernel keyring."}
 {"id": 293666, "section": "1", "name": "ecryptfs-find", "url": "/docs/linux/man/1-ecryptfs-find/", "title": "ecryptfs-find(1)", "description": "ecryptfs-find – use inode numbers to match encrypted/decrypted filenames"}
@@ -2725,24 +2725,24 @@
 {"id": 293732, "section": "1", "name": "empathy-accounts", "url": "/docs/linux/man/1-empathy-accounts/", "title": "empathy-accounts(1)", "description": "empathy-accounts – Accounts configuration dialog for Empathy instant messaging client"}
 {"id": 293733, "section": "1", "name": "empathy", "url": "/docs/linux/man/1-empathy/", "title": "empathy(1)", "description": "empathy – GNOME multi-protocol chat and call client"}
 {"id": 293734, "section": "1", "name": "enable", "url": "/docs/linux/man/1-enable/", "title": "enable(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
-{"id": 293735, "section": "1", "name": "enblend", "url": "/docs/linux/man/1-enblend/", "title": "enblend(1)", "description": "enblend – manual page for enblend 4.1.1"}
+{"id": 293735, "section": "1", "name": "enblend", "url": "/docs/linux/man/1-enblend/", "title": "enblend(1)", "description": "enblend – combine images using a multiresolution spline"}
 {"id": 293736, "section": "1", "name": "enc2xs", "url": "/docs/linux/man/1-enc2xs/", "title": "enc2xs(1)", "description": "enc2xs – - Perl Encode Module Generator"}
-{"id": 293737, "section": "1", "name": "enca", "url": "/docs/linux/man/1-enca/", "title": "enca(1)", "description": "enca — detect and convert encoding of text files"}
+{"id": 293737, "section": "1", "name": "enca", "url": "/docs/linux/man/1-enca/", "title": "enca(1)", "description": "enca – detect and convert encoding of text files"}
 {"id": 293738, "section": "1", "name": "encfs", "url": "/docs/linux/man/1-encfs/", "title": "encfs(1)", "description": "encfs – mounts or creates an encrypted virtual filesystem"}
 {"id": 293739, "section": "1", "name": "encfsctl", "url": "/docs/linux/man/1-encfsctl/", "title": "encfsctl(1)", "description": "encfsctl – administrative tool for working with EncFS filesystems"}
 {"id": 293740, "section": "1", "name": "encfssh", "url": "/docs/linux/man/1-encfssh/", "title": "encfssh(1)", "description": "encfssh – mount encrypted virtual filesystem and start shell"}
 {"id": 293741, "section": "1", "name": "encguess", "url": "/docs/linux/man/1-encguess/", "title": "encguess(1)", "description": "encguess – guess character encodings of files"}
 {"id": 293742, "section": "1", "name": "enchant-2", "url": "/docs/linux/man/1-enchant-2/", "title": "enchant-2(1)", "description": "Enchant – a spellchecker"}
-{"id": 293743, "section": "1", "name": "enchant-lsmod-2", "url": "/docs/linux/man/1-enchant-lsmod-2/", "title": "enchant-lsmod-2(1)", "description": "Enchant – list provider and dictionary information"}
+{"id": 293743, "section": "1", "name": "enchant-lsmod-2", "url": "/docs/linux/man/1-enchant-lsmod-2/", "title": "enchant-lsmod-2(1)", "description": "enchant-lsmod – list provider and dictionary information"}
 {"id": 293744, "section": "1", "name": "enchant-lsmod", "url": "/docs/linux/man/1-enchant-lsmod/", "title": "enchant-lsmod(1)", "description": "enchant-lsmod – Show information about available spell-checking modules and dictionaries."}
 {"id": 293745, "section": "1", "name": "enchant", "url": "/docs/linux/man/1-enchant/", "title": "enchant(1)", "description": "Enchant – a spellchecker"}
 {"id": 293746, "section": "1", "name": "encode_keychange", "url": "/docs/linux/man/1-encode_keychange/", "title": "encode_keychange(1)", "description": "encode_keychange – produce the KeyChange string for SNMPv3"}
 {"id": 293747, "section": "1", "name": "encodedv", "url": "/docs/linux/man/1-encodedv/", "title": "encodedv(1)", "description": "encodedv – encode a series of images to a digital video stream"}
 {"id": 293748, "section": "1", "name": "enemies-of-carlotta", "url": "/docs/linux/man/1-enemies-of-carlotta/", "title": "enemies-of-carlotta(1)", "description": "enemies-of-carlotta – a simple mailing list manager"}
-{"id": 293749, "section": "1", "name": "enfuse", "url": "/docs/linux/man/1-enfuse/", "title": "enfuse(1)", "description": "enfuse – manual page for enfuse 4.1.1"}
+{"id": 293749, "section": "1", "name": "enfuse", "url": "/docs/linux/man/1-enfuse/", "title": "enfuse(1)", "description": "enfuse – poor man's HDR"}
 {"id": 293750, "section": "1", "name": "engrampa", "url": "/docs/linux/man/1-engrampa/", "title": "engrampa(1)", "description": "Engrampa – Archive Manager for MATE"}
 {"id": 293751, "section": "1", "name": "enscript", "url": "/docs/linux/man/1-enscript/", "title": "enscript(1)", "description": "enscript – convert text files to PostScript, HTML, RTF, ANSI, and overstrikes"}
-{"id": 293752, "section": "1", "name": "entangle", "url": "/docs/linux/man/1-entangle/", "title": "entangle(1)", "description": ""}
+{"id": 293752, "section": "1", "name": "entangle", "url": "/docs/linux/man/1-entangle/", "title": "entangle(1)", "description": "entangle – tethered camera control & capture"}
 {"id": 293753, "section": "1", "name": "entertainer", "url": "/docs/linux/man/1-entertainer/", "title": "entertainer(1)", "description": "entertainer – Media Center for the GNOME/Xfce Desktop"}
 {"id": 293754, "section": "1", "name": "entr", "url": "/docs/linux/man/1-entr/", "title": "entr(1)", "description": "entr – run arbitrary commands when files change"}
 {"id": 293755, "section": "1", "name": "env", "url": "/docs/linux/man/1-env/", "title": "env(1)", "description": "env – run a program in a modified environment"}
@@ -2752,7 +2752,7 @@
 {"id": 293759, "section": "1", "name": "eom", "url": "/docs/linux/man/1-eom/", "title": "eom(1)", "description": "eom – The Eye of MATE Image Viewer"}
 {"id": 293760, "section": "1", "name": "epdfview", "url": "/docs/linux/man/1-epdfview/", "title": "epdfview(1)", "description": "epdfview – view PDF documents"}
 {"id": 293761, "section": "1", "name": "epic", "url": "/docs/linux/man/1-epic/", "title": "epic(1)", "description": "epic – Internet Relay Chat client for UNIX like systems"}
-{"id": 293762, "section": "1", "name": "epiphany", "url": "/docs/linux/man/1-epiphany/", "title": "epiphany(1)", "description": "epiphany – simple to use web browser for GNOME"}
+{"id": 293762, "section": "1", "name": "epiphany", "url": "/docs/linux/man/1-epiphany/", "title": "epiphany(1)", "description": "epiphany – A simple, clean, beautiful view of the web"}
 {"id": 293763, "section": "1", "name": "eplain", "url": "/docs/linux/man/1-eplain/", "title": "eplain(1)", "description": "eplain – expanded plain TeX"}
 {"id": 293764, "section": "1", "name": "eps2eps", "url": "/docs/linux/man/1-eps2eps/", "title": "eps2eps(1)", "description": "ps2ps, eps2eps – Ghostscript PostScript \"distiller\""}
 {"id": 293765, "section": "1", "name": "epsffit", "url": "/docs/linux/man/1-epsffit/", "title": "epsffit(1)", "description": "epsffit"}
@@ -2802,7 +2802,7 @@
 {"id": 293809, "section": "1", "name": "etags-emacs", "url": "/docs/linux/man/1-etags-emacs/", "title": "etags-emacs(1)", "description": "etags, ctags – generate tag file for Emacs, vi"}
 {"id": 293810, "section": "1", "name": "etags", "url": "/docs/linux/man/1-etags/", "title": "etags(1)", "description": "ctags – Generate tag files for source code"}
 {"id": 293811, "section": "1", "name": "etex", "url": "/docs/linux/man/1-etex/", "title": "etex(1)", "description": "etex – extended (plain) TeX"}
-{"id": 293812, "section": "1", "name": "etf2ly", "url": "/docs/linux/man/1-etf2ly/", "title": "etf2ly(1)", "description": "etf2ly – manual page for etf2ly (LilyPond) 2.12.2"}
+{"id": 293812, "section": "1", "name": "etf2ly", "url": "/docs/linux/man/1-etf2ly/", "title": "etf2ly(1)", "description": "etf2ly – manual page for etf2ly (LilyPond) 2.24.4"}
 {"id": 293813, "section": "1", "name": "etherape", "url": "/docs/linux/man/1-etherape/", "title": "etherape(1)", "description": "etherape – graphical network traffic browser"}
 {"id": 293814, "section": "1", "name": "ethstatus", "url": "/docs/linux/man/1-ethstatus/", "title": "ethstatus(1)", "description": "ethstatus – Console-based ethernet statistics monitor"}
 {"id": 293815, "section": "1", "name": "euare-accountaliascreate", "url": "/docs/linux/man/1-euare-accountaliascreate/", "title": "euare-accountaliascreate(1)", "description": "euare-accountaliascreate – Create an alias for an account, a.k.a. an account name"}
@@ -3143,17 +3143,17 @@
 {"id": 294153, "section": "1", "name": "evim", "url": "/docs/linux/man/1-evim/", "title": "evim(1)", "description": "evim – easy Vim, edit a file with Vim and setup for modeless editing"}
 {"id": 294154, "section": "1", "name": "evince-previewer", "url": "/docs/linux/man/1-evince-previewer/", "title": "evince-previewer(1)", "description": "evince-previewer – show a printing preview of PostScript and PDF documents"}
 {"id": 294155, "section": "1", "name": "evince-thumbnailer", "url": "/docs/linux/man/1-evince-thumbnailer/", "title": "evince-thumbnailer(1)", "description": "evince-thumbnailer – create png thumbnails from PostScript and PDF documents"}
-{"id": 294156, "section": "1", "name": "evince", "url": "/docs/linux/man/1-evince/", "title": "evince(1)", "description": "evince – GNOME document viewer"}
+{"id": 294156, "section": "1", "name": "evince", "url": "/docs/linux/man/1-evince/", "title": "evince(1)", "description": "evince – document viewer"}
 {"id": 294157, "section": "1", "name": "evtest-capture", "url": "/docs/linux/man/1-evtest-capture/", "title": "evtest-capture(1)", "description": "evtest-capture – Input device event capture program"}
 {"id": 294158, "section": "1", "name": "evtest", "url": "/docs/linux/man/1-evtest/", "title": "evtest(1)", "description": "evtest – Input device event monitor and query tool"}
 {"id": 294159, "section": "1", "name": "ex", "url": "/docs/linux/man/1-ex/", "title": "ex(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 294160, "section": "1", "name": "examiner", "url": "/docs/linux/man/1-examiner/", "title": "examiner(1)", "description": "examiner – A ELF binary executable analyzer"}
 {"id": 294161, "section": "1", "name": "exec", "url": "/docs/linux/man/1-exec/", "title": "exec(1)", "description": "exec – execute commands and open, close, or copy file descriptors"}
-{"id": 294162, "section": "1", "name": "exempi", "url": "/docs/linux/man/1-exempi/", "title": "exempi(1)", "description": ""}
+{"id": 294162, "section": "1", "name": "exempi", "url": "/docs/linux/man/1-exempi/", "title": "exempi(1)", "description": "exempi – command line tool to manipulate XMP metadata"}
 {"id": 294163, "section": "1", "name": "exfalso", "url": "/docs/linux/man/1-exfalso/", "title": "exfalso(1)", "description": "exfalso – audio tag editor"}
 {"id": 294164, "section": "1", "name": "exifautotran", "url": "/docs/linux/man/1-exifautotran/", "title": "exifautotran(1)", "description": "exifautotran – Transforms Exif files so that Orientation becomes 1"}
 {"id": 294165, "section": "1", "name": "exiftool", "url": "/docs/linux/man/1-exiftool/", "title": "exiftool(1)", "description": "exiftool – Read and write meta information in files"}
-{"id": 294166, "section": "1", "name": "exiftran", "url": "/docs/linux/man/1-exiftran/", "title": "exiftran(1)", "description": "exiftran – transform digital camera jpeg images # #"}
+{"id": 294166, "section": "1", "name": "exiftran", "url": "/docs/linux/man/1-exiftran/", "title": "exiftran(1)", "description": "exiftran – transform digital camera jpeg images"}
 {"id": 294167, "section": "1", "name": "exit", "url": "/docs/linux/man/1-exit/", "title": "exit(1)", "description": "exit – cause the shell to exit"}
 {"id": 294168, "section": "1", "name": "exiv2", "url": "/docs/linux/man/1-exiv2/", "title": "exiv2(1)", "description": "exiv2 – Image metadata manipulation tool"}
 {"id": 294169, "section": "1", "name": "exo-csource", "url": "/docs/linux/man/1-exo-csource/", "title": "exo-csource(1)", "description": "exo-csource – C code generation utility for arbitrary data"}
