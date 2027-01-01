@@ -1,4 +1,4 @@
-# bulk-621.state - 250 changed (0 updated, 250 added, 20838 lines)
+# bulk-621.state - 248 changed (0 updated, 248 added, 20818 lines)
 3:Log::Log4perl::Appender::Buffer
 3:Log::Log4perl::Appender::DBI
 3:Log::Log4perl::Appender::File
@@ -130,7 +130,6 @@
 3:Mail::DKIM::Verifier
 3:Mail::Mbox::MessageParser
 3:Mail::Mbox::MessageParser::Cache
-3:Mail::Mbox::MessageParser::Config
 3:Mail::Mbox::MessageParser::Grep
 3:Mail::Mbox::MessageParser::MetaInfo
 3:Mail::Mbox::MessageParser::Perl
@@ -236,7 +235,6 @@
 3:Mail::SpamAssassin::Plugin::VBounce
 3:Mail::SpamAssassin::Plugin::WelcomeListSubject
 3:Mail::SpamAssassin::Plugin::WLBLEval
-3:Mail::SpamAssassin::PluginHandler
 3:Mail::SpamAssassin::Pyzor
 3:Mail::SpamAssassin::Pyzor::Client
 3:Mail::SpamAssassin::Pyzor::Digest
