@@ -1,0 +1,18 @@
+---
+title: "al_get_haptic_autocenter(3)"
+name: "al_get_haptic_autocenter"
+section: "3"
+letter: "a"
+url: "/docs/linux/man/3-al_get_haptic_autocenter/"
+description: "al_get_haptic_autocenter – Allegro 5 API"
+---
+
+<p>al_get_haptic_autocenter – Allegro 5 API</p> <h2>SYNOPSIS</h2>
+<dl> 
+ 
+<dd> <pre>#include &lt;allegro5/allegro.h&gt;
+double al_get_haptic_autocenter(ALLEGRO_HAPTIC *hap)
+    </pre> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Returns the current automatic centering intensity of the device. Depending on the device automatic centering may ensure that the axes of the device are centered again automatically after playing a haptic effect. The return value can be between 0.0 and 1.0. The value 0.0 means automatic centering is disabled, and 1.0 means automatic centering is enabled at full strength. Any value in between those two extremes means partial automatic centering is enabled. Some platforms do not support partial automatic centering. If that is the case, a value of less than 0.5 means it is turned off, while a value equal to or higher to 0.5 means it is turned on. Can only work if al_get_haptic_capabilities(3alleg5) returns a value that has ALLEGRO_HAPTIC_AUTOCENTER(3alleg5)ALLEGRO_HAPTIC_CONSTANTS(3alleg5) set. If not, this function returns 0.0.</p> <h2>SINCE</h2>
+<p>5.1.9</p> <p><i>[Unstable API]:</i> Perhaps could be simplified due to limited support for all the exposed features across all of the platforms. Awaiting feedback from users.</p>
