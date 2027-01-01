@@ -101578,3 +101578,253 @@
 {"id": 396770, "section": "3", "name": "mface_put_prop", "url": "/docs/linux/man/3-mface_put_prop/", "title": "mface_put_prop(3)", "description": "mface_put_prop –"}
 {"id": 396771, "section": "3", "name": "mface_update", "url": "/docs/linux/man/3-mface_update/", "title": "mface_update(3)", "description": "mface_update –"}
 {"id": 396772, "section": "3", "name": "mflt_coverage", "url": "/docs/linux/man/3-mflt_coverage/", "title": "mflt_coverage(3)", "description": "mflt_coverage –"}
+{"id": 396773, "section": "3", "name": "mflt_dump_gstring", "url": "/docs/linux/man/3-mflt_dump_gstring/", "title": "mflt_dump_gstring(3)", "description": "mflt_dump_gstring –"}
+{"id": 396774, "section": "3", "name": "mflt_find", "url": "/docs/linux/man/3-mflt_find/", "title": "mflt_find(3)", "description": "mflt_find –"}
+{"id": 396775, "section": "3", "name": "mflt_get", "url": "/docs/linux/man/3-mflt_get/", "title": "mflt_get(3)", "description": "mflt_get –"}
+{"id": 396776, "section": "3", "name": "mflt_name", "url": "/docs/linux/man/3-mflt_name/", "title": "mflt_name(3)", "description": "mflt_name –"}
+{"id": 396777, "section": "3", "name": "mflt_run", "url": "/docs/linux/man/3-mflt_run/", "title": "mflt_run(3)", "description": "mflt_run –"}
+{"id": 396778, "section": "3", "name": "mfont", "url": "/docs/linux/man/3-mfont/", "title": "mfont(3)", "description": "mfont –"}
+{"id": 396779, "section": "3", "name": "mfont_check", "url": "/docs/linux/man/3-mfont_check/", "title": "mfont_check(3)", "description": "mfont_check –"}
+{"id": 396780, "section": "3", "name": "mfont_close", "url": "/docs/linux/man/3-mfont_close/", "title": "mfont_close(3)", "description": "mfont_close –"}
+{"id": 396781, "section": "3", "name": "mfont_copy", "url": "/docs/linux/man/3-mfont_copy/", "title": "mfont_copy(3)", "description": "mfont_copy –"}
+{"id": 396782, "section": "3", "name": "mfont_encapsulate", "url": "/docs/linux/man/3-mfont_encapsulate/", "title": "mfont_encapsulate(3)", "description": "mfont_encapsulate –"}
+{"id": 396783, "section": "3", "name": "mfont_find", "url": "/docs/linux/man/3-mfont_find/", "title": "mfont_find(3)", "description": "mfont_find –"}
+{"id": 396784, "section": "3", "name": "mfont_from_name", "url": "/docs/linux/man/3-mfont_from_name/", "title": "mfont_from_name(3)", "description": "mfont_from_name –"}
+{"id": 396785, "section": "3", "name": "mfont_get_prop", "url": "/docs/linux/man/3-mfont_get_prop/", "title": "mfont_get_prop(3)", "description": "mfont_get_prop –"}
+{"id": 396786, "section": "3", "name": "mfont_list", "url": "/docs/linux/man/3-mfont_list/", "title": "mfont_list(3)", "description": "mfont_list –"}
+{"id": 396787, "section": "3", "name": "mfont_list_family_names", "url": "/docs/linux/man/3-mfont_list_family_names/", "title": "mfont_list_family_names(3)", "description": "mfont_list_family_names –"}
+{"id": 396788, "section": "3", "name": "mfont_match_p", "url": "/docs/linux/man/3-mfont_match_p/", "title": "mfont_match_p(3)", "description": "mfont_match_p –"}
+{"id": 396789, "section": "3", "name": "mfont_name", "url": "/docs/linux/man/3-mfont_name/", "title": "mfont_name(3)", "description": "mfont_name –"}
+{"id": 396790, "section": "3", "name": "mfont_open", "url": "/docs/linux/man/3-mfont_open/", "title": "mfont_open(3)", "description": "mfont_open –"}
+{"id": 396791, "section": "3", "name": "mfont_parse_name", "url": "/docs/linux/man/3-mfont_parse_name/", "title": "mfont_parse_name(3)", "description": "mfont_parse_name –"}
+{"id": 396792, "section": "3", "name": "mfont_put_prop", "url": "/docs/linux/man/3-mfont_put_prop/", "title": "mfont_put_prop(3)", "description": "mfont_put_prop –"}
+{"id": 396793, "section": "3", "name": "mfont_resize_ratio", "url": "/docs/linux/man/3-mfont_resize_ratio/", "title": "mfont_resize_ratio(3)", "description": "mfont_resize_ratio –"}
+{"id": 396794, "section": "3", "name": "mfont_selection_priority", "url": "/docs/linux/man/3-mfont_selection_priority/", "title": "mfont_selection_priority(3)", "description": "mfont_selection_priority –"}
+{"id": 396795, "section": "3", "name": "mfont_set_encoding", "url": "/docs/linux/man/3-mfont_set_encoding/", "title": "mfont_set_encoding(3)", "description": "mfont_set_encoding –"}
+{"id": 396796, "section": "3", "name": "mfont_set_selection_priority", "url": "/docs/linux/man/3-mfont_set_selection_priority/", "title": "mfont_set_selection_priority(3)", "description": "mfont_set_selection_priority –"}
+{"id": 396797, "section": "3", "name": "mfont_unparse_name", "url": "/docs/linux/man/3-mfont_unparse_name/", "title": "mfont_unparse_name(3)", "description": "mfont_unparse_name –"}
+{"id": 396798, "section": "3", "name": "mfontset", "url": "/docs/linux/man/3-mfontset/", "title": "mfontset(3)", "description": "mfontset –"}
+{"id": 396799, "section": "3", "name": "mfontset_copy", "url": "/docs/linux/man/3-mfontset_copy/", "title": "mfontset_copy(3)", "description": "mfontset_copy –"}
+{"id": 396800, "section": "3", "name": "mfontset_lookup", "url": "/docs/linux/man/3-mfontset_lookup/", "title": "mfontset_lookup(3)", "description": "mfontset_lookup –"}
+{"id": 396801, "section": "3", "name": "mfontset_modify_entry", "url": "/docs/linux/man/3-mfontset_modify_entry/", "title": "mfontset_modify_entry(3)", "description": "mfontset_modify_entry –"}
+{"id": 396802, "section": "3", "name": "mfontset_name", "url": "/docs/linux/man/3-mfontset_name/", "title": "mfontset_name(3)", "description": "mfontset_name –"}
+{"id": 396803, "section": "3", "name": "mframe", "url": "/docs/linux/man/3-mframe/", "title": "mframe(3)", "description": "mframe –"}
+{"id": 396804, "section": "3", "name": "mframe_get_prop", "url": "/docs/linux/man/3-mframe_get_prop/", "title": "mframe_get_prop(3)", "description": "mframe_get_prop –"}
+{"id": 396805, "section": "3", "name": "minput_close_im", "url": "/docs/linux/man/3-minput_close_im/", "title": "minput_close_im(3)", "description": "minput_close_im –"}
+{"id": 396806, "section": "3", "name": "minput_config_command", "url": "/docs/linux/man/3-minput_config_command/", "title": "minput_config_command(3)", "description": "minput_config_command –"}
+{"id": 396807, "section": "3", "name": "minput_config_file", "url": "/docs/linux/man/3-minput_config_file/", "title": "minput_config_file(3)", "description": "minput_config_file –"}
+{"id": 396808, "section": "3", "name": "minput_config_variable", "url": "/docs/linux/man/3-minput_config_variable/", "title": "minput_config_variable(3)", "description": "minput_config_variable –"}
+{"id": 396809, "section": "3", "name": "minput_create_ic", "url": "/docs/linux/man/3-minput_create_ic/", "title": "minput_create_ic(3)", "description": "minput_create_ic –"}
+{"id": 396810, "section": "3", "name": "minput_destroy_ic", "url": "/docs/linux/man/3-minput_destroy_ic/", "title": "minput_destroy_ic(3)", "description": "minput_destroy_ic –"}
+{"id": 396811, "section": "3", "name": "minput_event_to_key", "url": "/docs/linux/man/3-minput_event_to_key/", "title": "minput_event_to_key(3)", "description": "minput_event_to_key –"}
+{"id": 396812, "section": "3", "name": "minput_filter", "url": "/docs/linux/man/3-minput_filter/", "title": "minput_filter(3)", "description": "minput_filter –"}
+{"id": 396813, "section": "3", "name": "minput_get_command", "url": "/docs/linux/man/3-minput_get_command/", "title": "minput_get_command(3)", "description": "minput_get_command –"}
+{"id": 396814, "section": "3", "name": "minput_get_description", "url": "/docs/linux/man/3-minput_get_description/", "title": "minput_get_description(3)", "description": "minput_get_description –"}
+{"id": 396815, "section": "3", "name": "minput_get_title_icon", "url": "/docs/linux/man/3-minput_get_title_icon/", "title": "minput_get_title_icon(3)", "description": "minput_get_title_icon –"}
+{"id": 396816, "section": "3", "name": "minput_get_variable", "url": "/docs/linux/man/3-minput_get_variable/", "title": "minput_get_variable(3)", "description": "minput_get_variable –"}
+{"id": 396817, "section": "3", "name": "minput_list", "url": "/docs/linux/man/3-minput_list/", "title": "minput_list(3)", "description": "minput_list –"}
+{"id": 396818, "section": "3", "name": "minput_lookup", "url": "/docs/linux/man/3-minput_lookup/", "title": "minput_lookup(3)", "description": "minput_lookup –"}
+{"id": 396819, "section": "3", "name": "minput_open_im", "url": "/docs/linux/man/3-minput_open_im/", "title": "minput_open_im(3)", "description": "minput_open_im –"}
+{"id": 396820, "section": "3", "name": "minput_reset_ic", "url": "/docs/linux/man/3-minput_reset_ic/", "title": "minput_reset_ic(3)", "description": "minput_reset_ic –"}
+{"id": 396821, "section": "3", "name": "minput_save_config", "url": "/docs/linux/man/3-minput_save_config/", "title": "minput_save_config(3)", "description": "minput_save_config –"}
+{"id": 396822, "section": "3", "name": "minput_set_spot", "url": "/docs/linux/man/3-minput_set_spot/", "title": "minput_set_spot(3)", "description": "minput_set_spot –"}
+{"id": 396823, "section": "3", "name": "minput_toggle", "url": "/docs/linux/man/3-minput_toggle/", "title": "minput_toggle(3)", "description": "minput_toggle –"}
+{"id": 396824, "section": "3", "name": "mlanguage_code", "url": "/docs/linux/man/3-mlanguage_code/", "title": "mlanguage_code(3)", "description": "mlanguage_code –"}
+{"id": 396825, "section": "3", "name": "mlanguage_list", "url": "/docs/linux/man/3-mlanguage_list/", "title": "mlanguage_list(3)", "description": "mlanguage_list –"}
+{"id": 396826, "section": "3", "name": "mlanguage_name_list", "url": "/docs/linux/man/3-mlanguage_name_list/", "title": "mlanguage_name_list(3)", "description": "mlanguage_name_list –"}
+{"id": 396827, "section": "3", "name": "mlanguage_text", "url": "/docs/linux/man/3-mlanguage_text/", "title": "mlanguage_text(3)", "description": "mlanguage_text –"}
+{"id": 396828, "section": "3", "name": "mlocale_get_prop", "url": "/docs/linux/man/3-mlocale_get_prop/", "title": "mlocale_get_prop(3)", "description": "mlocale_get_prop –"}
+{"id": 396829, "section": "3", "name": "mlocale_set", "url": "/docs/linux/man/3-mlocale_set/", "title": "mlocale_set(3)", "description": "mlocale_set –"}
+{"id": 396830, "section": "3", "name": "moose-meta-attribute-custom-trait-chained", "url": "/docs/linux/man/3-moose-meta-attribute-custom-trait-chained/", "title": "Moose::Meta::Attribute::Custom::Trait::Chained(3)", "description": "Moose::Meta::Attribute::Custom::Trait::Chained – DEPRECATED"}
+{"id": 396831, "section": "3", "name": "moosex-aliases-meta-trait-attribute", "url": "/docs/linux/man/3-moosex-aliases-meta-trait-attribute/", "title": "MooseX::Aliases::Meta::Trait::Attribute(3)", "description": "MooseX::Aliases::Meta::Trait::Attribute – attribute metaclass trait for MooseX::Aliases"}
+{"id": 396832, "section": "3", "name": "moosex-aliases-meta-trait-method", "url": "/docs/linux/man/3-moosex-aliases-meta-trait-method/", "title": "MooseX::Aliases::Meta::Trait::Method(3)", "description": "MooseX::Aliases::Meta::Trait::Method – method metaclass trait for MooseX::Aliases"}
+{"id": 396833, "section": "3", "name": "moosex-aliases", "url": "/docs/linux/man/3-moosex-aliases/", "title": "MooseX::Aliases(3)", "description": "MooseX::Aliases – easy aliasing of methods and attributes in Moose"}
+{"id": 396834, "section": "3", "name": "moosex-attribute-chained", "url": "/docs/linux/man/3-moosex-attribute-chained/", "title": "MooseX::Attribute::Chained(3)", "description": "MooseX::Attribute::Chained – Attribute that returns the instance to allow for chaining"}
+{"id": 396835, "section": "3", "name": "moosex-attribute-chainedclone", "url": "/docs/linux/man/3-moosex-attribute-chainedclone/", "title": "MooseX::Attribute::ChainedClone(3)", "description": "MooseX::Attribute::ChainedClone – Attribute that returns a cloned instance"}
+{"id": 396836, "section": "3", "name": "moosex-chainedaccessors-accessor", "url": "/docs/linux/man/3-moosex-chainedaccessors-accessor/", "title": "MooseX::ChainedAccessors::Accessor(3)", "description": "MooseX::ChainedAccessors::Accessor – DEPRECATED"}
+{"id": 396837, "section": "3", "name": "moosex-chainedaccessors", "url": "/docs/linux/man/3-moosex-chainedaccessors/", "title": "MooseX::ChainedAccessors(3)", "description": "MooseX::ChainedAccessors – DEPRECATED"}
+{"id": 396838, "section": "3", "name": "moosex-traits-attribute-chained", "url": "/docs/linux/man/3-moosex-traits-attribute-chained/", "title": "MooseX::Traits::Attribute::Chained(3)", "description": "MooseX::Traits::Attribute::Chained – DEPRECATED"}
+{"id": 396839, "section": "3", "name": "moosex-types-base", "url": "/docs/linux/man/3-moosex-types-base/", "title": "MooseX::Types::Base(3)", "description": "MooseX::Types::Base – Type library base class"}
+{"id": 396840, "section": "3", "name": "moosex-types-checkedutilexports", "url": "/docs/linux/man/3-moosex-types-checkedutilexports/", "title": "MooseX::Types::CheckedUtilExports(3)", "description": "MooseX::Types::CheckedUtilExports – Wrap Moose::Util::TypeConstraints to be safer for MooseX::Types"}
+{"id": 396841, "section": "3", "name": "moosex-types-combine", "url": "/docs/linux/man/3-moosex-types-combine/", "title": "MooseX::Types::Combine(3)", "description": "MooseX::Types::Combine – Combine type libraries for exporting"}
+{"id": 396842, "section": "3", "name": "moosex-types-common-numeric", "url": "/docs/linux/man/3-moosex-types-common-numeric/", "title": "MooseX::Types::Common::Numeric(3)", "description": "MooseX::Types::Common::Numeric – Commonly used numeric types"}
+{"id": 396843, "section": "3", "name": "moosex-types-common-string", "url": "/docs/linux/man/3-moosex-types-common-string/", "title": "MooseX::Types::Common::String(3)", "description": "MooseX::Types::Common::String – Commonly used string types"}
+{"id": 396844, "section": "3", "name": "moosex-types-common", "url": "/docs/linux/man/3-moosex-types-common/", "title": "MooseX::Types::Common(3)", "description": "MooseX::Types::Common – A library of commonly used type constraints"}
+{"id": 396845, "section": "3", "name": "moosex-types-loadableclass", "url": "/docs/linux/man/3-moosex-types-loadableclass/", "title": "MooseX::Types::LoadableClass(3)", "description": "MooseX::Types::LoadableClass – ClassName type constraint with coercion to load the class."}
+{"id": 396846, "section": "3", "name": "moosex-types-moose", "url": "/docs/linux/man/3-moosex-types-moose/", "title": "MooseX::Types::Moose(3)", "description": "MooseX::Types::Moose – Type exports that match the types shipped with Moose"}
+{"id": 396847, "section": "3", "name": "moosex-types-typedecorator", "url": "/docs/linux/man/3-moosex-types-typedecorator/", "title": "MooseX::Types::TypeDecorator(3)", "description": "MooseX::Types::TypeDecorator – Wraps Moose::Meta::TypeConstraint objects with added features"}
+{"id": 396848, "section": "3", "name": "moosex-types-undefinedtype", "url": "/docs/linux/man/3-moosex-types-undefinedtype/", "title": "MooseX::Types::UndefinedType(3)", "description": "MooseX::Types::UndefinedType – a fallback type for when a type cannot be found"}
+{"id": 396849, "section": "3", "name": "moosex-types-util", "url": "/docs/linux/man/3-moosex-types-util/", "title": "MooseX::Types::Util(3)", "description": "MooseX::Types::Util – Common utility functions for the distribution"}
+{"id": 396850, "section": "3", "name": "moosex-types-wrapper", "url": "/docs/linux/man/3-moosex-types-wrapper/", "title": "MooseX::Types::Wrapper(3)", "description": "MooseX::Types::Wrapper – Wrap exports from a library"}
+{"id": 396851, "section": "3", "name": "moosex-types", "url": "/docs/linux/man/3-moosex-types/", "title": "MooseX::Types(3)", "description": "MooseX::Types – Organise your Moose types in libraries"}
+{"id": 396852, "section": "3", "name": "mplist", "url": "/docs/linux/man/3-mplist/", "title": "mplist(3)", "description": "mplist –"}
+{"id": 396853, "section": "3", "name": "mplist_add", "url": "/docs/linux/man/3-mplist_add/", "title": "mplist_add(3)", "description": "mplist_add –"}
+{"id": 396854, "section": "3", "name": "mplist_copy", "url": "/docs/linux/man/3-mplist_copy/", "title": "mplist_copy(3)", "description": "mplist_copy –"}
+{"id": 396855, "section": "3", "name": "mplist_deserialize", "url": "/docs/linux/man/3-mplist_deserialize/", "title": "mplist_deserialize(3)", "description": "mplist_deserialize –"}
+{"id": 396856, "section": "3", "name": "mplist_find_by_key", "url": "/docs/linux/man/3-mplist_find_by_key/", "title": "mplist_find_by_key(3)", "description": "mplist_find_by_key –"}
+{"id": 396857, "section": "3", "name": "mplist_find_by_value", "url": "/docs/linux/man/3-mplist_find_by_value/", "title": "mplist_find_by_value(3)", "description": "mplist_find_by_value –"}
+{"id": 396858, "section": "3", "name": "mplist_get", "url": "/docs/linux/man/3-mplist_get/", "title": "mplist_get(3)", "description": "mplist_get –"}
+{"id": 396859, "section": "3", "name": "mplist_get_func", "url": "/docs/linux/man/3-mplist_get_func/", "title": "mplist_get_func(3)", "description": "mplist_get_func –"}
+{"id": 396860, "section": "3", "name": "mplist_key", "url": "/docs/linux/man/3-mplist_key/", "title": "mplist_key(3)", "description": "mplist_key –"}
+{"id": 396861, "section": "3", "name": "mplist_length", "url": "/docs/linux/man/3-mplist_length/", "title": "mplist_length(3)", "description": "mplist_length –"}
+{"id": 396862, "section": "3", "name": "mplist_next", "url": "/docs/linux/man/3-mplist_next/", "title": "mplist_next(3)", "description": "mplist_next –"}
+{"id": 396863, "section": "3", "name": "mplist_pop", "url": "/docs/linux/man/3-mplist_pop/", "title": "mplist_pop(3)", "description": "mplist_pop –"}
+{"id": 396864, "section": "3", "name": "mplist_push", "url": "/docs/linux/man/3-mplist_push/", "title": "mplist_push(3)", "description": "mplist_push –"}
+{"id": 396865, "section": "3", "name": "mplist_put", "url": "/docs/linux/man/3-mplist_put/", "title": "mplist_put(3)", "description": "mplist_put –"}
+{"id": 396866, "section": "3", "name": "mplist_put_func", "url": "/docs/linux/man/3-mplist_put_func/", "title": "mplist_put_func(3)", "description": "mplist_put_func –"}
+{"id": 396867, "section": "3", "name": "mplist_set", "url": "/docs/linux/man/3-mplist_set/", "title": "mplist_set(3)", "description": "mplist_set –"}
+{"id": 396868, "section": "3", "name": "mplist_value", "url": "/docs/linux/man/3-mplist_value/", "title": "mplist_value(3)", "description": "mplist_value –"}
+{"id": 396869, "section": "3", "name": "mscript_language_list", "url": "/docs/linux/man/3-mscript_language_list/", "title": "mscript_language_list(3)", "description": "mscript_language_list –"}
+{"id": 396870, "section": "3", "name": "mscript_list", "url": "/docs/linux/man/3-mscript_list/", "title": "mscript_list(3)", "description": "mscript_list –"}
+{"id": 396871, "section": "3", "name": "msymbol", "url": "/docs/linux/man/3-msymbol/", "title": "msymbol(3)", "description": "msymbol –"}
+{"id": 396872, "section": "3", "name": "msymbol_as_managing_key", "url": "/docs/linux/man/3-msymbol_as_managing_key/", "title": "msymbol_as_managing_key(3)", "description": "msymbol_as_managing_key –"}
+{"id": 396873, "section": "3", "name": "msymbol_exist", "url": "/docs/linux/man/3-msymbol_exist/", "title": "msymbol_exist(3)", "description": "msymbol_exist –"}
+{"id": 396874, "section": "3", "name": "msymbol_get", "url": "/docs/linux/man/3-msymbol_get/", "title": "msymbol_get(3)", "description": "msymbol_get –"}
+{"id": 396875, "section": "3", "name": "msymbol_get_func", "url": "/docs/linux/man/3-msymbol_get_func/", "title": "msymbol_get_func(3)", "description": "msymbol_get_func –"}
+{"id": 396876, "section": "3", "name": "msymbol_is_managing_key", "url": "/docs/linux/man/3-msymbol_is_managing_key/", "title": "msymbol_is_managing_key(3)", "description": "msymbol_is_managing_key –"}
+{"id": 396877, "section": "3", "name": "msymbol_name", "url": "/docs/linux/man/3-msymbol_name/", "title": "msymbol_name(3)", "description": "msymbol_name –"}
+{"id": 396878, "section": "3", "name": "msymbol_put", "url": "/docs/linux/man/3-msymbol_put/", "title": "msymbol_put(3)", "description": "msymbol_put –"}
+{"id": 396879, "section": "3", "name": "msymbol_put_func", "url": "/docs/linux/man/3-msymbol_put_func/", "title": "msymbol_put_func(3)", "description": "msymbol_put_func –"}
+{"id": 396880, "section": "3", "name": "mtext", "url": "/docs/linux/man/3-mtext/", "title": "mtext(3)", "description": "mtext –"}
+{"id": 396881, "section": "3", "name": "mtext_attach_property", "url": "/docs/linux/man/3-mtext_attach_property/", "title": "mtext_attach_property(3)", "description": "mtext_attach_property –"}
+{"id": 396882, "section": "3", "name": "mtext_case_compare", "url": "/docs/linux/man/3-mtext_case_compare/", "title": "mtext_case_compare(3)", "description": "mtext_case_compare –"}
+{"id": 396883, "section": "3", "name": "mtext_casecmp", "url": "/docs/linux/man/3-mtext_casecmp/", "title": "mtext_casecmp(3)", "description": "mtext_casecmp –"}
+{"id": 396884, "section": "3", "name": "mtext_cat", "url": "/docs/linux/man/3-mtext_cat/", "title": "mtext_cat(3)", "description": "mtext_cat –"}
+{"id": 396885, "section": "3", "name": "mtext_cat_char", "url": "/docs/linux/man/3-mtext_cat_char/", "title": "mtext_cat_char(3)", "description": "mtext_cat_char –"}
+{"id": 396886, "section": "3", "name": "mtext_character", "url": "/docs/linux/man/3-mtext_character/", "title": "mtext_character(3)", "description": "mtext_character –"}
+{"id": 396887, "section": "3", "name": "mtext_chr", "url": "/docs/linux/man/3-mtext_chr/", "title": "mtext_chr(3)", "description": "mtext_chr –"}
+{"id": 396888, "section": "3", "name": "mtext_cmp", "url": "/docs/linux/man/3-mtext_cmp/", "title": "mtext_cmp(3)", "description": "mtext_cmp –"}
+{"id": 396889, "section": "3", "name": "mtext_coll", "url": "/docs/linux/man/3-mtext_coll/", "title": "mtext_coll(3)", "description": "mtext_coll –"}
+{"id": 396890, "section": "3", "name": "mtext_compare", "url": "/docs/linux/man/3-mtext_compare/", "title": "mtext_compare(3)", "description": "mtext_compare –"}
+{"id": 396891, "section": "3", "name": "mtext_copy", "url": "/docs/linux/man/3-mtext_copy/", "title": "mtext_copy(3)", "description": "mtext_copy –"}
+{"id": 396892, "section": "3", "name": "mtext_cpy", "url": "/docs/linux/man/3-mtext_cpy/", "title": "mtext_cpy(3)", "description": "mtext_cpy –"}
+{"id": 396893, "section": "3", "name": "mtext_cspn", "url": "/docs/linux/man/3-mtext_cspn/", "title": "mtext_cspn(3)", "description": "mtext_cspn –"}
+{"id": 396894, "section": "3", "name": "mtext_data", "url": "/docs/linux/man/3-mtext_data/", "title": "mtext_data(3)", "description": "mtext_data –"}
+{"id": 396895, "section": "3", "name": "mtext_del", "url": "/docs/linux/man/3-mtext_del/", "title": "mtext_del(3)", "description": "mtext_del –"}
+{"id": 396896, "section": "3", "name": "mtext_deserialize", "url": "/docs/linux/man/3-mtext_deserialize/", "title": "mtext_deserialize(3)", "description": "mtext_deserialize –"}
+{"id": 396897, "section": "3", "name": "mtext_detach_property", "url": "/docs/linux/man/3-mtext_detach_property/", "title": "mtext_detach_property(3)", "description": "mtext_detach_property –"}
+{"id": 396898, "section": "3", "name": "mtext_dup", "url": "/docs/linux/man/3-mtext_dup/", "title": "mtext_dup(3)", "description": "mtext_dup –"}
+{"id": 396899, "section": "3", "name": "mtext_duplicate", "url": "/docs/linux/man/3-mtext_duplicate/", "title": "mtext_duplicate(3)", "description": "mtext_duplicate –"}
+{"id": 396900, "section": "3", "name": "mtext_from_data", "url": "/docs/linux/man/3-mtext_from_data/", "title": "mtext_from_data(3)", "description": "mtext_from_data –"}
+{"id": 396901, "section": "3", "name": "mtext_ftime", "url": "/docs/linux/man/3-mtext_ftime/", "title": "mtext_ftime(3)", "description": "mtext_ftime –"}
+{"id": 396902, "section": "3", "name": "mtext_get_prop", "url": "/docs/linux/man/3-mtext_get_prop/", "title": "mtext_get_prop(3)", "description": "mtext_get_prop –"}
+{"id": 396903, "section": "3", "name": "mtext_get_prop_keys", "url": "/docs/linux/man/3-mtext_get_prop_keys/", "title": "mtext_get_prop_keys(3)", "description": "mtext_get_prop_keys –"}
+{"id": 396904, "section": "3", "name": "mtext_get_prop_values", "url": "/docs/linux/man/3-mtext_get_prop_values/", "title": "mtext_get_prop_values(3)", "description": "mtext_get_prop_values –"}
+{"id": 396905, "section": "3", "name": "mtext_get_properties", "url": "/docs/linux/man/3-mtext_get_properties/", "title": "mtext_get_properties(3)", "description": "mtext_get_properties –"}
+{"id": 396906, "section": "3", "name": "mtext_get_property", "url": "/docs/linux/man/3-mtext_get_property/", "title": "mtext_get_property(3)", "description": "mtext_get_property –"}
+{"id": 396907, "section": "3", "name": "mtext_getenv", "url": "/docs/linux/man/3-mtext_getenv/", "title": "mtext_getenv(3)", "description": "mtext_getenv –"}
+{"id": 396908, "section": "3", "name": "mtext_ins", "url": "/docs/linux/man/3-mtext_ins/", "title": "mtext_ins(3)", "description": "mtext_ins –"}
+{"id": 396909, "section": "3", "name": "mtext_ins_char", "url": "/docs/linux/man/3-mtext_ins_char/", "title": "mtext_ins_char(3)", "description": "mtext_ins_char –"}
+{"id": 396910, "section": "3", "name": "mtext_insert", "url": "/docs/linux/man/3-mtext_insert/", "title": "mtext_insert(3)", "description": "mtext_insert –"}
+{"id": 396911, "section": "3", "name": "mtext_len", "url": "/docs/linux/man/3-mtext_len/", "title": "mtext_len(3)", "description": "mtext_len –"}
+{"id": 396912, "section": "3", "name": "mtext_line_break", "url": "/docs/linux/man/3-mtext_line_break/", "title": "mtext_line_break(3)", "description": "mtext_line_break –"}
+{"id": 396913, "section": "3", "name": "mtext_lowercase", "url": "/docs/linux/man/3-mtext_lowercase/", "title": "mtext_lowercase(3)", "description": "mtext_lowercase –"}
+{"id": 396914, "section": "3", "name": "mtext_ncasecmp", "url": "/docs/linux/man/3-mtext_ncasecmp/", "title": "mtext_ncasecmp(3)", "description": "mtext_ncasecmp –"}
+{"id": 396915, "section": "3", "name": "mtext_ncat", "url": "/docs/linux/man/3-mtext_ncat/", "title": "mtext_ncat(3)", "description": "mtext_ncat –"}
+{"id": 396916, "section": "3", "name": "mtext_ncmp", "url": "/docs/linux/man/3-mtext_ncmp/", "title": "mtext_ncmp(3)", "description": "mtext_ncmp –"}
+{"id": 396917, "section": "3", "name": "mtext_ncpy", "url": "/docs/linux/man/3-mtext_ncpy/", "title": "mtext_ncpy(3)", "description": "mtext_ncpy –"}
+{"id": 396918, "section": "3", "name": "mtext_pbrk", "url": "/docs/linux/man/3-mtext_pbrk/", "title": "mtext_pbrk(3)", "description": "mtext_pbrk –"}
+{"id": 396919, "section": "3", "name": "mtext_pop_prop", "url": "/docs/linux/man/3-mtext_pop_prop/", "title": "mtext_pop_prop(3)", "description": "mtext_pop_prop –"}
+{"id": 396920, "section": "3", "name": "mtext_prop_range", "url": "/docs/linux/man/3-mtext_prop_range/", "title": "mtext_prop_range(3)", "description": "mtext_prop_range –"}
+{"id": 396921, "section": "3", "name": "mtext_property", "url": "/docs/linux/man/3-mtext_property/", "title": "mtext_property(3)", "description": "mtext_property –"}
+{"id": 396922, "section": "3", "name": "mtext_property_end", "url": "/docs/linux/man/3-mtext_property_end/", "title": "mtext_property_end(3)", "description": "mtext_property_end –"}
+{"id": 396923, "section": "3", "name": "mtext_property_key", "url": "/docs/linux/man/3-mtext_property_key/", "title": "mtext_property_key(3)", "description": "mtext_property_key –"}
+{"id": 396924, "section": "3", "name": "mtext_property_mtext", "url": "/docs/linux/man/3-mtext_property_mtext/", "title": "mtext_property_mtext(3)", "description": "mtext_property_mtext –"}
+{"id": 396925, "section": "3", "name": "mtext_property_start", "url": "/docs/linux/man/3-mtext_property_start/", "title": "mtext_property_start(3)", "description": "mtext_property_start –"}
+{"id": 396926, "section": "3", "name": "mtext_property_value", "url": "/docs/linux/man/3-mtext_property_value/", "title": "mtext_property_value(3)", "description": "mtext_property_value –"}
+{"id": 396927, "section": "3", "name": "mtext_push_prop", "url": "/docs/linux/man/3-mtext_push_prop/", "title": "mtext_push_prop(3)", "description": "mtext_push_prop –"}
+{"id": 396928, "section": "3", "name": "mtext_push_property", "url": "/docs/linux/man/3-mtext_push_property/", "title": "mtext_push_property(3)", "description": "mtext_push_property –"}
+{"id": 396929, "section": "3", "name": "mtext_put_prop", "url": "/docs/linux/man/3-mtext_put_prop/", "title": "mtext_put_prop(3)", "description": "mtext_put_prop –"}
+{"id": 396930, "section": "3", "name": "mtext_put_prop_values", "url": "/docs/linux/man/3-mtext_put_prop_values/", "title": "mtext_put_prop_values(3)", "description": "mtext_put_prop_values –"}
+{"id": 396931, "section": "3", "name": "mtext_putenv", "url": "/docs/linux/man/3-mtext_putenv/", "title": "mtext_putenv(3)", "description": "mtext_putenv –"}
+{"id": 396932, "section": "3", "name": "mtext_rchr", "url": "/docs/linux/man/3-mtext_rchr/", "title": "mtext_rchr(3)", "description": "mtext_rchr –"}
+{"id": 396933, "section": "3", "name": "mtext_ref_char", "url": "/docs/linux/man/3-mtext_ref_char/", "title": "mtext_ref_char(3)", "description": "mtext_ref_char –"}
+{"id": 396934, "section": "3", "name": "mtext_replace", "url": "/docs/linux/man/3-mtext_replace/", "title": "mtext_replace(3)", "description": "mtext_replace –"}
+{"id": 396935, "section": "3", "name": "mtext_search", "url": "/docs/linux/man/3-mtext_search/", "title": "mtext_search(3)", "description": "mtext_search –"}
+{"id": 396936, "section": "3", "name": "mtext_serialize", "url": "/docs/linux/man/3-mtext_serialize/", "title": "mtext_serialize(3)", "description": "mtext_serialize –"}
+{"id": 396937, "section": "3", "name": "mtext_set_char", "url": "/docs/linux/man/3-mtext_set_char/", "title": "mtext_set_char(3)", "description": "mtext_set_char –"}
+{"id": 396938, "section": "3", "name": "mtext_spn", "url": "/docs/linux/man/3-mtext_spn/", "title": "mtext_spn(3)", "description": "mtext_spn –"}
+{"id": 396939, "section": "3", "name": "mtext_text", "url": "/docs/linux/man/3-mtext_text/", "title": "mtext_text(3)", "description": "mtext_text –"}
+{"id": 396940, "section": "3", "name": "mtext_titlecase", "url": "/docs/linux/man/3-mtext_titlecase/", "title": "mtext_titlecase(3)", "description": "mtext_titlecase –"}
+{"id": 396941, "section": "3", "name": "mtext_tok", "url": "/docs/linux/man/3-mtext_tok/", "title": "mtext_tok(3)", "description": "mtext_tok –"}
+{"id": 396942, "section": "3", "name": "mtext_uppercase", "url": "/docs/linux/man/3-mtext_uppercase/", "title": "mtext_uppercase(3)", "description": "mtext_uppercase –"}
+{"id": 396943, "section": "3", "name": "nbd-allow_transport", "url": "/docs/linux/man/3-nbd-allow_transport/", "title": "NBD.ALLOW_TRANSPORT(3)", "description": "NBD.ALLOW_TRANSPORT – no description"}
+{"id": 396944, "section": "3", "name": "nbd-buffer", "url": "/docs/linux/man/3-nbd-buffer/", "title": "NBD.Buffer(3)", "description": "NBD.Buffer – Persistent buffer used in AIO calls."}
+{"id": 396945, "section": "3", "name": "nbd-cmd_flag", "url": "/docs/linux/man/3-nbd-cmd_flag/", "title": "NBD.CMD_FLAG(3)", "description": "NBD.CMD_FLAG – no description"}
+{"id": 396946, "section": "3", "name": "nbd-handshake_flag", "url": "/docs/linux/man/3-nbd-handshake_flag/", "title": "NBD.HANDSHAKE_FLAG(3)", "description": "NBD.HANDSHAKE_FLAG – no description"}
+{"id": 396947, "section": "3", "name": "nbd-shutdown", "url": "/docs/linux/man/3-nbd-shutdown/", "title": "NBD.SHUTDOWN(3)", "description": "NBD.SHUTDOWN – no description"}
+{"id": 396948, "section": "3", "name": "nbd-size", "url": "/docs/linux/man/3-nbd-size/", "title": "NBD.SIZE(3)", "description": "NBD.SIZE – no description"}
+{"id": 396949, "section": "3", "name": "nbd-strict", "url": "/docs/linux/man/3-nbd-strict/", "title": "NBD.STRICT(3)", "description": "NBD.STRICT – no description"}
+{"id": 396950, "section": "3", "name": "nbd-tls", "url": "/docs/linux/man/3-nbd-tls/", "title": "NBD.TLS(3)", "description": "NBD.TLS – no description"}
+{"id": 396951, "section": "3", "name": "nbd", "url": "/docs/linux/man/3-nbd/", "title": "NBD(3)", "description": "NBD – OCaml bindings for libnbd."}
+{"id": 396952, "section": "3", "name": "nbd_add_meta_context", "url": "/docs/linux/man/3-nbd_add_meta_context/", "title": "nbd_add_meta_context(3)", "description": "nbd_add_meta_context – ask server to negotiate metadata context"}
+{"id": 396953, "section": "3", "name": "nbd_aio_block_status", "url": "/docs/linux/man/3-nbd_aio_block_status/", "title": "nbd_aio_block_status(3)", "description": "nbd_aio_block_status – send block status command, with 32-bit callback"}
+{"id": 396954, "section": "3", "name": "nbd_aio_block_status_64", "url": "/docs/linux/man/3-nbd_aio_block_status_64/", "title": "nbd_aio_block_status_64(3)", "description": "nbd_aio_block_status_64 – send block status command, with 64-bit callback"}
+{"id": 396955, "section": "3", "name": "nbd_aio_block_status_filter", "url": "/docs/linux/man/3-nbd_aio_block_status_filter/", "title": "nbd_aio_block_status_filter(3)", "description": "nbd_aio_block_status_filter – send filtered block status command to the NBD server"}
+{"id": 396956, "section": "3", "name": "nbd_aio_cache", "url": "/docs/linux/man/3-nbd_aio_cache/", "title": "nbd_aio_cache(3)", "description": "nbd_aio_cache – send cache (prefetch) command to the NBD server"}
+{"id": 396957, "section": "3", "name": "nbd_aio_command_completed", "url": "/docs/linux/man/3-nbd_aio_command_completed/", "title": "nbd_aio_command_completed(3)", "description": "nbd_aio_command_completed – check if the command completed"}
+{"id": 396958, "section": "3", "name": "nbd_aio_connect", "url": "/docs/linux/man/3-nbd_aio_connect/", "title": "nbd_aio_connect(3)", "description": "nbd_aio_connect – connect to the NBD server"}
+{"id": 396959, "section": "3", "name": "nbd_aio_connect_command", "url": "/docs/linux/man/3-nbd_aio_connect_command/", "title": "nbd_aio_connect_command(3)", "description": "nbd_aio_connect_command – connect to the NBD server"}
+{"id": 396960, "section": "3", "name": "nbd_aio_connect_socket", "url": "/docs/linux/man/3-nbd_aio_connect_socket/", "title": "nbd_aio_connect_socket(3)", "description": "nbd_aio_connect_socket – connect directly to a connected socket"}
+{"id": 396961, "section": "3", "name": "nbd_aio_connect_systemd_socket_activation", "url": "/docs/linux/man/3-nbd_aio_connect_systemd_socket_activation/", "title": "nbd_aio_connect_systemd_socket_activation(3)", "description": "nbd_aio_connect_systemd_socket_activation – connect using systemd socket activation"}
+{"id": 396962, "section": "3", "name": "nbd_aio_connect_tcp", "url": "/docs/linux/man/3-nbd_aio_connect_tcp/", "title": "nbd_aio_connect_tcp(3)", "description": "nbd_aio_connect_tcp – connect to the NBD server over a TCP port"}
+{"id": 396963, "section": "3", "name": "nbd_aio_connect_unix", "url": "/docs/linux/man/3-nbd_aio_connect_unix/", "title": "nbd_aio_connect_unix(3)", "description": "nbd_aio_connect_unix – connect to the NBD server over a Unix domain socket"}
+{"id": 396964, "section": "3", "name": "nbd_aio_connect_uri", "url": "/docs/linux/man/3-nbd_aio_connect_uri/", "title": "nbd_aio_connect_uri(3)", "description": "nbd_aio_connect_uri – connect to an NBD URI"}
+{"id": 396965, "section": "3", "name": "nbd_aio_connect_vsock", "url": "/docs/linux/man/3-nbd_aio_connect_vsock/", "title": "nbd_aio_connect_vsock(3)", "description": "nbd_aio_connect_vsock – connect to the NBD server over AF_VSOCK socket"}
+{"id": 396966, "section": "3", "name": "nbd_aio_disconnect", "url": "/docs/linux/man/3-nbd_aio_disconnect/", "title": "nbd_aio_disconnect(3)", "description": "nbd_aio_disconnect – disconnect from the NBD server"}
+{"id": 396967, "section": "3", "name": "nbd_aio_flush", "url": "/docs/linux/man/3-nbd_aio_flush/", "title": "nbd_aio_flush(3)", "description": "nbd_aio_flush – send flush command to the NBD server"}
+{"id": 396968, "section": "3", "name": "nbd_aio_get_direction", "url": "/docs/linux/man/3-nbd_aio_get_direction/", "title": "nbd_aio_get_direction(3)", "description": "nbd_aio_get_direction – return the read or write direction"}
+{"id": 396969, "section": "3", "name": "nbd_aio_get_fd", "url": "/docs/linux/man/3-nbd_aio_get_fd/", "title": "nbd_aio_get_fd(3)", "description": "nbd_aio_get_fd – return file descriptor associated with this connection"}
+{"id": 396970, "section": "3", "name": "nbd_aio_in_flight", "url": "/docs/linux/man/3-nbd_aio_in_flight/", "title": "nbd_aio_in_flight(3)", "description": "nbd_aio_in_flight – check how many aio commands are still in flight"}
+{"id": 396971, "section": "3", "name": "nbd_aio_is_closed", "url": "/docs/linux/man/3-nbd_aio_is_closed/", "title": "nbd_aio_is_closed(3)", "description": "nbd_aio_is_closed – check if the connection is closed"}
+{"id": 396972, "section": "3", "name": "nbd_aio_is_connecting", "url": "/docs/linux/man/3-nbd_aio_is_connecting/", "title": "nbd_aio_is_connecting(3)", "description": "nbd_aio_is_connecting – check if the connection is connecting or handshaking"}
+{"id": 396973, "section": "3", "name": "nbd_aio_is_created", "url": "/docs/linux/man/3-nbd_aio_is_created/", "title": "nbd_aio_is_created(3)", "description": "nbd_aio_is_created – check if the connection has just been created"}
+{"id": 396974, "section": "3", "name": "nbd_aio_is_dead", "url": "/docs/linux/man/3-nbd_aio_is_dead/", "title": "nbd_aio_is_dead(3)", "description": "nbd_aio_is_dead – check if the connection is dead"}
+{"id": 396975, "section": "3", "name": "nbd_aio_is_negotiating", "url": "/docs/linux/man/3-nbd_aio_is_negotiating/", "title": "nbd_aio_is_negotiating(3)", "description": "nbd_aio_is_negotiating – check if connection is ready to send handshake option"}
+{"id": 396976, "section": "3", "name": "nbd_aio_is_processing", "url": "/docs/linux/man/3-nbd_aio_is_processing/", "title": "nbd_aio_is_processing(3)", "description": "nbd_aio_is_processing – check if the connection is processing a command"}
+{"id": 396977, "section": "3", "name": "nbd_aio_is_ready", "url": "/docs/linux/man/3-nbd_aio_is_ready/", "title": "nbd_aio_is_ready(3)", "description": "nbd_aio_is_ready – check if the connection is in the ready state"}
+{"id": 396978, "section": "3", "name": "nbd_aio_notify_read", "url": "/docs/linux/man/3-nbd_aio_notify_read/", "title": "nbd_aio_notify_read(3)", "description": "nbd_aio_notify_read – notify that the connection is readable"}
+{"id": 396979, "section": "3", "name": "nbd_aio_notify_write", "url": "/docs/linux/man/3-nbd_aio_notify_write/", "title": "nbd_aio_notify_write(3)", "description": "nbd_aio_notify_write – notify that the connection is writable"}
+{"id": 396980, "section": "3", "name": "nbd_aio_opt_abort", "url": "/docs/linux/man/3-nbd_aio_opt_abort/", "title": "nbd_aio_opt_abort(3)", "description": "nbd_aio_opt_abort – end negotiation and close the connection"}
+{"id": 396981, "section": "3", "name": "nbd_aio_opt_extended_headers", "url": "/docs/linux/man/3-nbd_aio_opt_extended_headers/", "title": "nbd_aio_opt_extended_headers(3)", "description": "nbd_aio_opt_extended_headers – request the server to enable extended headers"}
+{"id": 396982, "section": "3", "name": "nbd_aio_opt_go", "url": "/docs/linux/man/3-nbd_aio_opt_go/", "title": "nbd_aio_opt_go(3)", "description": "nbd_aio_opt_go – end negotiation and move on to using an export"}
+{"id": 396983, "section": "3", "name": "nbd_aio_opt_info", "url": "/docs/linux/man/3-nbd_aio_opt_info/", "title": "nbd_aio_opt_info(3)", "description": "nbd_aio_opt_info – request the server for information about an export"}
+{"id": 396984, "section": "3", "name": "nbd_aio_opt_list", "url": "/docs/linux/man/3-nbd_aio_opt_list/", "title": "nbd_aio_opt_list(3)", "description": "nbd_aio_opt_list – request the server to list all exports during negotiation"}
+{"id": 396985, "section": "3", "name": "nbd_aio_opt_list_meta_context", "url": "/docs/linux/man/3-nbd_aio_opt_list_meta_context/", "title": "nbd_aio_opt_list_meta_context(3)", "description": "nbd_aio_opt_list_meta_context – request list of available meta contexts, using implicit query"}
+{"id": 396986, "section": "3", "name": "nbd_aio_opt_list_meta_context_queries", "url": "/docs/linux/man/3-nbd_aio_opt_list_meta_context_queries/", "title": "nbd_aio_opt_list_meta_context_queries(3)", "description": "nbd_aio_opt_list_meta_context_queries – request list of available meta contexts, using explicit query"}
+{"id": 396987, "section": "3", "name": "nbd_aio_opt_set_meta_context", "url": "/docs/linux/man/3-nbd_aio_opt_set_meta_context/", "title": "nbd_aio_opt_set_meta_context(3)", "description": "nbd_aio_opt_set_meta_context – select specific meta contexts, with implicit query list"}
+{"id": 396988, "section": "3", "name": "nbd_aio_opt_set_meta_context_queries", "url": "/docs/linux/man/3-nbd_aio_opt_set_meta_context_queries/", "title": "nbd_aio_opt_set_meta_context_queries(3)", "description": "nbd_aio_opt_set_meta_context_queries – select specific meta contexts, with explicit query list"}
+{"id": 396989, "section": "3", "name": "nbd_aio_opt_starttls", "url": "/docs/linux/man/3-nbd_aio_opt_starttls/", "title": "nbd_aio_opt_starttls(3)", "description": "nbd_aio_opt_starttls – request the server to initiate TLS"}
+{"id": 396990, "section": "3", "name": "nbd_aio_opt_structured_reply", "url": "/docs/linux/man/3-nbd_aio_opt_structured_reply/", "title": "nbd_aio_opt_structured_reply(3)", "description": "nbd_aio_opt_structured_reply – request the server to enable structured replies"}
+{"id": 396991, "section": "3", "name": "nbd_aio_peek_command_completed", "url": "/docs/linux/man/3-nbd_aio_peek_command_completed/", "title": "nbd_aio_peek_command_completed(3)", "description": "nbd_aio_peek_command_completed – check if any command has completed"}
+{"id": 396992, "section": "3", "name": "nbd_aio_pread", "url": "/docs/linux/man/3-nbd_aio_pread/", "title": "nbd_aio_pread(3)", "description": "nbd_aio_pread – read from the NBD server"}
+{"id": 396993, "section": "3", "name": "nbd_aio_pread_structured", "url": "/docs/linux/man/3-nbd_aio_pread_structured/", "title": "nbd_aio_pread_structured(3)", "description": "nbd_aio_pread_structured – read from the NBD server"}
+{"id": 396994, "section": "3", "name": "nbd_aio_pwrite", "url": "/docs/linux/man/3-nbd_aio_pwrite/", "title": "nbd_aio_pwrite(3)", "description": "nbd_aio_pwrite – write to the NBD server"}
+{"id": 396995, "section": "3", "name": "nbd_aio_trim", "url": "/docs/linux/man/3-nbd_aio_trim/", "title": "nbd_aio_trim(3)", "description": "nbd_aio_trim – send trim command to the NBD server"}
+{"id": 396996, "section": "3", "name": "nbd_aio_zero", "url": "/docs/linux/man/3-nbd_aio_zero/", "title": "nbd_aio_zero(3)", "description": "nbd_aio_zero – send write zeroes command to the NBD server"}
+{"id": 396997, "section": "3", "name": "nbd_block_status", "url": "/docs/linux/man/3-nbd_block_status/", "title": "nbd_block_status(3)", "description": "nbd_block_status – send block status command, with 32-bit callback"}
+{"id": 396998, "section": "3", "name": "nbd_block_status_64", "url": "/docs/linux/man/3-nbd_block_status_64/", "title": "nbd_block_status_64(3)", "description": "nbd_block_status_64 – send block status command, with 64-bit callback"}
+{"id": 396999, "section": "3", "name": "nbd_block_status_filter", "url": "/docs/linux/man/3-nbd_block_status_filter/", "title": "nbd_block_status_filter(3)", "description": "nbd_block_status_filter – send filtered block status command, with 64-bit callback"}
+{"id": 397000, "section": "3", "name": "nbd_cache", "url": "/docs/linux/man/3-nbd_cache/", "title": "nbd_cache(3)", "description": "nbd_cache – send cache (prefetch) command to the NBD server"}
+{"id": 397001, "section": "3", "name": "nbd_can_block_status_payload", "url": "/docs/linux/man/3-nbd_can_block_status_payload/", "title": "nbd_can_block_status_payload(3)", "description": "nbd_can_block_status_payload – does the server support the block status payload flag?"}
+{"id": 397002, "section": "3", "name": "nbd_can_cache", "url": "/docs/linux/man/3-nbd_can_cache/", "title": "nbd_can_cache(3)", "description": "nbd_can_cache – does the server support the cache command?"}
+{"id": 397003, "section": "3", "name": "nbd_can_df", "url": "/docs/linux/man/3-nbd_can_df/", "title": "nbd_can_df(3)", "description": "nbd_can_df – does the server support the don't fragment flag to pread?"}
+{"id": 397004, "section": "3", "name": "nbd_can_fast_zero", "url": "/docs/linux/man/3-nbd_can_fast_zero/", "title": "nbd_can_fast_zero(3)", "description": "nbd_can_fast_zero – does the server support the fast zero flag?"}
+{"id": 397005, "section": "3", "name": "nbd_can_flush", "url": "/docs/linux/man/3-nbd_can_flush/", "title": "nbd_can_flush(3)", "description": "nbd_can_flush – does the server support the flush command?"}
+{"id": 397006, "section": "3", "name": "nbd_can_fua", "url": "/docs/linux/man/3-nbd_can_fua/", "title": "nbd_can_fua(3)", "description": "nbd_can_fua – does the server support the FUA flag?"}
+{"id": 397007, "section": "3", "name": "nbd_can_meta_context", "url": "/docs/linux/man/3-nbd_can_meta_context/", "title": "nbd_can_meta_context(3)", "description": "nbd_can_meta_context – does the server support a specific meta context?"}
+{"id": 397008, "section": "3", "name": "nbd_can_multi_conn", "url": "/docs/linux/man/3-nbd_can_multi_conn/", "title": "nbd_can_multi_conn(3)", "description": "nbd_can_multi_conn – does the server support multi-conn?"}
+{"id": 397009, "section": "3", "name": "nbd_can_trim", "url": "/docs/linux/man/3-nbd_can_trim/", "title": "nbd_can_trim(3)", "description": "nbd_can_trim – does the server support the trim command?"}
+{"id": 397010, "section": "3", "name": "nbd_can_zero", "url": "/docs/linux/man/3-nbd_can_zero/", "title": "nbd_can_zero(3)", "description": "nbd_can_zero – does the server support the zero command?"}
+{"id": 397011, "section": "3", "name": "nbd_clear_debug_callback", "url": "/docs/linux/man/3-nbd_clear_debug_callback/", "title": "nbd_clear_debug_callback(3)", "description": "nbd_clear_debug_callback – clear the debug callback"}
+{"id": 397012, "section": "3", "name": "nbd_clear_meta_contexts", "url": "/docs/linux/man/3-nbd_clear_meta_contexts/", "title": "nbd_clear_meta_contexts(3)", "description": "nbd_clear_meta_contexts – reset the list of requested meta contexts"}
+{"id": 397013, "section": "3", "name": "nbd_close", "url": "/docs/linux/man/3-nbd_close/", "title": "nbd_close(3)", "description": "nbd_create, nbd_close, nbd_get_error, nbd_get_errno – create libnbd handles and fetch errors"}
+{"id": 397014, "section": "3", "name": "nbd_connect_command", "url": "/docs/linux/man/3-nbd_connect_command/", "title": "nbd_connect_command(3)", "description": "nbd_connect_command – connect to NBD server command"}
+{"id": 397015, "section": "3", "name": "nbd_connect_socket", "url": "/docs/linux/man/3-nbd_connect_socket/", "title": "nbd_connect_socket(3)", "description": "nbd_connect_socket – connect directly to a connected socket"}
+{"id": 397016, "section": "3", "name": "nbd_connect_systemd_socket_activation", "url": "/docs/linux/man/3-nbd_connect_systemd_socket_activation/", "title": "nbd_connect_systemd_socket_activation(3)", "description": "nbd_connect_systemd_socket_activation – connect using systemd socket activation"}
+{"id": 397017, "section": "3", "name": "nbd_connect_tcp", "url": "/docs/linux/man/3-nbd_connect_tcp/", "title": "nbd_connect_tcp(3)", "description": "nbd_connect_tcp – connect to NBD server over a TCP port"}
+{"id": 397018, "section": "3", "name": "nbd_connect_unix", "url": "/docs/linux/man/3-nbd_connect_unix/", "title": "nbd_connect_unix(3)", "description": "nbd_connect_unix – connect to NBD server over a Unix domain socket"}
+{"id": 397019, "section": "3", "name": "nbd_connect_uri", "url": "/docs/linux/man/3-nbd_connect_uri/", "title": "nbd_connect_uri(3)", "description": "nbd_connect_uri – connect to NBD URI"}
+{"id": 397020, "section": "3", "name": "nbd_connect_vsock", "url": "/docs/linux/man/3-nbd_connect_vsock/", "title": "nbd_connect_vsock(3)", "description": "nbd_connect_vsock – connect to NBD server over AF_VSOCK protocol"}
+{"id": 397021, "section": "3", "name": "nbd_connection_state", "url": "/docs/linux/man/3-nbd_connection_state/", "title": "nbd_connection_state(3)", "description": "nbd_connection_state – return string describing the state of the connection"}
+{"id": 397022, "section": "3", "name": "nbd_create", "url": "/docs/linux/man/3-nbd_create/", "title": "nbd_create(3)", "description": "nbd_create, nbd_close, nbd_get_error, nbd_get_errno – create libnbd handles and fetch errors"}
