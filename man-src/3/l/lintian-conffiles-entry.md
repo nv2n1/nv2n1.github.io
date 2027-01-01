@@ -11,7 +11,9 @@ description: "Lintian::Conffiles::Entry – access to collected control data for
 <pre><code>    use Lintian::Processable;</code></pre><h2>DESCRIPTION</h2>
 <p>Lintian::Conffiles::Entry provides an interface to control data for conffiles.</p> <h2>INSTANCE METHODS</h2>
 <dl> 
-<dt>instructions =item is_relative =item position</dt> 
+<dt>instructions</dt>
+<dt>is_relative</dt>
+<dt>position</dt> 
 
 </dl> <h2>AUTHOR</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner@lease-up.com&gt; for Lintian.</p> <h2>SEE ALSO</h2>

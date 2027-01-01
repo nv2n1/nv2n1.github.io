@@ -11,7 +11,9 @@ description: "Lintian::Debian::Control – Lintian interface to d/control fields
 <pre><code>    use Lintian::Debian::Control;</code></pre><h2>DESCRIPTION</h2>
 <p>Lintian::Debian::Control provides access to fields in d/control.</p> <h2>INSTANCE METHODS</h2>
 <dl> 
-<dt>item =item source_fields =item installable_fields_by_name</dt> 
+<dt>item</dt>
+<dt>source_fields</dt>
+<dt>installable_fields_by_name</dt> 
  
 <dt>load</dt> 
  
