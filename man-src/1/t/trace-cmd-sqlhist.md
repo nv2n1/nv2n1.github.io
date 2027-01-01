@@ -1,0 +1,192 @@
+---
+title: "trace-cmd-sqlhist(1)"
+name: "trace-cmd-sqlhist"
+section: "1"
+letter: "t"
+url: "/docs/linux/man/1-trace-cmd-sqlhist/"
+description: "trace-cmd-sqlhist – Use SQL language to create / show creation of tracefs histograms and synthetic events"
+---
+
+<p>trace-cmd-sqlhist – Use SQL language to create / show creation of tracefs histograms and synthetic events</p> <h2>SYNOPSIS</h2>
+<pre><code>trace-cmd sqlhist [OPTIONS] [SQL-select-command]</code></pre><h2>DESCRIPTION</h2>
+<p>The trace-cmd sqlhist(1) will take an SQL like statement to create tracefs histograms and synthetic events that can perform various actions for various handling of the data.</p>
+<p>The tracefs file system interfaces with the Linux tracing infrastructure that has various dynamic and static events through out the kernel. Each of these events can have a &quot;histogram&quot; attached to it, where the fields of the event will define the buckets of the histogram.</p>
+<p>A synthetic event is a way to attach two separate events and use the fields and time stamps of those events to create a new dynamic event. This new dynamic event is call a synthetic event. The fields of each event can have simple calculations done on them where, for example, the delta between a field of one event to a field of the other event can be taken. This also works for the time stamps of the events where the time delta between the two events can also be extracted and placed into the synthetic event.</p>
+<p>Other actions can be done from the fields of the events. A snapshot can be taken of the kernel ring buffer a variable used in the synthetic event creating hits a max, or simply changes.</p>
+<p>The commands to create histograms and synthetic events are complex and not easy to remember. <b>trace-cmd sqlhist</b> is used to convert SQL syntax into the commands needed to create the histogram or synthetic event.</p>
+<p>The <b>SQL-select-command</b> is a SQL string defined by <b>tracefs_sqlhist</b>(3).</p>
+<p>Note, this must be run as root (or sudo) as interacting with the tracefs directory requires root privilege, unless the <b>-t</b> option is given with a copy of the <i>tracefs</i> directory and its events.</p> <h2>OPTIONS</h2>
+<p><b>-n</b> <i>name</i></p>
+<p>The name of the synthetic event to create. This event can then be used like any other event, and enabled via <b>trace-cmd record</b>(1).</p>
+<p><b>-t</b> <i>tracefs-dir</i></p>
+<p>In order to test this out as non root user, a copy of the tracefs directory can be used, and passing that directory with this option will allow the program to work. Obviously, <b>-e</b> will not work as non-root because it will not be able to execute.</p> <pre># mkdir /tmp/tracing
+# cp -r /sys/kernel/tracing/events /tmp/tracing
+# exit
+$ trace-cmd sqlhist -t /tmp/tracing ...</pre> <p><b>-e</b></p>
+<p>Not only display the commands to create the histogram, but also execute them. This requires root privilege.</p>
+<p><b>-f</b> <i>file</i></p>
+<p>Instead of reading the SQL commands from the command line, read them from <i>file</i>. If <i>file</i> is <i>-</i> then read from standard input.</p>
+<p><b>-m</b> <i>var</i></p>
+<p>Do the given action when the variable <i>var</i> hits a new maximum. This can not be used with <b>-c</b>. The <i>var</i> must be defined in the <b>SQL-select-command</b>.</p>
+<p><b>-c</b> <i>var</i></p>
+<p>Do the given action when the variable <i>var</i> changes its value. This can not be used with <b>-m</b>. The <i>var</i> must be defined in the <b>SQL-select-command</b>.</p>
+<p><b>-s</b></p>
+<p>Perform a snapshot instead of calling the synthetic event.</p>
+<p><b>-T</b></p>
+<p>Perform both a snapshot and trace the synthetic event.</p>
+<p><b>-S</b> <i>fields[,fields]</i></p>
+<p>Save the given fields. The fields must be fields of the &quot;end&quot; event given in the <b>SQL-select-command</b></p>
+<p><b>-B</b> <i>instance</i></p>
+<p>For simple statements that only produce a histogram, the instance given here will be where the histogram will be created. This is ignored for full synthetic event creation, as sythetic events have a global affect on all tracing instances, where as, histograms only affect a single instance.</p> <h2>EXAMPLES</h2>
+<p>As described above, for testing purposes, make a copy of the event directory:</p>
+ <pre>   $ mkdir /tmp/tracing
+   $ sudo cp -r /sys/kernel/tracing/events /tmp/tracing/
+   $ sudo chmod -R 0644 /tmp/tracing/</pre> <p>For an example of simple histogram output using the copy of the tracefs directory.</p>
+ <pre>   $ trace-cmd sqlhist -t /tmp/tracing/ 'SELECT CAST(call_site as SYM-OFFSET), bytes_req, CAST(bytes_alloc AS _COUNTER_) FROM kmalloc'</pre> <p>Produces the output:</p>
+ <pre>   echo 'hist:keys=call_site.sym-offset,bytes_req:vals=bytes_alloc' &gt; /sys/kernel/tracing/events/kmem/kmalloc/trigger</pre> <p>Which could be used by root:</p>
+ <pre>   # echo 'hist:keys=call_site.sym-offset,bytes_req:vals=bytes_alloc' &gt; /sys/kernel/tracing/events/kmem/kmalloc/trigger
+   # cat /sys/kernel/tracing/events/kmem/kmalloc/hist
+# event histogram
+#
+# trigger info: hist:keys=call_site.sym-offset,bytes_req:vals=hitcount,bytes_alloc:sort=hitcount:size=2048 [active]
+#
+{ call_site: [ffffffff813f8d8a] load_elf_phdrs+0x4a/0xb0                               , bytes_req:        728 } hitcount:          1  bytes_alloc:       1024
+{ call_site: [ffffffffc0c69e74] nf_ct_ext_add+0xd4/0x1d0 [nf_conntrack]                , bytes_req:        128 } hitcount:          1  bytes_alloc:        128
+{ call_site: [ffffffff818355e6] dma_resv_get_fences+0xf6/0x440                         , bytes_req:          8 } hitcount:          1  bytes_alloc:          8
+{ call_site: [ffffffffc06dc73f] intel_gt_get_buffer_pool+0x15f/0x290 [i915]            , bytes_req:        424 } hitcount:          1  bytes_alloc:        512
+{ call_site: [ffffffff813f8d8a] load_elf_phdrs+0x4a/0xb0                               , bytes_req:        616 } hitcount:          1  bytes_alloc:       1024
+{ call_site: [ffffffff8161a44c] __sg_alloc_table+0x11c/0x180                           , bytes_req:         32 } hitcount:          1  bytes_alloc:         32
+{ call_site: [ffffffffc070749d] shmem_get_pages+0xad/0x5d0 [i915]                      , bytes_req:         16 } hitcount:          1  bytes_alloc:         16
+{ call_site: [ffffffffc07507f5] intel_framebuffer_create+0x25/0x60 [i915]              , bytes_req:        408 } hitcount:          1  bytes_alloc:        512
+{ call_site: [ffffffffc06fc20f] eb_parse+0x34f/0x910 [i915]                            , bytes_req:        408 } hitcount:          1  bytes_alloc:        512
+{ call_site: [ffffffffc0700ebd] i915_gem_object_get_pages_internal+0x5d/0x270 [i915]   , bytes_req:         16 } hitcount:          1  bytes_alloc:         16
+{ call_site: [ffffffffc0771188] intel_frontbuffer_get+0x38/0x220 [i915]                , bytes_req:        400 } hitcount:          1  bytes_alloc:        512
+{ call_site: [ffffffff8161a44c] __sg_alloc_table+0x11c/0x180                           , bytes_req:        128 } hitcount:          1  bytes_alloc:        128
+{ call_site: [ffffffff813f8f45] load_elf_binary+0x155/0x1680                           , bytes_req:         28 } hitcount:          1  bytes_alloc:         32
+{ call_site: [ffffffffc07038c8] __assign_mmap_offset+0x208/0x3d0 [i915]                , bytes_req:        288 } hitcount:          1  bytes_alloc:        512
+{ call_site: [ffffffff813737b2] alloc_bprm+0x32/0x2f0                                  , bytes_req:        416 } hitcount:          1  bytes_alloc:        512
+{ call_site: [ffffffff813f9027] load_elf_binary+0x237/0x1680                           , bytes_req:         64 } hitcount:          1  bytes_alloc:         64
+{ call_site: [ffffffff8161a44c] __sg_alloc_table+0x11c/0x180                           , bytes_req:         64 } hitcount:          1  bytes_alloc:         64
+{ call_site: [ffffffffc040ffe7] drm_vma_node_allow+0x27/0xe0 [drm]                     , bytes_req:         40 } hitcount:          2  bytes_alloc:        128
+{ call_site: [ffffffff813cda98] __do_sys_timerfd_create+0x58/0x1c0                     , bytes_req:        336 } hitcount:          2  bytes_alloc:       1024
+{ call_site: [ffffffff818355e6] dma_resv_get_fences+0xf6/0x440                         , bytes_req:         40 } hitcount:          2  bytes_alloc:        128
+{ call_site: [ffffffff8139b75a] single_open+0x2a/0xa0                                  , bytes_req:         32 } hitcount:          2  bytes_alloc:         64
+{ call_site: [ffffffff815df715] bio_kmalloc+0x25/0x80                                  , bytes_req:        136 } hitcount:          2  bytes_alloc:        384
+{ call_site: [ffffffffc071e5cd] i915_vma_work+0x1d/0x50 [i915]                         , bytes_req:        416 } hitcount:          3  bytes_alloc:       1536
+{ call_site: [ffffffff81390d0d] alloc_fdtable+0x4d/0x100                               , bytes_req:         56 } hitcount:          3  bytes_alloc:        192
+{ call_site: [ffffffffc06ff65f] i915_gem_do_execbuffer+0x158f/0x2440 [i915]            , bytes_req:         16 } hitcount:          4  bytes_alloc:         64
+{ call_site: [ffffffff8137713c] alloc_pipe_info+0x5c/0x230                             , bytes_req:        384 } hitcount:          5  bytes_alloc:       2560
+{ call_site: [ffffffff813771b4] alloc_pipe_info+0xd4/0x230                             , bytes_req:        640 } hitcount:          5  bytes_alloc:       5120
+{ call_site: [ffffffff81834cdb] dma_resv_list_alloc+0x1b/0x40                          , bytes_req:         40 } hitcount:          6  bytes_alloc:        384
+{ call_site: [ffffffff81834cdb] dma_resv_list_alloc+0x1b/0x40                          , bytes_req:         56 } hitcount:          9  bytes_alloc:        576
+{ call_site: [ffffffff8120086e] tracing_map_sort_entries+0x9e/0x3e0                    , bytes_req:         24 } hitcount:         60  bytes_alloc:       1920
+Totals:
+    Hits: 122
+    Entries: 30
+    Dropped: 0</pre> <p>Note, although the examples use uppercase for the SQL keywords, they do not have to be. <i>SELECT</i> could also be <i>select</i> or even <i>sElEcT</i>.</p>
+<p>By using the full SQL language, synthetic events can be made and processed. For example, using <b>trace-cmd sqlhist</b> along with <b>trace-cmd record</b>(1), wake up latency can be recorded by creating a synthetic event by attaching the <i>sched_waking</i> and the <i>sched_switch</i> events.</p>
+ <pre>  # trace-cmd sqlhist -n wakeup_lat -e -T -m lat 'SELECT end.next_comm AS comm, (end.TIMESTAMP_USECS - start.TIMESTAMP_USECS) AS lat FROM ' \
+    'sched_waking AS start JOIN sched_switch AS end ON start.pid = end.next_pid WHERE end.next_prio &lt; 100 &amp;&amp; end.next_comm == &quot;cyclictest&quot;'
+  # trace-cmd start -e all -e wakeup_lat -R stacktrace
+  # cyclictest -l 1000 -p80 -i250  -a -t -q -m -d 0 -b 1000 --tracemark
+  # trace-cmd show -s | tail -30
+          &lt;idle&gt;-0       [002] dNh4 23454.902246: sched_wakeup: comm=cyclictest pid=12272 prio=120 target_cpu=002
+          &lt;idle&gt;-0       [005] ...1 23454.902246: cpu_idle: state=4294967295 cpu_id=5
+          &lt;idle&gt;-0       [007] d..1 23454.902246: cpu_idle: state=0 cpu_id=7
+          &lt;idle&gt;-0       [002] dNh1 23454.902247: hrtimer_expire_exit: hrtimer=0000000037956dc2
+          &lt;idle&gt;-0       [005] d..1 23454.902248: cpu_idle: state=0 cpu_id=5
+          &lt;idle&gt;-0       [002] dNh1 23454.902248: write_msr: 6e0, value 4866ce957272
+          &lt;idle&gt;-0       [006] ...1 23454.902248: cpu_idle: state=4294967295 cpu_id=6
+          &lt;idle&gt;-0       [002] dNh1 23454.902249: local_timer_exit: vector=236
+          &lt;idle&gt;-0       [006] d..1 23454.902250: cpu_idle: state=0 cpu_id=6
+          &lt;idle&gt;-0       [002] .N.1 23454.902250: cpu_idle: state=4294967295 cpu_id=2
+          &lt;idle&gt;-0       [002] dN.1 23454.902251: rcu_utilization: Start context switch
+          &lt;idle&gt;-0       [002] dN.1 23454.902252: rcu_utilization: End context switch
+          &lt;idle&gt;-0       [001] ...1 23454.902252: cpu_idle: state=4294967295 cpu_id=1
+          &lt;idle&gt;-0       [002] dN.3 23454.902253: prandom_u32: ret=3692516021
+          &lt;idle&gt;-0       [001] d..1 23454.902254: cpu_idle: state=0 cpu_id=1
+          &lt;idle&gt;-0       [002] d..2 23454.902254: sched_switch: prev_comm=swapper/2 prev_pid=0 prev_prio=120 prev_state=R ==&gt; next_comm=cyclictest next_pid=12275 next_prio=19
+          &lt;idle&gt;-0       [002] d..4 23454.902256: wakeup_lat: next_comm=cyclictest lat=17
+          &lt;idle&gt;-0       [002] d..5 23454.902258: &lt;stack trace&gt;
+ =&gt; trace_event_raw_event_synth
+ =&gt; action_trace
+ =&gt; event_hist_trigger
+ =&gt; event_triggers_call
+ =&gt; trace_event_buffer_commit
+ =&gt; trace_event_raw_event_sched_switch
+ =&gt; __traceiter_sched_switch
+ =&gt; __schedule
+ =&gt; schedule_idle
+ =&gt; do_idle
+ =&gt; cpu_startup_entry
+ =&gt; secondary_startup_64_no_verify</pre> <p>Here’s the options for above example explained:</p>
+<p><b>-n wakeup_lat</b></p>
+<p>Name the synthetic event to use <b>wakeup_lat</b>.</p>
+<p><b>-e</b></p>
+<p>Execute the commands that are printed.</p>
+<p><b>-T</b></p>
+<p>Perform both a trace action and then a snapshot action (swap the buffer into the static <i>snapshot</i> buffer).</p>
+<p><b>-m lat</b></p>
+<p>Trigger the actions whenever <i>lat</i> hits a new maximum value.</p>
+<p>Now a breakdown of the SQL statement:</p>
+ <pre> 'SELECT end.next_comm AS comm, (end.TIMESTAMP_USECS - start.TIMESTAMP_USECS) AS lat FROM ' \
+    'sched_waking AS start JOIN sched_switch AS end ON start.pid = end.next_pid WHERE end.next_prio &lt; 100 &amp;&amp; end.next_comm == &quot;cyclictest&quot;'</pre> <p><b>end.next_comm AS comm</b></p>
+<p>Save the <i>sched_switch</i> field <b>next_comm</b> and place it into the <b>comm</b> field of the <i>wakeup_lat</i> synthetic event.</p>
+<p><b>(end.TIMESTAMP_USECS - start.TIMESTAMP_USECS) AS lat</b></p>
+<p>Take the delta of the time stamps from the <i>sched_switch</i> event and the <i>sched_waking</i> event. As time stamps are usually recorded in nanoseconds, <b>TIMESTAMP</b> would give the full nanosecond time stamp, but here, the <b>TIMESTAMP_USECS</b> will truncate it into microseconds. The value is saved in the variable <b>lat</b>, which will also be recorded in the synthetic event.</p>
+<p><b>FROM </b><b></b><i>sched_waking</i><b> AS start JOIN sched_switch AS end ON start.pid = end.next_pid</b></p>
+<p>Create the synthetic event by joining <i>sched_waking</i> to <i>sched_switch</i>, matching the <i>sched_waking</i> <i>pid</i> field with the <i>sched_switch</i> <i>next_pid</i> field. Also make <b>start</b> an alias for <i>sched_waking</i> and <b>end</b> an alias for <i>sched_switch</i> which then an use <b>start</b> and <b>end</b> as a subsitute for <i>sched_waking</i> and <i>sched_switch</i> respectively through out the rest of the SQL statement.</p>
+<p><b>WHERE end.next_prio &lt; 100 &amp;&amp; end.next_comm == &quot;cyclictest&quot;</b></p>
+<p>Filter the logic where it executes only if <i>sched_waking</i> <i>next_prio</i> field is less than 100. (Note, in the Kernel, priorities are inverse, and the real-time priorities are represented from 0-100 where 0 is the highest priority). Also only trace when the <i>next_comm</i> (the task scheduling in) of the <i>sched_switch</i> event has the name &quot;cyclictest&quot;.</p>
+<p>For the <b>trace-cmd</b>(3) command:</p>
+ <pre>   trace-cmd start -e all -e wakeup_lat -R stacktrace</pre> <p><b>trace-cmd start</b></p>
+<p>Enables tracing (does not record to a file).</p>
+<p><b>-e all</b></p>
+<p>Enable all events</p>
+<p><b>-e wakeup_lat -R stacktrace</b></p>
+<p>have the &quot;wakeup_lat&quot; event (our synthetic event) enable the <b>stacktrace</b> trigger, were for every instance of the &quot;wakeup_lat&quot; event, a kernel stack trace will be recorded in the ring buffer.</p>
+<p>After calling <b>cyclictest</b> (a real-time tool to measure wakeup latency), read the snapshot buffer.</p>
+<p><b>trace-cmd show -s</b></p>
+<p><b>trace-cmd show</b> reads the kernel ring buffer, and the <b>-s</b> option will read the <b>snapshot</b> buffer instead of the normal one.</p>
+ <pre> &lt;idle&gt;-0       [002] d..4 23454.902256: wakeup_lat: next_comm=cyclictest lat=17</pre>  <pre>We see on the &quot;wakeup_lat&quot; event happened on CPU 2, with a wake up latency 17 microseconds.</pre> <p>This can be extracted into a <b>trace.dat</b> file that <b>trace-cmd</b>(3) can read and do further analysis, as well as <b>kernelshark</b>.</p>
+ <pre>    # trace-cmd extract -s
+    # trace-cmd report --cpu 2 | tail -30
+          &lt;idle&gt;-0     [002] 23454.902238: prandom_u32:          ret=1633425088
+          &lt;idle&gt;-0     [002] 23454.902239: sched_wakeup:         cyclictest:12275 [19] CPU:002
+          &lt;idle&gt;-0     [002] 23454.902241: hrtimer_expire_exit:  hrtimer=0xffffbbd68286fe60
+          &lt;idle&gt;-0     [002] 23454.902241: hrtimer_cancel:       hrtimer=0xffffbbd6826efe70
+          &lt;idle&gt;-0     [002] 23454.902242: hrtimer_expire_entry: hrtimer=0xffffbbd6826efe70 now=23455294430750 function=hrtimer_wakeup/0x0
+          &lt;idle&gt;-0     [002] 23454.902243: sched_waking:         comm=cyclictest pid=12272 prio=120 target_cpu=002
+          &lt;idle&gt;-0     [002] 23454.902244: prandom_u32:          ret=1102749734
+          &lt;idle&gt;-0     [002] 23454.902246: sched_wakeup:         cyclictest:12272 [120] CPU:002
+          &lt;idle&gt;-0     [002] 23454.902247: hrtimer_expire_exit:  hrtimer=0xffffbbd6826efe70
+          &lt;idle&gt;-0     [002] 23454.902248: write_msr:            6e0, value 4866ce957272
+          &lt;idle&gt;-0     [002] 23454.902249: local_timer_exit:     vector=236
+          &lt;idle&gt;-0     [002] 23454.902250: cpu_idle:             state=4294967295 cpu_id=2
+          &lt;idle&gt;-0     [002] 23454.902251: rcu_utilization:      Start context switch
+          &lt;idle&gt;-0     [002] 23454.902252: rcu_utilization:      End context switch
+          &lt;idle&gt;-0     [002] 23454.902253: prandom_u32:          ret=3692516021
+          &lt;idle&gt;-0     [002] 23454.902254: sched_switch:         swapper/2:0 [120] R ==&gt; cyclictest:12275 [19]
+          &lt;idle&gt;-0     [002] 23454.902256: wakeup_lat:           next_comm=cyclictest lat=17
+          &lt;idle&gt;-0     [002] 23454.902258: kernel_stack:         &lt;stack trace &gt;
+=&gt; trace_event_raw_event_synth (ffffffff8121a0db)
+=&gt; action_trace (ffffffff8121e9fb)
+=&gt; event_hist_trigger (ffffffff8121ca8d)
+=&gt; event_triggers_call (ffffffff81216c72)
+=&gt; trace_event_buffer_commit (ffffffff811f7618)
+=&gt; trace_event_raw_event_sched_switch (ffffffff8110fda4)
+=&gt; __traceiter_sched_switch (ffffffff8110d449)
+=&gt; __schedule (ffffffff81c02002)
+=&gt; schedule_idle (ffffffff81c02c86)
+=&gt; do_idle (ffffffff8111e898)
+=&gt; cpu_startup_entry (ffffffff8111eba9)
+=&gt; secondary_startup_64_no_verify (ffffffff81000107)</pre> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1), tracefs_sqlhist(3)</p> <h2>AUTHOR</h2>
+<p>Written by Steven Rostedt, &lt;<b>rostedt@goodmis.org</b>[1]&gt;</p> <h2>RESOURCES</h2>
+<p><b>https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/</b></p> <h2>COPYING</h2>
+<p>Copyright (C) 2021 , Inc. Free use of this software is granted under the terms of the GNU Public License (GPL).</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>rostedt@goodmis.org</dd>
+</dl>
+<p>mailto:rostedt@goodmis.org</p>
