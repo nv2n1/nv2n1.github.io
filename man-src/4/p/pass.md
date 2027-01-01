@@ -1,0 +1,33 @@
+---
+title: "pass(4)"
+name: "pass"
+section: "4"
+letter: "p"
+url: "/docs/linux/man/4-pass/"
+description: "pass – CAM application passthrough driver"
+---
+
+<p><code>pass</code> – CAM application passthrough driver</p> <h2>SYNOPSIS</h2>
+<pre><code>device pass</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>pass</code> driver provides a way for userland applications to issue CAM CCBs to the kernel.</p>
+<p>Since the <code>pass</code> driver allows direct access to the CAM subsystem, system administrators should exercise caution when granting access to this driver. If used improperly, this driver can allow userland applications to crash a machine or cause data loss.</p>
+<p>The <code>pass</code> driver attaches to every SCSI and ATA device found in the system. Since it attaches to every device, it provides a generic means of accessing SCSI and ATA devices, and allows the user to access devices which have no &quot;standard&quot; peripheral driver associated with them.</p> <h2>KERNEL CONFIGURATION</h2>
+<p>It is only necessary to configure one <code>pass</code> device in the kernel; <code>pass</code> devices are automatically allocated as SCSI and ATA devices are found.</p> <h2>IOCTLS</h2>
+<dl> 
+<dt>CAMIOCOMMAND union ccb *</dt> 
+<dd>This ioctl takes most kinds of CAM CCBs and passes them through to the CAM transport layer for action. Note that some CCB types are not allowed through the passthrough device, and must be sent through the xpt(4) device instead. Some examples of xpt-only CCBs are XPT_SCAN_BUS, XPT_DEV_MATCH, XPT_RESET_BUS, XPT_SCAN_LUN, XPT_ENG_INQ, and XPT_ENG_EXEC. These CCB types have various attributes that make it illogical or impossible to service them through the passthrough interface. <p>If the user would like the kernel to do error recovery, the <code>CAM_PASS_ERR_RECOVER</code> flag must be set on the CCB, and the retry_count field set to the number of retries.</p> </dd> 
+<dt>CAMGETPASSTHRU union ccb *</dt> 
+<dd>This ioctl takes an XPT_GDEVLIST CCB, and returns the passthrough device corresponding to the device in question. Although this ioctl is available through the <code>pass</code> driver, it is of limited use, since the caller must already know that the device in question is a passthrough device if they are issuing this ioctl. It is probably more useful to issue this ioctl through the xpt(4) device.</dd> 
+<dt>CAMIOQUEUE union ccb *</dt> 
+<dd>Queue a CCB to the <code>pass</code> driver to be executed asynchronously. The caller may use <a href="/docs/linux/man/2-select/">select</a>(2), <a href="/docs/linux/man/2-poll/">poll</a>(2) or <a href="/docs/linux/man/2-kevent/">kevent</a>(2) to receive notification when the CCB has completed. <p>This ioctl takes most CAM CCBs, but some CCB types are not allowed through the pass device, and must be sent through the xpt(4) device instead. Some examples of xpt-only CCBs are XPT_SCAN_BUS, XPT_DEV_MATCH, XPT_RESET_BUS, XPT_SCAN_LUN, XPT_ENG_INQ, and XPT_ENG_EXEC. These CCB types have various attributes that make it illogical or impossible to service them through the passthrough interface.</p> <p>Although the <code>CAMIOQUEUE</code> ioctl is not defined to take an argument, it does require a pointer to a union ccb. It is not defined to take an argument to avoid an extra malloc and copy inside the generic <a href="/docs/linux/man/2-ioctl/">ioctl</a>(2) handler.</p> <p>The completed CCB will be returned via the <code>CAMIOGET</code> ioctl. An error will only be returned from the <code>CAMIOQUEUE</code> ioctl if there is an error allocating memory for the request or copying memory from userland. All other errors will be reported as standard CAM CCB status errors. Since the CCB is not copied back to the user process from the pass driver in the <code>CAMIOQUEUE</code> ioctl, the user's passed-in CCB will not be modfied. This is the case even with immediate CCBs. Instead, the completed CCB must be retrieved via the <code>CAMIOGET</code> ioctl and the status examined.</p> <p>Multiple CCBs may be queued via the <code>CAMIOQUEUE</code> ioctl at any given time, and they may complete in a different order than the order that they were submitted. The caller must take steps to identify CCBs that are queued and completed. The <code>periph_priv</code> structure inside struct ccb_hdr is available for userland use with the <code>CAMIOQUEUE</code> and <code>CAMIOGET</code> ioctls, and will be preserved across calls. Also, the periph_links linked list pointers inside struct ccb_hdr are available for userland use with the <code>CAMIOQUEUE</code> and <code>CAMIOGET</code> ioctls and will be preserved across calls.</p> <p>If the user would like the kernel to do error recovery, the <code>CAM_PASS_ERR_RECOVER</code> flag must be set on the CCB, and the retry_count field set to the number of retries.</p> </dd> 
+<dt>CAMIOGET union ccb *</dt> 
+<dd>Retrieve completed CAM CCBs queued via the <code>CAMIOQUEUE</code> ioctl. An error will only be returned from the <code>CAMIOGET</code> ioctl if the <code>pass</code> driver fails to copy data to the user process or if there are no completed CCBs available to retrieve. If no CCBs are available to retrieve, errno will be set to <code>ENOENT</code>. <p>All other errors will be reported as standard CAM CCB status errors.</p> <p>Although the <code>CAMIOGET</code> ioctl is not defined to take an argument, it does require a pointer to a union ccb. It is not defined to take an argument to avoid an extra malloc and copy inside the generic <a href="/docs/linux/man/2-ioctl/">ioctl</a>(2) handler.</p> <p>The pass driver will report via <a href="/docs/linux/man/2-select/">select</a>(2), <a href="/docs/linux/man/2-poll/">poll</a>(2) or <a href="/docs/linux/man/2-kevent/">kevent</a>(2) when a CCB has completed. One CCB may be retrieved per <code>CAMIOGET</code> call. CCBs may be returned in an order different than the order they were submitted. So the caller should use the <code>periph_priv</code> area inside the CCB header to store pointers to identifying information.</p> </dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>/dev/pass<var>n</var></dt> 
+<dd>Character device nodes for the <code>pass</code> driver. There should be one of these for each device accessed through the CAM subsystem.</dd>
+</dl> <h2>DIAGNOSTICS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/2-kqueue/">kqueue</a>(2), <a href="/docs/linux/man/2-poll/">poll</a>(2), <a href="/docs/linux/man/2-select/">select</a>(2), cam(3), cam_cdbparse(3), cam(4), cd(4), ctl(4), da(4), sa(4), xpt(4), camcontrol(8), camdd(8)</p> <h2>HISTORY</h2>
+<p>The CAM passthrough driver first appeared in FreeBSD 3.0.</p> <h2>AUTHORS</h2>
+<p>Kenneth Merry &lt;<a href="mailto:ken@FreeBSD.org">ken@FreeBSD.org</a>&gt;</p>
