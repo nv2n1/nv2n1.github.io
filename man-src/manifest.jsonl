@@ -6923,7 +6923,7 @@
 {"id": 297971, "section": "1", "name": "make_method", "url": "/docs/linux/man/1-make_method/", "title": "make_method(1)", "description": "make_method – Turn Perl code into an XML description for RPC::XML::Server"}
 {"id": 297972, "section": "1", "name": "make_services", "url": "/docs/linux/man/1-make_services/", "title": "make_services(1)", "description": "make_services – generate GNUstep services info"}
 {"id": 297973, "section": "1", "name": "make_strings", "url": "/docs/linux/man/1-make_strings/", "title": "make_strings(1)", "description": "make_strings – tool to build lists of localizable strings from Objective-C files"}
-{"id": 297974, "section": "1", "name": "makebootfat", "url": "/docs/linux/man/1-makebootfat/", "title": "makebootfat(1)", "description": "makebootfat – Makebootfat Bootable FAT Disk Creation"}
+{"id": 297974, "section": "1", "name": "makebootfat", "url": "/docs/linux/man/1-makebootfat/", "title": "makebootfat(1)", "description": "makebootfat ‐ Makebootfat Bootable FAT Disk Creation"}
 {"id": 297975, "section": "1", "name": "makecert", "url": "/docs/linux/man/1-makecert/", "title": "makecert(1)", "description": "MakeCert – Create X.509 certificates for test purposes"}
 {"id": 297976, "section": "1", "name": "makeconv", "url": "/docs/linux/man/1-makeconv/", "title": "makeconv(1)", "description": "makeconv – compile a converter table"}
 {"id": 297977, "section": "1", "name": "makecpt", "url": "/docs/linux/man/1-makecpt/", "title": "makecpt(1)", "description": "makecpt – Make GMT color palette tables"}
@@ -6947,7 +6947,7 @@
 {"id": 297995, "section": "1", "name": "makeself", "url": "/docs/linux/man/1-makeself/", "title": "makeself(1)", "description": "makeself – An utility to generate self-extractable archives."}
 {"id": 297996, "section": "1", "name": "makeskel", "url": "/docs/linux/man/1-makeskel/", "title": "makeskel(1)", "description": "makeskel – generate description file for fpdoc."}
 {"id": 297997, "section": "1", "name": "makestrs", "url": "/docs/linux/man/1-makestrs/", "title": "makestrs(1)", "description": "makestrs – makes string table C source and header(s)"}
-{"id": 297998, "section": "1", "name": "maketext", "url": "/docs/linux/man/1-maketext/", "title": "maketext(1)", "description": ""}
+{"id": 297998, "section": "1", "name": "maketext", "url": "/docs/linux/man/1-maketext/", "title": "maketext(1)", "description": "maketext – translate and make messages"}
 {"id": 297999, "section": "1", "name": "mako-render", "url": "/docs/linux/man/1-mako-render/", "title": "mako-render(1)", "description": "mako-render – renders Mako templates"}
 {"id": 298000, "section": "1", "name": "malaga", "url": "/docs/linux/man/1-malaga/", "title": "malaga(1)", "description": "malaga – natural-language word and sentence analysis"}
 {"id": 298001, "section": "1", "name": "mallex", "url": "/docs/linux/man/1-mallex/", "title": "mallex(1)", "description": "mallex – generate a Malaga run-time lexicon"}
@@ -6973,7 +6973,7 @@
 {"id": 298021, "section": "1", "name": "marco-window-demo", "url": "/docs/linux/man/1-marco-window-demo/", "title": "marco-window-demo(1)", "description": "marco-window-demo – demo of window features"}
 {"id": 298022, "section": "1", "name": "marco", "url": "/docs/linux/man/1-marco/", "title": "marco(1)", "description": "Marco – The MATE Window Manager"}
 {"id": 298023, "section": "1", "name": "mark", "url": "/docs/linux/man/1-mark/", "title": "mark(1)", "description": "mark – manipulate nmh message sequences"}
-{"id": 298024, "section": "1", "name": "markdown-calibre", "url": "/docs/linux/man/1-markdown-calibre/", "title": "markdown-calibre(1)", "description": "markdown-calibre – markdown tool for calibre"}
+{"id": 298024, "section": "1", "name": "markdown-calibre", "url": "/docs/linux/man/1-markdown-calibre/", "title": "markdown-calibre(1)", "description": "markdown-calibre – convert Markdown text to XHTML/HTML"}
 {"id": 298025, "section": "1", "name": "markdown", "url": "/docs/linux/man/1-markdown/", "title": "markdown(1)", "description": "markdown – text to html conversion tool"}
 {"id": 298026, "section": "1", "name": "markdown_py", "url": "/docs/linux/man/1-markdown_py/", "title": "markdown_py(1)", "description": "markdown_py – a Python implementation of John Gruber's Markdown."}
 {"id": 298027, "section": "1", "name": "marked", "url": "/docs/linux/man/1-marked/", "title": "marked(1)", "description": "marked – a javascript markdown parser"}
@@ -6985,7 +6985,7 @@
 {"id": 298033, "section": "1", "name": "mate-at-properties", "url": "/docs/linux/man/1-mate-at-properties/", "title": "mate-at-properties(1)", "description": "mate-at-properties – configure MATE Assistive Technologies"}
 {"id": 298034, "section": "1", "name": "mate-autogen", "url": "/docs/linux/man/1-mate-autogen/", "title": "mate-autogen(1)", "description": "mate-autogen – generates all makefiles for MATE packages"}
 {"id": 298035, "section": "1", "name": "mate-calc-cmd", "url": "/docs/linux/man/1-mate-calc-cmd/", "title": "mate-calc-cmd(1)", "description": "mate-calc-cmd – A console calculator for the MATE Desktop Environment."}
-{"id": 298036, "section": "1", "name": "mate-calc", "url": "/docs/linux/man/1-mate-calc/", "title": "mate-calc(1)", "description": "mate-calc – (mate-calculator) – The MATE Desktop Environment Calculator"}
+{"id": 298036, "section": "1", "name": "mate-calc", "url": "/docs/linux/man/1-mate-calc/", "title": "mate-calc(1)", "description": "mate-calc – (mate-calculator) - The MATE Desktop Environment Calculator"}
 {"id": 298037, "section": "1", "name": "mate-charpick-applet", "url": "/docs/linux/man/1-mate-charpick-applet/", "title": "mate-charpick-applet(1)", "description": "mate-charpick-applet – Character Picker Applet for the MATE panel."}
 {"id": 298038, "section": "1", "name": "mate-color-select", "url": "/docs/linux/man/1-mate-color-select/", "title": "mate-color-select(1)", "description": "mate-color-select – Select a color from a palette or from screen"}
 {"id": 298039, "section": "1", "name": "mate-control-center", "url": "/docs/linux/man/1-mate-control-center/", "title": "mate-control-center(1)", "description": "mate-control-center – Configure MATE settings"}
@@ -7012,10 +7012,10 @@
 {"id": 298060, "section": "1", "name": "mate-panel", "url": "/docs/linux/man/1-mate-panel/", "title": "mate-panel(1)", "description": "mate-panel – The Panel for the MATE Desktop Environment"}
 {"id": 298061, "section": "1", "name": "mate-power-backlight-helper", "url": "/docs/linux/man/1-mate-power-backlight-helper/", "title": "mate-power-backlight-helper(1)", "description": "mate-power-backlight-helper – helper application for MATE's power management backlight control"}
 {"id": 298062, "section": "1", "name": "mate-power-manager-bugreport", "url": "/docs/linux/man/1-mate-power-manager-bugreport/", "title": "mate-power-manager-bugreport(1)", "description": "mate-power-manager-bugreport – collect system information for mate power manager bugreports"}
-{"id": 298063, "section": "1", "name": "mate-power-manager", "url": "/docs/linux/man/1-mate-power-manager/", "title": "mate-power-manager(1)", "description": "mate-power-manager – mate power manager userspace daemon"}
-{"id": 298064, "section": "1", "name": "mate-power-preferences", "url": "/docs/linux/man/1-mate-power-preferences/", "title": "mate-power-preferences(1)", "description": "mate-power-preferences – mate power preferences gui"}
-{"id": 298065, "section": "1", "name": "mate-power-statistics", "url": "/docs/linux/man/1-mate-power-statistics/", "title": "mate-power-statistics(1)", "description": "mate-power-statistics – mate power statistics gui"}
-{"id": 298066, "section": "1", "name": "mate-screensaver-command", "url": "/docs/linux/man/1-mate-screensaver-command/", "title": "mate-screensaver-command(1)", "description": "mate-screensaver – The MATE Desktop Screensaver and Locker"}
+{"id": 298063, "section": "1", "name": "mate-power-manager", "url": "/docs/linux/man/1-mate-power-manager/", "title": "mate-power-manager(1)", "description": "mate-power-manager – MATE power manager userspace daemon"}
+{"id": 298064, "section": "1", "name": "mate-power-preferences", "url": "/docs/linux/man/1-mate-power-preferences/", "title": "mate-power-preferences(1)", "description": "mate-power-preferences – MATE power preferences GUI"}
+{"id": 298065, "section": "1", "name": "mate-power-statistics", "url": "/docs/linux/man/1-mate-power-statistics/", "title": "mate-power-statistics(1)", "description": "mate-power-statistics – MATE power statistics GUI"}
+{"id": 298066, "section": "1", "name": "mate-screensaver-command", "url": "/docs/linux/man/1-mate-screensaver-command/", "title": "mate-screensaver-command(1)", "description": "mate-screensaver-command – controls MATE screensaver"}
 {"id": 298067, "section": "1", "name": "mate-screensaver-preferences", "url": "/docs/linux/man/1-mate-screensaver-preferences/", "title": "mate-screensaver-preferences(1)", "description": "mate-screensaver-preferences – Configure MATE Screensaver"}
 {"id": 298068, "section": "1", "name": "mate-screensaver", "url": "/docs/linux/man/1-mate-screensaver/", "title": "mate-screensaver(1)", "description": "mate-screensaver – The MATE Desktop Screensaver and Locker"}
 {"id": 298069, "section": "1", "name": "mate-screenshot", "url": "/docs/linux/man/1-mate-screenshot/", "title": "mate-screenshot(1)", "description": "mate-screenshot – capture the screen, a window, or an user-defined area and save the snapshot image to a file."}

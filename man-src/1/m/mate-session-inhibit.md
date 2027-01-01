@@ -8,29 +8,18 @@ url: "/docs/linux/man/1-mate-session-inhibit/"
 description: "mate-session-inhibit – inhibit mate-session functionality"
 ---
 
-<p> mate-session-inhibit &#8211; inhibit mate-session functionality </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>mate-session-inhibit</code> [OPTION&#8230;] {COMMAND}</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>mate-session-inhibit</code></p>
-<dd>can inhibit certain mate-session functionality while executing the given COMMAND. To achieve this, it calls the Inhibit() method of the mate-session D-Bus API and creates an inhibitor. The inhibitor is automatically removed when mate-session-inhibit exits. </dd>
-<p> A typical use case is to prevent the session from going idle (and thus locking the screen) while a movie player is running.</p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> print help and exit</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> print version information and exit</dd></dl>
-<p> <code>--app-id</code> ID</p>
-<dl>
-<dd> The application id to use when calling the mate-session Inhibit() method. If this option is not specified, &quot;unknown&quot; is used.</dd></dl>
-<p> <code>--reason</code> REASON</p>
-<dl>
-<dd> A human-readable reason to pass along when calling the mate-session Inhibit() method. If this option is not specified, &quot;not specified&quot; is used.</dd></dl>
-<p> <code>--inhibit</code> ARG</p>
-<dl>
-<dd> ARG specifies the things to inhibit, as a colon-separated list. The possible values are logout, switch-user, suspend, idle, automount. If this option is used more than once, the values are combined. If this option is not specified, &quot;idle&quot; is assumed.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-systemd-inhibit/">systemd-inhibit</a></code>(1) </p>
+<p>mate-session-inhibit – inhibit mate-session functionality</p> <h2>SYNOPSIS</h2>
+<pre><code>mate-session-inhibit [OPTION...] {COMMAND}</code></pre><h2>DESCRIPTION</h2>
+<p><b>mate-session-inhibit</b> can inhibit certain mate-session functionality while executing the given COMMAND. To achieve this, it calls the Inhibit() method of the mate-session D-Bus API and creates an inhibitor. The inhibitor is automatically removed when mate-session-inhibit exits.</p>
+<p>A typical use case is to prevent the session from going idle (and thus locking the screen) while a movie player is running.</p> <h2>OPTIONS</h2>
+<p><b>-h</b>, <b>--help</b></p>
+<p>print help and exit</p>
+<p><b>--version</b></p>
+<p>print version information and exit</p>
+<p><b>--app-id</b> ID</p>
+<p>The application id to use when calling the mate-session Inhibit() method. If this option is not specified, &quot;unknown&quot; is used.</p>
+<p><b>--reason</b> REASON</p>
+<p>A human-readable reason to pass along when calling the mate-session Inhibit() method. If this option is not specified, &quot;not specified&quot; is used.</p>
+<p><b>--inhibit</b> ARG</p>
+<p>ARG specifies the things to inhibit, as a colon-separated list. The possible values are logout, switch-user, suspend, idle, automount. If this option is used more than once, the values are combined. If this option is not specified, &quot;idle&quot; is assumed.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd-inhibit/">systemd-inhibit</a></b>(1)</p>
