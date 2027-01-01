@@ -471,7 +471,7 @@ Software:    GRASS
  
 <dd>an absolute width of the printed map, e.g. 10 inches;</dd> 
  
-<dd>the number of printed paper panels, e.g. 3 panels <i>.I</i> (at the present time, only 1 panel is supported);</dd> 
+<dd>the number of printed paper panels, e.g. 3 panels (at the present time, only 1 panel is supported);</dd> 
  
 <dd>the number of miles per inch, e.g. 1 inch equals 4 miles.</dd>
 </dl>
