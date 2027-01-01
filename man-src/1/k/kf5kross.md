@@ -8,46 +8,29 @@ url: "/docs/linux/man/1-kf5kross/"
 description: "kf5kross – KDE application to run kross scripts."
 ---
 
-<p> kf5kross &#8211; KDE application to run kross scripts. </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>kf5kross</code> [-h, --help] [-v, --version] [--author] [--license] [file &#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>kf5kross</code></p>
-<dd>executes kross scripts written in KDE Javascript, Python, Ruby, Java and Falcon. </dd>
-<p> This command line tool is used for any non-GUI scripts, e.g. Calligra Sheets has some of these.</p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code><code>--help</code></p>
-<dl>
-<dd> Show help about options.</dd></dl>
-<p> <code>-v</code><code>--version</code></p>
-<dl>
-<dd> Show version information</dd></dl>
-<p> <code>--author</code></p>
-<dl>
-<dd> Show author information.</dd></dl>
-<p> <code>--license</code></p>
-<dl>
-<dd> Show license information.</dd></dl>
-<p> <code>file</code>&#8230;</p>
-<dl>
-<dd> The files with the scripts to run.</dd></dl>
-<h2>USAGE</h2>
-<p> <code>kf5kross</code><i>file</i> runs the script in <i>file</i> after loading the interpreter plugin for the script language (detected by filename suffix). </p>
-<p> To interpret other languages than KDE Javascript, <i>kdebindings</i> must be installed.</p>
-<h2>SEE ALSO</h2>
-<p> <i>kf5options</i>(7), <i>qt5options</i>(7), <i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i><a href="/docs/linux/man/1-ruby/">ruby</a></i>(1), <i><a href="/docs/linux/man/1-kjs5/">kjs5</a></i>(1), <i><a href="/docs/linux/man/1-java/">java</a></i>(1), <i><a href="/docs/linux/man/1-falcon/">falcon</a></i>(1) </p>
-<p> Look at <i><a rel="nofollow" href="http://kross.dipe.org/solution.html">http://kross.dipe.org/solution.html</a></i> for more information and tutorials.</p>
-<h2>BUGS</h2>
-<p> Please use m[blue]<code>KDE&#8217;s bugtracker</code>m[][1] to report bugs.</p>
-<h2>AUTHOR</h2>
-<p> <code>Sebastian Sauer</code> &lt;mail [at] dipe.org&gt;</p>
-<dl>
-<dd> Author.</dd></dl>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> KDE&#8217;s bugtracker</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<p>kf5kross – KDE application to run kross scripts.</p> <h2>SYNOPSIS</h2>
+<pre><code>kf5kross [-h, --help] [-v, --version] [--author] [--license] [file ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>kf5kross</b> executes kross scripts written in KDE JavaScript, Python, Ruby, Java(TM) and Falcon.</p>
+<p>This command line tool is used for any non-GUI scripts, e.g. Calligra Sheets has some of these.</p> <h2>OPTIONS</h2>
+<p><b>-h</b><b>--help</b></p>
+<p>Show help about options.</p>
+<p><b>-v</b><b>--version</b></p>
+<p>Show version information.</p>
+<p><b>--author</b></p>
+<p>Show author information.</p>
+<p><b>--license</b></p>
+<p>Show license information.</p>
+<p><b>file</b>...</p>
+<p>The files with the scripts to run.</p> <h2>USAGE</h2>
+<p><b>kf5kross</b> <i>file</i> runs the script in <i>file</i> after loading the interpreter plugin for the script language (detected by filename suffix).</p>
+<p>To interpret other languages than KDE JavaScript, <i>kdebindings</i> must be installed.</p> <h2>SEE ALSO</h2>
+<p><i>kf5options</i>(7), <i>qt5options</i>(7), <i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i><a href="/docs/linux/man/1-ruby/">ruby</a></i>(1), <i><a href="/docs/linux/man/1-kjs5/">kjs5</a></i>(1), <i><a href="/docs/linux/man/1-java/">java</a></i>(1), <i><a href="/docs/linux/man/1-falcon/">falcon</a></i>(1)</p>
+<p>Look at <i>http://kross.dipe.org/solution.html</i> for more information and tutorials.</p> <h2>BUGS</h2>
+<p>Please use <b>KDE's bugtracker</b>[1] to report bugs.</p> <h2>AUTHOR</h2>
+<p><b>Sebastian Sauer</b> &lt;mail@dipe.org&gt;</p>
+<p>Author.</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>KDE's bugtracker</dd>
 </dl>
+<p>https://bugs.kde.org</p>

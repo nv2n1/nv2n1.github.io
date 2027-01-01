@@ -6179,11 +6179,11 @@
 {"id": 297222, "section": "1", "name": "jscal-restore", "url": "/docs/linux/man/1-jscal-restore/", "title": "jscal-restore(1)", "description": "jscal-restore – restores joystick calibration"}
 {"id": 297223, "section": "1", "name": "jscal-store", "url": "/docs/linux/man/1-jscal-store/", "title": "jscal-store(1)", "description": "jscal-store – stores joystick calibration"}
 {"id": 297224, "section": "1", "name": "jscal", "url": "/docs/linux/man/1-jscal/", "title": "jscal(1)", "description": "jscal – joystick calibration and remapping program"}
-{"id": 297225, "section": "1", "name": "json-glib-format", "url": "/docs/linux/man/1-json-glib-format/", "title": "json-glib-format(1)", "description": "json-glib-format – JSON-GLib formatting tool"}
-{"id": 297226, "section": "1", "name": "json-glib-validate", "url": "/docs/linux/man/1-json-glib-validate/", "title": "json-glib-validate(1)", "description": "json-glib-validate – JSON-GLib validation tool"}
+{"id": 297225, "section": "1", "name": "json-glib-format", "url": "/docs/linux/man/1-json-glib-format/", "title": "json-glib-format(1)", "description": "json-glib-format – JSON Formatting Tool"}
+{"id": 297226, "section": "1", "name": "json-glib-validate", "url": "/docs/linux/man/1-json-glib-validate/", "title": "json-glib-validate(1)", "description": "json-glib-validate – JSON Validation Tool"}
 {"id": 297227, "section": "1", "name": "json2po", "url": "/docs/linux/man/1-json2po/", "title": "json2po(1)", "description": "json2po – Convert JSON files to Gettext PO localization files."}
 {"id": 297228, "section": "1", "name": "json_pp", "url": "/docs/linux/man/1-json_pp/", "title": "json_pp(1)", "description": "json_pp – JSON::PP command utility"}
-{"id": 297229, "section": "1", "name": "json_xs", "url": "/docs/linux/man/1-json_xs/", "title": "json_xs(1)", "description": ""}
+{"id": 297229, "section": "1", "name": "json_xs", "url": "/docs/linux/man/1-json_xs/", "title": "json_xs(1)", "description": "json_xs – JSON::XS commandline utility"}
 {"id": 297230, "section": "1", "name": "jstack-java-1-6-0-openjdk", "url": "/docs/linux/man/1-jstack-java-1-6-0-openjdk/", "title": "jstack-java-1-6-0-openjdk(1)", "description": "jstack – Stack Trace"}
 {"id": 297231, "section": "1", "name": "jstack-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-jstack-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "jstack-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "jstack – Stack Trace"}
 {"id": 297232, "section": "1", "name": "jstack-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug", "url": "/docs/linux/man/1-jstack-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug/", "title": "jstack-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug(1)", "description": "jstack – Prints Java thread stack traces for a Java process, core file, or remote debug server. This command is experimental and unsupported."}
@@ -6231,7 +6231,7 @@
 {"id": 297274, "section": "1", "name": "kalzium", "url": "/docs/linux/man/1-kalzium/", "title": "kalzium(1)", "description": "kalzium – A KDE based chemistry teaching tool"}
 {"id": 297275, "section": "1", "name": "kasumi", "url": "/docs/linux/man/1-kasumi/", "title": "kasumi(1)", "description": "kasumi – a personal dictionary manager for Anthy"}
 {"id": 297276, "section": "1", "name": "katalyzer", "url": "/docs/linux/man/1-katalyzer/", "title": "katalyzer(1)", "description": "katalyzer – analyzes Kate streams and displays various information about them."}
-{"id": 297277, "section": "1", "name": "kate", "url": "/docs/linux/man/1-kate/", "title": "kate(1)", "description": "kate – Advanced text editor for KDE"}
+{"id": 297277, "section": "1", "name": "kate", "url": "/docs/linux/man/1-kate/", "title": "kate(1)", "description": "kate – Advanced text editor by KDE"}
 {"id": 297278, "section": "1", "name": "katedec", "url": "/docs/linux/man/1-katedec/", "title": "katedec(1)", "description": "katedec – decodes Kate streams to a textual description"}
 {"id": 297279, "section": "1", "name": "kateenc", "url": "/docs/linux/man/1-kateenc/", "title": "kateenc(1)", "description": "kateenc – create Kate streams from text input"}
 {"id": 297280, "section": "1", "name": "kawa", "url": "/docs/linux/man/1-kawa/", "title": "kawa(1)", "description": "kawa – Scheme language implemented using on a Java VM"}
@@ -6242,9 +6242,9 @@
 {"id": 297285, "section": "1", "name": "kazehakase", "url": "/docs/linux/man/1-kazehakase/", "title": "kazehakase(1)", "description": "kazehakase – Gecko based web browser using GTK"}
 {"id": 297286, "section": "1", "name": "kbd_mode", "url": "/docs/linux/man/1-kbd_mode/", "title": "kbd_mode(1)", "description": "kbd_mode – report or set the keyboard mode"}
 {"id": 297287, "section": "1", "name": "kbdinfo", "url": "/docs/linux/man/1-kbdinfo/", "title": "kbdinfo(1)", "description": "kbdinfo – obtain information about the status of a console"}
-{"id": 297288, "section": "1", "name": "kbibtex", "url": "/docs/linux/man/1-kbibtex/", "title": "kbibtex(1)", "description": "KBibTeX – a BibTeX editor for KDE"}
+{"id": 297288, "section": "1", "name": "kbibtex", "url": "/docs/linux/man/1-kbibtex/", "title": "kbibtex(1)", "description": "kbibtex – a BibTeX editor by KDE written by Thomas Fischer and released under the GPL version 2 or later."}
 {"id": 297289, "section": "1", "name": "kbookmarkmerger", "url": "/docs/linux/man/1-kbookmarkmerger/", "title": "kbookmarkmerger(1)", "description": "kbookmarkmerger – A program for merging a given set of bookmarks into the user's list of bookmarks."}
-{"id": 297290, "section": "1", "name": "kbruch", "url": "/docs/linux/man/1-kbruch/", "title": "kbruch(1)", "description": "kbruch – Learn calculating with fractions"}
+{"id": 297290, "section": "1", "name": "kbruch", "url": "/docs/linux/man/1-kbruch/", "title": "kbruch(1)", "description": "kbruch – Learn calculating with fractions and percentages"}
 {"id": 297291, "section": "1", "name": "kbxutil", "url": "/docs/linux/man/1-kbxutil/", "title": "kbxutil(1)", "description": "kbxutil – List, export, import Keybox data"}
 {"id": 297292, "section": "1", "name": "kcbench", "url": "/docs/linux/man/1-kcbench/", "title": "kcbench(1)", "description": "kcbench – Kernel compile benchmark"}
 {"id": 297293, "section": "1", "name": "kcc", "url": "/docs/linux/man/1-kcc/", "title": "kcc(1)", "description": "kcc – Kanji code coverter with encoding auto detection"}
@@ -6274,20 +6274,20 @@
 {"id": 297317, "section": "1", "name": "kdenlive_render", "url": "/docs/linux/man/1-kdenlive_render/", "title": "kdenlive_render(1)", "description": "kdenlive_render – Render program for Kdenlive."}
 {"id": 297318, "section": "1", "name": "kdestroy", "url": "/docs/linux/man/1-kdestroy/", "title": "kdestroy(1)", "description": "kdestroy – destroy Kerberos tickets"}
 {"id": 297319, "section": "1", "name": "kdesu", "url": "/docs/linux/man/1-kdesu/", "title": "kdesu(1)", "description": "kdesu – Runs a program with elevated privileges"}
-{"id": 297320, "section": "1", "name": "kdesvn", "url": "/docs/linux/man/1-kdesvn/", "title": "kdesvn(1)", "description": "kdesvn – A Subversion client for KDE (standalone application)"}
+{"id": 297320, "section": "1", "name": "kdesvn", "url": "/docs/linux/man/1-kdesvn/", "title": "kdesvn(1)", "description": "kdesvn – A Subversion client by KDE (standalone application)"}
 {"id": 297321, "section": "1", "name": "kdesvnaskpass", "url": "/docs/linux/man/1-kdesvnaskpass/", "title": "kdesvnaskpass(1)", "description": "kdesvnaskpass – ssh-askpass for kdesvn"}
-{"id": 297322, "section": "1", "name": "kdig", "url": "/docs/linux/man/1-kdig/", "title": "kdig(1)", "description": ""}
+{"id": 297322, "section": "1", "name": "kdig", "url": "/docs/linux/man/1-kdig/", "title": "kdig(1)", "description": "kdig – Advanced DNS lookup utility"}
 {"id": 297323, "section": "1", "name": "kdocker", "url": "/docs/linux/man/1-kdocker/", "title": "kdocker(1)", "description": "kdocker - dock any application in the system tray SYNOPSIS kdocker [options]"}
 {"id": 297324, "section": "1", "name": "keepass", "url": "/docs/linux/man/1-keepass/", "title": "keepass(1)", "description": "keepass – password manager"}
 {"id": 297325, "section": "1", "name": "kerberos", "url": "/docs/linux/man/1-kerberos/", "title": "kerberos(1)", "description": "kerberos – introduction to the Kerberos system"}
-{"id": 297326, "section": "1", "name": "kermit", "url": "/docs/linux/man/1-kermit/", "title": "kermit(1)", "description": "kermit – C-Kermit 9.0: transport- and platform-independent interactive and scriptable communications software."}
+{"id": 297326, "section": "1", "name": "kermit", "url": "/docs/linux/man/1-kermit/", "title": "kermit(1)", "description": "kermit – C‐Kermit 11.0: transport‐ and platform‐independent interactive and scriptable communications software."}
 {"id": 297327, "section": "1", "name": "kernelshark", "url": "/docs/linux/man/1-kernelshark/", "title": "kernelshark(1)", "description": "kernelshark – graphical reader for"}
 {"id": 297328, "section": "1", "name": "ketchup", "url": "/docs/linux/man/1-ketchup/", "title": "ketchup(1)", "description": "ketchup – Utility to update the kernel source"}
 {"id": 297329, "section": "1", "name": "key-mon", "url": "/docs/linux/man/1-key-mon/", "title": "key-mon(1)", "description": "Keymon – Keyboard and mouse monitor window for GTK."}
 {"id": 297330, "section": "1", "name": "key2raw", "url": "/docs/linux/man/1-key2raw/", "title": "key2raw(1)", "description": "Usage: – debug the conversion library"}
 {"id": 297331, "section": "1", "name": "key2text", "url": "/docs/linux/man/1-key2text/", "title": "key2text(1)", "description": "Usage: – convert Keynote presentation into plain text"}
 {"id": 297332, "section": "1", "name": "key2xhtml", "url": "/docs/linux/man/1-key2xhtml/", "title": "key2xhtml(1)", "description": "Usage: – convert Keynote presentation into SVG"}
-{"id": 297333, "section": "1", "name": "keychain", "url": "/docs/linux/man/1-keychain/", "title": "keychain(1)", "description": "keychain – re-use ssh-agent and/or gpg-agent between logins"}
+{"id": 297333, "section": "1", "name": "keychain", "url": "/docs/linux/man/1-keychain/", "title": "keychain(1)", "description": "keychain – Manager for ssh-agent, gpg-agent and private keys. Compatible with POSIX systems."}
 {"id": 297334, "section": "1", "name": "keyctl", "url": "/docs/linux/man/1-keyctl/", "title": "keyctl(1)", "description": "keyctl – key management facility control"}
 {"id": 297335, "section": "1", "name": "keyhead", "url": "/docs/linux/man/1-keyhead/", "title": "keyhead(1)", "description": "keyhead – Change FITS or IRAF header keyword names"}
 {"id": 297336, "section": "1", "name": "keyrand", "url": "/docs/linux/man/1-keyrand/", "title": "keyrand(1)", "description": "keyrand – utility for collecting random data"}
@@ -6307,22 +6307,22 @@
 {"id": 297350, "section": "1", "name": "keytool-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64", "url": "/docs/linux/man/1-keytool-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64/", "title": "keytool-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64(1)", "description": "keytool – Manages a keystore (database) of cryptographic keys, X.509 certificate chains, and trusted certificates."}
 {"id": 297351, "section": "1", "name": "keytool-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-keytool-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "keytool-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "keytool – Manages a keystore (database) of cryptographic keys, X.509 certificate chains, and trusted certificates."}
 {"id": 297352, "section": "1", "name": "keytool-java-1", "url": "/docs/linux/man/1-keytool-java-1/", "title": "keytool-java-1(1)", "description": "keytool – Manages a keystore (database) of cryptographic keys, X.509 certificate chains, and trusted certificates."}
-{"id": 297354, "section": "1", "name": "keytool", "url": "/docs/linux/man/1-keytool/", "title": "keytool(1)", "description": "keytool – Manages a keystore (database) of cryptographic keys, X.509 certificate chains, and trusted certificates."}
+{"id": 297354, "section": "1", "name": "keytool", "url": "/docs/linux/man/1-keytool/", "title": "keytool(1)", "description": "keytool – a key and certificate management utility"}
 {"id": 297355, "section": "1", "name": "kf-slam", "url": "/docs/linux/man/1-kf-slam/", "title": "kf-slam(1)", "description": "kf-slam – SLAM method using Kalman filtering"}
 {"id": 297356, "section": "1", "name": "kf", "url": "/docs/linux/man/1-kf/", "title": "kf(1)", "description": "kf – securely forward tickets"}
 {"id": 297357, "section": "1", "name": "kf5-config", "url": "/docs/linux/man/1-kf5-config/", "title": "kf5-config(1)", "description": "kf5-config – Prints Qt(TM) and Frameworks installation paths"}
 {"id": 297358, "section": "1", "name": "kf5kross", "url": "/docs/linux/man/1-kf5kross/", "title": "kf5kross(1)", "description": "kf5kross – KDE application to run kross scripts."}
-{"id": 297359, "section": "1", "name": "kfind", "url": "/docs/linux/man/1-kfind/", "title": "kfind(1)", "description": "kfind – file find utility for KDE"}
+{"id": 297359, "section": "1", "name": "kfind", "url": "/docs/linux/man/1-kfind/", "title": "kfind(1)", "description": "kfind – file find utility by KDE"}
 {"id": 297360, "section": "1", "name": "kflickr", "url": "/docs/linux/man/1-kflickr/", "title": "kflickr(1)", "description": "kflickr – stand-alone flickr.com photo uploader for KDE"}
 {"id": 297361, "section": "1", "name": "kgb-add-project", "url": "/docs/linux/man/1-kgb-add-project/", "title": "kgb-add-project(1)", "description": "kgb-add-project – helper script for adding new projects to kgb-bot configuration file"}
 {"id": 297362, "section": "1", "name": "kgb-bot", "url": "/docs/linux/man/1-kgb-bot/", "title": "kgb-bot(1)", "description": "kgb-bot – an IRC bot helping collaborative work"}
 {"id": 297363, "section": "1", "name": "kgb-client", "url": "/docs/linux/man/1-kgb-client/", "title": "kgb-client(1)", "description": "kgb-client – relay commits to KGB servers"}
 {"id": 297364, "section": "1", "name": "kgb-split-config", "url": "/docs/linux/man/1-kgb-split-config/", "title": "kgb-split-config(1)", "description": "kgb-split-config – helper script for splitting out project configurations"}
 {"id": 297365, "section": "1", "name": "kgetcred", "url": "/docs/linux/man/1-kgetcred/", "title": "kgetcred(1)", "description": "kgetcred – get a ticket for a particular service"}
-{"id": 297366, "section": "1", "name": "khost", "url": "/docs/linux/man/1-khost/", "title": "khost(1)", "description": ""}
+{"id": 297366, "section": "1", "name": "khost", "url": "/docs/linux/man/1-khost/", "title": "khost(1)", "description": "khost – Simple DNS lookup utility"}
 {"id": 297367, "section": "1", "name": "kibitz", "url": "/docs/linux/man/1-kibitz/", "title": "kibitz(1)", "description": "kibitz – allow two people to interact with one shell"}
 {"id": 297368, "section": "1", "name": "kid3", "url": "/docs/linux/man/1-kid3/", "title": "kid3(1)", "description": "kid3, kid3-qt, kid3-cli – Kid3 ID3 Tagger"}
-{"id": 297369, "section": "1", "name": "kig", "url": "/docs/linux/man/1-kig/", "title": "kig(1)", "description": "kig – an interactive geometry program for KDE"}
+{"id": 297369, "section": "1", "name": "kig", "url": "/docs/linux/man/1-kig/", "title": "kig(1)", "description": "kig – An interactive geometry program by KDE"}
 {"id": 297370, "section": "1", "name": "killall", "url": "/docs/linux/man/1-killall/", "title": "killall(1)", "description": "killall – kill processes by name"}
 {"id": 297371, "section": "1", "name": "kinit", "url": "/docs/linux/man/1-kinit/", "title": "kinit(1)", "description": "kinit – obtain and cache Kerberos ticket-granting ticket"}
 {"id": 297372, "section": "1", "name": "kismet", "url": "/docs/linux/man/1-kismet/", "title": "kismet(1)", "description": "kismet – Wireless sniffing and monitoring"}
@@ -6338,13 +6338,13 @@
 {"id": 297382, "section": "1", "name": "kmodsign", "url": "/docs/linux/man/1-kmodsign/", "title": "kmodsign(1)", "description": "kmodsign – Kernel module signing tool"}
 {"id": 297383, "section": "1", "name": "kmousetool", "url": "/docs/linux/man/1-kmousetool/", "title": "kmousetool(1)", "description": "kmousetool – Accessibility tool to help click the mouse"}
 {"id": 297384, "section": "1", "name": "kmouth", "url": "/docs/linux/man/1-kmouth/", "title": "kmouth(1)", "description": "kmouth – A type-and-say front end for speech synthesizers"}
-{"id": 297385, "section": "1", "name": "kmplot", "url": "/docs/linux/man/1-kmplot/", "title": "kmplot(1)", "description": "kmplot – mathematical function plotter"}
-{"id": 297386, "section": "1", "name": "kmymoney", "url": "/docs/linux/man/1-kmymoney/", "title": "kmymoney(1)", "description": "kmymoney – the personal finances manager for KDE"}
+{"id": 297385, "section": "1", "name": "kmplot", "url": "/docs/linux/man/1-kmplot/", "title": "kmplot(1)", "description": "kmplot – Mathematical function plotter"}
+{"id": 297386, "section": "1", "name": "kmymoney", "url": "/docs/linux/man/1-kmymoney/", "title": "kmymoney(1)", "description": "kmymoney – the personal finances manager by KDE"}
 {"id": 297387, "section": "1", "name": "kmymoney2", "url": "/docs/linux/man/1-kmymoney2/", "title": "kmymoney2(1)", "description": "KMyMoney – the personal finances manager for KDE"}
 {"id": 297388, "section": "1", "name": "knock", "url": "/docs/linux/man/1-knock/", "title": "knock(1)", "description": "knock – port-knock client"}
 {"id": 297389, "section": "1", "name": "knockd", "url": "/docs/linux/man/1-knockd/", "title": "knockd(1)", "description": "knockd – port-knock server"}
-{"id": 297390, "section": "1", "name": "knsec3hash", "url": "/docs/linux/man/1-knsec3hash/", "title": "knsec3hash(1)", "description": "knsec3hash – Simple utility to compute NSEC3 hash (libknot equivalent of ISC nsec3hash)"}
-{"id": 297391, "section": "1", "name": "knsupdate", "url": "/docs/linux/man/1-knsupdate/", "title": "knsupdate(1)", "description": ""}
+{"id": 297390, "section": "1", "name": "knsec3hash", "url": "/docs/linux/man/1-knsec3hash/", "title": "knsec3hash(1)", "description": "knsec3hash – Simple utility to compute NSEC3 hash"}
+{"id": 297391, "section": "1", "name": "knsupdate", "url": "/docs/linux/man/1-knsupdate/", "title": "knsupdate(1)", "description": "knsupdate – Dynamic DNS update utility"}
 {"id": 297392, "section": "1", "name": "koan", "url": "/docs/linux/man/1-koan/", "title": "koan(1)", "description": ""}
 {"id": 297393, "section": "1", "name": "kodi-j2meremote", "url": "/docs/linux/man/1-kodi-j2meremote/", "title": "kodi-j2meremote(1)", "description": "kodi-j2meremote – Java Bluetooth Phone Remote Control Client for Kodi"}
 {"id": 297394, "section": "1", "name": "kodi-ps3remote", "url": "/docs/linux/man/1-kodi-ps3remote/", "title": "kodi-ps3remote(1)", "description": "kodi-ps3remote – PS3 Blu-Ray Remote Control Client for Kodi"}

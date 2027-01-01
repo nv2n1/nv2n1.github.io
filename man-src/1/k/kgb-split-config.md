@@ -8,13 +8,10 @@ url: "/docs/linux/man/1-kgb-split-config/"
 description: "kgb-split-config – helper script for splitting out project configurations"
 ---
 
-<p> kgb-split-config &#8211; helper script for splitting out project configurations </p>
-<h2>SYNOPSIS</h2>
-<p> <code>kgb-split-config</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>kgb-split-config</code> extracts project configurations from <i>/etc/kgb-bot/kgb.conf</i> and dumps them as separate files into <i>/etc/kgb-bot/kgb.conf.d/</i>.</p>
-<h2>COPYRIGHT AND LICENSE</h2>
-<p> Copyright (C) 2012 Damyan Ivanov Copyright (C) 2012 gregor herrmann </p>
-<p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
-<p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA. </p>
+<p>kgb-split-config – helper script for splitting out project configurations</p> <h2>SYNOPSIS</h2>
+<pre><code>kgb-split-config</code></pre><h2>DESCRIPTION</h2>
+<p><b>kgb-split-config</b> extracts project configurations from <i>/etc/kgb-bot/kgb.conf</i> and dumps them as separate files into <i>/etc/kgb-bot/kgb.conf.d/</i>.</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>Copyright (C) 2012 Damyan Ivanov Copyright (C) 2012 gregor herrmann</p>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</p>

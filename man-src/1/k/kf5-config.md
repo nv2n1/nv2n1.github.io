@@ -8,76 +8,52 @@ url: "/docs/linux/man/1-kf5-config/"
 description: "kf5-config – Prints Qt(TM) and Frameworks installation paths"
 ---
 
-<p> kf5-config &#8211; Prints Qt(TM) and Frameworks installation paths </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>kf5-config</code> [--expandvars] [--prefix] [--exec-prefix] [--libsuffix] [--localprefix] [--version] [--kde-version] [--types] [--path&nbsp;<i>type</i>] [--userpath&nbsp;<i>type</i>] [--install&nbsp;<i>type</i>] [--qt-prefix] [--qt-binaries] [--qt-libraries] [--qt-plugins]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>kf5-config is a command line program used to retrieve information about Frameworks installation or user paths. </dd>
-<p> Use this program to determine where the various aspects of the Frameworks installation reside on your system. </p>
-<dl>
-<dd>
-  <code>Note</code>  </dd>
-<p> kf5-config is mostly a deprecated replacement for kde4-config, while the recommended tool to use instead is qtpaths (which is shipped with Qt(TM)). </p>
-</dl>
-<h2>OPTIONS</h2>
-<p> <code>--expandvars</code></p>
-<dl>
-<dd> expand ${prefix} and ${exec_prefix} in output</dd></dl>
-<p> <code>--prefix</code></p>
-<dl>
-<dd> Compiled in prefix for Frameworks libraries</dd></dl>
-<p> <code>--exec-prefix</code></p>
-<dl>
-<dd> Compiled in exec_prefix for Frameworks libraries</dd></dl>
-<p> <code>--libsuffix</code></p>
-<dl>
-<dd> Compiled in library path suffix</dd></dl>
-<p> <code>--localprefix</code></p>
-<dl>
-<dd> Prefix in $<code>HOME</code> used to write files</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Version of Qt(TM) and compiled in version string for Frameworks libraries and kf5-config</dd></dl>
-<p> <code>--kde-version</code></p>
-<dl>
-<dd> Compiled in version string for Frameworks libraries</dd></dl>
-<p> <code>--types</code></p>
-<dl>
-<dd> Print a list of all available KDE resource types</dd></dl>
-<p> <code>--path </code><i>type</i></p>
-<dl>
-<dd> Search path for the specified <i>type</i></dd></dl>
-<p> <code>--userpath </code><i>type</i></p>
-<dl>
-<dd> User paths for the types: desktop|document</dd></dl>
-<p> <code>--install </code><i>type</i></p>
-<dl>
-<dd> Prefix to install resource files to</dd></dl>
-<p> <code>--qt-prefix</code></p>
-<dl>
-<dd> Installation prefix for Qt(TM)</dd></dl>
-<p> <code>--qt-binaries</code></p>
-<dl>
-<dd> Location of installed Qt(TM) binaries</dd></dl>
-<p> <code>--qt-libraries</code></p>
-<dl>
-<dd> Location of installed Qt(TM) libraries</dd></dl>
-<p> <code>--qt-plugins</code></p>
-<dl>
-<dd> Location of installed Qt(TM) plugins</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Print the top-level Frameworks installation directory: </p>
-<p> %<code>kf5-config --prefix</code> </p>
-<p> Print a list of all resource types: </p>
-<p> %<code>kf5-config --types</code> </p>
-<p> Print the installed wallpaper path: </p>
-<p> %<code>kf5-config --path wallpaper</code></p>
-<h2>SEE ALSO</h2>
-<p> kf5options(7)</p>
-<h2>BUGS</h2>
-<p> None known.</p>
-<h2>AUTHOR</h2>
-<p> <code>Stephan Kulow</code> &lt;coolo [at] kde.org&gt;</p>
-<dl>
-<dd> Author.</dd></dl>
+<p>kf5-config – Prints Qt(TM) and Frameworks installation paths</p> <h2>SYNOPSIS</h2>
+<pre><code>kf5-config [--expandvars] [--prefix] [--exec-prefix] [--libsuffix] [--localprefix] [--version] [--kde-version] [--types] [--path type] [--userpath type] [--install type] [--qt-prefix] [--qt-binaries] [--qt-libraries] [--qt-plugins]</code></pre><h2>DESCRIPTION</h2>
+<p><b>kf5-config</b> is a command line program used to retrieve information about Frameworks installation or user paths.</p>
+<p>Use this program to determine where the various aspects of the Frameworks installation reside on your system.</p>
+
+<p><br/>
+<b>Note</b>
+</p><p><b>kf5-config</b> is mostly a deprecated replacement for kde4-config, while the recommended tool to use instead is <b>qtpaths</b> (which is shipped with Qt(TM)).</p>
+ <h2>OPTIONS</h2>
+<p><b>--expandvars</b></p>
+<p>Expand ${prefix} and ${exec_prefix} in output.</p>
+<p><b>--prefix</b></p>
+<p>Compiled in prefix for Frameworks libraries.</p>
+<p><b>--exec-prefix</b></p>
+<p>Compiled in exec_prefix for Frameworks libraries.</p>
+<p><b>--libsuffix</b></p>
+<p>Compiled in library path suffix.</p>
+<p><b>--localprefix</b></p>
+<p>Prefix in $<b>HOME</b> used to write files.</p>
+<p><b>--version</b></p>
+<p>Version of Qt(TM) and compiled in version string for Frameworks libraries and <b>kf5-config</b>.</p>
+<p><b>--kde-version</b></p>
+<p>Compiled in version string for Frameworks libraries.</p>
+<p><b>--types</b></p>
+<p>Print a list of all available KDE resource types.</p>
+<p><b>--path </b><b></b><i>type</i></p>
+<p>Search path for the specified <i>type</i>.</p>
+<p><b>--userpath </b><b></b><i>type</i></p>
+<p>User paths for the types: desktop|document</p>
+<p><b>--install </b><b></b><i>type</i></p>
+<p>Prefix to install resource files to.</p>
+<p><b>--qt-prefix</b></p>
+<p>Installation prefix for Qt(TM).</p>
+<p><b>--qt-binaries</b></p>
+<p>Location of installed Qt(TM) binaries.</p>
+<p><b>--qt-libraries</b></p>
+<p>Location of installed Qt(TM) libraries.</p>
+<p><b>--qt-plugins</b></p>
+<p>Location of installed Qt(TM) plugins.</p> <h2>EXAMPLES</h2>
+<p>Print the top-level Frameworks installation directory:</p>
+<p>%<b> </b><b></b><b>kf5-config --prefix</b><b> </b></p>
+<p>Print a list of all resource types:</p>
+<p>%<b> </b><b></b><b>kf5-config --types</b><b> </b></p>
+<p>Print the installed wallpaper path:</p>
+<p>%<b> </b><b></b><b>kf5-config --path wallpaper</b><b> </b></p> <h2>SEE ALSO</h2>
+<p>kf5options(7)</p> <h2>BUGS</h2>
+<p>None known.</p> <h2>AUTHOR</h2>
+<p><b>Stephan Kulow</b> &lt;coolo@kde.org&gt;</p>
+<p>Author.</p>

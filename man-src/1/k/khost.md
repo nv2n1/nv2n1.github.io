@@ -5,79 +5,66 @@ name: "khost"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-khost/"
-description: "khost – Simple DNS lookup utility (libknot equivalent of ISC host)"
+description: "khost – Simple DNS lookup utility"
 ---
 
-<dl>
-<dt><code>khost</code></dt>
-<dd> &#8211; Simple DNS lookup utility (libknot equivalent of ISC host)</dd></dl>
-<h2>SYNOPSIS</h2>
-<p> <code>khost</code> [<i>options</i>] <i>name</i> [<i>server</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> This utility sends a DNS query for the <i>name</i> to the <i>server</i> and prints a reply in more user-readable form. For more advanced DNS queries use <code>kdig</code> instead.</p>
-<dl>
-<dt><i>name</i></dt>
-<dd> Is a domain name that is to be looked up. If the <i>name</i> is IPv4 or IPv6 address the <i>PTR</i> query type is used.</dd>
-<dt><i>server</i></dt>
-<dd> Is a name or an address of the nameserver to send a query to. The address can be specified using [address]:port notation. If no server is specified the servers from <code>/etc/resolv.conf</code> are used.</dd>
-<dt>If no arguments are provided, <code>khost</code> prints short help.</dt>
-</dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-4</code></dt>
-<dd> Use IPv4 protocol only.</dd>
-<dt><code>-6</code></dt>
-<dd> Use IPv6 protocol only.</dd>
-<dt><code>-a</code></dt>
-<dd> Send ANY query with verbose mode.</dd>
-<dt><code>-d</code></dt>
-<dd> Enable debug messages if any.</dd>
-<dt><code>-h</code>,&nbsp;<code>--help</code></dt>
-<dd> Print help.</dd>
-<dt><code>-r</code></dt>
-<dd> Disable recursion.</dd>
-<dt><code>-s</code></dt>
-<dd> Stop querying next nameserver if SERVFAIL response is received.</dd>
-<dt><code>-T</code></dt>
-<dd> Use TCP protocol.</dd>
-<dt><code>-v</code></dt>
-<dd> Enable verbose output.</dd>
-<dt><code>-V</code>,&nbsp;<code>--version</code></dt>
-<dd> Print program version.</dd>
-<dt><code>-w</code></dt>
-<dd> Wait forever for the reply.</dd>
-<dt><code>-c</code><i>&nbsp;class</i></dt>
-<dd> Set query class (e.g. <i>CH</i>, <i>CLASS4</i>). The default class is <i>IN</i>.</dd>
-<dt><code>-t</code><i>&nbsp;type</i></dt>
-<dd> Set query type (e.g. <i>NS</i>, <i>IXFR=12345</i>, <i>TYPE65535</i>). The default is to send 3 queries (<i>A</i>, <i>AAAA</i> and <i>MX</i>).</dd>
-<dt><code>-R</code><i>&nbsp;retries</i></dt>
-<dd> The number (&gt;=0) of UDP retries to query a nameserver. The default is <i>1</i>.</dd>
-<dt><code>-W</code><i>&nbsp;wait</i></dt>
-<dd> The time to wait for a reply in seconds. This timeout applies to each query try. The default is <i>2</i> seconds.</dd></dl>
-<h2>NOTES</h2>
-<h3>Missing features with regard to ISC host</h3>
-<p> Options <code>-C, -i, -l, -m, -N</code>.</p>
-<h3>Differences with regard to ISC host</h3>
-<p> Option <code>-d</code> is not equivalent to <code>-v</code>, but enables debug messages.</p>
-<dl>
-<dt>The number of retries can be set to zero.</dt>
-<dt>Verbose mode has slightly different format (same as <code>kdig</code>).</dt>
-</dl>
-<h2>EXAMPLES</h2>
-<p> <code>Example 1. Get A, AAAA and MX records for example.com:</code></p>
-<dl>
-<dt># khost example.com</dt>
-<dt><code>Example 2. Get reverse record for address 192.0.2.1:</code></dt>
-<dt># khost 192.0.2.1</dt>
-<dt><code>Example 3. Perform verbose zone transfer for zone example.com:</code></dt>
-<dt># khost -t AXFR -v example.com</dt>
-</dl>
+<p>khost – Simple DNS lookup utility</p> <h2>SYNOPSIS</h2>
+<pre><code>khost [options] name [server]</code></pre><h2>DESCRIPTION</h2>
+<p>This utility sends a DNS query for the <i>name</i> to the <i>server</i> and prints a reply in more user-readable form. For more advanced DNS queries use <i>kdig</i> instead.</p> <h3>Parameters</h3> <dl> 
+<dt><b><i>name</i></b></dt> 
+<dd>Is a domain name that is to be looked up. If the <i>name</i> is IPv4 or IPv6 address the PTR query type is used.</dd> 
+<dt><b><i>server</i></b></dt> 
+<dd>Is a name or an address of the nameserver to send a query to. The address can be specified using [address]:port notation. If no server is specified, the servers from <b>/etc/resolv.conf</b> are used.</dd>
+</dl><p>If no arguments are provided, <b>khost</b> prints a short help.</p> <h3>Options</h3> <dl> 
+<dt><b>-4</b></dt> 
+<dd>Use the IPv4 protocol only.</dd> 
+<dt><b>-6</b></dt> 
+<dd>Use the IPv6 protocol only.</dd> 
+<dt><b>-a</b></dt> 
+<dd>Send ANY query with verbose mode.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Enable debug messages.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Print the program help.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Disable recursion.</dd> 
+<dt><b>-T</b></dt> 
+<dd>Use the TCP protocol.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Enable verbose output.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Print the program version. The option <b>-VV</b> makes the program print the compile time configuration summary.</dd> 
+<dt><b>-w</b></dt> 
+<dd>Wait forever for the reply.</dd> 
+<dt><b>-c</b> <i>class</i></dt> 
+<dd>Set the query class (e.g. CH, CLASS4). The default class is IN.</dd> 
+<dt><b>-t</b> <i>type</i></dt> 
+<dd>Set the query type (e.g. NS, IXFR=12345, TYPE65535). The default is to send 3 queries (A, AAAA and MX).</dd> 
+<dt><b>-R</b> <i>retries</i></dt> 
+<dd>The number (&gt;=0) of UDP retries to query a nameserver. The default is 1.</dd> 
+<dt><b>-W</b> <i>wait</i></dt> 
+<dd>The time to wait for a reply in seconds. This timeout applies to each query try. The default is 2 seconds.</dd>
+</dl><h2>EXIT VALUES</h2>
+<p>Exit status of 0 means successful operation. Any other exit status indicates an error.</p> <h2>EXAMPLES</h2> <dl> 
+<dt>1.</dt> 
+<dd>Get the A, AAAA and MX records for example.com:</dd>
+</dl> 
+<pre>$ khost example.com
+</pre>
+<dl> 
+<dt>2.</dt> 
+<dd>Get the reverse record for address 192.0.2.1:</dd>
+</dl> 
+<pre>$ khost 192.0.2.1
+</pre>
+<dl> 
+<dt>3.</dt> 
+<dd>Perform a verbose zone transfer for zone example.com:</dd>
+</dl> 
+<pre>$ khost -t AXFR -v example.com
+</pre>
 <h2>FILES</h2>
-<p> <i>/etc/resolv.conf</i></p>
-<h2>AUTHOR</h2>
-<p> Daniel Salzman (<code><a rel="nofollow" href="http://www.knot-dns.cz">www.knot-dns.cz</a></code>)</p>
-<dl>
-<dt>Please send any bug reports or comments to <code>knot-dns [at] labs.nic.cz</code></dt>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-kdig/">kdig</a></code>(1), <code><a href="/docs/linux/man/1-knsupdate/">knsupdate</a></code>(1). </p>
+<p><b>/etc/resolv.conf</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-kdig/">kdig</a>(1)</b>, <b><a href="/docs/linux/man/1-knsupdate/">knsupdate</a>(1)</b>.</p> <h2>AUTHOR</h2>
+<p>CZ.NIC, z.s.p.o. and contributors &lt;https://www.knot-dns.cz/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) CZ.NIC, z.s.p.o. and contributors</p>

@@ -8,15 +8,12 @@ url: "/docs/linux/man/1-kodi-ps3remote/"
 description: "kodi-ps3remote – PS3 Blu-Ray Remote Control Client for Kodi"
 ---
 
-<p> kodi-ps3remote &#8211; PS3 Blu-Ray Remote Control Client for Kodi</p>
-<h2>DESCRIPTION</h2>
-<p> This script is the Kodi remote control client that will allow Kodi to be controlled by a PS3 Blu-Ray Remote.</p>
-<h2>USAGE</h2>
-<p> Usage for kodi-ps3remote</p>
-<h3>Arguments:</h3>
-<dl>
-<dt><code>--address</code> ADDRESS</dt>
-<dd> (default: localhost)</dd>
-<dt><code>--port</code> PORT</dt>
-<dd> (default: 9777) </dd>
+<p>kodi-ps3remote – PS3 Blu-Ray Remote Control Client for Kodi</p> <h2>DESCRIPTION</h2>
+<p>This script is the Kodi remote control client that will allow Kodi to be controlled by a PS3 Blu-Ray Remote.</p> <h2>USAGE</h2>
+<p>Usage for kodi-ps3remote</p> <h3>Arguments:</h3>
+<dl> 
+<dt><b>--address</b> ADDRESS</dt> 
+<dd>(default: localhost)</dd> 
+<dt><b>--port</b> PORT</dt> 
+<dd>(default: 9777)</dd>
 </dl>
