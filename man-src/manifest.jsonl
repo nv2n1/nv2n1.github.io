@@ -107808,3 +107808,208 @@
 {"id": 403000, "section": "1", "name": "calc-avg", "url": "/docs/linux/man/1-calc-avg/", "title": "calc-avg(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
 {"id": 403001, "section": "1", "name": "calc-histogram", "url": "/docs/linux/man/1-calc-histogram/", "title": "calc-histogram(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
 {"id": 403002, "section": "1", "name": "calc-max", "url": "/docs/linux/man/1-calc-max/", "title": "calc-max(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403003, "section": "1", "name": "calc-mean", "url": "/docs/linux/man/1-calc-mean/", "title": "calc-mean(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403004, "section": "1", "name": "calc-median", "url": "/docs/linux/man/1-calc-median/", "title": "calc-median(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403005, "section": "1", "name": "calc-min", "url": "/docs/linux/man/1-calc-min/", "title": "calc-min(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403006, "section": "1", "name": "calc-mode", "url": "/docs/linux/man/1-calc-mode/", "title": "calc-mode(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403007, "section": "1", "name": "calc-stats", "url": "/docs/linux/man/1-calc-stats/", "title": "calc-stats(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403008, "section": "1", "name": "calc-stddev", "url": "/docs/linux/man/1-calc-stddev/", "title": "calc-stddev(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403009, "section": "1", "name": "calc-stdev", "url": "/docs/linux/man/1-calc-stdev/", "title": "calc-stdev(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403010, "section": "1", "name": "calc-sum", "url": "/docs/linux/man/1-calc-sum/", "title": "calc-sum(1)", "description": "calc-stats – a series of wrappers for performing basic statistic calculations on files or standard input containing numbers, using awk"}
+{"id": 403011, "section": "1", "name": "calc_dop_orb", "url": "/docs/linux/man/1-calc_dop_orb/", "title": "calc_dop_orb(1)", "description": "calc_dop_orb – calc_dop_orb"}
+{"id": 403012, "section": "1", "name": "calc_dop_orb_envi", "url": "/docs/linux/man/1-calc_dop_orb_envi/", "title": "calc_dop_orb_envi(1)", "description": "calc_dop_orb_envi – calc_dop_orb_envi"}
+{"id": 403013, "section": "1", "name": "calcappclient", "url": "/docs/linux/man/1-calcappclient/", "title": "calcappclient(1)", "description": "calcappclient – RSerPool Client (PU) for the CalcApp service"}
+{"id": 403014, "section": "1", "name": "calceph_inspector", "url": "/docs/linux/man/1-calceph_inspector/", "title": "calceph_inspector(1)", "description": "calceph_inspector – displays a summary of the contents and time coverage for an ephemeris file"}
+{"id": 403015, "section": "1", "name": "calceph_queryorientation", "url": "/docs/linux/man/1-calceph_queryorientation/", "title": "calceph_queryorientation(1)", "description": "calceph_queryorientation – computes the orientation of the target body using the ephemeris files for a Julian day TDB"}
+{"id": 403016, "section": "1", "name": "calceph_queryposition", "url": "/docs/linux/man/1-calceph_queryposition/", "title": "calceph_queryposition(1)", "description": "calceph_queryposition – computes the position and velocity of the target from the center using the ephemeris files for a Julian day TDB"}
+{"id": 403017, "section": "1", "name": "calculator", "url": "/docs/linux/man/1-calculator/", "title": "Calculator(1)", "description": "gnustep-examples – various example GNUstep tools/applications"}
+{"id": 403018, "section": "1", "name": "callpass", "url": "/docs/linux/man/1-callpass/", "title": "callpass(1)", "description": "callpass – generate Pass-code associated with your callsign for authentication via xastir to APRS(tm) network."}
+{"id": 403019, "section": "1", "name": "can-calc-bit-timing", "url": "/docs/linux/man/1-can-calc-bit-timing/", "title": "can-calc-bit-timing(1)", "description": "can-calc-bit-timing – manual page for can-calc-bit-timing 2023.03-1build1"}
+{"id": 403020, "section": "1", "name": "can_bridge", "url": "/docs/linux/man/1-can_bridge/", "title": "can_bridge(1)", "description": "can_bridge – bridge two CAN buses"}
+{"id": 403021, "section": "1", "name": "can_logconvert", "url": "/docs/linux/man/1-can_logconvert/", "title": "can_logconvert(1)", "description": "can_logconvert – convert a log file from one format to another"}
+{"id": 403022, "section": "1", "name": "can_logger", "url": "/docs/linux/man/1-can_logger/", "title": "can_logger(1)", "description": "can_logger – log CAN traffic, printing messages to stdout or to a given file"}
+{"id": 403023, "section": "1", "name": "can_player", "url": "/docs/linux/man/1-can_player/", "title": "can_player(1)", "description": "can_player – replay CAN traffic"}
+{"id": 403024, "section": "1", "name": "can_viewer", "url": "/docs/linux/man/1-can_viewer/", "title": "can_viewer(1)", "description": "can_viewer – interactive terminal viewer for live CAN bus traffic"}
+{"id": 403025, "section": "1", "name": "canbusload", "url": "/docs/linux/man/1-canbusload/", "title": "canbusload(1)", "description": "canbusload – manual page for canbusload 2023.03-1build1"}
+{"id": 403026, "section": "1", "name": "cancompare", "url": "/docs/linux/man/1-cancompare/", "title": "cancompare(1)", "description": "cancompare – compare two CAN bus database files"}
+{"id": 403027, "section": "1", "name": "canconvert", "url": "/docs/linux/man/1-canconvert/", "title": "canconvert(1)", "description": "canconvert – convert between various CAN bus database formats"}
+{"id": 403028, "section": "1", "name": "candump", "url": "/docs/linux/man/1-candump/", "title": "candump(1)", "description": "candump – manual page for candump 2023.03-1build1"}
+{"id": 403029, "section": "1", "name": "canfdtest", "url": "/docs/linux/man/1-canfdtest/", "title": "canfdtest(1)", "description": "canfdtest – manual page for canfdtest 2023.03-1build1"}
+{"id": 403030, "section": "1", "name": "cangen", "url": "/docs/linux/man/1-cangen/", "title": "cangen(1)", "description": "cangen – manual page for cangen 2023.03-1build1"}
+{"id": 403031, "section": "1", "name": "cangw", "url": "/docs/linux/man/1-cangw/", "title": "cangw(1)", "description": "cangw – manual page for cangw 2023.03-1build1"}
+{"id": 403032, "section": "1", "name": "canlock-hfp", "url": "/docs/linux/man/1-canlock-hfp/", "title": "canlock-hfp(1)", "description": "canlock-hfp – CLI frontend for libcanlock library"}
+{"id": 403033, "section": "1", "name": "canlock-mhp", "url": "/docs/linux/man/1-canlock-mhp/", "title": "canlock-mhp(1)", "description": "canlock-mhp – CLI frontend for libcanlock library"}
+{"id": 403034, "section": "1", "name": "canlock", "url": "/docs/linux/man/1-canlock/", "title": "canlock(1)", "description": "canlock – CLI frontend for libcanlock library"}
+{"id": 403035, "section": "1", "name": "canlogserver", "url": "/docs/linux/man/1-canlogserver/", "title": "canlogserver(1)", "description": "canlogserver – manual page for canlogserver 2023.03-1build1"}
+{"id": 403036, "section": "1", "name": "canon-gff3", "url": "/docs/linux/man/1-canon-gff3/", "title": "canon-gff3(1)", "description": "canon-gff3 – create canonical GFF3"}
+{"id": 403037, "section": "1", "name": "canplayer", "url": "/docs/linux/man/1-canplayer/", "title": "canplayer(1)", "description": "canplayer – manual page for canplayer 2023.03-1build1"}
+{"id": 403038, "section": "1", "name": "cansend", "url": "/docs/linux/man/1-cansend/", "title": "cansend(1)", "description": "cansend – manual page for cansend 2023.03-1build1"}
+{"id": 403039, "section": "1", "name": "cansequence", "url": "/docs/linux/man/1-cansequence/", "title": "cansequence(1)", "description": "cansequence – manual page for cansequence 2023.03-1build1"}
+{"id": 403040, "section": "1", "name": "cansniffer", "url": "/docs/linux/man/1-cansniffer/", "title": "cansniffer(1)", "description": "cansniffer – manual page for cansniffer 2023.03-1build1"}
+{"id": 403041, "section": "1", "name": "capnp", "url": "/docs/linux/man/1-capnp/", "title": "capnp(1)", "description": "capnp – compiler for Cap'n Proto data interchange format definition files"}
+{"id": 403042, "section": "1", "name": "capnpc-c", "url": "/docs/linux/man/1-capnpc-c/", "title": "capnpc-c++(1)", "description": "capnp – compiler for Cap'n Proto data interchange format definition files"}
+{"id": 403043, "section": "1", "name": "capnpc-capnp", "url": "/docs/linux/man/1-capnpc-capnp/", "title": "capnpc-capnp(1)", "description": "capnp – compiler for Cap'n Proto data interchange format definition files"}
+{"id": 403044, "section": "1", "name": "capnpc", "url": "/docs/linux/man/1-capnpc/", "title": "capnpc(1)", "description": "capnp – compiler for Cap'n Proto data interchange format definition files"}
+{"id": 403045, "section": "1", "name": "caprint", "url": "/docs/linux/man/1-caprint/", "title": "caprint(1)", "description": "caprint – Capability Ambient Print"}
+{"id": 403046, "section": "1", "name": "car", "url": "/docs/linux/man/1-car/", "title": "car(1)", "description": "car – crytographic archiver."}
+{"id": 403047, "section": "1", "name": "carton", "url": "/docs/linux/man/1-carton/", "title": "carton(1)", "description": "Carton – Perl module dependency manager (aka Bundler for Perl)"}
+{"id": 403048, "section": "1", "name": "cas_help", "url": "/docs/linux/man/1-cas_help/", "title": "cas_help(1)", "description": "cas_help – help for the giac/xcas computer algebra system"}
+{"id": 403049, "section": "1", "name": "casacore_assay", "url": "/docs/linux/man/1-casacore_assay/", "title": "casacore_assay(1)", "description": "casacore_assay – invoke an AIPS++ test program and verify its output"}
+{"id": 403050, "section": "1", "name": "casacore_floatcheck", "url": "/docs/linux/man/1-casacore_floatcheck/", "title": "casacore_floatcheck(1)", "description": "casacore_floatcheck – check files within floating point accuracy"}
+{"id": 403051, "section": "1", "name": "casacore_memcheck", "url": "/docs/linux/man/1-casacore_memcheck/", "title": "casacore_memcheck(1)", "description": "casacore_memcheck – use valgrind's memcheck tool on a program"}
+{"id": 403052, "section": "1", "name": "casahdf5support", "url": "/docs/linux/man/1-casahdf5support/", "title": "casahdf5support(1)", "description": "casahdf5support – test if casacore is build with HDF5 support"}
+{"id": 403053, "section": "1", "name": "casdownload", "url": "/docs/linux/man/1-casdownload/", "title": "casdownload(1)", "description": "casdownload – casdownload"}
+{"id": 403054, "section": "1", "name": "casparize", "url": "/docs/linux/man/1-casparize/", "title": "casparize(1)", "description": "casparize – Set up caspar Makefile in a new directory"}
+{"id": 403055, "section": "1", "name": "cassette", "url": "/docs/linux/man/1-cassette/", "title": "cassette(1)", "description": "cassette – data cassette image manipulator for xtrs TRS-80 emulator"}
+{"id": 403056, "section": "1", "name": "castxml", "url": "/docs/linux/man/1-castxml/", "title": "castxml(1)", "description": "castxml – Create an XML representation of C++ declarations"}
+{"id": 403057, "section": "1", "name": "casupload-oci", "url": "/docs/linux/man/1-casupload-oci/", "title": "casupload-oci(1)", "description": "casupload-oci – casupload-oci"}
+{"id": 403058, "section": "1", "name": "casupload", "url": "/docs/linux/man/1-casupload/", "title": "casupload(1)", "description": "casupload – casupload"}
+{"id": 403059, "section": "1", "name": "catalog_query", "url": "/docs/linux/man/1-catalog_query/", "title": "catalog_query(1)", "description": "catalog_query – query records from the catalog server"}
+{"id": 403060, "section": "1", "name": "catalog_server", "url": "/docs/linux/man/1-catalog_server/", "title": "catalog_server(1)", "description": "catalog_server – start a catalog server"}
+{"id": 403061, "section": "1", "name": "catalog_update", "url": "/docs/linux/man/1-catalog_update/", "title": "catalog_update(1)", "description": "catalog_update – send update to catalog server"}
+{"id": 403062, "section": "1", "name": "catalyst-pl", "url": "/docs/linux/man/1-catalyst-pl/", "title": "catalyst.pl(1)", "description": "catalyst – Bootstrap a Catalyst application"}
+{"id": 403063, "section": "1", "name": "cathparse", "url": "/docs/linux/man/1-cathparse/", "title": "cathparse(1)", "description": "cathparse – Generates DCF file from raw CATH files."}
+{"id": 403064, "section": "1", "name": "catkin_create_pkg", "url": "/docs/linux/man/1-catkin_create_pkg/", "title": "catkin_create_pkg(1)", "description": "catkin_create_pkg – create a new catkin package"}
+{"id": 403065, "section": "1", "name": "catkin_find_pkg", "url": "/docs/linux/man/1-catkin_find_pkg/", "title": "catkin_find_pkg(1)", "description": "catkin_find_pkg – find a catkin package"}
+{"id": 403066, "section": "1", "name": "catkin_generate_changelog", "url": "/docs/linux/man/1-catkin_generate_changelog/", "title": "catkin_generate_changelog(1)", "description": "catkin_generate_changelog – generate a REP-0132 CHANGELOG.rst"}
+{"id": 403067, "section": "1", "name": "catkin_tag_changelog", "url": "/docs/linux/man/1-catkin_tag_changelog/", "title": "catkin_tag_changelog(1)", "description": "catkin_tag_changelog – tag changelog forthcoming section with upcoming version"}
+{"id": 403068, "section": "1", "name": "catkin_test_changelog", "url": "/docs/linux/man/1-catkin_test_changelog/", "title": "catkin_test_changelog(1)", "description": "catkin_test_changelog – test a REP-0132 CHANGELOG.rst"}
+{"id": 403069, "section": "1", "name": "cavern", "url": "/docs/linux/man/1-cavern/", "title": "cavern(1)", "description": "cavern – process raw survey data"}
+{"id": 403070, "section": "1", "name": "cb2bib", "url": "/docs/linux/man/1-cb2bib/", "title": "cb2bib(1)", "description": "cb2bib – software to extract bibliographic references from various sources"}
+{"id": 403071, "section": "1", "name": "cback3-amazons3-sync", "url": "/docs/linux/man/1-cback3-amazons3-sync/", "title": "cback3-amazons3-sync(1)", "description": "cback3-amazons3-sync – Synchronize a local directory with an Amazon S3 bucket"}
+{"id": 403072, "section": "1", "name": "cback3-span", "url": "/docs/linux/man/1-cback3-span/", "title": "cback3-span(1)", "description": "cback3-span – Span staged data among multiple discs"}
+{"id": 403073, "section": "1", "name": "cback3", "url": "/docs/linux/man/1-cback3/", "title": "cback3(1)", "description": "cback3 – Local and remote backups to CD or DVD media or Amazon S3 storage"}
+{"id": 403074, "section": "1", "name": "cbmconvert", "url": "/docs/linux/man/1-cbmconvert/", "title": "cbmconvert(1)", "description": "cbmconvert – create, extract and convert various Commodore binary archives"}
+{"id": 403075, "section": "1", "name": "ccache2shishi", "url": "/docs/linux/man/1-ccache2shishi/", "title": "ccache2shishi(1)", "description": "ccache2shishi – Shishi user ticket conversion tool"}
+{"id": 403076, "section": "1", "name": "ccconfig", "url": "/docs/linux/man/1-ccconfig/", "title": "ccconfig(1)", "description": "ccconfig – Get Convert::Binary::C configuration for a compiler"}
+{"id": 403077, "section": "1", "name": "ccecho", "url": "/docs/linux/man/1-ccecho/", "title": "ccecho(1)", "description": "ccecho – ccecho (conditional color echo) lets you use colored output for STDOUT while using regular output for log files, pipes and scripts"}
+{"id": 403078, "section": "1", "name": "ccframe", "url": "/docs/linux/man/1-ccframe/", "title": "ccframe(1)", "description": "ccframe – cclib script for writing data tables from computational chemistry files"}
+{"id": 403079, "section": "1", "name": "cclib-cda", "url": "/docs/linux/man/1-cclib-cda/", "title": "cclib-cda(1)", "description": "cclib-cda – command-line interface for charge decomposition analysis with cclib"}
+{"id": 403080, "section": "1", "name": "cclib-get", "url": "/docs/linux/man/1-cclib-get/", "title": "cclib-get(1)", "description": "cclib-get – a command-line interface to cclib"}
+{"id": 403081, "section": "1", "name": "ccmtcnvt", "url": "/docs/linux/man/1-ccmtcnvt/", "title": "ccmtcnvt(1)", "description": "ccmtcnvt – convert C++ comments to C comments"}
+{"id": 403082, "section": "1", "name": "ccwrite", "url": "/docs/linux/man/1-ccwrite/", "title": "ccwrite(1)", "description": "ccwrite – a command-line interface to cclib"}
+{"id": 403083, "section": "1", "name": "cd-hit-2d-para", "url": "/docs/linux/man/1-cd-hit-2d-para/", "title": "cd-hit-2d-para(1)", "description": "cd-hit-2d-para.pl – divide a big clustering job into pieces to run cd-hit-2d or cd-hit-est-2d jobs"}
+{"id": 403084, "section": "1", "name": "cd-hit-2d", "url": "/docs/linux/man/1-cd-hit-2d/", "title": "cd-hit-2d(1)", "description": "cd-hit-2d – quickly group sequences in db1 or db2 format"}
+{"id": 403085, "section": "1", "name": "cd-hit-div", "url": "/docs/linux/man/1-cd-hit-div/", "title": "cd-hit-div(1)", "description": "cd-hit-div.pl – divide a FASTA file into pieces"}
+{"id": 403086, "section": "1", "name": "cd-hit-est-2d", "url": "/docs/linux/man/1-cd-hit-est-2d/", "title": "cd-hit-est-2d(1)", "description": "cd-hit-est-2d – run CD-HIT algorithm on RNA/DNA sequences in db1 or db2 format"}
+{"id": 403087, "section": "1", "name": "cd-hit-est", "url": "/docs/linux/man/1-cd-hit-est/", "title": "cd-hit-est(1)", "description": "cd-hit-est – run CD-HIT algorithm on RNA/DNA sequences"}
+{"id": 403088, "section": "1", "name": "cd-hit-para", "url": "/docs/linux/man/1-cd-hit-para/", "title": "cd-hit-para(1)", "description": "cd-hit-para.pl – divide a big clustering job into pieces to run cd-hit or cd-hit-est jobs"}
+{"id": 403089, "section": "1", "name": "cd-hit", "url": "/docs/linux/man/1-cd-hit/", "title": "cd-hit(1)", "description": "cd-hit – quickly group sequences"}
+{"id": 403090, "section": "1", "name": "cd-tkdesk", "url": "/docs/linux/man/1-cd-tkdesk/", "title": "cd-tkdesk(1)", "description": "cd-tkdesk – change directory of TkDesk's current file browser or list window"}
+{"id": 403091, "section": "1", "name": "cdadd", "url": "/docs/linux/man/1-cdadd/", "title": "cdadd(1)", "description": "cdadd – add information for a new CD to .cdtooldb"}
+{"id": 403092, "section": "1", "name": "cdbdump", "url": "/docs/linux/man/1-cdbdump/", "title": "cdbdump(1)", "description": "cdbdump – dump the contents of a constant database"}
+{"id": 403093, "section": "1", "name": "cdbfasta", "url": "/docs/linux/man/1-cdbfasta/", "title": "cdbfasta(1)", "description": "cdbfasta – Creates an index file for records from a multi-fasta file."}
+{"id": 403094, "section": "1", "name": "cdbget", "url": "/docs/linux/man/1-cdbget/", "title": "cdbget(1)", "description": "cdbget – search for a record in a constant database"}
+{"id": 403095, "section": "1", "name": "cdbmake", "url": "/docs/linux/man/1-cdbmake/", "title": "cdbmake(1)", "description": "cdbmake – create a constant database"}
+{"id": 403096, "section": "1", "name": "cdbstats", "url": "/docs/linux/man/1-cdbstats/", "title": "cdbstats(1)", "description": "cdbstats – print constant database statistics"}
+{"id": 403097, "section": "1", "name": "cdbyank", "url": "/docs/linux/man/1-cdbyank/", "title": "cdbyank(1)", "description": "cdbyank – Query an index file created with cdbfasta."}
+{"id": 403098, "section": "1", "name": "cdclose", "url": "/docs/linux/man/1-cdclose/", "title": "cdclose(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403099, "section": "1", "name": "cdctrl", "url": "/docs/linux/man/1-cdctrl/", "title": "cdctrl(1)", "description": "cdctrl – command line CDROM control"}
+{"id": 403100, "section": "1", "name": "cddbget", "url": "/docs/linux/man/1-cddbget/", "title": "cddbget(1)", "description": "cddbget – gets CDDB info of a CD"}
+{"id": 403101, "section": "1", "name": "cdecl", "url": "/docs/linux/man/1-cdecl/", "title": "cdecl(1)", "description": "cdecl – decode C type declarations"}
+{"id": 403102, "section": "1", "name": "cdeject", "url": "/docs/linux/man/1-cdeject/", "title": "cdeject(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403103, "section": "1", "name": "cdfdiff", "url": "/docs/linux/man/1-cdfdiff/", "title": "cdfdiff(1)", "description": "cdfdiff – compares two classic netCDF files in parallel"}
+{"id": 403104, "section": "1", "name": "cdinfo", "url": "/docs/linux/man/1-cdinfo/", "title": "cdinfo(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403105, "section": "1", "name": "cdir", "url": "/docs/linux/man/1-cdir/", "title": "cdir(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403106, "section": "1", "name": "cdkcif2sdf", "url": "/docs/linux/man/1-cdkcif2sdf/", "title": "cdkcif2sdf(1)", "description": "cdkcif2sdf – convert CIF to SDF"}
+{"id": 403107, "section": "1", "name": "cdkcif2smiles", "url": "/docs/linux/man/1-cdkcif2smiles/", "title": "cdkcif2smiles(1)", "description": "cdkcif2smiles – convert CIF to SMILES"}
+{"id": 403108, "section": "1", "name": "cdkcif2xyz", "url": "/docs/linux/man/1-cdkcif2xyz/", "title": "cdkcif2xyz(1)", "description": "cdkcif2xyz – convert CIF to XYZ"}
+{"id": 403109, "section": "1", "name": "cdkdepict", "url": "/docs/linux/man/1-cdkdepict/", "title": "cdkdepict(1)", "description": "cdkdepict – draw SVG image for SMILES"}
+{"id": 403110, "section": "1", "name": "cdkrecharge", "url": "/docs/linux/man/1-cdkrecharge/", "title": "cdkrecharge(1)", "description": "cdkrecharge – adjust charges in SMILES"}
+{"id": 403111, "section": "1", "name": "cdksdf2inchi", "url": "/docs/linux/man/1-cdksdf2inchi/", "title": "cdksdf2inchi(1)", "description": "cdksdf2inchi – convert SDF to InChI"}
+{"id": 403112, "section": "1", "name": "cdksdf2smiles", "url": "/docs/linux/man/1-cdksdf2smiles/", "title": "cdksdf2smiles(1)", "description": "cdksdf2smiles – convert SDF to SMILES"}
+{"id": 403113, "section": "1", "name": "cdloop", "url": "/docs/linux/man/1-cdloop/", "title": "cdloop(1)", "description": "cdloop – Restart a CD when it ceases playing"}
+{"id": 403114, "section": "1", "name": "cdown", "url": "/docs/linux/man/1-cdown/", "title": "cdown(1)", "description": "cdown – query cddb database for info on a disc"}
+{"id": 403115, "section": "1", "name": "cdp", "url": "/docs/linux/man/1-cdp/", "title": "cdp(1)", "description": "cdp – cdp packet generator"}
+{"id": 403116, "section": "1", "name": "cdpause", "url": "/docs/linux/man/1-cdpause/", "title": "cdpause(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403117, "section": "1", "name": "cdplay", "url": "/docs/linux/man/1-cdplay/", "title": "cdplay(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403118, "section": "1", "name": "cdproject", "url": "/docs/linux/man/1-cdproject/", "title": "cdproject(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 403119, "section": "1", "name": "cdreset", "url": "/docs/linux/man/1-cdreset/", "title": "cdreset(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403120, "section": "1", "name": "cdshuffle", "url": "/docs/linux/man/1-cdshuffle/", "title": "cdshuffle(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403121, "section": "1", "name": "cdsitepackages", "url": "/docs/linux/man/1-cdsitepackages/", "title": "cdsitepackages(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 403122, "section": "1", "name": "cdstop", "url": "/docs/linux/man/1-cdstop/", "title": "cdstop(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403123, "section": "1", "name": "cdtool", "url": "/docs/linux/man/1-cdtool/", "title": "cdtool(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403124, "section": "1", "name": "cdtool2cddb", "url": "/docs/linux/man/1-cdtool2cddb/", "title": "cdtool2cddb(1)", "description": "cdtool2cddb – convert .cdtooldb file to set of CDDB files"}
+{"id": 403125, "section": "1", "name": "cdvdcontrol", "url": "/docs/linux/man/1-cdvdcontrol/", "title": "cdvdcontrol(1)", "description": "cdvdcontrol – Tool to get full control on your Plextor optical device"}
+{"id": 403126, "section": "1", "name": "cdvirtualenv", "url": "/docs/linux/man/1-cdvirtualenv/", "title": "cdvirtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 403127, "section": "1", "name": "cdvolume", "url": "/docs/linux/man/1-cdvolume/", "title": "cdvolume(1)", "description": "cdtool – play and catalog audio CDROMs on CDROM drive(s)"}
+{"id": 403128, "section": "1", "name": "cec-compliance", "url": "/docs/linux/man/1-cec-compliance/", "title": "cec-compliance(1)", "description": "cec-compliance – An application to verify remote CEC devices"}
+{"id": 403129, "section": "1", "name": "cec-ctl", "url": "/docs/linux/man/1-cec-ctl/", "title": "cec-ctl(1)", "description": "cec-ctl – An application to control cec devices"}
+{"id": 403130, "section": "1", "name": "cec-follower", "url": "/docs/linux/man/1-cec-follower/", "title": "cec-follower(1)", "description": "cec-follower – An application to emulate CEC followers"}
+{"id": 403131, "section": "1", "name": "celery-amqp-basic-ack", "url": "/docs/linux/man/1-celery-amqp-basic-ack/", "title": "celery-amqp-basic.ack(1)", "description": "celery-amqp-basic.ack –"}
+{"id": 403132, "section": "1", "name": "celery-amqp-basic-get", "url": "/docs/linux/man/1-celery-amqp-basic-get/", "title": "celery-amqp-basic.get(1)", "description": "celery-amqp-basic.get –"}
+{"id": 403133, "section": "1", "name": "celery-amqp-basic-publish", "url": "/docs/linux/man/1-celery-amqp-basic-publish/", "title": "celery-amqp-basic.publish(1)", "description": "celery-amqp-basic.publish –"}
+{"id": 403134, "section": "1", "name": "celery-amqp-exchange-declare", "url": "/docs/linux/man/1-celery-amqp-exchange-declare/", "title": "celery-amqp-exchange.declare(1)", "description": "celery-amqp-exchange.declare –"}
+{"id": 403135, "section": "1", "name": "celery-amqp-exchange-delete", "url": "/docs/linux/man/1-celery-amqp-exchange-delete/", "title": "celery-amqp-exchange.delete(1)", "description": "celery-amqp-exchange.delete –"}
+{"id": 403136, "section": "1", "name": "celery-amqp-queue-bind", "url": "/docs/linux/man/1-celery-amqp-queue-bind/", "title": "celery-amqp-queue.bind(1)", "description": "celery-amqp-queue.bind –"}
+{"id": 403137, "section": "1", "name": "celery-amqp-queue-declare", "url": "/docs/linux/man/1-celery-amqp-queue-declare/", "title": "celery-amqp-queue.declare(1)", "description": "celery-amqp-queue.declare –"}
+{"id": 403138, "section": "1", "name": "celery-amqp-queue-delete", "url": "/docs/linux/man/1-celery-amqp-queue-delete/", "title": "celery-amqp-queue.delete(1)", "description": "celery-amqp-queue.delete –"}
+{"id": 403139, "section": "1", "name": "celery-amqp-queue-purge", "url": "/docs/linux/man/1-celery-amqp-queue-purge/", "title": "celery-amqp-queue.purge(1)", "description": "celery-amqp-queue.purge –"}
+{"id": 403140, "section": "1", "name": "celery-amqp-repl", "url": "/docs/linux/man/1-celery-amqp-repl/", "title": "celery-amqp-repl(1)", "description": "celery-amqp-repl – Start an interactive shell."}
+{"id": 403141, "section": "1", "name": "celery-amqp", "url": "/docs/linux/man/1-celery-amqp/", "title": "celery-amqp(1)", "description": "celery-amqp – AMQP Administration Shell."}
+{"id": 403142, "section": "1", "name": "celery-beat", "url": "/docs/linux/man/1-celery-beat/", "title": "celery-beat(1)", "description": "celery-beat – Start the beat periodic task scheduler."}
+{"id": 403143, "section": "1", "name": "celery-call", "url": "/docs/linux/man/1-celery-call/", "title": "celery-call(1)", "description": "celery-call – Call a task by name."}
+{"id": 403144, "section": "1", "name": "celery-control", "url": "/docs/linux/man/1-celery-control/", "title": "celery-control(1)", "description": "celery-control – Send the COMMAND control command to the..."}
+{"id": 403145, "section": "1", "name": "celery-events", "url": "/docs/linux/man/1-celery-events/", "title": "celery-events(1)", "description": "celery-events – Event-stream utilities."}
+{"id": 403146, "section": "1", "name": "celery-graph-bootsteps", "url": "/docs/linux/man/1-celery-graph-bootsteps/", "title": "celery-graph-bootsteps(1)", "description": "celery-graph-bootsteps – Display bootsteps graph."}
+{"id": 403147, "section": "1", "name": "celery-graph-workers", "url": "/docs/linux/man/1-celery-graph-workers/", "title": "celery-graph-workers(1)", "description": "celery-graph-workers – Display workers graph."}
+{"id": 403148, "section": "1", "name": "celery-graph", "url": "/docs/linux/man/1-celery-graph/", "title": "celery-graph(1)", "description": "celery-graph – The ``celery graph`` command."}
+{"id": 403149, "section": "1", "name": "celery-inspect", "url": "/docs/linux/man/1-celery-inspect/", "title": "celery-inspect(1)", "description": "celery-inspect – Inspect the workers by sending them the..."}
+{"id": 403150, "section": "1", "name": "celery-list-bindings", "url": "/docs/linux/man/1-celery-list-bindings/", "title": "celery-list-bindings(1)", "description": "celery-list-bindings – Inspect queue bindings."}
+{"id": 403151, "section": "1", "name": "celery-list", "url": "/docs/linux/man/1-celery-list/", "title": "celery-list(1)", "description": "celery-list – Get info from broker."}
+{"id": 403152, "section": "1", "name": "celery-logtool-debug", "url": "/docs/linux/man/1-celery-logtool-debug/", "title": "celery-logtool-debug(1)", "description": "celery-logtool-debug –"}
+{"id": 403153, "section": "1", "name": "celery-logtool-errors", "url": "/docs/linux/man/1-celery-logtool-errors/", "title": "celery-logtool-errors(1)", "description": "celery-logtool-errors –"}
+{"id": 403154, "section": "1", "name": "celery-logtool-incomplete", "url": "/docs/linux/man/1-celery-logtool-incomplete/", "title": "celery-logtool-incomplete(1)", "description": "celery-logtool-incomplete –"}
+{"id": 403155, "section": "1", "name": "celery-logtool-stats", "url": "/docs/linux/man/1-celery-logtool-stats/", "title": "celery-logtool-stats(1)", "description": "celery-logtool-stats –"}
+{"id": 403156, "section": "1", "name": "celery-logtool-traces", "url": "/docs/linux/man/1-celery-logtool-traces/", "title": "celery-logtool-traces(1)", "description": "celery-logtool-traces –"}
+{"id": 403157, "section": "1", "name": "celery-logtool", "url": "/docs/linux/man/1-celery-logtool/", "title": "celery-logtool(1)", "description": "celery-logtool – The ``celery logtool`` command."}
+{"id": 403158, "section": "1", "name": "celery-migrate", "url": "/docs/linux/man/1-celery-migrate/", "title": "celery-migrate(1)", "description": "celery-migrate – Migrate tasks from one broker to another."}
+{"id": 403159, "section": "1", "name": "celery-multi", "url": "/docs/linux/man/1-celery-multi/", "title": "celery-multi(1)", "description": "celery-multi – Start multiple worker instances."}
+{"id": 403160, "section": "1", "name": "celery-purge", "url": "/docs/linux/man/1-celery-purge/", "title": "celery-purge(1)", "description": "celery-purge – Erase all messages from all known task..."}
+{"id": 403161, "section": "1", "name": "celery-report", "url": "/docs/linux/man/1-celery-report/", "title": "celery-report(1)", "description": "celery-report – Shows information useful to include in..."}
+{"id": 403162, "section": "1", "name": "celery-result", "url": "/docs/linux/man/1-celery-result/", "title": "celery-result(1)", "description": "celery-result – Print the return value for a given task id."}
+{"id": 403163, "section": "1", "name": "celery-shell", "url": "/docs/linux/man/1-celery-shell/", "title": "celery-shell(1)", "description": "celery-shell – Start shell session with convenient access..."}
+{"id": 403164, "section": "1", "name": "celery-status", "url": "/docs/linux/man/1-celery-status/", "title": "celery-status(1)", "description": "celery-status – Show list of workers that are online."}
+{"id": 403165, "section": "1", "name": "celery-upgrade-settings", "url": "/docs/linux/man/1-celery-upgrade-settings/", "title": "celery-upgrade-settings(1)", "description": "celery-upgrade-settings – Migrate settings from Celery 3.x to Celery..."}
+{"id": 403166, "section": "1", "name": "celery-upgrade", "url": "/docs/linux/man/1-celery-upgrade/", "title": "celery-upgrade(1)", "description": "celery-upgrade – Perform upgrade between versions."}
+{"id": 403167, "section": "1", "name": "celery-worker", "url": "/docs/linux/man/1-celery-worker/", "title": "celery-worker(1)", "description": "celery-worker – Start worker instance."}
+{"id": 403168, "section": "1", "name": "celery", "url": "/docs/linux/man/1-celery/", "title": "celery(1)", "description": "celery – Celery command entrypoint."}
+{"id": 403169, "section": "1", "name": "ceni", "url": "/docs/linux/man/1-ceni/", "title": "Ceni(1)", "description": "Ceni – Curses /etc/network/interfaces"}
+{"id": 403170, "section": "1", "name": "centrifuge-build", "url": "/docs/linux/man/1-centrifuge-build/", "title": "centrifuge-build(1)", "description": "centrifuge-build – building index on all complete bacterial and viral genomes"}
+{"id": 403171, "section": "1", "name": "centrifuge-compress", "url": "/docs/linux/man/1-centrifuge-compress/", "title": "centrifuge-compress(1)", "description": "centrifuge-compress – genome compression in the database construction"}
+{"id": 403172, "section": "1", "name": "centrifuge-download", "url": "/docs/linux/man/1-centrifuge-download/", "title": "centrifuge-download(1)", "description": "centrifuge-download – centrifuge helper to download databases"}
+{"id": 403173, "section": "1", "name": "centrifuge-inspect", "url": "/docs/linux/man/1-centrifuge-inspect/", "title": "centrifuge-inspect(1)", "description": "centrifuge-inspect – inspecting the centrifuge index"}
+{"id": 403174, "section": "1", "name": "centrifuge", "url": "/docs/linux/man/1-centrifuge/", "title": "centrifuge(1)", "description": "centrifuge – rapid and memory-efficient system for classification of DNA sequences"}
+{"id": 403175, "section": "1", "name": "ceph-info", "url": "/docs/linux/man/1-ceph-info/", "title": "ceph-info(1)", "description": "ceph-info – show Ceph cluster information as a website."}
+{"id": 403176, "section": "1", "name": "ceph-log", "url": "/docs/linux/man/1-ceph-log/", "title": "ceph-log(1)", "description": "ceph-log – store Ceph cluster log as a logfile"}
+{"id": 403177, "section": "1", "name": "cephfs-snap", "url": "/docs/linux/man/1-cephfs-snap/", "title": "cephfs-snap(1)", "description": "cephfs-snap – create CephFS snapshots periodically"}
+{"id": 403178, "section": "1", "name": "cert-to-efi-hash-list", "url": "/docs/linux/man/1-cert-to-efi-hash-list/", "title": "cert-to-efi-hash-list(1)", "description": "cert-to-efi-hash-list – tool for converting openssl certificates to EFI signature hash revocation lists"}
+{"id": 403179, "section": "1", "name": "cert-to-efi-sig-list", "url": "/docs/linux/man/1-cert-to-efi-sig-list/", "title": "cert-to-efi-sig-list(1)", "description": "cert-to-efi-sig-list – tool for converting openssl certificates to EFI signature lists"}
+{"id": 403180, "section": "1", "name": "certbot", "url": "/docs/linux/man/1-certbot/", "title": "certbot(1)", "description": "certbot – Automatically configure HTTPS using Let's Encrypt"}
+{"id": 403181, "section": "1", "name": "cg-comp", "url": "/docs/linux/man/1-cg-comp/", "title": "cg-comp(1)", "description": "cg-comp – This application is part of ( cg3 )"}
+{"id": 403182, "section": "1", "name": "cg-conv", "url": "/docs/linux/man/1-cg-conv/", "title": "cg-conv(1)", "description": "cg-conv – This application is part of ( cg3 )"}
+{"id": 403183, "section": "1", "name": "cg-proc", "url": "/docs/linux/man/1-cg-proc/", "title": "cg-proc(1)", "description": "cg-proc – This application is part of ( cg3 )"}
+{"id": 403184, "section": "1", "name": "cg-sort", "url": "/docs/linux/man/1-cg-sort/", "title": "cg-sort(1)", "description": "cg-sort – CG-3 v1.3.9"}
+{"id": 403185, "section": "1", "name": "cg-untrace", "url": "/docs/linux/man/1-cg-untrace/", "title": "cg-untrace(1)", "description": "cg-untrace – CG-3 v1.3.9"}
+{"id": 403186, "section": "1", "name": "cg", "url": "/docs/linux/man/1-cg/", "title": "cg(1)", "description": "cg – Recursively grep for a pattern and store it."}
+{"id": 403187, "section": "1", "name": "cg3-autobin-pl", "url": "/docs/linux/man/1-cg3-autobin-pl/", "title": "cg3-autobin.pl(1)", "description": "cg-autobin.pl – This application is part of ( cg3 )"}
+{"id": 403188, "section": "1", "name": "cg3", "url": "/docs/linux/man/1-cg3/", "title": "cg3(1)", "description": "vislcg3 – This application is part of ( cg3 )"}
+{"id": 403189, "section": "1", "name": "cgiapp-starter", "url": "/docs/linux/man/1-cgiapp-starter/", "title": "cgiapp-starter(1)", "description": "cgiapp-starter – creates a skeleton CGI::Application project"}
+{"id": 403190, "section": "1", "name": "cgnscheck", "url": "/docs/linux/man/1-cgnscheck/", "title": "cgnscheck(1)", "description": "cgnscheck – Check a CGNS file"}
+{"id": 403191, "section": "1", "name": "cgnsconvert", "url": "/docs/linux/man/1-cgnsconvert/", "title": "cgnsconvert(1)", "description": "cgnsconvert – Convert a CGNS file"}
+{"id": 403192, "section": "1", "name": "cgnsdiff", "url": "/docs/linux/man/1-cgnsdiff/", "title": "cgnsdiff(1)", "description": "cgnsdiff – Diff two CGNS files"}
+{"id": 403193, "section": "1", "name": "cgnslist", "url": "/docs/linux/man/1-cgnslist/", "title": "cgnslist(1)", "description": "cgnslist – list the content of a CGNS file"}
+{"id": 403194, "section": "1", "name": "cgnsversion", "url": "/docs/linux/man/1-cgnsversion/", "title": "cgnsversion(1)", "description": "cgnsversion – returns the CGNS version of the file"}
+{"id": 403195, "section": "1", "name": "cgrep", "url": "/docs/linux/man/1-cgrep/", "title": "cgrep(1)", "description": "cgrep – like grep(1) over all indexed files"}
+{"id": 403196, "section": "1", "name": "ch-checkns", "url": "/docs/linux/man/1-ch-checkns/", "title": "ch-checkns(1)", "description": "ch-checkns – Check \"ch-run\" prerequisites, e.g., namespaces and \"pivot_root(2)\""}
+{"id": 403197, "section": "1", "name": "ch-convert", "url": "/docs/linux/man/1-ch-convert/", "title": "ch-convert(1)", "description": "ch-convert – Convert an image from one format to another"}
+{"id": 403198, "section": "1", "name": "ch-fromhost", "url": "/docs/linux/man/1-ch-fromhost/", "title": "ch-fromhost(1)", "description": "ch-fromhost – Inject files from the host into an image directory, with various magic"}
+{"id": 403199, "section": "1", "name": "ch-image", "url": "/docs/linux/man/1-ch-image/", "title": "ch-image(1)", "description": "ch-image – Build and manage images; completely unprivileged"}
+{"id": 403200, "section": "1", "name": "ch-run-oci", "url": "/docs/linux/man/1-ch-run-oci/", "title": "ch-run-oci(1)", "description": "ch-run-oci – OCI wrapper for \"ch-run\""}
+{"id": 403201, "section": "1", "name": "ch-run", "url": "/docs/linux/man/1-ch-run/", "title": "ch-run(1)", "description": "ch-run – Run a command in a Charliecloud container"}
+{"id": 403202, "section": "1", "name": "ch_lab", "url": "/docs/linux/man/1-ch_lab/", "title": "ch_lab(1)", "description": "ch_lab – change/copy label files"}
+{"id": 403203, "section": "1", "name": "ch_track", "url": "/docs/linux/man/1-ch_track/", "title": "ch_track(1)", "description": "ch_track – change/copy track file"}
+{"id": 403204, "section": "1", "name": "ch_utt", "url": "/docs/linux/man/1-ch_utt/", "title": "ch_utt(1)", "description": "ch_utt – change/copy utterance file"}
+{"id": 403205, "section": "1", "name": "ch_wave", "url": "/docs/linux/man/1-ch_wave/", "title": "ch_wave(1)", "description": "ch_wave – change/copy/combine waveform files"}
+{"id": 403206, "section": "1", "name": "cha", "url": "/docs/linux/man/1-cha/", "title": "cha(1)", "description": "cha – the Chawan text-mode browser"}
+{"id": 403207, "section": "1", "name": "chain2dim", "url": "/docs/linux/man/1-chain2dim/", "title": "chain2dim(1)", "description": "chain2dim – two-dimensional match chaining"}
