@@ -1,0 +1,17 @@
+---
+title: "Email::MIME::Modifier(3)"
+name: "email-mime-modifier"
+section: "3"
+letter: "e"
+url: "/docs/linux/man/3-email-mime-modifier/"
+description: "Email::MIME::Modifier – obsolete do-nothing library"
+---
+
+<p>Email::MIME::Modifier – obsolete do-nothing library</p> <h2>VERSION</h2>
+<p>version 1.954</p> <h2>PERL VERSION</h2>
+<p>This library should run on perls released even a long time ago. It should work on any version of perl released in the last five years.</p>
+<p>Although it may work on older versions of perl, no guarantee is made that the minimum required version will not be increased. The version may be increased for any reason, and there is no promise that patches will be accepted to lower the minimum required perl.</p> <h2>AUTHORS</h2>
+<ul> <li>Ricardo SIGNES &lt;cpan@semiotic.systems&gt;</li> <li>Casey West &lt;casey@geeknest.com&gt;</li> <li>Simon Cozens &lt;simon@cpan.org&gt;</li>
+</ul> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is copyright (c) 2004 by Simon Cozens and Casey West.</p>
+<p>This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.</p>
