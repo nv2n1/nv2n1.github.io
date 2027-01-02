@@ -1,0 +1,893 @@
+---
+title: "App::Yath::Command::status(3)"
+name: "app-yath-command-status"
+section: "3"
+letter: "a"
+url: "/docs/linux/man/3-app-yath-command-status/"
+description: "App::Yath::Command::status – Status info and process lists for the runner"
+---
+
+<p>App::Yath::Command::status – Status info and process lists for the runner</p> <h2>DESCRIPTION</h2>
+<p>This command will provide health details and a process list for the runner.</p> <h2>USAGE</h2>
+<pre>    $ yath [YATH OPTIONS] status [COMMAND OPTIONS]
+</pre> <h3>YATH OPTIONS</h3>
+<p><i>Developer</i></p>
+<dl> 
+<dt>--dev-lib</dt> 
+ 
+<dt>--dev-lib=lib</dt> 
+ 
+<dt>-D</dt> 
+ 
+<dt>-D=lib</dt> 
+ 
+<dt>-Dlib</dt> 
+ 
+<dt>--no-dev-lib</dt> 
+<dd>Add paths to @INC before loading ANYTHING. This is what you use if you are developing yath or yath plugins to make sure the yath script finds the local code instead of the installed versions of the same code. You can provide an argument (-Dfoo) to provide a custom path, or you can just use -D without and arg to add lib, blib/lib and blib/arch. <p>Can be specified multiple times</p> </dd>
+</dl>
+<p><i>Environment</i></p>
+<dl> 
+<dt>--persist-dir ARG</dt> 
+ 
+<dt>--persist-dir=ARG</dt> 
+ 
+<dt>--no-persist-dir</dt> 
+<dd>Where to find persistence files.</dd> 
+<dt>--persist-file ARG</dt> 
+ 
+<dt>--persist-file=ARG</dt> 
+ 
+<dt>--pfile ARG</dt> 
+ 
+<dt>--pfile=ARG</dt> 
+ 
+<dt>--no-persist-file</dt> 
+<dd>Where to find the persistence file. The default is /{system-tempdir}/project-yath-persist.json. If no project is specified then it will fall back to the current directory. If the current directory is not writable it will default to /tmp/yath-persist.json which limits you to one persistent runner on your system.</dd> 
+<dt>--project ARG</dt> 
+ 
+<dt>--project=ARG</dt> 
+ 
+<dt>--project-name ARG</dt> 
+ 
+<dt>--project-name=ARG</dt> 
+ 
+<dt>--no-project</dt> 
+<dd>This lets you provide a label for your current project/codebase. This is best used in a .yath.rc file. This is necessary for a persistent runner.</dd>
+</dl>
+<p><i>Finder Options</i></p>
+<dl> 
+<dt>--finder MyFinder</dt> 
+ 
+<dt>--finder +Test2::Harness::Finder::MyFinder</dt> 
+ 
+<dt>--no-finder</dt> 
+<dd>Specify what Finder subclass to use when searching for files/processing the file list. Use the &quot;+&quot; prefix to specify a fully qualified namespace, otherwise Test2::Harness::Finder::XXX namespace is assumed.</dd>
+</dl>
+<p><i>Help and Debugging</i></p>
+<dl> 
+<dt>--show-opts</dt> 
+ 
+<dt>--no-show-opts</dt> 
+<dd>Exit after showing what yath thinks your options mean</dd> 
+<dt>--version</dt> 
+ 
+<dt>-V</dt> 
+ 
+<dt>--no-version</dt> 
+<dd>Exit after showing a helpful usage message</dd>
+</dl>
+<p><i>Plugins</i></p>
+<dl> 
+<dt>--no-scan-plugins</dt> 
+ 
+<dt>--no-no-scan-plugins</dt> 
+<dd>Normally yath scans for and loads all App::Yath::Plugin::* modules in order to bring in command-line options they may provide. This flag will disable that. This is useful if you have a naughty plugin that is loading other modules when it should not.</dd> 
+<dt>--plugins PLUGIN</dt> 
+ 
+<dt>--plugins +App::Yath::Plugin::PLUGIN</dt> 
+ 
+<dt>--plugins PLUGIN=arg1,arg2,...</dt> 
+ 
+<dt>--plugin PLUGIN</dt> 
+ 
+<dt>--plugin +App::Yath::Plugin::PLUGIN</dt> 
+ 
+<dt>--plugin PLUGIN=arg1,arg2,...</dt> 
+ 
+<dt>-pPLUGIN</dt> 
+ 
+<dt>--no-plugins</dt> 
+<dd>Load a yath plugin. <p>Can be specified multiple times</p> </dd>
+</dl> <h3>COMMAND OPTIONS</h3>
+<p><i>Cover Options</i></p>
+<dl> 
+<dt>--cover-aggregator ByTest</dt> 
+ 
+<dt>--cover-aggregator ByRun</dt> 
+ 
+<dt>--cover-aggregator +Custom::Aggregator</dt> 
+ 
+<dt>--cover-agg ByTest</dt> 
+ 
+<dt>--cover-agg ByRun</dt> 
+ 
+<dt>--cover-agg +Custom::Aggregator</dt> 
+ 
+<dt>--no-cover-aggregator</dt> 
+<dd>Choose a custom aggregator subclass</dd> 
+<dt>--cover-class ARG</dt> 
+ 
+<dt>--cover-class=ARG</dt> 
+ 
+<dt>--no-cover-class</dt> 
+<dd>Choose a Test2::Plugin::Cover subclass</dd> 
+<dt>--cover-dirs ARG</dt> 
+ 
+<dt>--cover-dirs=ARG</dt> 
+ 
+<dt>--cover-dir ARG</dt> 
+ 
+<dt>--cover-dir=ARG</dt> 
+ 
+<dt>--no-cover-dirs</dt> 
+<dd>NO DESCRIPTION - FIX ME <p>Can be specified multiple times</p> </dd> 
+<dt>--cover-exclude-private</dt> 
+ 
+<dt>--no-cover-exclude-private</dt> 
+ 
+<dt>--cover-files</dt> 
+ 
+<dt>--no-cover-files</dt> 
+<dd>Use Test2::Plugin::Cover to collect coverage data for what files are touched by what tests. Unlike Devel::Cover this has very little performance impact (About 4% difference)</dd> 
+<dt>--cover-from path/to/log.jsonl</dt> 
+ 
+<dt>--cover-from http://example.com/coverage</dt> 
+ 
+<dt>--cover-from path/to/coverage.jsonl</dt> 
+ 
+<dt>--no-cover-from</dt> 
+<dd>This can be a test log, a coverage dump (old style json or new jsonl format), or a url to any of the previous. Tests will not be run if the file/url is invalid.</dd> 
+<dt>--cover-from-type json</dt> 
+ 
+<dt>--cover-from-type jsonl</dt> 
+ 
+<dt>--cover-from-type log</dt> 
+ 
+<dt>--no-cover-from-type</dt> 
+<dd>File type for coverage source. Usually it can be detected, but when it cannot be you should specify. &quot;json&quot; is old style single-blob coverage data, &quot;jsonl&quot; is the new by-test style, &quot;log&quot; is a logfile from a previous run.</dd> 
+<dt>--cover-manager My::Coverage::Manager</dt> 
+ 
+<dt>--no-cover-manager</dt> 
+<dd>Coverage 'from' manager to use when coverage data does not provide one</dd> 
+<dt>--cover-maybe-from path/to/log.jsonl</dt> 
+ 
+<dt>--cover-maybe-from http://example.com/coverage</dt> 
+ 
+<dt>--cover-maybe-from path/to/coverage.jsonl</dt> 
+ 
+<dt>--no-cover-maybe-from</dt> 
+<dd>This can be a test log, a coverage dump (old style json or new jsonl format), or a url to any of the previous. Tests will coninue if even if the coverage file/url is invalid.</dd> 
+<dt>--cover-maybe-from-type json</dt> 
+ 
+<dt>--cover-maybe-from-type jsonl</dt> 
+ 
+<dt>--cover-maybe-from-type log</dt> 
+ 
+<dt>--no-cover-maybe-from-type</dt> 
+<dd>Same as &quot;from_type&quot; but for &quot;maybe_from&quot;. Defaults to &quot;from_type&quot; if that is specified, otherwise auto-detect</dd> 
+<dt>--cover-metrics</dt> 
+ 
+<dt>--no-cover-metrics</dt> 
+ 
+<dt>--cover-types ARG</dt> 
+ 
+<dt>--cover-types=ARG</dt> 
+ 
+<dt>--cover-type ARG</dt> 
+ 
+<dt>--cover-type=ARG</dt> 
+ 
+<dt>--no-cover-types</dt> 
+<dd>NO DESCRIPTION - FIX ME <p>Can be specified multiple times</p> </dd> 
+<dt>--cover-write</dt> 
+ 
+<dt>--cover-write=coverage.jsonl</dt> 
+ 
+<dt>--cover-write=coverage.json</dt> 
+ 
+<dt>--no-cover-write</dt> 
+<dd>Create a json or jsonl file of all coverage data seen during the run (This implies --cover-files).</dd>
+</dl>
+<p><i>Display Options</i></p>
+<dl> 
+<dt>--color</dt> 
+ 
+<dt>--no-color</dt> 
+<dd>Turn color on, default is true if STDOUT is a TTY.</dd> 
+<dt>--hide-runner-output</dt> 
+ 
+<dt>--no-hide-runner-output</dt> 
+<dd>Hide output from the runner, showing only test output. (See Also truncate_runner_output)</dd> 
+<dt>--no-final-table</dt> 
+ 
+<dt>--no-no-final-table</dt> 
+<dd>When printing final results, don't use table-style display</dd> 
+<dt>--no-wrap</dt> 
+ 
+<dt>--no-no-wrap</dt> 
+<dd>Do not do fancy text-wrapping, let the terminal handle it</dd> 
+<dt>--progress</dt> 
+ 
+<dt>--no-progress</dt> 
+<dd>Toggle progress indicators. On by default if STDOUT is a TTY. You can use --no-progress to disable the 'events seen' counter and buffered event pre-display</dd> 
+<dt>--quiet</dt> 
+ 
+<dt>-q</dt> 
+ 
+<dt>--no-quiet</dt> 
+<dd>Be very quiet. <p>Can be specified multiple times</p> </dd> 
+<dt>--renderers +My::Renderer</dt> 
+ 
+<dt>--renderers Renderer=arg1,arg2,...</dt> 
+ 
+<dt>--renderer +My::Renderer</dt> 
+ 
+<dt>--renderer Renderer=arg1,arg2,...</dt> 
+ 
+<dt>--no-renderers</dt> 
+<dd>Specify renderers, (Default: &quot;Formatter=Test2&quot;). Use &quot;+&quot; to give a fully qualified module name. Without &quot;+&quot; &quot;Test2::Harness::Renderer::&quot; will be prepended to your argument. <p>Can be specified multiple times. If the same key is listed multiple times the value lists will be appended together.</p> </dd> 
+<dt>--show-times</dt> 
+ 
+<dt>-T</dt> 
+ 
+<dt>--no-show-times</dt> 
+<dd>Show the timing data for each job</dd> 
+<dt>--term-width 80</dt> 
+ 
+<dt>--term-width 200</dt> 
+ 
+<dt>--term-size 80</dt> 
+ 
+<dt>--term-size 200</dt> 
+ 
+<dt>--no-term-width</dt> 
+<dd>Alternative to setting $TABLE_TERM_SIZE. Setting this will override the terminal width detection to the number of characters specified.</dd> 
+<dt>--truncate-runner-output</dt> 
+ 
+<dt>--no-truncate-runner-output</dt> 
+<dd>Only show runner output that was generated after the current command. This is only useful with a persistent runner.</dd> 
+<dt>--verbose</dt> 
+ 
+<dt>-v</dt> 
+ 
+<dt>--no-verbose</dt> 
+<dd>Be more verbose <p>Can be specified multiple times</p> </dd>
+</dl>
+<p><i>Finder Options</i></p>
+<dl> 
+<dt>--changed path/to/file</dt> 
+ 
+<dt>--no-changed</dt> 
+<dd>Specify one or more files as having been changed. <p>Can be specified multiple times</p> </dd> 
+<dt>--changed-only</dt> 
+ 
+<dt>--no-changed-only</dt> 
+<dd>Only search for tests for changed files (Requires a coverage data source, also requires a list of changes either from the --changed option, or a plugin that implements <b>changed_files()</b> or <b>changed_diff()</b>)</dd> 
+<dt>--changes-diff path/to/diff.diff</dt> 
+ 
+<dt>--no-changes-diff</dt> 
+<dd>Path to a diff file that should be used to find changed files for use with --changed-only. This must be in the same format as `git diff -W --minimal -U1000000`</dd> 
+<dt>--changes-exclude-file path/to/file</dt> 
+ 
+<dt>--no-changes-exclude-file</dt> 
+<dd>Specify one or more files to ignore when looking at changes <p>Can be specified multiple times</p> </dd> 
+<dt>--changes-exclude-loads</dt> 
+ 
+<dt>--no-changes-exclude-loads</dt> 
+<dd>Exclude coverage tests which only load changed files, but never call code from them. (default: off)</dd> 
+<dt>--changes-exclude-nonsub</dt> 
+ 
+<dt>--no-changes-exclude-nonsub</dt> 
+<dd>Exclude changes outside of subroutines (perl files only) (default: off)</dd> 
+<dt>--changes-exclude-opens</dt> 
+ 
+<dt>--no-changes-exclude-opens</dt> 
+<dd>Exclude coverage tests which only <b>open()</b> changed files, but never call code from them. (default: off)</dd> 
+<dt>--changes-exclude-pattern '(apple|pear|orange)'</dt> 
+ 
+<dt>--no-changes-exclude-pattern</dt> 
+<dd>Ignore files matching this pattern when looking for changes. Your pattern will be inserted unmodified into a `$file =~ m/$pattern/` check. <p>Can be specified multiple times</p> </dd> 
+<dt>--changes-filter-file path/to/file</dt> 
+ 
+<dt>--no-changes-filter-file</dt> 
+<dd>Specify one or more files to check for changes. Changes to other files will be ignored <p>Can be specified multiple times</p> </dd> 
+<dt>--changes-filter-pattern '(apple|pear|orange)'</dt> 
+ 
+<dt>--no-changes-filter-pattern</dt> 
+<dd>Specify a pattern for change checking. When only running tests for changed files this will limit which files are checked for changes. Only files that match this pattern will be checked. Your pattern will be inserted unmodified into a `$file =~ m/$pattern/` check. <p>Can be specified multiple times</p> </dd> 
+<dt>--changes-include-whitespace</dt> 
+ 
+<dt>--no-changes-include-whitespace</dt> 
+<dd>Include changed lines that are whitespace only (default: off)</dd> 
+<dt>--changes-plugin Git</dt> 
+ 
+<dt>--changes-plugin +App::Yath::Plugin::Git</dt> 
+ 
+<dt>--no-changes-plugin</dt> 
+<dd>What plugin should be used to detect changed files.</dd> 
+<dt>--default-at-search ARG</dt> 
+ 
+<dt>--default-at-search=ARG</dt> 
+ 
+<dt>--no-default-at-search</dt> 
+<dd>Specify the default file/dir search when 'AUTHOR_TESTING' is set. Defaults to './xt'. The default AT search is only used if no files were specified at the command line <p>Can be specified multiple times</p> </dd> 
+<dt>--default-search ARG</dt> 
+ 
+<dt>--default-search=ARG</dt> 
+ 
+<dt>--no-default-search</dt> 
+<dd>Specify the default file/dir search. defaults to './t', './t2', and 'test.pl'. The default search is only used if no files were specified at the command line <p>Can be specified multiple times</p> </dd> 
+<dt>--durations file.json</dt> 
+ 
+<dt>--durations http://example.com/durations.json</dt> 
+ 
+<dt>--no-durations</dt> 
+<dd>Point at a json file or url which has a hash of relative test filenames as keys, and 'SHORT', 'MEDIUM', or 'LONG' as values. This will override durations listed in the file headers. An exception will be thrown if the durations file or url does not work.</dd> 
+<dt>--durations-threshold ARG</dt> 
+ 
+<dt>--durations-threshold=ARG</dt> 
+ 
+<dt>--Dt ARG</dt> 
+ 
+<dt>--Dt=ARG</dt> 
+ 
+<dt>--no-durations-threshold</dt> 
+<dd>Only fetch duration data if running at least this number of tests. Default (-j value + 1)</dd> 
+<dt>--exclude-file t/nope.t</dt> 
+ 
+<dt>--no-exclude-file</dt> 
+<dd>Exclude a file from testing <p>Can be specified multiple times</p> </dd> 
+<dt>--exclude-list file.txt</dt> 
+ 
+<dt>--exclude-list http://example.com/exclusions.txt</dt> 
+ 
+<dt>--no-exclude-list</dt> 
+<dd>Point at a file or url which has a new line separated list of test file names to exclude from testing. Starting a line with a '#' will comment it out (for compatibility with Test2::Aggregate list files). <p>Can be specified multiple times</p> </dd> 
+<dt>--exclude-pattern t/nope.t</dt> 
+ 
+<dt>--no-exclude-pattern</dt> 
+<dd>Exclude a pattern from testing, matched using m/$PATTERN/ <p>Can be specified multiple times</p> </dd> 
+<dt>--extension ARG</dt> 
+ 
+<dt>--extension=ARG</dt> 
+ 
+<dt>--ext ARG</dt> 
+ 
+<dt>--ext=ARG</dt> 
+ 
+<dt>--no-extension</dt> 
+<dd>Specify valid test filename extensions, default: t and t2 <p>Can be specified multiple times</p> </dd> 
+<dt>--maybe-durations file.json</dt> 
+ 
+<dt>--maybe-durations http://example.com/durations.json</dt> 
+ 
+<dt>--no-maybe-durations</dt> 
+<dd>Point at a json file or url which has a hash of relative test filenames as keys, and 'SHORT', 'MEDIUM', or 'LONG' as values. This will override durations listed in the file headers. An exception will be thrown if the durations file or url does not work.</dd> 
+<dt>--no-long</dt> 
+ 
+<dt>--no-no-long</dt> 
+<dd>Do not run tests that have their duration flag set to 'LONG'</dd> 
+<dt>--only-long</dt> 
+ 
+<dt>--no-only-long</dt> 
+<dd>Only run tests that have their duration flag set to 'LONG'</dd> 
+<dt>--rerun</dt> 
+ 
+<dt>--rerun=path/to/log.jsonl</dt> 
+ 
+<dt>--rerun=plugin_specific_string</dt> 
+ 
+<dt>--no-rerun</dt> 
+<dd>Re-Run tests from a previous run from a log file (or last log file). Plugins can intercept this, such as YathUIDB which will grab a run UUID and derive tests to re-run from that.</dd> 
+<dt>--rerun-all</dt> 
+ 
+<dt>--rerun-all=path/to/log.jsonl</dt> 
+ 
+<dt>--rerun-all=plugin_specific_string</dt> 
+ 
+<dt>--no-rerun-all</dt> 
+<dd>Re-Run all tests from a previous run from a log file (or last log file). Plugins can intercept this, such as YathUIDB which will grab a run UUID and derive tests to re-run from that.</dd> 
+<dt>--rerun-failed</dt> 
+ 
+<dt>--rerun-failed=path/to/log.jsonl</dt> 
+ 
+<dt>--rerun-failed=plugin_specific_string</dt> 
+ 
+<dt>--no-rerun-failed</dt> 
+<dd>Re-Run failed tests from a previous run from a log file (or last log file). Plugins can intercept this, such as YathUIDB which will grab a run UUID and derive tests to re-run from that.</dd> 
+<dt>--rerun-missed</dt> 
+ 
+<dt>--rerun-missed=path/to/log.jsonl</dt> 
+ 
+<dt>--rerun-missed=plugin_specific_string</dt> 
+ 
+<dt>--no-rerun-missed</dt> 
+<dd>Run missed tests from a previously aborted/stopped run from a log file (or last log file). Plugins can intercept this, such as YathUIDB which will grab a run UUID and derive tests to re-run from that.</dd> 
+<dt>--rerun-modes failed,missed,...</dt> 
+ 
+<dt>--rerun-modes all</dt> 
+ 
+<dt>--rerun-modes failed</dt> 
+ 
+<dt>--rerun-modes missed</dt> 
+ 
+<dt>--rerun-modes passed</dt> 
+ 
+<dt>--rerun-modes retried</dt> 
+ 
+<dt>--rerun-mode failed,missed,...</dt> 
+ 
+<dt>--rerun-mode all</dt> 
+ 
+<dt>--rerun-mode failed</dt> 
+ 
+<dt>--rerun-mode missed</dt> 
+ 
+<dt>--rerun-mode passed</dt> 
+ 
+<dt>--rerun-mode retried</dt> 
+ 
+<dt>--no-rerun-modes</dt> 
+<dd>Pick which test categories to run <p>Can be specified multiple times</p> </dd> 
+<dt>--rerun-passed</dt> 
+ 
+<dt>--rerun-passed=path/to/log.jsonl</dt> 
+ 
+<dt>--rerun-passed=plugin_specific_string</dt> 
+ 
+<dt>--no-rerun-passed</dt> 
+<dd>Re-Run passed tests from a previous run from a log file (or last log file). Plugins can intercept this, such as YathUIDB which will grab a run UUID and derive tests to re-run from that.</dd> 
+<dt>--rerun-plugin Foo</dt> 
+ 
+<dt>--rerun-plugin +App::Yath::Plugin::Foo</dt> 
+ 
+<dt>--no-rerun-plugin</dt> 
+<dd>What plugin(s) should be used for rerun (will fallback to other plugins if the listed ones decline the value, this is just used ot set an order of priority) <p>Can be specified multiple times</p> </dd> 
+<dt>--rerun-retried</dt> 
+ 
+<dt>--rerun-retried=path/to/log.jsonl</dt> 
+ 
+<dt>--rerun-retried=plugin_specific_string</dt> 
+ 
+<dt>--no-rerun-retried</dt> 
+<dd>Re-Run retried tests from a previous run from a log file (or last log file). Plugins can intercept this, such as YathUIDB which will grab a run UUID and derive tests to re-run from that.</dd> 
+<dt>--search ARG</dt> 
+ 
+<dt>--search=ARG</dt> 
+ 
+<dt>--no-search</dt> 
+<dd>List of tests and test directories to use instead of the default search paths. Typically these can simply be listed as command line arguments without the --search prefix. <p>Can be specified multiple times</p> </dd> 
+<dt>--show-changed-files</dt> 
+ 
+<dt>--no-show-changed-files</dt> 
+<dd>Print a list of changed files if any are found</dd>
+</dl>
+<p><i>Formatter Options</i></p>
+<dl> 
+<dt>--formatter ARG</dt> 
+ 
+<dt>--formatter=ARG</dt> 
+ 
+<dt>--no-formatter</dt> 
+<dd>NO DESCRIPTION - FIX ME</dd> 
+<dt>--qvf</dt> 
+ 
+<dt>--no-qvf</dt> 
+<dd>[Q]uiet, but [V]erbose on [F]ailure. Hide all output from tests when they pass, except to say they passed. If a test fails then ALL output from the test is verbosely output.</dd> 
+<dt>--show-job-end</dt> 
+ 
+<dt>--no-show-job-end</dt> 
+<dd>Show output when a job ends. (Default: on)</dd> 
+<dt>--show-job-info</dt> 
+ 
+<dt>--no-show-job-info</dt> 
+<dd>Show the job configuration when a job starts. (Default: off, unless -vv)</dd> 
+<dt>--show-job-launch</dt> 
+ 
+<dt>--no-show-job-launch</dt> 
+<dd>Show output for the start of a job. (Default: off unless -v)</dd> 
+<dt>--show-run-info</dt> 
+ 
+<dt>--no-show-run-info</dt> 
+<dd>Show the run configuration when a run starts. (Default: off, unless -vv)</dd>
+</dl>
+<p><i>Git Options</i></p>
+<dl> 
+<dt>--git-change-base master</dt> 
+ 
+<dt>--git-change-base HEAD^</dt> 
+ 
+<dt>--git-change-base df22abe4</dt> 
+ 
+<dt>--no-git-change-base</dt> 
+<dd>Find files changed by all commits in the current branch from most recent stopping when a commit is found that is also present in the history of the branch/commit specified as the change base.</dd>
+</dl>
+<p><i>Help and Debugging</i></p>
+<dl> 
+<dt>--dummy</dt> 
+ 
+<dt>-d</dt> 
+ 
+<dt>--no-dummy</dt> 
+<dd>Dummy run, do not actually execute anything <p>Can also be set with the following environment variables: &quot;T2_HARNESS_DUMMY&quot;</p> </dd> 
+<dt>--help</dt> 
+ 
+<dt>-h</dt> 
+ 
+<dt>--no-help</dt> 
+<dd>exit after showing help information</dd> 
+<dt>--interactive</dt> 
+ 
+<dt>-i</dt> 
+ 
+<dt>--no-interactive</dt> 
+<dd>Use interactive mode, 1 test at a time, stdin forwarded to it</dd> 
+<dt>--keep-dirs</dt> 
+ 
+<dt>--keep_dir</dt> 
+ 
+<dt>-k</dt> 
+ 
+<dt>--no-keep-dirs</dt> 
+<dd>Do not delete directories when done. This is useful if you want to inspect the directories used for various commands.</dd> 
+<dt>--procname-prefix ARG</dt> 
+ 
+<dt>--procname-prefix=ARG</dt> 
+ 
+<dt>--no-procname-prefix</dt> 
+<dd>Add a prefix to all proc names (as seen by ps).</dd> 
+<dt>--summary</dt> 
+ 
+<dt>--summary=/path/to/summary.json</dt> 
+ 
+<dt>--no-summary</dt> 
+<dd>Write out a summary json file, if no path is provided 'summary.json' will be used. The .json extension is added automatically if omitted.</dd>
+</dl>
+<p><i>Logging Options</i></p>
+<dl> 
+<dt>--bzip2</dt> 
+ 
+<dt>--bz2</dt> 
+ 
+<dt>--bzip2_log</dt> 
+ 
+<dt>-B</dt> 
+ 
+<dt>--no-bzip2</dt> 
+<dd>Use bzip2 compression when writing the log. This option implies -L. The .bz2 prefix is added to log file name for you</dd> 
+<dt>--gzip</dt> 
+ 
+<dt>--gz</dt> 
+ 
+<dt>--gzip_log</dt> 
+ 
+<dt>-G</dt> 
+ 
+<dt>--no-gzip</dt> 
+<dd>Use gzip compression when writing the log. This option implies -L. The .gz prefix is added to log file name for you</dd> 
+<dt>--log</dt> 
+ 
+<dt>-L</dt> 
+ 
+<dt>--no-log</dt> 
+<dd>Turn on logging</dd> 
+<dt>--log-dir ARG</dt> 
+ 
+<dt>--log-dir=ARG</dt> 
+ 
+<dt>--no-log-dir</dt> 
+<dd>Specify a log directory. Will fall back to the system temp dir.</dd> 
+<dt>--log-file ARG</dt> 
+ 
+<dt>--log-file=ARG</dt> 
+ 
+<dt>-F ARG</dt> 
+ 
+<dt>-F=ARG</dt> 
+ 
+<dt>--no-log-file</dt> 
+<dd>Specify the name of the log file. This option implies -L.</dd> 
+<dt>--log-file-format ARG</dt> 
+ 
+<dt>--log-file-format=ARG</dt> 
+ 
+<dt>--lff ARG</dt> 
+ 
+<dt>--lff=ARG</dt> 
+ 
+<dt>--no-log-file-format</dt> 
+<dd>Specify the format for automatically-generated log files. Overridden by --log-file, if given. This option implies -L (Default: \$YATH_LOG_FILE_FORMAT, if that is set, or else &quot;%!P%Y-%m-%d~%H:%M:%S~%!U~%!p.jsonl&quot;). This is a string in which percent-escape sequences will be replaced as per POSIX::strftime. The following special escape sequences are also replaced: (%!P : Project name followed by a ~, if a project is defined, otherwise empty string) (%!U : the unique test run ID) (%!p : the process ID) (%!S : the number of seconds since local midnight UTC) <p>Can also be set with the following environment variables: &quot;YATH_LOG_FILE_FORMAT&quot;, &quot;TEST2_HARNESS_LOG_FORMAT&quot;</p> </dd>
+</dl>
+<p><i>Notification Options</i></p>
+<dl> 
+<dt>--notify-email foo@example.com</dt> 
+ 
+<dt>--no-notify-email</dt> 
+<dd>Email the test results to the specified email address(es) <p>Can be specified multiple times</p> </dd> 
+<dt>--notify-email-fail foo@example.com</dt> 
+ 
+<dt>--no-notify-email-fail</dt> 
+<dd>Email failing results to the specified email address(es) <p>Can be specified multiple times</p> </dd> 
+<dt>--notify-email-from foo@example.com</dt> 
+ 
+<dt>--no-notify-email-from</dt> 
+<dd>If any email is sent, this is who it will be from</dd> 
+<dt>--notify-email-owner</dt> 
+ 
+<dt>--no-notify-email-owner</dt> 
+<dd>Email the owner of broken tests files upon failure. Add `# HARNESS-META-OWNER foo@example.com` to the top of a test file to give it an owner</dd> 
+<dt>--notify-no-batch-email</dt> 
+ 
+<dt>--no-notify-no-batch-email</dt> 
+<dd>Usually owner failures are sent as a single batch at the end of testing. Toggle this to send failures as they happen.</dd> 
+<dt>--notify-no-batch-slack</dt> 
+ 
+<dt>--no-notify-no-batch-slack</dt> 
+<dd>Usually owner failures are sent as a single batch at the end of testing. Toggle this to send failures as they happen.</dd> 
+<dt>--notify-slack '#foo'</dt> 
+ 
+<dt>--notify-slack '@bar'</dt> 
+ 
+<dt>--no-notify-slack</dt> 
+<dd>Send results to a slack channel and/or user <p>Can be specified multiple times</p> </dd> 
+<dt>--notify-slack-fail '#foo'</dt> 
+ 
+<dt>--notify-slack-fail '@bar'</dt> 
+ 
+<dt>--no-notify-slack-fail</dt> 
+<dd>Send failing results to a slack channel and/or user <p>Can be specified multiple times</p> </dd> 
+<dt>--notify-slack-owner</dt> 
+ 
+<dt>--no-notify-slack-owner</dt> 
+<dd>Send slack notifications to the slack channels/users listed in test meta-data when tests fail.</dd> 
+<dt>--notify-slack-url https://hooks.slack.com/...</dt> 
+ 
+<dt>--no-notify-slack-url</dt> 
+<dd>Specify an API endpoint for slack webhook integrations</dd> 
+<dt>--notify-text ARG</dt> 
+ 
+<dt>--notify-text=ARG</dt> 
+ 
+<dt>--message ARG</dt> 
+ 
+<dt>--message=ARG</dt> 
+ 
+<dt>--msg ARG</dt> 
+ 
+<dt>--msg=ARG</dt> 
+ 
+<dt>--no-notify-text</dt> 
+<dd>Add a custom text snippet to email/slack notifications</dd> 
+<dt>--notify-text-module ARG</dt> 
+ 
+<dt>--notify-text-module=ARG</dt> 
+ 
+<dt>--message_module ARG</dt> 
+ 
+<dt>--message_module=ARG</dt> 
+ 
+<dt>--no-notify-text-module</dt> 
+<dd>Use the specified module to generate messages for emails and/or slack.</dd>
+</dl>
+<p><i>Run Options</i></p>
+<dl> 
+<dt>--author-testing</dt> 
+ 
+<dt>-A</dt> 
+ 
+<dt>--no-author-testing</dt> 
+<dd>This will set the AUTHOR_TESTING environment to true</dd> 
+<dt>--dbi-profiling</dt> 
+ 
+<dt>--no-dbi-profiling</dt> 
+<dd>Use Test2::Plugin::DBIProfile to collect database profiling data</dd> 
+<dt>--env-var VAR=VAL</dt> 
+ 
+<dt>-EVAR=VAL</dt> 
+ 
+<dt>-E VAR=VAL</dt> 
+ 
+<dt>--no-env-var</dt> 
+<dd>Set environment variables to set when each test is run. <p>Can be specified multiple times</p> </dd> 
+<dt>--event-uuids</dt> 
+ 
+<dt>--uuids</dt> 
+ 
+<dt>--no-event-uuids</dt> 
+<dd>Use Test2::Plugin::UUID inside tests (default: on)</dd> 
+<dt>--fields name:details</dt> 
+ 
+<dt>--fields JSON_STRING</dt> 
+ 
+<dt>-f name:details</dt> 
+ 
+<dt>-f JSON_STRING</dt> 
+ 
+<dt>--no-fields</dt> 
+<dd>Add custom data to the harness run <p>Can be specified multiple times</p> </dd> 
+<dt>--input ARG</dt> 
+ 
+<dt>--input=ARG</dt> 
+ 
+<dt>--no-input</dt> 
+<dd>Input string to be used as standard input for ALL tests. See also: --input-file</dd> 
+<dt>--input-file ARG</dt> 
+ 
+<dt>--input-file=ARG</dt> 
+ 
+<dt>--no-input-file</dt> 
+<dd>Use the specified file as standard input to ALL tests</dd> 
+<dt>--io-events</dt> 
+ 
+<dt>--no-io-events</dt> 
+<dd>Use Test2::Plugin::IOEvents inside tests to turn all prints into test2 events (default: off)</dd> 
+<dt>--link 'https://travis.work/builds/42'</dt> 
+ 
+<dt>--link 'https://jenkins.work/job/42'</dt> 
+ 
+<dt>--link 'https://buildbot.work/builders/foo/builds/42'</dt> 
+ 
+<dt>--no-link</dt> 
+<dd>Provide one or more links people can follow to see more about this run. <p>Can be specified multiple times</p> </dd> 
+<dt>--load ARG</dt> 
+ 
+<dt>--load=ARG</dt> 
+ 
+<dt>--load-module ARG</dt> 
+ 
+<dt>--load-module=ARG</dt> 
+ 
+<dt>-m ARG</dt> 
+ 
+<dt>-m=ARG</dt> 
+ 
+<dt>--no-load</dt> 
+<dd>Load a module in each test (after fork). The &quot;import&quot; method is not called. <p>Can be specified multiple times</p> </dd> 
+<dt>--load-import Module</dt> 
+ 
+<dt>--load-import Module=import_arg1,arg2,...</dt> 
+ 
+<dt>--loadim Module</dt> 
+ 
+<dt>--loadim Module=import_arg1,arg2,...</dt> 
+ 
+<dt>-M Module</dt> 
+ 
+<dt>-M Module=import_arg1,arg2,...</dt> 
+ 
+<dt>--no-load-import</dt> 
+<dd>Load a module in each test (after fork). Import is called. <p>Can be specified multiple times. If the same key is listed multiple times the value lists will be appended together.</p> </dd> 
+<dt>--mem-usage</dt> 
+ 
+<dt>--no-mem-usage</dt> 
+<dd>Use Test2::Plugin::MemUsage inside tests (default: on)</dd> 
+<dt>--retry ARG</dt> 
+ 
+<dt>--retry=ARG</dt> 
+ 
+<dt>-r ARG</dt> 
+ 
+<dt>-r=ARG</dt> 
+ 
+<dt>--no-retry</dt> 
+<dd>Run any jobs that failed a second time. NOTE: --retry=1 means failing tests will be attempted twice!</dd> 
+<dt>--retry-isolated</dt> 
+ 
+<dt>--retry-iso</dt> 
+ 
+<dt>--no-retry-isolated</dt> 
+<dd>If true then any job retries will be done in isolation (as though -j1 was set)</dd> 
+<dt>--run-id</dt> 
+ 
+<dt>--id</dt> 
+ 
+<dt>--no-run-id</dt> 
+<dd>Set a specific run-id. (Default: a UUID)</dd> 
+<dt>--test-args ARG</dt> 
+ 
+<dt>--test-args=ARG</dt> 
+ 
+<dt>--no-test-args</dt> 
+<dd>Arguments to pass in as @ARGV for all tests that are run. These can be provided easier using the '::' argument separator. <p>Can be specified multiple times</p> </dd> 
+<dt>--stream</dt> 
+ 
+<dt>--no-stream</dt> 
+<dd>Use the stream formatter (default is on)</dd> 
+<dt>--tap</dt> 
+ 
+<dt>--TAP</dt> 
+ 
+<dt>----no-stream</dt> 
+ 
+<dt>--no-tap</dt> 
+<dd>The TAP format is lossy and clunky. Test2::Harness normally uses a newer streaming format to receive test results. There are old/legacy tests where this causes problems, in which case setting --TAP or --no-stream can help.</dd>
+</dl>
+<p><i>YathUI Options</i></p>
+<dl> 
+<dt>--yathui-api-key ARG</dt> 
+ 
+<dt>--yathui-api-key=ARG</dt> 
+ 
+<dt>--no-yathui-api-key</dt> 
+<dd>Yath-UI API key. This is not necessary if your Yath-UI instance is set to single-user</dd> 
+<dt>--yathui-coverage</dt> 
+ 
+<dt>--no-yathui-coverage</dt> 
+<dd>Poll coverage data from Yath-UI to determine what tests should be run for changed files</dd> 
+<dt>--yathui-durations</dt> 
+ 
+<dt>--no-yathui-durations</dt> 
+<dd>Poll duration data from Yath-UI to help order tests efficiently</dd> 
+<dt>--yathui-grace</dt> 
+ 
+<dt>--no-yathui-grace</dt> 
+<dd>If yath cannot connect to yath-ui it normally throws an error, use this to make it fail gracefully. You get a warning, but things keep going.</dd> 
+<dt>--yathui-long-duration 10</dt> 
+ 
+<dt>--no-yathui-long-duration</dt> 
+<dd>Minimum duration length (seconds) before a test goes from MEDIUM to LONG</dd> 
+<dt>--yathui-medium-duration 5</dt> 
+ 
+<dt>--no-yathui-medium-duration</dt> 
+<dd>Minimum duration length (seconds) before a test goes from SHORT to MEDIUM</dd> 
+<dt>--yathui-mode summary</dt> 
+ 
+<dt>--yathui-mode qvf</dt> 
+ 
+<dt>--yathui-mode qvfd</dt> 
+ 
+<dt>--yathui-mode complete</dt> 
+ 
+<dt>--no-yathui-mode</dt> 
+<dd>Set the upload mode (default 'qvfd')</dd> 
+<dt>--yathui-project ARG</dt> 
+ 
+<dt>--yathui-project=ARG</dt> 
+ 
+<dt>--no-yathui-project</dt> 
+<dd>The Yath-UI project for your test results</dd> 
+<dt>--yathui-retry</dt> 
+ 
+<dt>--no-yathui-retry</dt> 
+<dd>How many times to try an operation before giving up <p>Can be specified multiple times</p> </dd> 
+<dt>--yathui-upload</dt> 
+ 
+<dt>--no-yathui-upload</dt> 
+<dd>Upload the log to Yath-UI</dd> 
+<dt>--yathui-url http://my-yath-ui.com/...</dt> 
+ 
+<dt>--uri http://my-yath-ui.com/...</dt> 
+ 
+<dt>--no-yathui-url</dt> 
+<dd>Yath-UI url</dd>
+</dl>
+<p><i>NO CATEGORY - FIX ME</i></p>
+<dl> 
+<dt>--check-reload-state</dt> 
+ 
+<dt>--no-check-reload-state</dt> 
+<dd>Abort the run if there are unfixes reload errors and show a confirmation dialogue for unfixed reload warnings.</dd>
+</dl> <h2>SOURCE</h2>
+<p>The source code repository for Test2-Harness can be found at <i>http://github.com/Test-More/Test2-Harness/</i>.</p> <h2>MAINTAINERS</h2>
+<dl> 
+<dt>Chad Granum &lt;exodist@cpan.org&gt;</dt> 
+
+</dl> <h2>AUTHORS</h2>
+<dl> 
+<dt>Chad Granum &lt;exodist@cpan.org&gt;</dt> 
+
+</dl> <h2>COPYRIGHT</h2>
+<p>Copyright 2026 Chad Granum &lt;exodist7@gmail.com&gt;.</p>
+<p>This program is free software; you can redistribute it and/or modify it under the same terms as Perl itself.</p>
+<p>See <i>http://dev.perl.org/licenses/</i></p>
