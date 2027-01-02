@@ -1,0 +1,15 @@
+---
+title: "get-news(8)"
+name: "get-news"
+section: "8"
+letter: "g"
+url: "/docs/linux/man/8-get-news/"
+description: "get-news – Debian Suck front end"
+---
+
+<p>get-news – Debian Suck front end</p> <h2>SYNOPSIS</h2>
+<p>get-news [ sitename ] [ -h ] [ -outgoingfile filename ] [ -userid userid ] [ -password password ] [ -noauth ] [ -port port ] [ -server sitename ] [ -q ] [ -getonly ] [ -postonly ] [ -timestamp ] [ -verbose ]</p><p>sitename</p><p>The name of the site get-news should connect. If this parameter is specified, it will be used for multiple purposes, setting:</p><p>- the DNS name of the NNTP host which get-news will connect to download and upload articles</p><pre><code>- the suffix for some configuration files get-news will use (sucknewsrc, active-ignore, suckkillfile)
+- the news feed name (name of the file in /var/spool/news/outgoing which contain list of the articles to be send)</code></pre><p>For example, running the command get-news news.provider.site causes the script to contact news.provider.site, send messages listed in /var/spool/news/outgoing/news.provider.site (according to the feed of this name defined in /etc/news/newsfeeds) and use /etc/suck/sucknewsrc.news.provider.site as list of newsgroups, /etc/suck/suckkillfile.news.provider.site as killfile and (in case -A or -AL is specified in get-news.conf) suit newsgroup list to /etc/suck/active-ignore.news.provider.site.</p><p>When the sitename parameter is missing (like when get-news is run without parameters), get-news uses parameters from get-news.conf (remoteserver to specify the host, outgoingfile to specify the feed) and no-suffix configuration files (sucknewsrc, active-ignore, suckkillfile).</p><p>-outgoingfile filename</p><p>This option tells get-news to use an alternate remote server outgoing articles filename, instead of the default, the remote server name.</p><p>-userid userid</p><p>-password password</p><p>These two options let you specify a userid and password, if your NNTP server requires them.</p><p>-noauth</p><p>This option tells get-news to not send userid and password, even if they are specified in /etc/suck/get-news.conf.</p><p>-port port</p><p>This option let you specify a port number, if your NNTP server has a non standard one.</p><p>-server sitename</p><p>This option tells get-news to use sitename as your local NNTP server, instead of the default, localhost.</p><p>-q</p><p>Be quiet. Do not display the BPS and article count messages during download. Multiple -q's makes get-news shut up</p><p>-getonly</p><p>Only get new news, don't post anything outgoing.</p><p>-postonly</p><p>Only post outgoing news, don't get anything.</p><p>-timestamp Add timestamps to the get-news.log and verbose output.</p><p>-verbose Give more messages about what get-news is doing. Specified multiple times, debugging output is enabled.</p><h2>GET-NEWS.CONF</h2>
+<p>Suck looks for a file <i>get-news.conf</i> in /etc/suck to initialize some defaults and set some options that are not available on the command line.</p>
+ <h2>SEE ALSO</h2>
+<p>suck(1), testhost(1), rpost(1), lpost(1).</p>
