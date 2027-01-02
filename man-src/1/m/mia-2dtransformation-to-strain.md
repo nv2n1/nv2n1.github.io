@@ -1,0 +1,73 @@
+---
+title: "mia-2dtransformation-to-strain(1)"
+name: "mia-2dtransformation-to-strain"
+section: "1"
+letter: "m"
+url: "/docs/linux/man/1-mia-2dtransformation-to-strain/"
+description: "mia-2dtransformation-to-strain – Green strain tensor."
+---
+
+<p>mia-2dtransformation-to-strain – Green strain tensor.</p> <h2>SYNOPSIS</h2>
+<pre><code>mia-2dtransformation-to-strain -i &lt;in-file&gt; -o &lt;out-file&gt; [options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>mia-2dtransformation-to-strain</b> Evaluate the Green strain tensor corresponding to a given 2D transformation for each grid point.</p> <h2>OPTIONS</h2> <dl> 
+<dt>-i --in-file=(input, required); io</dt> 
+<dd>input transformation <br/> For supported file types see PLUGINS:2dtransform/io</dd> 
+<dt>-o --out-file=(output, required); string</dt> 
+<dd>output Green's strain tensor  </dd>
+</dl> <h3>Help &amp; Info</h3> <dl> 
+<dt>-V --verbose=warning</dt> 
+<dd>verbosity of output, print messages of given level and higher priorities. Supported priorities starting at lowest level are:  </dd>
+</dl>
+<p><i>trace</i> ‐ Function call trace</p>
+<p><i>debug</i> ‐ Debug output</p>
+<p><i>info</i> ‐ Low level messages</p>
+<p><i>message</i> ‐ Normal messages</p>
+<p><i>warning</i> ‐ Warnings</p>
+<p><i>fail</i> ‐ Report test failures</p>
+<p><i>error</i> ‐ Report errors</p>
+<p><i>fatal</i> ‐ Report only fatal errors</p>
+<dl> 
+<dt> --copyright</dt> 
+<dd>print copyright information  </dd> 
+<dt>-h --help</dt> 
+<dd>print this help  </dd> 
+<dt>-? --usage</dt> 
+<dd>print a short help  </dd> 
+<dt> --version</dt> 
+<dd>print the version number and exit  </dd>
+</dl> <h3>Processing</h3> <dl> 
+<dt> --threads=-1</dt> 
+<dd>Maxiumum number of threads to use for processing,This number should be lower or equal to the number of logical processor cores in the machine. (-1: automatic estimation).  </dd>
+</dl> <h2>PLUGINS: 2dtransform/io</h2>
+<dl> 
+<dt><b>bbs</b></dt> 
+<dd>Binary (non-portable) serialized IO of 2D transformations</dd>
+</dl>
+
+<p>Recognized file extensions: .bbs</p>
+
+<dl> 
+<dt><b>datapool</b></dt> 
+<dd>Virtual IO to and from the internal data pool</dd>
+</dl>
+
+<p>Recognized file extensions: .@</p>
+
+<dl> 
+<dt><b>vista</b></dt> 
+<dd>Vista storage of 2D transformations</dd>
+</dl>
+
+<p>Recognized file extensions: .v2dt</p>
+
+<dl> 
+<dt><b>xml</b></dt> 
+<dd>XML serialized IO of 2D transformations</dd>
+</dl>
+
+<p>Recognized file extensions: .x2dt</p>
+ <h2>EXAMPLE</h2>
+<p>Evaluate the Green strain tensor from the transformation stored in trans.v and save it to output.v</p>
+<p>mia-2dtransformation-to-strain -i trans.v -o output.mt</p> <h2>AUTHOR(s)</h2>
+<p>Gert Wollny</p> <h2>COPYRIGHT</h2>
+<p>This software is Copyright (c) 1999‐2015 Leipzig, Germany and Madrid, Spain. It comes with ABSOLUTELY NO WARRANTY and you may redistribute it under the terms of the GNU GENERAL PUBLIC LICENSE Version 3 (or later). For more information run the program with the option '--copyright'.</p>
