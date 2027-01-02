@@ -1,0 +1,149 @@
+---
+title: "iwidgets_notebook(3)"
+name: "iwidgets_notebook"
+section: "3"
+letter: "i"
+url: "/docs/linux/man/3-iwidgets_notebook/"
+description: "iwidgets::notebook – create and manipulate notebook widgets"
+---
+
+<p>iwidgets::notebook – create and manipulate notebook widgets</p> <h2>SYNOPSIS</h2>
+<pre><code>iwidgets::notebook pathName ?options?</code></pre><h2>INHERITANCE</h2>
+<p>itk::Widget &lt;- iwidgets::Notebook</p> <h2>STANDARD OPTIONS</h2>
+<pre><b>background</b>	<b>foreground</b>	<b>scrollCommand</b>	<b>width</b>
+<b>cursor</b>	<b>height</b>	</pre>
+<p>See the &quot;options&quot; manual entry for details on the standard options.</p> <h2>WIDGET-SPECIFIC OPTIONS</h2>
+<pre>Name:	<b>auto</b>
+Class:	<b>Auto</b>
+Command-Line Switch:	<b>-auto</b></pre>
+<dl> 
+ 
+<dd>Specifies whether to use the automatic packing/unpacking algorithm of the notebook. A value of <b>true</b> indicates that page frames will be unpacked and packed acoording to the algorithm described in the <b>select</b> command. A value of <b>false</b> leaves the current page packed and subsequent selects, next, or previous commands do not switch pages automatically. In either case the page's associated command (see the <b>add</b> command's description of the <b>command</b> option) is invoked. The value may have any of the forms accepted by the <b>Tcl_GetBoolean</b>, such as true, false, 0, 1, yes, or no.</dd> 
+ 
+<dd>For example, if a series of pages in a notebook simply change certain display configurations of a graphical display, the <b>-auto</b> flag could be used. By setting it, the <b>-command</b> procs could do the appropriate reconfiguring of the page when the page is switched.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>The <b>iwidgets::notebook</b> command creates a new window (given by the pathName argument) and makes it into a notebook widget. Additional options, described above may be specified on the command line or in the option database to configure aspects of the notebook such as its colors, font, and text. The <b>iwidgets::notebook</b> command returns its <i>pathName</i> argument. At the time this command is invoked, there must not exist a window named pathName, but pathName's parent must exist.</p>
+<p>A notebook is a widget that contains a set of pages. It displays one page from the set as the selected page. When a page is selected, the page's contents are displayed in the page area. When first created a notebook has no pages. Pages may be added or deleted using widget commands described below.</p>
+ <h2>NOTEBOOK PAGES</h2>
+<p>A notebook's pages area contains a single child site <b>frame</b>. When a new page is created it is a child of this frame. The page's child site frame serves as a geometry container for applications to pack widgets into. It is this frame that is automatically unpacked or packed when the <b>auto</b> option is <b>true</b>. This creates the effect of one page being visible at a time. When a new page is selected, the previously selected page's child site frame is automatically unpacked from the notebook's child site frame and the newly selected page's child site is packed into the notebook's child site frame.</p>
+<p>However, sometimes it is desirable to handle page changes in a different manner. By specifying the <b>auto</b> option as <b>false</b>, child site packing can be disabled and done differently. For example, all widgets might be packed into the first page's child site frame. Then when a new page is selected, the application can reconfigure the widgets and give the appearance that the page was flipped.</p>
+<p>In both cases the <b>command</b> option for a page specifies a Tcl Command to execute when the page is selected. In the case of <b>auto</b> being <b>true</b>, it is called between the unpacking of the previously selected page and the packing of the newly selected page.</p>
+ <h2>WIDGET-SPECIFIC METHODS</h2>
+<p>The <b>iwidgets::notebookfR command creates a new Tcl command whose name</b> <b>is </b><i>pathName</i>. This command may be used to invoke various operations on the widget. It has the following general form:</p> <pre><i>pathName option </i>?<i>arg arg ...</i>?</pre> <p><i>option</i> and the <i>arg</i>s determine the exact behavior of the command.</p>
+<p>Many of the widget commands for a notebook take as one argument an indicator of which page of the notebook to operate on. These indicators are called indexes and may be specified in any of the following forms:</p>
+<dl> 
+<dt><i>number</i></dt> 
+<dd>Specifies the index of the the component. For menus, 0 corresponds to the left-most menu of the menu bar. For entries, 0 corresponds to the top-most entry of the menu. <i>number</i> Specifies the page numerically, where 0 corresponds to the first page in the notebook, 1 to the second, and so on.</dd> 
+<dt><b>select</b></dt> 
+<dd>Specifies the currently selected page's index. If no page is currently selected, the value -1 is returned.</dd> 
+<dt><b>end</b></dt> 
+<dd>Specifes the last page in the notebooks's index. If the notebook is empty this will return -1.</dd> 
+<dt><i>pattern</i></dt> 
+<dd>If the index doesn't satisfy the form of a number, then this form is used. Pattern is pattern-matched against the <b>label</b> of each page in the notebook, in order from the first to the last page, until a matching entry is found. The rules of <b>Tcl_StringMatch</b> are used.</dd>
+</dl>
+<p>............................................................</p>
+<p>The following commands are possible for notebook widgets:</p>
+<dl> 
+<dt><i>pathName</i> <b>add</b> ?<i>option value</i>?</dt> 
+<dd>Add a new page at the end of the notebook. A new child site frame is created. Returns the child site pathName. If additional arguments are present, they specify any of the following options:</dd>
+</dl> <dl> 
+<dt><b>-background</b> <i>value</i></dt> 
+<dd>Specifies a background color to use for displaying the child site frame of this page. If this option is specified as an empty string (the default), then the background option for the overall notebook is used.</dd> 
+<dt><b>-command</b> <i>value</i></dt> 
+<dd>Specifies a Tcl command to be executed when this page is selected. This allows the programmer a hook to reconfigure this page's widgets or any other page's widgets.</dd>
+<dd>If the notebook has the auto option set to true, when a page is selected this command will be called immediately after the previously selected page is unpacked and immediately before this page is selected. The index value select is valid during this Tcl command. `index select' will return this page's page number.</dd> 
+ 
+<dd>If the auto option is set to false, when a page is selected the unpack and pack calls are bypassed. This Tcl command is still called.</dd></dl>
+<dl> 
+<dt><b>-foreground</b> <i>value</i></dt> 
+<dd>Specifies a foreground color to use for displaying tab labels when tabs are in their normal unselected state. If this option is specified as an empty string (the default), then the foreground option for the overall notebook is used.</dd> 
+<dt><b>-label</b> <i>value</i></dt> 
+<dd>Specifies a string to associate with this page. This label serves as an additional identifier used to reference the page. This label may be used for the index value in widget commands.</dd>
+</dl> <dl> 
+<dt><i>pathName</i> <b>childSite</b> ?<i>index</i>?</dt> 
+<dd>If passed no arguments, returns a list of pathNames for all the pages in the notebook. If the notebook is empty, an empty list is returned</dd>
+<dd>If index is passed, it returns the pathName for the page's child site frame specified by index. Widgets that are created with this pathName will be displayed when the associated page is selected. If index is not a valid index, an empty string is returned.</dd></dl>
+<dl> 
+<dt><i>pathName</i> <b>cget</b> <i>option</i></dt> 
+<dd>Returns the current value of the configuration option given by <i>option</i>.</dd> 
+<dt><i>pathName</i> <b>configure</b> ?<i>option</i>? ?<i>value</i> <i>option</i> <i>value</i> ...?</dt> 
+<dd>Query or modify the configuration options of the widget. If no <i>option</i> is specified, returns a list describing all of the available options for <i>pathName</i> (see <b>Tk_ConfigureInfo</b> for information on the format of this list). If <i>option</i> is specified with no <i>value</i>, then the command returns a list describing the one named option (this list will be identical to the corresponding sublist of the value returned if no option is specified). If one or more option-value pairs are specified, then the command modifies the given widget option(s) to have the given value(s); in this case the command returns an empty string. <i>Option</i> may have any of the values accepted by the <b>iwidgets::notebook</b> command.</dd> 
+<dt><i>pathName</i> <b>delete</b> <i>index1</i> ?index2?</dt> 
+<dd>Delete all of the pages between <i>index1</i> and <i>index2</i> inclusive. If <i>index2</i> is omitted then it defaults to <i>index1</i>. Returns an empty string.</dd> 
+<dt><i>pathName</i> <b>index</b> <i>index</i></dt> 
+<dd>Returns the numerical index corresponding to <i>index</i>.</dd> 
+<dt><b>pathName</b> <b>insert</b> <i>index</i> ?<i>option</i> <i>value</i>?</dt> 
+<dd>Insert a new page in the notebook before the page specified by <i>index</i>. A new child site <b>frame</b> is created. See the <b>add</b> command for valid options. Returns the child site pathName.</dd> 
+<dt><i>pathName</i> <b>next</b></dt> 
+<dd>Advances the selected page to the next page (order is determined by insertion order). If the currently selected page is the last page in the notebook, the selection wraps around to the first page in the notebook.</dd>
+<dd>For notebooks with auto set to true the current page's child site is unpacked from the notebook's child site frame. Then the next page's child site is packed into the notebooks child site frame. The Tcl command given with the command option will be invoked between these two operations.</dd> 
+ 
+<dd>For notebooks with auto set to false the Tcl command given with the command option will be invoked.</dd></dl>
+<dl> 
+<dt><i>pathName</i> <b>pagecget</b> <i>index</i> ?<i>option</i>?</dt> 
+<dd>Returns the current value of the configuration option given by <i>option</i> for the page specified by <i>index</i>. The valid available options are the same as available to the <b>add</b> command.</dd> 
+<dt><i>pathName</i> <b>pageconfigure</b> <i>index</i> ?<i>option</i>? ?<i>value</i> <i>option</i> <i>value</i> ...?</dt> 
+<dd>This command is similar to the configure command, except that it applies to the options for an individual page, whereas configure applies to the options for the notebook. Options may have any of the values accepted by the add widget command. If options are specified, options are modified as indicated in the command and the command returns an empty string. If no options are specified, returns a list describing the current options for page <i>index</i> (see <b>Tk_ConfigureInfo</b> for information on the format of this list).</dd> 
+<dt><i>pathName</i> <b>prev</b></dt> 
+<dd>Moves the selected page to the previous page (order is determined by insertion order). If the currently selected page is the first page in the notebook, the selection wraps around to the last page in the notebook.</dd>
+<dd>For notebooks with <b>auto</b> set to <b>true</b> the current page's child site is unpacked from the notebook's child site frame. Then the previous page's child site is packed into the notebooks child site frame. The Tcl command given with the command option will be invoked between these two operations.</dd> 
+ 
+<dd>For notebooks with <b>auto</b> set to <b>false</b> the Tcl command given with the command option will be invoked.</dd></dl>
+<dl> 
+<dt><i>pathName</i> <b>select</b> <i>index</i></dt> 
+<dd>Selects the page specified by <i>index</i> as the currently selected page.</dd>
+<dd>For notebooks with <b>auto</b> set to <b>true</b> the current page's child site is unpacked from the notebook's child site frame. Then the index page's child site is packed into the notebooks child site frame. The Tcl command given with the command option will be invoked between these two operations.</dd> 
+ 
+<dd>For notebooks with <b>auto</b> set to <b>false</b> the Tcl command given with the command option will be invoked.</dd></dl>
+<dl> 
+<dt><i>pathName</i> <b>view</b></dt> 
+<dd>Returns the currently selected page. This command is for compatibility with the scrollbar widget.</dd> 
+<dt><i>pathName</i> <b>view</b> <i>index</i></dt> 
+<dd>Selects the page specified by <i>index</i> as the currently selected page. This command is for compatibility with the scrollbar widget.</dd> 
+<dt><i>pathName</i> <b>view</b> <i>moveto</i> <i>fraction</i></dt> 
+<dd>Uses the fraction value to determine the corresponding page to move to. This command is for compatibility with the scrollbar widget.</dd> 
+<dt><i>pathName</i> <b>view</b> <i>scroll</i> <i>num</i> <i>what</i></dt> 
+<dd>Uses the <i>num</i> value to determine how many pages to move forward or backward (num can be negative or positive). The <i>what</i> argument is ignored. This command is for compatibility with the scrollbar widget.  </dd>
+</dl> <h2>EXAMPLE</h2>
+<p>Following is an example that creates a notebook with two pages. In this example, we use a scrollbar widget to control the notebook widget.</p>
+<dl> 
+ 
+
+</dl> <pre>
+package require Iwidgets 4.0
+# Create the notebook widget and pack it.
+  iwidgets::notebook .nb -width 100 -height 100
+  pack .nb -anchor nw \
+	-fill both \
+	-expand yes \
+	-side left \
+	-padx 10 \
+	-pady 10</pre>
+<dl> 
+ 
+<dd> <pre># Add two pages to the notebook, labelled 
+# &quot;Page One&quot; and &quot;Page Two&quot;, respectively.
+  .nb add -label &quot;Page One&quot;
+  .nb add -label &quot;Page Two&quot;</pre> </dd> 
+ 
+<dd> <pre># Get the child site frames of these two pages.
+  set page1CS [.nb childsite 0]
+  set page2CS [.nb childsite &quot;Page Two&quot;]</pre> </dd> 
+ 
+<dd> <pre># Create buttons on each page of the notebook
+  button $page1CS.b -text &quot;Button One&quot;
+  pack $page1CS.b
+  button $page2CS.b -text &quot;Button Two&quot;
+  pack $page2CS.b</pre> </dd> 
+ 
+<dd> <pre># Select the first page of the notebook
+  .nb select 0</pre> </dd> 
+ 
+<dd> <pre># Create the scrollbar and associate teh scrollbar
+# and the notebook together, then pack the scrollbar
+  scrollbar .scroll -command &quot;.nb view&quot;
+  .nb configure -scrollcommand &quot;.scroll set&quot;
+  pack .scroll -fill y -expand yes -pady 10</pre> </dd>
+</dl>  <h2>AUTHOR</h2>
+<p>Bill W. Scott</p> <h2>KEYWORDS</h2>
+<p>notebook page</p>
