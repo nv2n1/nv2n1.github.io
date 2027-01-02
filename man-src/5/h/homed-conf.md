@@ -1,0 +1,25 @@
+---
+title: "homed.conf(5)"
+name: "homed-conf"
+section: "5"
+letter: "h"
+url: "/docs/linux/man/5-homed-conf/"
+description: "homed.conf, homed.conf.d – Home area/user account manager configuration files"
+---
+
+<p>homed.conf, homed.conf.d – Home area/user account manager configuration files</p> <h2>SYNOPSIS</h2>
+<p>/etc/systemd/homed.conf</p><p>/run/systemd/homed.conf</p><p>/usr/local/lib/systemd/homed.conf</p><p>/usr/lib/systemd/homed.conf</p><p>/etc/systemd/homed.conf.d/*.conf</p><p>/run/systemd/homed.conf.d/*.conf</p><p>/usr/local/lib/systemd/homed.conf.d/*.conf</p><p>/usr/lib/systemd/homed.conf.d/*.conf</p><h2>DESCRIPTION</h2>
+<p>These configuration files control default parameters for home areas/user accounts created and managed by <b>systemd-homed.service</b>(8).</p> <h2>CONFIGURATION DIRECTORIES AND PRECEDENCE</h2>
+<p>The default configuration is set during compilation, so configuration is only needed when it is necessary to deviate from those defaults. The main configuration file is loaded from one of the listed directories in order of priority, only the first file found is used: /etc/systemd/, /run/systemd/, /usr/local/lib/systemd/ [1], /usr/lib/systemd/. The vendor version of the file contains commented out entries showing the defaults as a guide to the administrator. Local overrides can also be created by creating drop-ins, as described below. The main configuration file can also be edited for this purpose (or a copy in /etc/ if it is shipped under /usr/), however using drop-ins for local configuration is recommended over modifications to the main configuration file.</p>
+<p>In addition to the main configuration file, drop-in configuration snippets are read from /usr/lib/systemd/*.conf.d/, /usr/local/lib/systemd/*.conf.d/, and /etc/systemd/*.conf.d/. Those drop-ins have higher precedence and override the main configuration file. Files in the *.conf.d/ configuration subdirectories are sorted by their filename in lexicographic order, regardless of in which of the subdirectories they reside. When multiple files specify the same option, for options which accept just a single value, the entry in the file sorted last takes precedence, and for options which accept a list of values, entries are collected as they occur in the sorted files.</p>
+<p>When packages need to customize the configuration, they can install drop-ins under /usr/. Files in /etc/ are reserved for the local administrator, who may use this logic to override the configuration files installed by vendor packages. Drop-ins have to be used to override package drop-ins, since the main configuration file has lower precedence. It is recommended to prefix all filenames in those subdirectories with a two-digit number and a dash, to simplify the ordering. This also defines a concept of drop-in priorities to allow OS vendors to ship drop-ins within a specific range lower than the range used by users. This should lower the risk of package drop-ins overriding accidentally drop-ins defined by users. It is recommended to use the range 10-40 for drop-ins in /usr/ and the range 60-90 for drop-ins in /etc/ and /run/, to make sure that local and transient drop-ins take priority over drop-ins shipped by the OS vendor.</p>
+<p>To disable a configuration file supplied by the vendor, the recommended way is to place a symlink to /dev/null in the configuration directory in /etc/, with the same filename as the vendor configuration file.</p> <h2>OPTIONS</h2>
+<p>The following options are available in the [Home] section:</p>
+<p><i>DefaultStorage=</i></p>
+<p>The default storage to use for home areas. Takes one of &quot;luks&quot;, &quot;fscrypt&quot;, &quot;directory&quot;, &quot;subvolume&quot;, &quot;cifs&quot;. For details about these options, see <b>homectl</b>(1). If not configured or assigned the empty string, the default storage is automatically determined: if not running in a container environment and /home/ is not itself encrypted, defaults to &quot;luks&quot;. Otherwise, defaults to &quot;subvolume&quot; if /home/ is on a btrfs file system, and &quot;directory&quot; otherwise. Note that the storage selected on the <b>homectl</b> command line always takes precedence.</p><p>Added in version 246.</p> <p><i>DefaultFileSystemType=</i></p>
+<p>When using &quot;luks&quot; as storage (see above), selects the default file system to use inside the user's LUKS volume. Takes one of &quot;btrfs&quot;, &quot;ext4&quot; or &quot;xfs&quot;. If not specified, defaults to &quot;btrfs&quot;. This setting has no effect if a different storage mechanism is used. The file system type selected on the <b>homectl</b> command line always takes precedence.</p><p>Added in version 246.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b>systemd-homed.service</b>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>💣💥🧨💥💥💣 Please note that those configuration files must be available at all times. If /usr/local/ is a separate partition, it may not be available during early boot, and must not be used for configuration.  </dd>
+</dl>

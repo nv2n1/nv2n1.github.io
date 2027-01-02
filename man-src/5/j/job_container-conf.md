@@ -1,0 +1,88 @@
+---
+title: "job_container.conf(5)"
+name: "job_container-conf"
+section: "5"
+letter: "j"
+url: "/docs/linux/man/5-job_container-conf/"
+description: "job_container.conf – Slurm configuration file for namespace plugins"
+---
+
+<p>job_container.conf – Slurm configuration file for namespace plugins</p>
+ <h2>DESCRIPTION</h2>
+<p><b>job_container.conf</b> is an ASCII file which defines parameters used by Slurm's namespace/tmpfs plugin. Based on these parameters, the plugin will create the appropriate job-specifc namespace(s).</p>
+<p>The namespace/tmpfs plugin creates a filesystem namespace and will construct a private (or optionally shared) filesystem namespace and mount a list of directories (defaults to /tmp and /dev/shm) inside it, giving the job a private view of these directories. These paths are mounted inside the location specified by 'BasePath' in the <b>job_container.conf</b> file.</p>
+<p>When the job completes, the namespace is unmounted and all files therein are automatically removed.</p>
+<p>To make use of this plugin, 'PrologFlags=Contain' must also be present in your <b>slurm.conf</b> file, as shown:</p>
+
+<pre>NamespaceType=namespace/tmpfs
+PrologFlags=Contain</pre>
+<p>The file will always be located in the same directory as the <b>slurm.conf</b>.</p>
+
+<p>If using the <b>job_container.conf</b> file to define a namespace available to nodes the first parameter on the line should be <b>NodeName</b>. If configuring a namespace without specifying nodes, the first parameter on the line should be <b>BasePath</b>.</p>
+
+<p>Parameter names are case insensitive. Any text following a &quot;#&quot; in the configuration file is treated as a comment through the end of that line. Changes to the configuration file take effect upon restart of Slurm daemons.</p>
+
+<p>The following job_container.conf parameters are defined to control the behavior of the namespace/tmpfs plugin.</p>
+
+<dl> 
+<dt><b>AutoBasePath</b></dt> 
+<dd>This determines if plugin should create the BasePath directory or not. Set it to 'true' if directory is not pre-created before slurm startup. If set to true, the directory is created with permission 0755. Directory is not deleted during slurm shutdown. If set to 'false' or not specified, plugin would expect directory to exist. This option can be used on a global or per-line basis. This parameter is optional.</dd>
+</dl>
+<dl> 
+<dt><b>BasePath</b></dt> 
+<dd>Specify the <i>PATH</i> that the tmpfs plugin should use as a base to mount the private directories. This path must be readable and writable by the plugin. The plugin constructs a directory for each job inside this path, which is then used for mounting. The <b>BasePath</b> gets mounted as 'private' during slurmd start and remains mounted until shutdown. The first &quot;%h&quot; within the name is replaced with the hostname on which the <b>slurmd</b> is running. The first &quot;%n&quot; within the name is replaced with the Slurm node name on which the <b>slurmd</b> is running. Set <i>PATH</i> to 'none' to disable the tmpfs plugin on node subsets when there is a global setting. <p><b>NOTE</b>: The <b>BasePath</b> must be unique to each node. If BasePath is on a shared filesystem, you can use &quot;%h&quot; or &quot;%n&quot; to create node-unique directories.</p> <p><b>NOTE</b>: The <b>BasePath</b> parameter cannot be set to any of the paths specified by <b>Dirs</b>. Using these directories will cause conflicts when trying to mount and unmount the private directories for the job.</p> </dd>
+</dl>
+<dl> 
+<dt><b>CloneNSScript</b></dt> 
+<dd>Specify fully qualified pathname of an optional initialization script. This script is run after the namespace construction of a job. This script will be provided the SLURM_NS environment variable containing the path to the namespace that can be used by the nsenter command. This variable will allow the script to join the newly created namespace and do further setup work. This parameter is optional.</dd>
+</dl>
+<dl> 
+<dt><b>CloneNSScript_Wait</b></dt> 
+<dd>The number of seconds to wait for the CloneNSScript to complete before considering the script failed. The default value is 10 seconds.</dd>
+</dl>
+<dl> 
+<dt><b>CloneNSEpilog</b></dt> 
+<dd>Specify fully qualified pathname of an optional epilog script. This script runs just before the namespace is torn down. This script will be provided the SLURM_NS environment variable containing the path to the namespace that can be used by the nsenter command. This variable will allow the script to join the soon to be removed namespace and do any cleanup work. This parameter is optional.</dd>
+</dl>
+<dl> 
+<dt><b>CloneNSEpilog_Wait</b></dt> 
+<dd>The number of seconds to wait for the CloneNSEpilog to complete before considering the script failed. The default value is 10 seconds.</dd>
+</dl>
+<dl> 
+<dt><b>EntireStepInNS</b></dt> 
+<dd>Specifying EntireStepInNS=true will pivot all slurmstepd processes (excluding the external step, which is tasked with creating the namespace) into the constructed namespace. This will cause issues if certain paths such as SlurmdSpoolDir are inaccessible. This parameter is optional.</dd>
+</dl>
+<dl> 
+<dt><b>InitScript</b></dt> 
+<dd>Specify fully qualified pathname of an optional initialization script. This script is run before the namespace construction of a job. It can be used to make the job join additional namespaces prior to the construction of /tmp namespace or it can be used for any site-specific setup. This parameter is optional.</dd>
+</dl>
+<dl> 
+<dt><b>NodeName</b></dt> 
+<dd>A NodeName specification can be used to permit one job_container.conf file to be used for all compute nodes in a cluster by specifying the node(s) that each line should apply to. The NodeName specification can use a Slurm hostlist specification as shown in the example below. This parameter is optional.</dd>
+</dl>
+<dl> 
+<dt><b>Shared</b></dt> 
+<dd>Specifying Shared=true will propagate new mounts between the job specific filesystem namespace and the root filesystem namespace, enable using autofs on the node. This parameter is optional.</dd>
+</dl> <h2>NOTES</h2>
+<p>If any parameters in job_container.conf are changed while slurm is running, then slurmd on the respective nodes will need to be restarted for changes to take effect (scontrol reconfigure is not sufficient). Additionally this can be disruptive to jobs already running on the node. So care must be taken to make sure no jobs are running if any changes to job_container.conf are deployed.</p>
+<p>Restarting slurmd is safe and non-disruptive to running jobs, as long as job_container.conf is not changed between restarts in which case above point applies.</p>
+ <h2>EXAMPLE</h2>
+<dl> 
+<dt><b>/etc/slurm/slurm.conf</b>:</dt> 
+<dd>These are the entries required in <b>slurm.conf</b> to activate the namespace/tmpfs plugin.</dd>
+<dd> <pre>NamespaceType=namespace/tmpfs
+PrologFlags=Contain</pre>  </dd></dl>
+<dl> 
+<dt><b>/etc/slurm/job_container.conf</b>:</dt> 
+<dd>The first sample file will define 1 basepath for all nodes and it will be automatically created. <pre>AutoBasePath=true
+BasePath=/var/nvme/storage</pre> <p>The second sample file will define 2 basepaths. The first will only be on largemem[1-2] and it will be automatically created. The second will only be on gpu[1-10], will be expected to exist and will run an initscript before each job.</p> <pre>NodeName=largemem[1-2] AutoBasePath=true BasePath=/var/nvme/storage_a
+NodeName=gpu[1-10] BasePath=/var/nvme/storage_b InitScript=/etc/slurm/init.sh</pre> <p>The third sample file will Define 1 basepath that will be on all nodes, automatically created, with /tmp and /var/tmp as private mounts.</p> <pre>AutoBasePath=true
+BasePath=/var/nvme/storage Dirs=/tmp,/var/tmp</pre> </dd>
+</dl> <h2>COPYING</h2>
+<p>Copyright (C) 2021 Regents of the University of California Produced at Lawrence Berkeley National Laboratory <br/> Copyright (C) 2021-2022 SchedMD LLC.</p>
+
+<p>This file is part of Slurm, a resource management program. For details, see &lt;https://slurm.schedmd.com/&gt;.</p>
+<p>Slurm is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>Slurm is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+ <h2>SEE ALSO</h2>
+<p><b>slurm.conf</b>(5)</p>
