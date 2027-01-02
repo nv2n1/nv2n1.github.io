@@ -117443,3 +117443,208 @@
 {"id": 412635, "section": "1", "name": "supycomb", "url": "/docs/linux/man/1-supycomb/", "title": "supycomb(1)", "description": "supycomb – manual page for supycomb 2026.2"}
 {"id": 412636, "section": "1", "name": "supysonic-cli-folder", "url": "/docs/linux/man/1-supysonic-cli-folder/", "title": "supysonic-cli-folder(1)", "description": "supysonic-cli-folder – Supysonic folder management commands"}
 {"id": 412637, "section": "1", "name": "supysonic-cli", "url": "/docs/linux/man/1-supysonic-cli/", "title": "supysonic-cli(1)", "description": "supysonic-cli – Supysonic management command line interface"}
+{"id": 412638, "section": "1", "name": "supysonic-cli-user", "url": "/docs/linux/man/1-supysonic-cli-user/", "title": "supysonic-cli-user(1)", "description": "supysonic-cli-user – Supysonic user management commands"}
+{"id": 412639, "section": "1", "name": "supysonic-daemon", "url": "/docs/linux/man/1-supysonic-daemon/", "title": "supysonic-daemon(1)", "description": "supysonic-daemon – Supysonic background daemon"}
+{"id": 412640, "section": "1", "name": "supysonic-server", "url": "/docs/linux/man/1-supysonic-server/", "title": "supysonic-server(1)", "description": "supysonic-server – Python implementation of the Subsonic server API"}
+{"id": 412641, "section": "1", "name": "sur", "url": "/docs/linux/man/1-sur/", "title": "sur(1)", "description": "sur – subtle user repository"}
+{"id": 412642, "section": "1", "name": "surankco-feature", "url": "/docs/linux/man/1-surankco-feature/", "title": "surankco-feature(1)", "description": "surankco-feature – feature generation from contigs and corresponding reads"}
+{"id": 412643, "section": "1", "name": "surankco-prediction", "url": "/docs/linux/man/1-surankco-prediction/", "title": "surankco-prediction(1)", "description": "surankco-prediction – prediction of scores and ranking of contigs using trained random forests and contig features"}
+{"id": 412644, "section": "1", "name": "surankco-score", "url": "/docs/linux/man/1-surankco-score/", "title": "surankco-score(1)", "description": "surankco-score – alignment of contigs and reference genomes and score calculation"}
+{"id": 412645, "section": "1", "name": "surankco-training", "url": "/docs/linux/man/1-surankco-training/", "title": "surankco-training(1)", "description": "surankco-training – training of random forest using contig features and contig scores"}
+{"id": 412646, "section": "1", "name": "surserver", "url": "/docs/linux/man/1-surserver/", "title": "surserver(1)", "description": "surserver – subtle user repository"}
+{"id": 412647, "section": "1", "name": "svcrack", "url": "/docs/linux/man/1-svcrack/", "title": "svcrack(1)", "description": "svcrack.py – online password guessing tool for SIP devices"}
+{"id": 412648, "section": "1", "name": "svcrash", "url": "/docs/linux/man/1-svcrash/", "title": "svcrash(1)", "description": "svcrash.py – stop unauthorized scans from svcrack/svwar tool"}
+{"id": 412649, "section": "1", "name": "svcstatus-cgi", "url": "/docs/linux/man/1-svcstatus-cgi/", "title": "svcstatus.cgi(1)", "description": "svcstatus.cgi – CGI program to view Xymon status logs"}
+{"id": 412650, "section": "1", "name": "svd-ps_vfd", "url": "/docs/linux/man/1-svd-ps_vfd/", "title": "svd-ps_vfd(1)", "description": "svd-ps_vfd – HAL non-realtime component for SVD-P(S) VFDs"}
+{"id": 412651, "section": "1", "name": "svdir", "url": "/docs/linux/man/1-svdir/", "title": "svdir(1)", "description": "svdir – Find daemontools service directory"}
+{"id": 412652, "section": "1", "name": "svg2png", "url": "/docs/linux/man/1-svg2png/", "title": "svg2png(1)", "description": "svg2png – Convert SVG image to PNG"}
+{"id": 412653, "section": "1", "name": "svgfill", "url": "/docs/linux/man/1-svgfill/", "title": "svgfill(1)", "description": "svgfill – An application to fill areas bounded by unconnected lines in SVG"}
+{"id": 412654, "section": "1", "name": "svgpp", "url": "/docs/linux/man/1-svgpp/", "title": "svgpp(1)", "description": "svgpp – pretty-printer for SVG files"}
+{"id": 412655, "section": "1", "name": "svi2dmk", "url": "/docs/linux/man/1-svi2dmk/", "title": "svi2dmk(1)", "description": "empty-dmk, dsk2dmk, svi2dmk, svicpm2dmk, der2dmk, combine-dmk, analyze-dmk – Tools for handling DMK disk image files"}
+{"id": 412656, "section": "1", "name": "svicpm2dmk", "url": "/docs/linux/man/1-svicpm2dmk/", "title": "svicpm2dmk(1)", "description": "empty-dmk, dsk2dmk, svi2dmk, svicpm2dmk, der2dmk, combine-dmk, analyze-dmk – Tools for handling DMK disk image files"}
+{"id": 412657, "section": "1", "name": "svinfo", "url": "/docs/linux/man/1-svinfo/", "title": "svinfo(1)", "description": "svinfo – Get infos about a supervised process"}
+{"id": 412658, "section": "1", "name": "svm-checkdata", "url": "/docs/linux/man/1-svm-checkdata/", "title": "svm-checkdata(1)", "description": "svm-checkdata – a LIBSVM format checking tool"}
+{"id": 412659, "section": "1", "name": "svm-easy", "url": "/docs/linux/man/1-svm-easy/", "title": "svm-easy(1)", "description": "svm-easy – an automatic script for LIBSVM"}
+{"id": 412660, "section": "1", "name": "svm-grid", "url": "/docs/linux/man/1-svm-grid/", "title": "svm-grid(1)", "description": "svm-grid – a parameter selection tool for LIBSVM"}
+{"id": 412661, "section": "1", "name": "svm-predict", "url": "/docs/linux/man/1-svm-predict/", "title": "svm-predict(1)", "description": "svm-predict – make predictions based on a trained SVM model file and test data"}
+{"id": 412662, "section": "1", "name": "svm-scale", "url": "/docs/linux/man/1-svm-scale/", "title": "svm-scale(1)", "description": "svm-scale – scale data to a restricted range as preprocessing for SVM training"}
+{"id": 412663, "section": "1", "name": "svm-subset", "url": "/docs/linux/man/1-svm-subset/", "title": "svm-subset(1)", "description": "svm-subset – a subset selection tool for LIBSVM"}
+{"id": 412664, "section": "1", "name": "svm-train", "url": "/docs/linux/man/1-svm-train/", "title": "svm-train(1)", "description": "svm-train – train one or more SVM instance(s) on a given data set to produce a model file"}
+{"id": 412665, "section": "1", "name": "svmap", "url": "/docs/linux/man/1-svmap/", "title": "svmap(1)", "description": "svmap.py – scanner that searches for SIP devices on a given network"}
+{"id": 412666, "section": "1", "name": "svmocas", "url": "/docs/linux/man/1-svmocas/", "title": "svmocas(1)", "description": "svmocas – train a binary linear SVM classifier"}
+{"id": 412667, "section": "1", "name": "svn-buildpackage", "url": "/docs/linux/man/1-svn-buildpackage/", "title": "svn-buildpackage(1)", "description": "svn-buildpackage – build Debian packages from SVN repository"}
+{"id": 412668, "section": "1", "name": "svn-do", "url": "/docs/linux/man/1-svn-do/", "title": "svn-do(1)", "description": "svn-do – export a source and run a command inside the source."}
+{"id": 412669, "section": "1", "name": "svn-foreign", "url": "/docs/linux/man/1-svn-foreign/", "title": "svn-foreign(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 412670, "section": "1", "name": "svn-inject", "url": "/docs/linux/man/1-svn-inject/", "title": "svn-inject(1)", "description": "svn-inject – puts a Debian source package into Subversion repository"}
+{"id": 412671, "section": "1", "name": "svn-upgrade", "url": "/docs/linux/man/1-svn-upgrade/", "title": "svn-upgrade(1)", "description": "svn-upgrade – upgrade source package from a new upstream revision"}
+{"id": 412672, "section": "1", "name": "svnnotify", "url": "/docs/linux/man/1-svnnotify/", "title": "svnnotify(1)", "description": "svnnotify – Subversion activity notification"}
+{"id": 412673, "section": "1", "name": "svnweb-install", "url": "/docs/linux/man/1-svnweb-install/", "title": "svnweb-install(1)", "description": "svnweb-install – SVN::Web installation helper"}
+{"id": 412674, "section": "1", "name": "svreport", "url": "/docs/linux/man/1-svreport/", "title": "svreport(1)", "description": "svreport.py – report engine manage sessions from previous scans with SIPVicious"}
+{"id": 412675, "section": "1", "name": "svwar", "url": "/docs/linux/man/1-svwar/", "title": "svwar(1)", "description": "svwar.py – extension line scanner"}
+{"id": 412676, "section": "1", "name": "svxlink", "url": "/docs/linux/man/1-svxlink/", "title": "svxlink(1)", "description": "svxlink – A general purpose voice services system for ham radio use"}
+{"id": 412677, "section": "1", "name": "swab", "url": "/docs/linux/man/1-swab/", "title": "swab(1)", "description": "swab: – Mirrors <word-size> bytes, in the case of 2, it swaps adjacent bytes"}
+{"id": 412678, "section": "1", "name": "swait", "url": "/docs/linux/man/1-swait/", "title": "swait(1)", "description": "swait – Block until a job's running steps and pending --async steps complete"}
+{"id": 412679, "section": "1", "name": "swatchdog", "url": "/docs/linux/man/1-swatchdog/", "title": "swatchdog(1)", "description": "swatchdog – simple watcher"}
+{"id": 412680, "section": "1", "name": "sway", "url": "/docs/linux/man/1-sway/", "title": "sway(1)", "description": "sway – An i3-compatible Wayland compositor"}
+{"id": 412681, "section": "1", "name": "swaybg", "url": "/docs/linux/man/1-swaybg/", "title": "swaybg(1)", "description": "swaybg – Background for Wayland"}
+{"id": 412682, "section": "1", "name": "swayidle", "url": "/docs/linux/man/1-swayidle/", "title": "swayidle(1)", "description": "swayidle – Idle manager for Wayland"}
+{"id": 412683, "section": "1", "name": "swaymsg", "url": "/docs/linux/man/1-swaymsg/", "title": "swaymsg(1)", "description": "swaymsg – Send messages to a running instance of sway over the IPC socket."}
+{"id": 412684, "section": "1", "name": "swaynag", "url": "/docs/linux/man/1-swaynag/", "title": "swaynag(1)", "description": "swaynag – Show a warning or error message with buttons"}
+{"id": 412685, "section": "1", "name": "swaync-client", "url": "/docs/linux/man/1-swaync-client/", "title": "swaync-client(1)", "description": "swaync-client – Client executable"}
+{"id": 412686, "section": "1", "name": "swaync", "url": "/docs/linux/man/1-swaync/", "title": "swaync(1)", "description": "swaync – A simple notification daemon with a GTK gui for notifications and the control center"}
+{"id": 412687, "section": "1", "name": "swirc", "url": "/docs/linux/man/1-swirc/", "title": "swirc(1)", "description": "swirc – curses icb and irc client"}
+{"id": 412688, "section": "1", "name": "swish-config", "url": "/docs/linux/man/1-swish-config/", "title": "SWISH-CONFIG(1)", "description": "SWISH-CONFIG – Configuration File Directives"}
+{"id": 412689, "section": "1", "name": "swish-e", "url": "/docs/linux/man/1-swish-e/", "title": "swish-e(1)", "description": "Swish-e – A Search Engine"}
+{"id": 412690, "section": "1", "name": "swish-faq", "url": "/docs/linux/man/1-swish-faq/", "title": "SWISH-FAQ(1)", "description": "SWISH-FAQ – The Swish-e FAQ. Answers to Common Questions"}
+{"id": 412691, "section": "1", "name": "swish-library", "url": "/docs/linux/man/1-swish-library/", "title": "SWISH-LIBRARY(1)", "description": "SWISH-LIBRARY – Interface to the Swish-e C library"}
+{"id": 412692, "section": "1", "name": "swish-run", "url": "/docs/linux/man/1-swish-run/", "title": "SWISH-RUN(1)", "description": "SWISH-RUN – Running Swish-e and Command Line Switches"}
+{"id": 412693, "section": "1", "name": "swish-search", "url": "/docs/linux/man/1-swish-search/", "title": "swish-search(1)", "description": "Swish-e – A Search Engine"}
+{"id": 412694, "section": "1", "name": "switcher-control", "url": "/docs/linux/man/1-switcher-control/", "title": "switcher-control(1)", "description": "switcher-control – graphical OpenSwitcher video switcher frontend"}
+{"id": 412695, "section": "1", "name": "swupdate-client", "url": "/docs/linux/man/1-swupdate-client/", "title": "swupdate-client(1)", "description": "client – SWUpdate client tool"}
+{"id": 412696, "section": "1", "name": "swupdate-ipc", "url": "/docs/linux/man/1-swupdate-ipc/", "title": "swupdate-ipc(1)", "description": "ipc – SWUpdate IPC tool"}
+{"id": 412697, "section": "1", "name": "swupdate-progress", "url": "/docs/linux/man/1-swupdate-progress/", "title": "swupdate-progress(1)", "description": "progress – SWUpdate progress tool"}
+{"id": 412698, "section": "1", "name": "swupdate", "url": "/docs/linux/man/1-swupdate/", "title": "swupdate(1)", "description": "swupdate – SWUpdate Documentation [image]"}
+{"id": 412699, "section": "1", "name": "sx11-getacc-user-pass", "url": "/docs/linux/man/1-sx11-getacc-user-pass/", "title": "sx11-getacc-user-pass(1)", "description": "sphinx-x11 – simple script interpreter for integrating password managers with X11"}
+{"id": 412700, "section": "1", "name": "sx11-otp", "url": "/docs/linux/man/1-sx11-otp/", "title": "sx11-otp(1)", "description": "sphinx-x11 – simple script interpreter for integrating password managers with X11"}
+{"id": 412701, "section": "1", "name": "sx11-pass", "url": "/docs/linux/man/1-sx11-pass/", "title": "sx11-pass(1)", "description": "sphinx-x11 – simple script interpreter for integrating password managers with X11"}
+{"id": 412702, "section": "1", "name": "sx11-user-pass-otp", "url": "/docs/linux/man/1-sx11-user-pass-otp/", "title": "sx11-user-pass-otp(1)", "description": "sphinx-x11 – simple script interpreter for integrating password managers with X11"}
+{"id": 412703, "section": "1", "name": "sx11-user-pass", "url": "/docs/linux/man/1-sx11-user-pass/", "title": "sx11-user-pass(1)", "description": "sphinx-x11 – simple script interpreter for integrating password managers with X11"}
+{"id": 412704, "section": "1", "name": "sxw2txt", "url": "/docs/linux/man/1-sxw2txt/", "title": "sxw2txt(1)", "description": "odt2txt – a simple converter from OpenDocument Text to plain text"}
+{"id": 412705, "section": "1", "name": "syco", "url": "/docs/linux/man/1-syco/", "title": "syco(1)", "description": "syco – Draw synonymous codon usage statistic plot for a nucleotide sequence"}
+{"id": 412706, "section": "1", "name": "syminv", "url": "/docs/linux/man/1-syminv/", "title": "syminv(1)", "description": "syminv – invert a symmetry operator provided on the command line."}
+{"id": 412707, "section": "1", "name": "symmul", "url": "/docs/linux/man/1-symmul/", "title": "symmul(1)", "description": "symmul – multiply all symmetry operators provided on the command line."}
+{"id": 412708, "section": "1", "name": "symop_build_spacegroup", "url": "/docs/linux/man/1-symop_build_spacegroup/", "title": "symop_build_spacegroup(1)", "description": "symop_build_spacegroup – determine a space group from a list of symmetry operators (generators), using the Ralf's (Ralf Grosse-Kunstleve) algorithm."}
+{"id": 412709, "section": "1", "name": "symops", "url": "/docs/linux/man/1-symops/", "title": "symops(1)", "description": "symops – print out symmetry operators for a given space group, or print out those symmetry operators that belong to the group, while diagnosing as errors those operators that do not belong to the group."}
+{"id": 412710, "section": "1", "name": "sync_httpsearch", "url": "/docs/linux/man/1-sync_httpsearch/", "title": "sync_httpsearch(1)", "description": "srvsearch, sync_srvsearch, smtpsearch, sync_smtpsearch, httpsearch, sync_httpsearch, ruli-getaddrinfo, getaddrinfo – Sample programs for RULI Library (RFC 2782)"}
+{"id": 412711, "section": "1", "name": "sync_smtpsearch", "url": "/docs/linux/man/1-sync_smtpsearch/", "title": "sync_smtpsearch(1)", "description": "srvsearch, sync_srvsearch, smtpsearch, sync_smtpsearch, httpsearch, sync_httpsearch, ruli-getaddrinfo, getaddrinfo – Sample programs for RULI Library (RFC 2782)"}
+{"id": 412712, "section": "1", "name": "sync_srvsearch", "url": "/docs/linux/man/1-sync_srvsearch/", "title": "sync_srvsearch(1)", "description": "srvsearch, sync_srvsearch, smtpsearch, sync_smtpsearch, httpsearch, sync_httpsearch, ruli-getaddrinfo, getaddrinfo – Sample programs for RULI Library (RFC 2782)"}
+{"id": 412713, "section": "1", "name": "syncpackage", "url": "/docs/linux/man/1-syncpackage/", "title": "syncpackage(1)", "description": "syncpackage – copy source packages from Debian to Ubuntu"}
+{"id": 412714, "section": "1", "name": "sys", "url": "/docs/linux/man/1-sys/", "title": "sys(1)", "description": "sys – Reports the compile-time CPU/operating system type"}
+{"id": 412715, "section": "1", "name": "sysconftool", "url": "/docs/linux/man/1-sysconftool/", "title": "sysconftool(1)", "description": "sysconftool, sysconftoolize – install configuration files"}
+{"id": 412716, "section": "1", "name": "sysconftoolcheck", "url": "/docs/linux/man/1-sysconftoolcheck/", "title": "sysconftoolcheck(1)", "description": "sysconftoolcheck – check a sysconftool configuration file"}
+{"id": 412717, "section": "1", "name": "sysconftoolize", "url": "/docs/linux/man/1-sysconftoolize/", "title": "sysconftoolize(1)", "description": "sysconftoolize – add sysconftool support to your package"}
+{"id": 412718, "section": "1", "name": "sysdata", "url": "/docs/linux/man/1-sysdata/", "title": "sysdata(1)", "description": "sysdata – find basic hardware system data"}
+{"id": 412719, "section": "1", "name": "syslogd-sendtest-pl", "url": "/docs/linux/man/1-syslogd-sendtest-pl/", "title": "syslogd-sendtest.pl(1)", "description": "SYSLOGD-SENDTEST – Syslog Message Tests"}
+{"id": 412720, "section": "1", "name": "syslogd-simple-pl", "url": "/docs/linux/man/1-syslogd-simple-pl/", "title": "syslogd-simple.pl(1)", "description": "SYSLOGD-SIMPLE – Simple Syslog Server"}
+{"id": 412721, "section": "1", "name": "system3", "url": "/docs/linux/man/1-system3/", "title": "system3(1)", "description": "system3 – simulate a s3 computer"}
+{"id": 412722, "section": "1", "name": "systemd-homed-firstboot-service", "url": "/docs/linux/man/1-systemd-homed-firstboot-service/", "title": "systemd-homed-firstboot.service(1)", "description": "homectl, systemd-homed-firstboot.service – Create, remove, change or inspect home directories"}
+{"id": 412723, "section": "1", "name": "systemd-imds-import-service", "url": "/docs/linux/man/1-systemd-imds-import-service/", "title": "systemd-imds-import.service(1)", "description": "systemd-imds, systemd-imds-import.service – Cloud IMDS (Instance Metadata Service) tool"}
+{"id": 412724, "section": "1", "name": "systemd-imds", "url": "/docs/linux/man/1-systemd-imds/", "title": "systemd-imds(1)", "description": "systemd-imds, systemd-imds-import.service – Cloud IMDS (Instance Metadata Service) tool"}
+{"id": 412725, "section": "1", "name": "systemd-keyutil", "url": "/docs/linux/man/1-systemd-keyutil/", "title": "systemd-keyutil(1)", "description": "systemd-keyutil – Perform various operations on private keys and X.509 certificates"}
+{"id": 412726, "section": "1", "name": "systemd-sbsign", "url": "/docs/linux/man/1-systemd-sbsign/", "title": "systemd-sbsign(1)", "description": "systemd-sbsign – Sign PE binaries for EFI Secure Boot"}
+{"id": 412727, "section": "1", "name": "tab2graph", "url": "/docs/linux/man/1-tab2graph/", "title": "tab2graph(1)", "description": "tab2graph – turn tabular data into a graph"}
+{"id": 412728, "section": "1", "name": "tablefromascii", "url": "/docs/linux/man/1-tablefromascii/", "title": "tablefromascii(1)", "description": "tablefromascii – Convert an ASCII file to a table"}
+{"id": 412729, "section": "1", "name": "tablify", "url": "/docs/linux/man/1-tablify/", "title": "tablify(1)", "description": "tablify – turn a delimited text file into a text table"}
+{"id": 412730, "section": "1", "name": "tabmerge", "url": "/docs/linux/man/1-tabmerge/", "title": "tabmerge(1)", "description": "tabmerge – unify delimited files on common fields"}
+{"id": 412731, "section": "1", "name": "tabsort", "url": "/docs/linux/man/1-tabsort/", "title": "tabsort(1)", "description": "tabsort – Sort a FITS binary table based on values in one column."}
+{"id": 412732, "section": "1", "name": "tabulate", "url": "/docs/linux/man/1-tabulate/", "title": "tabulate(1)", "description": "tabulate – Pretty-print tabulate data."}
+{"id": 412733, "section": "1", "name": "tag2thesaurus", "url": "/docs/linux/man/1-tag2thesaurus/", "title": "tag2thesaurus(1)", "description": "tag2thesaurus – transform a tagdictionary into a thesaurus"}
+{"id": 412734, "section": "1", "name": "tags_demo", "url": "/docs/linux/man/1-tags_demo/", "title": "tags_demo(1)", "description": "tags_demo – GNURadio and UHD tags example"}
+{"id": 412735, "section": "1", "name": "take_risc", "url": "/docs/linux/man/1-take_risc/", "title": "take_risc(1)", "description": "sgbdemos – Examples of the use of The Stanford GraphBase"}
+{"id": 412736, "section": "1", "name": "taktuk", "url": "/docs/linux/man/1-taktuk/", "title": "taktuk(1)", "description": "TakTuk – a tool for large scale remote execution deployment"}
+{"id": 412737, "section": "1", "name": "talkwith", "url": "/docs/linux/man/1-talkwith/", "title": "talkwith(1)", "description": "talkwith – script to easily switch speakup speech synthesizer"}
+{"id": 412738, "section": "1", "name": "tang-show-keys", "url": "/docs/linux/man/1-tang-show-keys/", "title": "tang-show-keys(1)", "description": "tang-show-keys – Output signing key thumbprints"}
+{"id": 412739, "section": "1", "name": "tangd-rotate-keys", "url": "/docs/linux/man/1-tangd-rotate-keys/", "title": "tangd-rotate-keys(1)", "description": "tangd-rotate-keys – Perform rotation of tang keys"}
+{"id": 412740, "section": "1", "name": "tap2junit", "url": "/docs/linux/man/1-tap2junit/", "title": "tap2junit(1)", "description": "tap2junit – Converts TAP output to JUnit"}
+{"id": 412741, "section": "1", "name": "taql", "url": "/docs/linux/man/1-taql/", "title": "taql(1)", "description": "taql – query language for casacore tables"}
+{"id": 412742, "section": "1", "name": "tar2sqfs", "url": "/docs/linux/man/1-tar2sqfs/", "title": "tar2sqfs(1)", "description": "tar2sqfs – create a SquashFS image from a tar archive"}
+{"id": 412743, "section": "1", "name": "tart", "url": "/docs/linux/man/1-tart/", "title": "tart(1)", "description": "LinuxTaRT – generates email signatures"}
+{"id": 412744, "section": "1", "name": "tatd", "url": "/docs/linux/man/1-tatd/", "title": "tatd(1)", "description": "tatd – Tool for UML Activity Diagrams"}
+{"id": 412745, "section": "1", "name": "tax2thesaurus", "url": "/docs/linux/man/1-tax2thesaurus/", "title": "tax2thesaurus(1)", "description": "tax2thesaurus – indented taxonomy to thesaurus"}
+{"id": 412746, "section": "1", "name": "taxblast", "url": "/docs/linux/man/1-taxblast/", "title": "taxblast(1)", "description": "taxblast – annotate BLAST output with taxonomic details"}
+{"id": 412747, "section": "1", "name": "taxget", "url": "/docs/linux/man/1-taxget/", "title": "taxget(1)", "description": "taxget – Get taxon(s)"}
+{"id": 412748, "section": "1", "name": "taxgetdown", "url": "/docs/linux/man/1-taxgetdown/", "title": "taxgetdown(1)", "description": "taxgetdown – Get descendants of taxon(s)"}
+{"id": 412749, "section": "1", "name": "taxgetrank", "url": "/docs/linux/man/1-taxgetrank/", "title": "taxgetrank(1)", "description": "taxgetrank – Get parents of taxon(s)"}
+{"id": 412750, "section": "1", "name": "taxgetspecies", "url": "/docs/linux/man/1-taxgetspecies/", "title": "taxgetspecies(1)", "description": "taxgetspecies – Get all species under taxon(s)"}
+{"id": 412751, "section": "1", "name": "taxgetup", "url": "/docs/linux/man/1-taxgetup/", "title": "taxgetup(1)", "description": "taxgetup – Get parents of taxon(s)"}
+{"id": 412752, "section": "1", "name": "taxseq", "url": "/docs/linux/man/1-taxseq/", "title": "taxseq(1)", "description": "taxseq – Identify sequence entries containing taxonomy IDs"}
+{"id": 412753, "section": "1", "name": "tbl2asn", "url": "/docs/linux/man/1-tbl2asn/", "title": "tbl2asn(1)", "description": "tbl2asn – prepare a GenBank submission using an ASCII feature table"}
+{"id": 412754, "section": "1", "name": "tbrandy", "url": "/docs/linux/man/1-tbrandy/", "title": "tbrandy(1)", "description": "brandy – a portable BBC BASIC VI interpreter"}
+{"id": 412755, "section": "1", "name": "tcal", "url": "/docs/linux/man/1-tcal/", "title": "tcal(1)", "description": "Tcal – runs the Gcal program with the date of tomorrow's day."}
+{"id": 412756, "section": "1", "name": "tcbd", "url": "/docs/linux/man/1-tcbd/", "title": "tcbd(1)", "description": "tcbd – Tool for UML Collaboration Diagrams"}
+{"id": 412757, "section": "1", "name": "tcm-tcpd", "url": "/docs/linux/man/1-tcm-tcpd/", "title": "tcm-tcpd(1)", "description": "tcpd – Tool for UML Component Diagrams"}
+{"id": 412758, "section": "1", "name": "tcm", "url": "/docs/linux/man/1-tcm/", "title": "tcm(1)", "description": "tcm – Toolkit for Conceptual Modeling"}
+{"id": 412759, "section": "1", "name": "tcmd", "url": "/docs/linux/man/1-tcmd/", "title": "tcmd(1)", "description": "tcmd – Toolkit for Conceptual Modeling Daemon"}
+{"id": 412760, "section": "1", "name": "tcmdv", "url": "/docs/linux/man/1-tcmdv/", "title": "tcmdv(1)", "description": "tcmdv – Toolkit for Conceptual Modeling Daemon"}
+{"id": 412761, "section": "1", "name": "tcmt", "url": "/docs/linux/man/1-tcmt/", "title": "tcmt(1)", "description": "tcmd – Toolkit for Conceptual Modeling Daemon"}
+{"id": 412762, "section": "1", "name": "tcode", "url": "/docs/linux/man/1-tcode/", "title": "tcode(1)", "description": "tcode – Identify protein-coding regions using Fickett TESTCODE statistic"}
+{"id": 412763, "section": "1", "name": "tcp6", "url": "/docs/linux/man/1-tcp6/", "title": "tcp6(1)", "description": "tcp6 – A security assessment tool for TCP/IPv6 implementations"}
+{"id": 412764, "section": "1", "name": "tcp_relay", "url": "/docs/linux/man/1-tcp_relay/", "title": "tcp_relay(1)", "description": "tcp_relay – a tcp relay"}
+{"id": 412765, "section": "1", "name": "tcpbug", "url": "/docs/linux/man/1-tcpbug/", "title": "tcpbug(1)", "description": "tcpbug – TCP/IP connection bugging device"}
+{"id": 412766, "section": "1", "name": "tcpconnect", "url": "/docs/linux/man/1-tcpconnect/", "title": "tcpconnect(1)", "description": "tcpconnect – general TCP/IP client"}
+{"id": 412767, "section": "1", "name": "tcplisten", "url": "/docs/linux/man/1-tcplisten/", "title": "tcplisten(1)", "description": "tcplisten – general TCP/IP server"}
+{"id": 412768, "section": "1", "name": "tcrd", "url": "/docs/linux/man/1-tcrd/", "title": "tcrd(1)", "description": "tcrd – Tool for Class-Relationship Diagrams"}
+{"id": 412769, "section": "1", "name": "tctrace", "url": "/docs/linux/man/1-tctrace/", "title": "tctrace(1)", "description": "tctrace – similar to traceroute, yet uses TCP SYN packets"}
+{"id": 412770, "section": "1", "name": "tcvt", "url": "/docs/linux/man/1-tcvt/", "title": "tcvt(1)", "description": "tcvt – two column virtual terminal"}
+{"id": 412771, "section": "1", "name": "tdcompare", "url": "/docs/linux/man/1-tdcompare/", "title": "tdcompare(1)", "description": "tdcompare – compare two recordings of a terminal program"}
+{"id": 412772, "section": "1", "name": "tdfd", "url": "/docs/linux/man/1-tdfd/", "title": "tdfd(1)", "description": "tdfd – Tool for Data Flow Diagrams"}
+{"id": 412773, "section": "1", "name": "tdpd", "url": "/docs/linux/man/1-tdpd/", "title": "tdpd(1)", "description": "tdpd – Tool for UML Deployment Diagrams"}
+{"id": 412774, "section": "1", "name": "tdrecord", "url": "/docs/linux/man/1-tdrecord/", "title": "tdrecord(1)", "description": "tdrecord – record input and output of a terminal program"}
+{"id": 412775, "section": "1", "name": "tdreplay", "url": "/docs/linux/man/1-tdreplay/", "title": "tdreplay(1)", "description": "tdreplay – replay input to a terminal program"}
+{"id": 412776, "section": "1", "name": "tdrerecord", "url": "/docs/linux/man/1-tdrerecord/", "title": "tdrerecord(1)", "description": "tdrerecord – rerecord output of a terminal program"}
+{"id": 412777, "section": "1", "name": "tdtodump", "url": "/docs/linux/man/1-tdtodump/", "title": "tdtodump(1)", "description": "tdtodump – convert TeleDisk images to disk dump files"}
+{"id": 412778, "section": "1", "name": "tdview", "url": "/docs/linux/man/1-tdview/", "title": "tdview(1)", "description": "tdview – show recorded output of a terminal program"}
+{"id": 412779, "section": "1", "name": "teach-in", "url": "/docs/linux/man/1-teach-in/", "title": "teach-in(1)", "description": "teach-in – jog the machine to a position, and record the state"}
+{"id": 412780, "section": "1", "name": "teem-gprobe", "url": "/docs/linux/man/1-teem-gprobe/", "title": "teem-gprobe(1)", "description": "Teem-gprobe – Shows off the functionality of the gage library"}
+{"id": 412781, "section": "1", "name": "teem-ilk", "url": "/docs/linux/man/1-teem-ilk/", "title": "teem-ilk(1)", "description": "teem-ilk – (I)mage (L)inear Trans(X-->K)forms."}
+{"id": 412782, "section": "1", "name": "teem-miter", "url": "/docs/linux/man/1-teem-miter/", "title": "teem-miter(1)", "description": "teem-miter – A simple but effective little volume renderer"}
+{"id": 412783, "section": "1", "name": "teem-mrender", "url": "/docs/linux/man/1-teem-mrender/", "title": "teem-mrender(1)", "description": "teem-mrender – A demonstration of hoover, gage, and nrrd measures."}
+{"id": 412784, "section": "1", "name": "teem-nrrdsanity", "url": "/docs/linux/man/1-teem-nrrdsanity/", "title": "teem-nrrdSanity(1)", "description": "teem-nrrdSanity – Nearly Raw Raster Data Sanity Check"}
+{"id": 412785, "section": "1", "name": "teem-overrgb", "url": "/docs/linux/man/1-teem-overrgb/", "title": "teem-overrgb(1)", "description": "teem-overrgb – Composites an RGBA nrrd over a background color."}
+{"id": 412786, "section": "1", "name": "teem-puller", "url": "/docs/linux/man/1-teem-puller/", "title": "teem-puller(1)", "description": "/usr/bin/teem-puller – Command-line interface to the \"pull\" library."}
+{"id": 412787, "section": "1", "name": "teem-tend", "url": "/docs/linux/man/1-teem-tend/", "title": "teem-tend(1)", "description": "teem-tend – Diffusion Image Processing and Analysis"}
+{"id": 412788, "section": "1", "name": "teem-unu", "url": "/docs/linux/man/1-teem-unu/", "title": "teem-unu(1)", "description": "teem-unu – Utah Nrrd Utilities command-line interface"}
+{"id": 412789, "section": "1", "name": "teem-vprobe", "url": "/docs/linux/man/1-teem-vprobe/", "title": "teem-vprobe(1)", "description": "teem-vprobe – Shows off the functionality of the gage library."}
+{"id": 412790, "section": "1", "name": "teem", "url": "/docs/linux/man/1-teem/", "title": "teem(1)", "description": "teem – simple command-line tools which provide fast and easy access to the functionality in the various libraries"}
+{"id": 412791, "section": "1", "name": "tefd", "url": "/docs/linux/man/1-tefd/", "title": "tefd(1)", "description": "tefd – Tool for Data and Event Flow Diagrams"}
+{"id": 412792, "section": "1", "name": "tei2mod", "url": "/docs/linux/man/1-tei2mod/", "title": "tei2mod(1)", "description": "tei2mod – tool to convert TEI P5 source into a SWORD module"}
+{"id": 412793, "section": "1", "name": "telnet-chatd", "url": "/docs/linux/man/1-telnet-chatd/", "title": "telnet-chatd(1)", "description": "telnet-chatd – simplistic TELNET chat server"}
+{"id": 412794, "section": "1", "name": "telnet-client", "url": "/docs/linux/man/1-telnet-client/", "title": "telnet-client(1)", "description": "telnet-client – simplistic TELNET client"}
+{"id": 412795, "section": "1", "name": "telnet-proxy", "url": "/docs/linux/man/1-telnet-proxy/", "title": "telnet-proxy(1)", "description": "telnet-proxy – create a TELNET debugging proxy"}
+{"id": 412796, "section": "1", "name": "tempest_for_eliza", "url": "/docs/linux/man/1-tempest_for_eliza/", "title": "tempest_for_eliza(1)", "description": "tempest_for_eliza – play songs with your computer monitor and AM radio"}
+{"id": 412797, "section": "1", "name": "tempest_for_mp3", "url": "/docs/linux/man/1-tempest_for_mp3/", "title": "tempest_for_mp3(1)", "description": "tempest_for_eliza – play your music with your computer monitor and AM radio"}
+{"id": 412798, "section": "1", "name": "terd", "url": "/docs/linux/man/1-terd/", "title": "terd(1)", "description": "terd – Tool for Entity-Relationship Diagrams"}
+{"id": 412799, "section": "1", "name": "termcast", "url": "/docs/linux/man/1-termcast/", "title": "termcast(1)", "description": "termcast – broadcast your terminal sessions for remote viewing"}
+{"id": 412800, "section": "1", "name": "termcat", "url": "/docs/linux/man/1-termcat/", "title": "termcat(1)", "description": "termcat – convert and/or join ttyrec recordings"}
+{"id": 412801, "section": "1", "name": "termdebug", "url": "/docs/linux/man/1-termdebug/", "title": "termdebug(1)", "description": "termdebug – utilities for debugging interactive terminal programs."}
+{"id": 412802, "section": "1", "name": "termdiff", "url": "/docs/linux/man/1-termdiff/", "title": "termdiff(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 412803, "section": "1", "name": "terminology-helpers", "url": "/docs/linux/man/1-terminology-helpers/", "title": "terminology-helpers(1)", "description": "terminiology-helpers – programs that enhance terminology(1)"}
+{"id": 412804, "section": "1", "name": "terminology", "url": "/docs/linux/man/1-terminology/", "title": "terminology(1)", "description": "Terminology – Terminal Emulator written with EFL (Enlightenment Foundation Libraries)."}
+{"id": 412805, "section": "1", "name": "termplay", "url": "/docs/linux/man/1-termplay/", "title": "termplay(1)", "description": "termplay – replay a ttyrec \"video\""}
+{"id": 412806, "section": "1", "name": "termrec", "url": "/docs/linux/man/1-termrec/", "title": "termrec(1)", "description": "termrec – a tty recorder"}
+{"id": 412807, "section": "1", "name": "termtime", "url": "/docs/linux/man/1-termtime/", "title": "termtime(1)", "description": "termtime – determine the length of a ttyrec file"}
+{"id": 412808, "section": "1", "name": "terraingenerator", "url": "/docs/linux/man/1-terraingenerator/", "title": "terraingenerator(1)", "description": "terraingenerator – program to combine the terrains"}
+{"id": 412809, "section": "1", "name": "terser", "url": "/docs/linux/man/1-terser/", "title": "terser(1)", "description": "terser – JavaScript parser and mangler/compressor and beautifier toolkit"}
+{"id": 412810, "section": "1", "name": "tesd", "url": "/docs/linux/man/1-tesd/", "title": "tesd(1)", "description": "tesd – Tool for Entity relationShip Diagrams"}
+{"id": 412811, "section": "1", "name": "tesh", "url": "/docs/linux/man/1-tesh/", "title": "tesh(1)", "description": "tesh – testing shell"}
+{"id": 412812, "section": "1", "name": "test-nginx-autopkgtest-command", "url": "/docs/linux/man/1-test-nginx-autopkgtest-command/", "title": "test-nginx-autopkgtest-command(1)", "description": "test-nginx-autopkgtest-command – run Test::Nginx tests under autopkgtest"}
+{"id": 412813, "section": "1", "name": "test-regexp-pattern", "url": "/docs/linux/man/1-test-regexp-pattern/", "title": "test-regexp-pattern(1)", "description": "test-regexp-pattern – Test Regexp::Pattern patterns in all modules of your distro"}
+{"id": 412814, "section": "1", "name": "test_chmlib", "url": "/docs/linux/man/1-test_chmlib/", "title": "test_chmLib(1)", "description": "test_chmLib – Extracts a file out of a chm file."}
+{"id": 412815, "section": "1", "name": "test_sandbox", "url": "/docs/linux/man/1-test_sandbox/", "title": "test_sandbox(1)", "description": "MySQL::Sandbox – Quickly installs one or more MySQL servers (or forks) in the same host, either standalone or in groups"}
+{"id": 412816, "section": "1", "name": "test_version", "url": "/docs/linux/man/1-test_version/", "title": "test_version(1)", "description": "test_version – check that all Perl modules in a distribution have version numbers"}
+{"id": 412817, "section": "1", "name": "testdbfawk", "url": "/docs/linux/man/1-testdbfawk/", "title": "testdbfawk(1)", "description": "testdbfawk – scan dbfawk files for matching dbf file for map rendering in xastir"}
+{"id": 412818, "section": "1", "name": "testdrawing", "url": "/docs/linux/man/1-testdrawing/", "title": "TestDrawing(1)", "description": "gnustep-examples – various example GNUstep tools/applications"}
+{"id": 412819, "section": "1", "name": "testhost", "url": "/docs/linux/man/1-testhost/", "title": "testhost(1)", "description": "testhost – test the status of an NNTP news server"}
+{"id": 412820, "section": "1", "name": "testj1939", "url": "/docs/linux/man/1-testj1939/", "title": "testj1939(1)", "description": "testj1939 – manual page for testj1939 2023.03-1build1"}
+{"id": 412821, "section": "1", "name": "testmxlookup", "url": "/docs/linux/man/1-testmxlookup/", "title": "testmxlookup(1)", "description": "testmxlookup – Look up mail servers for a domain"}
+{"id": 412822, "section": "1", "name": "testplot", "url": "/docs/linux/man/1-testplot/", "title": "testplot(1)", "description": "testplot – Test plot"}
+{"id": 412823, "section": "1", "name": "tetgen", "url": "/docs/linux/man/1-tetgen/", "title": "tetgen(1)", "description": "tetgen – A Quality Tetrahedral Mesh Generator"}
+{"id": 412824, "section": "1", "name": "tetra-rx", "url": "/docs/linux/man/1-tetra-rx/", "title": "tetra-rx(1)", "description": "tetra-rx – OsmocomTETRA"}
+{"id": 412825, "section": "1", "name": "tex2mail", "url": "/docs/linux/man/1-tex2mail/", "title": "tex2mail(1)", "description": "tex2mail – TeX to ascii math prettyprinter"}
+{"id": 412826, "section": "1", "name": "tex2xindy", "url": "/docs/linux/man/1-tex2xindy/", "title": "tex2xindy(1)", "description": "tex2xindy – a preprocessor of the xindy index processor"}
+{"id": 412827, "section": "1", "name": "texfix", "url": "/docs/linux/man/1-texfix/", "title": "texfix(1)", "description": "texfix – fix (or escape) a bug of ROM in some printer."}
+{"id": 412828, "section": "1", "name": "texify", "url": "/docs/linux/man/1-texify/", "title": "texify(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412829, "section": "1", "name": "texifyabel", "url": "/docs/linux/man/1-texifyabel/", "title": "texifyabel(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412830, "section": "1", "name": "texifyada", "url": "/docs/linux/man/1-texifyada/", "title": "texifyada(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412831, "section": "1", "name": "texifyasm", "url": "/docs/linux/man/1-texifyasm/", "title": "texifyasm(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412832, "section": "1", "name": "texifyaxiom", "url": "/docs/linux/man/1-texifyaxiom/", "title": "texifyaxiom(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412833, "section": "1", "name": "texifyb", "url": "/docs/linux/man/1-texifyb/", "title": "texifyB(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412834, "section": "1", "name": "texifybeta", "url": "/docs/linux/man/1-texifybeta/", "title": "texifybeta(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412835, "section": "1", "name": "texifybison", "url": "/docs/linux/man/1-texifybison/", "title": "texifybison(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412836, "section": "1", "name": "texifyc", "url": "/docs/linux/man/1-texifyc/", "title": "texifyc(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412837, "section": "1", "name": "texifyidl", "url": "/docs/linux/man/1-texifyidl/", "title": "texifyidl(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412838, "section": "1", "name": "texifyjava", "url": "/docs/linux/man/1-texifyjava/", "title": "texifyjava(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412839, "section": "1", "name": "texifylex", "url": "/docs/linux/man/1-texifylex/", "title": "texifylex(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412840, "section": "1", "name": "texifylisp", "url": "/docs/linux/man/1-texifylisp/", "title": "texifylisp(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412841, "section": "1", "name": "texifylogla", "url": "/docs/linux/man/1-texifylogla/", "title": "texifylogla(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412842, "section": "1", "name": "texifymatlab", "url": "/docs/linux/man/1-texifymatlab/", "title": "texifymatlab(1)", "description": "texify – format code for use with LaTeX"}
