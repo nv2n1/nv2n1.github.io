@@ -1,0 +1,118 @@
+---
+title: "Algorithm::SVM(3)"
+name: "algorithm-svm"
+section: "3"
+letter: "a"
+url: "/docs/linux/man/3-algorithm-svm/"
+description: "Algorithm::SVM – Perl bindings for the libsvm Support Vector Machine library."
+---
+
+<p>Algorithm::SVM – Perl bindings for the libsvm Support Vector Machine library.</p> <h2>SYNOPSIS</h2>
+<pre><code>  use Algorithm::SVM;
+  # Load the model stored in the file 'sample.model'
+  $svm = new Algorithm::SVM(Model =&gt; 'sample.model');
+  # Classify a dataset.
+  $ds1 = new Algorithm::SVM::DataSet(Label =&gt; 1,
+                                     Data  =&gt; [0.12, 0.25, 0.33, 0.98]);
+  $res = $svm-&gt;predict($ds);
+  # Train a new SVM on some new datasets.
+  $svm-&gt;train(@tset);
+  # Change some of the SVM parameters.
+  $svm-&gt;gamma(64);
+  $svm-&gt;C(8);
+  # Retrain the SVM with the new parameters.
+  $svm-&gt;retrain();
+  # Perform cross validation on the training set.
+  $accuracy = $svm-&gt;validate(5);
+  # Save the model to a file.
+  $svm-&gt;save('new-sample.model');
+  # Load a saved model from a file.
+  $svm-&gt;load('new-sample.model');
+  # Retrieve the number of classes.
+  $num = $svm-&gt;getNRClass();
+  # Retrieve labels for dataset classes
+  (@labels) = $svm-&gt;getLabels();
+  # Probabilty for regression models, see below for details
+  $prob = $svm-&gt;getSVRProbability();</code></pre><h2>DESCRIPTION</h2>
+<p>Algorithm::SVM implements a Support Vector Machine for Perl. Support Vector Machines provide a method for creating classifcation functions from a set of labeled training data, from which predictions can be made for subsequent data sets.</p> <h2>CONSTRUCTOR</h2>
+<pre>  # Load an existing SVM.
+  $svm = new Algorithm::SVM(Model  =&gt; 'sample.model');
+  # Create a new SVM with the specified parameters.
+  $svm = new Algorithm::SVM(Type   =&gt; 'C-SVC',
+                            Kernel =&gt; 'radial',
+                            Gamma  =&gt; 64,
+                            C      =&gt; 8);
+</pre>
+<p>An Algorithm::SVM object can be created in one of two ways - an existing SVM can be loaded from a file, or a new SVM can be created an trained on a dataset.</p>
+<p>An existing SVM is loaded from a file using the Model named parameter. The model file should be of the format produced by the svm-train program (distributed with the libsvm library) or from the $svm-&gt;<b>save()</b> method.</p>
+<p>New SVM's can be created using the following parameters:</p>
+
+<pre>  Type    - The type of SVM that should be created.  Possible values are:
+            'C-SVC', 'nu-SVC', 'one-class', 'epsilon-SVR' and 'nu-SVR'.
+            Default os 'C-SVC'.
+  Kernel  - The type of kernel to be used in the SVM.  Possible values
+            are: 'linear', 'polynomial', 'radial' and 'sigmoid'.
+            Default is 'radial'.
+  Degree  - Sets the degree in the kernel function.  Default is 3.
+  Gamma   - Sets the gamme in the kernel function.  Default is 1/k,
+            where k is the number of training sets.
+  Coef0   - Sets the Coef0 in the kernel function.  Default is 0.
+  Nu      - Sets the nu parameter for nu-SVC SVM's, one-class SVM's
+            and nu-SVR SVM's.  Default is 0.5.
+  Epsilon - Sets the epsilon in the loss function of epsilon-SVR's.
+            Default is 0.1.
+</pre>
+<p>For a more detailed explanation of what the above parameters actually do, refer to the documentation distributed with libsvm.</p> <h2>METHODS</h2>
+<pre>  $svm-&gt;degree($degree);
+  $svm-&gt;gamma($gamma);
+  $svm-&gt;coef0($coef0);
+  $svm-&gt;C($C);
+  $svm-&gt;nu($nu);
+  $svm-&gt;epsilon($epsilon);
+  $svm-&gt;kernel_type($ktype);
+  $svm-&gt;svm_type($svmtype);
+  $svm-&gt;retrain();
+</pre>
+<p>The Algorithm::SVM object provides accessor methods for the various SVM parameters. When a value is provided to the method, the object will attempt to set the corresponding SVM parameter. If no value is provided, the current value will be returned. See the constructor documentation for a description of appropriate values.</p>
+<p>The retrain method should be called if any of the parameters are modified from their initial values so as to rebuild the model with the new values. Note that you can only retrain an SVM if you've previously trained the SVM on a dataset. (ie. You can't currently retrain a model loaded with the load method.) The method will return a true value if the retraining was successful and a false value otherwise.</p>
+
+<pre>  $res = $svm-&gt;predict($ds);
+</pre>
+<p>The predict method is used to classify a set of data according to the loaded model. The method accepts a single parameter, which should be an Algorithm::SVM::DataSet object. Returns a floating point number corresponding to the predicted value.</p>
+
+<pre>  $res = $svm-&gt;predict_value($ds);
+</pre>
+<p>The predict_value method works similar to predict, but returns a floating point value corresponding to the output of the trained SVM. For a linear kernel, this can be used to reconstruct the weights for each attribute as follows: the bias of the linear function is returned when calling predict_value on an empty dataset (all zeros), and by setting each variable in turn to one and all others to zero, you get one value per attribute which corresponds to bias + weight_i. By subtracting the bias, the final linear model is obtained as sum of (weight_i * attr_i) plus bias. The sign of this value corresponds to the binary prediction.</p>
+
+<pre>  $svm-&gt;save($filename);
+</pre>
+<p>Saves the currently loaded model to the specified filename. Returns a false value on failure, and truth value on success.</p>
+
+<pre>  $svm-&gt;load($filename);
+</pre>
+<p>Loads a model from the specified filename. Returns a false value on failure, and truth value on success.</p>
+
+<pre>  $svm-&gt;train(@tset);
+</pre>
+<p>Trains the SVM on a set of Algorithm::SVM::DataSet objects. @tset should be an array of Algorithm::SVM::DataSet objects.</p>
+
+<pre>  $accuracy = $svm-&gt;validate(5);
+</pre>
+<p>Performs cross validation on the training set. If an argument is provided, the set is partioned into n subsets, and validated against one another. Returns a floating point number representing the accuracy of the validation.</p>
+
+<pre>  $num = $svm-&gt;getNRClass();
+</pre>
+<p>For a classification model, this function gives the number of classes. For a regression or a one-class model, 2 is returned.</p>
+
+<pre>  (@labels) = $svm-&gt;getLabels();
+</pre>
+<p>For a classification model, this function returns the name of the labels in an array. For regression and one-class models undef is returned.</p>
+
+<pre>  $prob = $svm-&gt;getSVRProbability();
+</pre>
+<p>For a regression model with probability information, this function outputs a value sigma &gt; 0. For test data, we consider the probability model: target value = predicted value + z, z: Laplace distribution e^(-|z|/sigma)/2sigma)</p>
+<p>If the model is not for svr or does not contain required information, undef is returned.</p> <h2>MAINTAINER</h2>
+<p>Matthew Laird &lt;matt@brinkman.mbb.sfu.ca&gt; Alexander K. Seewald &lt;alex@seewald.at&gt;</p> <h2>SEE ALSO</h2>
+<p>Algorithm::SVM::DataSet and the libsvm homepage: http://www.csie.ntu.edu.tw/~cjlin/libsvm/</p> <h2>ACKNOWLEDGEMENTS</h2>
+<p>Thanks go out to Fiona Brinkman and the other members of the Simon Fraser University Brinkman Laboratory for providing me the opportunity to develop this module. Additional thanks go to Chih-Jen Lin, one of the libsvm authors, for being particularly helpful during the development process.</p>
+<p>As well to Dr. Alexander K. Seewald of Seewald Solutions for many bug fixes, new test cases, and lowering the memory footprint by a factor of 20. Thank you very much!</p>
