@@ -116418,3 +116418,251 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "6", "name": "sgt-magnets", "url": "/docs/linux/man/6-sgt-magnets/", "title": "sgt-magnets(6)", "description": "sgt-magnets – Magnet-placing puzzle"}
+{"id": 411614, "section": "6", "name": "sgt-map", "url": "/docs/linux/man/6-sgt-map/", "title": "sgt-map(6)", "description": "sgt-map – Map-colouring puzzle"}
+{"id": 411615, "section": "6", "name": "sgt-mines", "url": "/docs/linux/man/6-sgt-mines/", "title": "sgt-mines(6)", "description": "sgt-mines – Mine-finding puzzle"}
+{"id": 411616, "section": "6", "name": "sgt-mosaic", "url": "/docs/linux/man/6-sgt-mosaic/", "title": "sgt-mosaic(6)", "description": "sgt-mosaic – Grid-filling puzzle"}
+{"id": 411617, "section": "6", "name": "sgt-net", "url": "/docs/linux/man/6-sgt-net/", "title": "sgt-net(6)", "description": "sgt-net – Network jigsaw puzzle"}
+{"id": 411618, "section": "6", "name": "sgt-netslide", "url": "/docs/linux/man/6-sgt-netslide/", "title": "sgt-netslide(6)", "description": "sgt-netslide – Toroidal sliding network puzzle"}
+{"id": 411619, "section": "6", "name": "sgt-palisade", "url": "/docs/linux/man/6-sgt-palisade/", "title": "sgt-palisade(6)", "description": "sgt-palisade – Grid-division puzzle"}
+{"id": 411620, "section": "6", "name": "sgt-pattern", "url": "/docs/linux/man/6-sgt-pattern/", "title": "sgt-pattern(6)", "description": "sgt-pattern – Pattern puzzle"}
+{"id": 411621, "section": "6", "name": "sgt-pearl", "url": "/docs/linux/man/6-sgt-pearl/", "title": "sgt-pearl(6)", "description": "sgt-pearl – Loop-drawing puzzle"}
+{"id": 411622, "section": "6", "name": "sgt-pegs", "url": "/docs/linux/man/6-sgt-pegs/", "title": "sgt-pegs(6)", "description": "sgt-pegs – Peg solitaire puzzle"}
+{"id": 411623, "section": "6", "name": "sgt-range", "url": "/docs/linux/man/6-sgt-range/", "title": "sgt-range(6)", "description": "sgt-range – Visible-distance puzzle"}
+{"id": 411624, "section": "6", "name": "sgt-rect", "url": "/docs/linux/man/6-sgt-rect/", "title": "sgt-rect(6)", "description": "sgt-rect – Rectangles puzzle"}
+{"id": 411625, "section": "6", "name": "sgt-samegame", "url": "/docs/linux/man/6-sgt-samegame/", "title": "sgt-samegame(6)", "description": "sgt-samegame – Block-clearing puzzle"}
+{"id": 411626, "section": "6", "name": "sgt-signpost", "url": "/docs/linux/man/6-sgt-signpost/", "title": "sgt-signpost(6)", "description": "sgt-signpost – Square-connecting puzzle"}
+{"id": 411627, "section": "6", "name": "sgt-singles", "url": "/docs/linux/man/6-sgt-singles/", "title": "sgt-singles(6)", "description": "sgt-singles – Number-removing puzzle"}
+{"id": 411628, "section": "6", "name": "sgt-sixteen", "url": "/docs/linux/man/6-sgt-sixteen/", "title": "sgt-sixteen(6)", "description": "sgt-sixteen – Toroidal sliding block puzzle"}
+{"id": 411629, "section": "6", "name": "sgt-slant", "url": "/docs/linux/man/6-sgt-slant/", "title": "sgt-slant(6)", "description": "sgt-slant – Maze-drawing puzzle"}
+{"id": 411630, "section": "6", "name": "sgt-solo", "url": "/docs/linux/man/6-sgt-solo/", "title": "sgt-solo(6)", "description": "sgt-solo – Number placement puzzle"}
+{"id": 411631, "section": "6", "name": "sgt-tents", "url": "/docs/linux/man/6-sgt-tents/", "title": "sgt-tents(6)", "description": "sgt-tents – Tent-placing puzzle"}
+{"id": 411632, "section": "6", "name": "sgt-towers", "url": "/docs/linux/man/6-sgt-towers/", "title": "sgt-towers(6)", "description": "sgt-towers – Tower-placing Latin square puzzle"}
+{"id": 411633, "section": "6", "name": "sgt-tracks", "url": "/docs/linux/man/6-sgt-tracks/", "title": "sgt-tracks(6)", "description": "sgt-tracks – Path-finding railway track puzzle"}
+{"id": 411634, "section": "6", "name": "sgt-twiddle", "url": "/docs/linux/man/6-sgt-twiddle/", "title": "sgt-twiddle(6)", "description": "sgt-twiddle – Rotational sliding block puzzle"}
+{"id": 411635, "section": "6", "name": "sgt-undead", "url": "/docs/linux/man/6-sgt-undead/", "title": "sgt-undead(6)", "description": "sgt-undead – Monster-placing puzzle"}
+{"id": 411636, "section": "6", "name": "sgt-unequal", "url": "/docs/linux/man/6-sgt-unequal/", "title": "sgt-unequal(6)", "description": "sgt-unequal – Latin square puzzle"}
+{"id": 411637, "section": "6", "name": "sgt-unruly", "url": "/docs/linux/man/6-sgt-unruly/", "title": "sgt-unruly(6)", "description": "sgt-unruly – Black and white grid puzzle"}
+{"id": 411638, "section": "6", "name": "sgt-untangle", "url": "/docs/linux/man/6-sgt-untangle/", "title": "sgt-untangle(6)", "description": "sgt-untangle – Planar graph layout puzzle"}
+{"id": 411639, "section": "6", "name": "sl", "url": "/docs/linux/man/6-sl/", "title": "sl(6)", "description": "sl – display animations aimed to correct users who accidentally enter sl instead of ls."}
+{"id": 411640, "section": "6", "name": "snake4", "url": "/docs/linux/man/6-snake4/", "title": "snake4(6)", "description": "snake4, snake4scores – Game starring a fruit-eating snake."}
+{"id": 411641, "section": "6", "name": "snake4scores", "url": "/docs/linux/man/6-snake4scores/", "title": "snake4scores(6)", "description": "snake4, snake4scores – Game starring a fruit-eating snake."}
+{"id": 411642, "section": "6", "name": "taradino", "url": "/docs/linux/man/6-taradino/", "title": "taradino(6)", "description": "taradino – SDL2 port of Rise of the Triad"}
+{"id": 411643, "section": "6", "name": "taradino-shareware", "url": "/docs/linux/man/6-taradino-shareware/", "title": "taradino-shareware(6)", "description": "taradino-shareware – SDL2 port of Rise of the Triad"}
+{"id": 411644, "section": "6", "name": "warmux-index-server", "url": "/docs/linux/man/6-warmux-index-server/", "title": "warmux-index-server(6)", "description": "warmux-index-server – WarMUX index server"}
+{"id": 411645, "section": "6", "name": "warmux-server", "url": "/docs/linux/man/6-warmux-server/", "title": "warmux-server(6)", "description": "warmux-server – WarMUX server"}
+{"id": 411646, "section": "6", "name": "wxlauncher", "url": "/docs/linux/man/6-wxlauncher/", "title": "wxlauncher(6)", "description": "wxlauncher – launcher for the Freespace 2 Source Code Project"}
+{"id": 411647, "section": "6", "name": "xabacus", "url": "/docs/linux/man/6-xabacus/", "title": "xabacus(6)", "description": "xabacus – Abacus X widget"}
+{"id": 411648, "section": "6", "name": "xgalaga", "url": "/docs/linux/man/6-xgalaga/", "title": "xgalaga(6)", "description": "xgalaga – X11 version of the famous Galaga game"}
+{"id": 411649, "section": "6", "name": "xgalaga-hyperspace", "url": "/docs/linux/man/6-xgalaga-hyperspace/", "title": "xgalaga-hyperspace(6)", "description": "xgalaga – X11 version of the famous Galaga game"}
+{"id": 411650, "section": "6", "name": "xlincity", "url": "/docs/linux/man/6-xlincity/", "title": "xlincity(6)", "description": "lincity, xlincity – a city/country simulation game."}
+{"id": 411651, "section": "6", "name": "xmabacus", "url": "/docs/linux/man/6-xmabacus/", "title": "xmabacus(6)", "description": "xabacus – Abacus X widget"}
+{"id": 411652, "section": "6", "name": "xvier", "url": "/docs/linux/man/6-xvier/", "title": "xvier(6)", "description": "xvier – a X11 board game."}
+{"id": 411653, "section": "6", "name": "xvier_prog", "url": "/docs/linux/man/6-xvier_prog/", "title": "xvier_prog(6)", "description": "xvier – a X11 board game."}
+{"id": 411654, "section": "7", "name": "buildbot-worker", "url": "/docs/linux/man/7-buildbot-worker/", "title": "buildbot-worker(7)", "description": "buildbot-worker – worker instances creation, upgrade and management"}
+{"id": 411655, "section": "7", "name": "catgirl", "url": "/docs/linux/man/7-catgirl/", "title": "catgirl(7)", "description": "catgirl – IRC client"}
+{"id": 411656, "section": "7", "name": "claws-mail-perl-filter", "url": "/docs/linux/man/7-claws-mail-perl-filter/", "title": "claws-mail-perl-filter(7)", "description": "cm_perl – A Perl Plugin for Claws Mail"}
+{"id": 411657, "section": "7", "name": "glasscoder-ipc", "url": "/docs/linux/man/7-glasscoder-ipc/", "title": "glasscoder-ipc(7)", "description": "glasscoder-ipc – IPC methods for the GlassCoder stream encoder"}
+{"id": 411658, "section": "7", "name": "graudit", "url": "/docs/linux/man/7-graudit/", "title": "graudit(7)", "description": "graudit signatures – syntax and composition"}
+{"id": 411659, "section": "7", "name": "lg_intro", "url": "/docs/linux/man/7-lg_intro/", "title": "lg_intro(7)", "description": "lg_intro – introduction to the looking glass"}
+{"id": 411660, "section": "7", "name": "pkcs11sign", "url": "/docs/linux/man/7-pkcs11sign/", "title": "pkcs11sign(7)", "description": "pkcs11sign – OpenSSL PKCS#11 sign provider module"}
+{"id": 411661, "section": "7", "name": "simriscparams", "url": "/docs/linux/man/7-simriscparams/", "title": "simriscparams(7)", "description": "simriscparams – The description of the configuration files"}
+{"id": 411662, "section": "7", "name": "sndio", "url": "/docs/linux/man/7-sndio/", "title": "sndio(7)", "description": "sndio – audio and MIDI device descriptors"}
+{"id": 411663, "section": "7", "name": "sshguard-setup", "url": "/docs/linux/man/7-sshguard-setup/", "title": "sshguard-setup(7)", "description": "sshguard-setup – setting up SSHGuard on your system"}
+{"id": 411664, "section": "7", "name": "tntnet-xml", "url": "/docs/linux/man/7-tntnet-xml/", "title": "tntnet.xml(7)", "description": "tntnet.xml – configuration file for tntnet(8)"}
+{"id": 411665, "section": "7", "name": "vf1-tutorial", "url": "/docs/linux/man/7-vf1-tutorial/", "title": "vf1-tutorial(7)", "description": "vf1-tutorial – a tutorial for the vf1(1) command line gopher client"}
+{"id": 411666, "section": "7", "name": "xwiimote", "url": "/docs/linux/man/7-xwiimote/", "title": "xwiimote(7)", "description": "XWiimote – Nintendo Wii Remote Linux Device Driver"}
+{"id": 411667, "section": "8", "name": "acngfs", "url": "/docs/linux/man/8-acngfs/", "title": "acngfs(8)", "description": "acngfs – Virtual file system for use with apt-cacher-ng"}
+{"id": 411668, "section": "8", "name": "afsd-fuse", "url": "/docs/linux/man/8-afsd-fuse/", "title": "afsd.fuse(8)", "description": "afsd, afsd.fuse – Initializes the Cache Manager and starts related daemons"}
+{"id": 411669, "section": "8", "name": "aprsdigi", "url": "/docs/linux/man/8-aprsdigi/", "title": "aprsdigi(8)", "description": "aprsdigi – APRS((Tm)) digipeater"}
+{"id": 411670, "section": "8", "name": "aprsmon", "url": "/docs/linux/man/8-aprsmon/", "title": "aprsmon(8)", "description": "aprsmon – monitor APRS AX.25 traffic for javAPRS"}
+{"id": 411671, "section": "8", "name": "aprx", "url": "/docs/linux/man/8-aprx/", "title": "aprx(8)", "description": "Aprx-2 – An APRS iGate application with integrated Digipeater."}
+{"id": 411672, "section": "8", "name": "aprx-stat", "url": "/docs/linux/man/8-aprx-stat/", "title": "aprx-stat(8)", "description": "aprx-stat – statistics utility for aprx(8)"}
+{"id": 411673, "section": "8", "name": "apt-cacher-ng", "url": "/docs/linux/man/8-apt-cacher-ng/", "title": "apt-cacher-ng(8)", "description": "apt-cacher-ng – caching proxy for software package downloads"}
+{"id": 411674, "section": "8", "name": "apt-dater", "url": "/docs/linux/man/8-apt-dater/", "title": "apt-dater(8)", "description": "apt-dater – terminal-based remote package update manager"}
+{"id": 411675, "section": "8", "name": "apt-forktracer", "url": "/docs/linux/man/8-apt-forktracer/", "title": "apt-forktracer(8)", "description": "apt-forktracer – a utility for managing package versions"}
+{"id": 411676, "section": "8", "name": "aptitude", "url": "/docs/linux/man/8-aptitude/", "title": "aptitude(8)", "description": "aptitude – high-level interface to the package manager"}
+{"id": 411677, "section": "8", "name": "aptitude-robot", "url": "/docs/linux/man/8-aptitude-robot/", "title": "aptitude-robot(8)", "description": "aptitude-robot – automate package choice management"}
+{"id": 411678, "section": "8", "name": "aptitude-robot-session", "url": "/docs/linux/man/8-aptitude-robot-session/", "title": "aptitude-robot-session(8)", "description": "aptitude-robot-session – call aptitude-robot non-interactively"}
+{"id": 411679, "section": "8", "name": "arno-iptables-firewall", "url": "/docs/linux/man/8-arno-iptables-firewall/", "title": "arno-iptables-firewall(8)", "description": "arno-iptables-firewall – Single- & multi-homed firewall script with DSL/ADSL support."}
+{"id": 411680, "section": "8", "name": "authbind-helper", "url": "/docs/linux/man/8-authbind-helper/", "title": "authbind-helper(8)", "description": "authbind-helper – helper program to bind sockets to privileged ports without root"}
+{"id": 411681, "section": "8", "name": "autolog", "url": "/docs/linux/man/8-autolog/", "title": "autolog(8)", "description": "autolog – Log out idle users"}
+{"id": 411682, "section": "8", "name": "axmail", "url": "/docs/linux/man/8-axmail/", "title": "axmail(8)", "description": "axMail – A powerful but simple SMTP plugin for URONode."}
+{"id": 411683, "section": "8", "name": "barada-add", "url": "/docs/linux/man/8-barada-add/", "title": "barada-add(8)", "description": "barada-add – Add a secret key and pin for HOTP authentication"}
+{"id": 411684, "section": "8", "name": "btrfs-assistant", "url": "/docs/linux/man/8-btrfs-assistant/", "title": "btrfs-assistant(8)", "description": "btrfs-assistant – manual page for Btrfs Assistant 2.1 btfrs-assistant-bin btrfs-assistant-launcher"}
+{"id": 411685, "section": "8", "name": "btrfs-assistant-bin", "url": "/docs/linux/man/8-btrfs-assistant-bin/", "title": "btrfs-assistant-bin(8)", "description": "btrfs-assistant – manual page for Btrfs Assistant 2.1 btfrs-assistant-bin btrfs-assistant-launcher"}
+{"id": 411686, "section": "8", "name": "btrfs-assistant-launcher", "url": "/docs/linux/man/8-btrfs-assistant-launcher/", "title": "btrfs-assistant-launcher(8)", "description": "btrfs-assistant – manual page for Btrfs Assistant 2.1 btfrs-assistant-bin btrfs-assistant-launcher"}
+{"id": 411687, "section": "8", "name": "bumblebeed", "url": "/docs/linux/man/8-bumblebeed/", "title": "bumblebeed(8)", "description": "bumblebeed – bumblebee daemon"}
+{"id": 411688, "section": "8", "name": "checkpassword-login", "url": "/docs/linux/man/8-checkpassword-login/", "title": "checkpassword.login(8)", "description": "checkpassword – check a password"}
+{"id": 411689, "section": "8", "name": "cinder-api", "url": "/docs/linux/man/8-cinder-api/", "title": "cinder-api(8)", "description": "cinder-api – frontend API server for cinder"}
+{"id": 411690, "section": "8", "name": "cinder-manage", "url": "/docs/linux/man/8-cinder-manage/", "title": "cinder-manage(8)", "description": "cinder-manage – manages the cinder daemons"}
+{"id": 411691, "section": "8", "name": "cinder-rootwrap", "url": "/docs/linux/man/8-cinder-rootwrap/", "title": "cinder-rootwrap(8)", "description": "cinder-rootwrap – Authorizes and executes sudo commands on cinder's behalf"}
+{"id": 411692, "section": "8", "name": "cinder-scheduler", "url": "/docs/linux/man/8-cinder-scheduler/", "title": "cinder-scheduler(8)", "description": "cinder-api – frontend API server for cinder"}
+{"id": 411693, "section": "8", "name": "cinder-volume", "url": "/docs/linux/man/8-cinder-volume/", "title": "cinder-volume(8)", "description": "cinder-api – frontend API server for cinder"}
+{"id": 411694, "section": "8", "name": "clamsmtpd", "url": "/docs/linux/man/8-clamsmtpd/", "title": "clamsmtpd(8)", "description": "clamsmtpd – an SMTP server for scanning viruses via clamd"}
+{"id": 411695, "section": "8", "name": "cpigs", "url": "/docs/linux/man/8-cpigs/", "title": "cpigs(8)", "description": "cpigs – Show which installed packages occupy the most variable space"}
+{"id": 411696, "section": "8", "name": "cruft", "url": "/docs/linux/man/8-cruft/", "title": "cruft(8)", "description": "cruft – Check the filesystem for cruft (missing and unexplained files)"}
+{"id": 411697, "section": "8", "name": "csync2", "url": "/docs/linux/man/8-csync2/", "title": "csync2(8)", "description": "csync2 – cluster synchronization tool, 2nd generation"}
+{"id": 411698, "section": "8", "name": "csync2-compare", "url": "/docs/linux/man/8-csync2-compare/", "title": "csync2-compare(8)", "description": "csync2-compare – simulate a directory sync between two hosts"}
+{"id": 411699, "section": "8", "name": "csysdig", "url": "/docs/linux/man/8-csysdig/", "title": "csysdig(8)", "description": "csysdig"}
+{"id": 411700, "section": "8", "name": "curvedns", "url": "/docs/linux/man/8-curvedns/", "title": "curvedns(8)", "description": "curvedns – high-speed high-security elliptic-curve cryptography DNS server"}
+{"id": 411701, "section": "8", "name": "cyrus-httpd", "url": "/docs/linux/man/8-cyrus-httpd/", "title": "cyrus-httpd(8)", "description": "httpd – Cyrus IMAP documentation"}
+{"id": 411702, "section": "8", "name": "daemonlogger", "url": "/docs/linux/man/8-daemonlogger/", "title": "daemonlogger(8)", "description": "daemonlogger – program capture packets from an interface and log or rewrite them"}
+{"id": 411703, "section": "8", "name": "damnit", "url": "/docs/linux/man/8-damnit/", "title": "damnit(8)", "description": "damnit – DAtabase MaNagement InTerface"}
+{"id": 411704, "section": "8", "name": "danted", "url": "/docs/linux/man/8-danted/", "title": "danted(8)", "description": "danted – network proxyserver"}
+{"id": 411705, "section": "8", "name": "dbab-add-list", "url": "/docs/linux/man/8-dbab-add-list/", "title": "dbab-add-list(8)", "description": "dbab – dnsmasq based ad blocking"}
+{"id": 411706, "section": "8", "name": "dbab-chk-list", "url": "/docs/linux/man/8-dbab-chk-list/", "title": "dbab-chk-list(8)", "description": "dbab – dnsmasq based ad blocking"}
+{"id": 411707, "section": "8", "name": "dbab-get-list", "url": "/docs/linux/man/8-dbab-get-list/", "title": "dbab-get-list(8)", "description": "dbab – dnsmasq based ad blocking"}
+{"id": 411708, "section": "8", "name": "dbab-svr", "url": "/docs/linux/man/8-dbab-svr/", "title": "dbab-svr(8)", "description": "dbab – dnsmasq based ad blocking"}
+{"id": 411709, "section": "8", "name": "debsecan-create-cron", "url": "/docs/linux/man/8-debsecan-create-cron/", "title": "debsecan-create-cron(8)", "description": "debsecan-create-cron – Create cron entry for the Debian Security Analyzer"}
+{"id": 411710, "section": "8", "name": "dhcp-add-wpad", "url": "/docs/linux/man/8-dhcp-add-wpad/", "title": "dhcp-add-wpad(8)", "description": "dbab – dnsmasq based ad blocking"}
+{"id": 411711, "section": "8", "name": "dhcp_probe", "url": "/docs/linux/man/8-dhcp_probe/", "title": "dhcp_probe(8)", "description": "dhcp_probe – locate DCHP and BootP servers on a directly-attached network"}
+{"id": 411712, "section": "8", "name": "dhelp_parse", "url": "/docs/linux/man/8-dhelp_parse/", "title": "dhelp_parse(8)", "description": "dhelp_parse – Debian online help parser"}
+{"id": 411713, "section": "8", "name": "dizzy-render", "url": "/docs/linux/man/8-dizzy-render/", "title": "dizzy-render(8)", "description": "dizzy-render – seed a directory with cached texture files"}
+{"id": 411714, "section": "8", "name": "dkimpy-milter", "url": "/docs/linux/man/8-dkimpy-milter/", "title": "dkimpy-milter(8)", "description": "dkimpy – DKIM signing and verifying filter for MTAs"}
+{"id": 411715, "section": "8", "name": "ebtables-legacy", "url": "/docs/linux/man/8-ebtables-legacy/", "title": "ebtables-legacy(8)", "description": "ebtables-legacy – Ethernet bridge frame table administration (legacy)"}
+{"id": 411716, "section": "8", "name": "ebtables-legacy-restore", "url": "/docs/linux/man/8-ebtables-legacy-restore/", "title": "ebtables-legacy-restore(8)", "description": "ebtables-legacy-restore – Restore Ethernet bridge frame Tables"}
+{"id": 411717, "section": "8", "name": "ebtables-legacy-save", "url": "/docs/linux/man/8-ebtables-legacy-save/", "title": "ebtables-legacy-save(8)", "description": "ebtables-legacy-save – Dump ebtables rules to stdout"}
+{"id": 411718, "section": "8", "name": "eg25-manager", "url": "/docs/linux/man/8-eg25-manager/", "title": "eg25-manager(8)", "description": "eg25-manager – a daemon for managing the Quectel EG25 modem found on the Pine64 PinePhone."}
+{"id": 411719, "section": "8", "name": "fake", "url": "/docs/linux/man/8-fake/", "title": "fake(8)", "description": "fake – IP address takeover tool"}
+{"id": 411720, "section": "8", "name": "fgetty", "url": "/docs/linux/man/8-fgetty/", "title": "fgetty(8)", "description": "fgetty – a small getty for linux"}
+{"id": 411721, "section": "8", "name": "flash-kernel", "url": "/docs/linux/man/8-flash-kernel/", "title": "flash-kernel(8)", "description": "flash-kernel – put kernel and initramfs in boot location"}
+{"id": 411722, "section": "8", "name": "fsck-winregfs", "url": "/docs/linux/man/8-fsck-winregfs/", "title": "fsck.winregfs(8)", "description": "fsck.winregfs – Check a Windows registry file"}
+{"id": 411723, "section": "8", "name": "ftp-proxy", "url": "/docs/linux/man/8-ftp-proxy/", "title": "ftp-proxy(8)", "description": "ftp-proxy – application level proxy for the FTP protocol"}
+{"id": 411724, "section": "8", "name": "fusedisk", "url": "/docs/linux/man/8-fusedisk/", "title": "fusedisk(8)", "description": "fusefile, fusedisk – FUSE file mount for combining file fragments"}
+{"id": 411725, "section": "8", "name": "fusefile", "url": "/docs/linux/man/8-fusefile/", "title": "fusefile(8)", "description": "fusefile, fusedisk – FUSE file mount for combining file fragments"}
+{"id": 411726, "section": "8", "name": "fw_printenv", "url": "/docs/linux/man/8-fw_printenv/", "title": "fw_printenv(8)", "description": "fw_printenv – Tool for printing the environment for the bootloader U-Boot"}
+{"id": 411727, "section": "8", "name": "fw_setenv", "url": "/docs/linux/man/8-fw_setenv/", "title": "fw_setenv(8)", "description": "fw_setenv – Tool for modifying the environment for the bootloader U-Boot"}
+{"id": 411728, "section": "8", "name": "ganesha-rados-cluster-design", "url": "/docs/linux/man/8-ganesha-rados-cluster-design/", "title": "ganesha-rados-cluster-design(8)", "description": "ganesha-rados-cluster-design – Clustered RADOS Recovery Backend Design"}
+{"id": 411729, "section": "8", "name": "ganesha-rados-grace", "url": "/docs/linux/man/8-ganesha-rados-grace/", "title": "ganesha-rados-grace(8)", "description": "ganesha-rados-grace – manipulate the shared grace management database"}
+{"id": 411730, "section": "8", "name": "ganesha-top", "url": "/docs/linux/man/8-ganesha-top/", "title": "ganesha-top(8)", "description": "ganesha-top – A tool for the information monitoring like top"}
+{"id": 411731, "section": "8", "name": "ganesha_conf", "url": "/docs/linux/man/8-ganesha_conf/", "title": "ganesha_conf(8)", "description": "ganesha_conf – Ganesha configuration editor"}
+{"id": 411732, "section": "8", "name": "garb-systemd", "url": "/docs/linux/man/8-garb-systemd/", "title": "garb-systemd(8)", "description": "garb-systemd – systemd start helper for arbitrator daemon"}
+{"id": 411733, "section": "8", "name": "garbd", "url": "/docs/linux/man/8-garbd/", "title": "garbd(8)", "description": "garbd – arbitrator daemon for Galera cluster"}
+{"id": 411734, "section": "8", "name": "gnarwl", "url": "/docs/linux/man/8-gnarwl/", "title": "gnarwl(8)", "description": "gnarwl – GNU Neat Autoreply With LDAP"}
+{"id": 411735, "section": "8", "name": "gomconfig", "url": "/docs/linux/man/8-gomconfig/", "title": "gomconfig(8)", "description": "gomconfig – configuration tool for gom, a generic audio mixer"}
+{"id": 411736, "section": "8", "name": "grml2iso", "url": "/docs/linux/man/8-grml2iso/", "title": "grml2iso(8)", "description": "grml2iso – create a multiboot Grml ISO using grml2usb"}
+{"id": 411737, "section": "8", "name": "grml2usb", "url": "/docs/linux/man/8-grml2usb/", "title": "grml2usb(8)", "description": "grml2usb – install Grml ISO(s) on USB device for booting"}
+{"id": 411738, "section": "8", "name": "grossd", "url": "/docs/linux/man/8-grossd/", "title": "grossd(8)", "description": "grossd – Greylisting of Suspicious Sources - the Server"}
+{"id": 411739, "section": "8", "name": "horst", "url": "/docs/linux/man/8-horst/", "title": "horst(8)", "description": "horst – Highly Optimized Radio Scanning Tool"}
+{"id": 411740, "section": "8", "name": "ifhp", "url": "/docs/linux/man/8-ifhp/", "title": "ifhp(8)", "description": "ifhp – Almost Universal LPRng Print Filter"}
+{"id": 411741, "section": "8", "name": "iiod", "url": "/docs/linux/man/8-iiod/", "title": "iiod(8)", "description": "iiod – Linux Industrial I/O Subsystem daemon"}
+{"id": 411742, "section": "8", "name": "ikectl", "url": "/docs/linux/man/8-ikectl/", "title": "ikectl(8)", "description": "ikectl – control the IKEv2 daemon"}
+{"id": 411743, "section": "8", "name": "iked", "url": "/docs/linux/man/8-iked/", "title": "iked(8)", "description": "iked – Internet Key Exchange version 2 (IKEv2) daemon"}
+{"id": 411744, "section": "8", "name": "imapproxyd", "url": "/docs/linux/man/8-imapproxyd/", "title": "imapproxyd(8)", "description": "imapproxyd – IMAP proxy daemon"}
+{"id": 411745, "section": "8", "name": "innduct", "url": "/docs/linux/man/8-innduct/", "title": "innduct(8)", "description": "innduct – quickly and reliably stream Usenet articles to remote site"}
+{"id": 411746, "section": "8", "name": "innduct-stats-report", "url": "/docs/linux/man/8-innduct-stats-report/", "title": "innduct-stats-report(8)", "description": "innduct-stats-report – summarise transfer statistics logged by innduct"}
+{"id": 411747, "section": "8", "name": "ipa-healthcheck", "url": "/docs/linux/man/8-ipa-healthcheck/", "title": "ipa-healthcheck(8)", "description": "ipa-healthcheck – Check on the health of an IPA installation"}
+{"id": 411748, "section": "8", "name": "ippl", "url": "/docs/linux/man/8-ippl/", "title": "ippl(8)", "description": "ippl – IP Protocols Logger"}
+{"id": 411749, "section": "8", "name": "kdump-config", "url": "/docs/linux/man/8-kdump-config/", "title": "kdump-config(8)", "description": "kdump-config – configure kdump, check status, or save a vmcore file"}
+{"id": 411750, "section": "8", "name": "kinect_fetch_fw", "url": "/docs/linux/man/8-kinect_fetch_fw/", "title": "kinect_fetch_fw(8)", "description": "kinect_fetch_fw – download the Usb Audio Class firmware for the Kinect"}
+{"id": 411751, "section": "8", "name": "kinect_upload_fw", "url": "/docs/linux/man/8-kinect_upload_fw/", "title": "kinect_upload_fw(8)", "description": "kinect_upload_fw – Kinect firmware uploader to have an Usb Audio Class device"}
+{"id": 411752, "section": "8", "name": "krb5-sync", "url": "/docs/linux/man/8-krb5-sync/", "title": "krb5-sync(8)", "description": "krb5-sync – Synchronize passwords and status with Active Directory"}
+{"id": 411753, "section": "8", "name": "krb5-sync-backend", "url": "/docs/linux/man/8-krb5-sync-backend/", "title": "krb5-sync-backend(8)", "description": "krb5-sync-backend – Manipulate Kerberos password and status change queue"}
+{"id": 411754, "section": "8", "name": "ladvd", "url": "/docs/linux/man/8-ladvd/", "title": "ladvd(8)", "description": "ladvd – send link layer advertisements"}
+{"id": 411755, "section": "8", "name": "ladvdc", "url": "/docs/linux/man/8-ladvdc/", "title": "ladvdc(8)", "description": "ladvdc – display link layer advertisements"}
+{"id": 411756, "section": "8", "name": "lbcd", "url": "/docs/linux/man/8-lbcd/", "title": "lbcd(8)", "description": "lbcd – Report system load for remote load balancing"}
+{"id": 411757, "section": "8", "name": "lcmaps_dummy_bad-mod", "url": "/docs/linux/man/8-lcmaps_dummy_bad-mod/", "title": "lcmaps_dummy_bad.mod(8)", "description": "lcmaps_dummy_bad.mod – dummy LCMAPS plugin that always returns failure"}
+{"id": 411758, "section": "8", "name": "lcmaps_dummy_good-mod", "url": "/docs/linux/man/8-lcmaps_dummy_good-mod/", "title": "lcmaps_dummy_good.mod(8)", "description": "lcmaps_dummy_good.mod – dummy LCMAPS plugin that always returns success"}
+{"id": 411759, "section": "8", "name": "lcmaps_verify_proxy-mod", "url": "/docs/linux/man/8-lcmaps_verify_proxy-mod/", "title": "lcmaps_verify_proxy.mod(8)", "description": "lcmaps_verify_proxy.mod – LCMAPS plugin to verify a certificate chain including proxies"}
+{"id": 411760, "section": "8", "name": "lft", "url": "/docs/linux/man/8-lft/", "title": "lft(8)", "description": "lft – display the route packets take to a network host/socket using one of several layer-4 protocols and methods; optionally show heuristic network information in transitu"}
+{"id": 411761, "section": "8", "name": "lightdm-gtk-greeter-settings", "url": "/docs/linux/man/8-lightdm-gtk-greeter-settings/", "title": "lightdm-gtk-greeter-settings(8)", "description": "lightdm-gtk-greeter-settings – Settings editor for LightDM GTK+ Greeter"}
+{"id": 411762, "section": "8", "name": "lightdm-gtk-greeter-settings-pkexec", "url": "/docs/linux/man/8-lightdm-gtk-greeter-settings-pkexec/", "title": "lightdm-gtk-greeter-settings-pkexec(8)", "description": "lightdm-gtk-greeter-settings – Settings editor for LightDM GTK+ Greeter"}
+{"id": 411763, "section": "8", "name": "lookupconfig", "url": "/docs/linux/man/8-lookupconfig/", "title": "lookupconfig(8)", "description": "lookupconfig – program to create index files for lookup program."}
+{"id": 411764, "section": "8", "name": "lsmdev", "url": "/docs/linux/man/8-lsmdev/", "title": "lsmdev(8)", "description": "mdevctl – Mediated device management utility"}
+{"id": 411765, "section": "8", "name": "luckybackup", "url": "/docs/linux/man/8-luckybackup/", "title": "luckybackup(8)", "description": "luckybackup – a powerful, fast and reliable backup & sync tool"}
+{"id": 411766, "section": "8", "name": "luckybackup-pkexec", "url": "/docs/linux/man/8-luckybackup-pkexec/", "title": "luckybackup-pkexec(8)", "description": "luckybackup – a powerful, fast and reliable backup & sync tool"}
+{"id": 411767, "section": "8", "name": "m-a", "url": "/docs/linux/man/8-m-a/", "title": "m-a(8)", "description": "module-assistant – manage kernel modules packages"}
+{"id": 411768, "section": "8", "name": "macipgw", "url": "/docs/linux/man/8-macipgw/", "title": "macipgw(8)", "description": "macipgw – MacIP Gateway Daemon"}
+{"id": 411769, "section": "8", "name": "mdevctl", "url": "/docs/linux/man/8-mdevctl/", "title": "mdevctl(8)", "description": "mdevctl – Mediated device management utility"}
+{"id": 411770, "section": "8", "name": "mdnsd", "url": "/docs/linux/man/8-mdnsd/", "title": "mdnsd(8)", "description": "mdnsd – small multicast DNS daemon"}
+{"id": 411771, "section": "8", "name": "mfsgui", "url": "/docs/linux/man/8-mfsgui/", "title": "mfsgui(8)", "description": "mfsgui – start, restart or stop MooseFS GUI server"}
+{"id": 411772, "section": "8", "name": "mfsmetalogger", "url": "/docs/linux/man/8-mfsmetalogger/", "title": "mfsmetalogger(8)", "description": "mfsmetalogger – start, restart or stop MooseFS metalogger process"}
+{"id": 411773, "section": "8", "name": "minicoredumper_trigger", "url": "/docs/linux/man/8-minicoredumper_trigger/", "title": "minicoredumper_trigger(8)", "description": "minicoredumper_trigger – a tool to trigger dumps for all applications using libminicoredumper(7)."}
+{"id": 411774, "section": "8", "name": "mmc_format", "url": "/docs/linux/man/8-mmc_format/", "title": "mmc_format(8)", "description": "mmc_format – format optical media"}
+{"id": 411775, "section": "8", "name": "module-assistant", "url": "/docs/linux/man/8-module-assistant/", "title": "module-assistant(8)", "description": "module-assistant – manage kernel modules packages"}
+{"id": 411776, "section": "8", "name": "mount-winregfs", "url": "/docs/linux/man/8-mount-winregfs/", "title": "mount.winregfs(8)", "description": "winregfs – Windows registry FUSE filesystem"}
+{"id": 411777, "section": "8", "name": "mythtv-update-motd", "url": "/docs/linux/man/8-mythtv-update-motd/", "title": "mythtv-update-motd(8)", "description": "mythtv-update-motd – update the MOTD with a MythTV backend status"}
+{"id": 411778, "section": "8", "name": "nagios4", "url": "/docs/linux/man/8-nagios4/", "title": "nagios4(8)", "description": "nagios4 – network/systems status monitoring daemon"}
+{"id": 411779, "section": "8", "name": "nagios4stats", "url": "/docs/linux/man/8-nagios4stats/", "title": "nagios4stats(8)", "description": "nagios4stats – report statistics information from the nagios system"}
+{"id": 411780, "section": "8", "name": "newfs_udf", "url": "/docs/linux/man/8-newfs_udf/", "title": "newfs_udf(8)", "description": "newfs_udf – construct a new UDF file system"}
+{"id": 411781, "section": "8", "name": "npd6", "url": "/docs/linux/man/8-npd6/", "title": "npd6(8)", "description": "npd6 – neighbor proxy daemon ipv6"}
+{"id": 411782, "section": "8", "name": "nsca-ng", "url": "/docs/linux/man/8-nsca-ng/", "title": "nsca-ng(8)", "description": "nsca-ng – monitoring command acceptor"}
+{"id": 411783, "section": "8", "name": "pam-tmpdir-helper", "url": "/docs/linux/man/8-pam-tmpdir-helper/", "title": "pam-tmpdir-helper(8)", "description": "pam-tmpdir-helper – create safe temporary directory"}
+{"id": 411784, "section": "8", "name": "pam_barada", "url": "/docs/linux/man/8-pam_barada/", "title": "pam_barada(8)", "description": "pam_barada – PAM module to allow HOTP authentication"}
+{"id": 411785, "section": "8", "name": "pam_google_authenticator", "url": "/docs/linux/man/8-pam_google_authenticator/", "title": "pam_google_authenticator(8)", "description": "pam_google_authenticator – PAM module for Google two-factor authentication"}
+{"id": 411786, "section": "8", "name": "pam_tmpdir", "url": "/docs/linux/man/8-pam_tmpdir/", "title": "pam_tmpdir(8)", "description": "pam_tmpdir – PAM module for creating a secure directory for users' temporary files"}
+{"id": 411787, "section": "8", "name": "piboot-try", "url": "/docs/linux/man/8-piboot-try/", "title": "piboot-try(8)", "description": "piboot-try – manages A/B boot assets for the Raspberry Pi bootloader"}
+{"id": 411788, "section": "8", "name": "pimpstat", "url": "/docs/linux/man/8-pimpstat/", "title": "pimpstat(8)", "description": "pimpstat – IMAP Proxy statistics"}
+{"id": 411789, "section": "8", "name": "pkgos-alioth-new-git", "url": "/docs/linux/man/8-pkgos-alioth-new-git/", "title": "pkgos-alioth-new-git(8)", "description": "pkgos-alioth-new-git – create a new Git repository out of your current working tree on Alioth."}
+{"id": 411790, "section": "8", "name": "pkgos-alternative-bin", "url": "/docs/linux/man/8-pkgos-alternative-bin/", "title": "pkgos-alternative-bin(8)", "description": "pkgos-alternative-bin – add alternative(s) simlink ( see update-alternatives(8) ) of the python (version 2 and 3) target package in the debian/{post{inst,rm},prerm} files and suggest additions to debian/rules."}
+{"id": 411791, "section": "8", "name": "pkgos-bb", "url": "/docs/linux/man/8-pkgos-bb/", "title": "pkgos-bb(8)", "description": "pkgos-bb – backport package from defined distribution."}
+{"id": 411792, "section": "8", "name": "pkgos-bop", "url": "/docs/linux/man/8-pkgos-bop/", "title": "pkgos-bop(8)", "description": "pkgos-bop – build package."}
+{"id": 411793, "section": "8", "name": "pkgos-bop-jenkins", "url": "/docs/linux/man/8-pkgos-bop-jenkins/", "title": "pkgos-bop-jenkins(8)", "description": "pkgos-bop-jenkins – Jenkins helper to build a package."}
+{"id": 411794, "section": "8", "name": "pkgos-check-changelog", "url": "/docs/linux/man/8-pkgos-check-changelog/", "title": "pkgos-check-changelog(8)", "description": "pkgos-check-changelog – look for errors of sorting by versions and formatting errors in debian changelog and try to correct them."}
+{"id": 411795, "section": "8", "name": "pkgos-debpypi", "url": "/docs/linux/man/8-pkgos-debpypi/", "title": "pkgos-debpypi(8)", "description": "pkgos-debpypi – create a template Debian package out of a PyPi package name."}
+{"id": 411796, "section": "8", "name": "pkgos-fetch-fake-repo", "url": "/docs/linux/man/8-pkgos-fetch-fake-repo/", "title": "pkgos-fetch-fake-repo(8)", "description": "pkgos-fetch-fake-repo – prepear repository(folder) which contain Packages.gz and Sources.gz files of target distribution."}
+{"id": 411797, "section": "8", "name": "pkgos-fix-config-default", "url": "/docs/linux/man/8-pkgos-fix-config-default/", "title": "pkgos-fix-config-default(8)", "description": "pkgos-fix-config-default – change value of parameter for target section in mentioned configure file."}
+{"id": 411798, "section": "8", "name": "pkgos-gen-systemd-unit", "url": "/docs/linux/man/8-pkgos-gen-systemd-unit/", "title": "pkgos-gen-systemd-unit(8)", "description": "pkgos-gen-systemd-unit – generate the systemd unit."}
+{"id": 411799, "section": "8", "name": "pkgos-infra-build-pkg", "url": "/docs/linux/man/8-pkgos-infra-build-pkg/", "title": "pkgos-infra-build-pkg(8)", "description": "pkgos-infra-build-pkg – build backport package in the OpenStack infra"}
+{"id": 411800, "section": "8", "name": "pkgos-infra-install-sbuild", "url": "/docs/linux/man/8-pkgos-infra-install-sbuild/", "title": "pkgos-infra-install-sbuild(8)", "description": "pkgos-infra-install-sbuild – install a building environment to be used in OpenStack infra."}
+{"id": 411801, "section": "8", "name": "pkgos-parse-requirements", "url": "/docs/linux/man/8-pkgos-parse-requirements/", "title": "pkgos-parse-requirements(8)", "description": "pkgos-parse-requirements – output list of project requirements"}
+{"id": 411802, "section": "8", "name": "pkgos-reqsdiff", "url": "/docs/linux/man/8-pkgos-reqsdiff/", "title": "pkgos-reqsdiff(8)", "description": "pkgos-reqsdiff – show the difference between control-dependencies and project requirenents."}
+{"id": 411803, "section": "8", "name": "pkgos-scan-repo", "url": "/docs/linux/man/8-pkgos-scan-repo/", "title": "pkgos-scan-repo(8)", "description": "pkgos-scan-repo – scan the root repo(for default: /home/ftp/debian/pool) and build a valid Debian repository."}
+{"id": 411804, "section": "8", "name": "pkgos-setup-sbuild", "url": "/docs/linux/man/8-pkgos-setup-sbuild/", "title": "pkgos-setup-sbuild(8)", "description": "pkgos-setup-sbuild – setup an sbuild."}
+{"id": 411805, "section": "8", "name": "pkgos-show-control-depends", "url": "/docs/linux/man/8-pkgos-show-control-depends/", "title": "pkgos-show-control-depends(8)", "description": "pkgos-show-control-depends – output list of control dependencies"}
+{"id": 411806, "section": "8", "name": "pkgos-testr", "url": "/docs/linux/man/8-pkgos-testr/", "title": "pkgos-testr(8)", "description": "pkgos-testr – run testes for target python package."}
+{"id": 411807, "section": "8", "name": "pkgos-make", "url": "/docs/linux/man/8-pkgos-make/", "title": "pkgos.make(8)", "description": "pkgos.make – helper with useful functions for maintainers"}
+{"id": 411808, "section": "8", "name": "policyd-rate-limit", "url": "/docs/linux/man/8-policyd-rate-limit/", "title": "policyd-rate-limit(8)", "description": "policyd-rate-limit – rate limiter SMTP policy daemon"}
+{"id": 411809, "section": "8", "name": "portsentry", "url": "/docs/linux/man/8-portsentry/", "title": "portsentry(8)", "description": "portsentry – Detect and respond to port scans against a target host in real-time"}
+{"id": 411810, "section": "8", "name": "portsentry-conf", "url": "/docs/linux/man/8-portsentry-conf/", "title": "portsentry.conf(8)", "description": "portsentry.conf – Configuration file for Portsentry"}
+{"id": 411811, "section": "8", "name": "proxsmtpd", "url": "/docs/linux/man/8-proxsmtpd/", "title": "proxsmtpd(8)", "description": "proxsmtpd – an SMTP server for performing filtering"}
+{"id": 411812, "section": "8", "name": "python3-tor-prompt", "url": "/docs/linux/man/8-python3-tor-prompt/", "title": "python3-tor-prompt(8)", "description": "tor-prompt – a stem direct access implementation to Tor's control interface"}
+{"id": 411813, "section": "8", "name": "r2test", "url": "/docs/linux/man/8-r2test/", "title": "r2test(8)", "description": "r2test – MFC/R2 call setup test program"}
+{"id": 411814, "section": "8", "name": "rpitalk-config", "url": "/docs/linux/man/8-rpitalk-config/", "title": "rpitalk-config(8)", "description": "rpitalk-config – interactive configuration tool for RPITalk emulator"}
+{"id": 411815, "section": "8", "name": "runas", "url": "/docs/linux/man/8-runas/", "title": "runas(8)", "description": "runas – program to run daemons as non priviledge users"}
+{"id": 411816, "section": "8", "name": "saunafs-admin", "url": "/docs/linux/man/8-saunafs-admin/", "title": "saunafs-admin(8)", "description": "saunafs-admin, saunafs-probe – SaunaFS monitoring and administration tool"}
+{"id": 411817, "section": "8", "name": "saunafs-uraft", "url": "/docs/linux/man/8-saunafs-uraft/", "title": "saunafs-uraft(8)", "description": "saunafs-uraft – SaunaFS high availability cluster management tool"}
+{"id": 411818, "section": "8", "name": "saunafs-uraft-helper", "url": "/docs/linux/man/8-saunafs-uraft-helper/", "title": "saunafs-uraft-helper(8)", "description": "saunafs-uraft-helper – SaunaFS HA suite helper"}
+{"id": 411819, "section": "8", "name": "schleuder", "url": "/docs/linux/man/8-schleuder/", "title": "schleuder(8)", "description": "schleuder – an email hub for groups"}
+{"id": 411820, "section": "8", "name": "schleuder-api-daemon", "url": "/docs/linux/man/8-schleuder-api-daemon/", "title": "schleuder-api-daemon(8)", "description": "schleuder-api-daemon – provides the API of schleuder(8)"}
+{"id": 411821, "section": "8", "name": "seatd", "url": "/docs/linux/man/8-seatd/", "title": "seatd(8)", "description": "seatd – A seat management daemon"}
+{"id": 411822, "section": "8", "name": "send_arp", "url": "/docs/linux/man/8-send_arp/", "title": "send_arp(8)", "description": "send_arp – Send out one ARP packet with source/target IP and Ethernet hardware addresses suuplied by the user."}
+{"id": 411823, "section": "8", "name": "send_nsca", "url": "/docs/linux/man/8-send_nsca/", "title": "send_nsca(8)", "description": "send_nsca – send monitoring commands to NSCA-ng server"}
+{"id": 411824, "section": "8", "name": "sitesummary-client", "url": "/docs/linux/man/8-sitesummary-client/", "title": "sitesummary-client(8)", "description": "sitesummary-client – upload collected system information to the sitesummary server"}
+{"id": 411825, "section": "8", "name": "sitesummary-upload", "url": "/docs/linux/man/8-sitesummary-upload/", "title": "sitesummary-upload(8)", "description": "sitesummary-upload – upload information to the sitesummary server"}
+{"id": 411826, "section": "8", "name": "slurmdbd", "url": "/docs/linux/man/8-slurmdbd/", "title": "slurmdbd(8)", "description": "slurmdbd – Slurm Database Daemon."}
+{"id": 411827, "section": "8", "name": "sndiod", "url": "/docs/linux/man/8-sndiod/", "title": "sndiod(8)", "description": "sndiod – audio/MIDI server"}
+{"id": 411828, "section": "8", "name": "sniffit", "url": "/docs/linux/man/8-sniffit/", "title": "sniffit(8)", "description": "sniffit – packet sniffer and monitoring tool"}
+{"id": 411829, "section": "8", "name": "snmptrapfmt", "url": "/docs/linux/man/8-snmptrapfmt/", "title": "snmptrapfmt(8)", "description": "snmptrapfmt – Receive and log SNMP trap messages from a trap handler."}
+{"id": 411830, "section": "8", "name": "snmptrapfmthdlr", "url": "/docs/linux/man/8-snmptrapfmthdlr/", "title": "snmptrapfmthdlr(8)", "description": "snmptrapfmthdlr – Trap handler for receiving SNMP Traps"}
+{"id": 411831, "section": "8", "name": "softflowctl", "url": "/docs/linux/man/8-softflowctl/", "title": "softflowctl(8)", "description": "softflowctl – Remote control program for softflowd"}
+{"id": 411832, "section": "8", "name": "softflowd", "url": "/docs/linux/man/8-softflowd/", "title": "softflowd(8)", "description": "softflowd – Traffic flow monitoring"}
+{"id": 411833, "section": "8", "name": "spacenavd", "url": "/docs/linux/man/8-spacenavd/", "title": "spacenavd(8)", "description": "spacenavd, spnavd_ctl – daemon for 3D-input-devices"}
+{"id": 411834, "section": "8", "name": "spfd", "url": "/docs/linux/man/8-spfd/", "title": "spfd(8)", "description": "spfd – (Mail::SPF) - Simple forking daemon to provide SPF query services"}
+{"id": 411835, "section": "8", "name": "spfd-mail-spf-perl", "url": "/docs/linux/man/8-spfd-mail-spf-perl/", "title": "spfd.mail-spf-perl(8)", "description": "spfd – (Mail::SPF) – Simple forking daemon to provide SPF query services"}
+{"id": 411836, "section": "8", "name": "spnavd_ctl", "url": "/docs/linux/man/8-spnavd_ctl/", "title": "spnavd_ctl(8)", "description": "spacenavd, spnavd_ctl – daemon for 3D-input-devices"}
+{"id": 411837, "section": "8", "name": "sshguard", "url": "/docs/linux/man/8-sshguard/", "title": "sshguard(8)", "description": "sshguard – block brute-force attacks by aggregating system logs"}
+{"id": 411838, "section": "8", "name": "sysdig", "url": "/docs/linux/man/8-sysdig/", "title": "sysdig(8)", "description": "sysdig"}
+{"id": 411839, "section": "8", "name": "tcpspy", "url": "/docs/linux/man/8-tcpspy/", "title": "tcpspy(8)", "description": "tcpspy – TCP/IP Connection Monitor"}
+{"id": 411840, "section": "8", "name": "textps", "url": "/docs/linux/man/8-textps/", "title": "textps(8)", "description": "textps – text to PostScript filter nscript - text to PostScript converter"}
+{"id": 411841, "section": "8", "name": "tftpd", "url": "/docs/linux/man/8-tftpd/", "title": "tftpd(8)", "description": "tftpd – Trivial File Transfer Protocol server"}
+{"id": 411842, "section": "8", "name": "tlshd", "url": "/docs/linux/man/8-tlshd/", "title": "tlshd(8)", "description": "tlshd – TLS handshake for kernel TLS sockets"}
+{"id": 411843, "section": "8", "name": "tmpreaper", "url": "/docs/linux/man/8-tmpreaper/", "title": "tmpreaper(8)", "description": "tmpreaper – removes files which haven't been accessed for a period of time"}
+{"id": 411844, "section": "8", "name": "tntnet", "url": "/docs/linux/man/8-tntnet/", "title": "tntnet(8)", "description": "tntnet – web application server for c++"}
+{"id": 411845, "section": "8", "name": "tor-prompt", "url": "/docs/linux/man/8-tor-prompt/", "title": "tor-prompt(8)", "description": "tor-prompt – a stem direct access implementation to Tor's control interface"}
+{"id": 411846, "section": "8", "name": "ttysnoop", "url": "/docs/linux/man/8-ttysnoop/", "title": "ttysnoop(8)", "description": "ttysnoop – snoop on a user's tty"}
+{"id": 411847, "section": "8", "name": "ttysnoops", "url": "/docs/linux/man/8-ttysnoops/", "title": "ttysnoops(8)", "description": "ttysnoop – snoop on a user's tty"}
+{"id": 411848, "section": "8", "name": "update-dlocatedb", "url": "/docs/linux/man/8-update-dlocatedb/", "title": "update-dlocatedb(8)", "description": "update-dlocatedb – generate text database of installed files for dlocate"}
+{"id": 411849, "section": "8", "name": "usbauth", "url": "/docs/linux/man/8-usbauth/", "title": "usbauth(8)", "description": "usbauth – USB firewall against BadUSB attacks"}
+{"id": 411850, "section": "8", "name": "vbackup", "url": "/docs/linux/man/8-vbackup/", "title": "vbackup(8)", "description": "vbackup – A modular backup program"}
+{"id": 411851, "section": "8", "name": "vbackup-wizard", "url": "/docs/linux/man/8-vbackup-wizard/", "title": "vbackup-wizard(8)", "description": "vbackup-wizard – A wizard for basic vbackup configuration"}
+{"id": 411852, "section": "8", "name": "vrfydmn", "url": "/docs/linux/man/8-vrfydmn/", "title": "vrfydmn(8)", "description": "vrfydmn – reject an email message if the RFC5322 From:-address does not comply."}
+{"id": 411853, "section": "8", "name": "whob", "url": "/docs/linux/man/8-whob/", "title": "whob(8)", "description": "whob – display whois-type information of interest to Internet operators"}
+{"id": 411854, "section": "8", "name": "x2gobroker-daemon-debug", "url": "/docs/linux/man/8-x2gobroker-daemon-debug/", "title": "x2gobroker-daemon-debug(8)", "description": "x2gobroker-daemon-debug – Debug X2Go Session Broker's Standalone Daemon"}
+{"id": 411855, "section": "8", "name": "x2gocdmanager", "url": "/docs/linux/man/8-x2gocdmanager/", "title": "x2gocdmanager(8)", "description": "x2gocdmanager – CD/DVD Management Daemon running on X2Go Thin Clients."}
+{"id": 411856, "section": "8", "name": "x2goejectcd", "url": "/docs/linux/man/8-x2goejectcd/", "title": "x2goejectcd(8)", "description": "x2goejectcd – CD/DVD bay eject tool for X2Go Thin Clients."}
+{"id": 411857, "section": "8", "name": "xteld", "url": "/docs/linux/man/8-xteld/", "title": "xteld(8)", "description": "xteld est lancé par le super-démon inetd en cas d'utilisation de l'émulateur minitel xtel ."}
+{"id": 411858, "section": "8", "name": "ydotoold", "url": "/docs/linux/man/8-ydotoold/", "title": "ydotoold(8)", "description": "ydotoold – daemon for ydotool(1)"}
+{"id": 411859, "section": "8", "name": "zfcp_ping", "url": "/docs/linux/man/8-zfcp_ping/", "title": "zfcp_ping(8)", "description": "zfcp_ping – send a FPNG request to a remote SAN port"}
+{"id": 411860, "section": "8", "name": "zfcp_show", "url": "/docs/linux/man/8-zfcp_show/", "title": "zfcp_show(8)", "description": "zfcp_show – show information about the SAN environment."}
