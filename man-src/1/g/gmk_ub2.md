@@ -1,0 +1,21 @@
+---
+title: "gmk_ub2(1)"
+name: "gmk_ub2"
+section: "1"
+letter: "g"
+url: "/docs/linux/man/1-gmk_ub2/"
+description: "gmk_ub2 – utility command for SCOTCH"
+---
+
+<p>gmk_ub2 – utility command for SCOTCH</p> <h2>DESCRIPTION</h2> <h3>Usage is:</h3>
+<dl> 
+ 
+<dd>gmk_ub2 &lt;dim&gt; [&lt;output source file&gt;] &lt;options&gt;</dd>
+</dl>
+<dl> 
+<dt><b>-h</b></dt> 
+<dd>: Display this help</dd> 
+<dt><b>-V</b></dt> 
+<dd>: Print program version and copyright</dd>
+</dl> <h2>COPYRIGHT</h2>
+<p>Copyright 1992-2019 IPB, Universite de Bordeaux, INRIA &amp; CNRS, France This software is libre/free software under CeCILL-C <b>--</b> see the user's manual for more information</p>
