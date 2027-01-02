@@ -111293,3 +111293,208 @@
 {"id": 406485, "section": "1", "name": "h5tovtk", "url": "/docs/linux/man/1-h5tovtk/", "title": "h5tovtk(1)", "description": "h5tovtk – convert datasets in HDF5 files to VTK format"}
 {"id": 406486, "section": "1", "name": "h8300-hitachi-coff-addr2line", "url": "/docs/linux/man/1-h8300-hitachi-coff-addr2line/", "title": "h8300-hitachi-coff-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
 {"id": 406487, "section": "1", "name": "h8300-hitachi-coff-ar", "url": "/docs/linux/man/1-h8300-hitachi-coff-ar/", "title": "h8300-hitachi-coff-ar(1)", "description": "ar – create, modify, and extract from archives"}
+{"id": 406488, "section": "1", "name": "h8300-hitachi-coff-as", "url": "/docs/linux/man/1-h8300-hitachi-coff-as/", "title": "h8300-hitachi-coff-as(1)", "description": "AS – the portable GNU assembler."}
+{"id": 406489, "section": "1", "name": "h8300-hitachi-coff-c-filt", "url": "/docs/linux/man/1-h8300-hitachi-coff-c-filt/", "title": "h8300-hitachi-coff-c++filt(1)", "description": "c++filt – Demangle C++ and Java symbols."}
+{"id": 406490, "section": "1", "name": "h8300-hitachi-coff-ld", "url": "/docs/linux/man/1-h8300-hitachi-coff-ld/", "title": "h8300-hitachi-coff-ld(1)", "description": "ld – Using LD, the GNU linker"}
+{"id": 406491, "section": "1", "name": "h8300-hitachi-coff-nm", "url": "/docs/linux/man/1-h8300-hitachi-coff-nm/", "title": "h8300-hitachi-coff-nm(1)", "description": "nm – list symbols from object files"}
+{"id": 406492, "section": "1", "name": "h8300-hitachi-coff-objcopy", "url": "/docs/linux/man/1-h8300-hitachi-coff-objcopy/", "title": "h8300-hitachi-coff-objcopy(1)", "description": "objcopy – copy and translate object files"}
+{"id": 406493, "section": "1", "name": "h8300-hitachi-coff-objdump", "url": "/docs/linux/man/1-h8300-hitachi-coff-objdump/", "title": "h8300-hitachi-coff-objdump(1)", "description": "objdump – display information from object files."}
+{"id": 406494, "section": "1", "name": "h8300-hitachi-coff-ranlib", "url": "/docs/linux/man/1-h8300-hitachi-coff-ranlib/", "title": "h8300-hitachi-coff-ranlib(1)", "description": "ranlib – generate index to archive."}
+{"id": 406495, "section": "1", "name": "h8300-hitachi-coff-readelf", "url": "/docs/linux/man/1-h8300-hitachi-coff-readelf/", "title": "h8300-hitachi-coff-readelf(1)", "description": "readelf – Displays information about ELF files."}
+{"id": 406496, "section": "1", "name": "h8300-hitachi-coff-size", "url": "/docs/linux/man/1-h8300-hitachi-coff-size/", "title": "h8300-hitachi-coff-size(1)", "description": "size – list section sizes and total size."}
+{"id": 406497, "section": "1", "name": "h8300-hitachi-coff-strings", "url": "/docs/linux/man/1-h8300-hitachi-coff-strings/", "title": "h8300-hitachi-coff-strings(1)", "description": "strings – print the strings of printable characters in files."}
+{"id": 406498, "section": "1", "name": "h8300-hitachi-coff-strip", "url": "/docs/linux/man/1-h8300-hitachi-coff-strip/", "title": "h8300-hitachi-coff-strip(1)", "description": "strip – Discard symbols from object files."}
+{"id": 406499, "section": "1", "name": "h8300-hms-addr2line", "url": "/docs/linux/man/1-h8300-hms-addr2line/", "title": "h8300-hms-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
+{"id": 406500, "section": "1", "name": "h8300-hms-ar", "url": "/docs/linux/man/1-h8300-hms-ar/", "title": "h8300-hms-ar(1)", "description": "ar – create, modify, and extract from archives"}
+{"id": 406501, "section": "1", "name": "h8300-hms-as", "url": "/docs/linux/man/1-h8300-hms-as/", "title": "h8300-hms-as(1)", "description": "AS – the portable GNU assembler."}
+{"id": 406502, "section": "1", "name": "h8300-hms-c-filt", "url": "/docs/linux/man/1-h8300-hms-c-filt/", "title": "h8300-hms-c++filt(1)", "description": "c++filt – Demangle C++ and Java symbols."}
+{"id": 406503, "section": "1", "name": "h8300-hms-ld", "url": "/docs/linux/man/1-h8300-hms-ld/", "title": "h8300-hms-ld(1)", "description": "ld – Using LD, the GNU linker"}
+{"id": 406504, "section": "1", "name": "h8300-hms-nm", "url": "/docs/linux/man/1-h8300-hms-nm/", "title": "h8300-hms-nm(1)", "description": "nm – list symbols from object files"}
+{"id": 406505, "section": "1", "name": "h8300-hms-objcopy", "url": "/docs/linux/man/1-h8300-hms-objcopy/", "title": "h8300-hms-objcopy(1)", "description": "objcopy – copy and translate object files"}
+{"id": 406506, "section": "1", "name": "h8300-hms-objdump", "url": "/docs/linux/man/1-h8300-hms-objdump/", "title": "h8300-hms-objdump(1)", "description": "objdump – display information from object files."}
+{"id": 406507, "section": "1", "name": "h8300-hms-ranlib", "url": "/docs/linux/man/1-h8300-hms-ranlib/", "title": "h8300-hms-ranlib(1)", "description": "ranlib – generate index to archive."}
+{"id": 406508, "section": "1", "name": "h8300-hms-readelf", "url": "/docs/linux/man/1-h8300-hms-readelf/", "title": "h8300-hms-readelf(1)", "description": "readelf – Displays information about ELF files."}
+{"id": 406509, "section": "1", "name": "h8300-hms-size", "url": "/docs/linux/man/1-h8300-hms-size/", "title": "h8300-hms-size(1)", "description": "size – list section sizes and total size."}
+{"id": 406510, "section": "1", "name": "h8300-hms-strings", "url": "/docs/linux/man/1-h8300-hms-strings/", "title": "h8300-hms-strings(1)", "description": "strings – print the strings of printable characters in files."}
+{"id": 406511, "section": "1", "name": "h8300-hms-strip", "url": "/docs/linux/man/1-h8300-hms-strip/", "title": "h8300-hms-strip(1)", "description": "strip – Discard symbols from object files."}
+{"id": 406512, "section": "1", "name": "hab4_image_verifier", "url": "/docs/linux/man/1-hab4_image_verifier/", "title": "hab4_image_verifier(1)", "description": "ahab_image_verifier, hab4_image_verifier – parse and verify AHAB and HABv4 images for secure boot on NXP i.MX processors"}
+{"id": 406513, "section": "1", "name": "hab4_mac_dump", "url": "/docs/linux/man/1-hab4_mac_dump/", "title": "hab4_mac_dump(1)", "description": "hab4_mac_dump – get MAC offset and size from HABv4 CSF binaries for encrypted boot on NXP i.MX processors"}
+{"id": 406514, "section": "1", "name": "hab4_pki_tree", "url": "/docs/linux/man/1-hab4_pki_tree/", "title": "hab4_pki_tree(1)", "description": "ahab_pki_tree, hab4_pki_tree – generate a basic PKI tree for secure boot on NXP i.MX processors"}
+{"id": 406515, "section": "1", "name": "hab_csf_parser", "url": "/docs/linux/man/1-hab_csf_parser/", "title": "hab_csf_parser(1)", "description": "hab_csf_parser – parse signed images or CSF binary files for NXP secure boot"}
+{"id": 406516, "section": "1", "name": "hab_log_parser", "url": "/docs/linux/man/1-hab_log_parser/", "title": "hab_log_parser(1)", "description": "hab_log_parser – read and parse HAB audit events from NXP i.MX processors"}
+{"id": 406517, "section": "1", "name": "hacha", "url": "/docs/linux/man/1-hacha/", "title": "hacha(1)", "description": "hacha – Chop hevea output files"}
+{"id": 406518, "section": "1", "name": "hachoir-metadata-gtk", "url": "/docs/linux/man/1-hachoir-metadata-gtk/", "title": "hachoir-metadata-gtk(1)", "description": "Metadata – extract meta-datas from a file"}
+{"id": 406519, "section": "1", "name": "hachoir-metadata-qt", "url": "/docs/linux/man/1-hachoir-metadata-qt/", "title": "hachoir-metadata-qt(1)", "description": "Metadata – extract meta-datas from a file"}
+{"id": 406520, "section": "1", "name": "hachoir-metadata", "url": "/docs/linux/man/1-hachoir-metadata/", "title": "hachoir-metadata(1)", "description": "Metadata – extract meta-datas from a file"}
+{"id": 406521, "section": "1", "name": "hachoir-subfile", "url": "/docs/linux/man/1-hachoir-subfile/", "title": "hachoir-subfile(1)", "description": "hachoir-subfile – a tool based on hachoir-parser to find subfiles in any binary stream"}
+{"id": 406522, "section": "1", "name": "hachoir-urwid", "url": "/docs/linux/man/1-hachoir-urwid/", "title": "hachoir-urwid(1)", "description": "Hachoir – interactive file explorer using urwid (ncurses)"}
+{"id": 406523, "section": "1", "name": "hachoir-wx", "url": "/docs/linux/man/1-hachoir-wx/", "title": "hachoir-wx(1)", "description": "hachoir-wx – a wxWidgets-based GUI for hachoir"}
+{"id": 406524, "section": "1", "name": "hackrf_biast", "url": "/docs/linux/man/1-hackrf_biast/", "title": "hackrf_biast(1)", "description": "hackrf_biast – antenna power utility"}
+{"id": 406525, "section": "1", "name": "hackrf_clock", "url": "/docs/linux/man/1-hackrf_clock/", "title": "hackrf_clock(1)", "description": "hackrf_clock – clock configuration utility"}
+{"id": 406526, "section": "1", "name": "hackrf_cpldjtag", "url": "/docs/linux/man/1-hackrf_cpldjtag/", "title": "hackrf_cpldjtag(1)", "description": "hackrf_cpldjtag – program CPLD"}
+{"id": 406527, "section": "1", "name": "hackrf_debug", "url": "/docs/linux/man/1-hackrf_debug/", "title": "hackrf_debug(1)", "description": "hackrf_debug – register manipultion tool"}
+{"id": 406528, "section": "1", "name": "hackrf_info", "url": "/docs/linux/man/1-hackrf_info/", "title": "hackrf_info(1)", "description": "hackrf_info – probe device and show configuration"}
+{"id": 406529, "section": "1", "name": "hackrf_operacake", "url": "/docs/linux/man/1-hackrf_operacake/", "title": "hackrf_operacake(1)", "description": "hackrf_operacake – control of operacake board via hackrf"}
+{"id": 406530, "section": "1", "name": "hackrf_spiflash", "url": "/docs/linux/man/1-hackrf_spiflash/", "title": "hackrf_spiflash(1)", "description": "hackrf_spiflash – program Flash"}
+{"id": 406531, "section": "1", "name": "hackrf_sweep", "url": "/docs/linux/man/1-hackrf_sweep/", "title": "hackrf_sweep(1)", "description": "hackrf_sweep – control frequency sweep of hackrf"}
+{"id": 406532, "section": "1", "name": "hackrf_transfer", "url": "/docs/linux/man/1-hackrf_transfer/", "title": "hackrf_transfer(1)", "description": "hackrf_transfer – file based transmit and receive sdr"}
+{"id": 406533, "section": "1", "name": "hail", "url": "/docs/linux/man/1-hail/", "title": "hail(1)", "description": "hail – Ganeti IAllocator plugin"}
+{"id": 406534, "section": "1", "name": "hal-histogram", "url": "/docs/linux/man/1-hal-histogram/", "title": "hal-histogram(1)", "description": "hal-histogram – plots the value of a HAL pin as a histogram"}
+{"id": 406535, "section": "1", "name": "hal_input", "url": "/docs/linux/man/1-hal_input/", "title": "hal_input(1)", "description": "hal_input – control HAL pins with any Linux input device, including USB HID devices"}
+{"id": 406536, "section": "1", "name": "hal_manualtoolchange", "url": "/docs/linux/man/1-hal_manualtoolchange/", "title": "hal_manualtoolchange(1)", "description": "hal_manualtoolchange – HAL non-realtime component to enable manual tool changes."}
+{"id": 406537, "section": "1", "name": "halcmd", "url": "/docs/linux/man/1-halcmd/", "title": "halcmd(1)", "description": "halcmd – manipulate the LinuxCNC HAL from the command line"}
+{"id": 406538, "section": "1", "name": "halcmd_twopass", "url": "/docs/linux/man/1-halcmd_twopass/", "title": "halcmd_twopass(1)", "description": "halcmd_twopass – short description"}
+{"id": 406539, "section": "1", "name": "halcompile", "url": "/docs/linux/man/1-halcompile/", "title": "halcompile(1)", "description": "halcompile – Build, compile and install LinuxCNC HAL components"}
+{"id": 406540, "section": "1", "name": "halmeter", "url": "/docs/linux/man/1-halmeter/", "title": "halmeter(1)", "description": "halmeter – observe HAL pins, signals, and parameters"}
+{"id": 406541, "section": "1", "name": "halreport", "url": "/docs/linux/man/1-halreport/", "title": "halreport(1)", "description": "halreport – creates a report on the status of the HAL"}
+{"id": 406542, "section": "1", "name": "halrmt", "url": "/docs/linux/man/1-halrmt/", "title": "halrmt(1)", "description": "halrmt – remote-control interface for LinuxCNC"}
+{"id": 406543, "section": "1", "name": "halrun", "url": "/docs/linux/man/1-halrun/", "title": "halrun(1)", "description": "halrun – manipulate the LinuxCNC HAL from the command line"}
+{"id": 406544, "section": "1", "name": "halsampler", "url": "/docs/linux/man/1-halsampler/", "title": "halsampler(1)", "description": "halsampler – sample data from HAL in realtime"}
+{"id": 406545, "section": "1", "name": "halscope", "url": "/docs/linux/man/1-halscope/", "title": "halscope(1)", "description": "halscope – short description"}
+{"id": 406546, "section": "1", "name": "halshow", "url": "/docs/linux/man/1-halshow/", "title": "halshow(1)", "description": "halshow – Show HAL parameters, pins and signals"}
+{"id": 406547, "section": "1", "name": "halstreamer", "url": "/docs/linux/man/1-halstreamer/", "title": "halstreamer(1)", "description": "halstreamer – stream file data into HAL in real-time"}
+{"id": 406548, "section": "1", "name": "haltcl", "url": "/docs/linux/man/1-haltcl/", "title": "haltcl(1)", "description": "haltcl – manipulate the LinuxCNC HAL from the command line using a Tcl interpreter."}
+{"id": 406549, "section": "1", "name": "halui", "url": "/docs/linux/man/1-halui/", "title": "halui(1)", "description": "halui – observe HAL pins and command LinuxCNC through NML"}
+{"id": 406550, "section": "1", "name": "hamoa-debugcc", "url": "/docs/linux/man/1-hamoa-debugcc/", "title": "hamoa-debugcc(1)", "description": "debugcc – inspect Qualcomm clock controller configuration"}
+{"id": 406551, "section": "1", "name": "handbrake-gtk", "url": "/docs/linux/man/1-handbrake-gtk/", "title": "handbrake-gtk(1)", "description": "handbrake – versatile DVD ripper and video transcoder"}
+{"id": 406552, "section": "1", "name": "handbrake", "url": "/docs/linux/man/1-handbrake/", "title": "handbrake(1)", "description": "handbrake – versatile DVD ripper and video transcoder"}
+{"id": 406553, "section": "1", "name": "haplrt", "url": "/docs/linux/man/1-haplrt/", "title": "hapLrt(1)", "description": "hapLrt"}
+{"id": 406554, "section": "1", "name": "hare-build", "url": "/docs/linux/man/1-hare-build/", "title": "hare-build(1)", "description": "hare-build – compile a Hare program or module"}
+{"id": 406555, "section": "1", "name": "hare-cache", "url": "/docs/linux/man/1-hare-cache/", "title": "hare-cache(1)", "description": "hare-cache – inspect and manage the build cache"}
+{"id": 406556, "section": "1", "name": "hare-deps", "url": "/docs/linux/man/1-hare-deps/", "title": "hare-deps(1)", "description": "hare-deps – display the dependency tree of a Hare program or module"}
+{"id": 406557, "section": "1", "name": "hare-run", "url": "/docs/linux/man/1-hare-run/", "title": "hare-run(1)", "description": "hare-run – compile and run a Hare program or module"}
+{"id": 406558, "section": "1", "name": "hare-test", "url": "/docs/linux/man/1-hare-test/", "title": "hare-test(1)", "description": "hare-test – compile and run tests for Hare code"}
+{"id": 406559, "section": "1", "name": "hare-tool", "url": "/docs/linux/man/1-hare-tool/", "title": "hare-tool(1)", "description": "hare-tool – run third-party Hare tools"}
+{"id": 406560, "section": "1", "name": "hare", "url": "/docs/linux/man/1-hare/", "title": "hare(1)", "description": "hare – compile, run, test, and inspect Hare programs and modules"}
+{"id": 406561, "section": "1", "name": "harec", "url": "/docs/linux/man/1-harec/", "title": "harec(1)", "description": "harec – Hare compiler for POSIX-compatible systems"}
+{"id": 406562, "section": "1", "name": "haredoc", "url": "/docs/linux/man/1-haredoc/", "title": "haredoc(1)", "description": "haredoc – read and format Hare documentation"}
+{"id": 406563, "section": "1", "name": "harep", "url": "/docs/linux/man/1-harep/", "title": "harep(1)", "description": "harep – Ganeti auto-repair tool"}
+{"id": 406564, "section": "1", "name": "harvid", "url": "/docs/linux/man/1-harvid/", "title": "harvid(1)", "description": "harvid – video server"}
+{"id": 406565, "section": "1", "name": "has160-hash", "url": "/docs/linux/man/1-has160-hash/", "title": "has160-hash(1)", "description": "rhash – calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other message digests."}
+{"id": 406566, "section": "1", "name": "hash-to-efi-sig-list", "url": "/docs/linux/man/1-hash-to-efi-sig-list/", "title": "hash-to-efi-sig-list(1)", "description": "hash-efi-sig-list – create a hash signature list entry from a binary"}
+{"id": 406567, "section": "1", "name": "hashalot", "url": "/docs/linux/man/1-hashalot/", "title": "hashalot(1)", "description": "hashalot – read a passphrase and print a hash"}
+{"id": 406568, "section": "1", "name": "hattrib", "url": "/docs/linux/man/1-hattrib/", "title": "hattrib(1)", "description": "hattrib – change HFS file or directory attributes"}
+{"id": 406569, "section": "1", "name": "hb-info", "url": "/docs/linux/man/1-hb-info/", "title": "hb-info(1)", "description": "hb-info – Query font information."}
+{"id": 406570, "section": "1", "name": "hb-shape", "url": "/docs/linux/man/1-hb-shape/", "title": "hb-shape(1)", "description": "hb-shape – Shape text with given font."}
+{"id": 406571, "section": "1", "name": "hb-subset", "url": "/docs/linux/man/1-hb-subset/", "title": "hb-subset(1)", "description": "hb-subset – Subset font to specification."}
+{"id": 406572, "section": "1", "name": "hb-view", "url": "/docs/linux/man/1-hb-view/", "title": "hb-view(1)", "description": "hb-view – View text with given font."}
+{"id": 406573, "section": "1", "name": "hbal", "url": "/docs/linux/man/1-hbal/", "title": "hbal(1)", "description": "hbal – Cluster balancer for Ganeti"}
+{"id": 406574, "section": "1", "name": "hbmgui", "url": "/docs/linux/man/1-hbmgui/", "title": "hbmgui(1)", "description": "hbmgui – Vismach Virtual Machine GUI"}
+{"id": 406575, "section": "1", "name": "hboot", "url": "/docs/linux/man/1-hboot/", "title": "hboot(1)", "description": "hboot – Start LAM on the local node."}
+{"id": 406576, "section": "1", "name": "hbpldecode", "url": "/docs/linux/man/1-hbpldecode/", "title": "hbpldecode(1)", "description": "hbpldecode – Decode a HBPL stream into human readable form."}
+{"id": 406577, "section": "1", "name": "hcd", "url": "/docs/linux/man/1-hcd/", "title": "hcd(1)", "description": "hcd – change working HFS directory"}
+{"id": 406578, "section": "1", "name": "hcheck", "url": "/docs/linux/man/1-hcheck/", "title": "hcheck(1)", "description": "hcheck – Cluster checker"}
+{"id": 406579, "section": "1", "name": "hci-tester", "url": "/docs/linux/man/1-hci-tester/", "title": "hci-tester(1)", "description": "hci-tester – Bluetooth Host-Controller hardware test tool"}
+{"id": 406580, "section": "1", "name": "hcitop", "url": "/docs/linux/man/1-hcitop/", "title": "hcitop(1)", "description": "hcitop – a simple dynamic view of HCI activity"}
+{"id": 406581, "section": "1", "name": "hcopy", "url": "/docs/linux/man/1-hcopy/", "title": "hcopy(1)", "description": "hcopy – copy files from or to an HFS volume"}
+{"id": 406582, "section": "1", "name": "hcxeiutool", "url": "/docs/linux/man/1-hcxeiutool/", "title": "hcxeiutool(1)", "description": "hcxeiutool – hcx tools set"}
+{"id": 406583, "section": "1", "name": "hcxhash2cap", "url": "/docs/linux/man/1-hcxhash2cap/", "title": "hcxhash2cap(1)", "description": "hcxhash2cap – hcx tools set"}
+{"id": 406584, "section": "1", "name": "hcxhashtool", "url": "/docs/linux/man/1-hcxhashtool/", "title": "hcxhashtool(1)", "description": "hcxhashtool – hcx tools set"}
+{"id": 406585, "section": "1", "name": "hcxpcapngtool", "url": "/docs/linux/man/1-hcxpcapngtool/", "title": "hcxpcapngtool(1)", "description": "hcxpcapngtool – hcx tools set"}
+{"id": 406586, "section": "1", "name": "hcxpmktool", "url": "/docs/linux/man/1-hcxpmktool/", "title": "hcxpmktool(1)", "description": "hcxpmktool – hcx tools set"}
+{"id": 406587, "section": "1", "name": "hcxpottool", "url": "/docs/linux/man/1-hcxpottool/", "title": "hcxpottool(1)", "description": "hcxpottool – hcx tools set"}
+{"id": 406588, "section": "1", "name": "hcxpsktool", "url": "/docs/linux/man/1-hcxpsktool/", "title": "hcxpsktool(1)", "description": "hcxpsktool – hcx tools set"}
+{"id": 406589, "section": "1", "name": "hcxwltool", "url": "/docs/linux/man/1-hcxwltool/", "title": "hcxwltool(1)", "description": "hcxwltool – hcx tools set"}
+{"id": 406590, "section": "1", "name": "hdel", "url": "/docs/linux/man/1-hdel/", "title": "hdel(1)", "description": "hdel – delete both forks of an HFS file"}
+{"id": 406591, "section": "1", "name": "hdf24to8", "url": "/docs/linux/man/1-hdf24to8/", "title": "hdf24to8(1)", "description": "hdf24to8 – convert an 24-bit image in an HDF file to a 8-bit image in another HDF file"}
+{"id": 406592, "section": "1", "name": "hdf2adf", "url": "/docs/linux/man/1-hdf2adf/", "title": "hdf2adf(1)", "description": "cgnsconvert – convert HDF5/ADF files"}
+{"id": 406593, "section": "1", "name": "hdf2gif", "url": "/docs/linux/man/1-hdf2gif/", "title": "hdf2gif(1)", "description": "hdf2gif – convert a HDF file to a GIF image"}
+{"id": 406594, "section": "1", "name": "hdf2jpeg", "url": "/docs/linux/man/1-hdf2jpeg/", "title": "hdf2jpeg(1)", "description": "hdf2jpeg – convert HDF images to JPEG"}
+{"id": 406595, "section": "1", "name": "hdf8to24", "url": "/docs/linux/man/1-hdf8to24/", "title": "hdf8to24(1)", "description": "hdf8to24 – convert an 8-bit image in an HDF file to a 24-bit image in another HDF file"}
+{"id": 406596, "section": "1", "name": "hdfcomp", "url": "/docs/linux/man/1-hdfcomp/", "title": "hdfcomp(1)", "description": "hdfcomp – compress 8-bit raster images in an HDF file"}
+{"id": 406597, "section": "1", "name": "hdfed", "url": "/docs/linux/man/1-hdfed/", "title": "hdfed(1)", "description": "hdfed – edit the contents of an HDF File"}
+{"id": 406598, "section": "1", "name": "hdfimport", "url": "/docs/linux/man/1-hdfimport/", "title": "hdfimport(1)", "description": "hdfimport – imports ASCII or binary data into HDF"}
+{"id": 406599, "section": "1", "name": "hdfls", "url": "/docs/linux/man/1-hdfls/", "title": "hdfls(1)", "description": "hdfls – list basic information about an HDF file"}
+{"id": 406600, "section": "1", "name": "hdfpack", "url": "/docs/linux/man/1-hdfpack/", "title": "hdfpack(1)", "description": "hdfpack – compress an HDF file"}
+{"id": 406601, "section": "1", "name": "hdftopal", "url": "/docs/linux/man/1-hdftopal/", "title": "hdftopal(1)", "description": "hdftopal, paltohdf – convert between a palette in an HDF file and a raw palett e in a non-HDF file"}
+{"id": 406602, "section": "1", "name": "hdftor8", "url": "/docs/linux/man/1-hdftor8/", "title": "hdftor8(1)", "description": "hdftor8 – extract 8-Bit raster images and palettes from HDF file"}
+{"id": 406603, "section": "1", "name": "hdfunpac", "url": "/docs/linux/man/1-hdfunpac/", "title": "hdfunpac(1)", "description": "hdfunpac – unpacks an HDF file"}
+{"id": 406604, "section": "1", "name": "hdiff", "url": "/docs/linux/man/1-hdiff/", "title": "hdiff(1)", "description": "hdiff – compares two HDF files and reports the differences"}
+{"id": 406605, "section": "1", "name": "hdir", "url": "/docs/linux/man/1-hdir/", "title": "hdir(1)", "description": "hdir – display an HFS directory in long format"}
+{"id": 406606, "section": "1", "name": "hdp", "url": "/docs/linux/man/1-hdp/", "title": "hdp(1)", "description": "hdp – display general information about the contents of an HDF file"}
+{"id": 406607, "section": "1", "name": "headpolishes", "url": "/docs/linux/man/1-headpolishes/", "title": "headPolishes(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 406608, "section": "1", "name": "heightamb", "url": "/docs/linux/man/1-heightamb/", "title": "heightamb(1)", "description": "heightamb – icompute height ambiguity for flat terrain"}
+{"id": 406609, "section": "1", "name": "heimdal-history", "url": "/docs/linux/man/1-heimdal-history/", "title": "heimdal-history(1)", "description": "heimdal-history – Password history via Heimdal external strength checking"}
+{"id": 406610, "section": "1", "name": "heimdal-strength", "url": "/docs/linux/man/1-heimdal-strength/", "title": "heimdal-strength(1)", "description": "heimdal-strength – Heimdal password quality check embedding CrackLib"}
+{"id": 406611, "section": "1", "name": "heka2itx", "url": "/docs/linux/man/1-heka2itx/", "title": "heka2itx(1)", "description": "heka2itx – converts a Heka file into an ITX (IgorPro text) file."}
+{"id": 406612, "section": "1", "name": "helios", "url": "/docs/linux/man/1-helios/", "title": "helios(1)", "description": "helios – attraction/repulsion particle effects and some smooth surfaces."}
+{"id": 406613, "section": "1", "name": "helixturnhelix", "url": "/docs/linux/man/1-helixturnhelix/", "title": "helixturnhelix(1)", "description": "helixturnhelix – Identify nucleic acid-binding motifs in protein sequences"}
+{"id": 406614, "section": "1", "name": "helpviewer", "url": "/docs/linux/man/1-helpviewer/", "title": "helpviewer(1)", "description": "helpviewer – wxPython tools. img2png - wxPython tools. img2py - wxPython tools. img2xpm - wxPython tools. pycrust - wxPython tools. pyshell - wxPython tools. pyslices - wxPython tools. pyslicesshell - wxPython tools...."}
+{"id": 406615, "section": "1", "name": "hephaestus", "url": "/docs/linux/man/1-hephaestus/", "title": "hephaestus(1)", "description": "hephaestus – a periodic table for the spectroscopist"}
+{"id": 406616, "section": "1", "name": "herbstclient", "url": "/docs/linux/man/1-herbstclient/", "title": "herbstclient(1)", "description": "herbstclient – sends commands to a running herbstluftwm instance via X"}
+{"id": 406617, "section": "1", "name": "herbstluftwm", "url": "/docs/linux/man/1-herbstluftwm/", "title": "herbstluftwm(1)", "description": "herbstluftwm – a manual tiling window manager for X"}
+{"id": 406618, "section": "1", "name": "herd", "url": "/docs/linux/man/1-herd/", "title": "herd(1)", "description": "herd – Control the shepherd(1) service manager"}
+{"id": 406619, "section": "1", "name": "heri-eval", "url": "/docs/linux/man/1-heri-eval/", "title": "heri-eval(1)", "description": "heri-eval – evaluate classification algorithm"}
+{"id": 406620, "section": "1", "name": "heri-split", "url": "/docs/linux/man/1-heri-split/", "title": "heri-split(1)", "description": "heri-split – splits the dataset into training and testing sets"}
+{"id": 406621, "section": "1", "name": "heri-stat-addons", "url": "/docs/linux/man/1-heri-stat-addons/", "title": "heri-stat-addons(1)", "description": "heri-stat-addons – calculates mean, maximum and standard deviations"}
+{"id": 406622, "section": "1", "name": "heri-stat", "url": "/docs/linux/man/1-heri-stat/", "title": "heri-stat(1)", "description": "heri-stat – calculates precision, recall, F1 and some other things"}
+{"id": 406623, "section": "1", "name": "het_export", "url": "/docs/linux/man/1-het_export/", "title": "het_export(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 406624, "section": "1", "name": "het_import", "url": "/docs/linux/man/1-het_import/", "title": "het_import(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 406625, "section": "1", "name": "hetro", "url": "/docs/linux/man/1-hetro/", "title": "hetro(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 406626, "section": "1", "name": "hevea", "url": "/docs/linux/man/1-hevea/", "title": "hevea(1)", "description": "hevea – A fast LaTeX to HTML translator"}
+{"id": 406627, "section": "1", "name": "hex", "url": "/docs/linux/man/1-hex/", "title": "hex(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 406628, "section": "1", "name": "hex2", "url": "/docs/linux/man/1-hex2/", "title": "hex2(1)", "description": "hex2 – The trivially bootstrappable linker that is designed to be introspectable by humans"}
+{"id": 406629, "section": "1", "name": "hex2bdf", "url": "/docs/linux/man/1-hex2bdf/", "title": "hex2bdf(1)", "description": "hex2bdf – Convert a GNU Unifont .hex file into a BDF font"}
+{"id": 406630, "section": "1", "name": "hex2cmd", "url": "/docs/linux/man/1-hex2cmd/", "title": "hex2cmd(1)", "description": "hex2cmd – convert Intel hex format to TRS-80 CMD format"}
+{"id": 406631, "section": "1", "name": "hex2otf", "url": "/docs/linux/man/1-hex2otf/", "title": "hex2otf(1)", "description": "hex2otf – Convert a GNU Unifont .hex file to an OpenType font"}
+{"id": 406632, "section": "1", "name": "hex2sfd", "url": "/docs/linux/man/1-hex2sfd/", "title": "hex2sfd(1)", "description": "hex2sfd – Convert a GNU Unifont .hex file into a FontForge .sfd format"}
+{"id": 406633, "section": "1", "name": "hexagui", "url": "/docs/linux/man/1-hexagui/", "title": "hexagui(1)", "description": "hexagui – Vismach Virtual Machine GUI"}
+{"id": 406634, "section": "1", "name": "hexbin", "url": "/docs/linux/man/1-hexbin/", "title": "hexbin(1)", "description": "hexbin – Macintosh file de-binhexer"}
+{"id": 406635, "section": "1", "name": "hexbraille", "url": "/docs/linux/man/1-hexbraille/", "title": "hexbraille(1)", "description": "hexbraille – Algorithmically generate the Unicode Braille range (U+28xx)"}
+{"id": 406636, "section": "1", "name": "hexdraw", "url": "/docs/linux/man/1-hexdraw/", "title": "hexdraw(1)", "description": "hexdraw – Convert a GNU Unifont .hex file to and from an ASCII text file"}
+{"id": 406637, "section": "1", "name": "hexkinya", "url": "/docs/linux/man/1-hexkinya/", "title": "hexkinya(1)", "description": "hexkinya – Create the Private Use Area Kinya syllables"}
+{"id": 406638, "section": "1", "name": "hexmerge", "url": "/docs/linux/man/1-hexmerge/", "title": "hexmerge(1)", "description": "hexmerge – Merge two or more GNU Unifont .hex font files into one"}
+{"id": 406639, "section": "1", "name": "hformat", "url": "/docs/linux/man/1-hformat/", "title": "hformat(1)", "description": "hformat – create a new HFS filesystem and make it current"}
+{"id": 406640, "section": "1", "name": "hfs", "url": "/docs/linux/man/1-hfs/", "title": "hfs(1)", "description": "hfs – shell for manipulating HFS volumes"}
+{"id": 406641, "section": "1", "name": "hfssh", "url": "/docs/linux/man/1-hfssh/", "title": "hfssh(1)", "description": "hfssh – Tcl interpreter with HFS extensions"}
+{"id": 406642, "section": "1", "name": "hfsutils", "url": "/docs/linux/man/1-hfsutils/", "title": "hfsutils(1)", "description": "hfsutils – tools for reading and writing Macintosh HFS volumes"}
+{"id": 406643, "section": "1", "name": "hierarch28", "url": "/docs/linux/man/1-hierarch28/", "title": "hierarch28(1)", "description": "hierarch28 – header conversion from ESO to standard FITS"}
+{"id": 406644, "section": "1", "name": "hikidoc", "url": "/docs/linux/man/1-hikidoc/", "title": "hikidoc(1)", "description": "HikiDoc – a text-to-HTML conversion tool for web writers"}
+{"id": 406645, "section": "1", "name": "hime-cin2gtab", "url": "/docs/linux/man/1-hime-cin2gtab/", "title": "hime-cin2gtab(1)", "description": "hime-cin2gtab – converts text input method table to hime's .gtab format"}
+{"id": 406646, "section": "1", "name": "hime-env", "url": "/docs/linux/man/1-hime-env/", "title": "hime-env(1)", "description": "hime-env – hime's environment checking tool"}
+{"id": 406647, "section": "1", "name": "hime-exit", "url": "/docs/linux/man/1-hime-exit/", "title": "hime-exit(1)", "description": "hime-exit – send quit message to hime"}
+{"id": 406648, "section": "1", "name": "hime-gb-toggle", "url": "/docs/linux/man/1-hime-gb-toggle/", "title": "hime-gb-toggle(1)", "description": "hime-gb-toggle – hime's Chinese conversion toggle tool"}
+{"id": 406649, "section": "1", "name": "hime-gtab-merge", "url": "/docs/linux/man/1-hime-gtab-merge/", "title": "hime-gtab-merge(1)", "description": "hime-gtab-merge – hime's .gtab data merging tool"}
+{"id": 406650, "section": "1", "name": "hime-gtab2cin", "url": "/docs/linux/man/1-hime-gtab2cin/", "title": "hime-gtab2cin(1)", "description": "hime-gtab2cin – converts gtab input method table to cin table"}
+{"id": 406651, "section": "1", "name": "hime-juyin-learn", "url": "/docs/linux/man/1-hime-juyin-learn/", "title": "hime-juyin-learn(1)", "description": "hime-juyin-learn – show Chinese characters' phonations"}
+{"id": 406652, "section": "1", "name": "hime-kbm-toggle", "url": "/docs/linux/man/1-hime-kbm-toggle/", "title": "hime-kbm-toggle(1)", "description": "hime-kbm-toggle – hime's virtual keyboard toggle tool"}
+{"id": 406653, "section": "1", "name": "hime-message", "url": "/docs/linux/man/1-hime-message/", "title": "hime-message(1)", "description": "hime-message – hime's notification tool"}
+{"id": 406654, "section": "1", "name": "hime-phoa2d", "url": "/docs/linux/man/1-hime-phoa2d/", "title": "hime-phoa2d(1)", "description": "hime-phoa2d, hime-phod2a – hime's Bopomofo tools"}
+{"id": 406655, "section": "1", "name": "hime-phod2a", "url": "/docs/linux/man/1-hime-phod2a/", "title": "hime-phod2a(1)", "description": "hime-phoa2d, hime-phod2a – hime's Bopomofo tools"}
+{"id": 406656, "section": "1", "name": "hime-setup", "url": "/docs/linux/man/1-hime-setup/", "title": "hime-setup(1)", "description": "hime-setup – configuration tools of hime"}
+{"id": 406657, "section": "1", "name": "hime-sim", "url": "/docs/linux/man/1-hime-sim/", "title": "hime-sim(1)", "description": "hime-gb-toggle – hime's Chinese conversion toggle tool"}
+{"id": 406658, "section": "1", "name": "hime-sim2trad", "url": "/docs/linux/man/1-hime-sim2trad/", "title": "hime-sim2trad(1)", "description": "hime-sim2trad, hime-trad2sim – clipboard data conversion for traditional Chinese and simplified Chinese"}
+{"id": 406659, "section": "1", "name": "hime-trad", "url": "/docs/linux/man/1-hime-trad/", "title": "hime-trad(1)", "description": "hime-gb-toggle – hime's Chinese conversion toggle tool"}
+{"id": 406660, "section": "1", "name": "hime-trad2sim", "url": "/docs/linux/man/1-hime-trad2sim/", "title": "hime-trad2sim(1)", "description": "hime-sim2trad, hime-trad2sim – clipboard data conversion for traditional Chinese and simplified Chinese"}
+{"id": 406661, "section": "1", "name": "hime-ts-edit", "url": "/docs/linux/man/1-hime-ts-edit/", "title": "hime-ts-edit(1)", "description": "hime-ts-edit – tsin vocabulary database editor for hime"}
+{"id": 406662, "section": "1", "name": "hime-tsa2d32", "url": "/docs/linux/man/1-hime-tsa2d32/", "title": "hime-tsa2d32(1)", "description": "hime-tsa2d32, hime-tsd2a32, hime-tsd2a, hime-tsin2gtab-phrase – hime's Tsin tools"}
+{"id": 406663, "section": "1", "name": "hime-tsd2a32", "url": "/docs/linux/man/1-hime-tsd2a32/", "title": "hime-tsd2a32(1)", "description": "hime-tsa2d32, hime-tsd2a32, hime-tsd2a, hime-tsin2gtab-phrase – hime's Tsin tools"}
+{"id": 406664, "section": "1", "name": "hime-tsin2gtab-phrase", "url": "/docs/linux/man/1-hime-tsin2gtab-phrase/", "title": "hime-tsin2gtab-phrase(1)", "description": "hime-tsa2d32, hime-tsd2a32, hime-tsd2a, hime-tsin2gtab-phrase – hime's Tsin tools"}
+{"id": 406665, "section": "1", "name": "hime-tslearn", "url": "/docs/linux/man/1-hime-tslearn/", "title": "hime-tslearn(1)", "description": "hime-tslearn – learns user's personal phrase data"}
+{"id": 406666, "section": "1", "name": "hime", "url": "/docs/linux/man/1-hime/", "title": "hime(1)", "description": "hime – an input method server"}
+{"id": 406667, "section": "1", "name": "hinfo", "url": "/docs/linux/man/1-hinfo/", "title": "hinfo(1)", "description": "hinfo – Cluster information printer"}
+{"id": 406668, "section": "1", "name": "hipercdecode", "url": "/docs/linux/man/1-hipercdecode/", "title": "hipercdecode(1)", "description": "hipercdecode – Decode a HIPERC stream into human readable form."}
+{"id": 406669, "section": "1", "name": "hisat2-align-l", "url": "/docs/linux/man/1-hisat2-align-l/", "title": "hisat2-align-l(1)", "description": "hisat2-align-l – HISAT2 graph-based alignment of short nucleotide reads to many genomes, large index binary"}
+{"id": 406670, "section": "1", "name": "hisat2-align-s", "url": "/docs/linux/man/1-hisat2-align-s/", "title": "hisat2-align-s(1)", "description": "hisat2-align-s – HISAT2 graph-based alignment of short nucleotide reads to many genomes, small index binary"}
+{"id": 406671, "section": "1", "name": "hisat2-build-l", "url": "/docs/linux/man/1-hisat2-build-l/", "title": "hisat2-build-l(1)", "description": "hisat2-build-l – HISAT2 indexer, large index binary"}
+{"id": 406672, "section": "1", "name": "hisat2-build-s", "url": "/docs/linux/man/1-hisat2-build-s/", "title": "hisat2-build-s(1)", "description": "hisat2-build-s – HISAT2 indexer, small index binary"}
+{"id": 406673, "section": "1", "name": "hisat2-build", "url": "/docs/linux/man/1-hisat2-build/", "title": "hisat2-build(1)", "description": "hisat2-build – HISAT2 indexer, wrapper script"}
+{"id": 406674, "section": "1", "name": "hisat2-inspect-l", "url": "/docs/linux/man/1-hisat2-inspect-l/", "title": "hisat2-inspect-l(1)", "description": "hisat2-inspect-l – HISAT2 index inspector, large index binary"}
+{"id": 406675, "section": "1", "name": "hisat2-inspect-s", "url": "/docs/linux/man/1-hisat2-inspect-s/", "title": "hisat2-inspect-s(1)", "description": "hisat2-inspect-s – HISAT2 index inspector, small index binary"}
+{"id": 406676, "section": "1", "name": "hisat2-inspect", "url": "/docs/linux/man/1-hisat2-inspect/", "title": "hisat2-inspect(1)", "description": "hisat2-inspect – HISAT2 index inspector, wrapper script"}
+{"id": 406677, "section": "1", "name": "hisat2", "url": "/docs/linux/man/1-hisat2/", "title": "hisat2(1)", "description": "hisat2-align-s – graph-based alignment of short nucleotide reads to many genomes, wrapper script"}
+{"id": 406678, "section": "1", "name": "hist", "url": "/docs/linux/man/1-hist/", "title": "hist(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 406679, "section": "1", "name": "histocomp-pl", "url": "/docs/linux/man/1-histocomp-pl/", "title": "histocomp.pl(1)", "description": "histocomp.pl – plot multiple histograms on one graph"}
+{"id": 406680, "section": "1", "name": "histogramtest", "url": "/docs/linux/man/1-histogramtest/", "title": "histogramtest(1)", "description": "histogramtest – Test of graphics"}
+{"id": 406681, "section": "1", "name": "histoplot-pl", "url": "/docs/linux/man/1-histoplot-pl/", "title": "histoplot.pl(1)", "description": "histoplot.pl – plots histograms"}
+{"id": 406682, "section": "1", "name": "history-cgi", "url": "/docs/linux/man/1-history-cgi/", "title": "history.cgi(1)", "description": "history.cgi – CGI program to display service history"}
+{"id": 406683, "section": "1", "name": "hits_to_fastq", "url": "/docs/linux/man/1-hits_to_fastq/", "title": "hits_to_fastq(1)", "description": "hits_to_fastq – create a fastq for mapping from significant kmers"}
+{"id": 406684, "section": "1", "name": "hls", "url": "/docs/linux/man/1-hls/", "title": "hls(1)", "description": "hls – list files in an HFS directory"}
+{"id": 406685, "section": "1", "name": "hmkdir", "url": "/docs/linux/man/1-hmkdir/", "title": "hmkdir(1)", "description": "hmkdir – create a new HFS directory"}
+{"id": 406686, "section": "1", "name": "hmm-assembler-pl", "url": "/docs/linux/man/1-hmm-assembler-pl/", "title": "hmm-assembler.pl(1)", "description": "hmm-assembler.pl – SNAP module hmm-assembler.pl"}
+{"id": 406687, "section": "1", "name": "hmm-info", "url": "/docs/linux/man/1-hmm-info/", "title": "hmm-info(1)", "description": "hmm-info – SNAP module hmm-info"}
+{"id": 406688, "section": "1", "name": "hmm2align", "url": "/docs/linux/man/1-hmm2align/", "title": "hmm2align(1)", "description": "hmm2align reads an HMM file from hmmfile and a set of sequences from seqfile, aligns the sequences to the profile HMM, and outputs a multiple sequence alignment."}
+{"id": 406689, "section": "1", "name": "hmm2build", "url": "/docs/linux/man/1-hmm2build/", "title": "hmm2build(1)", "description": "hmm2build reads a multiple sequence alignment file alignfile , builds a new profile HMM, and saves the HMM in hmmfile."}
+{"id": 406690, "section": "1", "name": "hmm2calibrate", "url": "/docs/linux/man/1-hmm2calibrate/", "title": "hmm2calibrate(1)", "description": "hmm2calibrate reads an HMM file from hmmfile, scores a large number of synthesized random sequences with it, fits an extreme value distribution (EVD) to the histogram of those..."}
+{"id": 406691, "section": "1", "name": "hmm2convert", "url": "/docs/linux/man/1-hmm2convert/", "title": "hmm2convert(1)", "description": "hmm2convert reads an HMM file from oldhmmfile in any HMMER format, and writes it to a new file newhmmfile in a new format."}
+{"id": 406692, "section": "1", "name": "hmm2emit", "url": "/docs/linux/man/1-hmm2emit/", "title": "hmm2emit(1)", "description": "hmm2emit reads an HMM file from hmmfile containing one or more HMMs, and generates a number of sequences from each HMM; or, if the -c option is selected, generate a single..."}
