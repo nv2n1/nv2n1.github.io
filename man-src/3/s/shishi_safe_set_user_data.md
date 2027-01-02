@@ -1,0 +1,32 @@
+---
+title: "shishi_safe_set_user_data(3)"
+name: "shishi_safe_set_user_data"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-shishi_safe_set_user_data/"
+description: "shishi_safe_set_user_data – API function"
+---
+
+<p>shishi_safe_set_user_data – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;shishi.h&gt;
+int shishi_safe_set_user_data(Shishi * handle, Shishi_asn1 safe, const char * userdata, size_t userdatalen);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>Shishi * handle</dt> 
+<dd>shishi handle as allocated by <b>shishi_init()</b>.</dd> 
+<dt>Shishi_asn1 safe</dt> 
+<dd>safe as allocated by <b>shishi_safe()</b>.</dd> 
+<dt>const char * userdata</dt> 
+<dd>input user application to store in SAFE.</dd> 
+<dt>size_t userdatalen</dt> 
+<dd>size of input user application to store in SAFE.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>Set the application data in SAFE.</p> <h2>RETURN VALUE</h2>
+<p>Returns SHISHI_OK iff successful.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-shishi@gnu.org&gt;. GNU Shishi home page: http://www.gnu.org/software/shishi/ General help using GNU software: http://www.gnu.org/gethelp/</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2002-2022 Simon Josefsson. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>shishi</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>shishi</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info shishi</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>
