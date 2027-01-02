@@ -1,0 +1,116 @@
+---
+title: "Lemonldap::NG::Portal::UserDB(3)"
+name: "lemonldap-ng-portal-userdb"
+section: "3"
+letter: "l"
+url: "/docs/linux/man/3-lemonldap-ng-portal-userdb/"
+description: "Lemonldap:NG::Portal::UserDB – Writing user storage modules for LemonLDAP::NG."
+---
+
+<p>Lemonldap:NG::Portal::UserDB – Writing user storage modules for LemonLDAP::NG.</p> <h2>SYNOPSIS</h2>
+<pre><code>  package Lemonldap::NG::Portal::UserDB::My;
+  
+  use strict;
+  use Mouse;
+  # Add constants used by this module
+  use Lemonldap::NG::Portal::Main::Constants qw(PE_OK);
+  
+  our $VERSION = '0.1';
+  
+  extends 'Lemonldap::NG::Portal::Main::UserDB';
+  sub init {
+      ...
+  }
+  
+  sub getUser {
+      my ( $self, $req, %args ) = @_;
+      ...
+  }
+  
+  sub setSessionInfo {
+      my ( $self, $req ) = @_;
+      ...
+  }
+  
+  sub setGroups {
+      my ( $self, $req ) = @_;
+      ...
+  }</code></pre><h2>DESCRIPTION</h2>
+<p>UserDB modules are used to search a user in user database. UserDB modules are independent objects that are instantiated by Lemonldap::NG portal. They must provide methods described below.</p> <h2>METHODS</h2> <h3>Accessors and methods provided by Lemonldap::NG::Common::Module</h3>
+<dl> 
+<dt>p: portal object</dt> 
+ 
+<dt>conf: configuration hash (as reference)</dt> 
+ 
+<dt>logger alias for p-&gt;logger accessor</dt> 
+ 
+<dt>userLogger alias for p-&gt;userLogger accessor</dt> 
+ 
+<dt>error: alias for p-&gt;error method</dt> 
+
+</dl>
+<p><i>&quot;Routes&quot; management</i></p>
+<p>Like any module that inherits from Lemonldap::NG::Portal::Plugin, Lemonldap::NG::Portal::Main::Auth provides URI path functions:</p>
+<dl> 
+<dt>addAuthRoute: wrapper to Lemonldap::NG::Handler::PSGI::Try <b>addAuthRoute()</b> method</dt> 
+ 
+<dt>addUnauthRoute: wrapper to Lemonldap::NG::Handler::PSGI::Try <b>addUnauthRoute()</b> method</dt> 
+
+</dl>
+<p>Example:</p>
+
+<pre>  sub init {
+      ...
+      $self-&gt;addAuthRoute( saml =&gt; { proxy =&gt; &quot;proxySub&quot; }, [ 'GET', 'POST' ] );
+      ...
+  }
+  sub proxySub {
+      my ( $self, $req ) = @_;
+      ...
+      # This sub must return a PSGI response. Example
+      return [ 302, [ Location =&gt; 'http://x.y/' ], [] ];
+  }
+</pre>
+<p>This means that requests http://auth.../saml/proxy will be given to <b>proxySub()</b> method.</p> <h3>Methods that must be provided by a UserDB module</h3>
+<p><b><i>init()</i></b><i></i></p>
+<p>Method launched after object creation (after each configuration reload). It must return a true value if authentication module is ready, false else.</p>
+<p><i>Methods called at each request</i></p>
+<p>All these methods must return a Lemonldap::NG::Portal::Main::Constants value. They are called with one argument: a Lemonldap::NG::Portal::Main::Request object.</p>
+<p>Note: if you want to change <b>process()</b> next steps, you just have to change $req-&gt;steps array.</p>
+<p>getUser($req,%args)</p>
+<p>First method called to search user in database. If $args{useMail} is set then $req-&gt;{user} contains a mail address.</p>
+<p>setSessionInfo($req)</p>
+<p>This method is called after authentication process. It must populate $req-&gt;sessionInfo.</p>
+<p>setGroups($req)</p>
+<p>This method populates $req-&gt;{sessionInfo}-&gt;{groups} if backend is able to provide groups <i>(Like LDAP)</i>. Else, it juste return PE_OK.</p> <h2>LOGGING</h2>
+<p>Logging is provided by $self-&gt;logger and $self-&gt;userLogger. The following rules must be applied:</p>
+<dl> 
+<dt>logger-&gt;debug: technical debugging messages</dt> 
+ 
+<dt>logger-&gt;info: simple technical information</dt> 
+ 
+<dt>logger-&gt;notice: technical information that could interest administrators</dt> 
+ 
+<dt>logger-&gt;warn: technical warning</dt> 
+ 
+<dt>logger-&gt;error: error that must be reported to administrator</dt> 
+ 
+<dt>userLogger-&gt;info: simple information about user's action</dt> 
+ 
+<dt>userLogger-&gt;notice: information that may be registered (auth success,...)</dt> 
+ 
+<dt>userLogger-&gt;warn: bad action of a user (auth failure). Auth/Combination transform it to &quot;info&quot; when another authentication scheme is available</dt> 
+ 
+<dt>userLogger-&gt;error: bad action of a user that must be reported, (even if another backend is available with Combination)</dt> 
+
+</dl> <h2>AUTHORS</h2>
+<dl> 
+<dt>LemonLDAP::NG team &lt;http://lemonldap-ng.org/team&gt;</dt> 
+
+</dl> <h2>BUG REPORT</h2>
+<p>Use OW2 system to report bug or ask for features: &lt;https://gitlab.ow2.org/lemonldap-ng/lemonldap-ng/issues&gt;</p> <h2>DOWNLOAD</h2>
+<p>Lemonldap::NG is available at &lt;https://lemonldap-ng.org/download&gt;</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>See COPYING file for details.</p>
+<p>This library is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2, or (at your option) any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</p>
