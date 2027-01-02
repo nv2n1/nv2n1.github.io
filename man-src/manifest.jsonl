@@ -118468,3 +118468,208 @@
 {"id": 413660, "section": "1", "name": "vala-gen-introspect", "url": "/docs/linux/man/1-vala-gen-introspect/", "title": "vala-gen-introspect(1)", "description": "vala-gen-introspect – generate a GI file for GObject and glib based packages"}
 {"id": 413661, "section": "1", "name": "vala", "url": "/docs/linux/man/1-vala/", "title": "vala(1)", "description": "valac – compiler that translates Vala source code into C source and header files"}
 {"id": 413662, "section": "1", "name": "valac", "url": "/docs/linux/man/1-valac/", "title": "valac(1)", "description": "valac – compiler that translates Vala source code into C source and header files"}
+{"id": 413663, "section": "1", "name": "validate-borgmatic-config", "url": "/docs/linux/man/1-validate-borgmatic-config/", "title": "validate-borgmatic-config(1)", "description": "validate-borgmatic-config – validate borgmatic configuration"}
+{"id": 413664, "section": "1", "name": "validate_kml", "url": "/docs/linux/man/1-validate_kml/", "title": "validate_kml(1)", "description": "validate_kml – validate a KML file"}
+{"id": 413665, "section": "1", "name": "validatedescriptor", "url": "/docs/linux/man/1-validatedescriptor/", "title": "validateDescriptor(1)", "description": "validateDescriptor – simple component descriptor validator"}
+{"id": 413666, "section": "1", "name": "validxml", "url": "/docs/linux/man/1-validxml/", "title": "validxml(1)", "description": "validxml – Command-line driver for XML::Validate."}
+{"id": 413667, "section": "1", "name": "valkey-benchmark", "url": "/docs/linux/man/1-valkey-benchmark/", "title": "valkey-benchmark(1)", "description": "valkey-benchmark – Benchmark a Valkey instance"}
+{"id": 413668, "section": "1", "name": "valkey-check-aof", "url": "/docs/linux/man/1-valkey-check-aof/", "title": "valkey-check-aof(1)", "description": "valkey-check-aof – Check integrity of a Valkey .AOF file"}
+{"id": 413669, "section": "1", "name": "valkey-check-rdb", "url": "/docs/linux/man/1-valkey-check-rdb/", "title": "valkey-check-rdb(1)", "description": "valkey-check-rdb – Check integrity of Valkey dumped database file"}
+{"id": 413670, "section": "1", "name": "valkey-cli", "url": "/docs/linux/man/1-valkey-cli/", "title": "valkey-cli(1)", "description": "valkey-cli – Command-line client to valkey-server"}
+{"id": 413671, "section": "1", "name": "vam", "url": "/docs/linux/man/1-vam/", "title": "vam(1)", "description": "vam"}
+{"id": 413672, "section": "1", "name": "vapigen", "url": "/docs/linux/man/1-vapigen/", "title": "vapigen(1)", "description": "vapigen – generate a Vala API"}
+{"id": 413673, "section": "1", "name": "varcall", "url": "/docs/linux/man/1-varcall/", "title": "varcall(1)", "description": "varcall – ea-utils: output summry stats or perform variant calling"}
+{"id": 413674, "section": "1", "name": "vasttrafik-cli-conf", "url": "/docs/linux/man/1-vasttrafik-cli-conf/", "title": "vasttrafik-cli.conf(1)", "description": "vasttrafik-cli.conf – Configuration for trip-vgr and stops"}
+{"id": 413675, "section": "1", "name": "vax", "url": "/docs/linux/man/1-vax/", "title": "vax(1)", "description": "vax – simulate a MicroVAX 3900 computer"}
+{"id": 413676, "section": "1", "name": "vax780", "url": "/docs/linux/man/1-vax780/", "title": "vax780(1)", "description": "vax780 – simulate a VAX 780 computer"}
+{"id": 413677, "section": "1", "name": "vbmc", "url": "/docs/linux/man/1-vbmc/", "title": "vbmc(1)", "description": "virtualbmc – virtualbmc 3.3.0"}
+{"id": 413678, "section": "1", "name": "vbmcd", "url": "/docs/linux/man/1-vbmcd/", "title": "vbmcd(1)", "description": "virtualbmc – virtualbmc 3.3.0"}
+{"id": 413679, "section": "1", "name": "vcf-annotate", "url": "/docs/linux/man/1-vcf-annotate/", "title": "vcf-annotate(1)", "description": "vcf-annotate – annotate VCF file, add filters or custom annotations"}
+{"id": 413680, "section": "1", "name": "vcf-compare", "url": "/docs/linux/man/1-vcf-compare/", "title": "vcf-compare(1)", "description": "vcf-compare – compare bgzipped and tabix indexed VCF files"}
+{"id": 413681, "section": "1", "name": "vcf-concat", "url": "/docs/linux/man/1-vcf-concat/", "title": "vcf-concat(1)", "description": "vcf-concat – concatenate VCF files"}
+{"id": 413682, "section": "1", "name": "vcf-consensus", "url": "/docs/linux/man/1-vcf-consensus/", "title": "vcf-consensus(1)", "description": "vcf-consensus – vcf-consensus"}
+{"id": 413683, "section": "1", "name": "vcf-contrast", "url": "/docs/linux/man/1-vcf-contrast/", "title": "vcf-contrast(1)", "description": "vcf-contrast – finds differences amongst samples"}
+{"id": 413684, "section": "1", "name": "vcf-convert", "url": "/docs/linux/man/1-vcf-convert/", "title": "vcf-convert(1)", "description": "vcf-convert – convert between VCF versions"}
+{"id": 413685, "section": "1", "name": "vcf-fix-newlines", "url": "/docs/linux/man/1-vcf-fix-newlines/", "title": "vcf-fix-newlines(1)", "description": "vcf-fix-newlines – fix newlines in VCF file"}
+{"id": 413686, "section": "1", "name": "vcf-fix-ploidy", "url": "/docs/linux/man/1-vcf-fix-ploidy/", "title": "vcf-fix-ploidy(1)", "description": "vcf-fix-ploidy – vcf-fix-ploidy"}
+{"id": 413687, "section": "1", "name": "vcf-indel-stats", "url": "/docs/linux/man/1-vcf-indel-stats/", "title": "vcf-indel-stats(1)", "description": "vcf-indel-stats – vcf-indel-stat"}
+{"id": 413688, "section": "1", "name": "vcf-isec", "url": "/docs/linux/man/1-vcf-isec/", "title": "vcf-isec(1)", "description": "vcf-isec – create intersections, unions, complements on bgzipped and tabix indexed VCF or tab-delimited files"}
+{"id": 413689, "section": "1", "name": "vcf-merge", "url": "/docs/linux/man/1-vcf-merge/", "title": "vcf-merge(1)", "description": "vcf-merge – merge the bgzipped and tabix indexed VCF files"}
+{"id": 413690, "section": "1", "name": "vcf-phased-join", "url": "/docs/linux/man/1-vcf-phased-join/", "title": "vcf-phased-join(1)", "description": "vcf-phased-join – take multiple overlapping pre-phased chunks and concatenates them into one VCF"}
+{"id": 413691, "section": "1", "name": "vcf-query", "url": "/docs/linux/man/1-vcf-query/", "title": "vcf-query(1)", "description": "vcf-query – query VCF files"}
+{"id": 413692, "section": "1", "name": "vcf-shuffle-cols", "url": "/docs/linux/man/1-vcf-shuffle-cols/", "title": "vcf-shuffle-cols(1)", "description": "vcf-shuffle-cols – reorder columns"}
+{"id": 413693, "section": "1", "name": "vcf-sort", "url": "/docs/linux/man/1-vcf-sort/", "title": "vcf-sort(1)", "description": "vcf-sort – sort VCF file"}
+{"id": 413694, "section": "1", "name": "vcf-stats", "url": "/docs/linux/man/1-vcf-stats/", "title": "vcf-stats(1)", "description": "vcf-stats – statistic of VCF file"}
+{"id": 413695, "section": "1", "name": "vcf-subset", "url": "/docs/linux/man/1-vcf-subset/", "title": "vcf-subset(1)", "description": "vcf-subset – create subset of VCF file"}
+{"id": 413696, "section": "1", "name": "vcf-to-tab", "url": "/docs/linux/man/1-vcf-to-tab/", "title": "vcf-to-tab(1)", "description": "vcf-to-tab – convert to tabix"}
+{"id": 413697, "section": "1", "name": "vcf-tstv", "url": "/docs/linux/man/1-vcf-tstv/", "title": "vcf-tstv(1)", "description": "vcf-tstv – vcf-tstv"}
+{"id": 413698, "section": "1", "name": "vcf-validator", "url": "/docs/linux/man/1-vcf-validator/", "title": "vcf-validator(1)", "description": "vcf-validator – validate VCF file"}
+{"id": 413699, "section": "1", "name": "vcf2bed", "url": "/docs/linux/man/1-vcf2bed/", "title": "vcf2bed(1)", "description": "vcf2bed – manual page for vcf2bed 2.4.42+dfsg"}
+{"id": 413700, "section": "1", "name": "vcf2dag", "url": "/docs/linux/man/1-vcf2dag/", "title": "vcf2dag(1)", "description": "vcf2dag"}
+{"id": 413701, "section": "1", "name": "vcf2fasta", "url": "/docs/linux/man/1-vcf2fasta/", "title": "vcf2fasta(1)", "description": "vcf2fasta"}
+{"id": 413702, "section": "1", "name": "vcf2genomicsdb", "url": "/docs/linux/man/1-vcf2genomicsdb/", "title": "vcf2genomicsdb(1)", "description": "vcf2genomicsdb – VCF data converter for GenomicsDB"}
+{"id": 413703, "section": "1", "name": "vcf2genomicsdb_init", "url": "/docs/linux/man/1-vcf2genomicsdb_init/", "title": "vcf2genomicsdb_init(1)", "description": "vcf2genomicsdb_init – workspace initializer for GenomicsDB"}
+{"id": 413704, "section": "1", "name": "vcf2starch", "url": "/docs/linux/man/1-vcf2starch/", "title": "vcf2starch(1)", "description": "vcf2starch – manual page for vcf2starch 2.4.42+dfsg"}
+{"id": 413705, "section": "1", "name": "vcf2tsv", "url": "/docs/linux/man/1-vcf2tsv/", "title": "vcf2tsv(1)", "description": "vcf2tsv"}
+{"id": 413706, "section": "1", "name": "vcf_filter", "url": "/docs/linux/man/1-vcf_filter/", "title": "vcf_filter(1)", "description": "vcf_filter – Filter a VCF file"}
+{"id": 413707, "section": "1", "name": "vcf_histogram", "url": "/docs/linux/man/1-vcf_histogram/", "title": "vcf_histogram(1)", "description": "vcf_histogram – histogram creator using a VCF file"}
+{"id": 413708, "section": "1", "name": "vcf_melt", "url": "/docs/linux/man/1-vcf_melt/", "title": "vcf_melt(1)", "description": "vcf_melt – Melt a VCF file into a tab delimited set of calls, one per line"}
+{"id": 413709, "section": "1", "name": "vcfaddinfo", "url": "/docs/linux/man/1-vcfaddinfo/", "title": "vcfaddinfo(1)", "description": "vcfaddinfo"}
+{"id": 413710, "section": "1", "name": "vcfafpath", "url": "/docs/linux/man/1-vcfafpath/", "title": "vcfafpath(1)", "description": "vcfafpath"}
+{"id": 413711, "section": "1", "name": "vcfallelicprimitives", "url": "/docs/linux/man/1-vcfallelicprimitives/", "title": "vcfallelicprimitives(1)", "description": "vcfallelicprimitives – Converts stdin or given VCF file and reduces alleles."}
+{"id": 413712, "section": "1", "name": "vcfaltcount", "url": "/docs/linux/man/1-vcfaltcount/", "title": "vcfaltcount(1)", "description": "vcfaltcount"}
+{"id": 413713, "section": "1", "name": "vcfannotate", "url": "/docs/linux/man/1-vcfannotate/", "title": "vcfannotate(1)", "description": "vcfannotate"}
+{"id": 413714, "section": "1", "name": "vcfannotategenotypes", "url": "/docs/linux/man/1-vcfannotategenotypes/", "title": "vcfannotategenotypes(1)", "description": "vcfannotategenotypes"}
+{"id": 413715, "section": "1", "name": "vcfbreakmulti", "url": "/docs/linux/man/1-vcfbreakmulti/", "title": "vcfbreakmulti(1)", "description": "vcfbreakmulti"}
+{"id": 413716, "section": "1", "name": "vcfcat", "url": "/docs/linux/man/1-vcfcat/", "title": "vcfcat(1)", "description": "vcfcat"}
+{"id": 413717, "section": "1", "name": "vcfcheck", "url": "/docs/linux/man/1-vcfcheck/", "title": "vcfcheck(1)", "description": "vcfcheck"}
+{"id": 413718, "section": "1", "name": "vcfclassify", "url": "/docs/linux/man/1-vcfclassify/", "title": "vcfclassify(1)", "description": "vcfclassify"}
+{"id": 413719, "section": "1", "name": "vcfcleancomplex", "url": "/docs/linux/man/1-vcfcleancomplex/", "title": "vcfcleancomplex(1)", "description": "vcfcleancomplex"}
+{"id": 413720, "section": "1", "name": "vcfcombine", "url": "/docs/linux/man/1-vcfcombine/", "title": "vcfcombine(1)", "description": "vcfcombine"}
+{"id": 413721, "section": "1", "name": "vcfcommonsamples", "url": "/docs/linux/man/1-vcfcommonsamples/", "title": "vcfcommonsamples(1)", "description": "vcfcommonsamples"}
+{"id": 413722, "section": "1", "name": "vcfcountalleles", "url": "/docs/linux/man/1-vcfcountalleles/", "title": "vcfcountalleles(1)", "description": "vcfcountalleles"}
+{"id": 413723, "section": "1", "name": "vcfcreatemulti", "url": "/docs/linux/man/1-vcfcreatemulti/", "title": "vcfcreatemulti(1)", "description": "vcfcreatemulti – collates single ALT allele records into multi-allele records while tracking genotypes"}
+{"id": 413724, "section": "1", "name": "vcfdiff", "url": "/docs/linux/man/1-vcfdiff/", "title": "vcfdiff(1)", "description": "vcfdiff – tool to compare two VCF files"}
+{"id": 413725, "section": "1", "name": "vcfdistance", "url": "/docs/linux/man/1-vcfdistance/", "title": "vcfdistance(1)", "description": "vcfdistance"}
+{"id": 413726, "section": "1", "name": "vcfecho", "url": "/docs/linux/man/1-vcfecho/", "title": "vcfecho(1)", "description": "vcfecho"}
+{"id": 413727, "section": "1", "name": "vcfentropy", "url": "/docs/linux/man/1-vcfentropy/", "title": "vcfentropy(1)", "description": "vcfentropy"}
+{"id": 413728, "section": "1", "name": "vcfevenregions", "url": "/docs/linux/man/1-vcfevenregions/", "title": "vcfevenregions(1)", "description": "vcfevenregions"}
+{"id": 413729, "section": "1", "name": "vcffilter", "url": "/docs/linux/man/1-vcffilter/", "title": "vcffilter(1)", "description": "vcffilter"}
+{"id": 413730, "section": "1", "name": "vcffixup", "url": "/docs/linux/man/1-vcffixup/", "title": "vcffixup(1)", "description": "vcffixup"}
+{"id": 413731, "section": "1", "name": "vcfflatten", "url": "/docs/linux/man/1-vcfflatten/", "title": "vcfflatten(1)", "description": "vcfflatten"}
+{"id": 413732, "section": "1", "name": "vcfgeno2alleles", "url": "/docs/linux/man/1-vcfgeno2alleles/", "title": "vcfgeno2alleles(1)", "description": "vcfgeno2alleles"}
+{"id": 413733, "section": "1", "name": "vcfgeno2haplo", "url": "/docs/linux/man/1-vcfgeno2haplo/", "title": "vcfgeno2haplo(1)", "description": "vcfgeno2haplo"}
+{"id": 413734, "section": "1", "name": "vcfgenosamplenames", "url": "/docs/linux/man/1-vcfgenosamplenames/", "title": "vcfgenosamplenames(1)", "description": "vcfgenosamplenames"}
+{"id": 413735, "section": "1", "name": "vcfgenosummarize", "url": "/docs/linux/man/1-vcfgenosummarize/", "title": "vcfgenosummarize(1)", "description": "vcfgenosummarize"}
+{"id": 413736, "section": "1", "name": "vcfgenotypecompare", "url": "/docs/linux/man/1-vcfgenotypecompare/", "title": "vcfgenotypecompare(1)", "description": "vcfgenotypecompare"}
+{"id": 413737, "section": "1", "name": "vcfgenotypes", "url": "/docs/linux/man/1-vcfgenotypes/", "title": "vcfgenotypes(1)", "description": "vcfgenotypes"}
+{"id": 413738, "section": "1", "name": "vcfglbound", "url": "/docs/linux/man/1-vcfglbound/", "title": "vcfglbound(1)", "description": "vcfglbound"}
+{"id": 413739, "section": "1", "name": "vcfglxgt", "url": "/docs/linux/man/1-vcfglxgt/", "title": "vcfglxgt(1)", "description": "vcfglxgt"}
+{"id": 413740, "section": "1", "name": "vcfhetcount", "url": "/docs/linux/man/1-vcfhetcount/", "title": "vcfhetcount(1)", "description": "vcfhetcount"}
+{"id": 413741, "section": "1", "name": "vcfhethomratio", "url": "/docs/linux/man/1-vcfhethomratio/", "title": "vcfhethomratio(1)", "description": "vcfhethomratio"}
+{"id": 413742, "section": "1", "name": "vcfindex", "url": "/docs/linux/man/1-vcfindex/", "title": "vcfindex(1)", "description": "vcfindex"}
+{"id": 413743, "section": "1", "name": "vcfinfo2qual", "url": "/docs/linux/man/1-vcfinfo2qual/", "title": "vcfinfo2qual(1)", "description": "vcfinfo2qual"}
+{"id": 413744, "section": "1", "name": "vcfinfosummarize", "url": "/docs/linux/man/1-vcfinfosummarize/", "title": "vcfinfosummarize(1)", "description": "vcfinfosummarize"}
+{"id": 413745, "section": "1", "name": "vcfintersect", "url": "/docs/linux/man/1-vcfintersect/", "title": "vcfintersect(1)", "description": "vcfintersect"}
+{"id": 413746, "section": "1", "name": "vcfkeepgeno", "url": "/docs/linux/man/1-vcfkeepgeno/", "title": "vcfkeepgeno(1)", "description": "vcfkeepgeno"}
+{"id": 413747, "section": "1", "name": "vcfkeepinfo", "url": "/docs/linux/man/1-vcfkeepinfo/", "title": "vcfkeepinfo(1)", "description": "vcfkeepinfo"}
+{"id": 413748, "section": "1", "name": "vcfkeepsamples", "url": "/docs/linux/man/1-vcfkeepsamples/", "title": "vcfkeepsamples(1)", "description": "vcfkeepsamples"}
+{"id": 413749, "section": "1", "name": "vcfld", "url": "/docs/linux/man/1-vcfld/", "title": "vcfld(1)", "description": "vcfld"}
+{"id": 413750, "section": "1", "name": "vcfleftalign", "url": "/docs/linux/man/1-vcfleftalign/", "title": "vcfleftalign(1)", "description": "vcfleftalign"}
+{"id": 413751, "section": "1", "name": "vcflength", "url": "/docs/linux/man/1-vcflength/", "title": "vcflength(1)", "description": "vcflength"}
+{"id": 413752, "section": "1", "name": "vcflib-api", "url": "/docs/linux/man/1-vcflib-api/", "title": "vcflib-api(1)", "description": "vcflib-api"}
+{"id": 413753, "section": "1", "name": "vcflib", "url": "/docs/linux/man/1-vcflib/", "title": "vcflib(1)", "description": "vcflib index"}
+{"id": 413754, "section": "1", "name": "vcfnulldotslashdot", "url": "/docs/linux/man/1-vcfnulldotslashdot/", "title": "vcfnulldotslashdot(1)", "description": "vcfnulldotslashdot converts single dots to ./."}
+{"id": 413755, "section": "1", "name": "vcfnullgenofields", "url": "/docs/linux/man/1-vcfnullgenofields/", "title": "vcfnullgenofields(1)", "description": "vcfnullgenofields"}
+{"id": 413756, "section": "1", "name": "vcfnumalt", "url": "/docs/linux/man/1-vcfnumalt/", "title": "vcfnumalt(1)", "description": "vcfnumalt"}
+{"id": 413757, "section": "1", "name": "vcfoverlay", "url": "/docs/linux/man/1-vcfoverlay/", "title": "vcfoverlay(1)", "description": "vcfoverlay"}
+{"id": 413758, "section": "1", "name": "vcfparsealts", "url": "/docs/linux/man/1-vcfparsealts/", "title": "vcfparsealts(1)", "description": "vcfparsealts"}
+{"id": 413759, "section": "1", "name": "vcfprimers", "url": "/docs/linux/man/1-vcfprimers/", "title": "vcfprimers(1)", "description": "vcfprimers"}
+{"id": 413760, "section": "1", "name": "vcfqual2info", "url": "/docs/linux/man/1-vcfqual2info/", "title": "vcfqual2info(1)", "description": "vcfqual2info"}
+{"id": 413761, "section": "1", "name": "vcfrandom", "url": "/docs/linux/man/1-vcfrandom/", "title": "vcfrandom(1)", "description": "vcfrandom"}
+{"id": 413762, "section": "1", "name": "vcfrandomsample", "url": "/docs/linux/man/1-vcfrandomsample/", "title": "vcfrandomsample(1)", "description": "vcfrandomsample"}
+{"id": 413763, "section": "1", "name": "vcfremap", "url": "/docs/linux/man/1-vcfremap/", "title": "vcfremap(1)", "description": "vcfremap"}
+{"id": 413764, "section": "1", "name": "vcfremoveaberrantgenotypes", "url": "/docs/linux/man/1-vcfremoveaberrantgenotypes/", "title": "vcfremoveaberrantgenotypes(1)", "description": "vcfremoveaberrantgenotypes"}
+{"id": 413765, "section": "1", "name": "vcfremovesamples", "url": "/docs/linux/man/1-vcfremovesamples/", "title": "vcfremovesamples(1)", "description": "vcfremovesamples"}
+{"id": 413766, "section": "1", "name": "vcfroc", "url": "/docs/linux/man/1-vcfroc/", "title": "vcfroc(1)", "description": "vcfroc"}
+{"id": 413767, "section": "1", "name": "vcfsample2info", "url": "/docs/linux/man/1-vcfsample2info/", "title": "vcfsample2info(1)", "description": "vcfsample2info"}
+{"id": 413768, "section": "1", "name": "vcfsamplediff", "url": "/docs/linux/man/1-vcfsamplediff/", "title": "vcfsamplediff(1)", "description": "vcfsamplediff"}
+{"id": 413769, "section": "1", "name": "vcfsamplenames", "url": "/docs/linux/man/1-vcfsamplenames/", "title": "vcfsamplenames(1)", "description": "vcfsamplenames"}
+{"id": 413770, "section": "1", "name": "vcfsitesummarize", "url": "/docs/linux/man/1-vcfsitesummarize/", "title": "vcfsitesummarize(1)", "description": "vcfsitesummarize"}
+{"id": 413771, "section": "1", "name": "vcfstats", "url": "/docs/linux/man/1-vcfstats/", "title": "vcfstats(1)", "description": "vcfstats"}
+{"id": 413772, "section": "1", "name": "vcfstreamsort", "url": "/docs/linux/man/1-vcfstreamsort/", "title": "vcfstreamsort(1)", "description": "vcfstreamsort"}
+{"id": 413773, "section": "1", "name": "vcftools", "url": "/docs/linux/man/1-vcftools/", "title": "vcftools(1)", "description": "vcftools – Utilities for the variant call format (VCF) and binary variant call format (BCF)"}
+{"id": 413774, "section": "1", "name": "vcfuniq", "url": "/docs/linux/man/1-vcfuniq/", "title": "vcfuniq(1)", "description": "vcfuniq"}
+{"id": 413775, "section": "1", "name": "vcfuniqalleles", "url": "/docs/linux/man/1-vcfuniqalleles/", "title": "vcfuniqalleles(1)", "description": "vcfuniqalleles"}
+{"id": 413776, "section": "1", "name": "vcfwave", "url": "/docs/linux/man/1-vcfwave/", "title": "vcfwave(1)", "description": "vcfwave – reduces complex alleles by pairwise alignment with BiWFA"}
+{"id": 413777, "section": "1", "name": "vcgencmd", "url": "/docs/linux/man/1-vcgencmd/", "title": "vcgencmd(1)", "description": "vcgencmd – query the VideoCore for information"}
+{"id": 413778, "section": "1", "name": "vcmailbox", "url": "/docs/linux/man/1-vcmailbox/", "title": "vcmailbox(1)", "description": "vcmailbox – send messages to the VideoCore via the mailbox"}
+{"id": 413779, "section": "1", "name": "vdaaerl", "url": "/docs/linux/man/1-vdaaerl/", "title": "vdaaerl(1)", "description": "vdaaerl – Measure the echo-return loss on Voicetronix FXO telephony modules"}
+{"id": 413780, "section": "1", "name": "vde_autolink", "url": "/docs/linux/man/1-vde_autolink/", "title": "vde_autolink(1)", "description": "vde_autolink – automatically create and maintain vde connections"}
+{"id": 413781, "section": "1", "name": "vde_l3", "url": "/docs/linux/man/1-vde_l3/", "title": "vde_l3(1)", "description": "vde_l3 – Virtual Distributed Ethernet 'Layer 3' Switch."}
+{"id": 413782, "section": "1", "name": "vde_over_ns", "url": "/docs/linux/man/1-vde_over_ns/", "title": "vde_over_ns(1)", "description": "vde_over_ns – Steganographic cable over NS protocol for Virtual Distributed Ethernet"}
+{"id": 413783, "section": "1", "name": "vde_pcapplug", "url": "/docs/linux/man/1-vde_pcapplug/", "title": "vde_pcapplug(1)", "description": "vde_pcapplug – Virtual Distributed Ethernet libpcap cable"}
+{"id": 413784, "section": "1", "name": "vde_plug", "url": "/docs/linux/man/1-vde_plug/", "title": "vde_plug(1)", "description": "vde_plug – Virtual Distributed Ethernet plug (two plugs creates a vde cable)"}
+{"id": 413785, "section": "1", "name": "vde_plug2tap", "url": "/docs/linux/man/1-vde_plug2tap/", "title": "vde_plug2tap(1)", "description": "vde_plug2tap – Virtual Distributed Ethernet plug-to-tap"}
+{"id": 413786, "section": "1", "name": "vde_switch", "url": "/docs/linux/man/1-vde_switch/", "title": "vde_switch(1)", "description": "vde_switch – Virtual Distributed Ethernet switch"}
+{"id": 413787, "section": "1", "name": "vdeq", "url": "/docs/linux/man/1-vdeq/", "title": "vdeq(1)", "description": "vdeq – Virtual Distributed Ethernet wrapper for QEMU/KVM virtual machines"}
+{"id": 413788, "section": "1", "name": "vdetaplib", "url": "/docs/linux/man/1-vdetaplib/", "title": "vdetaplib(1)", "description": "vdetaplib – Virtual Distributed Ethernet tap emulation library"}
+{"id": 413789, "section": "1", "name": "vdeterm", "url": "/docs/linux/man/1-vdeterm/", "title": "vdeterm(1)", "description": "vdeterm – (simple) Remote terminal for vde management sockets"}
+{"id": 413790, "section": "1", "name": "vdr-newplugin", "url": "/docs/linux/man/1-vdr-newplugin/", "title": "vdr-newplugin(1)", "description": "vdr-newplugin – create a new VDR plugin source tree"}
+{"id": 413791, "section": "1", "name": "vecscreen", "url": "/docs/linux/man/1-vecscreen/", "title": "vecscreen(1)", "description": "vecscreen – find nucleic acid segments of possible vector origin"}
+{"id": 413792, "section": "1", "name": "vectorstrip", "url": "/docs/linux/man/1-vectorstrip/", "title": "vectorstrip(1)", "description": "vectorstrip – Removes vectors from the ends of nucleotide sequence(s)"}
+{"id": 413793, "section": "1", "name": "vefte", "url": "/docs/linux/man/1-vefte/", "title": "vefte(1)", "description": "efte – Text editor"}
+{"id": 413794, "section": "1", "name": "velvetg", "url": "/docs/linux/man/1-velvetg/", "title": "velvetg(1)", "description": "velvetg – de Bruijn graph construction, error removal and repeat resolution"}
+{"id": 413795, "section": "1", "name": "velvetg_127", "url": "/docs/linux/man/1-velvetg_127/", "title": "velvetg_127(1)", "description": "velvetg_127 – de Bruijn graph construction, error removal and repeat resolution (MAXKMERLENGTH = 127)"}
+{"id": 413796, "section": "1", "name": "velvetg_127_long", "url": "/docs/linux/man/1-velvetg_127_long/", "title": "velvetg_127_long(1)", "description": "velvetg_127_long – de Bruijn graph construction, error removal and repeat resolution (MAXKMERLENGTH = 127, LONGSEQUENCES)"}
+{"id": 413797, "section": "1", "name": "velvetg_63", "url": "/docs/linux/man/1-velvetg_63/", "title": "velvetg_63(1)", "description": "velvetg_63 – de Bruijn graph construction, error removal and repeat resolution (MAXKMERLENGTH = 63)"}
+{"id": 413798, "section": "1", "name": "velvetg_63_long", "url": "/docs/linux/man/1-velvetg_63_long/", "title": "velvetg_63_long(1)", "description": "velvetg_63_long – de Bruijn graph construction, error removal and repeat resolution (MAXKMERLENGTH = 63, LONGSEQUENCES)"}
+{"id": 413799, "section": "1", "name": "velvetg_de", "url": "/docs/linux/man/1-velvetg_de/", "title": "velvetg_de(1)", "description": "velvetg_de – de Bruijn graph construction, error removal and repeat resolution (colorspace version)"}
+{"id": 413800, "section": "1", "name": "velvetg_long", "url": "/docs/linux/man/1-velvetg_long/", "title": "velvetg_long(1)", "description": "velvetg_long – de Bruijn graph construction, error removal and repeat resolution (LONGSEQUENCES)"}
+{"id": 413801, "section": "1", "name": "velveth", "url": "/docs/linux/man/1-velveth/", "title": "velveth(1)", "description": "velveth – simple hashing program"}
+{"id": 413802, "section": "1", "name": "velveth_127", "url": "/docs/linux/man/1-velveth_127/", "title": "velveth_127(1)", "description": "velveth_127 – simple hashing program (MAXKMERLENGTH = 127)"}
+{"id": 413803, "section": "1", "name": "velveth_127_long", "url": "/docs/linux/man/1-velveth_127_long/", "title": "velveth_127_long(1)", "description": "velveth_127_long – simple hashing program (MAXKMERLENGTH = 127, LONGSEQUENCES)"}
+{"id": 413804, "section": "1", "name": "velveth_63", "url": "/docs/linux/man/1-velveth_63/", "title": "velveth_63(1)", "description": "velveth_63 – simple hashing program (MAXKMERLENGTH = 63)"}
+{"id": 413805, "section": "1", "name": "velveth_63_long", "url": "/docs/linux/man/1-velveth_63_long/", "title": "velveth_63_long(1)", "description": "velveth_63_long – simple hashing program (MAXKMERLENGTH = 63, LONGSEQUENCES)"}
+{"id": 413806, "section": "1", "name": "velveth_de", "url": "/docs/linux/man/1-velveth_de/", "title": "velveth_de(1)", "description": "velveth_de – simple hashing program (colorspace version)"}
+{"id": 413807, "section": "1", "name": "velveth_long", "url": "/docs/linux/man/1-velveth_long/", "title": "velveth_long(1)", "description": "velveth_long – simple hashing program (LONGSEQUENCES)"}
+{"id": 413808, "section": "1", "name": "vendian", "url": "/docs/linux/man/1-vendian/", "title": "vendian(1)", "description": "vendian – helper tool for endianness conversion"}
+{"id": 413809, "section": "1", "name": "vennpolishes", "url": "/docs/linux/man/1-vennpolishes/", "title": "vennPolishes(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 413810, "section": "1", "name": "verga", "url": "/docs/linux/man/1-verga/", "title": "verga(1)", "description": "verga – VERrilog simulator for tkGAte"}
+{"id": 413811, "section": "1", "name": "verificationsopclassscu", "url": "/docs/linux/man/1-verificationsopclassscu/", "title": "VerificationSOPClassSCU(1)", "description": "VerificationSOPClassSCU – For testing, establish an association to the specified AE and perform verification (send a C-ECHO request)."}
+{"id": 413812, "section": "1", "name": "vers-tool", "url": "/docs/linux/man/1-vers-tool/", "title": "vers-tool(1)", "description": "vers-tool – Version Range tool"}
+{"id": 413813, "section": "1", "name": "veyon-cli", "url": "/docs/linux/man/1-veyon-cli/", "title": "veyon-cli(1)", "description": "veyon-cli – Veyon Command Line Interface"}
+{"id": 413814, "section": "1", "name": "veyon-server", "url": "/docs/linux/man/1-veyon-server/", "title": "veyon-server(1)", "description": "veyon-server – Veyon Server"}
+{"id": 413815, "section": "1", "name": "veyon-service", "url": "/docs/linux/man/1-veyon-service/", "title": "veyon-service(1)", "description": "veyon-service – Veyon Service"}
+{"id": 413816, "section": "1", "name": "veyon-worker", "url": "/docs/linux/man/1-veyon-worker/", "title": "veyon-worker(1)", "description": "veyon-worker – Veyon Worker"}
+{"id": 413817, "section": "1", "name": "vfb2json", "url": "/docs/linux/man/1-vfb2json/", "title": "vfb2json(1)", "description": "vfb2json – convert a FontLab Studio 5 VFB file to JSON"}
+{"id": 413818, "section": "1", "name": "vfb2tth", "url": "/docs/linux/man/1-vfb2tth/", "title": "vfb2tth(1)", "description": "vfb2tth – export TrueType hinting from a FontLab Studio 5 VFB file"}
+{"id": 413819, "section": "1", "name": "vfb3ufo", "url": "/docs/linux/man/1-vfb3ufo/", "title": "vfb3ufo(1)", "description": "vfb3ufo – convert a FontLab Studio 5 VFB file to UFO"}
+{"id": 413820, "section": "1", "name": "vfbcu2qu", "url": "/docs/linux/man/1-vfbcu2qu/", "title": "vfbcu2qu(1)", "description": "vfbcu2qu – convert a FontLab Studio 5 VFB file from cubic to quadratic curves"}
+{"id": 413821, "section": "1", "name": "vfbdiff", "url": "/docs/linux/man/1-vfbdiff/", "title": "vfbdiff(1)", "description": "vfbdiff – show differences between two FontLab Studio 5 VFB files"}
+{"id": 413822, "section": "1", "name": "vfdb_cdhit_to_csv", "url": "/docs/linux/man/1-vfdb_cdhit_to_csv/", "title": "VFDB_cdhit_to_csv(1)", "description": "VFDB_cdhit_to_csv – Parse cdhit results"}
+{"id": 413823, "section": "1", "name": "vfdb_vfd", "url": "/docs/linux/man/1-vfdb_vfd/", "title": "vfdb_vfd(1)", "description": "vfdb_vfd – HAL non-realtime component for Delta VFD-B Variable Frequency Drives"}
+{"id": 413824, "section": "1", "name": "vfdbgenus", "url": "/docs/linux/man/1-vfdbgenus/", "title": "VFDBgenus(1)", "description": "VFDBgenus – Extract virulence genes by genus from the VFDB database"}
+{"id": 413825, "section": "1", "name": "vff2mnc", "url": "/docs/linux/man/1-vff2mnc/", "title": "vff2mnc(1)", "description": "vff2mnc – convert set of vff file(s) to one 3D MINC2.0 format file."}
+{"id": 413826, "section": "1", "name": "vfs11_vfd", "url": "/docs/linux/man/1-vfs11_vfd/", "title": "vfs11_vfd(1)", "description": "vfs11_vfd – HAL non-realtime component for Toshiba-Schneider VF-S11 Variable Frequency Drives"}
+{"id": 413827, "section": "1", "name": "vg", "url": "/docs/linux/man/1-vg/", "title": "vg(1)", "description": "vg – Edit an entry found by the cg script"}
+{"id": 413828, "section": "1", "name": "vhier", "url": "/docs/linux/man/1-vhier/", "title": "vhier(1)", "description": "vhier – Return all files in a verilog hierarchy using Verilog::Netlist"}
+{"id": 413829, "section": "1", "name": "vibrate", "url": "/docs/linux/man/1-vibrate/", "title": "vibrate(1)", "description": "vibrate – run a program with the Vibrant library preloaded"}
+{"id": 413830, "section": "1", "name": "videotrans-undocumented", "url": "/docs/linux/man/1-videotrans-undocumented/", "title": "videotrans-undocumented(1)", "description": "videotrans-undocumented – Internal videotrans commands"}
+{"id": 413831, "section": "1", "name": "videotrans", "url": "/docs/linux/man/1-videotrans/", "title": "videotrans(1)", "description": "videotrans – A package to convert movies to DVD format and to build DVDs with"}
+{"id": 413832, "section": "1", "name": "viewanddel", "url": "/docs/linux/man/1-viewanddel/", "title": "viewanddel(1)", "description": "viewanddel – view a temporary PS file and then delete it"}
+{"id": 413833, "section": "1", "name": "viewevents", "url": "/docs/linux/man/1-viewevents/", "title": "viewevents(1)", "description": "viewevents – utility applications which can be used together with other MUSIC-aware applications in multi-simulations"}
+{"id": 413834, "section": "1", "name": "viewperl", "url": "/docs/linux/man/1-viewperl/", "title": "viewperl(1)", "description": "viewperl – quickly view syntax highlighted Perl code"}
+{"id": 413835, "section": "1", "name": "vifm-convert-dircolors", "url": "/docs/linux/man/1-vifm-convert-dircolors/", "title": "vifm-convert-dircolors(1)", "description": "vifm-convert-dircolors – converts ls colorscheme to vifm colorscheme"}
+{"id": 413836, "section": "1", "name": "vifm-pause", "url": "/docs/linux/man/1-vifm-pause/", "title": "vifm-pause(1)", "description": "vifm-pause – a helper script for vifm"}
+{"id": 413837, "section": "1", "name": "vifm-screen-split", "url": "/docs/linux/man/1-vifm-screen-split/", "title": "vifm-screen-split(1)", "description": "vifm-screen-split – a vifm helper script to run in GNU screen split"}
+{"id": 413838, "section": "1", "name": "vifm", "url": "/docs/linux/man/1-vifm/", "title": "vifm(1)", "description": "vifm – vi file manager"}
+{"id": 413839, "section": "1", "name": "vifn", "url": "/docs/linux/man/1-vifn/", "title": "vifn(1)", "description": "vifn – edit by function name rather than file name, uses vi"}
+{"id": 413840, "section": "1", "name": "vim-addon-manager", "url": "/docs/linux/man/1-vim-addon-manager/", "title": "vim-addon-manager(1)", "description": "vim-addon-manager"}
+{"id": 413841, "section": "1", "name": "vim-addons", "url": "/docs/linux/man/1-vim-addons/", "title": "vim-addons(1)", "description": "vim-addons"}
+{"id": 413842, "section": "1", "name": "vine_factory", "url": "/docs/linux/man/1-vine_factory/", "title": "vine_factory(1)", "description": "vine_factory – maintain a pool of TaskVine workers on a batch system."}
+{"id": 413843, "section": "1", "name": "vine_graph_log", "url": "/docs/linux/man/1-vine_graph_log/", "title": "vine_graph_log(1)", "description": "vine_graph_log – plots TaskVine performance logs."}
+{"id": 413844, "section": "1", "name": "vine_status", "url": "/docs/linux/man/1-vine_status/", "title": "vine_status(1)", "description": "vine_status – display status of currently running TaskVine applications."}
+{"id": 413845, "section": "1", "name": "vine_submit_workers", "url": "/docs/linux/man/1-vine_submit_workers/", "title": "vine_submit_workers(1)", "description": "vine_submit_workers – submit vine_worker to the Condor, Slurm, or UGE batch systems."}
+{"id": 413846, "section": "1", "name": "vine_worker", "url": "/docs/linux/man/1-vine_worker/", "title": "vine_worker(1)", "description": "vine_worker – worker process for executing tasks dispatched through TaskVine"}
+{"id": 413847, "section": "1", "name": "vipl", "url": "/docs/linux/man/1-vipl/", "title": "vipl(1)", "description": "vipl – edit mpd playlist"}
+{"id": 413848, "section": "1", "name": "vips", "url": "/docs/linux/man/1-vips/", "title": "vips(1)", "description": "vips – run vips operations from the command line"}
+{"id": 413849, "section": "1", "name": "vips_missing", "url": "/docs/linux/man/1-vips_missing/", "title": "vips_missing(1)", "description": "vips – vips utility program"}
+{"id": 413850, "section": "1", "name": "vipsedit", "url": "/docs/linux/man/1-vipsedit/", "title": "vipsedit(1)", "description": "vipsedit – edit header of a vips image file"}
+{"id": 413851, "section": "1", "name": "vipsheader", "url": "/docs/linux/man/1-vipsheader/", "title": "vipsheader(1)", "description": "vipsheader – prints information about an image file"}
+{"id": 413852, "section": "1", "name": "vipsthumbnail", "url": "/docs/linux/man/1-vipsthumbnail/", "title": "vipsthumbnail(1)", "description": "vipsthumbnail – make thumbnails of image files"}
+{"id": 413853, "section": "1", "name": "virt-fw-dump", "url": "/docs/linux/man/1-virt-fw-dump/", "title": "virt-fw-dump(1)", "description": "virt-fw-dump – Dump EFI firmware volumes and EFI variable stores."}
+{"id": 413854, "section": "1", "name": "virt-fw-sigdb", "url": "/docs/linux/man/1-virt-fw-sigdb/", "title": "virt-fw-sigdb(1)", "description": "virt-fw-sigdb – print and edit efi sigdb files"}
+{"id": 413855, "section": "1", "name": "virt-fw-vars", "url": "/docs/linux/man/1-virt-fw-vars/", "title": "virt-fw-vars(1)", "description": "virt-fw-vars – Print and modify EFI variable stores."}
+{"id": 413856, "section": "1", "name": "virtnbdbackup", "url": "/docs/linux/man/1-virtnbdbackup/", "title": "virtnbdbackup(1)", "description": "virtnbdbackup – backup utility for libvirt"}
+{"id": 413857, "section": "1", "name": "virtnbdmap", "url": "/docs/linux/man/1-virtnbdmap/", "title": "virtnbdmap(1)", "description": "virtnbdmap – map virtnbdbackup image files to nbd devices"}
+{"id": 413858, "section": "1", "name": "virtnbdrestore", "url": "/docs/linux/man/1-virtnbdrestore/", "title": "virtnbdrestore(1)", "description": "virtnbdrestore – restore utility for libvirt"}
+{"id": 413859, "section": "1", "name": "virtualenv-clone", "url": "/docs/linux/man/1-virtualenv-clone/", "title": "virtualenv-clone(1)", "description": "virtualenv-clone – virtualenv-clone"}
+{"id": 413860, "section": "1", "name": "virtualenv", "url": "/docs/linux/man/1-virtualenv/", "title": "virtualenv(1)", "description": "virtualenv – Python virtual environment creator"}
+{"id": 413861, "section": "1", "name": "virtualenvwrapper", "url": "/docs/linux/man/1-virtualenvwrapper/", "title": "virtualenvwrapper(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 413862, "section": "1", "name": "vis-clipboard", "url": "/docs/linux/man/1-vis-clipboard/", "title": "vis-clipboard(1)", "description": "vis-clipboard – Read from or write to the system clipboard"}
+{"id": 413863, "section": "1", "name": "vis-complete", "url": "/docs/linux/man/1-vis-complete/", "title": "vis-complete(1)", "description": "vis-complete – Interactively complete file or word"}
+{"id": 413864, "section": "1", "name": "vis-digraph", "url": "/docs/linux/man/1-vis-digraph/", "title": "vis-digraph(1)", "description": "vis-digraph – print Unicode character using mnemonics"}
+{"id": 413865, "section": "1", "name": "vis-menu", "url": "/docs/linux/man/1-vis-menu/", "title": "vis-menu(1)", "description": "vis-menu – Interactively select an item from a list"}
+{"id": 413866, "section": "1", "name": "vis-open", "url": "/docs/linux/man/1-vis-open/", "title": "vis-open(1)", "description": "vis-open – Interactively select a file to open"}
+{"id": 413867, "section": "1", "name": "vis", "url": "/docs/linux/man/1-vis/", "title": "vis(1)", "description": "vis – a highly efficient text editor"}
