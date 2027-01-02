@@ -1,0 +1,34 @@
+---
+title: "pmemlog_open(3)"
+name: "pmemlog_open"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-pmemlog_open/"
+description: "pmemlog_create()(DEPRECATED), pmemlog_open()(DEPRECATED), pmemlog_close()(DEPRECATED), pmemlog_check()(DEPRECATED) – create, open, close and validate persistent memory resident log file"
+---
+
+<p><b>pmemlog_create</b>()(DEPRECATED), <b>pmemlog_open</b>()(DEPRECATED), <b>pmemlog_close</b>()(DEPRECATED), <b>pmemlog_check</b>()(DEPRECATED) - create, open, close and validate persistent memory resident log file</p> <h2>SYNOPSIS</h2>
+<dl> 
+ 
+<dd> <pre>#include &lt;libpmemlog.h&gt;
+PMEMlogpool *pmemlog_open(const char *path);
+PMEMlogpool *pmemlog_create(const char *path, size_t poolsize, mode_t mode);
+void pmemlog_close(PMEMlogpool *plp);
+int pmemlog_check(const char *path);
+    </pre> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p>The <b>pmemlog_create</b>() function creates a log memory pool with the given total <i>poolsize</i>. Since the transactional nature of a log memory pool requires some space overhead in the memory pool, the resulting available log size is less than <i>poolsize</i>, and is made available to the caller via the <b>pmemlog_nbyte</b>(3) function. <i>path</i> specifies the name of the memory pool file to be created. <i>mode</i> specifies the permissions to use when creating the file as described by <b><a href="/docs/linux/man/2-creat/">creat</a></b>(2). The memory pool file is fully allocated to the size <i>poolsize</i> using <b><a href="/docs/linux/man/3-posix_fallocate/">posix_fallocate</a></b>(3). The caller may choose to take responsibility for creating the memory pool file by creating it before calling <b>pmemlog_create</b>() and then specifying <i>poolsize</i> as zero. In this case <b>pmemlog_create</b>() will take the pool size from the size of the existing file and will verify that the file appears to be empty by searching for any non-zero data in the pool header at the beginning of the file. The net pool size of a pool file is equal to the file size. The minimum net pool size allowed by the library for a log pool is defined in <b>&lt;libpmemlog.h&gt;</b> as <b>PMEMLOG_MIN_POOL</b>.</p>
+<p>Depending on the configuration of the system, the available non-volatile memory space may be divided into multiple memory devices. In such case, the maximum size of the pmemlog memory pool could be limited by the capacity of a single memory device. <b>libpmemlog</b>(7) allows building persistent memory resident logs spanning multiple memory devices by creation of persistent memory pools consisting of multiple files, where each part of such a <i>pool</i> <i>set</i> may be stored on a different memory device or pmem-aware filesystem.</p>
+<p>Creation of all the parts of the pool set can be done with <b>pmemlog_create</b>(); however, the recommended method for creating pool sets is with the <b><a href="/docs/linux/man/1-pmempool/">pmempool</a></b>(1) utility.</p>
+<p>When creating a pool set consisting of multiple files, the <i>path</i> argument passed to <b>pmemlog_create</b>() must point to the special <i>set</i> file that defines the pool layout and the location of all the parts of the pool set. The <i>poolsize</i> argument must be 0. The meaning of the <i>mode</i> argument does not change, except that the same <i>mode</i> is used for creation of all the parts of the pool set.</p>
+<p>The set file is a plain text file, the structure of which is described in <b><a href="/docs/linux/man/5-poolset/">poolset</a></b>(5).</p>
+<p>The <b>pmemlog_open</b>() function opens an existing log memory pool. Similar to <b>pmemlog_create</b>(), <i>path</i> must identify either an existing log memory pool file, or the <i>set</i> file used to create a pool set. The application must have permission to open the file and memory map the file or pool set with read/write permissions.</p>
+<p>Be aware that if the pool contains bad blocks inside, opening can be aborted by the SIGBUS signal, because currently the pool is not checked against bad blocks during opening. It can be turned on by setting the CHECK_BAD_BLOCKS compat feature. For details see description of this feature in <b><a href="/docs/linux/man/1-pmempool-feature/">pmempool-feature</a></b>(1).</p>
+<p>The <b>pmemlog_close</b>() function closes the memory pool indicated by <i>plp</i> and deletes the memory pool handle. The log memory pool itself lives on in the file that contains it and may be re-opened at a later time using <b>pmemlog_open</b>() as described above.</p>
+<p>The <b>pmemlog_check</b>() function performs a consistency check of the file indicated by <i>path</i>. <b>pmemlog_check</b>() opens the given <i>path</i> read-only so it never makes any changes to the file. This function is not supported on Device DAX.</p> <h2>RETURN VALUE</h2>
+<p>On success, <b>pmemlog_create</b>() returns a <i>PMEMlogpool*</i> handle to the memory pool that is used with most of the functions from <b>libpmemlog</b>(7). If an error prevents any of the pool set files from being created, it returns NULL and sets <i>errno</i> appropriately.</p>
+<p>On success, <b>pmemlog_open</b>() returns a <i>PMEMlogpool*</i> handle to the memory pool that is used with most of the functions from <b>libpmemlog</b>(7). If an error prevents the pool from being opened, or a pool set is being opened and the actual size of any file does not match the corresponding part size defined in the <i>set</i> file, <b>pmemlog_open</b>() returns NULL and sets <i>errno</i> appropriately.</p>
+<p>The <b>pmemlog_close</b>() function returns no value.</p>
+<p>The <b>pmemlog_check</b>() function returns 1 if the persistent memory resident log file is found to be consistent. Any inconsistencies will cause <b>pmemlog_check</b>() to return 0, in which case the use of the file with <b>libpmemlog</b> will result in undefined behavior. The debug version of <b>libpmemlog</b> will provide additional details on inconsistencies when <b>PMEMLOG_LOG_LEVEL</b> is at least 1, as described in the <b>DEBUGGING AND ERROR HANDLING</b> section in <b>libpmemlog</b>(7). <b>pmemlog_check</b>() will return -1 and set <i>errno</i> if it cannot perform the consistency check due to other errors.</p> <h2>CAVEATS</h2>
+<p>Not all file systems support <b><a href="/docs/linux/man/3-posix_fallocate/">posix_fallocate</a></b>(3). <b>pmemlog_create</b>() will fail if the underlying file system does not support <b><a href="/docs/linux/man/3-posix_fallocate/">posix_fallocate</a></b>(3).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pmempool/">pmempool</a></b>(1), <b><a href="/docs/linux/man/2-creat/">creat</a></b>(2), <b><a href="/docs/linux/man/3-posix_fallocate/">posix_fallocate</a></b>(3), <b>pmemlog_nbyte</b>(3), <b><a href="/docs/linux/man/5-poolset/">poolset</a></b>(5), <b>libpmemlog</b>(7) and <b>&lt;https://pmem.io&gt;</b></p>
