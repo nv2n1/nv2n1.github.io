@@ -1,0 +1,13 @@
+---
+title: "rte_ring_generic_pvt.h(3)"
+name: "rte_ring_generic_pvt-h"
+section: "3"
+letter: "r"
+url: "/docs/linux/man/3-rte_ring_generic_pvt-h/"
+description: "rte_ring_generic_pvt.h"
+---
+
+<p>rte_ring_generic_pvt.h</p>  <h2>Detailed Description</h2>
+<p>It is not recommended to include this file directly, include &lt;<b>rte_ring.h</b>&gt; instead. Contains internal helper functions for MP/SP and MC/SC ring modes. For more information please refer to &lt;<b>rte_ring.h</b>&gt;.</p>
+<p>Definition in file <b>rte_ring_generic_pvt.h</b>.</p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for DPDK from the source code.</p>
