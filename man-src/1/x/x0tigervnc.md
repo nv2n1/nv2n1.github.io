@@ -1,0 +1,139 @@
+---
+title: "X0tigervnc(1)"
+name: "x0tigervnc"
+section: "1"
+letter: "x"
+url: "/docs/linux/man/1-x0tigervnc/"
+description: "X0tigervnc – TigerVNC server for X displays"
+---
+
+<p>X0tigervnc – TigerVNC server for X displays</p> <h2>SYNOPSIS</h2>
+<pre><code>X0tigervnc [options]
+X0tigervnc -version</code></pre><h2>DESCRIPTION</h2>
+<p><b>X0tigervnc</b> is a TigerVNC server which makes any X display remotely accessible via VNC, TigerVNC or compatible viewers. Unlike <b>Xtigervnc</b>(1), it does not create a virtual display. Instead, it just shares an existing X server (typically, that one connected to the physical screen).</p>
+<p>XDamage will be used if the existing X server supports it. Otherwise <b>X0tigervnc</b> will fall back to polling the screen for changes.</p>
+ <h2>OPTIONS</h2>
+<p><b>X0tigervnc</b> interprets the command line as a list of parameters with optional values. Running <b>X0tigervnc -h</b> will show a list of all valid parameters with short descriptions. All parameters are optional, but normally you would have to use the <b>PasswordFile</b> parameter (see its description below).</p>
+<p>There are several forms of specifying parameters in the command line (here we use `<i>SomeParameter</i>' as an example parameter name):</p>
+
+<dl> 
+<dt><b>-<i>SomeParameter</i></b></dt> 
+<dd>Enable the parameter, turn the feature on. This form can be used with parameters that simply enable or disable some feature.</dd> 
+<dt><b>-<i>SomeParameter</i>=0</b></dt> 
+<dd>Disable the parameter, turn the feature off.</dd> 
+<dt><b>-<i>SomeParameter</i>=<i>value</i></b></dt> 
+<dd>Assign the specified <i>value</i> to the parameter. The leading dash can be omitted, or it can be doubled if desired (like in GNU-style long options).</dd>
+</dl>
+<p>Parameter names are case-insensitive, their order in the command line can be arbitrary.</p>
+ <h2>PARAMETERS</h2>
+<dl> 
+<dt><b>-AcceptKeyEvents</b></dt> 
+<dd>Accept key press and release events from clients. Default is on.</dd> 
+<dt><b>-AcceptPointerEvents</b></dt> 
+<dd>Accept pointer movement and button events from clients. Default is on.</dd> 
+<dt><b>-AcceptSetDesktopSize</b></dt> 
+<dd>Accept requests to resize the size of the desktop. Default is on.</dd> 
+<dt><b>-AlwaysShared</b></dt> 
+<dd>Always treat incoming connections as shared, regardless of the client-specified setting. Default is off.</dd> 
+<dt><b>-BlacklistThreshold <i>count</i></b></dt> 
+<dd>The number of unauthenticated connection attempts allowed from any individual host before that host is black-listed. Default is 5.</dd> 
+<dt><b>-BlacklistTimeout <i>seconds</i></b></dt> 
+<dd>The initial timeout applied when a host is first black-listed. The host cannot re-attempt a connection until the timeout expires. Default is 10.</dd> 
+<dt><b>-CompareFB <i>mode</i></b></dt> 
+<dd>Perform pixel comparison on framebuffer to reduce unnecessary updates. Can be either <b>0</b> (off), <b>1</b> (always) or <b>2</b> (auto). Default is <b>2</b>.</dd> 
+<dt><b>-desktop <i>desktop-name</i></b></dt> 
+<dd>Each desktop has a name which may be displayed by the viewer. It defaults to &quot;&lt;user&gt;@&lt;hostname&gt;&quot;.</dd> 
+<dt><b>-DisconnectClients</b></dt> 
+<dd>Disconnect existing clients if an incoming connection is non-shared. Default is on. If <b>DisconnectClients</b> is false, then a new non-shared connection will be refused while there is a client active. When combined with <b>NeverShared</b> this means only one client is allowed at a time.</dd> 
+<dt><b>-display <i>display</i></b></dt> 
+<dd>The X display name. If not specified, it defaults to the value of the DISPLAY environment variable.</dd> 
+<dt><b>-FrameRate <i>fps</i></b></dt> 
+<dd>The maximum number of updates per second sent to each client. If the screen updates any faster then those changes will be aggregated and sent in a single update to the client. Note that this only controls the maximum rate and a client may get a lower rate when resources are limited. Default is <b>60</b>.</dd> 
+<dt><b>-Geometry <i>geometry</i></b></dt> 
+<dd>This option specifies the screen area that will be shown to VNC clients. The format is <b><i>width</i>x<i>height</i>+<i>xoffset</i>+<i>yoffset</i></b> , where `+' signs can be replaced with `-' signs to specify offsets from the right and/or from the bottom of the screen. Offsets are optional, +0+0 is assumed by default (top left corner). If the argument is empty, full screen is shown to VNC clients (this is the default).</dd> 
+<dt><b>-GnuTLSPriority <i>priority</i></b></dt> 
+<dd>GnuTLS priority string that controls the TLS session’s handshake algorithms. See the GnuTLS manual for possible values. Default is <b>NORMAL</b>.</dd> 
+<dt><b>-HostsFile <i>filename</i></b></dt> 
+<dd>This parameter allows to specify a file name with IP access control rules. The file should include one rule per line, and the rule format is one of the following: +<i>address</i>/<i>prefix</i> (accept connections from the specified address group), -<i>address</i>/<i>prefix</i> (reject connections) or ?<i>address</i>/<i>prefix</i> (query the local user). The first rule matching the IP address determines the action to be performed. Rules that include only an action sign (+, - or ?) will match any IP address. <i>Prefix</i> is optional and is specified as a number of bits (e.g. /24). Default is to accept connections from any IP address.</dd> 
+<dt><b>-IdleTimeout <i>seconds</i></b></dt> 
+<dd>The number of seconds after which an idle VNC connection will be dropped. Default is 0, which means that idle connections will never be dropped.</dd> 
+<dt><b>-ImprovedHextile</b></dt> 
+<dd>Use improved compression algorithm for Hextile encoding which achieves better compression ratios by the cost of using slightly more CPU time. Default is on.</dd> 
+<dt><b>-interface <i>IP address</i></b></dt> 
+<dd>Listen on interface. By default X0tigervnc listens on all available interfaces.</dd> 
+<dt><b>-localhost</b></dt> 
+<dd>Only allow connections from the same machine. Useful if you use SSH and want to stop non-SSH connections from any other hosts.</dd> 
+<dt><b>-Log <i>logname</i>:<i>dest</i>:<i>level</i>[, ...]</b></dt> 
+<dd>Configures the debug log settings. <i>dest</i> can currently be <b>stderr</b>, <b>stdout</b> or <b>syslog</b>, and <i>level</i> is between 0 and 100, 100 meaning most verbose output. <i>logname</i> is usually <b>*</b> meaning all, but you can target a specific source file if you know the name of its &quot;LogWriter&quot;. Default is <b>*:stderr:30</b>.</dd> 
+<dt><b>-MaxConnectionTime <i>seconds</i></b></dt> 
+<dd>Terminate when a client has been connected for <i>N</i> seconds. Default is 0.</dd> 
+<dt><b>-MaxDisconnectionTime <i>seconds</i></b></dt> 
+<dd>Terminate when no client has been connected for <i>N</i> seconds. Default is 0.</dd> 
+<dt><b>-MaxIdleTime <i>seconds</i></b></dt> 
+<dd>Terminate after <i>N</i> seconds of user inactivity. Default is 0.</dd> 
+<dt><b>-MaxProcessorUsage <i>percent</i></b></dt> 
+<dd>Maximum percentage of CPU time to be consumed when polling the screen. Default is 35.</dd> 
+<dt><b>-NeverShared</b></dt> 
+<dd>Never treat incoming connections as shared, regardless of the client-specified setting. Default is off.</dd> 
+<dt><b>-pam_service <i>name</i>, -PAMService <i>name</i></b></dt> 
+<dd>PAM service name to use when authentication users using any of the &quot;Plain&quot; security types. Default is <b>vnc</b>.</dd> 
+<dt><b>-Password <i>password</i></b></dt> 
+<dd>Obfuscated binary encoding of the password which clients must supply to access the server. Using this parameter is insecure, use <b>PasswordFile</b> parameter instead.</dd> 
+<dt><b>-PasswordFile <i>passwd-file</i>, -rfbauth <i>passwd-file</i></b></dt> 
+<dd>Password file for VNC authentication. There is no default, you should specify the password file explicitly. Password file should be created with the <b>tigervncpasswd</b>(1) utility. The file is accessed each time a connection comes in, so it can be changed on the fly.</dd> 
+<dt><b>-PlainUsers <i>user-list</i></b></dt> 
+<dd>A comma separated list of user names that are allowed to authenticate via any of the &quot;Plain&quot; security types (Plain, TLSPlain, etc.). Specify <b>*</b> to allow any user to authenticate using this security type. Specify <b>%u</b> to allow the user of the server process. Default is to deny all users.</dd> 
+<dt><b>-PollingCycle <i>milliseconds</i></b></dt> 
+<dd>Milliseconds per one polling cycle. Actual interval may be dynamically adjusted to satisfy <b>MaxProcessorUsage</b> setting. Default is 30.</dd> 
+<dt><b>-Protocol3.3</b></dt> 
+<dd>Always use protocol version 3.3 for backwards compatibility with badly-behaved clients. Default is off.</dd> 
+<dt><b>-QueryConnect</b></dt> 
+<dd>Prompts the user of the desktop to explicitly accept or reject incoming connections. Default is off.</dd> 
+<dt><b>-QueryConnectTimeout <i>seconds</i></b></dt> 
+<dd>Number of seconds to show the Accept connection dialog before rejecting the connection. Default is <b>10</b>.</dd> 
+<dt><b>-RawKeyboard</b></dt> 
+<dd>Send keyboard events straight through and avoid mapping them to the current keyboard layout. This effectively makes the keyboard behave according to the layout configured on the server instead of the layout configured on the client. Default is off.</dd> 
+<dt><b>-AcceptCutText</b></dt> 
+<dd>Accept clipboard updates from clients. Default is on.</dd> 
+<dt><b>-SetPrimary</b></dt> 
+<dd>Set the PRIMARY as well as the CLIPBOARD selection. Default is on.</dd> 
+<dt><b>-MaxCutText <i>bytes</i></b></dt> 
+<dd>The maximum permitted size of an incoming clipboard update. Default is <b>262144</b>.</dd> 
+<dt><b>-SendCutText</b></dt> 
+<dd>Send clipboard changes to clients. Default is on.</dd> 
+<dt><b>-SendPrimary</b></dt> 
+<dd>Send the PRIMARY as well as the CLIPBOARD selection to clients. Default is on.</dd> 
+<dt><b>-RemapKeys <i>mapping</i></b></dt> 
+<dd>Sets up a keyboard mapping. <i>mapping</i> is a comma-separated string of character mappings, each of the form <i>char</i>-&gt;<i>char</i>, or <i>char</i>&lt;&gt;<i>char</i>, where <i>char</i> is a hexadecimal keysym. For example, to exchange the &quot; and @ symbols you would specify the following:  </dd>
+</dl>
+<p>RemapKeys=0x22&lt;&gt;0x40</p>
+<dl> 
+<dt><b>-RequireUsername</b></dt> 
+<dd>Require username for the RSA-AES security types. Default is off.</dd> 
+<dt><b>-rfbport <i>port</i></b></dt> 
+<dd>Specifies the TCP port on which X0tigervnc listens for connections from viewers (the protocol used in VNC is called RFB - &quot;remote framebuffer&quot;). Specify <b>-1</b> to disable listening on a TCP port. The default port is 5900 when started directly, and -1 when activated by a systemd socket.</dd> 
+<dt><b>-rfbunixmode <i>mode</i></b></dt> 
+<dd>Specifies the mode of the Unix domain socket. The default is 0600.</dd> 
+<dt><b>-rfbunixpath <i>path</i></b></dt> 
+<dd>Specifies the path of a Unix domain socket on which X0tigervnc listens for connections from viewers. Default is to not listen to any Unix domain socket.</dd> 
+<dt><b>-RSAKey <i>path</i></b></dt> 
+<dd>Path to the RSA key for the RSA-AES security types (<b>RA2</b>, <b>RA2ne</b>, <b>RA2_256</b> and <b>RA2ne_256</b>) in PEM format.</dd> 
+<dt><b>-SecurityTypes <i>sec-types</i></b></dt> 
+<dd>Specify which security scheme to use for incoming connections. Valid values are a comma separated list of <b>None</b>, <b>VncAuth</b>, <b>Plain</b>, <b>TLSNone</b>, <b>TLSVnc</b>, <b>TLSPlain</b>, <b>X509None</b>, <b>X509Vnc</b>, <b>X509Plain</b>, <b>RA2</b>, <b>RA2ne</b>, <b>RA2_256</b> and <b>RA2ne_256</b>. Default is <b>TLSVnc,VncAuth</b>.</dd> 
+<dt><b>-UseBlacklist</b></dt> 
+<dd>Temporarily reject connections from a host if it repeatedly fails to authenticate. Default is on.</dd> 
+<dt><b>-UseIPv4</b></dt> 
+<dd>Use IPv4 for incoming and outgoing connections. Default is on.</dd> 
+<dt><b>-UseIPv6</b></dt> 
+<dd>Use IPv6 for incoming and outgoing connections. Default is on.</dd> 
+<dt><b>-UseSHM</b></dt> 
+<dd>Use MIT-SHM extension if available. Using that extension accelerates reading the screen. Default is on.</dd> 
+<dt><b>-X509Cert <i>path</i></b></dt> 
+<dd>Path to a X509 certificate in PEM format to be used for all X509 based security types (X509None, X509Vnc, etc.).</dd> 
+<dt><b>-X509Key <i>path</i></b></dt> 
+<dd>Private key counter part to the certificate given in <b>X509Cert</b>. Must also be in PEM format.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>Xtigervnc</b>(1), <b>tigervncpasswd</b>(1), <br/> https://www.tigervnc.org/</p>
+ <h2>AUTHOR</h2>
+<p>Constantin Kaplinsky and others.</p>
+<p>VNC was originally developed by the RealVNC team while at Olivetti Research Ltd / AT&amp;T Laboratories Cambridge. TightVNC additions were implemented by Constantin Kaplinsky. Many other people have since participated in development, testing and support. This manual is part of the TigerVNC software suite.</p>
