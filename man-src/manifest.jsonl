@@ -106578,3 +106578,208 @@
 {"id": 401770, "section": "3", "name": "soseparatorkit", "url": "/docs/linux/man/3-soseparatorkit/", "title": "SoSeparatorKit(3)", "description": "SoSeparatorKit – separator nodekit class"}
 {"id": 401771, "section": "3", "name": "sosfbitmask", "url": "/docs/linux/man/3-sosfbitmask/", "title": "SoSFBitMask(3)", "description": "SoSFBitMask – single-value field containing a set of bit flags"}
 {"id": 401772, "section": "3", "name": "sosfbool", "url": "/docs/linux/man/3-sosfbool/", "title": "SoSFBool(3)", "description": "SoSFBool – field containing a single boolean value"}
+{"id": 401773, "section": "1", "name": "0desktop", "url": "/docs/linux/man/1-0desktop/", "title": "0desktop(1)", "description": "0desktop – add programs to the desktop environment"}
+{"id": 401774, "section": "1", "name": "0install", "url": "/docs/linux/man/1-0install/", "title": "0install(1)", "description": "0install – a decentralised software installation system"}
+{"id": 401775, "section": "1", "name": "0launch", "url": "/docs/linux/man/1-0launch/", "title": "0launch(1)", "description": "0launch – download and run programs by URL"}
+{"id": 401776, "section": "1", "name": "0store", "url": "/docs/linux/man/1-0store/", "title": "0store(1)", "description": "0store – manage the implementation cache"}
+{"id": 401777, "section": "1", "name": "0store-secure-add", "url": "/docs/linux/man/1-0store-secure-add/", "title": "0store-secure-add(1)", "description": "0store-secure-add – add an implementation to the system cache"}
+{"id": 401778, "section": "1", "name": "2csv", "url": "/docs/linux/man/1-2csv/", "title": "2csv(1)", "description": "xml2 – convert xml documents in a flat format"}
+{"id": 401779, "section": "1", "name": "2ff", "url": "/docs/linux/man/1-2ff/", "title": "2ff(1)", "description": "2ff – convert image to farbfeld"}
+{"id": 401780, "section": "1", "name": "2html", "url": "/docs/linux/man/1-2html/", "title": "2html(1)", "description": "xml2 – convert xml documents in a flat format"}
+{"id": 401781, "section": "1", "name": "2xml", "url": "/docs/linux/man/1-2xml/", "title": "2xml(1)", "description": "xml2 – convert xml documents in a flat format"}
+{"id": 401782, "section": "1", "name": "4ti2", "url": "/docs/linux/man/1-4ti2/", "title": "4ti2(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401783, "section": "1", "name": "4ti2-circuits", "url": "/docs/linux/man/1-4ti2-circuits/", "title": "4ti2-circuits(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401784, "section": "1", "name": "4ti2-genmodel", "url": "/docs/linux/man/1-4ti2-genmodel/", "title": "4ti2-genmodel(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401785, "section": "1", "name": "4ti2-gensymm", "url": "/docs/linux/man/1-4ti2-gensymm/", "title": "4ti2-gensymm(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401786, "section": "1", "name": "4ti2-graver", "url": "/docs/linux/man/1-4ti2-graver/", "title": "4ti2-graver(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401787, "section": "1", "name": "4ti2-groebner", "url": "/docs/linux/man/1-4ti2-groebner/", "title": "4ti2-groebner(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401788, "section": "1", "name": "4ti2-hilbert", "url": "/docs/linux/man/1-4ti2-hilbert/", "title": "4ti2-hilbert(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401789, "section": "1", "name": "4ti2-markov", "url": "/docs/linux/man/1-4ti2-markov/", "title": "4ti2-markov(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401790, "section": "1", "name": "4ti2-minimize", "url": "/docs/linux/man/1-4ti2-minimize/", "title": "4ti2-minimize(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401791, "section": "1", "name": "4ti2-normalform", "url": "/docs/linux/man/1-4ti2-normalform/", "title": "4ti2-normalform(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401792, "section": "1", "name": "4ti2-output", "url": "/docs/linux/man/1-4ti2-output/", "title": "4ti2-output(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401793, "section": "1", "name": "4ti2-ppi", "url": "/docs/linux/man/1-4ti2-ppi/", "title": "4ti2-ppi(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401794, "section": "1", "name": "4ti2-qsolve", "url": "/docs/linux/man/1-4ti2-qsolve/", "title": "4ti2-qsolve(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401795, "section": "1", "name": "4ti2-rays", "url": "/docs/linux/man/1-4ti2-rays/", "title": "4ti2-rays(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401796, "section": "1", "name": "4ti2-walk", "url": "/docs/linux/man/1-4ti2-walk/", "title": "4ti2-walk(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401797, "section": "1", "name": "4ti2-zbasis", "url": "/docs/linux/man/1-4ti2-zbasis/", "title": "4ti2-zbasis(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401798, "section": "1", "name": "4ti2-zsolve", "url": "/docs/linux/man/1-4ti2-zsolve/", "title": "4ti2-zsolve(1)", "description": "4ti2 – software package for algebraic, geometric and combinatorial problems on linear spaces"}
+{"id": 401799, "section": "1", "name": "5axisgui", "url": "/docs/linux/man/1-5axisgui/", "title": "5axisgui(1)", "description": "5axisgui – Vismach Virtual Machine GUI"}
+{"id": 401800, "section": "1", "name": "9bind", "url": "/docs/linux/man/1-9bind/", "title": "9bind(1)", "description": "9mount, 9bind, 9umount – mount/unmount 9p filesystems"}
+{"id": 401801, "section": "1", "name": "9mount", "url": "/docs/linux/man/1-9mount/", "title": "9mount(1)", "description": "9mount, 9bind, 9umount – mount/unmount 9p filesystems"}
+{"id": 401802, "section": "1", "name": "9umount", "url": "/docs/linux/man/1-9umount/", "title": "9umount(1)", "description": "9mount, 9bind, 9umount – mount/unmount 9p filesystems"}
+{"id": 401803, "section": "1", "name": "a2crd", "url": "/docs/linux/man/1-a2crd/", "title": "a2crd(1)", "description": "ChordPro::A2Crd – convert lyrics and chords to ChordPro"}
+{"id": 401804, "section": "1", "name": "a2j", "url": "/docs/linux/man/1-a2j/", "title": "a2j(1)", "description": "a2j – Wrapper script to simulate a2jmidid's non-DBUS behaviour though a2jmidid actually being in DBUS mode"}
+{"id": 401805, "section": "1", "name": "a2j_control", "url": "/docs/linux/man/1-a2j_control/", "title": "a2j_control(1)", "description": "a2j_control – utility to control a2jmidid daemon"}
+{"id": 401806, "section": "1", "name": "a2jmidi_bridge", "url": "/docs/linux/man/1-a2jmidi_bridge/", "title": "a2jmidi_bridge(1)", "description": "a2jmidi_bridge – static bridge with one ALSA playback port and one JACK MIDI input port"}
+{"id": 401807, "section": "1", "name": "a2jmidid", "url": "/docs/linux/man/1-a2jmidid/", "title": "a2jmidid(1)", "description": "a2jmidid – JACK MIDI daemon for ALSA MIDI"}
+{"id": 401808, "section": "1", "name": "a56", "url": "/docs/linux/man/1-a56/", "title": "a56(1)", "description": "A56 – Motorola DSP56001 assembler"}
+{"id": 401809, "section": "1", "name": "a56-keybld", "url": "/docs/linux/man/1-a56-keybld/", "title": "a56-keybld(1)", "description": "a56-keybld – Motorola DSP56001 assembler - build finite-state parser"}
+{"id": 401810, "section": "1", "name": "a56-tobin", "url": "/docs/linux/man/1-a56-tobin/", "title": "a56-tobin(1)", "description": "a56-tobin – Motorola DSP56001 assembler - convert to binary"}
+{"id": 401811, "section": "1", "name": "a56-toomf", "url": "/docs/linux/man/1-a56-toomf/", "title": "a56-toomf(1)", "description": "a56-toomf – Motorola DSP56001 assembler - convert to OMF"}
+{"id": 401812, "section": "1", "name": "aaflip", "url": "/docs/linux/man/1-aaflip/", "title": "aaflip(1)", "description": "aaflip – An ASCII art video player"}
+{"id": 401813, "section": "1", "name": "aaindexextract", "url": "/docs/linux/man/1-aaindexextract/", "title": "aaindexextract(1)", "description": "aaindexextract – Extract amino acid property data from AAINDEX"}
+{"id": 401814, "section": "1", "name": "abba-baba", "url": "/docs/linux/man/1-abba-baba/", "title": "abba-baba(1)", "description": "abba-baba"}
+{"id": 401815, "section": "1", "name": "abiview", "url": "/docs/linux/man/1-abiview/", "title": "abiview(1)", "description": "abiview – Display the trace in an ABI sequencer file"}
+{"id": 401816, "section": "1", "name": "abyss-fixmate", "url": "/docs/linux/man/1-abyss-fixmate/", "title": "abyss-fixmate(1)", "description": "abyss-fixmate – Fill the paired-end fields of SAM alignments"}
+{"id": 401817, "section": "1", "name": "abyss-pe", "url": "/docs/linux/man/1-abyss-pe/", "title": "abyss-pe(1)", "description": "abyss-pe – assemble reads into contigs"}
+{"id": 401818, "section": "1", "name": "accept_check", "url": "/docs/linux/man/1-accept_check/", "title": "accept_check(1)", "description": "accept_check – Check whether a grammar accept / reject given word sequences"}
+{"id": 401819, "section": "1", "name": "acdc", "url": "/docs/linux/man/1-acdc/", "title": "acdc(1)", "description": "acdc – Test an application ACD file"}
+{"id": 401820, "section": "1", "name": "acdcheck", "url": "/docs/linux/man/1-acdcheck/", "title": "acdcheck(1)", "description": "acdcheck"}
+{"id": 401821, "section": "1", "name": "acdlog", "url": "/docs/linux/man/1-acdlog/", "title": "acdlog(1)", "description": "acdlog – Test application ACD file processing and trace data structures"}
+{"id": 401822, "section": "1", "name": "acdpretty", "url": "/docs/linux/man/1-acdpretty/", "title": "acdpretty(1)", "description": "acdpretty – Correctly reformat an application ACD file"}
+{"id": 401823, "section": "1", "name": "acdrelations", "url": "/docs/linux/man/1-acdrelations/", "title": "acdrelations(1)", "description": "acdrelations – Add relations: attribute to ACD files"}
+{"id": 401824, "section": "1", "name": "acdtable", "url": "/docs/linux/man/1-acdtable/", "title": "acdtable(1)", "description": "acdtable – Generate an HTML table of parameters from an application ACD file"}
+{"id": 401825, "section": "1", "name": "acdtrace", "url": "/docs/linux/man/1-acdtrace/", "title": "acdtrace(1)", "description": "acdtrace – Trace processing of an application ACD file (for testing)"}
+{"id": 401826, "section": "1", "name": "acdvalid", "url": "/docs/linux/man/1-acdvalid/", "title": "acdvalid(1)", "description": "acdvalid – Validate an application ACD file"}
+{"id": 401827, "section": "1", "name": "ace", "url": "/docs/linux/man/1-ace/", "title": "ace(1)", "description": "ace – Interactive Perl client for ACEDB"}
+{"id": 401828, "section": "1", "name": "ackinfo-cgi", "url": "/docs/linux/man/1-ackinfo-cgi/", "title": "ackinfo.cgi(1)", "description": "ackinfo.cgi – Xymon CGI script to acknowledge alerts"}
+{"id": 401829, "section": "1", "name": "acknowledge-cgi", "url": "/docs/linux/man/1-acknowledge-cgi/", "title": "acknowledge.cgi(1)", "description": "acknowledge.cgi – Xymon CGI script to acknowledge alerts"}
+{"id": 401830, "section": "1", "name": "aclients", "url": "/docs/linux/man/1-aclients/", "title": "aclients(1)", "description": "aclients – Test program for side-by-side TNC performance comparison."}
+{"id": 401831, "section": "1", "name": "acorn2sfd", "url": "/docs/linux/man/1-acorn2sfd/", "title": "acorn2sfd(1)", "description": "acorn2sfd – creates FontForge sfd files from Acorn RISCOS fonts"}
+{"id": 401832, "section": "1", "name": "acpl", "url": "/docs/linux/man/1-acpl/", "title": "acpl(1)", "description": "acpl – compile a target architectures"}
+{"id": 401833, "section": "1", "name": "acr", "url": "/docs/linux/man/1-acr/", "title": "acr(1)", "description": "acr – autoconf replacement"}
+{"id": 401834, "section": "1", "name": "acr-cat", "url": "/docs/linux/man/1-acr-cat/", "title": "acr-cat(1)", "description": "acr-cat – acr cat utility"}
+{"id": 401835, "section": "1", "name": "acr-install", "url": "/docs/linux/man/1-acr-install/", "title": "acr-install(1)", "description": "acr-install – acr wrapper for install program"}
+{"id": 401836, "section": "1", "name": "acr-sh", "url": "/docs/linux/man/1-acr-sh/", "title": "acr-sh(1)", "description": "acr-sh – acr configure script generator"}
+{"id": 401837, "section": "1", "name": "acr-wrap", "url": "/docs/linux/man/1-acr-wrap/", "title": "acr-wrap(1)", "description": "acr-wrap – compile meson wrap files into makefiles"}
+{"id": 401838, "section": "1", "name": "adapterremoval", "url": "/docs/linux/man/1-adapterremoval/", "title": "AdapterRemoval(1)", "description": "AdapterRemoval – Fast short-read adapter trimming and processing"}
+{"id": 401839, "section": "1", "name": "add-node-component", "url": "/docs/linux/man/1-add-node-component/", "title": "add-node-component(1)", "description": "add-node-component – add-node-component"}
+{"id": 401840, "section": "1", "name": "add2virtualenv", "url": "/docs/linux/man/1-add2virtualenv/", "title": "add2virtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 401841, "section": "1", "name": "add_bug_to_estraier", "url": "/docs/linux/man/1-add_bug_to_estraier/", "title": "add_bug_to_estraier(1)", "description": "add_bug_to_estraier – add a bug log to an estraier database"}
+{"id": 401842, "section": "1", "name": "add_key", "url": "/docs/linux/man/1-add_key/", "title": "add_key(1)", "description": "add_key – add new keys to an existing PKI tree for secure boot on NXP i.MX processors"}
+{"id": 401843, "section": "1", "name": "add_tradis_tags", "url": "/docs/linux/man/1-add_tradis_tags/", "title": "add_tradis_tags(1)", "description": "check_tags – check if tr tag is present"}
+{"id": 401844, "section": "1", "name": "addld", "url": "/docs/linux/man/1-addld/", "title": "addld(1)", "description": "addld – Lexicon & Dictionary module creation tool for SWORD Project"}
+{"id": 401845, "section": "1", "name": "addr6", "url": "/docs/linux/man/1-addr6/", "title": "addr6(1)", "description": "addr6 – An IPv6 address analysis and manipulation tool"}
+{"id": 401846, "section": "1", "name": "addtrans", "url": "/docs/linux/man/1-addtrans/", "title": "addtrans(1)", "description": "addtrans – interactively add transactions to a ledger file"}
+{"id": 401847, "section": "1", "name": "addunalignedintervals", "url": "/docs/linux/man/1-addunalignedintervals/", "title": "addUnalignedIntervals(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector - part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 401848, "section": "1", "name": "adf2hdf", "url": "/docs/linux/man/1-adf2hdf/", "title": "adf2hdf(1)", "description": "adf2hdf – convert from AFD to HDF5"}
+{"id": 401849, "section": "1", "name": "adgnumailconverter", "url": "/docs/linux/man/1-adgnumailconverter/", "title": "adgnumailconverter(1)", "description": "ADGNUMAILCONVERTER – Convert GNUMail addresses to Addresses format"}
+{"id": 401850, "section": "1", "name": "adig", "url": "/docs/linux/man/1-adig/", "title": "adig(1)", "description": "ripe-atlas – command-line client for RIPE Atlas"}
+{"id": 401851, "section": "1", "name": "adinrec", "url": "/docs/linux/man/1-adinrec/", "title": "adinrec(1)", "description": "adinrec – record audio device and save one utterance to a file"}
+{"id": 401852, "section": "1", "name": "adintool", "url": "/docs/linux/man/1-adintool/", "title": "adintool(1)", "description": "adintool – a tool to record / split / send / receive audio streams"}
+{"id": 401853, "section": "1", "name": "adios2_campaign_manager", "url": "/docs/linux/man/1-adios2_campaign_manager/", "title": "adios2_campaign_manager(1)", "description": "adios2_campaign_manager – ADIOS2 utility"}
+{"id": 401854, "section": "1", "name": "adios2_iotest-mpi", "url": "/docs/linux/man/1-adios2_iotest-mpi/", "title": "adios2_iotest.mpi(1)", "description": "adios2_iotest.mpi – ADIOS2 utility"}
+{"id": 401855, "section": "1", "name": "adios2_json_pp", "url": "/docs/linux/man/1-adios2_json_pp/", "title": "adios2_json_pp(1)", "description": "adios2_json_pp – ADIOS2 utility"}
+{"id": 401856, "section": "1", "name": "adios2_reorganize-mpi", "url": "/docs/linux/man/1-adios2_reorganize-mpi/", "title": "adios2_reorganize.mpi(1)", "description": "adios2_reorganize.mpi – ADIOS2 utility"}
+{"id": 401857, "section": "1", "name": "adios2_reorganize-serial", "url": "/docs/linux/man/1-adios2_reorganize-serial/", "title": "adios2_reorganize.serial(1)", "description": "adios2_reorganize.serial – ADIOS2 utility"}
+{"id": 401858, "section": "1", "name": "adios2_reorganize_mpi-mpi", "url": "/docs/linux/man/1-adios2_reorganize_mpi-mpi/", "title": "adios2_reorganize_mpi.mpi(1)", "description": "adios2_reorganize.mpi – ADIOS2 utility"}
+{"id": 401859, "section": "1", "name": "adnsheloex", "url": "/docs/linux/man/1-adnsheloex/", "title": "adnsheloex(1)", "description": "adnsheloex – Asynchronous-capable DNS client utilities"}
+{"id": 401860, "section": "1", "name": "adnshost", "url": "/docs/linux/man/1-adnshost/", "title": "adnshost(1)", "description": "adnshost – Asynchronous-capable DNS client utilities"}
+{"id": 401861, "section": "1", "name": "adnslogres", "url": "/docs/linux/man/1-adnslogres/", "title": "adnslogres(1)", "description": "adnslogres – Asynchronous-capable DNS client utilities"}
+{"id": 401862, "section": "1", "name": "adnsresfilter", "url": "/docs/linux/man/1-adnsresfilter/", "title": "adnsresfilter(1)", "description": "adnsresfilter – Asynchronous-capable DNS client utilities"}
+{"id": 401863, "section": "1", "name": "adserver", "url": "/docs/linux/man/1-adserver/", "title": "adserver(1)", "description": "ADSERVERR – Simple address book server"}
+{"id": 401864, "section": "1", "name": "adtool", "url": "/docs/linux/man/1-adtool/", "title": "adtool(1)", "description": "ADTOOL – Command-line utility for the Addresses framework"}
+{"id": 401865, "section": "1", "name": "advfs", "url": "/docs/linux/man/1-advfs/", "title": "advfs(1)", "description": "create_compressed_fs, extract_compressed_fs – convert and extract a filesystem to/from a cloop volume"}
+{"id": 401866, "section": "1", "name": "aecat", "url": "/docs/linux/man/1-aecat/", "title": "aecat(1)", "description": "aecat – display an aewan document"}
+{"id": 401867, "section": "1", "name": "aeftpd", "url": "/docs/linux/man/1-aeftpd/", "title": "aeftpd(1)", "description": "aeftpd – FTP Server"}
+{"id": 401868, "section": "1", "name": "aemakeflic", "url": "/docs/linux/man/1-aemakeflic/", "title": "aemakeflic(1)", "description": "aemakeflic – produce an animation from an aewan document"}
+{"id": 401869, "section": "1", "name": "aewan", "url": "/docs/linux/man/1-aewan/", "title": "aewan(1)", "description": "aewan – An ascii-art editor"}
+{"id": 401870, "section": "1", "name": "afetch", "url": "/docs/linux/man/1-afetch/", "title": "afetch(1)", "description": "afetch retrieves the alignment named key from an alignment database in file alignmentdb."}
+{"id": 401871, "section": "1", "name": "afex", "url": "/docs/linux/man/1-afex/", "title": "afex(1)", "description": "afex – client for anonymous FEX"}
+{"id": 401872, "section": "1", "name": "afp_lantest", "url": "/docs/linux/man/1-afp_lantest/", "title": "afp_lantest(1)", "description": "afp_lantest – AFP LAN performance and directory cache testing tool"}
+{"id": 401873, "section": "1", "name": "afp_logintest", "url": "/docs/linux/man/1-afp_logintest/", "title": "afp_logintest(1)", "description": "afp_logintest – AFP authentication and DSI session test suite"}
+{"id": 401874, "section": "1", "name": "afp_spectest", "url": "/docs/linux/man/1-afp_spectest/", "title": "afp_spectest(1)", "description": "afp_spectest – AFP specification compliance test suite"}
+{"id": 401875, "section": "1", "name": "afp_speedtest", "url": "/docs/linux/man/1-afp_speedtest/", "title": "afp_speedtest(1)", "description": "afp_speedtest – Simple AFP file transfer benchmarking tool"}
+{"id": 401876, "section": "1", "name": "afparg", "url": "/docs/linux/man/1-afparg/", "title": "afparg(1)", "description": "afparg – Send commands to an AFP server"}
+{"id": 401877, "section": "1", "name": "afptest", "url": "/docs/linux/man/1-afptest/", "title": "afptest(1)", "description": "afp_spectest – AFP specification compliance test suite"}
+{"id": 401878, "section": "1", "name": "afs", "url": "/docs/linux/man/1-afs/", "title": "afs(1)", "description": "afs – Introduction to AFS commands"}
+{"id": 401879, "section": "1", "name": "afs-up", "url": "/docs/linux/man/1-afs-up/", "title": "afs-up(1)", "description": "up – Recursively copy directories, preserving AFS metadata"}
+{"id": 401880, "section": "1", "name": "afsmonitor", "url": "/docs/linux/man/1-afsmonitor/", "title": "afsmonitor(1)", "description": "afsmonitor – Monitors File Servers and Cache Managers"}
+{"id": 401881, "section": "1", "name": "afssh", "url": "/docs/linux/man/1-afssh/", "title": "afssh(1)", "description": "afssh – wrapper around ssh-agent-filter and ssh"}
+{"id": 401882, "section": "1", "name": "aft-mtp-cli", "url": "/docs/linux/man/1-aft-mtp-cli/", "title": "aft-mtp-cli(1)", "description": "aft-mtp-cli – reliable MTP client with minimalistic UI"}
+{"id": 401883, "section": "1", "name": "aft-mtp-mount", "url": "/docs/linux/man/1-aft-mtp-mount/", "title": "aft-mtp-mount(1)", "description": "aft-mtp-mount – reliable MTP client with minimalistic UI"}
+{"id": 401884, "section": "1", "name": "aggregartp", "url": "/docs/linux/man/1-aggregartp/", "title": "aggregartp(1)", "description": "aggregartp – Splits a single RTP stream to several contribution links with load balancing."}
+{"id": 401885, "section": "1", "name": "agh-profile-gen", "url": "/docs/linux/man/1-agh-profile-gen/", "title": "agh-profile-gen(1)", "description": "agh-profile-gen – Sleep profile generator using various metrics."}
+{"id": 401886, "section": "1", "name": "aghermann", "url": "/docs/linux/man/1-aghermann/", "title": "aghermann(1)", "description": "Aghermann – a sleep research experiment manager and Achermann et al (1993) model simulator"}
+{"id": 401887, "section": "1", "name": "agreety", "url": "/docs/linux/man/1-agreety/", "title": "agreety(1)", "description": "agreety – A text-based greeter for greetd"}
+{"id": 401888, "section": "1", "name": "ahab_image_verifier", "url": "/docs/linux/man/1-ahab_image_verifier/", "title": "ahab_image_verifier(1)", "description": "ahab_image_verifier, hab4_image_verifier – parse and verify AHAB and HABv4 images for secure boot on NXP i.MX processors"}
+{"id": 401889, "section": "1", "name": "ahab_pki_tree", "url": "/docs/linux/man/1-ahab_pki_tree/", "title": "ahab_pki_tree(1)", "description": "ahab_pki_tree, hab4_pki_tree – generate a basic PKI tree for secure boot on NXP i.MX processors"}
+{"id": 401890, "section": "1", "name": "ahab_signed_message", "url": "/docs/linux/man/1-ahab_signed_message/", "title": "ahab_signed_message(1)", "description": "ahab_signed_message – generate signed messages for unlocking services of AHAB devices"}
+{"id": 401891, "section": "1", "name": "ahab_split_container", "url": "/docs/linux/man/1-ahab_split_container/", "title": "ahab_split_container(1)", "description": "ahab_split_container – split NXP-signed AHAB container into ELE and V2X containers for OEM double signing"}
+{"id": 401892, "section": "1", "name": "ahttp", "url": "/docs/linux/man/1-ahttp/", "title": "ahttp(1)", "description": "ripe-atlas – command-line client for RIPE Atlas"}
+{"id": 401893, "section": "1", "name": "aiebu-asm", "url": "/docs/linux/man/1-aiebu-asm/", "title": "aiebu-asm(1)", "description": "aiebu-asm – assemble AIE binaries from assembler sources"}
+{"id": 401894, "section": "1", "name": "aiebu-dump", "url": "/docs/linux/man/1-aiebu-dump/", "title": "aiebu-dump(1)", "description": "aiebu-dump – inspect and disassemble AIE binaries"}
+{"id": 401895, "section": "1", "name": "ainsl", "url": "/docs/linux/man/1-ainsl/", "title": "ainsl(1)", "description": "ainsl – AppendIfNoSuchLine"}
+{"id": 401896, "section": "1", "name": "aiocoap-client", "url": "/docs/linux/man/1-aiocoap-client/", "title": "aiocoap-client(1)", "description": "aiocoap-client – query CoAP servers from the command line"}
+{"id": 401897, "section": "1", "name": "aiocoap-fileserver", "url": "/docs/linux/man/1-aiocoap-fileserver/", "title": "aiocoap-fileserver(1)", "description": "aiocoap-fileserver – File server for CoAP"}
+{"id": 401898, "section": "1", "name": "aiocoap-keygen", "url": "/docs/linux/man/1-aiocoap-keygen/", "title": "aiocoap-keygen(1)", "description": "aiocoap-keygen – Generate keys for CoAP credentials"}
+{"id": 401899, "section": "1", "name": "aiocoap-proxy", "url": "/docs/linux/man/1-aiocoap-proxy/", "title": "aiocoap-proxy(1)", "description": "aiocoap-proxy – forward and reverse proxy server for CoAP"}
+{"id": 401900, "section": "1", "name": "aiocoap-rd", "url": "/docs/linux/man/1-aiocoap-rd/", "title": "aiocoap-rd(1)", "description": "aiocoap-rd – Resource Directory server"}
+{"id": 401901, "section": "1", "name": "airr-tools", "url": "/docs/linux/man/1-airr-tools/", "title": "airr-tools(1)", "description": "airr-tools – Data Representation Standard library for antibody and TCR sequences"}
+{"id": 401902, "section": "1", "name": "airspy_gpio", "url": "/docs/linux/man/1-airspy_gpio/", "title": "airspy_gpio(1)", "description": "airspy_gpio – read and write gpio pin values"}
+{"id": 401903, "section": "1", "name": "airspy_gpiodir", "url": "/docs/linux/man/1-airspy_gpiodir/", "title": "airspy_gpiodir(1)", "description": "airspy_gpiodir – reconfigure GPIO Direction"}
+{"id": 401904, "section": "1", "name": "airspy_info", "url": "/docs/linux/man/1-airspy_info/", "title": "airspy_info(1)", "description": "airspy_info – probe device and show configuration"}
+{"id": 401905, "section": "1", "name": "airspy_lib_version", "url": "/docs/linux/man/1-airspy_lib_version/", "title": "airspy_lib_version(1)", "description": "airspy_lib_version – display AirSpy lib version"}
+{"id": 401906, "section": "1", "name": "airspy_r820t", "url": "/docs/linux/man/1-airspy_r820t/", "title": "airspy_r820t(1)", "description": "airspy_r820t – The Airspy is a tiny and efficient software defined radio receiver."}
+{"id": 401907, "section": "1", "name": "airspy_rx", "url": "/docs/linux/man/1-airspy_rx/", "title": "airspy_rx(1)", "description": "airspy_rx – probe device and show configuration"}
+{"id": 401908, "section": "1", "name": "airspy_si5351c", "url": "/docs/linux/man/1-airspy_si5351c/", "title": "airspy_si5351c(1)", "description": "airspy_si5351c – chip register read/write tool"}
+{"id": 401909, "section": "1", "name": "airspy_spiflash", "url": "/docs/linux/man/1-airspy_spiflash/", "title": "airspy_spiflash(1)", "description": "airspy_spiflash – program Flash"}
+{"id": 401910, "section": "1", "name": "airspyhf_calibrate", "url": "/docs/linux/man/1-airspyhf_calibrate/", "title": "airspyhf_calibrate(1)", "description": "airspyhf_calibrate – show and set ppb calibration value"}
+{"id": 401911, "section": "1", "name": "airspyhf_gpio", "url": "/docs/linux/man/1-airspyhf_gpio/", "title": "airspyhf_gpio(1)", "description": "airspyhf_gpio – read and write gpio pin values"}
+{"id": 401912, "section": "1", "name": "airspyhf_info", "url": "/docs/linux/man/1-airspyhf_info/", "title": "airspyhf_info(1)", "description": "airspyhf_info – probe device and show configuration"}
+{"id": 401913, "section": "1", "name": "airspyhf_lib_version", "url": "/docs/linux/man/1-airspyhf_lib_version/", "title": "airspyhf_lib_version(1)", "description": "airspyhf_lib_version – display AirSpyHF lib version"}
+{"id": 401914, "section": "1", "name": "airspyhf_rx", "url": "/docs/linux/man/1-airspyhf_rx/", "title": "airspyhf_rx(1)", "description": "airspyhf_rx – probe device and show configuration"}
+{"id": 401915, "section": "1", "name": "aisdecode", "url": "/docs/linux/man/1-aisdecode/", "title": "aisdecode(1)", "description": "aisdecode – Library for decoding maritime AIS messages"}
+{"id": 401916, "section": "1", "name": "ajbad", "url": "/docs/linux/man/1-ajbad/", "title": "ajbad(1)", "description": "ajbad – Test file for ACD parsing"}
+{"id": 401917, "section": "1", "name": "ajfeatest", "url": "/docs/linux/man/1-ajfeatest/", "title": "ajfeatest(1)", "description": "ajfeatest – Reads and writes (returns) a sequence and its features"}
+{"id": 401918, "section": "1", "name": "ajtest", "url": "/docs/linux/man/1-ajtest/", "title": "ajtest(1)", "description": "ajtest – Test file for ACD parsing"}
+{"id": 401919, "section": "1", "name": "akaidump", "url": "/docs/linux/man/1-akaidump/", "title": "akaidump(1)", "description": "akaidump – Dump an AKAI media (i.e. CDROM) as disk image file to your HD."}
+{"id": 401920, "section": "1", "name": "akaiextract", "url": "/docs/linux/man/1-akaiextract/", "title": "akaiextract(1)", "description": "akaiextract – Extract audio samples from an AKAI media or AKAI disk image file."}
+{"id": 401921, "section": "1", "name": "aklog", "url": "/docs/linux/man/1-aklog/", "title": "aklog(1)", "description": "aklog – Obtain tokens for authentication to AFS"}
+{"id": 401922, "section": "1", "name": "aklog-kafs", "url": "/docs/linux/man/1-aklog-kafs/", "title": "aklog-kafs(1)", "description": "aklog-kafs – AFS Kerberos authentication tool"}
+{"id": 401923, "section": "1", "name": "alf", "url": "/docs/linux/man/1-alf/", "title": "alf(1)", "description": "alf – Alignment free sequence comparison"}
+{"id": 401924, "section": "1", "name": "alfilldb", "url": "/docs/linux/man/1-alfilldb/", "title": "alfilldb(1)", "description": "alfilldb – Add/update information of music files in the AudioLink database"}
+{"id": 401925, "section": "1", "name": "ali2gff", "url": "/docs/linux/man/1-ali2gff/", "title": "ali2gff(1)", "description": "ali2gff – Module to translate a MUMmer output files into gff formatted output."}
+{"id": 401926, "section": "1", "name": "align2kog-pl", "url": "/docs/linux/man/1-align2kog-pl/", "title": "align2kog.pl(1)", "description": "align2kog.pl – converts an alignment into a kog file"}
+{"id": 401927, "section": "1", "name": "align_dna", "url": "/docs/linux/man/1-align_dna/", "title": "align_dna(1)", "description": "align_dna – spliced align genomic sequence with cDNA"}
+{"id": 401928, "section": "1", "name": "aligncopy", "url": "/docs/linux/man/1-aligncopy/", "title": "aligncopy(1)", "description": "aligncopy – Reads and writes alignments"}
+{"id": 401929, "section": "1", "name": "aligncopypair", "url": "/docs/linux/man/1-aligncopypair/", "title": "aligncopypair(1)", "description": "aligncopypair – Reads and writes pairs from alignments"}
+{"id": 401930, "section": "1", "name": "alignmentprojector", "url": "/docs/linux/man/1-alignmentprojector/", "title": "alignmentProjector(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 401931, "section": "1", "name": "alignrecords-py", "url": "/docs/linux/man/1-alignrecords-py/", "title": "AlignRecords.py(1)", "description": "AlignRecords.py – Repertoire clonal assignment toolkit (Python 3)"}
+{"id": 401932, "section": "1", "name": "alignsets-py", "url": "/docs/linux/man/1-alignsets-py/", "title": "AlignSets.py(1)", "description": "AlignSets.py – Multiple aligns input sequences by group"}
+{"id": 401933, "section": "1", "name": "alimask", "url": "/docs/linux/man/1-alimask/", "title": "alimask(1)", "description": "alimask – calculate and add column mask to a multiple sequence alignment"}
+{"id": 401934, "section": "1", "name": "alistat", "url": "/docs/linux/man/1-alistat/", "title": "alistat(1)", "description": "alistat reads a multiple sequence alignment from the file alignfile in any supported format (including SELEX, GCG MSF, and CLUSTAL), and shows a number of simple statistics..."}
+{"id": 401935, "section": "1", "name": "all-knowing-dns", "url": "/docs/linux/man/1-all-knowing-dns/", "title": "all-knowing-dns(1)", "description": "all-knowing-dns – Tiny DNS server for IPv6 Reverse DNS"}
+{"id": 401936, "section": "1", "name": "all_dists", "url": "/docs/linux/man/1-all_dists/", "title": "all_dists(1)", "description": "all_dists – Given a tree in Newick (*.nh) format, report distances"}
+{"id": 401937, "section": "1", "name": "allegro-config", "url": "/docs/linux/man/1-allegro-config/", "title": "allegro-config(1)", "description": "allegro-config – script to get information about the installed version of Allegro"}
+{"id": 401938, "section": "1", "name": "allegro-dev-tools", "url": "/docs/linux/man/1-allegro-dev-tools/", "title": "allegro-dev-tools(1)", "description": "allegro-dev-tools – collection of useful tools for Allegro 4 developers"}
+{"id": 401939, "section": "1", "name": "allelecounter-pl", "url": "/docs/linux/man/1-allelecounter-pl/", "title": "alleleCounter.pl(1)", "description": "alleleCounts.pl – Generate tab separated file with allelic counts and depth for each specified locus."}
+{"id": 401940, "section": "1", "name": "allelecountertojson-pl", "url": "/docs/linux/man/1-allelecountertojson-pl/", "title": "alleleCounterToJson.pl(1)", "description": "alleleCounterToJson.pl – Generate JSON format file from the tab separated format"}
+{"id": 401941, "section": "1", "name": "allpairs_master", "url": "/docs/linux/man/1-allpairs_master/", "title": "allpairs_master(1)", "description": "allpairs_master – executes All-Pairs workflow in parallel on distributed systems"}
+{"id": 401942, "section": "1", "name": "allpairs_multicore", "url": "/docs/linux/man/1-allpairs_multicore/", "title": "allpairs_multicore(1)", "description": "allpairs_multicore – executes All-Pairs workflow in parallel on a multicore machine"}
+{"id": 401943, "section": "1", "name": "allversusall", "url": "/docs/linux/man/1-allversusall/", "title": "allversusall(1)", "description": "allversusall – Sequence similarity data from all-versus-all comparison."}
+{"id": 401944, "section": "1", "name": "allvirtualenv", "url": "/docs/linux/man/1-allvirtualenv/", "title": "allvirtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 401945, "section": "1", "name": "aln2bed", "url": "/docs/linux/man/1-aln2bed/", "title": "aln2bed(1)", "description": "aln2bed – aln2bed converts ALN files to a BED file"}
+{"id": 401946, "section": "1", "name": "aln2wig", "url": "/docs/linux/man/1-aln2wig/", "title": "aln2wig(1)", "description": "aln2wig – convert alignments to wig files"}
+{"id": 401947, "section": "1", "name": "alos_fbd2fbs", "url": "/docs/linux/man/1-alos_fbd2fbs/", "title": "ALOS_fbd2fbs(1)", "description": "ALOS_fbd2fbs – ALOS_fbd2fbs"}
+{"id": 401948, "section": "1", "name": "alos_fbd2fbs_slc", "url": "/docs/linux/man/1-alos_fbd2fbs_slc/", "title": "ALOS_fbd2fbs_SLC(1)", "description": "ALOS_fbd2fbs_SLC – ALOS_fbd2fbs_SLC"}
+{"id": 401949, "section": "1", "name": "alos_fbd2ss", "url": "/docs/linux/man/1-alos_fbd2ss/", "title": "ALOS_fbd2ss(1)", "description": "ALOS_fbd2ss – ALOS_fbd2ss"}
+{"id": 401950, "section": "1", "name": "alos_merge", "url": "/docs/linux/man/1-alos_merge/", "title": "ALOS_merge(1)", "description": "ALOS_merge – ALOS_merge"}
+{"id": 401951, "section": "1", "name": "alos_mosaic_ss", "url": "/docs/linux/man/1-alos_mosaic_ss/", "title": "ALOS_mosaic_ss(1)", "description": "ALOS_mosaic_ss – ALOS_mosaic_ss"}
+{"id": 401952, "section": "1", "name": "alos_mosaic_ss_2frames", "url": "/docs/linux/man/1-alos_mosaic_ss_2frames/", "title": "ALOS_mosaic_ss_2frames(1)", "description": "ALOS_mosaic_ss_2frames – ALOS_mosaic_ss_2frames"}
+{"id": 401953, "section": "1", "name": "alos_pre_process", "url": "/docs/linux/man/1-alos_pre_process/", "title": "ALOS_pre_process(1)", "description": "ALOS_pre_process – ALOS_pre_process"}
+{"id": 401954, "section": "1", "name": "alos_pre_process_slc", "url": "/docs/linux/man/1-alos_pre_process_slc/", "title": "ALOS_pre_process_SLC(1)", "description": "ALOS_pre_process_SLC – ALOS_pre_process_SLC"}
+{"id": 401955, "section": "1", "name": "alos_pre_process_ss", "url": "/docs/linux/man/1-alos_pre_process_ss/", "title": "ALOS_pre_process_SS(1)", "description": "ALOS_pre_process_SS – ALOS_pre_process_SS"}
+{"id": 401956, "section": "1", "name": "alr", "url": "/docs/linux/man/1-alr/", "title": "alr(1)", "description": "alr – Ada Library Repository"}
+{"id": 401957, "section": "1", "name": "alr-action", "url": "/docs/linux/man/1-alr-action/", "title": "alr-action(1)", "description": "alr-action – List or manually trigger action hooks"}
+{"id": 401958, "section": "1", "name": "alr-build", "url": "/docs/linux/man/1-alr-build/", "title": "alr-build(1)", "description": "alr-build – GPRbuild current working release"}
+{"id": 401959, "section": "1", "name": "alr-clean", "url": "/docs/linux/man/1-alr-clean/", "title": "alr-clean(1)", "description": "alr-clean – GPRclean working release and manage cached releases"}
+{"id": 401960, "section": "1", "name": "alr-config", "url": "/docs/linux/man/1-alr-config/", "title": "alr-config(1)", "description": "alr-config – List, Get, Set or Unset configuration options"}
+{"id": 401961, "section": "1", "name": "alr-dev", "url": "/docs/linux/man/1-alr-dev/", "title": "alr-dev(1)", "description": "alr-dev – Developer helpers"}
+{"id": 401962, "section": "1", "name": "alr-edit", "url": "/docs/linux/man/1-alr-edit/", "title": "alr-edit(1)", "description": "alr-edit – Start GNATstudio with Alire build environment setup"}
+{"id": 401963, "section": "1", "name": "alr-exec", "url": "/docs/linux/man/1-alr-exec/", "title": "alr-exec(1)", "description": "alr-exec – Run the given command in the alire project context"}
+{"id": 401964, "section": "1", "name": "alr-get", "url": "/docs/linux/man/1-alr-get/", "title": "alr-get(1)", "description": "alr-get – Fetches a crate release"}
+{"id": 401965, "section": "1", "name": "alr-index", "url": "/docs/linux/man/1-alr-index/", "title": "alr-index(1)", "description": "alr-index – Manage indexes used by current configuration"}
+{"id": 401966, "section": "1", "name": "alr-init", "url": "/docs/linux/man/1-alr-init/", "title": "alr-init(1)", "description": "alr-init – Creates a new working release with alire metadata, or generate metadata"}
+{"id": 401967, "section": "1", "name": "alr-pin", "url": "/docs/linux/man/1-alr-pin/", "title": "alr-pin(1)", "description": "alr-pin – Pin dependencies to exact versions"}
+{"id": 401968, "section": "1", "name": "alr-printenv", "url": "/docs/linux/man/1-alr-printenv/", "title": "alr-printenv(1)", "description": "alr-printenv – Print the build environment variables"}
+{"id": 401969, "section": "1", "name": "alr-publish", "url": "/docs/linux/man/1-alr-publish/", "title": "alr-publish(1)", "description": "alr-publish – Help with the publication of a new release"}
+{"id": 401970, "section": "1", "name": "alr-run", "url": "/docs/linux/man/1-alr-run/", "title": "alr-run(1)", "description": "alr-run – Launch an executable built by the release"}
+{"id": 401971, "section": "1", "name": "alr-search", "url": "/docs/linux/man/1-alr-search/", "title": "alr-search(1)", "description": "alr-search – Search a string in release names and properties"}
+{"id": 401972, "section": "1", "name": "alr-show", "url": "/docs/linux/man/1-alr-show/", "title": "alr-show(1)", "description": "alr-show – See information about a release"}
+{"id": 401973, "section": "1", "name": "alr-test", "url": "/docs/linux/man/1-alr-test/", "title": "alr-test(1)", "description": "alr-test – Tests the compilation of all or some releases"}
+{"id": 401974, "section": "1", "name": "alr-toolchain", "url": "/docs/linux/man/1-alr-toolchain/", "title": "alr-toolchain(1)", "description": "alr-toolchain – Manage Alire-provided toolchains"}
+{"id": 401975, "section": "1", "name": "alr-update", "url": "/docs/linux/man/1-alr-update/", "title": "alr-update(1)", "description": "alr-update – Updates alire catalog and working release dependencies"}
+{"id": 401976, "section": "1", "name": "alr-version", "url": "/docs/linux/man/1-alr-version/", "title": "alr-version(1)", "description": "alr-version – Shows detailed version, configuration, and environment information"}
+{"id": 401977, "section": "1", "name": "alr-with", "url": "/docs/linux/man/1-alr-with/", "title": "alr-with(1)", "description": "alr-with – Manage release dependencies"}
