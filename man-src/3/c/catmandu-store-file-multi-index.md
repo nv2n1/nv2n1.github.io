@@ -1,0 +1,57 @@
+---
+title: "Catmandu::Store::File::Multi::Index(3)"
+name: "catmandu-store-file-multi-index"
+section: "3"
+letter: "c"
+url: "/docs/linux/man/3-catmandu-store-file-multi-index/"
+description: "Catmandu::Store::File::Multi::Index – Index of all \"Folders\" in a Catmandu::Store::File::Multi"
+---
+
+<p>Catmandu::Store::File::Multi::Index – Index of all &quot;Folders&quot; in a Catmandu::Store::File::Multi</p> <h2>SYNOPSIS</h2>
+<pre><code>    use Catmandu;
+    my $store = Catmandu-&gt;store('File::Multi' , stores [
+        Catmandu-&gt;store('File::Simple', root =&gt; '/data1/files') ,
+        Catmandu-&gt;store('File::Simple', root =&gt; '/data1/files_copy') ,
+    ]);
+    my $index = $store-&gt;index;
+    # List all containers
+    $index-&gt;each(sub {
+        my $container = shift;
+        print "%s\n" , $container-&gt;{_id};
+    });
+    # Add a new folder
+    $index-&gt;add({_id =&gt; '1234'});
+    # Delete a folder
+    $index-&gt;delete(1234);
+    # Get a folder
+    my $folder = $index-&gt;get(1234);
+    # Get the files in an folder
+    my $files = $index-&gt;files(1234);
+    $files-&gt;each(sub {
+        my $file = shift;
+        my $name         = $file-&gt;_id;
+        my $size         = $file-&gt;size;
+        my $content_type = $file-&gt;content_type;
+        my $created      = $file-&gt;created;
+        my $modified     = $file-&gt;modified;
+        $file-&gt;stream(IO::File-&gt;new("&gt;/tmp/$name"), file);
+    });
+    # Add a file
+    $files-&gt;upload(IO::File-&gt;new("&lt;data.dat"),"data.dat");
+    # Retrieve a file
+    my $file = $files-&gt;get("data.dat");
+    # Stream a file to an IO::Handle
+    $files-&gt;stream(IO::File-&gt;new("&gt;data.dat"),$file);
+    # Delete a file
+    $files-&gt;delete("data.dat");
+    # Delete a folders
+    $index-&gt;delete("1234");</code></pre><h2>INHERITED METHODS</h2>
+<p>This Catmandu::Bag implements:</p>
+<dl> 
+<dt>Catmandu::Bag</dt> 
+ 
+<dt>Catmandu::FileBag::Index</dt> 
+ 
+<dt>Catmandu::Droppable</dt> 
+
+</dl>
