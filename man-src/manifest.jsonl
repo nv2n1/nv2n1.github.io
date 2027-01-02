@@ -116623,3 +116623,208 @@
 {"id": 411815, "section": "1", "name": "settle", "url": "/docs/linux/man/1-settle/", "title": "settle(1)", "description": "settle – CLI tool to manage a digital Zettelkasten"}
 {"id": 411816, "section": "1", "name": "setuid", "url": "/docs/linux/man/1-setuid/", "title": "setuid(1)", "description": "setuid – run a command with a different uid."}
 {"id": 411817, "section": "1", "name": "setup-packaging-environment", "url": "/docs/linux/man/1-setup-packaging-environment/", "title": "setup-packaging-environment(1)", "description": "setup-packaging-environment – helps one to get started with Ubuntu development"}
+{"id": 411818, "section": "1", "name": "setup-theme-d-test-env", "url": "/docs/linux/man/1-setup-theme-d-test-env/", "title": "setup-theme-d-test-env(1)", "description": "setup-theme-d-test-env – install the Theme-D testing environment"}
+{"id": 411819, "section": "1", "name": "setup_designer", "url": "/docs/linux/man/1-setup_designer/", "title": "setup_designer(1)", "description": "setup_designer – A script to configure the system for use of QTdesigner"}
+{"id": 411820, "section": "1", "name": "setvirtualenvproject", "url": "/docs/linux/man/1-setvirtualenvproject/", "title": "setvirtualenvproject(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 411821, "section": "1", "name": "sexget", "url": "/docs/linux/man/1-sexget/", "title": "sexget(1)", "description": "sexget – receive stream from a Stream EXchange (SEX) server"}
+{"id": 411822, "section": "1", "name": "sexp-conv", "url": "/docs/linux/man/1-sexp-conv/", "title": "sexp-conv(1)", "description": "sexp-conv – convert s-expression to a different encoding"}
+{"id": 411823, "section": "1", "name": "sexsend", "url": "/docs/linux/man/1-sexsend/", "title": "sexsend(1)", "description": "sexsend – send strem via a Stream EXchange (SEX) server"}
+{"id": 411824, "section": "1", "name": "sexxx", "url": "/docs/linux/man/1-sexxx/", "title": "sexxx(1)", "description": "sexxx – send strem via a Stream EXchange (SEX) server"}
+{"id": 411825, "section": "1", "name": "sf2dump", "url": "/docs/linux/man/1-sf2dump/", "title": "sf2dump(1)", "description": "sf2dump – Parses SoundFont v2 (.sf2) files and prints out the content."}
+{"id": 411826, "section": "1", "name": "sf2extract", "url": "/docs/linux/man/1-sf2extract/", "title": "sf2extract(1)", "description": "sf2extract – Extract samples from SoundFont version 2 (.sf2) files."}
+{"id": 411827, "section": "1", "name": "sfeed", "url": "/docs/linux/man/1-sfeed/", "title": "sfeed(1)", "description": "sfeed – RSS and Atom parser"}
+{"id": 411828, "section": "1", "name": "sfeed_atom", "url": "/docs/linux/man/1-sfeed_atom/", "title": "sfeed_atom(1)", "description": "sfeed_atom – format feed data to an Atom feed"}
+{"id": 411829, "section": "1", "name": "sfeed_content", "url": "/docs/linux/man/1-sfeed_content/", "title": "sfeed_content(1)", "description": "sfeed_content – view RSS/Atom content"}
+{"id": 411830, "section": "1", "name": "sfeed_curses", "url": "/docs/linux/man/1-sfeed_curses/", "title": "sfeed_curses(1)", "description": "sfeed_curses – curses UI for viewing feed data"}
+{"id": 411831, "section": "1", "name": "sfeed_frames", "url": "/docs/linux/man/1-sfeed_frames/", "title": "sfeed_frames(1)", "description": "sfeed_frames – format feed data to HTML with frames"}
+{"id": 411832, "section": "1", "name": "sfeed_gopher", "url": "/docs/linux/man/1-sfeed_gopher/", "title": "sfeed_gopher(1)", "description": "sfeed_gopher – format feed data to Gopher files"}
+{"id": 411833, "section": "1", "name": "sfeed_html", "url": "/docs/linux/man/1-sfeed_html/", "title": "sfeed_html(1)", "description": "sfeed_html – format feed data to HTML"}
+{"id": 411834, "section": "1", "name": "sfeed_json", "url": "/docs/linux/man/1-sfeed_json/", "title": "sfeed_json(1)", "description": "sfeed_json – format feed data to JSON Feed"}
+{"id": 411835, "section": "1", "name": "sfeed_markread", "url": "/docs/linux/man/1-sfeed_markread/", "title": "sfeed_markread(1)", "description": "sfeed_markread – mark items as read/unread"}
+{"id": 411836, "section": "1", "name": "sfeed_mbox", "url": "/docs/linux/man/1-sfeed_mbox/", "title": "sfeed_mbox(1)", "description": "sfeed_mbox – format feed data to mboxrd"}
+{"id": 411837, "section": "1", "name": "sfeed_opml_export", "url": "/docs/linux/man/1-sfeed_opml_export/", "title": "sfeed_opml_export(1)", "description": "sfeed_opml_export – export feeds in a sfeedrc file to OPML data"}
+{"id": 411838, "section": "1", "name": "sfeed_opml_import", "url": "/docs/linux/man/1-sfeed_opml_import/", "title": "sfeed_opml_import(1)", "description": "sfeed_opml_import – generate a sfeedrc config file from an OPML subscription list"}
+{"id": 411839, "section": "1", "name": "sfeed_plain", "url": "/docs/linux/man/1-sfeed_plain/", "title": "sfeed_plain(1)", "description": "sfeed_plain – format feed data to a plain-text list"}
+{"id": 411840, "section": "1", "name": "sfeed_twtxt", "url": "/docs/linux/man/1-sfeed_twtxt/", "title": "sfeed_twtxt(1)", "description": "sfeed_twtxt – format feed data to a twtxt feed"}
+{"id": 411841, "section": "1", "name": "sfeed_update", "url": "/docs/linux/man/1-sfeed_update/", "title": "sfeed_update(1)", "description": "sfeed_update – update feeds and merge with old feeds"}
+{"id": 411842, "section": "1", "name": "sfeed_web", "url": "/docs/linux/man/1-sfeed_web/", "title": "sfeed_web(1)", "description": "sfeed_web – finds URLs to feeds from a HTML webpage"}
+{"id": 411843, "section": "1", "name": "sfeed_xmlenc", "url": "/docs/linux/man/1-sfeed_xmlenc/", "title": "sfeed_xmlenc(1)", "description": "sfeed_xmlenc – get text-encoding from XML"}
+{"id": 411844, "section": "1", "name": "sfetch", "url": "/docs/linux/man/1-sfetch/", "title": "sfetch(1)", "description": "sfetch retrieves the sequence named seqname from a sequence database."}
+{"id": 411845, "section": "1", "name": "sfind", "url": "/docs/linux/man/1-sfind/", "title": "sfind(1)", "description": "sfind – shapeTools RMS recursively descend a system hierarchy"}
+{"id": 411846, "section": "1", "name": "sfmtcvt", "url": "/docs/linux/man/1-sfmtcvt/", "title": "sfmtcvt(1)", "description": "sfmtcvt – EPROM conversion utility"}
+{"id": 411847, "section": "1", "name": "sfnt2woff-zopfli", "url": "/docs/linux/man/1-sfnt2woff-zopfli/", "title": "sfnt2woff-zopfli(1)", "description": "sfnt2woff-zopfli – package OpenType otffile as WOFF, creating otffile.woff"}
+{"id": 411848, "section": "1", "name": "sfnt2woff", "url": "/docs/linux/man/1-sfnt2woff/", "title": "sfnt2woff(1)", "description": "sfnt2woff-zopfli – package OpenType otffile as WOFF, creating otffile.woff"}
+{"id": 411849, "section": "1", "name": "sfsmount", "url": "/docs/linux/man/1-sfsmount/", "title": "sfsmount(1)", "description": "sfsmount – mount Sauna File System"}
+{"id": 411850, "section": "1", "name": "sfv-hash", "url": "/docs/linux/man/1-sfv-hash/", "title": "sfv-hash(1)", "description": "rhash – calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other message digests."}
+{"id": 411851, "section": "1", "name": "sga-align", "url": "/docs/linux/man/1-sga-align/", "title": "sga-align(1)", "description": "sga-aligm – align reads to contigs"}
+{"id": 411852, "section": "1", "name": "sga-astat", "url": "/docs/linux/man/1-sga-astat/", "title": "sga-astat(1)", "description": "sga-astat – Compute Myers' a-statistic for a set of contigs using the read alignments in in.bam"}
+{"id": 411853, "section": "1", "name": "sga-bam2de", "url": "/docs/linux/man/1-sga-bam2de/", "title": "sga-bam2de(1)", "description": "sga-bam2de – Make a distance estimate file from a bam file of reads aligned to contigs"}
+{"id": 411854, "section": "1", "name": "sga-mergedriver", "url": "/docs/linux/man/1-sga-mergedriver/", "title": "sga-mergeDriver(1)", "description": "sga-mergeDriver – generate sga merge commands from a list of files"}
+{"id": 411855, "section": "1", "name": "sga", "url": "/docs/linux/man/1-sga/", "title": "sga(1)", "description": "sga – String Graph Assembler: de novo genome assembler that uses string graphs"}
+{"id": 411856, "section": "1", "name": "sga2bed", "url": "/docs/linux/man/1-sga2bed/", "title": "sga2bed(1)", "description": "sga2bed – Convert SGA format into BED format"}
+{"id": 411857, "section": "1", "name": "sga2fps-pl", "url": "/docs/linux/man/1-sga2fps-pl/", "title": "sga2fps.pl(1)", "description": "sga2fps.pl – Convert SGA format into FPS format"}
+{"id": 411858, "section": "1", "name": "sga2gff-pl", "url": "/docs/linux/man/1-sga2gff-pl/", "title": "sga2gff.pl(1)", "description": "sga2gff.pl – Convert SGA format into GFF format"}
+{"id": 411859, "section": "1", "name": "sga2wig", "url": "/docs/linux/man/1-sga2wig/", "title": "sga2wig(1)", "description": "sga2wig – Convert SGA format into Wiggle Track format"}
+{"id": 411860, "section": "1", "name": "sgb", "url": "/docs/linux/man/1-sgb/", "title": "sgb(1)", "description": "sgb – The Stanford GraphBase: combinatorial data and algorithms"}
+{"id": 411861, "section": "1", "name": "sgbdemos", "url": "/docs/linux/man/1-sgbdemos/", "title": "sgbdemos(1)", "description": "sgbdemos – Examples of the use of The Stanford GraphBase"}
+{"id": 411862, "section": "1", "name": "sgclean", "url": "/docs/linux/man/1-sgclean/", "title": "sgclean(1)", "description": "sgclean – Removing redundant entries in blacklists"}
+{"id": 411863, "section": "1", "name": "sge_submit_workers", "url": "/docs/linux/man/1-sge_submit_workers/", "title": "sge_submit_workers(1)", "description": "coop-computing-tools – share resources in a heterogeneous, and unreliable computing environment"}
+{"id": 411864, "section": "1", "name": "sgf2dg", "url": "/docs/linux/man/1-sgf2dg/", "title": "sgf2dg(1)", "description": "sgf2dg – convert Smart Go Format (SGF) files to diagrams similar to those seen in Go books and magazines."}
+{"id": 411865, "section": "1", "name": "sgfsplit", "url": "/docs/linux/man/1-sgfsplit/", "title": "sgfsplit(1)", "description": "sgfsplit – split Smart Go Format (SGF) files into their component variations"}
+{"id": 411866, "section": "1", "name": "sgml2html", "url": "/docs/linux/man/1-sgml2html/", "title": "sgml2html(1)", "description": "sgml2html – create HTML output from a LinuxDoc DTD SGML source file"}
+{"id": 411867, "section": "1", "name": "sgml2info", "url": "/docs/linux/man/1-sgml2info/", "title": "sgml2info(1)", "description": "sgml2info – create GNU info output from a LinuxDoc DTD SGML source file"}
+{"id": 411868, "section": "1", "name": "sgml2latex", "url": "/docs/linux/man/1-sgml2latex/", "title": "sgml2latex(1)", "description": "sgml2latex – create LaTeX, DVI, PostScript or PDF output from a LinuxDoc DTD SGML source file"}
+{"id": 411869, "section": "1", "name": "sgml2lyx", "url": "/docs/linux/man/1-sgml2lyx/", "title": "sgml2lyx(1)", "description": "sgml2lyx – create LyX output from a LinuxDoc DTD SGML source file"}
+{"id": 411870, "section": "1", "name": "sgml2rtf", "url": "/docs/linux/man/1-sgml2rtf/", "title": "sgml2rtf(1)", "description": "sgml2rtf – create RTF output from a LinuxDoc DTD SGML source file"}
+{"id": 411871, "section": "1", "name": "sgml2txt", "url": "/docs/linux/man/1-sgml2txt/", "title": "sgml2txt(1)", "description": "sgml2txt – create plain text output from a LinuxDoc DTD SGML source file"}
+{"id": 411872, "section": "1", "name": "sgmlcheck", "url": "/docs/linux/man/1-sgmlcheck/", "title": "sgmlcheck(1)", "description": "sgmlcheck – check the syntax of an LinuxDoc DTD sgml source file"}
+{"id": 411873, "section": "1", "name": "sgmlpre", "url": "/docs/linux/man/1-sgmlpre/", "title": "sgmlpre(1)", "description": "sgmlpre – handle SGML conditionalization for SGML-tools"}
+{"id": 411874, "section": "1", "name": "sgmlsasp", "url": "/docs/linux/man/1-sgmlsasp/", "title": "sgmlsasp(1)", "description": "sgmlsasp – translate output of sgmls using ASP replacement files"}
+{"id": 411875, "section": "1", "name": "sh-elf-addr2line", "url": "/docs/linux/man/1-sh-elf-addr2line/", "title": "sh-elf-addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
+{"id": 411876, "section": "1", "name": "sh-elf-ar", "url": "/docs/linux/man/1-sh-elf-ar/", "title": "sh-elf-ar(1)", "description": "ar – create, modify, and extract from archives"}
+{"id": 411877, "section": "1", "name": "sh-elf-as", "url": "/docs/linux/man/1-sh-elf-as/", "title": "sh-elf-as(1)", "description": "AS – the portable GNU assembler."}
+{"id": 411878, "section": "1", "name": "sh-elf-c-filt", "url": "/docs/linux/man/1-sh-elf-c-filt/", "title": "sh-elf-c++filt(1)", "description": "c++filt – demangle C++ and Java symbols"}
+{"id": 411879, "section": "1", "name": "sh-elf-dlltool", "url": "/docs/linux/man/1-sh-elf-dlltool/", "title": "sh-elf-dlltool(1)", "description": "dlltool – create files needed to build and use DLLs"}
+{"id": 411880, "section": "1", "name": "sh-elf-elfedit", "url": "/docs/linux/man/1-sh-elf-elfedit/", "title": "sh-elf-elfedit(1)", "description": "elfedit – update ELF header and program property of ELF files"}
+{"id": 411881, "section": "1", "name": "sh-elf-gprof", "url": "/docs/linux/man/1-sh-elf-gprof/", "title": "sh-elf-gprof(1)", "description": "gprof – display call graph profile data"}
+{"id": 411882, "section": "1", "name": "sh-elf-ld", "url": "/docs/linux/man/1-sh-elf-ld/", "title": "sh-elf-ld(1)", "description": "ld – The GNU linker"}
+{"id": 411883, "section": "1", "name": "sh-elf-nm", "url": "/docs/linux/man/1-sh-elf-nm/", "title": "sh-elf-nm(1)", "description": "nm – list symbols from object files"}
+{"id": 411884, "section": "1", "name": "sh-elf-objcopy", "url": "/docs/linux/man/1-sh-elf-objcopy/", "title": "sh-elf-objcopy(1)", "description": "objcopy – copy and translate object files"}
+{"id": 411885, "section": "1", "name": "sh-elf-objdump", "url": "/docs/linux/man/1-sh-elf-objdump/", "title": "sh-elf-objdump(1)", "description": "objdump – display information from object files"}
+{"id": 411886, "section": "1", "name": "sh-elf-ranlib", "url": "/docs/linux/man/1-sh-elf-ranlib/", "title": "sh-elf-ranlib(1)", "description": "ranlib – generate an index to an archive"}
+{"id": 411887, "section": "1", "name": "sh-elf-readelf", "url": "/docs/linux/man/1-sh-elf-readelf/", "title": "sh-elf-readelf(1)", "description": "readelf – display information about ELF files"}
+{"id": 411888, "section": "1", "name": "sh-elf-size", "url": "/docs/linux/man/1-sh-elf-size/", "title": "sh-elf-size(1)", "description": "size – list section sizes and total size of binary files"}
+{"id": 411889, "section": "1", "name": "sh-elf-strings", "url": "/docs/linux/man/1-sh-elf-strings/", "title": "sh-elf-strings(1)", "description": "strings – print the sequences of printable characters in files"}
+{"id": 411890, "section": "1", "name": "sh-elf-strip", "url": "/docs/linux/man/1-sh-elf-strip/", "title": "sh-elf-strip(1)", "description": "strip – discard symbols and other data from object files"}
+{"id": 411891, "section": "1", "name": "sh-elf-windmc", "url": "/docs/linux/man/1-sh-elf-windmc/", "title": "sh-elf-windmc(1)", "description": "windmc – generates Windows message resources"}
+{"id": 411892, "section": "1", "name": "sh-elf-windres", "url": "/docs/linux/man/1-sh-elf-windres/", "title": "sh-elf-windres(1)", "description": "windres – manipulate Windows resources"}
+{"id": 411893, "section": "1", "name": "sha256", "url": "/docs/linux/man/1-sha256/", "title": "sha256(1)", "description": "hashalot – read a passphrase and print a hash"}
+{"id": 411894, "section": "1", "name": "sha384", "url": "/docs/linux/man/1-sha384/", "title": "sha384(1)", "description": "hashalot – read a passphrase and print a hash"}
+{"id": 411895, "section": "1", "name": "sha512", "url": "/docs/linux/man/1-sha512/", "title": "sha512(1)", "description": "hashalot – read a passphrase and print a hash"}
+{"id": 411896, "section": "1", "name": "shape", "url": "/docs/linux/man/1-shape/", "title": "shape(1)", "description": "shape – identify and build program configurations from versions of source objects"}
+{"id": 411897, "section": "1", "name": "shape_build", "url": "/docs/linux/man/1-shape_build/", "title": "shape_build(1)", "description": "shape_build – shapeTools RMS system building and installation"}
+{"id": 411898, "section": "1", "name": "shape_depend", "url": "/docs/linux/man/1-shape_depend/", "title": "shape_depend(1)", "description": "shape_depend – shapeTools RMS determine source-include dependencies"}
+{"id": 411899, "section": "1", "name": "shape_patch", "url": "/docs/linux/man/1-shape_patch/", "title": "shape_patch(1)", "description": "shape_patch – shapeTools RMS generate patch file"}
+{"id": 411900, "section": "1", "name": "shape_pointinpoly", "url": "/docs/linux/man/1-shape_pointinpoly/", "title": "Shape_PointInPoly(1)", "description": "Shape_PointInPoly – calculate a point in a polygon"}
+{"id": 411901, "section": "1", "name": "shape_releas", "url": "/docs/linux/man/1-shape_releas/", "title": "shape_releas(1)", "description": "shape_releas – shapeTools RMS construction of releases and prereleases"}
+{"id": 411902, "section": "1", "name": "shape_rms", "url": "/docs/linux/man/1-shape_rms/", "title": "shape_RMS(1)", "description": "shape_RMS – Introduction to the shapeTools Release Management System"}
+{"id": 411903, "section": "1", "name": "shape_tar", "url": "/docs/linux/man/1-shape_tar/", "title": "shape_tar(1)", "description": "shape_tar – shapeTools RMS bundle up subsystem in a tar or shar archive"}
+{"id": 411904, "section": "1", "name": "shapeindex", "url": "/docs/linux/man/1-shapeindex/", "title": "shapeindex(1)", "description": "shapeindex – program to creates file system based index for ESRI shapefiles"}
+{"id": 411905, "section": "1", "name": "shapes", "url": "/docs/linux/man/1-shapes/", "title": "shapes(1)", "description": "shapes – generates various shapes for Gerris."}
+{"id": 411906, "section": "1", "name": "shellia", "url": "/docs/linux/man/1-shellia/", "title": "shellia(1)", "description": "shellia – library for interactive shell scripts"}
+{"id": 411907, "section": "1", "name": "shepherd", "url": "/docs/linux/man/1-shepherd/", "title": "shepherd(1)", "description": "shepherd – Service manager for the GNU system"}
+{"id": 411908, "section": "1", "name": "shib-metagen", "url": "/docs/linux/man/1-shib-metagen/", "title": "shib-metagen(1)", "description": "shib-metagen – Generate metadata for a Shibboleth SP"}
+{"id": 411909, "section": "1", "name": "shindo", "url": "/docs/linux/man/1-shindo/", "title": "shindo(1)", "description": "shindo – simple depth first ruby testing"}
+{"id": 411910, "section": "1", "name": "shindont", "url": "/docs/linux/man/1-shindont/", "title": "shindont(1)", "description": "shindont – simple depth first ruby testing"}
+{"id": 411911, "section": "1", "name": "shishi", "url": "/docs/linux/man/1-shishi/", "title": "shishi(1)", "description": "shishi – Shishi client tool"}
+{"id": 411912, "section": "1", "name": "shncat", "url": "/docs/linux/man/1-shncat/", "title": "shncat(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411913, "section": "1", "name": "shncmp", "url": "/docs/linux/man/1-shncmp/", "title": "shncmp(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411914, "section": "1", "name": "shnconv", "url": "/docs/linux/man/1-shnconv/", "title": "shnconv(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411915, "section": "1", "name": "shncue", "url": "/docs/linux/man/1-shncue/", "title": "shncue(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411916, "section": "1", "name": "shnfix", "url": "/docs/linux/man/1-shnfix/", "title": "shnfix(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411917, "section": "1", "name": "shngen", "url": "/docs/linux/man/1-shngen/", "title": "shngen(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411918, "section": "1", "name": "shnhash", "url": "/docs/linux/man/1-shnhash/", "title": "shnhash(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411919, "section": "1", "name": "shninfo", "url": "/docs/linux/man/1-shninfo/", "title": "shninfo(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411920, "section": "1", "name": "shnjoin", "url": "/docs/linux/man/1-shnjoin/", "title": "shnjoin(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411921, "section": "1", "name": "shnlen", "url": "/docs/linux/man/1-shnlen/", "title": "shnlen(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411922, "section": "1", "name": "shnmd5", "url": "/docs/linux/man/1-shnmd5/", "title": "shnmd5(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411923, "section": "1", "name": "shnpad", "url": "/docs/linux/man/1-shnpad/", "title": "shnpad(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411924, "section": "1", "name": "shnsplit", "url": "/docs/linux/man/1-shnsplit/", "title": "shnsplit(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411925, "section": "1", "name": "shnstrip", "url": "/docs/linux/man/1-shnstrip/", "title": "shnstrip(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411926, "section": "1", "name": "shntool", "url": "/docs/linux/man/1-shntool/", "title": "shntool(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411927, "section": "1", "name": "shntrim", "url": "/docs/linux/man/1-shntrim/", "title": "shntrim(1)", "description": "shntool – a multi‐purpose WAVE data processing and reporting utility"}
+{"id": 411928, "section": "1", "name": "show-aligns", "url": "/docs/linux/man/1-show-aligns/", "title": "show-aligns(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411929, "section": "1", "name": "show-coords", "url": "/docs/linux/man/1-show-coords/", "title": "show-coords(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411930, "section": "1", "name": "show-diff", "url": "/docs/linux/man/1-show-diff/", "title": "show-diff(1)", "description": "show-diff – show diff information (part of mummer package)"}
+{"id": 411931, "section": "1", "name": "show-snps", "url": "/docs/linux/man/1-show-snps/", "title": "show-snps(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411932, "section": "1", "name": "show-tiling", "url": "/docs/linux/man/1-show-tiling/", "title": "show-tiling(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411933, "section": "1", "name": "show_all_colors", "url": "/docs/linux/man/1-show_all_colors/", "title": "show_all_colors(1)", "description": "show_all_colors – show all available colors from Term::ExtendedColor, in color"}
+{"id": 411934, "section": "1", "name": "showalign", "url": "/docs/linux/man/1-showalign/", "title": "showalign(1)", "description": "showalign – Display a multiple sequence alignment in pretty format"}
+{"id": 411935, "section": "1", "name": "showdb", "url": "/docs/linux/man/1-showdb/", "title": "showdb(1)", "description": "showdb – Displays information on configured databases"}
+{"id": 411936, "section": "1", "name": "showfeat", "url": "/docs/linux/man/1-showfeat/", "title": "showfeat(1)", "description": "showfeat – Display features of a sequence in pretty format"}
+{"id": 411937, "section": "1", "name": "showfond", "url": "/docs/linux/man/1-showfond/", "title": "showfond(1)", "description": "showfond – display information about Macintosh font resources"}
+{"id": 411938, "section": "1", "name": "showgraph-cgi", "url": "/docs/linux/man/1-showgraph-cgi/", "title": "showgraph.cgi(1)", "description": "showgraph.cgi – CGI to generate Xymon trend graphs"}
+{"id": 411939, "section": "1", "name": "showme", "url": "/docs/linux/man/1-showme/", "title": "showme(1)", "description": "showme – showme [-bfw_Qh] input_file"}
+{"id": 411940, "section": "1", "name": "showorf", "url": "/docs/linux/man/1-showorf/", "title": "showorf(1)", "description": "showorf – Display a nucleotide sequence and translation in pretty format"}
+{"id": 411941, "section": "1", "name": "showpep", "url": "/docs/linux/man/1-showpep/", "title": "showpep(1)", "description": "showpep – Displays protein sequences with features in pretty format"}
+{"id": 411942, "section": "1", "name": "showseq", "url": "/docs/linux/man/1-showseq/", "title": "showseq(1)", "description": "showseq – Displays sequences with features in pretty format"}
+{"id": 411943, "section": "1", "name": "showserver", "url": "/docs/linux/man/1-showserver/", "title": "showserver(1)", "description": "showserver – Displays information on configured servers"}
+{"id": 411944, "section": "1", "name": "showtableinfo", "url": "/docs/linux/man/1-showtableinfo/", "title": "showtableinfo(1)", "description": "showtableinfo – show table info and contents"}
+{"id": 411945, "section": "1", "name": "showtablelock", "url": "/docs/linux/man/1-showtablelock/", "title": "showtablelock(1)", "description": "showtablelock – show if a table is used and/or locked"}
+{"id": 411946, "section": "1", "name": "showttf", "url": "/docs/linux/man/1-showttf/", "title": "showttf(1)", "description": "showttf – decompose a font file into its various tables and display it"}
+{"id": 411947, "section": "1", "name": "showvirtualenv", "url": "/docs/linux/man/1-showvirtualenv/", "title": "showvirtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 411948, "section": "1", "name": "shp2pcx", "url": "/docs/linux/man/1-shp2pcx/", "title": "shp2pcx(1)", "description": "shp2pcx – extract images from a Shape (SHP) file into PCX files"}
+{"id": 411949, "section": "1", "name": "shp2pgsql", "url": "/docs/linux/man/1-shp2pgsql/", "title": "shp2pgsql(1)", "description": "shp2pgsql – shapefile to postgis loader"}
+{"id": 411950, "section": "1", "name": "shp_doctor", "url": "/docs/linux/man/1-shp_doctor/", "title": "shp_doctor(1)", "description": "shp_doctor – analysis/sanitizing tool for SHAPEFILES"}
+{"id": 411951, "section": "1", "name": "shp_sanitize", "url": "/docs/linux/man/1-shp_sanitize/", "title": "shp_sanitize(1)", "description": "shp_sanitize – analysis/sanitizing tool for broken SHAPEFILES"}
+{"id": 411952, "section": "1", "name": "shpadd", "url": "/docs/linux/man/1-shpadd/", "title": "shpadd(1)", "description": "shpadd – append a shape to an ESRI shapefile"}
+{"id": 411953, "section": "1", "name": "shpcat", "url": "/docs/linux/man/1-shpcat/", "title": "shpcat(1)", "description": "shpcat – appends the records of a source shapefile"}
+{"id": 411954, "section": "1", "name": "shpcentrd", "url": "/docs/linux/man/1-shpcentrd/", "title": "shpcentrd(1)", "description": "shpcentrd – computes XY centroid for polygon shapefiles"}
+{"id": 411955, "section": "1", "name": "shpcreate", "url": "/docs/linux/man/1-shpcreate/", "title": "shpcreate(1)", "description": "shpcreate – create an empty ESRI shapefile"}
+{"id": 411956, "section": "1", "name": "shpdata", "url": "/docs/linux/man/1-shpdata/", "title": "shpdata(1)", "description": "shpdata – Utility program for testing elements of the libraries."}
+{"id": 411957, "section": "1", "name": "shpdump", "url": "/docs/linux/man/1-shpdump/", "title": "shpdump(1)", "description": "shpdump – dumps as text and/or validates the content of an ESRI shapefile"}
+{"id": 411958, "section": "1", "name": "shpdxf", "url": "/docs/linux/man/1-shpdxf/", "title": "shpdxf(1)", "description": "shpdxf – creates a DXF from an existing shapefield"}
+{"id": 411959, "section": "1", "name": "shpfix", "url": "/docs/linux/man/1-shpfix/", "title": "shpfix(1)", "description": "shpfix – fix nulls and inconsistencies in shapefiles"}
+{"id": 411960, "section": "1", "name": "shpinfo", "url": "/docs/linux/man/1-shpinfo/", "title": "shpinfo(1)", "description": "shpinfo – Displays basic information for a given shapefile"}
+{"id": 411961, "section": "1", "name": "shprewind", "url": "/docs/linux/man/1-shprewind/", "title": "shprewind(1)", "description": "shprewind – validates and resets the winding order of rings"}
+{"id": 411962, "section": "1", "name": "shpsort", "url": "/docs/linux/man/1-shpsort/", "title": "shpsort(1)", "description": "shpsort – rewrite a shapefile sorted by a field or by the geometry"}
+{"id": 411963, "section": "1", "name": "shptree", "url": "/docs/linux/man/1-shptree/", "title": "shptree(1)", "description": "shptree – create a quadtree-based spatial index for a Shape data set"}
+{"id": 411964, "section": "1", "name": "shptreedump", "url": "/docs/linux/man/1-shptreedump/", "title": "shptreedump(1)", "description": "shptreedump – dump an ASCII representation of a quadtree"}
+{"id": 411965, "section": "1", "name": "shptreetst", "url": "/docs/linux/man/1-shptreetst/", "title": "shptreetst(1)", "description": "shptreetst – execute a spatial query on an existing spatial index"}
+{"id": 411966, "section": "1", "name": "shptreevis", "url": "/docs/linux/man/1-shptreevis/", "title": "shptreevis(1)", "description": "shptreevis – view the quadtree quadrants of a .qix file"}
+{"id": 411967, "section": "1", "name": "shputils", "url": "/docs/linux/man/1-shputils/", "title": "shputils(1)", "description": "shputils – shapefile utility"}
+{"id": 411968, "section": "1", "name": "shpwkb", "url": "/docs/linux/man/1-shpwkb/", "title": "shpwkb(1)", "description": "shpwkb – test WKB binary Input / Output"}
+{"id": 411969, "section": "1", "name": "shtmlview", "url": "/docs/linux/man/1-shtmlview/", "title": "shtmlview(1)", "description": "shtmlview – Basic HTML and Markdown viewer application"}
+{"id": 411970, "section": "1", "name": "shuffle", "url": "/docs/linux/man/1-shuffle/", "title": "shuffle(1)", "description": "shuffle reads a sequence file seqfile, randomizes each sequence, and prints the randomized sequences in FASTA format on standard output."}
+{"id": 411971, "section": "1", "name": "shuffleseq", "url": "/docs/linux/man/1-shuffleseq/", "title": "shuffleseq(1)", "description": "shuffleseq – Shuffles a set of sequences maintaining composition"}
+{"id": 411972, "section": "1", "name": "shuttle", "url": "/docs/linux/man/1-shuttle/", "title": "shuttle(1)", "description": "shuttle – control HAL pins with the ShuttleXpress, ShuttlePRO, and ShuttlePRO2 device made by Contour Design"}
+{"id": 411973, "section": "1", "name": "sid2wav", "url": "/docs/linux/man/1-sid2wav/", "title": "sid2wav(1)", "description": "sid2wav – output wav files out of sid files"}
+{"id": 411974, "section": "1", "name": "sidcon", "url": "/docs/linux/man/1-sidcon/", "title": "sidcon(1)", "description": "sidcon – a sidtune format converter"}
+{"id": 411975, "section": "1", "name": "sidplay", "url": "/docs/linux/man/1-sidplay/", "title": "sidplay(1)", "description": "sidplay – Music player and C64 SID chip emulator"}
+{"id": 411976, "section": "1", "name": "sig-list-to-certs", "url": "/docs/linux/man/1-sig-list-to-certs/", "title": "sig-list-to-certs(1)", "description": "sig-list-to-certs – tool for converting EFI signature lists back to openssl certificates"}
+{"id": 411977, "section": "1", "name": "sig2fv", "url": "/docs/linux/man/1-sig2fv/", "title": "sig2fv(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411978, "section": "1", "name": "sigcleave", "url": "/docs/linux/man/1-sigcleave/", "title": "sigcleave(1)", "description": "sigcleave – Reports on signal cleavage sites in a protein sequence"}
+{"id": 411979, "section": "1", "name": "sigfilter", "url": "/docs/linux/man/1-sigfilter/", "title": "sigfilter(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411980, "section": "1", "name": "sign-efi-sig-list", "url": "/docs/linux/man/1-sign-efi-sig-list/", "title": "sign-efi-sig-list(1)", "description": "sign-efi-sig-list – signing tool for secure variables as EFI Signature Lists"}
+{"id": 411981, "section": "1", "name": "signal-rr-recording", "url": "/docs/linux/man/1-signal-rr-recording/", "title": "signal-rr-recording(1)", "description": "signal-rr-recording – send a signal to processes being recorded by rr"}
+{"id": 411982, "section": "1", "name": "sigviewer", "url": "/docs/linux/man/1-sigviewer/", "title": "sigviewer(1)", "description": "SigViewer – a viewing and scoring tools for biomedical signals."}
+{"id": 411983, "section": "1", "name": "silent", "url": "/docs/linux/man/1-silent/", "title": "silent(1)", "description": "silent – Find restriction sites to insert (mutate) with no translation change"}
+{"id": 411984, "section": "1", "name": "sim-torch", "url": "/docs/linux/man/1-sim-torch/", "title": "sim-torch(1)", "description": "sim-torch – A simulated plasma torch"}
+{"id": 411985, "section": "1", "name": "sim2gff", "url": "/docs/linux/man/1-sim2gff/", "title": "sim2gff(1)", "description": "sim2gff – Converts SIM file into GFF formatted records"}
+{"id": 411986, "section": "1", "name": "sim4db", "url": "/docs/linux/man/1-sim4db/", "title": "sim4db(1)", "description": "sim4db – batch spliced alignment of cDNA sequences to a target genome"}
+{"id": 411987, "section": "1", "name": "sim4dbutils", "url": "/docs/linux/man/1-sim4dbutils/", "title": "sim4dbutils(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 411988, "section": "1", "name": "sim_8086", "url": "/docs/linux/man/1-sim_8086/", "title": "sim_8086(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411989, "section": "1", "name": "sim_c", "url": "/docs/linux/man/1-sim_c/", "title": "sim_c(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411990, "section": "1", "name": "sim_java", "url": "/docs/linux/man/1-sim_java/", "title": "sim_java(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411991, "section": "1", "name": "sim_lisp", "url": "/docs/linux/man/1-sim_lisp/", "title": "sim_lisp(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411992, "section": "1", "name": "sim_m2", "url": "/docs/linux/man/1-sim_m2/", "title": "sim_m2(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411993, "section": "1", "name": "sim_mira", "url": "/docs/linux/man/1-sim_mira/", "title": "sim_mira(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411994, "section": "1", "name": "sim_pasc", "url": "/docs/linux/man/1-sim_pasc/", "title": "sim_pasc(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411995, "section": "1", "name": "sim_pin", "url": "/docs/linux/man/1-sim_pin/", "title": "sim_pin(1)", "description": "sim_pin – GUI for displaying and setting one or more HAL inputs"}
+{"id": 411996, "section": "1", "name": "sim_reads", "url": "/docs/linux/man/1-sim_reads/", "title": "sim_reads(1)", "description": "sim_reads – Convert Fastq sequences to Fasta sequences."}
+{"id": 411997, "section": "1", "name": "sim_reads_tran", "url": "/docs/linux/man/1-sim_reads_tran/", "title": "sim_reads_tran(1)", "description": "sim_reads_tran – Simulate sequencing reads from transcripts references and expression level profile."}
+{"id": 411998, "section": "1", "name": "sim_text", "url": "/docs/linux/man/1-sim_text/", "title": "sim_text(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 411999, "section": "1", "name": "simgrid_update_xml", "url": "/docs/linux/man/1-simgrid_update_xml/", "title": "simgrid_update_xml(1)", "description": "simgrid_update_xml – updates SimGrid XML files to latest version"}
+{"id": 412000, "section": "1", "name": "similarity-tester", "url": "/docs/linux/man/1-similarity-tester/", "title": "similarity-tester(1)", "description": "sim – find similarities in C, Java, Pascal, Modula-2, Lisp, Miranda, 8086 assembler code or in text files"}
+{"id": 412001, "section": "1", "name": "simka", "url": "/docs/linux/man/1-simka/", "title": "simka(1)", "description": "simka – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 412002, "section": "1", "name": "simkacount", "url": "/docs/linux/man/1-simkacount/", "title": "simkaCount(1)", "description": "simkaCount – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 412003, "section": "1", "name": "simkacountprocess", "url": "/docs/linux/man/1-simkacountprocess/", "title": "simkaCountProcess(1)", "description": "simkaCountProcess – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 412004, "section": "1", "name": "simkamerge", "url": "/docs/linux/man/1-simkamerge/", "title": "simkaMerge(1)", "description": "simkaMerge – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 412005, "section": "1", "name": "simkamincore", "url": "/docs/linux/man/1-simkamincore/", "title": "simkaMinCore(1)", "description": "simkaMinCore – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 412006, "section": "1", "name": "simpal-pl", "url": "/docs/linux/man/1-simpal-pl/", "title": "simpal.pl(1)", "description": "simpal – proof of concept"}
+{"id": 412007, "section": "1", "name": "simple-pitchmark", "url": "/docs/linux/man/1-simple-pitchmark/", "title": "simple-pitchmark(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 412008, "section": "1", "name": "simple", "url": "/docs/linux/man/1-simple/", "title": "simple(1)", "description": "simple – the obvious array-based kmer counter"}
+{"id": 412009, "section": "1", "name": "simple2zoom", "url": "/docs/linux/man/1-simple2zoom/", "title": "simple2zoom(1)", "description": "simple2zoom – generic Swiss Army Server for proxying between IR standards"}
+{"id": 412010, "section": "1", "name": "simplebackup", "url": "/docs/linux/man/1-simplebackup/", "title": "simplebackup(1)", "description": "simplebackup – do a simple backup of your data"}
+{"id": 412011, "section": "1", "name": "simplegraph-pl", "url": "/docs/linux/man/1-simplegraph-pl/", "title": "simplegraph.pl(1)", "description": "simplegraph.pl – Provides dotplot/chaos style plot of murasaki alignments"}
+{"id": 412012, "section": "1", "name": "simulate_probe", "url": "/docs/linux/man/1-simulate_probe/", "title": "simulate_probe(1)", "description": "simulate_probe – simulate a probe input"}
+{"id": 412013, "section": "1", "name": "sindex", "url": "/docs/linux/man/1-sindex/", "title": "sindex(1)", "description": "sindex indexes one or more seqfiles for future sequence retrievals by sfetch."}
+{"id": 412014, "section": "1", "name": "sinfo-emulator", "url": "/docs/linux/man/1-sinfo-emulator/", "title": "sinfo-emulator(1)", "description": "slurm-client-emulator – client programs to emulate the SLURM (Simple Linux Utility for Resource Management), an open-source cluster resource management and job scheduling."}
+{"id": 412015, "section": "1", "name": "sinfo", "url": "/docs/linux/man/1-sinfo/", "title": "sinfo(1)", "description": "sinfo – View information about Slurm nodes and partitions."}
+{"id": 412016, "section": "1", "name": "singledelta", "url": "/docs/linux/man/1-singledelta/", "title": "singledelta(1)", "description": "singledelta – heuristic minimizer of interesting files"}
+{"id": 412017, "section": "1", "name": "sip-build", "url": "/docs/linux/man/1-sip-build/", "title": "sip-build(1)", "description": "sip-build – build the sip project in-situ"}
+{"id": 412018, "section": "1", "name": "sip-distinfo", "url": "/docs/linux/man/1-sip-distinfo/", "title": "sip-distinfo(1)", "description": "sip-distinfo – create and populate a .dist-info directory"}
+{"id": 412019, "section": "1", "name": "sip-install", "url": "/docs/linux/man/1-sip-install/", "title": "sip-install(1)", "description": "sip-install – build and install the sip project"}
+{"id": 412020, "section": "1", "name": "sip-module", "url": "/docs/linux/man/1-sip-module/", "title": "sip-module(1)", "description": "sip-module – generate a sip extension module"}
+{"id": 412021, "section": "1", "name": "sip-sdist", "url": "/docs/linux/man/1-sip-sdist/", "title": "sip-sdist(1)", "description": "sip-sdist – build an sdist for the sip project"}
+{"id": 412022, "section": "1", "name": "sip-wheel", "url": "/docs/linux/man/1-sip-wheel/", "title": "sip-wheel(1)", "description": "sip-wheel – build a wheel for the sip project"}
