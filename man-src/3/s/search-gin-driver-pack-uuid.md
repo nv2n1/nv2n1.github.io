@@ -1,0 +1,14 @@
+---
+title: "Search::GIN::Driver::Pack::UUID(3)"
+name: "search-gin-driver-pack-uuid"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-search-gin-driver-pack-uuid/"
+description: "Search::GIN::Driver::Pack::UUID – UUID key packing"
+---
+
+<p>Search::GIN::Driver::Pack::UUID – UUID key packing</p> <h2>VERSION</h2>
+<p>version 0.11</p> <h2>AUTHOR</h2>
+<p>XXXX XXX'XX (Yuval Kogman) &lt;nothingmuch@woobling.org&gt;</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is copyright (c) 2008 by XXXX XXX'XX (Yuval Kogman), Infinity Interactive.</p>
+<p>This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.</p>
