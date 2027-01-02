@@ -112523,3 +112523,208 @@
 {"id": 407715, "section": "1", "name": "llama-passkey", "url": "/docs/linux/man/1-llama-passkey/", "title": "llama-passkey(1)", "description": "llama-passkey – llama-passkey"}
 {"id": 407716, "section": "1", "name": "llama-perplexity", "url": "/docs/linux/man/1-llama-perplexity/", "title": "llama-perplexity(1)", "description": "llama-perplexity – llama-perplexity"}
 {"id": 407717, "section": "1", "name": "llama-quantize", "url": "/docs/linux/man/1-llama-quantize/", "title": "llama-quantize(1)", "description": "llama-quantize – llama-quantize"}
+{"id": 407718, "section": "1", "name": "llama-results", "url": "/docs/linux/man/1-llama-results/", "title": "llama-results(1)", "description": "llama-results – llama-results"}
+{"id": 407719, "section": "1", "name": "llama-retrieval", "url": "/docs/linux/man/1-llama-retrieval/", "title": "llama-retrieval(1)", "description": "llama-retrieval – llama-retrieval"}
+{"id": 407720, "section": "1", "name": "llama-server", "url": "/docs/linux/man/1-llama-server/", "title": "llama-server(1)", "description": "llama-server – llama-server"}
+{"id": 407721, "section": "1", "name": "llama-simple-chat", "url": "/docs/linux/man/1-llama-simple-chat/", "title": "llama-simple-chat(1)", "description": "llama-simple-chat – llama-simple-chat"}
+{"id": 407722, "section": "1", "name": "llama-simple", "url": "/docs/linux/man/1-llama-simple/", "title": "llama-simple(1)", "description": "llama-simple – llama-simple"}
+{"id": 407723, "section": "1", "name": "llama-speculative-simple", "url": "/docs/linux/man/1-llama-speculative-simple/", "title": "llama-speculative-simple(1)", "description": "llama-speculative-simple – llama-speculative-simple"}
+{"id": 407724, "section": "1", "name": "llama-speculative", "url": "/docs/linux/man/1-llama-speculative/", "title": "llama-speculative(1)", "description": "llama-speculative – llama-speculative"}
+{"id": 407725, "section": "1", "name": "llama-tokenize", "url": "/docs/linux/man/1-llama-tokenize/", "title": "llama-tokenize(1)", "description": "llama-tokenize – llama-tokenize"}
+{"id": 407726, "section": "1", "name": "llama-tts", "url": "/docs/linux/man/1-llama-tts/", "title": "llama-tts(1)", "description": "llama-tts – llama-tts"}
+{"id": 407727, "section": "1", "name": "llexec", "url": "/docs/linux/man/1-llexec/", "title": "llexec(1)", "description": "llexec"}
+{"id": 407728, "section": "1", "name": "llines", "url": "/docs/linux/man/1-llines/", "title": "llines(1)", "description": "llines – LifeLines genealogy program"}
+{"id": 407729, "section": "1", "name": "llng-build-manager-files", "url": "/docs/linux/man/1-llng-build-manager-files/", "title": "llng-build-manager-files(1)", "description": "llng-build-manager-files – Regenerate LemonLDAP::NG Manager with plugin extensions"}
+{"id": 407730, "section": "1", "name": "llt", "url": "/docs/linux/man/1-llt/", "title": "llt(1)", "description": "llt – list create, access and modification times of files"}
+{"id": 407731, "section": "1", "name": "lltag", "url": "/docs/linux/man/1-lltag/", "title": "lltag(1)", "description": "lltag – tag and rename mp3/ogg/flac music files automagically"}
+{"id": 407732, "section": "1", "name": "lmawk", "url": "/docs/linux/man/1-lmawk/", "title": "lmawk(1)", "description": "lmawk – pattern scanning and text processing language"}
+{"id": 407733, "section": "1", "name": "lmove", "url": "/docs/linux/man/1-lmove/", "title": "lmove(1)", "description": "lmove – move articles into /news/group/number directories"}
+{"id": 407734, "section": "1", "name": "lo10k1", "url": "/docs/linux/man/1-lo10k1/", "title": "lo10k1(1)", "description": "lo10k1 – emu10k1(emu10k2) patch loader client"}
+{"id": 407735, "section": "1", "name": "load2db", "url": "/docs/linux/man/1-load2db/", "title": "load2db(1)", "description": "load2db – load genome sequences and extrinsic evidence hints into a MySQL database"}
+{"id": 407736, "section": "1", "name": "load2sqlitedb", "url": "/docs/linux/man/1-load2sqlitedb/", "title": "load2sqlitedb(1)", "description": "load2sqlitedb – load genome sequences and extrinsic evidence hints into a SQLite database"}
+{"id": 407737, "section": "1", "name": "localslackirc", "url": "/docs/linux/man/1-localslackirc/", "title": "localslackirc(1)", "description": "localslackirc – Creates an IRC server running locally, which acts as a gateway to slack for one user."}
+{"id": 407738, "section": "1", "name": "locuspocus", "url": "/docs/linux/man/1-locuspocus/", "title": "locuspocus(1)", "description": "locuspocus – calculate locus coordinates for the given gene annotation"}
+{"id": 407739, "section": "1", "name": "lodscore", "url": "/docs/linux/man/1-lodscore/", "title": "lodscore(1)", "description": "lodscore – compares likelihoods at locally optimal theta"}
+{"id": 407740, "section": "1", "name": "log2asc", "url": "/docs/linux/man/1-log2asc/", "title": "log2asc(1)", "description": "log2asc – manual page for log2asc 2023.03-1build1"}
+{"id": 407741, "section": "1", "name": "log2gpx", "url": "/docs/linux/man/1-log2gpx/", "title": "log2gpx(1)", "description": "log2gpx – Convert Dire Wolf log files to GPX format."}
+{"id": 407742, "section": "1", "name": "log2graph", "url": "/docs/linux/man/1-log2graph/", "title": "log2graph(1)", "description": "log2graph – plain text log file into a binary scangraph"}
+{"id": 407743, "section": "1", "name": "logapp", "url": "/docs/linux/man/1-logapp/", "title": "logapp(1)", "description": "logapp – An application output supervisor."}
+{"id": 407744, "section": "1", "name": "logcvs", "url": "/docs/linux/man/1-logcvs/", "title": "logcvs(1)", "description": "logapp – An application output supervisor."}
+{"id": 407745, "section": "1", "name": "logfetch", "url": "/docs/linux/man/1-logfetch/", "title": "logfetch(1)", "description": "logfetch – Xymon client data collector"}
+{"id": 407746, "section": "1", "name": "logilab-pytest", "url": "/docs/linux/man/1-logilab-pytest/", "title": "logilab-pytest(1)", "description": "logilab-pytest – run python unit tests"}
+{"id": 407747, "section": "1", "name": "logmake", "url": "/docs/linux/man/1-logmake/", "title": "logmake(1)", "description": "logapp – An application output supervisor."}
+{"id": 407748, "section": "1", "name": "logprn", "url": "/docs/linux/man/1-logprn/", "title": "logprn(1)", "description": "logprn – merge Common-Log Format web logs based on time-stamps"}
+{"id": 407749, "section": "1", "name": "logstreamreceiver", "url": "/docs/linux/man/1-logstreamreceiver/", "title": "logstreamreceiver(1)", "description": "logstreamreceiver – logstreamreceiver"}
+{"id": 407750, "section": "1", "name": "logstreamtail", "url": "/docs/linux/man/1-logstreamtail/", "title": "logstreamtail(1)", "description": "logstreamtail – logstreamtail"}
+{"id": 407751, "section": "1", "name": "logsvn", "url": "/docs/linux/man/1-logsvn/", "title": "logsvn(1)", "description": "logapp – An application output supervisor."}
+{"id": 407752, "section": "1", "name": "loki", "url": "/docs/linux/man/1-loki/", "title": "loki(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 407753, "section": "1", "name": "loki_count", "url": "/docs/linux/man/1-loki_count/", "title": "loki_count(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 407754, "section": "1", "name": "loki_dist", "url": "/docs/linux/man/1-loki_dist/", "title": "loki_dist(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 407755, "section": "1", "name": "loki_ext", "url": "/docs/linux/man/1-loki_ext/", "title": "loki_ext(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 407756, "section": "1", "name": "loki_freq", "url": "/docs/linux/man/1-loki_freq/", "title": "loki_freq(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 407757, "section": "1", "name": "loki_sort_error", "url": "/docs/linux/man/1-loki_sort_error/", "title": "loki_sort_error(1)", "description": "loki – Reversible jump MCMC linkage analysis in general pedigrees"}
+{"id": 407758, "section": "1", "name": "lomiri-thumbnailer-admin", "url": "/docs/linux/man/1-lomiri-thumbnailer-admin/", "title": "lomiri-thumbnailer-admin(1)", "description": "lomiri-thumbnailer-admin – Thumbnailer administrative tool"}
+{"id": 407759, "section": "1", "name": "lonlatcoh2ascii", "url": "/docs/linux/man/1-lonlatcoh2ascii/", "title": "lonlatCoh2ascii(1)", "description": "lonlatCoh2ascii – create 3 column ASCII files from the binary doris output"}
+{"id": 407760, "section": "1", "name": "lonlathei2ascii", "url": "/docs/linux/man/1-lonlathei2ascii/", "title": "lonlathei2ascii(1)", "description": "lonlathei2ascii – create 3 column ASCII files from the binary doris output"}
+{"id": 407761, "section": "1", "name": "lorem", "url": "/docs/linux/man/1-lorem/", "title": "lorem(1)", "description": "lorem – Generate random Latin looking text using Text::Lorem"}
+{"id": 407762, "section": "1", "name": "lorenz", "url": "/docs/linux/man/1-lorenz/", "title": "lorenz(1)", "description": "lorenz – Lorenz Attractor."}
+{"id": 407763, "section": "1", "name": "low_level_make_sandbox", "url": "/docs/linux/man/1-low_level_make_sandbox/", "title": "low_level_make_sandbox(1)", "description": "MySQL::Sandbox – Quickly installs one or more MySQL servers (or forks) in the same host, either standalone or in groups"}
+{"id": 407764, "section": "1", "name": "lowdown-diff", "url": "/docs/linux/man/1-lowdown-diff/", "title": "lowdown-diff(1)", "description": "lowdown-diff – view differences in markdown files"}
+{"id": 407765, "section": "1", "name": "lowdown", "url": "/docs/linux/man/1-lowdown/", "title": "lowdown(1)", "description": "lowdown – simple markdown translator"}
+{"id": 407766, "section": "1", "name": "lp-attach", "url": "/docs/linux/man/1-lp-attach/", "title": "lp-attach(1)", "description": "lp-attach – attach a file to a Launchpad bug"}
+{"id": 407767, "section": "1", "name": "lp-bitesize", "url": "/docs/linux/man/1-lp-bitesize/", "title": "lp-bitesize(1)", "description": "lp-bitesize – Add bitesize tag to bugs and add a comment."}
+{"id": 407768, "section": "1", "name": "lp-bug-dupe-properties", "url": "/docs/linux/man/1-lp-bug-dupe-properties/", "title": "lp-bug-dupe-properties(1)", "description": "lp-bug-dupe-properties – find duplicate Launchpad bug reports"}
+{"id": 407769, "section": "1", "name": "lp-capture-bug-counts", "url": "/docs/linux/man/1-lp-capture-bug-counts/", "title": "lp-capture-bug-counts(1)", "description": "lp-capture-bug-counts – view summary of number of bugs for a Launchpad project"}
+{"id": 407770, "section": "1", "name": "lp-check-membership", "url": "/docs/linux/man/1-lp-check-membership/", "title": "lp-check-membership(1)", "description": "lp-check-membership – check if a launchpad user is a member of a group"}
+{"id": 407771, "section": "1", "name": "lp-force-branch-mirror", "url": "/docs/linux/man/1-lp-force-branch-mirror/", "title": "lp-force-branch-mirror(1)", "description": "lp-force-branch-mirror – force a new import"}
+{"id": 407772, "section": "1", "name": "lp-get-branches", "url": "/docs/linux/man/1-lp-get-branches/", "title": "lp-get-branches(1)", "description": "get-branches – downloads all branches related to a Launchpad team or person"}
+{"id": 407773, "section": "1", "name": "lp-grab-attachments", "url": "/docs/linux/man/1-lp-grab-attachments/", "title": "lp-grab-attachments(1)", "description": "grab-attachments – downloads attachments from a Launchpad bug"}
+{"id": 407774, "section": "1", "name": "lp-list-bugs", "url": "/docs/linux/man/1-lp-list-bugs/", "title": "lp-list-bugs(1)", "description": "lp-list-bugs – briefly list status of Launchpad bugs"}
+{"id": 407775, "section": "1", "name": "lp-milestone2ical", "url": "/docs/linux/man/1-lp-milestone2ical/", "title": "lp-milestone2ical(1)", "description": "lp-milestone2ical – convert project milestones to iCalendar"}
+{"id": 407776, "section": "1", "name": "lp-milestones", "url": "/docs/linux/man/1-lp-milestones/", "title": "lp-milestones(1)", "description": "lp-milestones – work with milestones in Launchpad"}
+{"id": 407777, "section": "1", "name": "lp-project-upload", "url": "/docs/linux/man/1-lp-project-upload/", "title": "lp-project-upload(1)", "description": "lp-project-upload – Upload a release tarball to a Launchpad project."}
+{"id": 407778, "section": "1", "name": "lp-project", "url": "/docs/linux/man/1-lp-project/", "title": "lp-project(1)", "description": "lp-project – work with projects in Launchpad"}
+{"id": 407779, "section": "1", "name": "lp-recipe-status", "url": "/docs/linux/man/1-lp-recipe-status/", "title": "lp-recipe-status(1)", "description": "lp-recipe-status – show the status of the recipes owned by a particular user"}
+{"id": 407780, "section": "1", "name": "lp-remove-team-members", "url": "/docs/linux/man/1-lp-remove-team-members/", "title": "lp-remove-team-members(1)", "description": "lp-remove-team-members – remove members from a Launchpad team"}
+{"id": 407781, "section": "1", "name": "lp-set-dup", "url": "/docs/linux/man/1-lp-set-dup/", "title": "lp-set-dup(1)", "description": "lp-set-dup – mark one or more bugs as duplicate of another bug"}
+{"id": 407782, "section": "1", "name": "lp-shell", "url": "/docs/linux/man/1-lp-shell/", "title": "lp-shell(1)", "description": "lp-shell – Open an interactive launchpadlib shell."}
+{"id": 407783, "section": "1", "name": "lpanal", "url": "/docs/linux/man/1-lpanal/", "title": "lpanal(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 407784, "section": "1", "name": "lpc_export", "url": "/docs/linux/man/1-lpc_export/", "title": "lpc_export(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 407785, "section": "1", "name": "lpc_import", "url": "/docs/linux/man/1-lpc_import/", "title": "lpc_import(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 407786, "section": "1", "name": "lpconvert", "url": "/docs/linux/man/1-lpconvert/", "title": "lpconvert(1)", "description": "lpconvert – converter between gringo's aspif and smodels format"}
+{"id": 407787, "section": "1", "name": "lprdvi", "url": "/docs/linux/man/1-lprdvi/", "title": "lprdvi(1)", "description": "lprdvi – send output of dvi2ps to a printer."}
+{"id": 407788, "section": "1", "name": "lprint-add", "url": "/docs/linux/man/1-lprint-add/", "title": "lprint-add(1)", "description": "lprint-add – add a printer queue."}
+{"id": 407789, "section": "1", "name": "lprint-cancel", "url": "/docs/linux/man/1-lprint-cancel/", "title": "lprint-cancel(1)", "description": "lprint-cancel – cancel one or more print jobs."}
+{"id": 407790, "section": "1", "name": "lprint-default", "url": "/docs/linux/man/1-lprint-default/", "title": "lprint-default(1)", "description": "lprint-default – set or get the default printer queue."}
+{"id": 407791, "section": "1", "name": "lprint-delete", "url": "/docs/linux/man/1-lprint-delete/", "title": "lprint-delete(1)", "description": "lprint-delete – delete a label printer queue."}
+{"id": 407792, "section": "1", "name": "lprint-devices", "url": "/docs/linux/man/1-lprint-devices/", "title": "lprint-devices(1)", "description": "lprint-devices – list connected label printer devices."}
+{"id": 407793, "section": "1", "name": "lprint-drivers", "url": "/docs/linux/man/1-lprint-drivers/", "title": "lprint-drivers(1)", "description": "lprint-drivers – list drivers supported by the print server."}
+{"id": 407794, "section": "1", "name": "lprint-jobs", "url": "/docs/linux/man/1-lprint-jobs/", "title": "lprint-jobs(1)", "description": "lprint-jobs – list pending print jobs."}
+{"id": 407795, "section": "1", "name": "lprint-modify", "url": "/docs/linux/man/1-lprint-modify/", "title": "lprint-modify(1)", "description": "lprint-modify – modify a printer queue."}
+{"id": 407796, "section": "1", "name": "lprint-options", "url": "/docs/linux/man/1-lprint-options/", "title": "lprint-options(1)", "description": "lprint-options – get the supported options for a printer queue."}
+{"id": 407797, "section": "1", "name": "lprint-printers", "url": "/docs/linux/man/1-lprint-printers/", "title": "lprint-printers(1)", "description": "lprint-printers – list the configured printer queues."}
+{"id": 407798, "section": "1", "name": "lprint-server", "url": "/docs/linux/man/1-lprint-server/", "title": "lprint-server(1)", "description": "lprint-server – start a label print server."}
+{"id": 407799, "section": "1", "name": "lprint-shutdown", "url": "/docs/linux/man/1-lprint-shutdown/", "title": "lprint-shutdown(1)", "description": "lprint-shutdown – stop a running label print server."}
+{"id": 407800, "section": "1", "name": "lprint-status", "url": "/docs/linux/man/1-lprint-status/", "title": "lprint-status(1)", "description": "lprint-status – show the current status of a printer"}
+{"id": 407801, "section": "1", "name": "lprint-submit", "url": "/docs/linux/man/1-lprint-submit/", "title": "lprint-submit(1)", "description": "lprint-submit – submit a file for printing."}
+{"id": 407802, "section": "1", "name": "lprint", "url": "/docs/linux/man/1-lprint/", "title": "lprint(1)", "description": "lprint – a label printer application"}
+{"id": 407803, "section": "1", "name": "lrsnash", "url": "/docs/linux/man/1-lrsnash/", "title": "lrsnash(1)", "description": "lrsnash"}
+{"id": 407804, "section": "1", "name": "lsbtr", "url": "/docs/linux/man/1-lsbtr/", "title": "lsbtr(1)", "description": "lsbtr – list btrfs subvolumes"}
+{"id": 407805, "section": "1", "name": "lsftp", "url": "/docs/linux/man/1-lsftp/", "title": "lsftp(1)", "description": "lsftp – Client for the sftp subsystem"}
+{"id": 407806, "section": "1", "name": "lsfupdater", "url": "/docs/linux/man/1-lsfupdater/", "title": "lsfupdater(1)", "description": "GWorkspace – GNUstep Workspace Manager"}
+{"id": 407807, "section": "1", "name": "lsh-authorize", "url": "/docs/linux/man/1-lsh-authorize/", "title": "lsh-authorize(1)", "description": "lsh-authroize – secsh (SSH2) client"}
+{"id": 407808, "section": "1", "name": "lsh-decode-key", "url": "/docs/linux/man/1-lsh-decode-key/", "title": "lsh-decode-key(1)", "description": "lsh-decode-key – Convert a raw OpenSSH/SSH2 (IETF style) public key to sexp format."}
+{"id": 407809, "section": "1", "name": "lsh-decrypt-key", "url": "/docs/linux/man/1-lsh-decrypt-key/", "title": "lsh-decrypt-key(1)", "description": "lsh-decrypt-key – Decrypts the given key and outputs it in unecrypted form."}
+{"id": 407810, "section": "1", "name": "lsh-export-key", "url": "/docs/linux/man/1-lsh-export-key/", "title": "lsh-export-key(1)", "description": "lsh-export-key – Reads the key on stdin and output in OpenSSH/SSH2 format."}
+{"id": 407811, "section": "1", "name": "lsh-keygen", "url": "/docs/linux/man/1-lsh-keygen/", "title": "lsh-keygen(1)", "description": "lsh-keygen – Generates a keypair and write it on stdout."}
+{"id": 407812, "section": "1", "name": "lsh-make-seed", "url": "/docs/linux/man/1-lsh-make-seed/", "title": "lsh-make-seed(1)", "description": "lsh-make-seed – Creates random seed file for the YARROW pseudorandomnessgenerator."}
+{"id": 407813, "section": "1", "name": "lsh-upgrade-key", "url": "/docs/linux/man/1-lsh-upgrade-key/", "title": "lsh-upgrade-key(1)", "description": "lsh-upgrade-key – script for key conversion to lsh 2.0 format"}
+{"id": 407814, "section": "1", "name": "lsh-upgrade", "url": "/docs/linux/man/1-lsh-upgrade/", "title": "lsh-upgrade(1)", "description": "lsh-upgrade – script for easy upgrade to lsh 2.0"}
+{"id": 407815, "section": "1", "name": "lsh-writekey", "url": "/docs/linux/man/1-lsh-writekey/", "title": "lsh-writekey(1)", "description": "lsh-writekey – Keypair split/store handler."}
+{"id": 407816, "section": "1", "name": "lsh", "url": "/docs/linux/man/1-lsh/", "title": "lsh(1)", "description": "lsh – secsh (SSH2) client"}
+{"id": 407817, "section": "1", "name": "lshg", "url": "/docs/linux/man/1-lshg/", "title": "lshg(1)", "description": "lshg – secsh (SSH2) client"}
+{"id": 407818, "section": "1", "name": "lsi-getconf", "url": "/docs/linux/man/1-lsi-getconf/", "title": "lsi-getconf(1)", "description": "lsi-getconf – Read the browser database to try to find the cookie and token that are necessary to set up localslackirc."}
+{"id": 407819, "section": "1", "name": "lsi-send", "url": "/docs/linux/man/1-lsi-send/", "title": "lsi-send(1)", "description": "lsi-send – Send a file to a slack user or channel."}
+{"id": 407820, "section": "1", "name": "lsi-write", "url": "/docs/linux/man/1-lsi-write/", "title": "lsi-write(1)", "description": "lsi-write – Send a message to a slack user or channel."}
+{"id": 407821, "section": "1", "name": "lsldap", "url": "/docs/linux/man/1-lsldap/", "title": "lsldap(1)", "description": "lsldap – performs a *big* query on the LDAP directory."}
+{"id": 407822, "section": "1", "name": "lsmf", "url": "/docs/linux/man/1-lsmf/", "title": "lsmf(1)", "description": "lsmf – show meta info of a multifile"}
+{"id": 407823, "section": "1", "name": "lsprj", "url": "/docs/linux/man/1-lsprj/", "title": "lsprj(1)", "description": "lsprj – list the contents of an Athena project"}
+{"id": 407824, "section": "1", "name": "lsrc", "url": "/docs/linux/man/1-lsrc/", "title": "lsrc(1)", "description": "lsrc – show dotfiles files managed by rcm"}
+{"id": 407825, "section": "1", "name": "lssitepackages", "url": "/docs/linux/man/1-lssitepackages/", "title": "lssitepackages(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 407826, "section": "1", "name": "lsvirtualenv", "url": "/docs/linux/man/1-lsvirtualenv/", "title": "lsvirtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 407827, "section": "1", "name": "lsx-comp", "url": "/docs/linux/man/1-lsx-comp/", "title": "lsx-comp(1)", "description": "lt-comp – augmented letter transducer compiler for Apertium"}
+{"id": 407828, "section": "1", "name": "lt-append", "url": "/docs/linux/man/1-lt-append/", "title": "lt-append(1)", "description": "lt-append – combine two compiled dictionary transducers"}
+{"id": 407829, "section": "1", "name": "lt-comp", "url": "/docs/linux/man/1-lt-comp/", "title": "lt-comp(1)", "description": "lt-comp – augmented letter transducer compiler for Apertium"}
+{"id": 407830, "section": "1", "name": "lt-compose", "url": "/docs/linux/man/1-lt-compose/", "title": "lt-compose(1)", "description": "lt-compose – compiled dictionary composition for Apertium"}
+{"id": 407831, "section": "1", "name": "lt-expand", "url": "/docs/linux/man/1-lt-expand/", "title": "lt-expand(1)", "description": "lt-expand – dictionary expander for Apertium"}
+{"id": 407832, "section": "1", "name": "lt-merge", "url": "/docs/linux/man/1-lt-merge/", "title": "lt-merge(1)", "description": "lt-merge – lexical merger for Apertium"}
+{"id": 407833, "section": "1", "name": "lt-paradigm", "url": "/docs/linux/man/1-lt-paradigm/", "title": "lt-paradigm(1)", "description": "lt-paradigm – generate listings from a compiled transducer"}
+{"id": 407834, "section": "1", "name": "lt-print", "url": "/docs/linux/man/1-lt-print/", "title": "lt-print(1)", "description": "lt-print – compiled dictionary printer for Apertium"}
+{"id": 407835, "section": "1", "name": "lt-proc", "url": "/docs/linux/man/1-lt-proc/", "title": "lt-proc(1)", "description": "lt-proc – lexical processor for Apertium"}
+{"id": 407836, "section": "1", "name": "lt-tmxcomp", "url": "/docs/linux/man/1-lt-tmxcomp/", "title": "lt-tmxcomp(1)", "description": "lt-tmxcomp – translation memories compiler for Apertium"}
+{"id": 407837, "section": "1", "name": "lt-tmxproc", "url": "/docs/linux/man/1-lt-tmxproc/", "title": "lt-tmxproc(1)", "description": "lt-tmxproc – translation stream processor for Apertium"}
+{"id": 407838, "section": "1", "name": "lt-trim", "url": "/docs/linux/man/1-lt-trim/", "title": "lt-trim(1)", "description": "lt-trim – compiled dictionary trimmer for Apertium"}
+{"id": 407839, "section": "1", "name": "lto-dump-13", "url": "/docs/linux/man/1-lto-dump-13/", "title": "lto-dump-13(1)", "description": "lto-dump – Tool for dumping LTO object files"}
+{"id": 407840, "section": "1", "name": "lto-dump-16", "url": "/docs/linux/man/1-lto-dump-16/", "title": "lto-dump-16(1)", "description": "lto-dump – Tool for dumping LTO object files"}
+{"id": 407841, "section": "1", "name": "ltpretty", "url": "/docs/linux/man/1-ltpretty/", "title": "ltpretty(1)", "description": "ltpretty – Use LaTeX::Table from within your text editor."}
+{"id": 407842, "section": "1", "name": "lu-comment-extractor", "url": "/docs/linux/man/1-lu-comment-extractor/", "title": "lu-comment-extractor(1)", "description": "lu-comment-extractor – extract comments from source code files"}
+{"id": 407843, "section": "1", "name": "lu-sh", "url": "/docs/linux/man/1-lu-sh/", "title": "lu-sh(1)", "description": "lu-sh – a license utility shell"}
+{"id": 407844, "section": "1", "name": "lua-any", "url": "/docs/linux/man/1-lua-any/", "title": "lua-any(1)", "description": "lua-any – Helper script for multi-Lua-version shebang lines"}
+{"id": 407845, "section": "1", "name": "luarocks-admin", "url": "/docs/linux/man/1-luarocks-admin/", "title": "luarocks-admin(1)", "description": "luarocks-admin – LuaRocks repository administration interface"}
+{"id": 407846, "section": "1", "name": "luarocks", "url": "/docs/linux/man/1-luarocks/", "title": "luarocks(1)", "description": "luarocks – module deployment system for Lua"}
+{"id": 407847, "section": "1", "name": "ludevit", "url": "/docs/linux/man/1-ludevit/", "title": "ludevit(1)", "description": "ludevít – converter from standard Slovak into L. Stúr version"}
+{"id": 407848, "section": "1", "name": "ludevit_tk", "url": "/docs/linux/man/1-ludevit_tk/", "title": "ludevit_tk(1)", "description": "ludevít_tk – GUI frontend to the converter from standard Slovak into L. Stúr version"}
+{"id": 407849, "section": "1", "name": "lumper", "url": "/docs/linux/man/1-lumper/", "title": "lumper(1)", "description": "lumper – lump a bunch of mac font resources into the same file"}
+{"id": 407850, "section": "1", "name": "lumpy", "url": "/docs/linux/man/1-lumpy/", "title": "lumpy(1)", "description": "lumpy – Automated breakpoint detection for standard analyses"}
+{"id": 407851, "section": "1", "name": "lumpy_filter", "url": "/docs/linux/man/1-lumpy_filter/", "title": "lumpy_filter(1)", "description": "lumpy_filter – filter for lumpy(1) usage"}
+{"id": 407852, "section": "1", "name": "lumpyexpress", "url": "/docs/linux/man/1-lumpyexpress/", "title": "lumpyexpress(1)", "description": "lumpyexpress – Automated breakpoint detection for standard analyses"}
+{"id": 407853, "section": "1", "name": "lxqt-config-appearance", "url": "/docs/linux/man/1-lxqt-config-appearance/", "title": "lxqt-config-appearance(1)", "description": "lxqt-config-appearance – GUI appearance application of LXQt: The Lightweight Qt Desktop Environment"}
+{"id": 407854, "section": "1", "name": "lxqt-config-input", "url": "/docs/linux/man/1-lxqt-config-input/", "title": "lxqt-config-input(1)", "description": "lxqt-config-input – Application of LXQt: The Lightweight Qt Desktop Environment"}
+{"id": 407855, "section": "1", "name": "lxqt-config", "url": "/docs/linux/man/1-lxqt-config/", "title": "lxqt-config(1)", "description": "lxqt-config – LXQt Configuration Center for all related modules and applications"}
+{"id": 407856, "section": "1", "name": "lzip-lzip", "url": "/docs/linux/man/1-lzip-lzip/", "title": "lzip.lzip(1)", "description": "lzip – reduces the size of files"}
+{"id": 407857, "section": "1", "name": "m1", "url": "/docs/linux/man/1-m1/", "title": "M1(1)", "description": "M1 – The universal Macro assembler"}
+{"id": 407858, "section": "1", "name": "m2ts2ts", "url": "/docs/linux/man/1-m2ts2ts/", "title": "m2ts2ts(1)", "description": "m2ts2ts – convert .m2ts to .ts"}
+{"id": 407859, "section": "1", "name": "mab2_convert", "url": "/docs/linux/man/1-mab2_convert/", "title": "mab2_convert(1)", "description": "mab2_convert.pl – converter for MAB2 formats"}
+{"id": 407860, "section": "1", "name": "macping", "url": "/docs/linux/man/1-macping/", "title": "macping(1)", "description": "macping – A tool for pinging other RouterOS or mactelnetd devices"}
+{"id": 407861, "section": "1", "name": "macro1", "url": "/docs/linux/man/1-macro1/", "title": "macro1(1)", "description": "macro1 – PDP1 macro assembler"}
+{"id": 407862, "section": "1", "name": "macro7", "url": "/docs/linux/man/1-macro7/", "title": "macro7(1)", "description": "macro7 – PDP7 macro assembler"}
+{"id": 407863, "section": "1", "name": "macro8x", "url": "/docs/linux/man/1-macro8x/", "title": "macro8x(1)", "description": "macro8x – PDP8 macro assembler"}
+{"id": 407864, "section": "1", "name": "macs3", "url": "/docs/linux/man/1-macs3/", "title": "macs3(1)", "description": "macs3 – macs3 - Model-based Analysis for ChIP-Sequencing"}
+{"id": 407865, "section": "1", "name": "macs3_bdgbroadcall", "url": "/docs/linux/man/1-macs3_bdgbroadcall/", "title": "macs3_bdgbroadcall(1)", "description": "mac3_bdgbroadcall – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407866, "section": "1", "name": "macs3_bdgcmp", "url": "/docs/linux/man/1-macs3_bdgcmp/", "title": "macs3_bdgcmp(1)", "description": "mac3_bdgcmp – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407867, "section": "1", "name": "macs3_bdgdiff", "url": "/docs/linux/man/1-macs3_bdgdiff/", "title": "macs3_bdgdiff(1)", "description": "mac3_bdgdiff – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407868, "section": "1", "name": "macs3_bdgopt", "url": "/docs/linux/man/1-macs3_bdgopt/", "title": "macs3_bdgopt(1)", "description": "mac3_bdgopt – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407869, "section": "1", "name": "macs3_bdgpeakcall", "url": "/docs/linux/man/1-macs3_bdgpeakcall/", "title": "macs3_bdgpeakcall(1)", "description": "mac3_bdgpeakcall – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407870, "section": "1", "name": "macs3_callpeak", "url": "/docs/linux/man/1-macs3_callpeak/", "title": "macs3_callpeak(1)", "description": "mac3_callpeak – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407871, "section": "1", "name": "macs3_cmbreps", "url": "/docs/linux/man/1-macs3_cmbreps/", "title": "macs3_cmbreps(1)", "description": "mac3_cmbreps – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407872, "section": "1", "name": "macs3_filterdup", "url": "/docs/linux/man/1-macs3_filterdup/", "title": "macs3_filterdup(1)", "description": "mac3_filterdup – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407873, "section": "1", "name": "macs3_pileup", "url": "/docs/linux/man/1-macs3_pileup/", "title": "macs3_pileup(1)", "description": "mac3_pileup – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407874, "section": "1", "name": "macs3_predictd", "url": "/docs/linux/man/1-macs3_predictd/", "title": "macs3_predictd(1)", "description": "mac3_predictd – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407875, "section": "1", "name": "macs3_randsample", "url": "/docs/linux/man/1-macs3_randsample/", "title": "macs3_randsample(1)", "description": "mac3_randsample – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407876, "section": "1", "name": "macs3_refinepeak", "url": "/docs/linux/man/1-macs3_refinepeak/", "title": "macs3_refinepeak(1)", "description": "mac3_refinepeak – Model-based Analysis for ChIP-Sequencing"}
+{"id": 407877, "section": "1", "name": "macsave", "url": "/docs/linux/man/1-macsave/", "title": "macsave(1)", "description": "macsave – Save Mac files read from standard input"}
+{"id": 407878, "section": "1", "name": "macstream", "url": "/docs/linux/man/1-macstream/", "title": "macstream(1)", "description": "macstream – Convert a series of files to a MacBinary stream"}
+{"id": 407879, "section": "1", "name": "mactelnet", "url": "/docs/linux/man/1-mactelnet/", "title": "mactelnet(1)", "description": "mactelnet – A tool for telneting via MAC addresses"}
+{"id": 407880, "section": "1", "name": "macunpack", "url": "/docs/linux/man/1-macunpack/", "title": "macunpack(1)", "description": "macunpack – Macintosh file de-archiver"}
+{"id": 407881, "section": "1", "name": "macutil", "url": "/docs/linux/man/1-macutil/", "title": "macutil(1)", "description": "macutil – A package that deals with MacIntosh files on a Unix system"}
+{"id": 407882, "section": "1", "name": "maddr", "url": "/docs/linux/man/1-maddr/", "title": "maddr(1)", "description": "maddr – extract mail addresses from messages"}
+{"id": 407883, "section": "1", "name": "maf-convert", "url": "/docs/linux/man/1-maf-convert/", "title": "maf-convert(1)", "description": "maf-convert – Convert MAF-format alignments to tabular format"}
+{"id": 407884, "section": "1", "name": "maf-cut", "url": "/docs/linux/man/1-maf-cut/", "title": "maf-cut(1)", "description": "maf-cut – manual page for maf-cut 1654"}
+{"id": 407885, "section": "1", "name": "maf-join", "url": "/docs/linux/man/1-maf-join/", "title": "maf-join(1)", "description": "maf-join – Join two or more sets of MAF-format multiple alignments"}
+{"id": 407886, "section": "1", "name": "maf-sort", "url": "/docs/linux/man/1-maf-sort/", "title": "maf-sort(1)", "description": "maf-sort – Sort MAF-format alignments by sequence name"}
+{"id": 407887, "section": "1", "name": "maf-swap", "url": "/docs/linux/man/1-maf-swap/", "title": "maf-swap(1)", "description": "maf-swap – changes the order of the sequences in MAF-format alignments"}
+{"id": 407888, "section": "1", "name": "maf2anchors-pl", "url": "/docs/linux/man/1-maf2anchors-pl/", "title": "maf2anchors.pl(1)", "description": "maf2anchors – Converts maf files into Murasaki anchor sets"}
+{"id": 407889, "section": "1", "name": "maf_parse", "url": "/docs/linux/man/1-maf_parse/", "title": "maf_parse(1)", "description": "maf_parse – Reads a MAF file and perform various operations on it."}
+{"id": 407890, "section": "1", "name": "mafft-einsi", "url": "/docs/linux/man/1-mafft-einsi/", "title": "mafft-einsi(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407891, "section": "1", "name": "mafft-fftns", "url": "/docs/linux/man/1-mafft-fftns/", "title": "mafft-fftns(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407892, "section": "1", "name": "mafft-fftnsi", "url": "/docs/linux/man/1-mafft-fftnsi/", "title": "mafft-fftnsi(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407893, "section": "1", "name": "mafft-ginsi", "url": "/docs/linux/man/1-mafft-ginsi/", "title": "mafft-ginsi(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407894, "section": "1", "name": "mafft-homologs", "url": "/docs/linux/man/1-mafft-homologs/", "title": "mafft-homologs(1)", "description": "mafft-homologs – aligns sequences together with homologues automatically collected from SwissProt via NCBI BLAST"}
+{"id": 407895, "section": "1", "name": "mafft-linsi", "url": "/docs/linux/man/1-mafft-linsi/", "title": "mafft-linsi(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407896, "section": "1", "name": "mafft-profile", "url": "/docs/linux/man/1-mafft-profile/", "title": "mafft-profile(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407897, "section": "1", "name": "mafft", "url": "/docs/linux/man/1-mafft/", "title": "mafft(1)", "description": "mafft – Multiple alignment program for amino acid or nucleotide sequences"}
+{"id": 407898, "section": "1", "name": "magicrescue", "url": "/docs/linux/man/1-magicrescue/", "title": "magicrescue(1)", "description": "magicrescue – Scans a block device and extracts known file types by looking at magic bytes."}
+{"id": 407899, "section": "1", "name": "magicsort", "url": "/docs/linux/man/1-magicsort/", "title": "magicsort(1)", "description": "magicsort – Categorize files by their file(1) magic"}
+{"id": 407900, "section": "1", "name": "magnet-link", "url": "/docs/linux/man/1-magnet-link/", "title": "magnet-link(1)", "description": "rhash – calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other message digests."}
+{"id": 407901, "section": "1", "name": "magrep", "url": "/docs/linux/man/1-magrep/", "title": "magrep(1)", "description": "magrep – search messages matching a pattern"}
+{"id": 407902, "section": "1", "name": "maho600gui", "url": "/docs/linux/man/1-maho600gui/", "title": "maho600gui(1)", "description": "hexagui – Vismach Virtual Machine GUI"}
+{"id": 407903, "section": "1", "name": "mailagent", "url": "/docs/linux/man/1-mailagent/", "title": "mailagent(1)", "description": "mailagent – an automatic mail-processing tool"}
+{"id": 407904, "section": "1", "name": "maildir-import-patch", "url": "/docs/linux/man/1-maildir-import-patch/", "title": "maildir-import-patch(1)", "description": "maildir-import-patch – import a git patch series into a maildir"}
+{"id": 407905, "section": "1", "name": "maildiracl", "url": "/docs/linux/man/1-maildiracl/", "title": "maildiracl(1)", "description": "maildiracl – manage access control lists"}
+{"id": 407906, "section": "1", "name": "maildirkw-courier", "url": "/docs/linux/man/1-maildirkw-courier/", "title": "maildirkw.courier(1)", "description": "maildirkw – set maildir message keywords"}
+{"id": 407907, "section": "1", "name": "maildirmake-courier", "url": "/docs/linux/man/1-maildirmake-courier/", "title": "maildirmake.courier(1)", "description": "maildirmake – create maildirs and maildir folders"}
+{"id": 407908, "section": "1", "name": "maildirwatch-courier", "url": "/docs/linux/man/1-maildirwatch-courier/", "title": "maildirwatch.courier(1)", "description": "maildirwatch – wait for changes to a maildir"}
+{"id": 407909, "section": "1", "name": "maildist", "url": "/docs/linux/man/1-maildist/", "title": "maildist(1)", "description": "maildist, mailhelp, maillist, mailpatch – mailagent's commands"}
+{"id": 407910, "section": "1", "name": "mailfilter", "url": "/docs/linux/man/1-mailfilter/", "title": "mailfilter(1)", "description": "mailfilter – Filters e-mail, gets rid of spam"}
+{"id": 407911, "section": "1", "name": "mailhelp", "url": "/docs/linux/man/1-mailhelp/", "title": "mailhelp(1)", "description": "maildist, mailhelp, maillist, mailpatch – mailagent's commands"}
+{"id": 407912, "section": "1", "name": "maillist", "url": "/docs/linux/man/1-maillist/", "title": "maillist(1)", "description": "maildist, mailhelp, maillist, mailpatch – mailagent's commands"}
+{"id": 407913, "section": "1", "name": "mailpatch", "url": "/docs/linux/man/1-mailpatch/", "title": "mailpatch(1)", "description": "maildist, mailhelp, maillist, mailpatch – mailagent's commands"}
+{"id": 407914, "section": "1", "name": "make-dbeaver-configuration", "url": "/docs/linux/man/1-make-dbeaver-configuration/", "title": "make-dbeaver-configuration(1)", "description": "make-dbeaver-configuration – Make DBeaver Configuration from HiPerConTracer Database Configuration Files"}
+{"id": 407915, "section": "1", "name": "make-lingua-identify-language", "url": "/docs/linux/man/1-make-lingua-identify-language/", "title": "make-lingua-identify-language(1)", "description": "make-lingua-identify-language – creates language modules for Lingua::Identify"}
+{"id": 407916, "section": "1", "name": "make_bed", "url": "/docs/linux/man/1-make_bed/", "title": "make_bed(1)", "description": "make_bed.py – find methylation in nanopore reads"}
+{"id": 407917, "section": "1", "name": "make_encmap", "url": "/docs/linux/man/1-make_encmap/", "title": "make_encmap(1)", "description": "make_encmap – create an XML representation from an Unicode mapping file"}
+{"id": 407918, "section": "1", "name": "make_gaussian_filter", "url": "/docs/linux/man/1-make_gaussian_filter/", "title": "make_gaussian_filter(1)", "description": "make_gaussian_filter – make_gaussian_filter"}
+{"id": 407919, "section": "1", "name": "make_growfs", "url": "/docs/linux/man/1-make_growfs/", "title": "make_growfs(1)", "description": "make_growfs – generate directory listings for the GROW filesystem"}
+{"id": 407920, "section": "1", "name": "make_multiple_custom_sandbox", "url": "/docs/linux/man/1-make_multiple_custom_sandbox/", "title": "make_multiple_custom_sandbox(1)", "description": "MySQL::Sandbox – Quickly installs one or more MySQL servers (or forks) in the same host, either standalone or in groups"}
+{"id": 407921, "section": "1", "name": "make_multiple_sandbox", "url": "/docs/linux/man/1-make_multiple_sandbox/", "title": "make_multiple_sandbox(1)", "description": "MySQL::Sandbox – Quickly installs one or more MySQL servers (or forks) in the same host, either standalone or in groups"}
+{"id": 407922, "section": "1", "name": "make_raw_csk", "url": "/docs/linux/man/1-make_raw_csk/", "title": "make_raw_csk(1)", "description": "make_raw_csk – make_raw_csk"}
