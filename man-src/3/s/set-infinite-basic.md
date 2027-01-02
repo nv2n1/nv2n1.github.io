@@ -1,0 +1,135 @@
+---
+title: "Set::Infinite::Basic(3)"
+name: "set-infinite-basic"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-set-infinite-basic/"
+description: "Set::Infinite::Basic – Sets of intervals 6 =head1 SYNOPSIS"
+---
+
+<p>Set::Infinite::Basic – Sets of intervals 6 =head1 SYNOPSIS</p>
+
+<pre>  use Set::Infinite::Basic;
+  $set = Set::Infinite::Basic-&gt;new(1,2);    # [1..2]
+  print $set-&gt;union(5,6);            # [1..2],[5..6]
+</pre> <h2>DESCRIPTION</h2>
+<p>Set::Infinite::Basic is a Set Theory module for infinite sets.</p>
+<p>It works on reals, integers, and objects.</p>
+<p>This module does not support recurrences. Recurrences are implemented in Set::Infinite.</p> <h2>METHODS</h2> <h3>empty_set</h3>
+<p>Creates an empty_set.</p>
+<p>If called from an existing set, the empty set inherits the &quot;type&quot; and &quot;density&quot; characteristics.</p> <h3>universal_set</h3>
+<p>Creates a set containing &quot;all&quot; possible elements.</p>
+<p>If called from an existing set, the universal set inherits the &quot;type&quot; and &quot;density&quot; characteristics.</p> <h3>until</h3>
+<p>Extends a set until another:</p>
+
+<pre>    0,5,7 -&gt; until 2,6,10
+</pre>
+<p>gives</p>
+
+<pre>    [0..2), [5..6), [7..10)
+</pre>
+<p>Note: this function is still experimental.</p> <h3>copy</h3> <h3>clone</h3>
+<p>Makes a new object from the object's data.</p> <h3>Mode functions:</h3>
+<pre>    $set = $set-&gt;real;
+    $set = $set-&gt;integer;
+</pre> <h3>Logic functions:</h3>
+<pre>    $logic = $set-&gt;intersects($b);
+    $logic = $set-&gt;contains($b);
+    $logic = $set-&gt;is_null;  # also called &quot;is_empty&quot;
+</pre> <h3>Set functions:</h3>
+<pre>    $set = $set-&gt;union($b);    
+    $set = $set-&gt;intersection($b);
+    $set = $set-&gt;complement;
+    $set = $set-&gt;complement($b);   # can also be called &quot;minus&quot; or &quot;difference&quot;
+    $set = $set-&gt;symmetric_difference( $b );
+    $set = $set-&gt;span;   
+        result is (min .. max)
+</pre> <h3>Scalar functions:</h3>
+<pre>    $i = $set-&gt;min;
+    $i = $set-&gt;max;
+    $i = $set-&gt;size;  
+    $i = $set-&gt;count;  # number of spans
+</pre> <h3>Overloaded Perl functions:</h3>
+<pre>    print    
+    sort, &lt;=&gt;
+</pre> <h3>Global functions:</h3>
+<pre>    separators(@i)
+        chooses the interval separators. 
+        default are [ ] ( ) '..' ','.
+    INFINITY
+        returns an 'Infinity' number.
+    NEG_INFINITY
+        returns a '-Infinity' number.
+    iterate ( sub { } )
+        Iterates over a subroutine. 
+        Returns the union of partial results.
+    first
+        In scalar context returns the first interval of a set.
+        In list context returns the first interval of a set, and the
+        'tail'.
+        Works in unbounded sets
+    type($i)
+        chooses an object data type. 
+        default is none (a normal perl SCALAR).
+        examples: 
+        type('Math::BigFloat');
+        type('Math::BigInt');
+        type('Set::Infinite::Date');
+            See notes on Set::Infinite::Date below.
+    tolerance(0)    defaults to real sets (default)
+    tolerance(1)    defaults to integer sets
+    real            defaults to real sets (default)
+    integer         defaults to integer sets
+</pre> <h3>Internal functions:</h3>
+<pre>    $set-&gt;fixtype; 
+    $set-&gt;numeric;
+</pre> <h2>CAVEATS</h2>
+<pre>    $set = Set::Infinite-&gt;new(10,1);
+        Will be interpreted as [1..10]
+    $set = Set::Infinite-&gt;new(1,2,3,4);
+        Will be interpreted as [1..2],[3..4] instead of [1,2,3,4].
+        You probably want -&gt;new([1],[2],[3],[4]) instead,
+        or maybe -&gt;new(1,4) 
+    $set = Set::Infinite-&gt;new(1..3);
+        Will be interpreted as [1..2],3 instead of [1,2,3].
+        You probably want -&gt;new(1,3) instead.
+</pre> <h2>INTERNALS</h2>
+<p>The internal representation of a <i>span</i> is a hash:</p>
+
+<pre>    { a =&gt;   start of span,
+      b =&gt;   end of span,
+      open_begin =&gt;   '0' the span starts in 'a'
+                      '1' the span starts after 'a'
+      open_end =&gt;     '0' the span ends in 'b'
+                      '1' the span ends before 'b'
+    }
+</pre>
+<p>For example, this set:</p>
+
+<pre>    [100..200),300,(400..infinity)
+</pre>
+<p>is represented by the array of hashes:</p>
+
+<pre>    list =&gt; [
+        { a =&gt; 100, b =&gt; 200, open_begin =&gt; 0, open_end =&gt; 1 },
+        { a =&gt; 300, b =&gt; 300, open_begin =&gt; 0, open_end =&gt; 0 },
+        { a =&gt; 400, b =&gt; infinity, open_begin =&gt; 0, open_end =&gt; 1 },
+    ]
+</pre>
+<p>The <i>density</i> of a set is stored in the &quot;tolerance&quot; variable:</p>
+
+<pre>    tolerance =&gt; 0;  # the set is made of real numbers.
+    tolerance =&gt; 1;  # the set is made of integers.
+</pre>
+<p>The &quot;type&quot; variable stores the <i>class</i> of objects that will be stored in the set.</p>
+
+<pre>    type =&gt; 'DateTime';   # this is a set of DateTime objects
+</pre>
+<p>The <i>infinity</i> value is generated by Perl, when it finds a numerical overflow:</p>
+
+<pre>    $inf = 100**100**100;
+</pre> <h2>SEE ALSO</h2>
+<pre>    Set::Infinite
+</pre> <h2>AUTHOR</h2>
+<pre>    Flavio S. Glock &lt;fglock@gmail.com&gt;
+</pre>
