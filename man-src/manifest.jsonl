@@ -119083,3 +119083,208 @@
 {"id": 414275, "section": "1", "name": "xmedcon-config", "url": "/docs/linux/man/1-xmedcon-config/", "title": "xmedcon-config(1)", "description": "xmedcon-config – script to get info about the installed version of (X)MedCon"}
 {"id": 414276, "section": "1", "name": "xmfa2maf", "url": "/docs/linux/man/1-xmfa2maf/", "title": "xmfa2maf(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
 {"id": 414277, "section": "1", "name": "xml2", "url": "/docs/linux/man/1-xml2/", "title": "xml2(1)", "description": "xml2 – convert xml documents in a flat format"}
+{"id": 414278, "section": "1", "name": "xml2asc", "url": "/docs/linux/man/1-xml2asc/", "title": "xml2asc(1)", "description": "xml2asc – convert UTF-8 to &#nnn; entities"}
+{"id": 414279, "section": "1", "name": "xml2brl", "url": "/docs/linux/man/1-xml2brl/", "title": "xml2brl(1)", "description": "xml2brl – Translate an xml or a text file into an embosser-ready Braille file."}
+{"id": 414280, "section": "1", "name": "xml2gbs", "url": "/docs/linux/man/1-xml2gbs/", "title": "xml2gbs(1)", "description": "xml2gbs – OSIS/TEI/ThML General Book module creation tool"}
+{"id": 414281, "section": "1", "name": "xml2gv", "url": "/docs/linux/man/1-xml2gv/", "title": "xml2gv(1)", "description": "xml2gv – show your xml files graphically"}
+{"id": 414282, "section": "1", "name": "xml2json", "url": "/docs/linux/man/1-xml2json/", "title": "xml2json(1)", "description": "xml2json – convert an XML message with a schema into JSON"}
+{"id": 414283, "section": "1", "name": "xml2marc", "url": "/docs/linux/man/1-xml2marc/", "title": "xml2marc(1)", "description": "xml2marc – convert LC SlimSchema XML to MARC21"}
+{"id": 414284, "section": "1", "name": "xml2modelica", "url": "/docs/linux/man/1-xml2modelica/", "title": "XML2Modelica(1)", "description": "XML2Modelica – Scilab's translator from XML model to flat Modelica"}
+{"id": 414285, "section": "1", "name": "xml2yaml", "url": "/docs/linux/man/1-xml2yaml/", "title": "xml2yaml(1)", "description": "xml2yaml – convert an XML message with a schema into YAML"}
+{"id": 414286, "section": "1", "name": "xmlformat", "url": "/docs/linux/man/1-xmlformat/", "title": "xmlformat(1)", "description": "xmlformat – XML Document Formatter"}
+{"id": 414287, "section": "1", "name": "xmlmerge", "url": "/docs/linux/man/1-xmlmerge/", "title": "xmlmerge(1)", "description": "xmlmerge – Command line tool for merging XML snippets from multiple files"}
+{"id": 414288, "section": "1", "name": "xmlsort", "url": "/docs/linux/man/1-xmlsort/", "title": "xmlsort(1)", "description": "xmlsort – sorts 'records' in XML files"}
+{"id": 414289, "section": "1", "name": "xmltotext", "url": "/docs/linux/man/1-xmltotext/", "title": "xmltotext(1)", "description": "xmltotext – Convert an XML document to a plain text format"}
+{"id": 414290, "section": "1", "name": "xmltoxml", "url": "/docs/linux/man/1-xmltoxml/", "title": "xmltoxml(1)", "description": "xmltoxml – Convert an XML document to a different format"}
+{"id": 414291, "section": "1", "name": "xmltransform", "url": "/docs/linux/man/1-xmltransform/", "title": "xmltransform(1)", "description": "xmltransform – Convert an XML document to a different format using a supplied XSLT file"}
+{"id": 414292, "section": "1", "name": "xmousepos", "url": "/docs/linux/man/1-xmousepos/", "title": "xmousepos(1)", "description": "xmousepos – Gets and prints the current mouse position"}
+{"id": 414293, "section": "1", "name": "xosd-config", "url": "/docs/linux/man/1-xosd-config/", "title": "xosd-config(1)", "description": "xosd-config – script to get information about the installed version of libxosd"}
+{"id": 414294, "section": "1", "name": "xotclsh", "url": "/docs/linux/man/1-xotclsh/", "title": "xotclsh(1)", "description": "xotclsh – Simple shell containing NSF/XOTcl2 interpreter"}
+{"id": 414295, "section": "1", "name": "xowish", "url": "/docs/linux/man/1-xowish/", "title": "xowish(1)", "description": "xowish – Simple windowing shell containing NSF/XOTcl2 interpreter"}
+{"id": 414296, "section": "1", "name": "xpaaccess", "url": "/docs/linux/man/1-xpaaccess/", "title": "xpaaccess(1)", "description": "xpaaccess – see if template matches registered XPA access points"}
+{"id": 414297, "section": "1", "name": "xpaget", "url": "/docs/linux/man/1-xpaget/", "title": "xpaget(1)", "description": "xpaget – retrieve data from one or more XPA servers"}
+{"id": 414298, "section": "1", "name": "xpainfo", "url": "/docs/linux/man/1-xpainfo/", "title": "xpainfo(1)", "description": "xpainfo – send short message to one or more XPA servers"}
+{"id": 414299, "section": "1", "name": "xpaint", "url": "/docs/linux/man/1-xpaint/", "title": "xpaint(1)", "description": "xpaint – Simple Paint program"}
+{"id": 414300, "section": "1", "name": "xpamb", "url": "/docs/linux/man/1-xpamb/", "title": "xpamb(1)", "description": "xpamb – the XPA Message Bus"}
+{"id": 414301, "section": "1", "name": "xpans", "url": "/docs/linux/man/1-xpans/", "title": "xpans(1)", "description": "xpans – the XPA Name Server"}
+{"id": 414302, "section": "1", "name": "xpaset", "url": "/docs/linux/man/1-xpaset/", "title": "xpaset(1)", "description": "xpaset – send data to one or more XPA servers"}
+{"id": 414303, "section": "1", "name": "xpmroot", "url": "/docs/linux/man/1-xpmroot/", "title": "xpmroot(1)", "description": "fvwm-root – Sets the root window of the current X display to image"}
+{"id": 414304, "section": "1", "name": "xqxdecode", "url": "/docs/linux/man/1-xqxdecode/", "title": "xqxdecode(1)", "description": "xqxdecode – Decode a XQX stream into human readable form."}
+{"id": 414305, "section": "1", "name": "xracer-blender2track", "url": "/docs/linux/man/1-xracer-blender2track/", "title": "xracer-blender2track(1)", "description": "xracer-blender2track – generate a XRacer track from a Blender exported description file"}
+{"id": 414306, "section": "1", "name": "xracer-mkcraft", "url": "/docs/linux/man/1-xracer-mkcraft/", "title": "xracer-mkcraft(1)", "description": "xracer-mkcraft – generate a XRacer vehicle from a Blender VRML file"}
+{"id": 414307, "section": "1", "name": "xracer-mkmeshnotex", "url": "/docs/linux/man/1-xracer-mkmeshnotex/", "title": "xracer-mkmeshnotex(1)", "description": "xracer-mkmeshnotex – XRacer texture coordinates maker"}
+{"id": 414308, "section": "1", "name": "xracer-mktrack", "url": "/docs/linux/man/1-xracer-mktrack/", "title": "xracer-mktrack(1)", "description": "xracer-mktrack – XRacer track generator"}
+{"id": 414309, "section": "1", "name": "xracer-mktrackscenery", "url": "/docs/linux/man/1-xracer-mktrackscenery/", "title": "xracer-mktrackscenery(1)", "description": "xracer-mktrackscenery – XRacer track scenery generator"}
+{"id": 414310, "section": "1", "name": "xracer-mktube", "url": "/docs/linux/man/1-xracer-mktube/", "title": "xracer-mktube(1)", "description": "xracer-mktube – XRacer tubular outline generator"}
+{"id": 414311, "section": "1", "name": "xref", "url": "/docs/linux/man/1-xref/", "title": "xref(1)", "description": "xref"}
+{"id": 414312, "section": "1", "name": "xrt-replay", "url": "/docs/linux/man/1-xrt-replay/", "title": "xrt-replay(1)", "description": "ERROR: – manual page for xrt-replay"}
+{"id": 414313, "section": "1", "name": "xrt-runner", "url": "/docs/linux/man/1-xrt-runner/", "title": "xrt-runner(1)", "description": "xrt-runner – execute XRT runner recipe/profile workloads"}
+{"id": 414314, "section": "1", "name": "xrt-smi", "url": "/docs/linux/man/1-xrt-smi/", "title": "xrt-smi(1)", "description": "xrt-smi – system management interface for XRT devices"}
+{"id": 414315, "section": "1", "name": "xsdata-download", "url": "/docs/linux/man/1-xsdata-download/", "title": "xsdata-download(1)", "description": "xsdata-download – Download a schema or a definition locally..."}
+{"id": 414316, "section": "1", "name": "xsdata-generate", "url": "/docs/linux/man/1-xsdata-generate/", "title": "xsdata-generate(1)", "description": "xsdata-generate – Generate code from xsd, dtd, wsdl, xml and..."}
+{"id": 414317, "section": "1", "name": "xsdata-init-config", "url": "/docs/linux/man/1-xsdata-init-config/", "title": "xsdata-init-config(1)", "description": "xsdata-init-config – Create or update a configuration file."}
+{"id": 414318, "section": "1", "name": "xsdata", "url": "/docs/linux/man/1-xsdata/", "title": "xsdata(1)", "description": "xsdata – Xsdata command line interface."}
+{"id": 414319, "section": "1", "name": "xsec-c14n", "url": "/docs/linux/man/1-xsec-c14n/", "title": "xsec-c14n(1)", "description": "xmlsec-c14n – Canonicalize an XML file"}
+{"id": 414320, "section": "1", "name": "xsec-checksig", "url": "/docs/linux/man/1-xsec-checksig/", "title": "xsec-checksig(1)", "description": "xmlsec-checksig – Check a signature embedded in an XML file"}
+{"id": 414321, "section": "1", "name": "xsec-cipher", "url": "/docs/linux/man/1-xsec-cipher/", "title": "xsec-cipher(1)", "description": "xmlsec-cipher – Perform basic encryption and decryption of XML documents"}
+{"id": 414322, "section": "1", "name": "xsec-siginf", "url": "/docs/linux/man/1-xsec-siginf/", "title": "xsec-siginf(1)", "description": "xmlsec-siginf – Output information about a signature in an XML file"}
+{"id": 414323, "section": "1", "name": "xsec-templatesign", "url": "/docs/linux/man/1-xsec-templatesign/", "title": "xsec-templatesign(1)", "description": "xmlsec-templatesign – Sign a template XML signature file"}
+{"id": 414324, "section": "1", "name": "xsec-txfmout", "url": "/docs/linux/man/1-xsec-txfmout/", "title": "xsec-txfmout(1)", "description": "xmlsec-txfmout – Output XML transforms used when validating a signature"}
+{"id": 414325, "section": "1", "name": "xsec-xtest", "url": "/docs/linux/man/1-xsec-xtest/", "title": "xsec-xtest(1)", "description": "xmlsec-xtest – Perform run-time tests of the XML Security library"}
+{"id": 414326, "section": "1", "name": "xsetbg", "url": "/docs/linux/man/1-xsetbg/", "title": "xsetbg(1)", "description": "xloadimage, xsetbg, xview – load images into an X11 window or onto the root window"}
+{"id": 414327, "section": "1", "name": "xspp", "url": "/docs/linux/man/1-xspp/", "title": "xspp(1)", "description": "xspp – XS++ preprocessor"}
+{"id": 414328, "section": "1", "name": "xstat_cm_test", "url": "/docs/linux/man/1-xstat_cm_test/", "title": "xstat_cm_test(1)", "description": "xstat_cm_test – Displays data collections from the Cache Manager"}
+{"id": 414329, "section": "1", "name": "xstat_fs_test", "url": "/docs/linux/man/1-xstat_fs_test/", "title": "xstat_fs_test(1)", "description": "xstat_fs_test – Displays data collections from the File Server process"}
+{"id": 414330, "section": "1", "name": "xstow", "url": "/docs/linux/man/1-xstow/", "title": "xstow(1)", "description": "XStow, replacement for GNU Stow"}
+{"id": 414331, "section": "1", "name": "xt_asn_build", "url": "/docs/linux/man/1-xt_asn_build/", "title": "xt_asn_build(1)", "description": "xt_asn_build – convert ASN.csv to packed format for xt_asn"}
+{"id": 414332, "section": "1", "name": "xt_asn_dl", "url": "/docs/linux/man/1-xt_asn_dl/", "title": "xt_asn_dl(1)", "description": "xt_asn_dl – download ASN database files"}
+{"id": 414333, "section": "1", "name": "xt_geoip_build", "url": "/docs/linux/man/1-xt_geoip_build/", "title": "xt_geoip_build(1)", "description": "xt_geoip_build – convert GeoIP.csv to packed format for xt_geoip"}
+{"id": 414334, "section": "1", "name": "xt_geoip_build_maxmind", "url": "/docs/linux/man/1-xt_geoip_build_maxmind/", "title": "xt_geoip_build_maxmind(1)", "description": "xt_geoip_build_maxmind – convert GeoIP.csv to packed format for xt_geoip"}
+{"id": 414335, "section": "1", "name": "xt_geoip_dl", "url": "/docs/linux/man/1-xt_geoip_dl/", "title": "xt_geoip_dl(1)", "description": "xt_geoip_dl – download GeoIP database files"}
+{"id": 414336, "section": "1", "name": "xt_geoip_dl_maxmind", "url": "/docs/linux/man/1-xt_geoip_dl_maxmind/", "title": "xt_geoip_dl_maxmind(1)", "description": "xt_geoip_dl_maxmind – download MaxMind GeoIP database files"}
+{"id": 414337, "section": "1", "name": "xt_geoip_query", "url": "/docs/linux/man/1-xt_geoip_query/", "title": "xt_geoip_query(1)", "description": "xt_geoip_query – dump a country database to stdout"}
+{"id": 414338, "section": "1", "name": "xte", "url": "/docs/linux/man/1-xte/", "title": "xte(1)", "description": "xte – Generates fake input using the XTest extension"}
+{"id": 414339, "section": "1", "name": "xtensa-lx106-elf-addr2line", "url": "/docs/linux/man/1-xtensa-lx106-elf-addr2line/", "title": "xtensa-lx106-elf-addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
+{"id": 414340, "section": "1", "name": "xtensa-lx106-elf-ar", "url": "/docs/linux/man/1-xtensa-lx106-elf-ar/", "title": "xtensa-lx106-elf-ar(1)", "description": "ar – create, modify, and extract from archives"}
+{"id": 414341, "section": "1", "name": "xtensa-lx106-elf-as", "url": "/docs/linux/man/1-xtensa-lx106-elf-as/", "title": "xtensa-lx106-elf-as(1)", "description": "AS – the portable GNU assembler."}
+{"id": 414342, "section": "1", "name": "xtensa-lx106-elf-c-filt", "url": "/docs/linux/man/1-xtensa-lx106-elf-c-filt/", "title": "xtensa-lx106-elf-c++filt(1)", "description": "c++filt – demangle C++ and Java symbols"}
+{"id": 414343, "section": "1", "name": "xtensa-lx106-elf-dlltool", "url": "/docs/linux/man/1-xtensa-lx106-elf-dlltool/", "title": "xtensa-lx106-elf-dlltool(1)", "description": "dlltool – create files needed to build and use DLLs"}
+{"id": 414344, "section": "1", "name": "xtensa-lx106-elf-elfedit", "url": "/docs/linux/man/1-xtensa-lx106-elf-elfedit/", "title": "xtensa-lx106-elf-elfedit(1)", "description": "elfedit – update ELF header and program property of ELF files"}
+{"id": 414345, "section": "1", "name": "xtensa-lx106-elf-gprof", "url": "/docs/linux/man/1-xtensa-lx106-elf-gprof/", "title": "xtensa-lx106-elf-gprof(1)", "description": "gprof – display call graph profile data"}
+{"id": 414346, "section": "1", "name": "xtensa-lx106-elf-ld", "url": "/docs/linux/man/1-xtensa-lx106-elf-ld/", "title": "xtensa-lx106-elf-ld(1)", "description": "ld – The GNU linker"}
+{"id": 414347, "section": "1", "name": "xtensa-lx106-elf-nm", "url": "/docs/linux/man/1-xtensa-lx106-elf-nm/", "title": "xtensa-lx106-elf-nm(1)", "description": "nm – list symbols from object files"}
+{"id": 414348, "section": "1", "name": "xtensa-lx106-elf-objcopy", "url": "/docs/linux/man/1-xtensa-lx106-elf-objcopy/", "title": "xtensa-lx106-elf-objcopy(1)", "description": "objcopy – copy and translate object files"}
+{"id": 414349, "section": "1", "name": "xtensa-lx106-elf-objdump", "url": "/docs/linux/man/1-xtensa-lx106-elf-objdump/", "title": "xtensa-lx106-elf-objdump(1)", "description": "objdump – display information from object files"}
+{"id": 414350, "section": "1", "name": "xtensa-lx106-elf-ranlib", "url": "/docs/linux/man/1-xtensa-lx106-elf-ranlib/", "title": "xtensa-lx106-elf-ranlib(1)", "description": "ranlib – generate an index to an archive"}
+{"id": 414351, "section": "1", "name": "xtensa-lx106-elf-readelf", "url": "/docs/linux/man/1-xtensa-lx106-elf-readelf/", "title": "xtensa-lx106-elf-readelf(1)", "description": "readelf – display information about ELF files"}
+{"id": 414352, "section": "1", "name": "xtensa-lx106-elf-size", "url": "/docs/linux/man/1-xtensa-lx106-elf-size/", "title": "xtensa-lx106-elf-size(1)", "description": "size – list section sizes and total size of binary files"}
+{"id": 414353, "section": "1", "name": "xtensa-lx106-elf-strings", "url": "/docs/linux/man/1-xtensa-lx106-elf-strings/", "title": "xtensa-lx106-elf-strings(1)", "description": "strings – print the sequences of printable characters in files"}
+{"id": 414354, "section": "1", "name": "xtensa-lx106-elf-strip", "url": "/docs/linux/man/1-xtensa-lx106-elf-strip/", "title": "xtensa-lx106-elf-strip(1)", "description": "strip – discard symbols and other data from object files"}
+{"id": 414355, "section": "1", "name": "xtensa-lx106-elf-windmc", "url": "/docs/linux/man/1-xtensa-lx106-elf-windmc/", "title": "xtensa-lx106-elf-windmc(1)", "description": "windmc – generates Windows message resources"}
+{"id": 414356, "section": "1", "name": "xtensa-lx106-elf-windres", "url": "/docs/linux/man/1-xtensa-lx106-elf-windres/", "title": "xtensa-lx106-elf-windres(1)", "description": "windres – manipulate Windows resources"}
+{"id": 414357, "section": "1", "name": "xtigervnc", "url": "/docs/linux/man/1-xtigervnc/", "title": "Xtigervnc(1)", "description": "Xtigervnc – the X VNC server"}
+{"id": 414358, "section": "1", "name": "xtightvnc", "url": "/docs/linux/man/1-xtightvnc/", "title": "Xtightvnc(1)", "description": "Xvnc – an X server providing VNC connectivity"}
+{"id": 414359, "section": "1", "name": "xtractore", "url": "/docs/linux/man/1-xtractore/", "title": "xtractore(1)", "description": "xtractore – extract sequences corresponding to annotated features from the given sequence file"}
+{"id": 414360, "section": "1", "name": "xtractprotos", "url": "/docs/linux/man/1-xtractprotos/", "title": "xtractprotos(1)", "description": "leptonica – image processing library"}
+{"id": 414361, "section": "1", "name": "xtrs", "url": "/docs/linux/man/1-xtrs/", "title": "xtrs(1)", "description": "xtrs – TRS-80 Model I/III/4/4P emulator for the X Window System"}
+{"id": 414362, "section": "1", "name": "xupdate", "url": "/docs/linux/man/1-xupdate/", "title": "xupdate(1)", "description": "xupdate – Process XUpdate commands over an XML document"}
+{"id": 414363, "section": "1", "name": "xview", "url": "/docs/linux/man/1-xview/", "title": "xview(1)", "description": "xloadimage, xsetbg, xview – load images into an X11 window or onto the root window"}
+{"id": 414364, "section": "1", "name": "xwayland-run", "url": "/docs/linux/man/1-xwayland-run/", "title": "xwayland-run(1)", "description": "xwayland-run – Run an X11 client on a dedicated Xwayland server."}
+{"id": 414365, "section": "1", "name": "xwe", "url": "/docs/linux/man/1-xwe/", "title": "xwe(1)", "description": "xwpe, xwe, wpe, we – X-Window Programming Environment"}
+{"id": 414366, "section": "1", "name": "xwfb-run", "url": "/docs/linux/man/1-xwfb-run/", "title": "xwfb-run(1)", "description": "xwfb-run – Run X11 clients on a dedicated Xwayland server headless."}
+{"id": 414367, "section": "1", "name": "xwintoppm", "url": "/docs/linux/man/1-xwintoppm/", "title": "xwintoppm(1)", "description": "xwintoppm – dump an image of an X window"}
+{"id": 414368, "section": "1", "name": "xwpe", "url": "/docs/linux/man/1-xwpe/", "title": "xwpe(1)", "description": "xwpe, xwe, wpe, we – X-Window Programming Environment"}
+{"id": 414369, "section": "1", "name": "xx-cond-replace", "url": "/docs/linux/man/1-xx-cond-replace/", "title": "xx-cond-replace(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414370, "section": "1", "name": "xx-cvs-diff", "url": "/docs/linux/man/1-xx-cvs-diff/", "title": "xx-cvs-diff(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414371, "section": "1", "name": "xx-cvs-revcmp", "url": "/docs/linux/man/1-xx-cvs-revcmp/", "title": "xx-cvs-revcmp(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414372, "section": "1", "name": "xx-diff-proxy", "url": "/docs/linux/man/1-xx-diff-proxy/", "title": "xx-diff-proxy(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414373, "section": "1", "name": "xx-encrypted", "url": "/docs/linux/man/1-xx-encrypted/", "title": "xx-encrypted(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414374, "section": "1", "name": "xx-filter", "url": "/docs/linux/man/1-xx-filter/", "title": "xx-filter(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414375, "section": "1", "name": "xx-find-grep-sed", "url": "/docs/linux/man/1-xx-find-grep-sed/", "title": "xx-find-grep-sed(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414376, "section": "1", "name": "xx-hg-merge", "url": "/docs/linux/man/1-xx-hg-merge/", "title": "xx-hg-merge(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414377, "section": "1", "name": "xx-match", "url": "/docs/linux/man/1-xx-match/", "title": "xx-match(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414378, "section": "1", "name": "xx-p4-unmerge", "url": "/docs/linux/man/1-xx-p4-unmerge/", "title": "xx-p4-unmerge(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414379, "section": "1", "name": "xx-pyline", "url": "/docs/linux/man/1-xx-pyline/", "title": "xx-pyline(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414380, "section": "1", "name": "xx-rename", "url": "/docs/linux/man/1-xx-rename/", "title": "xx-rename(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414381, "section": "1", "name": "xx-sql-schemas", "url": "/docs/linux/man/1-xx-sql-schemas/", "title": "xx-sql-schemas(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414382, "section": "1", "name": "xx-svn-diff", "url": "/docs/linux/man/1-xx-svn-diff/", "title": "xx-svn-diff(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414383, "section": "1", "name": "xx-svn-resolve", "url": "/docs/linux/man/1-xx-svn-resolve/", "title": "xx-svn-resolve(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414384, "section": "1", "name": "xx-svn-review", "url": "/docs/linux/man/1-xx-svn-review/", "title": "xx-svn-review(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414385, "section": "1", "name": "xx", "url": "/docs/linux/man/1-xx/", "title": "xx(1)", "description": "xx – CLI client for the F*EX service (send, list, delete)"}
+{"id": 414386, "section": "1", "name": "xxdiff-scripts", "url": "/docs/linux/man/1-xxdiff-scripts/", "title": "xxdiff-scripts(1)", "description": "xxdiff-scripts – Tools that allow automation of tasks with xxdiff"}
+{"id": 414387, "section": "1", "name": "xxdiff", "url": "/docs/linux/man/1-xxdiff/", "title": "xxdiff(1)", "description": "xxdiff – a graphical file comparator and merge tool"}
+{"id": 414388, "section": "1", "name": "xxh128sum", "url": "/docs/linux/man/1-xxh128sum/", "title": "xxh128sum(1)", "description": "xxhsum – print or check xxHash non-cryptographic checksums"}
+{"id": 414389, "section": "1", "name": "xxh32sum", "url": "/docs/linux/man/1-xxh32sum/", "title": "xxh32sum(1)", "description": "xxhsum – print or check xxHash non-cryptographic checksums"}
+{"id": 414390, "section": "1", "name": "xxh64sum", "url": "/docs/linux/man/1-xxh64sum/", "title": "xxh64sum(1)", "description": "xxhsum – print or check xxHash non-cryptographic checksums"}
+{"id": 414391, "section": "1", "name": "xxhsum", "url": "/docs/linux/man/1-xxhsum/", "title": "xxhsum(1)", "description": "xxhsum – print or check xxHash non-cryptographic checksums"}
+{"id": 414392, "section": "1", "name": "xymon", "url": "/docs/linux/man/1-xymon/", "title": "xymon(1)", "description": "xymon – Xymon client communication program"}
+{"id": 414393, "section": "1", "name": "xymoncfg", "url": "/docs/linux/man/1-xymoncfg/", "title": "xymoncfg(1)", "description": "xymoncfg – output the full hosts.cfg file"}
+{"id": 414394, "section": "1", "name": "xymoncmd", "url": "/docs/linux/man/1-xymoncmd/", "title": "xymoncmd(1)", "description": "xymoncmd – Run a Xymon command with environment set"}
+{"id": 414395, "section": "1", "name": "xymondigest", "url": "/docs/linux/man/1-xymondigest/", "title": "xymondigest(1)", "description": "xymondigest – calculate message digests"}
+{"id": 414396, "section": "1", "name": "xymongen", "url": "/docs/linux/man/1-xymongen/", "title": "xymongen(1)", "description": "xymongen – Xymon webpage generator"}
+{"id": 414397, "section": "1", "name": "xymongrep", "url": "/docs/linux/man/1-xymongrep/", "title": "xymongrep(1)", "description": "xymongrep – pick out lines in hosts.cfg"}
+{"id": 414398, "section": "1", "name": "xymonnet-again-sh", "url": "/docs/linux/man/1-xymonnet-again-sh/", "title": "xymonnet-again.sh(1)", "description": "xymonnet-again.sh – Xymon network re-test tool"}
+{"id": 414399, "section": "1", "name": "xymonnet", "url": "/docs/linux/man/1-xymonnet/", "title": "xymonnet(1)", "description": "xymonnet – Xymon network test tool"}
+{"id": 414400, "section": "1", "name": "xymonpage-cgi", "url": "/docs/linux/man/1-xymonpage-cgi/", "title": "xymonpage.cgi(1)", "description": "xymonpage – Utility to show a webpage using header and footer"}
+{"id": 414401, "section": "1", "name": "xymonping", "url": "/docs/linux/man/1-xymonping/", "title": "xymonping(1)", "description": "xymonping – Xymon ping tool"}
+{"id": 414402, "section": "1", "name": "xyz2rsurface", "url": "/docs/linux/man/1-xyz2rsurface/", "title": "xyz2rsurface(1)", "description": "xyz2rsurface – converts the x, y and z coordinates on standard input to an R*-tree-indexed database suitable for use with the GfsRefineTerrain object of Gerris."}
+{"id": 414403, "section": "1", "name": "xyzab-tdr-gui", "url": "/docs/linux/man/1-xyzab-tdr-gui/", "title": "xyzab-tdr-gui(1)", "description": "xyzab-tdr-gui – Vismach Virtual Machine GUI"}
+{"id": 414404, "section": "1", "name": "xyzac-trt-gui", "url": "/docs/linux/man/1-xyzac-trt-gui/", "title": "xyzac-trt-gui(1)", "description": "xyzac-trt-gui – Vismach Virtual Machine GUI"}
+{"id": 414405, "section": "1", "name": "xyzbc-trt-gui", "url": "/docs/linux/man/1-xyzbc-trt-gui/", "title": "xyzbc-trt-gui(1)", "description": "xyzbc-trt-gui – Vismach Virtual Machine GUI"}
+{"id": 414406, "section": "1", "name": "y2racc", "url": "/docs/linux/man/1-y2racc/", "title": "y2racc(1)", "description": "y2racc – Yacc grammar to racc grammar"}
+{"id": 414407, "section": "1", "name": "yagi", "url": "/docs/linux/man/1-yagi/", "title": "yagi(1)", "description": "yagi – Yagi-Uda project antenna current calculator"}
+{"id": 414408, "section": "1", "name": "yambar", "url": "/docs/linux/man/1-yambar/", "title": "yambar(1)", "description": "yambar – modular status panel for X11 and Wayland"}
+{"id": 414409, "section": "1", "name": "yank", "url": "/docs/linux/man/1-yank/", "title": "yank(1)", "description": "yank – Add a sequence reference (a full USA) to a list file"}
+{"id": 414410, "section": "1", "name": "yara_indexer", "url": "/docs/linux/man/1-yara_indexer/", "title": "yara_indexer(1)", "description": "yara_indexer – Yara Indexer"}
+{"id": 414411, "section": "1", "name": "yara_mapper", "url": "/docs/linux/man/1-yara_mapper/", "title": "yara_mapper(1)", "description": "yara_mapper – Yara Mapper"}
+{"id": 414412, "section": "1", "name": "yard", "url": "/docs/linux/man/1-yard/", "title": "yard(1)", "description": "yard – documentation tool for Ruby"}
+{"id": 414413, "section": "1", "name": "yardoc", "url": "/docs/linux/man/1-yardoc/", "title": "yardoc(1)", "description": "yardoc – Ruby tool to generate documentation for the Ruby programming language"}
+{"id": 414414, "section": "1", "name": "yaskkserv_hairy", "url": "/docs/linux/man/1-yaskkserv_hairy/", "title": "yaskkserv_hairy(1)", "description": "yaskkserv_hairy – Yet Another SKK SERVer (feature-rich version)"}
+{"id": 414415, "section": "1", "name": "yaskkserv_make_dictionary", "url": "/docs/linux/man/1-yaskkserv_make_dictionary/", "title": "yaskkserv_make_dictionary(1)", "description": "yaskkserv_make_dictionary – dictionary converter for yaskkserv"}
+{"id": 414416, "section": "1", "name": "yaskkserv_normal", "url": "/docs/linux/man/1-yaskkserv_normal/", "title": "yaskkserv_normal(1)", "description": "yaskkserv_normal – Yet Another SKK SERVer (generic version)"}
+{"id": 414417, "section": "1", "name": "yaskkserv_simple", "url": "/docs/linux/man/1-yaskkserv_simple/", "title": "yaskkserv_simple(1)", "description": "yaskkserv_simple – Yet Another SKK SERVer (simple version)"}
+{"id": 414418, "section": "1", "name": "yath", "url": "/docs/linux/man/1-yath/", "title": "yath(1)", "description": "yath – script to launch yath."}
+{"id": 414419, "section": "1", "name": "yodl", "url": "/docs/linux/man/1-yodl/", "title": "yodl(1)", "description": "yodl – main Yodl converter"}
+{"id": 414420, "section": "1", "name": "yodlpost", "url": "/docs/linux/man/1-yodlpost/", "title": "yodlpost(1)", "description": "yodlpost – Yodl post-processor"}
+{"id": 414421, "section": "1", "name": "yodlstriproff", "url": "/docs/linux/man/1-yodlstriproff/", "title": "yodlstriproff(1)", "description": "yodlstriproff – strip ASCII control characters"}
+{"id": 414422, "section": "1", "name": "yodlverbinsert", "url": "/docs/linux/man/1-yodlverbinsert/", "title": "yodlverbinsert(1)", "description": "yodlverbinsert – Generate verb-sections from parts of a file"}
+{"id": 414423, "section": "1", "name": "youtube-download", "url": "/docs/linux/man/1-youtube-download/", "title": "youtube-download(1)", "description": "youtube-download.pl – youtube-download – Download video(s) from YouTube"}
+{"id": 414424, "section": "1", "name": "youtube-playlists", "url": "/docs/linux/man/1-youtube-playlists/", "title": "youtube-playlists(1)", "description": "youtube-playlists.pl – Find YouTube video URLs from playlist(s)"}
+{"id": 414425, "section": "1", "name": "yri", "url": "/docs/linux/man/1-yri/", "title": "yri(1)", "description": "yri – documentation tool in console for Ruby"}
+{"id": 414426, "section": "1", "name": "ysh", "url": "/docs/linux/man/1-ysh/", "title": "ysh(1)", "description": "ysh – The YAML Test Shell"}
+{"id": 414427, "section": "1", "name": "ytnef", "url": "/docs/linux/man/1-ytnef/", "title": "ytnef(1)", "description": "ytnef – export files from TNEF archives"}
+{"id": 414428, "section": "1", "name": "ytnefprint", "url": "/docs/linux/man/1-ytnefprint/", "title": "ytnefprint(1)", "description": "ytnefprint – display structure of TNEF archives"}
+{"id": 414429, "section": "1", "name": "ytnefprocess", "url": "/docs/linux/man/1-ytnefprocess/", "title": "ytnefprocess(1)", "description": "ytnefprocess – process TNEF MIME parts in standard input"}
+{"id": 414430, "section": "1", "name": "yyextract", "url": "/docs/linux/man/1-yyextract/", "title": "yyextract(1)", "description": "yyextract – extract grammar rules from a yacc grammar"}
+{"id": 414431, "section": "1", "name": "yyref", "url": "/docs/linux/man/1-yyref/", "title": "yyref(1)", "description": "yyref – generate cross-reference for yacc input"}
+{"id": 414432, "section": "1", "name": "zaway", "url": "/docs/linux/man/1-zaway/", "title": "zaway(1)", "description": "zaway – tell other people via Zephyr that you aren't around"}
+{"id": 414433, "section": "1", "name": "zck", "url": "/docs/linux/man/1-zck/", "title": "zck(1)", "description": "zck – compress a file using the zchunk format"}
+{"id": 414434, "section": "1", "name": "zck_delta_size", "url": "/docs/linux/man/1-zck_delta_size/", "title": "zck_delta_size(1)", "description": "zck_delta_size – calculate the differences between two zchunk files"}
+{"id": 414435, "section": "1", "name": "zck_gen_zdict", "url": "/docs/linux/man/1-zck_gen_zdict/", "title": "zck_gen_zdict(1)", "description": "zck_gen_zdict – extract a dictionary and optionally the separate chunks from a zdict file"}
+{"id": 414436, "section": "1", "name": "zck_read_header", "url": "/docs/linux/man/1-zck_read_header/", "title": "zck_read_header(1)", "description": "zck_read_header – display information from the header of a zchunk file"}
+{"id": 414437, "section": "1", "name": "zckdl", "url": "/docs/linux/man/1-zckdl/", "title": "zckdl(1)", "description": "zckdl – download a zchunk file"}
+{"id": 414438, "section": "1", "name": "zctl", "url": "/docs/linux/man/1-zctl/", "title": "zctl(1)", "description": "zctl – zephyr control program"}
+{"id": 414439, "section": "1", "name": "zebraidx", "url": "/docs/linux/man/1-zebraidx/", "title": "zebraidx(1)", "description": "zebraidx – Zebra Administrative Tool"}
+{"id": 414440, "section": "1", "name": "zentest", "url": "/docs/linux/man/1-zentest/", "title": "zentest(1)", "description": "zentest – scans your target and unit-test code and writes your missing code"}
+{"id": 414441, "section": "1", "name": "zephyr", "url": "/docs/linux/man/1-zephyr/", "title": "zephyr(1)", "description": "zephyr – Zephyr Notification Service"}
+{"id": 414442, "section": "1", "name": "zerofill", "url": "/docs/linux/man/1-zerofill/", "title": "zerofill(1)", "description": "zerofill – clear unused disk space and blank devices."}
+{"id": 414443, "section": "1", "name": "zff2gff3-pl", "url": "/docs/linux/man/1-zff2gff3-pl/", "title": "zff2gff3.pl(1)", "description": "zff2gff3.pl – SNAP module zff2gff3.pl"}
+{"id": 414444, "section": "1", "name": "zgz", "url": "/docs/linux/man/1-zgz/", "title": "zgz(1)", "description": "zgz – Frankenstein's compressor"}
+{"id": 414445, "section": "1", "name": "zimbench", "url": "/docs/linux/man/1-zimbench/", "title": "zimbench(1)", "description": "zimbench – benchmark a ZIM file"}
+{"id": 414446, "section": "1", "name": "zimcheck", "url": "/docs/linux/man/1-zimcheck/", "title": "zimcheck(1)", "description": "zimcheck – a tool to check the quality of a ZIM file"}
+{"id": 414447, "section": "1", "name": "zimdiff", "url": "/docs/linux/man/1-zimdiff/", "title": "zimdiff(1)", "description": "zimdiff – A tool to obtain the diff_file between two ZIM files in order to facilitate incremental updates"}
+{"id": 414448, "section": "1", "name": "zimdump", "url": "/docs/linux/man/1-zimdump/", "title": "zimdump(1)", "description": "zimdump – dump a ZIM file"}
+{"id": 414449, "section": "1", "name": "zimpatch", "url": "/docs/linux/man/1-zimpatch/", "title": "zimpatch(1)", "description": "zimpatch – tool to compute the end_file using a start_file and a diff_file"}
+{"id": 414450, "section": "1", "name": "zimrecreate", "url": "/docs/linux/man/1-zimrecreate/", "title": "zimrecreate(1)", "description": "zimrecreate – tool to recreate a ZIM files from a existing ZIM"}
+{"id": 414451, "section": "1", "name": "zimsearch", "url": "/docs/linux/man/1-zimsearch/", "title": "zimsearch(1)", "description": "zimsearch – search a ZIM file"}
+{"id": 414452, "section": "1", "name": "zimsplit", "url": "/docs/linux/man/1-zimsplit/", "title": "zimsplit(1)", "description": "zimsplit – split a ZIM file into smaller parts"}
+{"id": 414453, "section": "1", "name": "zimwriterfs", "url": "/docs/linux/man/1-zimwriterfs/", "title": "zimwriterfs(1)", "description": "zimwriterfs – creates ZIM files from a locally-stored directory"}
+{"id": 414454, "section": "1", "name": "zip2disk", "url": "/docs/linux/man/1-zip2disk/", "title": "zip2disk(1)", "description": "zip2disk – Commodore 1541 ZipCode extractor"}
+{"id": 414455, "section": "1", "name": "zipserver", "url": "/docs/linux/man/1-zipserver/", "title": "zipserver(1)", "description": "zipserver – Simple ZIP fileserver"}
+{"id": 414456, "section": "1", "name": "zita-a2j", "url": "/docs/linux/man/1-zita-a2j/", "title": "zita-a2j(1)", "description": "zita-a2j, zita-j2a – Use ALSA device as a Jack client, with resampling."}
+{"id": 414457, "section": "1", "name": "zita-ajbridge", "url": "/docs/linux/man/1-zita-ajbridge/", "title": "zita-ajbridge(1)", "description": "zita-a2j, zita-j2a – Use ALSA device as a Jack client, with resampling."}
+{"id": 414458, "section": "1", "name": "zita-j2a", "url": "/docs/linux/man/1-zita-j2a/", "title": "zita-j2a(1)", "description": "zita-a2j, zita-j2a – Use ALSA device as a Jack client, with resampling."}
+{"id": 414459, "section": "1", "name": "zita-j2n", "url": "/docs/linux/man/1-zita-j2n/", "title": "zita-j2n(1)", "description": "zita-j2n, zita-n2j – Jack clients to transport multichannel audio over a local network."}
+{"id": 414460, "section": "1", "name": "zita-n2j", "url": "/docs/linux/man/1-zita-n2j/", "title": "zita-n2j(1)", "description": "zita-j2n, zita-n2j – Jack clients to transport multichannel audio over a local network."}
+{"id": 414461, "section": "1", "name": "zita-njbridge", "url": "/docs/linux/man/1-zita-njbridge/", "title": "zita-njbridge(1)", "description": "zita-j2n, zita-n2j – Jack clients to transport multichannel audio over a local network."}
+{"id": 414462, "section": "1", "name": "zjsdecode", "url": "/docs/linux/man/1-zjsdecode/", "title": "zjsdecode(1)", "description": "zjsdecode – Decode a ZjStream into human readable form."}
+{"id": 414463, "section": "1", "name": "zleave", "url": "/docs/linux/man/1-zleave/", "title": "zleave(1)", "description": "zleave – notify you via Zephyr when you have to leave"}
+{"id": 414464, "section": "1", "name": "zlib_mt_perf", "url": "/docs/linux/man/1-zlib_mt_perf/", "title": "zlib_mt_perf(1)", "description": "zlib_mt_perf – IBM Hardware Accelerator Tool."}
+{"id": 414465, "section": "1", "name": "zlocate", "url": "/docs/linux/man/1-zlocate/", "title": "zlocate(1)", "description": "zlocate – find a user using Zephyr"}
+{"id": 414466, "section": "1", "name": "znol", "url": "/docs/linux/man/1-znol/", "title": "znol(1)", "description": "znol – notify via Zephyr upon login or logout of interesting people"}
+{"id": 414467, "section": "1", "name": "zoe-loop", "url": "/docs/linux/man/1-zoe-loop/", "title": "zoe-loop(1)", "description": "zoe-loop – SNAP module zoe-loop"}
+{"id": 414468, "section": "1", "name": "zonemaster-cli", "url": "/docs/linux/man/1-zonemaster-cli/", "title": "zonemaster-cli(1)", "description": "zonemaster-cli – run Zonemaster tests from the command line"}
+{"id": 414469, "section": "1", "name": "zplug-check", "url": "/docs/linux/man/1-zplug-check/", "title": "zplug-check(1)", "description": "zplug-check – Return true if all packages are installed, false otherwise"}
+{"id": 414470, "section": "1", "name": "zplug-clean", "url": "/docs/linux/man/1-zplug-clean/", "title": "zplug-clean(1)", "description": "zplug-clean – Remove repositories which are no longer managed"}
+{"id": 414471, "section": "1", "name": "zplug-clear", "url": "/docs/linux/man/1-zplug-clear/", "title": "zplug-clear(1)", "description": "zplug-clear – Remove the cache file"}
+{"id": 414472, "section": "1", "name": "zplug-info", "url": "/docs/linux/man/1-zplug-info/", "title": "zplug-info(1)", "description": "zplug-info – Show the information such as the source URL and tag values for the given package"}
+{"id": 414473, "section": "1", "name": "zplug-install", "url": "/docs/linux/man/1-zplug-install/", "title": "zplug-install(1)", "description": "zplug-install – Install packages in parallel"}
+{"id": 414474, "section": "1", "name": "zplug-list", "url": "/docs/linux/man/1-zplug-list/", "title": "zplug-list(1)", "description": "zplug-list – List installed packages"}
+{"id": 414475, "section": "1", "name": "zplug-load", "url": "/docs/linux/man/1-zplug-load/", "title": "zplug-load(1)", "description": "zplug-load – Source installed plugins and add installed commands to `$PATH`"}
+{"id": 414476, "section": "1", "name": "zplug-status", "url": "/docs/linux/man/1-zplug-status/", "title": "zplug-status(1)", "description": "zplug-status – Check if the remote repositories are up to date"}
+{"id": 414477, "section": "1", "name": "zplug-update", "url": "/docs/linux/man/1-zplug-update/", "title": "zplug-update(1)", "description": "zplug-update – Update installed packages in parallel"}
+{"id": 414478, "section": "1", "name": "zplug", "url": "/docs/linux/man/1-zplug/", "title": "zplug(1)", "description": "zplug – A next-generation plugin manager for zsh"}
+{"id": 414479, "section": "1", "name": "zrio", "url": "/docs/linux/man/1-zrio/", "title": "zrio(1)", "description": "zrio – maqview tool to make index for gz-file"}
+{"id": 414480, "section": "1", "name": "zwgc", "url": "/docs/linux/man/1-zwgc/", "title": "zwgc(1)", "description": "zwgc – Zephyr Windowgram Client program"}
+{"id": 414481, "section": "1", "name": "zwrite", "url": "/docs/linux/man/1-zwrite/", "title": "zwrite(1)", "description": "zwrite – write to another user via Zephyr"}
+{"id": 414482, "section": "1", "name": "zxcvbn-password-strength", "url": "/docs/linux/man/1-zxcvbn-password-strength/", "title": "zxcvbn-password-strength(1)", "description": "zxcvbn-password-strength – evaluate password strength"}

@@ -1,0 +1,31 @@
+---
+title: "zplug-check(1)"
+name: "zplug-check"
+section: "1"
+letter: "z"
+url: "/docs/linux/man/1-zplug-check/"
+description: "zplug-check – Return true if all packages are installed, false otherwise"
+---
+
+<p>zplug-check – Return true if all packages are installed, false otherwise</p> <h2>SYNOPSIS</h2>
+<pre><code>zplug check [--verbose] ["username/reponame"]
+The word ´package´ refers to the string in the format: "username/reponame".</code></pre><h2>DESCRIPTION</h2>
+<p>It’s possible to confirm whether the package is installed. Besides, if no packages are given as the arguments, check command checks whether there is a package that has not been installed.</p> <h2>OPTIONS</h2>
+<p><b>--verbose</b></p>
+<p>Be verbose.</p> <h2>EXAMPLES</h2>
+<p>Installation check:</p>
+ <pre>if ! zplug check --verbose; then
+    printf &quot;Install? [y/N]: &quot;
+    if read -q; then
+        echo; zplug install
+    fi
+fi</pre> <p>The above code means that the packages will be installed if there is a package that has not been installed.</p>
+<p>Installation check from CLI:</p>
+ <pre>$ zplug check --verbose ´some_author/some_repo´
+- some_author/some_repo: not installed</pre> <h2>SEE ALSO</h2>
+<p><b>zplug(1)</b>, <b>zplug-status(1)</b></p> <h2>FURTHER DOCUMENTATION</h2>
+<p>See the references in official wiki page to get started using zplug. The wiki may perhaps be overwhelming for first-time users.</p> <h2>AUTHORS</h2>
+<p>zplug was originally written by Masaki Ishiyama (a.k.a @b4b4r07). Many people have contributed to it.</p> <h2>COPYING</h2>
+<p>Copyright (C) 2015-2016 Masaki Ishiyama</p>
+<p>MIT License</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to the zplug issues</p>

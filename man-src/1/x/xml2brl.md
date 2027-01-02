@@ -1,0 +1,42 @@
+---
+title: "xml2brl(1)"
+name: "xml2brl"
+section: "1"
+letter: "x"
+url: "/docs/linux/man/1-xml2brl/"
+description: "xml2brl – Translate an xml or a text file into an embosser-ready Braille file."
+---
+
+<p>xml2brl – Translate an xml or a text file into an embosser-ready Braille file.</p> <h2>SYNOPSIS</h2>
+<pre><code>xml2brl [OPTION] [inputFile] [outputFile]</code></pre><h2>DESCRIPTION</h2>
+<p>Translate an xml or a text file into an embosser-ready braille file. This includes translation into grade two, if desired, mathematical codes, etc. It also includes formatting according to a built-in style sheet which can be modified by the user.</p>
+<p>If inputFile is not specified or '-' input is taken from stdin. If outputFile is not specified the output is sent to stdout.</p>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>display version information and exit</dd> 
+<dt><b>-f</b>, <b>--config-file</b></dt> 
+<dd>name a configuration file that specifies how to do the translation</dd> 
+<dt><b>-b</b>, <b>--backward</b></dt> 
+<dd>backward translation</dd> 
+<dt><b>-r</b>, <b>--reformat</b></dt> 
+<dd>reformat a braille file</dd> 
+<dt><b>-p</b>, <b>--poorly-formatted</b></dt> 
+<dd>translate a poorly formatted file</dd> 
+<dt><b>-t</b>, <b>--html</b></dt> 
+<dd>html document, not xhtml</dd> 
+<dt><b>-C</b>, <b>--config-setting</b></dt> 
+<dd>specify particular configuration settings They override any settings that are specified in a config file</dd> 
+<dt><b>-l</b>, <b>--log-file</b></dt> 
+<dd>write errors to log file instead of stderr</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by John J. Boyer.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;john.boyer@abilitiessoft.com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2009 ViewPlus Technologies, Inc. and JJB Software, Inc. License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt;. <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>xml2brl</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>xml2brl</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info liblouisxml</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>
