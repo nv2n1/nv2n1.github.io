@@ -110268,3 +110268,208 @@
 {"id": 405460, "section": "1", "name": "foo2oak", "url": "/docs/linux/man/1-foo2oak/", "title": "foo2oak(1)", "description": "foo2oak – Convert Ghostscript pbmraw, pgmraw or bitcmyk format into an OAKT printer stream"}
 {"id": 405461, "section": "1", "name": "foo2qpdl-wrapper", "url": "/docs/linux/man/1-foo2qpdl-wrapper/", "title": "foo2qpdl-wrapper(1)", "description": "foo2qpdl-wrapper – Convert Postscript into a QPDL printer stream"}
 {"id": 405462, "section": "1", "name": "foo2qpdl", "url": "/docs/linux/man/1-foo2qpdl/", "title": "foo2qpdl(1)", "description": "foo2qpdl – Convert Ghostscript pbmraw or bitcmyk format into a QPDL printer stream"}
+{"id": 405463, "section": "1", "name": "foo2slx-wrapper", "url": "/docs/linux/man/1-foo2slx-wrapper/", "title": "foo2slx-wrapper(1)", "description": "foo2slx-wrapper – Convert Postscript into a SLX printer stream"}
+{"id": 405464, "section": "1", "name": "foo2slx", "url": "/docs/linux/man/1-foo2slx/", "title": "foo2slx(1)", "description": "foo2slx – Convert Ghostscript pbmraw or bitcmyk format into a SLX printer stream"}
+{"id": 405465, "section": "1", "name": "foo2xqx-wrapper", "url": "/docs/linux/man/1-foo2xqx-wrapper/", "title": "foo2xqx-wrapper(1)", "description": "foo2xqx-wrapper – Convert Postscript into a XQX printer stream"}
+{"id": 405466, "section": "1", "name": "foo2xqx", "url": "/docs/linux/man/1-foo2xqx/", "title": "foo2xqx(1)", "description": "foo2xqx – Convert Ghostscript pbmraw into a XQX printer stream"}
+{"id": 405467, "section": "1", "name": "foo2zjs-pstops", "url": "/docs/linux/man/1-foo2zjs-pstops/", "title": "foo2zjs-pstops(1)", "description": "foo2zjs-pstops – Add PS code for foo2*-wrapper"}
+{"id": 405468, "section": "1", "name": "foo2zjs-wrapper", "url": "/docs/linux/man/1-foo2zjs-wrapper/", "title": "foo2zjs-wrapper(1)", "description": "foo2zjs-wrapper – Convert Postscript into a ZJS printer stream"}
+{"id": 405469, "section": "1", "name": "foo2zjs", "url": "/docs/linux/man/1-foo2zjs/", "title": "foo2zjs(1)", "description": "foo2zjs – Convert Ghostscript pbmraw or bitcmyk format into a ZJS printer stream"}
+{"id": 405470, "section": "1", "name": "foot", "url": "/docs/linux/man/1-foot/", "title": "foot(1)", "description": "foot – Wayland terminal emulator"}
+{"id": 405471, "section": "1", "name": "football", "url": "/docs/linux/man/1-football/", "title": "football(1)", "description": "sgbdemos – Examples of the use of The Stanford GraphBase"}
+{"id": 405472, "section": "1", "name": "footclient", "url": "/docs/linux/man/1-footclient/", "title": "footclient(1)", "description": "footclient – start new terminals in a foot server"}
+{"id": 405473, "section": "1", "name": "forge", "url": "/docs/linux/man/1-forge/", "title": "forge(1)", "description": "forge – training program for SNAP"}
+{"id": 405474, "section": "1", "name": "form", "url": "/docs/linux/man/1-form/", "title": "form(1)", "description": "FORM – Symbolic manipulation system"}
+{"id": 405475, "section": "1", "name": "formula_sum", "url": "/docs/linux/man/1-formula_sum/", "title": "formula_sum(1)", "description": "formula_sum – parse and print the chemical formula sum as described in the CIF _chemical_formula_sum data item."}
+{"id": 405476, "section": "1", "name": "fortc", "url": "/docs/linux/man/1-fortc/", "title": "fortc(1)", "description": "fortc – Unidata utility to generate fortran-compatible C code"}
+{"id": 405477, "section": "1", "name": "fosdd", "url": "/docs/linux/man/1-fosdd/", "title": "fosdd(1)", "description": "fosdd – FOS dd"}
+{"id": 405478, "section": "1", "name": "fosmount", "url": "/docs/linux/man/1-fosmount/", "title": "fosmount(1)", "description": "fosmount – FOS mounter for fuse"}
+{"id": 405479, "section": "1", "name": "fosread", "url": "/docs/linux/man/1-fosread/", "title": "fosread(1)", "description": "fosread – FOS reader"}
+{"id": 405480, "section": "1", "name": "fosrec", "url": "/docs/linux/man/1-fosrec/", "title": "fosrec(1)", "description": "fosrec – FOS recovery"}
+{"id": 405481, "section": "1", "name": "fp2preview", "url": "/docs/linux/man/1-fp2preview/", "title": "fp2preview(1)", "description": "fp2preview – generate a preview for a library footprint"}
+{"id": 405482, "section": "1", "name": "fp2subc", "url": "/docs/linux/man/1-fp2subc/", "title": "fp2subc(1)", "description": "fp2subc – convert any footprint into a pcb-rnd subcircuit"}
+{"id": 405483, "section": "1", "name": "fpack", "url": "/docs/linux/man/1-fpack/", "title": "fpack(1)", "description": "fpack – FITS image compression program"}
+{"id": 405484, "section": "1", "name": "fpc-depends", "url": "/docs/linux/man/1-fpc-depends/", "title": "fpc-depends(1)", "description": "fpc-depends – calculates free pascal dependencies"}
+{"id": 405485, "section": "1", "name": "fps2sga-pl", "url": "/docs/linux/man/1-fps2sga-pl/", "title": "fps2sga.pl(1)", "description": "fps2sga.pl – convert fps to sga"}
+{"id": 405486, "section": "1", "name": "fq2fa", "url": "/docs/linux/man/1-fq2fa/", "title": "fq2fa(1)", "description": "fq2fa – Convert Fastq sequences to Fasta sequences."}
+{"id": 405487, "section": "1", "name": "fr_cas_help", "url": "/docs/linux/man/1-fr_cas_help/", "title": "fr_cas_help(1)", "description": "cas_help – help for the giac/xcas computer algebra system"}
+{"id": 405488, "section": "1", "name": "frag6", "url": "/docs/linux/man/1-frag6/", "title": "frag6(1)", "description": "frag6 – A security assessment tool for IPv6 fragmentation"}
+{"id": 405489, "section": "1", "name": "frameq", "url": "/docs/linux/man/1-frameq/", "title": "frameq(1)", "description": "frameq – Classify frames from a directory"}
+{"id": 405490, "section": "1", "name": "freak", "url": "/docs/linux/man/1-freak/", "title": "freak(1)", "description": "freak – Generate residue/base frequency table or plot"}
+{"id": 405491, "section": "1", "name": "free_bift", "url": "/docs/linux/man/1-free_bift/", "title": "free_bift(1)", "description": "free_bift – manual page for free_bift 2026.2"}
+{"id": 405492, "section": "1", "name": "free_gpa", "url": "/docs/linux/man/1-free_gpa/", "title": "free_gpa(1)", "description": "free_gpa – manual page for free_gpa 2026.2"}
+{"id": 405493, "section": "1", "name": "free_guinier", "url": "/docs/linux/man/1-free_guinier/", "title": "free_guinier(1)", "description": "free_guinier – manual page for free_guinier 2026.2"}
+{"id": 405494, "section": "1", "name": "free_rg", "url": "/docs/linux/man/1-free_rg/", "title": "free_rg(1)", "description": "free_rg – manual page for free_rg 2026.2"}
+{"id": 405495, "section": "1", "name": "freenect-cppview", "url": "/docs/linux/man/1-freenect-cppview/", "title": "freenect-cppview(1)", "description": "freenect-cppview – manual page for freenect camera test"}
+{"id": 405496, "section": "1", "name": "freenect-glpclview", "url": "/docs/linux/man/1-freenect-glpclview/", "title": "freenect-glpclview(1)", "description": "freenect-glpcview – manual page for freenect camera test"}
+{"id": 405497, "section": "1", "name": "freenect-glview", "url": "/docs/linux/man/1-freenect-glview/", "title": "freenect-glview(1)", "description": "freenect-glview – manual page for freenect camera test"}
+{"id": 405498, "section": "1", "name": "freesas", "url": "/docs/linux/man/1-freesas/", "title": "freesas(1)", "description": "freesas – manual page for freesas 2026.2"}
+{"id": 405499, "section": "1", "name": "frend", "url": "/docs/linux/man/1-frend/", "title": "frend(1)", "description": "frend.pl – Render a Bio::Graphics Feature File on the web"}
+{"id": 405500, "section": "1", "name": "frog", "url": "/docs/linux/man/1-frog/", "title": "frog(1)", "description": "frog – Dutch Natural Language Toolkit"}
+{"id": 405501, "section": "1", "name": "frombin", "url": "/docs/linux/man/1-frombin/", "title": "frombin(1)", "description": "frombin – convert macbinary files into normal files"}
+{"id": 405502, "section": "1", "name": "frommac", "url": "/docs/linux/man/1-frommac/", "title": "frommac(1)", "description": "frommac – Receive files from the Macintosh"}
+{"id": 405503, "section": "1", "name": "front-end-cal", "url": "/docs/linux/man/1-front-end-cal/", "title": "front-end-cal(1)", "description": "front-end-cal – RF front-end center frequency and sampling rate calibration tool."}
+{"id": 405504, "section": "1", "name": "frozen-bubble-editor", "url": "/docs/linux/man/1-frozen-bubble-editor/", "title": "frozen-bubble-editor(1)", "description": "frozen-bubble-editor – a level editor for Frozen Bubble"}
+{"id": 405505, "section": "1", "name": "frozen-bubble", "url": "/docs/linux/man/1-frozen-bubble/", "title": "frozen-bubble(1)", "description": "frozen-bubble – arcade/reflex game"}
+{"id": 405506, "section": "1", "name": "fs", "url": "/docs/linux/man/1-fs/", "title": "fs(1)", "description": "fs – Introduction to the fs command suite"}
+{"id": 405507, "section": "1", "name": "fs_apropos", "url": "/docs/linux/man/1-fs_apropos/", "title": "fs_apropos(1)", "description": "fs_apropos – Displays each help entry containing a keyword string"}
+{"id": 405508, "section": "1", "name": "fs_bypassthreshold", "url": "/docs/linux/man/1-fs_bypassthreshold/", "title": "fs_bypassthreshold(1)", "description": "fs_bypassthreshold – get/set Cache Bypass file size threshold"}
+{"id": 405509, "section": "1", "name": "fs_checkservers", "url": "/docs/linux/man/1-fs_checkservers/", "title": "fs_checkservers(1)", "description": "fs_checkservers – Displays the status of server machines"}
+{"id": 405510, "section": "1", "name": "fs_checkvolumes", "url": "/docs/linux/man/1-fs_checkvolumes/", "title": "fs_checkvolumes(1)", "description": "fs_checkvolumes – Forces the Cache Manager to update volume information"}
+{"id": 405511, "section": "1", "name": "fs_cleanacl", "url": "/docs/linux/man/1-fs_cleanacl/", "title": "fs_cleanacl(1)", "description": "fs_cleanacl – Remove obsolete entries from an ACL"}
+{"id": 405512, "section": "1", "name": "fs_copyacl", "url": "/docs/linux/man/1-fs_copyacl/", "title": "fs_copyacl(1)", "description": "fs_copyacl – Copies an ACL from a directory to one or more other directories"}
+{"id": 405513, "section": "1", "name": "fs_discon", "url": "/docs/linux/man/1-fs_discon/", "title": "fs_discon(1)", "description": "fs_discon – Manage client \"disconnected mode\""}
+{"id": 405514, "section": "1", "name": "fs_diskfree", "url": "/docs/linux/man/1-fs_diskfree/", "title": "fs_diskfree(1)", "description": "fs_diskfree – Shows data about the partition housing a directory or file"}
+{"id": 405515, "section": "1", "name": "fs_examine", "url": "/docs/linux/man/1-fs_examine/", "title": "fs_examine(1)", "description": "fs_examine – Shows data about the volume containing a directory or file"}
+{"id": 405516, "section": "1", "name": "fs_exportafs", "url": "/docs/linux/man/1-fs_exportafs/", "title": "fs_exportafs(1)", "description": "fs_exportafs – Configures export of AFS to clients of other file systems"}
+{"id": 405517, "section": "1", "name": "fs_flush", "url": "/docs/linux/man/1-fs_flush/", "title": "fs_flush(1)", "description": "fs_flush – Forces the Cache Manager to discard a cached file or directory"}
+{"id": 405518, "section": "1", "name": "fs_flushall", "url": "/docs/linux/man/1-fs_flushall/", "title": "fs_flushall(1)", "description": "fs_flushall – Force the AFS Cache Manager to discard all data"}
+{"id": 405519, "section": "1", "name": "fs_flushmount", "url": "/docs/linux/man/1-fs_flushmount/", "title": "fs_flushmount(1)", "description": "fs_flushmount – Forces the Cache Manager to discard a mount point"}
+{"id": 405520, "section": "1", "name": "fs_flushvolume", "url": "/docs/linux/man/1-fs_flushvolume/", "title": "fs_flushvolume(1)", "description": "fs_flushvolume – Forces the Cache Manager to discard cached data from a volume"}
+{"id": 405521, "section": "1", "name": "fs_getcacheparms", "url": "/docs/linux/man/1-fs_getcacheparms/", "title": "fs_getcacheparms(1)", "description": "fs_getcacheparms – Displays the current size and usage of the cache"}
+{"id": 405522, "section": "1", "name": "fs_getcalleraccess", "url": "/docs/linux/man/1-fs_getcalleraccess/", "title": "fs_getcalleraccess(1)", "description": "fs_getcalleraccess – Show the current user's access to a file or directory"}
+{"id": 405523, "section": "1", "name": "fs_getcellstatus", "url": "/docs/linux/man/1-fs_getcellstatus/", "title": "fs_getcellstatus(1)", "description": "fs_getcellstatus – Reports whether setuid programs are honored in a cell"}
+{"id": 405524, "section": "1", "name": "fs_getclientaddrs", "url": "/docs/linux/man/1-fs_getclientaddrs/", "title": "fs_getclientaddrs(1)", "description": "fs_getclientaddrs – Displays the client interfaces to register"}
+{"id": 405525, "section": "1", "name": "fs_getcrypt", "url": "/docs/linux/man/1-fs_getcrypt/", "title": "fs_getcrypt(1)", "description": "fs_getcrypt – Displays the state of encryption for AFS file transfers"}
+{"id": 405526, "section": "1", "name": "fs_getfid", "url": "/docs/linux/man/1-fs_getfid/", "title": "fs_getfid(1)", "description": "fs_getfid – Display the fid for a given path in AFS"}
+{"id": 405527, "section": "1", "name": "fs_getserverprefs", "url": "/docs/linux/man/1-fs_getserverprefs/", "title": "fs_getserverprefs(1)", "description": "fs_getserverprefs – Displays preference ranks for file servers or VL servers"}
+{"id": 405528, "section": "1", "name": "fs_getverify", "url": "/docs/linux/man/1-fs_getverify/", "title": "fs_getverify(1)", "description": "fs_getverify – Displays the state of data verification for AFS store operations [Windows only]"}
+{"id": 405529, "section": "1", "name": "fs_help", "url": "/docs/linux/man/1-fs_help/", "title": "fs_help(1)", "description": "fs_help – Displays help for fs commands"}
+{"id": 405530, "section": "1", "name": "fs_listacl", "url": "/docs/linux/man/1-fs_listacl/", "title": "fs_listacl(1)", "description": "fs_listacl – Displays ACLs"}
+{"id": 405531, "section": "1", "name": "fs_listaliases", "url": "/docs/linux/man/1-fs_listaliases/", "title": "fs_listaliases(1)", "description": "fs_listaliases – Displays the current list of aliases for AFS cells"}
+{"id": 405532, "section": "1", "name": "fs_listcells", "url": "/docs/linux/man/1-fs_listcells/", "title": "fs_listcells(1)", "description": "fs_listcells – Displays the database server machines known to the Cache Manager"}
+{"id": 405533, "section": "1", "name": "fs_listquota", "url": "/docs/linux/man/1-fs_listquota/", "title": "fs_listquota(1)", "description": "fs_listquota – Displays quota information for a volume"}
+{"id": 405534, "section": "1", "name": "fs_lsmount", "url": "/docs/linux/man/1-fs_lsmount/", "title": "fs_lsmount(1)", "description": "fs_lsmount – Reports the volume for which a directory is the mount point."}
+{"id": 405535, "section": "1", "name": "fs_messages", "url": "/docs/linux/man/1-fs_messages/", "title": "fs_messages(1)", "description": "fs_messages – Sets whether the Cache Manager writes log messages"}
+{"id": 405536, "section": "1", "name": "fs_mkmount", "url": "/docs/linux/man/1-fs_mkmount/", "title": "fs_mkmount(1)", "description": "fs_mkmount – Creates a mount point for a volume"}
+{"id": 405537, "section": "1", "name": "fs_monitor", "url": "/docs/linux/man/1-fs_monitor/", "title": "fs_monitor(1)", "description": "fs_monitor – Enable client logging to a remote monitoring station"}
+{"id": 405538, "section": "1", "name": "fs_newalias", "url": "/docs/linux/man/1-fs_newalias/", "title": "fs_newalias(1)", "description": "fs_newalias – Creates a new alias for a cell"}
+{"id": 405539, "section": "1", "name": "fs_newcell", "url": "/docs/linux/man/1-fs_newcell/", "title": "fs_newcell(1)", "description": "fs_newcell – Changes the kernel-resident list of a cell's database servers"}
+{"id": 405540, "section": "1", "name": "fs_nukenfscreds", "url": "/docs/linux/man/1-fs_nukenfscreds/", "title": "fs_nukenfscreds(1)", "description": "fs_nukenfscreds – Discard NFS translator tokens"}
+{"id": 405541, "section": "1", "name": "fs_precache", "url": "/docs/linux/man/1-fs_precache/", "title": "fs_precache(1)", "description": "fs_precache – Set precache size"}
+{"id": 405542, "section": "1", "name": "fs_quota", "url": "/docs/linux/man/1-fs_quota/", "title": "fs_quota(1)", "description": "fs_quota – Displays the quota used in the volume containing a directory or file"}
+{"id": 405543, "section": "1", "name": "fs_rmmount", "url": "/docs/linux/man/1-fs_rmmount/", "title": "fs_rmmount(1)", "description": "fs_rmmount – Removes a mount point"}
+{"id": 405544, "section": "1", "name": "fs_rxstatpeer", "url": "/docs/linux/man/1-fs_rxstatpeer/", "title": "fs_rxstatpeer(1)", "description": "fs_rxstatpeer – Manage per-peer Rx statistics collection"}
+{"id": 405545, "section": "1", "name": "fs_rxstatproc", "url": "/docs/linux/man/1-fs_rxstatproc/", "title": "fs_rxstatproc(1)", "description": "fs_rxstatproc – Manage per-process Rx statistics collection"}
+{"id": 405546, "section": "1", "name": "fs_setacl", "url": "/docs/linux/man/1-fs_setacl/", "title": "fs_setacl(1)", "description": "fs_setacl – Sets the ACL for a directory"}
+{"id": 405547, "section": "1", "name": "fs_setcachesize", "url": "/docs/linux/man/1-fs_setcachesize/", "title": "fs_setcachesize(1)", "description": "fs_setcachesize – Sets the size of the disk cache"}
+{"id": 405548, "section": "1", "name": "fs_setcbaddr", "url": "/docs/linux/man/1-fs_setcbaddr/", "title": "fs_setcbaddr(1)", "description": "fs_setcbaddr – Configure IP address used for AFS callbacks"}
+{"id": 405549, "section": "1", "name": "fs_setcell", "url": "/docs/linux/man/1-fs_setcell/", "title": "fs_setcell(1)", "description": "fs_setcell – Configures permissions for setuid programs from specified cells"}
+{"id": 405550, "section": "1", "name": "fs_setclientaddrs", "url": "/docs/linux/man/1-fs_setclientaddrs/", "title": "fs_setclientaddrs(1)", "description": "fs_setclientaddrs – Sets the client interfaces to register with the File Server"}
+{"id": 405551, "section": "1", "name": "fs_setcrypt", "url": "/docs/linux/man/1-fs_setcrypt/", "title": "fs_setcrypt(1)", "description": "fs_setcrypt – Enables of disables the encryption of AFS file transfers"}
+{"id": 405552, "section": "1", "name": "fs_setquota", "url": "/docs/linux/man/1-fs_setquota/", "title": "fs_setquota(1)", "description": "fs_setquota – Sets the quota for the volume containing a file or directory"}
+{"id": 405553, "section": "1", "name": "fs_setserverprefs", "url": "/docs/linux/man/1-fs_setserverprefs/", "title": "fs_setserverprefs(1)", "description": "fs_setserverprefs – Sets the preference ranks for file servers or VL servers"}
+{"id": 405554, "section": "1", "name": "fs_setverify", "url": "/docs/linux/man/1-fs_setverify/", "title": "fs_setverify(1)", "description": "fs_setverify – Enables or disables data verification for AFS store data operations [Windows only]"}
+{"id": 405555, "section": "1", "name": "fs_setvol", "url": "/docs/linux/man/1-fs_setvol/", "title": "fs_setvol(1)", "description": "fs_setvol – Set quota and messages for a volume containing a file or directory"}
+{"id": 405556, "section": "1", "name": "fs_storebehind", "url": "/docs/linux/man/1-fs_storebehind/", "title": "fs_storebehind(1)", "description": "fs_storebehind – Enables asynchronous writes to the file server"}
+{"id": 405557, "section": "1", "name": "fs_sysname", "url": "/docs/linux/man/1-fs_sysname/", "title": "fs_sysname(1)", "description": "fs_sysname – Reports or sets the CPU/operating system type"}
+{"id": 405558, "section": "1", "name": "fs_uuid", "url": "/docs/linux/man/1-fs_uuid/", "title": "fs_uuid(1)", "description": "fs_uuid – Prints the uuid of the client or generates a new one"}
+{"id": 405559, "section": "1", "name": "fs_whereis", "url": "/docs/linux/man/1-fs_whereis/", "title": "fs_whereis(1)", "description": "fs_whereis – Reports each file server housing a file or directory"}
+{"id": 405560, "section": "1", "name": "fs_whichcell", "url": "/docs/linux/man/1-fs_whichcell/", "title": "fs_whichcell(1)", "description": "fs_whichcell – Returns the cell to which a file or directory belongs"}
+{"id": 405561, "section": "1", "name": "fs_wscell", "url": "/docs/linux/man/1-fs_wscell/", "title": "fs_wscell(1)", "description": "fs_wscell – Returns the name of the cell to which a machine belongs"}
+{"id": 405562, "section": "1", "name": "fsa-translate", "url": "/docs/linux/man/1-fsa-translate/", "title": "fsa-translate(1)", "description": "fsa-translate – Translate input nucleotide sequences into protein sequence"}
+{"id": 405563, "section": "1", "name": "fsa", "url": "/docs/linux/man/1-fsa/", "title": "fsa(1)", "description": "fsa – Distance-based alignment of DNA, RNA and proteins"}
+{"id": 405564, "section": "1", "name": "fsck-cpm", "url": "/docs/linux/man/1-fsck-cpm/", "title": "fsck.cpm(1)", "description": "fsck.cpm – check a CP/M file system"}
+{"id": 405565, "section": "1", "name": "fsck-s3ql", "url": "/docs/linux/man/1-fsck-s3ql/", "title": "fsck.s3ql(1)", "description": "fsck.s3ql – Check an S3QL file system for errors"}
+{"id": 405566, "section": "1", "name": "fsed-cpm", "url": "/docs/linux/man/1-fsed-cpm/", "title": "fsed.cpm(1)", "description": "fsed.cpm – edit a CP/M file system"}
+{"id": 405567, "section": "1", "name": "fsk_mod", "url": "/docs/linux/man/1-fsk_mod/", "title": "fsk_mod(1)", "description": "fsk_mod – a diagnostic tool for the codec2 library to create a raw horus modem signal file from a codec2 bit file."}
+{"id": 405568, "section": "1", "name": "fst-compact", "url": "/docs/linux/man/1-fst-compact/", "title": "fst-compact(1)", "description": "fst-compact – transforms transducers to the compact format"}
+{"id": 405569, "section": "1", "name": "fst-compare", "url": "/docs/linux/man/1-fst-compare/", "title": "fst-compare(1)", "description": "fst-compare – checks whether two transducers are equivalent"}
+{"id": 405570, "section": "1", "name": "fst-compiler-utf8", "url": "/docs/linux/man/1-fst-compiler-utf8/", "title": "fst-compiler-utf8(1)", "description": "fst-compiler, fst-compiler-utf8 – Two compilers for SFST programs"}
+{"id": 405571, "section": "1", "name": "fst-compiler", "url": "/docs/linux/man/1-fst-compiler/", "title": "fst-compiler(1)", "description": "fst-compiler, fst-compiler-utf8 – Two compilers for SFST programs"}
+{"id": 405572, "section": "1", "name": "fst-generate", "url": "/docs/linux/man/1-fst-generate/", "title": "fst-generate(1)", "description": "fst-generate – randomly generate strings of character pairs from a transducer"}
+{"id": 405573, "section": "1", "name": "fst-infl", "url": "/docs/linux/man/1-fst-infl/", "title": "fst-infl(1)", "description": "fst-infl, fst-infl2, fst-infl3 – morphological analysers"}
+{"id": 405574, "section": "1", "name": "fst-infl2", "url": "/docs/linux/man/1-fst-infl2/", "title": "fst-infl2(1)", "description": "fst-infl, fst-infl2, fst-infl3 – morphological analysers"}
+{"id": 405575, "section": "1", "name": "fst-infl3", "url": "/docs/linux/man/1-fst-infl3/", "title": "fst-infl3(1)", "description": "fst-infl, fst-infl2, fst-infl3 – morphological analysers"}
+{"id": 405576, "section": "1", "name": "fst-lattice", "url": "/docs/linux/man/1-fst-lattice/", "title": "fst-lattice(1)", "description": "fst-lattice – analyzes the input printing a transducer rather than a set of strings"}
+{"id": 405577, "section": "1", "name": "fst-lowmem", "url": "/docs/linux/man/1-fst-lowmem/", "title": "fst-lowmem(1)", "description": "fst-lowmem – transforms transducers to the lowmem format"}
+{"id": 405578, "section": "1", "name": "fst-match", "url": "/docs/linux/man/1-fst-match/", "title": "fst-match(1)", "description": "fst-match – longest match analyser"}
+{"id": 405579, "section": "1", "name": "fst-mor", "url": "/docs/linux/man/1-fst-mor/", "title": "fst-mor(1)", "description": "fst-mor – Interactive morphological analyser and generator"}
+{"id": 405580, "section": "1", "name": "fst-parse", "url": "/docs/linux/man/1-fst-parse/", "title": "fst-parse(1)", "description": "fst-parse – analyzes input with a pipeline of transducers"}
+{"id": 405581, "section": "1", "name": "fst-parse2", "url": "/docs/linux/man/1-fst-parse2/", "title": "fst-parse2(1)", "description": "fst-parse2 – analyses input with a pipeline of transducers"}
+{"id": 405582, "section": "1", "name": "fst-print", "url": "/docs/linux/man/1-fst-print/", "title": "fst-print(1)", "description": "fst-print – prints transducers in text form"}
+{"id": 405583, "section": "1", "name": "fst-text2bin", "url": "/docs/linux/man/1-fst-text2bin/", "title": "fst-text2bin(1)", "description": "fst-text2bin – converts a transducer from its text form to binary format"}
+{"id": 405584, "section": "1", "name": "fst-train", "url": "/docs/linux/man/1-fst-train/", "title": "fst-train(1)", "description": "fst-train – learning transducer weights"}
+{"id": 405585, "section": "1", "name": "fstarcsort", "url": "/docs/linux/man/1-fstarcsort/", "title": "fstarcsort(1)", "description": "fstarcsort – sort arcs of an FST"}
+{"id": 405586, "section": "1", "name": "fstclosure", "url": "/docs/linux/man/1-fstclosure/", "title": "fstclosure(1)", "description": "fstclosure – create the Kleene closure of an FST"}
+{"id": 405587, "section": "1", "name": "fstcompile", "url": "/docs/linux/man/1-fstcompile/", "title": "fstcompile(1)", "description": "fstcompile – compile text FSTs to binary FSTs"}
+{"id": 405588, "section": "1", "name": "fstcompose", "url": "/docs/linux/man/1-fstcompose/", "title": "fstcompose(1)", "description": "fstcompose – compose two FSTs"}
+{"id": 405589, "section": "1", "name": "fstcompress", "url": "/docs/linux/man/1-fstcompress/", "title": "fstcompress(1)", "description": "fstcompress – compress and decompress FSTs"}
+{"id": 405590, "section": "1", "name": "fstconcat", "url": "/docs/linux/man/1-fstconcat/", "title": "fstconcat(1)", "description": "fstconcat – concatenate two FSTs"}
+{"id": 405591, "section": "1", "name": "fstconnect", "url": "/docs/linux/man/1-fstconnect/", "title": "fstconnect(1)", "description": "fstconnect – remove useless states and arcs from an FST"}
+{"id": 405592, "section": "1", "name": "fstconvert", "url": "/docs/linux/man/1-fstconvert/", "title": "fstconvert(1)", "description": "fstconvert – convert an FST to another type"}
+{"id": 405593, "section": "1", "name": "fstdeterminize", "url": "/docs/linux/man/1-fstdeterminize/", "title": "fstdeterminize(1)", "description": "fstdeterminize – determinize an FST"}
+{"id": 405594, "section": "1", "name": "fstdifference", "url": "/docs/linux/man/1-fstdifference/", "title": "fstdifference(1)", "description": "fstdifference – subtract an unweighted DFA from an FSA"}
+{"id": 405595, "section": "1", "name": "fstdisambiguate", "url": "/docs/linux/man/1-fstdisambiguate/", "title": "fstdisambiguate(1)", "description": "fstdisambiguate – disambiguate an FST"}
+{"id": 405596, "section": "1", "name": "fstdraw", "url": "/docs/linux/man/1-fstdraw/", "title": "fstdraw(1)", "description": "fstdraw – print an FST in DOT format"}
+{"id": 405597, "section": "1", "name": "fstencode", "url": "/docs/linux/man/1-fstencode/", "title": "fstencode(1)", "description": "fstencode – encode transducer labels or weights"}
+{"id": 405598, "section": "1", "name": "fstepsnormalize", "url": "/docs/linux/man/1-fstepsnormalize/", "title": "fstepsnormalize(1)", "description": "fstepsnormalize – epsilon normalize an FST"}
+{"id": 405599, "section": "1", "name": "fstequal", "url": "/docs/linux/man/1-fstequal/", "title": "fstequal(1)", "description": "fstequal – determine whether two FSTs are equal"}
+{"id": 405600, "section": "1", "name": "fstequivalent", "url": "/docs/linux/man/1-fstequivalent/", "title": "fstequivalent(1)", "description": "fstequivalent – determine whether two DFAs are equivalent"}
+{"id": 405601, "section": "1", "name": "fstinfo", "url": "/docs/linux/man/1-fstinfo/", "title": "fstinfo(1)", "description": "fstinfo – show information about an FST"}
+{"id": 405602, "section": "1", "name": "fstintersect", "url": "/docs/linux/man/1-fstintersect/", "title": "fstintersect(1)", "description": "fstintersect – compute the intersection of two FSAs."}
+{"id": 405603, "section": "1", "name": "fstinvert", "url": "/docs/linux/man/1-fstinvert/", "title": "fstinvert(1)", "description": "fstinvert – invert a transduction"}
+{"id": 405604, "section": "1", "name": "fstisomorphic", "url": "/docs/linux/man/1-fstisomorphic/", "title": "fstisomorphic(1)", "description": "fstisomorphic – determine whether two FSTs are equal"}
+{"id": 405605, "section": "1", "name": "fstlinear", "url": "/docs/linux/man/1-fstlinear/", "title": "fstlinear(1)", "description": "fstlinear – compile to a linear FST"}
+{"id": 405606, "section": "1", "name": "fstloglinearapply", "url": "/docs/linux/man/1-fstloglinearapply/", "title": "fstloglinearapply(1)", "description": "fstloglinearapply – apply an FST to a log-linear model"}
+{"id": 405607, "section": "1", "name": "fstmap", "url": "/docs/linux/man/1-fstmap/", "title": "fstmap(1)", "description": "fstmap – map an operation over an FST"}
+{"id": 405608, "section": "1", "name": "fstminimize", "url": "/docs/linux/man/1-fstminimize/", "title": "fstminimize(1)", "description": "fstminimize – minimize a deterministic FST"}
+{"id": 405609, "section": "1", "name": "fstprint", "url": "/docs/linux/man/1-fstprint/", "title": "fstprint(1)", "description": "fstprint – print an FST in simple text format"}
+{"id": 405610, "section": "1", "name": "fstproject", "url": "/docs/linux/man/1-fstproject/", "title": "fstproject(1)", "description": "fstproject – project a transduction onto its input or output language"}
+{"id": 405611, "section": "1", "name": "fstprune", "url": "/docs/linux/man/1-fstprune/", "title": "fstprune(1)", "description": "fstprune – prune states and arcs of an FST"}
+{"id": 405612, "section": "1", "name": "fstpush", "url": "/docs/linux/man/1-fstpush/", "title": "fstpush(1)", "description": "fstpush – push weights or labels in an FST"}
+{"id": 405613, "section": "1", "name": "fstrandgen", "url": "/docs/linux/man/1-fstrandgen/", "title": "fstrandgen(1)", "description": "fstrandgen – generate random paths through an FST"}
+{"id": 405614, "section": "1", "name": "fstrelabel", "url": "/docs/linux/man/1-fstrelabel/", "title": "fstrelabel(1)", "description": "fstrelabel – relabel an FST"}
+{"id": 405615, "section": "1", "name": "fstreplace", "url": "/docs/linux/man/1-fstreplace/", "title": "fstreplace(1)", "description": "fstreplace – replace FST arcs with other FSTs"}
+{"id": 405616, "section": "1", "name": "fstreverse", "url": "/docs/linux/man/1-fstreverse/", "title": "fstreverse(1)", "description": "fstreverse – reverse the paths in an FST"}
+{"id": 405617, "section": "1", "name": "fstreweight", "url": "/docs/linux/man/1-fstreweight/", "title": "fstreweight(1)", "description": "fstreweight – reweight an FST"}
+{"id": 405618, "section": "1", "name": "fstrm_capture", "url": "/docs/linux/man/1-fstrm_capture/", "title": "fstrm_capture(1)", "description": "fstrm_capture – Receive and save Frame Streams data from a socket."}
+{"id": 405619, "section": "1", "name": "fstrm_dump", "url": "/docs/linux/man/1-fstrm_dump/", "title": "fstrm_dump(1)", "description": "fstrm_dump – Display metadata and contents of Frame Streams file."}
+{"id": 405620, "section": "1", "name": "fstrm_replay", "url": "/docs/linux/man/1-fstrm_replay/", "title": "fstrm_replay(1)", "description": "fstrm_replay – Replay saved Frame Streams data to a socket connection."}
+{"id": 405621, "section": "1", "name": "fstrmepsilon", "url": "/docs/linux/man/1-fstrmepsilon/", "title": "fstrmepsilon(1)", "description": "fstrmepsilon – remove epsilons from an FST"}
+{"id": 405622, "section": "1", "name": "fstshortestdistance", "url": "/docs/linux/man/1-fstshortestdistance/", "title": "fstshortestdistance(1)", "description": "fstshortestdistance – find shortest distances in an FST"}
+{"id": 405623, "section": "1", "name": "fstshortestpath", "url": "/docs/linux/man/1-fstshortestpath/", "title": "fstshortestpath(1)", "description": "fstshortestpath – find shortest paths in an FST"}
+{"id": 405624, "section": "1", "name": "fstsymbols", "url": "/docs/linux/man/1-fstsymbols/", "title": "fstsymbols(1)", "description": "fstsymbols – manipulate FST symbol tables"}
+{"id": 405625, "section": "1", "name": "fstsynchronize", "url": "/docs/linux/man/1-fstsynchronize/", "title": "fstsynchronize(1)", "description": "fstsynchronize – synchronize an FST"}
+{"id": 405626, "section": "1", "name": "fsttopsort", "url": "/docs/linux/man/1-fsttopsort/", "title": "fsttopsort(1)", "description": "fsttopsort – topologically sort an FST"}
+{"id": 405627, "section": "1", "name": "fstunion", "url": "/docs/linux/man/1-fstunion/", "title": "fstunion(1)", "description": "fstunion – create the union of two FSTs"}
+{"id": 405628, "section": "1", "name": "fswatcher", "url": "/docs/linux/man/1-fswatcher/", "title": "fswatcher(1)", "description": "GWorkspace – GNUstep Workspace Manager"}
+{"id": 405629, "section": "1", "name": "ftangle", "url": "/docs/linux/man/1-ftangle/", "title": "ftangle(1)", "description": "ftangle,fweave – WEB processors for C, C++, Fortran, Ratfor, and TeX"}
+{"id": 405630, "section": "1", "name": "ftbench", "url": "/docs/linux/man/1-ftbench/", "title": "ftbench(1)", "description": "ftbench – benchmark some common FreeType paths"}
+{"id": 405631, "section": "1", "name": "ftdiff", "url": "/docs/linux/man/1-ftdiff/", "title": "ftdiff(1)", "description": "ftdiff – compare font hinting modes"}
+{"id": 405632, "section": "1", "name": "ftdump", "url": "/docs/linux/man/1-ftdump/", "title": "ftdump(1)", "description": "ftdump – simple font dumper"}
+{"id": 405633, "section": "1", "name": "ftgamma", "url": "/docs/linux/man/1-ftgamma/", "title": "ftgamma(1)", "description": "ftgamma – screen gamma calibration helper"}
+{"id": 405634, "section": "1", "name": "ftgrid", "url": "/docs/linux/man/1-ftgrid/", "title": "ftgrid(1)", "description": "ftgrid – simple glyph grid viewer"}
+{"id": 405635, "section": "1", "name": "ftlint", "url": "/docs/linux/man/1-ftlint/", "title": "ftlint(1)", "description": "ftlint – simple font tester"}
+{"id": 405636, "section": "1", "name": "ftmulti", "url": "/docs/linux/man/1-ftmulti/", "title": "ftmulti(1)", "description": "ftmulti – multiple masters font viewer"}
+{"id": 405637, "section": "1", "name": "ftpcopy", "url": "/docs/linux/man/1-ftpcopy/", "title": "ftpcopy(1)", "description": "ftpcopy – create and maintain a ftp mirror."}
+{"id": 405638, "section": "1", "name": "ftpcp", "url": "/docs/linux/man/1-ftpcp/", "title": "ftpcp(1)", "description": "ftpcp – copy files from a FTP server to the local machine"}
+{"id": 405639, "section": "1", "name": "ftpls", "url": "/docs/linux/man/1-ftpls/", "title": "ftpls(1)", "description": "ftpls – generate a ftp directory listing."}
+{"id": 405640, "section": "1", "name": "ftpsync-cron", "url": "/docs/linux/man/1-ftpsync-cron/", "title": "ftpsync-cron(1)", "description": "ftpsync-cron – Wrapper around ftpsync for use in cron(8)"}
+{"id": 405641, "section": "1", "name": "ftpsync", "url": "/docs/linux/man/1-ftpsync/", "title": "ftpsync(1)", "description": "ftpsync – Mirror Debian and Debian-like repositories of packages"}
+{"id": 405642, "section": "1", "name": "ftsdf", "url": "/docs/linux/man/1-ftsdf/", "title": "ftsdf(1)", "description": "ftsdf – an SDF viewer"}
+{"id": 405643, "section": "1", "name": "ftstring", "url": "/docs/linux/man/1-ftstring/", "title": "ftstring(1)", "description": "ftstring – string viewer"}
+{"id": 405644, "section": "1", "name": "ftvalid", "url": "/docs/linux/man/1-ftvalid/", "title": "ftvalid(1)", "description": "ftvalid – font layout table validator"}
+{"id": 405645, "section": "1", "name": "ftview", "url": "/docs/linux/man/1-ftview/", "title": "ftview(1)", "description": "ftview – simple glyph viewer"}
+{"id": 405646, "section": "1", "name": "fumon", "url": "/docs/linux/man/1-fumon/", "title": "fumon(1)", "description": "FUMon – Failed Units Monitor."}
+{"id": 405647, "section": "1", "name": "funnel", "url": "/docs/linux/man/1-funnel/", "title": "funnel(1)", "description": "funnel – split one pipe stream to one or more files or programs"}
+{"id": 405648, "section": "1", "name": "funpack", "url": "/docs/linux/man/1-funpack/", "title": "funpack(1)", "description": "funpack – FITS image decompression program"}
+{"id": 405649, "section": "1", "name": "fuse-ext2", "url": "/docs/linux/man/1-fuse-ext2/", "title": "fuse-ext2(1)", "description": "fuse-ext2 – fuse2fs compatibility wrapper"}
+{"id": 405650, "section": "1", "name": "fuse-overlayfs", "url": "/docs/linux/man/1-fuse-overlayfs/", "title": "fuse-overlayfs(1)", "description": "fuse-overlayfs – overlayfs FUSE implementation"}
+{"id": 405651, "section": "1", "name": "fuse2fs", "url": "/docs/linux/man/1-fuse2fs/", "title": "fuse2fs(1)", "description": "fuse2fs – FUSE file system client for ext2/ext3/ext4 file systems"}
+{"id": 405652, "section": "1", "name": "fuseext2", "url": "/docs/linux/man/1-fuseext2/", "title": "fuseext2(1)", "description": "fuse-ext2 – fuse2fs compatibility wrapper"}
+{"id": 405653, "section": "1", "name": "fuzznuc", "url": "/docs/linux/man/1-fuzznuc/", "title": "fuzznuc(1)", "description": "fuzznuc – Search for patterns in nucleotide sequences"}
+{"id": 405654, "section": "1", "name": "fuzzpro", "url": "/docs/linux/man/1-fuzzpro/", "title": "fuzzpro(1)", "description": "fuzzpro – Search for patterns in protein sequences"}
+{"id": 405655, "section": "1", "name": "fuzztran", "url": "/docs/linux/man/1-fuzztran/", "title": "fuzztran(1)", "description": "fuzztran – Search for patterns in protein sequences (translated)"}
+{"id": 405656, "section": "1", "name": "fvwm-crystal-apps", "url": "/docs/linux/man/1-fvwm-crystal-apps/", "title": "fvwm-crystal.apps(1)", "description": "fvwm-crystal.apps – fvwm-crystal panels and menus generator"}
+{"id": 405657, "section": "1", "name": "fvwm-crystal-generate-menu", "url": "/docs/linux/man/1-fvwm-crystal-generate-menu/", "title": "fvwm-crystal.generate-menu(1)", "description": "fvwm-crystal.generate-menu – generate FVWM-Crystal menu"}
+{"id": 405658, "section": "1", "name": "fvwm-crystal-infoline", "url": "/docs/linux/man/1-fvwm-crystal-infoline/", "title": "fvwm-crystal.infoline(1)", "description": "fvwm-crystal.infoline – gather various information about system"}
+{"id": 405659, "section": "1", "name": "fvwm-crystal-mplayer-wrapper", "url": "/docs/linux/man/1-fvwm-crystal-mplayer-wrapper/", "title": "fvwm-crystal.mplayer-wrapper(1)", "description": "fvwm-crystal.mplayer-wrapper – mplayer wrapper for fvwm-crystal"}
+{"id": 405660, "section": "1", "name": "fvwm-crystal-play-movies", "url": "/docs/linux/man/1-fvwm-crystal-play-movies/", "title": "fvwm-crystal.play-movies(1)", "description": "fvwm-crystal.play-movies – mplayer wrapper for fvwm-crystal"}
+{"id": 405661, "section": "1", "name": "fvwm-crystal-videomodeswitch", "url": "/docs/linux/man/1-fvwm-crystal-videomodeswitch/", "title": "fvwm-crystal.videomodeswitch+(1)", "description": "fvwm-crystal.videomodeswitch+ – xrandr wrapper for FVWM-Crystal"}
+{"id": 405662, "section": "1", "name": "fvwm-crystal-wallpaper", "url": "/docs/linux/man/1-fvwm-crystal-wallpaper/", "title": "fvwm-crystal.wallpaper(1)", "description": "fvwm-crystal.wallpaper – random wallpaper selector"}
+{"id": 405663, "section": "1", "name": "fvwm-crystal", "url": "/docs/linux/man/1-fvwm-crystal/", "title": "fvwm-crystal(1)", "description": "fvwm-crystal – Desktop environment based on fvwm2"}
+{"id": 405664, "section": "1", "name": "fvwm1", "url": "/docs/linux/man/1-fvwm1/", "title": "fvwm1(1)", "description": "fvwm1 – F(?) Virtual Window Manager for X11, version 1.x"}
+{"id": 405665, "section": "1", "name": "fvwm2-config", "url": "/docs/linux/man/1-fvwm2-config/", "title": "fvwm2-config(1)", "description": "fvwm-config – query an existing fvwm installation"}
+{"id": 405666, "section": "1", "name": "fvwm2-convert-2-6", "url": "/docs/linux/man/1-fvwm2-convert-2-6/", "title": "fvwm2-convert-2.6(1)", "description": "fvwm-convert-2.6 – convert fvwm 2.4.x configuration file to fvwm 2.6 style"}
+{"id": 405667, "section": "1", "name": "fvwm2", "url": "/docs/linux/man/1-fvwm2/", "title": "fvwm2(1)", "description": "Fvwm – F? Virtual Window Manager for X11"}
