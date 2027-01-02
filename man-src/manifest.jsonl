@@ -116418,3 +116418,208 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "1", "name": "scc-osd-launcher", "url": "/docs/linux/man/1-scc-osd-launcher/", "title": "scc-osd-launcher(1)", "description": "scc-osd-launcher – on-screen application launcher for sc-controller"}
+{"id": 411614, "section": "1", "name": "scc-osd-menu", "url": "/docs/linux/man/1-scc-osd-menu/", "title": "scc-osd-menu(1)", "description": "scc-osd-menu – on-screen menu for sc-controller"}
+{"id": 411615, "section": "1", "name": "scc-osd-message", "url": "/docs/linux/man/1-scc-osd-message/", "title": "scc-osd-message(1)", "description": "scc-osd-message – on-screen message display for sc-controller"}
+{"id": 411616, "section": "1", "name": "scc-osd-radial-menu", "url": "/docs/linux/man/1-scc-osd-radial-menu/", "title": "scc-osd-radial-menu(1)", "description": "scc-osd-radial-menu – on-screen radial menu for sc-controller"}
+{"id": 411617, "section": "1", "name": "scc-osd-show-bindings", "url": "/docs/linux/man/1-scc-osd-show-bindings/", "title": "scc-osd-show-bindings(1)", "description": "scc-osd-show-bindings – on-screen controller binding display for sc-controller"}
+{"id": 411618, "section": "1", "name": "sccstat", "url": "/docs/linux/man/1-sccstat/", "title": "sccstat(1)", "description": "sccstat – List statistics of a scc radio port"}
+{"id": 411619, "section": "1", "name": "sceneviewer", "url": "/docs/linux/man/1-sceneviewer/", "title": "SceneViewer(1)", "description": "SceneViewer – 3d editor and viewer for Inventor scenes"}
+{"id": 411620, "section": "1", "name": "scfg_make", "url": "/docs/linux/man/1-scfg_make/", "title": "scfg_make(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411621, "section": "1", "name": "scfg_parse", "url": "/docs/linux/man/1-scfg_parse/", "title": "scfg_parse(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411622, "section": "1", "name": "scfg_test", "url": "/docs/linux/man/1-scfg_test/", "title": "scfg_test(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411623, "section": "1", "name": "scfg_train", "url": "/docs/linux/man/1-scfg_train/", "title": "scfg_train(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411624, "section": "1", "name": "sch-rnd", "url": "/docs/linux/man/1-sch-rnd/", "title": "sch-rnd(1)", "description": "sch-rnd – Schematics editor"}
+{"id": 411625, "section": "1", "name": "schedrmt", "url": "/docs/linux/man/1-schedrmt/", "title": "schedrmt(1)", "description": "schedrmt – telnet based scheduler for LinuxCNC"}
+{"id": 411626, "section": "1", "name": "schedule", "url": "/docs/linux/man/1-schedule/", "title": "schedule(1)", "description": "schedule – generate schedule files for polar weather satellites"}
+{"id": 411627, "section": "1", "name": "schema2example", "url": "/docs/linux/man/1-schema2example/", "title": "schema2example(1)", "description": "schema2example – convert XML schema knowledge into Perl or XML examples"}
+{"id": 411628, "section": "1", "name": "schema2ldif", "url": "/docs/linux/man/1-schema2ldif/", "title": "schema2ldif(1)", "description": "schema2ldif – Tool for converting OpenLDAP-style schemas to the LDIF format"}
+{"id": 411629, "section": "1", "name": "scheme-r5rs-scheme48", "url": "/docs/linux/man/1-scheme-r5rs-scheme48/", "title": "scheme-r5rs.scheme48(1)", "description": "scheme-r5rs – Run a Scheme script in an R5RS environment"}
+{"id": 411630, "section": "1", "name": "scheme-script-chez", "url": "/docs/linux/man/1-scheme-script-chez/", "title": "scheme-script-chez(1)", "description": "chezscheme – Chez Scheme petite – Petite Chez Scheme"}
+{"id": 411631, "section": "1", "name": "scheme-script", "url": "/docs/linux/man/1-scheme-script/", "title": "scheme-script(1)", "description": "chezscheme – Chez Scheme petite – Petite Chez Scheme"}
+{"id": 411632, "section": "1", "name": "scheme-srfi-7-scheme48", "url": "/docs/linux/man/1-scheme-srfi-7-scheme48/", "title": "scheme-srfi-7.scheme48(1)", "description": "scheme-srfi-7 – Run a Scheme script in an SRFI 7 environment"}
+{"id": 411633, "section": "1", "name": "scheme-srfi-7", "url": "/docs/linux/man/1-scheme-srfi-7/", "title": "scheme-srfi-7(1)", "description": "?�????????�TQO�0?~ϯ8��n���XQ��:�Բ?U�=L��I.�YbG��*�~g�������}�����f�?��o�]?��u2��C?R��p��?�7����k^�E?���n?�)U[�\"𪂌7ƣ?̔̏���z�|�?�?E?!Լ���?L�?̬P�3([�~!0��?C�0��A�Ly2?��???l���z1��GI�m?M`?�Y�E?��!����?�yU!7ĕ?�T�-���[�P��-?..."}
+{"id": 411634, "section": "1", "name": "scheme", "url": "/docs/linux/man/1-scheme/", "title": "scheme(1)", "description": "chezscheme – Chez Scheme petite – Petite Chez Scheme"}
+{"id": 411635, "section": "1", "name": "scheme48-config", "url": "/docs/linux/man/1-scheme48-config/", "title": "scheme48-config(1)", "description": "scheme48-config – tool to list compile-time options of scheme48"}
+{"id": 411636, "section": "1", "name": "scheme48", "url": "/docs/linux/man/1-scheme48/", "title": "scheme48(1)", "description": "scheme48 – a Scheme interpreter"}
+{"id": 411637, "section": "1", "name": "schroot", "url": "/docs/linux/man/1-schroot/", "title": "schroot(1)", "description": "schroot – securely enter a chroot environment"}
+{"id": 411638, "section": "1", "name": "schwartzmon", "url": "/docs/linux/man/1-schwartzmon/", "title": "schwartzmon(1)", "description": "schwartzmon – monitor The Schwartz"}
+{"id": 411639, "section": "1", "name": "scilab-adv-cli", "url": "/docs/linux/man/1-scilab-adv-cli/", "title": "scilab-adv-cli(1)", "description": "scilab, scilab-cli and scilab-adv-cli – Scilab shell"}
+{"id": 411640, "section": "1", "name": "scilab-cli", "url": "/docs/linux/man/1-scilab-cli/", "title": "scilab-cli(1)", "description": "scilab, scilab-cli and scilab-adv-cli – Scilab shell"}
+{"id": 411641, "section": "1", "name": "scilab", "url": "/docs/linux/man/1-scilab/", "title": "scilab(1)", "description": "scilab, scilab-cli and scilab-adv-cli – Scilab shell"}
+{"id": 411642, "section": "1", "name": "scim-config-agent", "url": "/docs/linux/man/1-scim-config-agent/", "title": "scim-config-agent(1)", "description": "scim-config-agent – configuration manager for scim"}
+{"id": 411643, "section": "1", "name": "scim-setup", "url": "/docs/linux/man/1-scim-setup/", "title": "scim-setup(1)", "description": "scim-setup – scim setup"}
+{"id": 411644, "section": "1", "name": "scim", "url": "/docs/linux/man/1-scim/", "title": "scim(1)", "description": "scim – smart common input method"}
+{"id": 411645, "section": "1", "name": "scinotes", "url": "/docs/linux/man/1-scinotes/", "title": "scinotes(1)", "description": "scinotes – Scilab text editor"}
+{"id": 411646, "section": "1", "name": "sco-tester", "url": "/docs/linux/man/1-sco-tester/", "title": "sco-tester(1)", "description": "sco-tester – Kernel SCO implementation test tool"}
+{"id": 411647, "section": "1", "name": "scontrol-emulator", "url": "/docs/linux/man/1-scontrol-emulator/", "title": "scontrol-emulator(1)", "description": "slurm-client-emulator – client programs to emulate the SLURM (Simple Linux Utility for Resource Management), an open-source cluster resource management and job scheduling."}
+{"id": 411648, "section": "1", "name": "scontrol", "url": "/docs/linux/man/1-scontrol/", "title": "scontrol(1)", "description": "scontrol – view or modify Slurm configuration and state."}
+{"id": 411649, "section": "1", "name": "scopparse", "url": "/docs/linux/man/1-scopparse/", "title": "scopparse(1)", "description": "scopparse – Generate DCF file from raw SCOP files."}
+{"id": 411650, "section": "1", "name": "scorbot-er-3", "url": "/docs/linux/man/1-scorbot-er-3/", "title": "scorbot-er-3(1)", "description": "scorbot-er-3 – to link the Intellitek Scorbot educational robot to LinuxCNC"}
+{"id": 411651, "section": "1", "name": "scorealignment", "url": "/docs/linux/man/1-scorealignment/", "title": "scoreAlignment(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 411652, "section": "1", "name": "scot", "url": "/docs/linux/man/1-scot/", "title": "scot(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 411653, "section": "1", "name": "scotch_binaries", "url": "/docs/linux/man/1-scotch_binaries/", "title": "scotch_binaries(1)", "description": "scotch_esmumps, scotch_gbase, acpl, amk_grf, mcv – sundry Scotch binary commands"}
+{"id": 411654, "section": "1", "name": "scotch_esmumps", "url": "/docs/linux/man/1-scotch_esmumps/", "title": "scotch_esmumps(1)", "description": "scotch_esmumps – scotch command"}
+{"id": 411655, "section": "1", "name": "scout", "url": "/docs/linux/man/1-scout/", "title": "scout(1)", "description": "scout – Monitors the File Server process"}
+{"id": 411656, "section": "1", "name": "scp1", "url": "/docs/linux/man/1-scp1/", "title": "scp1(1)", "description": "scp – secure copy (remote file copy program)"}
+{"id": 411657, "section": "1", "name": "scramble", "url": "/docs/linux/man/1-scramble/", "title": "scramble(1)", "description": "scramble – Converts between the SAM, BAM and CRAM file formats."}
+{"id": 411658, "section": "1", "name": "scrappy", "url": "/docs/linux/man/1-scrappy/", "title": "scrappy(1)", "description": "scrappy – The Scrappy Command-Line Utility"}
+{"id": 411659, "section": "1", "name": "script6", "url": "/docs/linux/man/1-script6/", "title": "script6(1)", "description": "script6 – A tool to make complex IPv6 tasks easy script6 SCRIPT [PARAMETERS]"}
+{"id": 411660, "section": "1", "name": "scriptindex", "url": "/docs/linux/man/1-scriptindex/", "title": "scriptindex(1)", "description": "scriptindex – index arbitrary data as described by an index script"}
+{"id": 411661, "section": "1", "name": "scriptingclient", "url": "/docs/linux/man/1-scriptingclient/", "title": "scriptingclient(1)", "description": "scriptingclient – RSerPool Client (PU) for the Scripting service"}
+{"id": 411662, "section": "1", "name": "scriptingcontrol", "url": "/docs/linux/man/1-scriptingcontrol/", "title": "scriptingcontrol(1)", "description": "scriptingcontrol – Scripting Control script for the Scripting Service"}
+{"id": 411663, "section": "1", "name": "scriptingserviceexample", "url": "/docs/linux/man/1-scriptingserviceexample/", "title": "scriptingserviceexample(1)", "description": "scriptingserviceexample – Example client script for the Scripting Service"}
+{"id": 411664, "section": "1", "name": "scriptisto-build", "url": "/docs/linux/man/1-scriptisto-build/", "title": "scriptisto-build(1)", "description": "scriptisto-build – Build a script without running"}
+{"id": 411665, "section": "1", "name": "scriptisto-cache-clean", "url": "/docs/linux/man/1-scriptisto-cache-clean/", "title": "scriptisto-cache-clean(1)", "description": "scriptisto-cache-clean – Clean the cache for a particular script. Removes the cache directory. Removes the Docker image/volume if they exist, but does not prune"}
+{"id": 411666, "section": "1", "name": "scriptisto-cache-get", "url": "/docs/linux/man/1-scriptisto-cache-get/", "title": "scriptisto-cache-get(1)", "description": "scriptisto-cache-get – Shows a particular item from \"info\" by name"}
+{"id": 411667, "section": "1", "name": "scriptisto-cache-info", "url": "/docs/linux/man/1-scriptisto-cache-info/", "title": "scriptisto-cache-info(1)", "description": "scriptisto-cache-info – Shows information about the cache directory for the script"}
+{"id": 411668, "section": "1", "name": "scriptisto-cache", "url": "/docs/linux/man/1-scriptisto-cache/", "title": "scriptisto-cache(1)", "description": "scriptisto-cache – Build cache operations"}
+{"id": 411669, "section": "1", "name": "scriptisto-new", "url": "/docs/linux/man/1-scriptisto-new/", "title": "scriptisto-new(1)", "description": "scriptisto-new – Prints an example starting script in a programming language of your choice"}
+{"id": 411670, "section": "1", "name": "scriptisto-template-edit", "url": "/docs/linux/man/1-scriptisto-template-edit/", "title": "scriptisto-template-edit(1)", "description": "scriptisto-template-edit – Opens an editor to modify an existing template, nice for quick edits"}
+{"id": 411671, "section": "1", "name": "scriptisto-template-import", "url": "/docs/linux/man/1-scriptisto-template-import/", "title": "scriptisto-template-import(1)", "description": "scriptisto-template-import – Imports a template from file"}
+{"id": 411672, "section": "1", "name": "scriptisto-template-ls", "url": "/docs/linux/man/1-scriptisto-template-ls/", "title": "scriptisto-template-ls(1)", "description": "scriptisto-template-ls – List all templates"}
+{"id": 411673, "section": "1", "name": "scriptisto-template-rm", "url": "/docs/linux/man/1-scriptisto-template-rm/", "title": "scriptisto-template-rm(1)", "description": "scriptisto-template-rm – Remove a custom template or reset it to the built-in contents"}
+{"id": 411674, "section": "1", "name": "scriptisto-template", "url": "/docs/linux/man/1-scriptisto-template/", "title": "scriptisto-template(1)", "description": "scriptisto-template – Manage custom script templates"}
+{"id": 411675, "section": "1", "name": "scriptisto", "url": "/docs/linux/man/1-scriptisto/", "title": "scriptisto(1)", "description": "scriptisto – A 'shebang-interpreter' for compiled languages"}
+{"id": 411676, "section": "1", "name": "scriv-collect", "url": "/docs/linux/man/1-scriv-collect/", "title": "scriv-collect(1)", "description": "scriv-collect – Collect and combine fragments into the..."}
+{"id": 411677, "section": "1", "name": "scriv-create", "url": "/docs/linux/man/1-scriv-create/", "title": "scriv-create(1)", "description": "scriv-create – Create a new changelog fragment."}
+{"id": 411678, "section": "1", "name": "scriv-github-release", "url": "/docs/linux/man/1-scriv-github-release/", "title": "scriv-github-release(1)", "description": "scriv-github-release – Create GitHub releases from the changelog."}
+{"id": 411679, "section": "1", "name": "scriv-print", "url": "/docs/linux/man/1-scriv-print/", "title": "scriv-print(1)", "description": "scriv-print – Print collected fragments, or print an..."}
+{"id": 411680, "section": "1", "name": "scriv", "url": "/docs/linux/man/1-scriv/", "title": "scriv(1)", "description": "scriv – Manage changelogs."}
+{"id": 411681, "section": "1", "name": "scrobbler-helper", "url": "/docs/linux/man/1-scrobbler-helper/", "title": "scrobbler-helper(1)", "description": "scrobbler-helper – submit a track to AudioScrobbler"}
+{"id": 411682, "section": "1", "name": "scrontab", "url": "/docs/linux/man/1-scrontab/", "title": "scrontab(1)", "description": "scrontab – manage Slurm crontab files"}
+{"id": 411683, "section": "1", "name": "scrub-files", "url": "/docs/linux/man/1-scrub-files/", "title": "scrub-files(1)", "description": "scrub-files – securely erase files by filling with random data first."}
+{"id": 411684, "section": "1", "name": "scrun", "url": "/docs/linux/man/1-scrun/", "title": "scrun(1)", "description": "scrun – an OCI runtime proxy for Slurm."}
+{"id": 411685, "section": "1", "name": "scsort", "url": "/docs/linux/man/1-scsort/", "title": "scsort(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 411686, "section": "1", "name": "scss", "url": "/docs/linux/man/1-scss/", "title": "scss(1)", "description": "Ruby – Scss compiles CSS from SCSS (Sassy CSS) files"}
+{"id": 411687, "section": "1", "name": "sctp_darn", "url": "/docs/linux/man/1-sctp_darn/", "title": "sctp_darn(1)", "description": "sctp_darn – Send and receive messages via SCTP"}
+{"id": 411688, "section": "1", "name": "sctp_test", "url": "/docs/linux/man/1-sctp_test/", "title": "sctp_test(1)", "description": "sctp_test – Send and receive messages via SCTP"}
+{"id": 411689, "section": "1", "name": "sd-c", "url": "/docs/linux/man/1-sd-c/", "title": "sd-c(1)", "description": "sd-eng, sd-engf, sd-c – text watermarking and watermark recovery"}
+{"id": 411690, "section": "1", "name": "sd-eng", "url": "/docs/linux/man/1-sd-eng/", "title": "sd-eng(1)", "description": "sd-eng, sd-engf, sd-c – text watermarking and watermark recovery"}
+{"id": 411691, "section": "1", "name": "sd-engf", "url": "/docs/linux/man/1-sd-engf/", "title": "sd-engf(1)", "description": "sd-eng, sd-engf, sd-c – text watermarking and watermark recovery"}
+{"id": 411692, "section": "1", "name": "sdar", "url": "/docs/linux/man/1-sdar/", "title": "sdar(1)", "description": "sdar – create, modify, and extract from archives. A part of SDCC"}
+{"id": 411693, "section": "1", "name": "sdas390", "url": "/docs/linux/man/1-sdas390/", "title": "sdas390(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411694, "section": "1", "name": "sdas6500", "url": "/docs/linux/man/1-sdas6500/", "title": "sdas6500(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411695, "section": "1", "name": "sdas6808", "url": "/docs/linux/man/1-sdas6808/", "title": "sdas6808(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411696, "section": "1", "name": "sdas8051", "url": "/docs/linux/man/1-sdas8051/", "title": "sdas8051(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411697, "section": "1", "name": "sdasf8", "url": "/docs/linux/man/1-sdasf8/", "title": "sdasf8(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411698, "section": "1", "name": "sdasgb", "url": "/docs/linux/man/1-sdasgb/", "title": "sdasgb(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411699, "section": "1", "name": "sdasrab", "url": "/docs/linux/man/1-sdasrab/", "title": "sdasrab(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411700, "section": "1", "name": "sdasstm8", "url": "/docs/linux/man/1-sdasstm8/", "title": "sdasstm8(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411701, "section": "1", "name": "sdastlcs90", "url": "/docs/linux/man/1-sdastlcs90/", "title": "sdastlcs90(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411702, "section": "1", "name": "sdasz80", "url": "/docs/linux/man/1-sdasz80/", "title": "sdasz80(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411703, "section": "1", "name": "sdcc", "url": "/docs/linux/man/1-sdcc/", "title": "sdcc(1)", "description": "sdcc – Small Device C Compiler"}
+{"id": 411704, "section": "1", "name": "sdcdb", "url": "/docs/linux/man/1-sdcdb/", "title": "sdcdb(1)", "description": "sdcdb – Source debugger for SDCC"}
+{"id": 411705, "section": "1", "name": "sdcpp", "url": "/docs/linux/man/1-sdcpp/", "title": "sdcpp(1)", "description": "sdcpp – C preprocessor for SDCC"}
+{"id": 411706, "section": "1", "name": "sdf-to-smi", "url": "/docs/linux/man/1-sdf-to-smi/", "title": "sdf-to-smi(1)", "description": "sdf-to-smi – convert SDF to SMILES"}
+{"id": 411707, "section": "1", "name": "sdf", "url": "/docs/linux/man/1-sdf/", "title": "sdf(1)", "description": "sdf – SDF Conversion Utility"}
+{"id": 411708, "section": "1", "name": "sdf_add_cod_data", "url": "/docs/linux/man/1-sdf_add_cod_data/", "title": "sdf_add_cod_data(1)", "description": "sdf_add_cod_data – append COD-specific meta-information to an SDF file in a format suitable for PubChem."}
+{"id": 411709, "section": "1", "name": "sdfapi", "url": "/docs/linux/man/1-sdfapi/", "title": "sdfapi(1)", "description": "sdfapi – API Extraction Utility"}
+{"id": 411710, "section": "1", "name": "sdfbatch", "url": "/docs/linux/man/1-sdfbatch/", "title": "sdfbatch(1)", "description": "sdfbatch – Batch Processing Utility"}
+{"id": 411711, "section": "1", "name": "sdfcli", "url": "/docs/linux/man/1-sdfcli/", "title": "sdfcli(1)", "description": "sdfcli – Command Line Interface Utility"}
+{"id": 411712, "section": "1", "name": "sdfget", "url": "/docs/linux/man/1-sdfget/", "title": "sdfget(1)", "description": "sdfget – Documentation Extraction Utility"}
+{"id": 411713, "section": "1", "name": "sdiag-emulator", "url": "/docs/linux/man/1-sdiag-emulator/", "title": "sdiag-emulator(1)", "description": "slurm-client-emulator – client programs to emulate the SLURM (Simple Linux Utility for Resource Management), an open-source cluster resource management and job scheduling."}
+{"id": 411714, "section": "1", "name": "sdiag", "url": "/docs/linux/man/1-sdiag/", "title": "sdiag(1)", "description": "sdiag – Scheduling diagnostic tool for Slurm"}
+{"id": 411715, "section": "1", "name": "sdif2ad", "url": "/docs/linux/man/1-sdif2ad/", "title": "sdif2ad(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 411716, "section": "1", "name": "sdld", "url": "/docs/linux/man/1-sdld/", "title": "sdld(1)", "description": "SDLD – companion linker for the ASxxxx assemblers."}
+{"id": 411717, "section": "1", "name": "sdldpdk", "url": "/docs/linux/man/1-sdldpdk/", "title": "sdldpdk(1)", "description": "ASxxxx – Series of microprocessor cross assemblers for SDCC."}
+{"id": 411718, "section": "1", "name": "sdm845-debugcc", "url": "/docs/linux/man/1-sdm845-debugcc/", "title": "sdm845-debugcc(1)", "description": "debugcc – inspect Qualcomm clock controller configuration"}
+{"id": 411719, "section": "1", "name": "sdml-convert", "url": "/docs/linux/man/1-sdml-convert/", "title": "sdml-convert(1)", "description": "sdml convert – Convert a module into an alternate representation."}
+{"id": 411720, "section": "1", "name": "sdml-deps", "url": "/docs/linux/man/1-sdml-deps/", "title": "sdml-deps(1)", "description": "sdml deps – Show a module's imported dependencies."}
+{"id": 411721, "section": "1", "name": "sdml-doc-book", "url": "/docs/linux/man/1-sdml-doc-book/", "title": "sdml-doc-book(1)", "description": "sdml doc-book – Produce structured documentation for a set of modules"}
+{"id": 411722, "section": "1", "name": "sdml-doc", "url": "/docs/linux/man/1-sdml-doc/", "title": "sdml-doc(1)", "description": "sdml doc – Produce structured documentation for a module."}
+{"id": 411723, "section": "1", "name": "sdml-draw", "url": "/docs/linux/man/1-sdml-draw/", "title": "sdml-draw(1)", "description": "sdml draw – Draw diagrams from a module."}
+{"id": 411724, "section": "1", "name": "sdml-generate", "url": "/docs/linux/man/1-sdml-generate/", "title": "sdml-generate(1)", "description": "sdml generate – Generate content using Tera templates"}
+{"id": 411725, "section": "1", "name": "sdml-highlight", "url": "/docs/linux/man/1-sdml-highlight/", "title": "sdml-highlight(1)", "description": "sdml highlight – Syntax highlight a module source."}
+{"id": 411726, "section": "1", "name": "sdml-tags", "url": "/docs/linux/man/1-sdml-tags/", "title": "sdml-tags(1)", "description": "sdml tags – Extract tags from a module."}
+{"id": 411727, "section": "1", "name": "sdml-validate", "url": "/docs/linux/man/1-sdml-validate/", "title": "sdml-validate(1)", "description": "sdml validate – Validate that a module is correct."}
+{"id": 411728, "section": "1", "name": "sdml-versions", "url": "/docs/linux/man/1-sdml-versions/", "title": "sdml-versions(1)", "description": "sdml versions – Show tool and library versions."}
+{"id": 411729, "section": "1", "name": "sdml-view", "url": "/docs/linux/man/1-sdml-view/", "title": "sdml-view(1)", "description": "sdml view – View formatted module source."}
+{"id": 411730, "section": "1", "name": "sdml", "url": "/docs/linux/man/1-sdml/", "title": "sdml(1)", "description": "sdml – Rust CLI for Simple Domain Modeling Language (SDML)"}
+{"id": 411731, "section": "1", "name": "sdngen", "url": "/docs/linux/man/1-sdngen/", "title": "sdngen(1)", "description": "sdngen – SDF Tuning File Generator"}
+{"id": 411732, "section": "1", "name": "sdnm", "url": "/docs/linux/man/1-sdnm/", "title": "sdnm(1)", "description": "sdnm – list symbols from object files. A part of SDCC"}
+{"id": 411733, "section": "1", "name": "sdobjcopy", "url": "/docs/linux/man/1-sdobjcopy/", "title": "sdobjcopy(1)", "description": "sdobjcopy – copy and translate object files. A part of SDCC"}
+{"id": 411734, "section": "1", "name": "sdranlib", "url": "/docs/linux/man/1-sdranlib/", "title": "sdranlib(1)", "description": "sdranlib – Generate an index to speed access to archives"}
+{"id": 411735, "section": "1", "name": "sds", "url": "/docs/linux/man/1-sds/", "title": "sds(1)", "description": "sds – simulate a SDS 940 computer"}
+{"id": 411736, "section": "1", "name": "sdsdump", "url": "/docs/linux/man/1-sdsdump/", "title": "sdsdump(1)", "description": "sdsdump – magtape conversion utility"}
+{"id": 411737, "section": "1", "name": "search", "url": "/docs/linux/man/1-search/", "title": "search++(1)", "description": "search++ – SWISH++ searcher"}
+{"id": 411738, "section": "1", "name": "search_overview", "url": "/docs/linux/man/1-search_overview/", "title": "search_overview(1)", "description": "search_overview – Render a SearchIO parser report into a simple overview graphic"}
+{"id": 411739, "section": "1", "name": "searchd", "url": "/docs/linux/man/1-searchd/", "title": "searchd(1)", "description": "searchd – Sphinxsearch network daemon."}
+{"id": 411740, "section": "1", "name": "searchtool", "url": "/docs/linux/man/1-searchtool/", "title": "searchtool(1)", "description": "GWorkspace – GNUstep Workspace Manager"}
+{"id": 411741, "section": "1", "name": "seccure-decrypt", "url": "/docs/linux/man/1-seccure-decrypt/", "title": "seccure-decrypt(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411742, "section": "1", "name": "seccure-dh", "url": "/docs/linux/man/1-seccure-dh/", "title": "seccure-dh(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411743, "section": "1", "name": "seccure-encrypt", "url": "/docs/linux/man/1-seccure-encrypt/", "title": "seccure-encrypt(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411744, "section": "1", "name": "seccure-key", "url": "/docs/linux/man/1-seccure-key/", "title": "seccure-key(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411745, "section": "1", "name": "seccure-sign", "url": "/docs/linux/man/1-seccure-sign/", "title": "seccure-sign(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411746, "section": "1", "name": "seccure-signcrypt", "url": "/docs/linux/man/1-seccure-signcrypt/", "title": "seccure-signcrypt(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411747, "section": "1", "name": "seccure-veridec", "url": "/docs/linux/man/1-seccure-veridec/", "title": "seccure-veridec(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411748, "section": "1", "name": "seccure-verify", "url": "/docs/linux/man/1-seccure-verify/", "title": "seccure-verify(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411749, "section": "1", "name": "seccure", "url": "/docs/linux/man/1-seccure/", "title": "seccure(1)", "description": "seccure – SECCURE Elliptic Curve Crypto Utility for Reliable Encryption"}
+{"id": 411750, "section": "1", "name": "seealso", "url": "/docs/linux/man/1-seealso/", "title": "seealso(1)", "description": "seealso – Finds programs with similar function to a specified program"}
+{"id": 411751, "section": "1", "name": "seeded-in-ubuntu", "url": "/docs/linux/man/1-seeded-in-ubuntu/", "title": "seeded-in-ubuntu(1)", "description": "seeded-in-ubuntu – Determine whether a package is safe to upload during a freeze"}
+{"id": 411752, "section": "1", "name": "seer", "url": "/docs/linux/man/1-seer/", "title": "seer(1)", "description": "seer – sequence element enrichment analysis"}
+{"id": 411753, "section": "1", "name": "seg-fault", "url": "/docs/linux/man/1-seg-fault/", "title": "seg-fault(1)", "description": "seg-fault – try to write to address zero and crash"}
+{"id": 411754, "section": "1", "name": "segmentfst", "url": "/docs/linux/man/1-segmentfst/", "title": "segmentFst(1)", "description": "segmentFst"}
+{"id": 411755, "section": "1", "name": "segmentihs", "url": "/docs/linux/man/1-segmentihs/", "title": "segmentIhs(1)", "description": "segmentIhs"}
+{"id": 411756, "section": "1", "name": "select_all_rbcontig-pl", "url": "/docs/linux/man/1-select_all_rbcontig-pl/", "title": "select_all_rbcontig.pl(1)", "description": "select_all_rbcontig.pl – select all rbcontig"}
+{"id": 411757, "section": "1", "name": "select_best_rbcontig-pl", "url": "/docs/linux/man/1-select_best_rbcontig-pl/", "title": "select_best_rbcontig.pl(1)", "description": "select_best_rbcontig.pl – select best rbcontig"}
+{"id": 411758, "section": "1", "name": "select_best_rbcontig_plus_read1-pl", "url": "/docs/linux/man/1-select_best_rbcontig_plus_read1-pl/", "title": "select_best_rbcontig_plus_read1.pl(1)", "description": "select_best_rbcontig_plus_read1.pl – select best rbcontig plus read1"}
+{"id": 411759, "section": "1", "name": "select_sec_rbcontig-pl", "url": "/docs/linux/man/1-select_sec_rbcontig-pl/", "title": "select_sec_rbcontig.pl(1)", "description": "select_sec_rbcontig.pl – select second rbcontig"}
+{"id": 411760, "section": "1", "name": "sellstock-cli", "url": "/docs/linux/man/1-sellstock-cli/", "title": "sellstock-cli(1)", "description": "sellstock-cli – record FIFO stock or commodity sales"}
+{"id": 411761, "section": "1", "name": "send-reminders", "url": "/docs/linux/man/1-send-reminders/", "title": "send-reminders(1)", "description": "send-reminders – send email reminders for special occasions"}
+{"id": 411762, "section": "1", "name": "send2trash", "url": "/docs/linux/man/1-send2trash/", "title": "send2trash(1)", "description": "send2trash – send files to the trash"}
+{"id": 411763, "section": "1", "name": "sendemail", "url": "/docs/linux/man/1-sendemail/", "title": "sendEmail(1)", "description": "SendEmail – Lightweight, command line SMTP email client"}
+{"id": 411764, "section": "1", "name": "sendkeys", "url": "/docs/linux/man/1-sendkeys/", "title": "sendkeys(1)", "description": "sendkeys – send input events based on pins or scancodes from HAL"}
+{"id": 411765, "section": "1", "name": "sense_csv", "url": "/docs/linux/man/1-sense_csv/", "title": "sense_csv(1)", "description": "sense_csv – Sense HAT CSV conversion tool"}
+{"id": 411766, "section": "1", "name": "sense_emu_gui", "url": "/docs/linux/man/1-sense_emu_gui/", "title": "sense_emu_gui(1)", "description": "sense_emu_gui – Sense HAT emulator"}
+{"id": 411767, "section": "1", "name": "sense_play", "url": "/docs/linux/man/1-sense_play/", "title": "sense_play(1)", "description": "sense_play – Sense HAT emulator playback"}
+{"id": 411768, "section": "1", "name": "sense_rec", "url": "/docs/linux/man/1-sense_rec/", "title": "sense_rec(1)", "description": "sense_rec – Sense HAT data recorder"}
+{"id": 411769, "section": "1", "name": "sepl", "url": "/docs/linux/man/1-sepl/", "title": "sepl(1)", "description": "\"sepl\" – a Term::ReadLine-based Sepia interactive shell."}
+{"id": 411770, "section": "1", "name": "seqalign", "url": "/docs/linux/man/1-seqalign/", "title": "seqalign(1)", "description": "seqalign – Extend alignments (DAF file) with sequences (DHF file)."}
+{"id": 411771, "section": "1", "name": "seqan_tcoffee", "url": "/docs/linux/man/1-seqan_tcoffee/", "title": "seqan_tcoffee(1)", "description": "seqan_tcoffee – Multiple sequence alignment"}
+{"id": 411772, "section": "1", "name": "seqcount", "url": "/docs/linux/man/1-seqcount/", "title": "seqcount(1)", "description": "seqcount – Reads and counts sequences"}
+{"id": 411773, "section": "1", "name": "seqdist", "url": "/docs/linux/man/1-seqdist/", "title": "SeqDist(1)", "description": "AmpliconNoise – remove noise from high throughput nucleotide sequence data"}
+{"id": 411774, "section": "1", "name": "seqfraggle", "url": "/docs/linux/man/1-seqfraggle/", "title": "seqfraggle(1)", "description": "seqfraggle – Removes fragment sequences from DHF files."}
+{"id": 411775, "section": "1", "name": "seqgo", "url": "/docs/linux/man/1-seqgo/", "title": "seqgo(1)", "description": "seqgo – Extract a list of GO terms from a sequence entry"}
+{"id": 411776, "section": "1", "name": "seqinfo", "url": "/docs/linux/man/1-seqinfo/", "title": "seqinfo(1)", "description": "seqinfo – Returns sequence information"}
+{"id": 411777, "section": "1", "name": "seqmatchall", "url": "/docs/linux/man/1-seqmatchall/", "title": "seqmatchall(1)", "description": "seqmatchall – All-against-all word comparison of a sequence set"}
+{"id": 411778, "section": "1", "name": "seqnoise", "url": "/docs/linux/man/1-seqnoise/", "title": "SeqNoise(1)", "description": "AmpliconNoise – remove noise from high throughput nucleotide sequence data"}
+{"id": 411779, "section": "1", "name": "seqnr", "url": "/docs/linux/man/1-seqnr/", "title": "seqnr(1)", "description": "seqnr – Removes redundancy from DHF files."}
+{"id": 411780, "section": "1", "name": "seqret", "url": "/docs/linux/man/1-seqret/", "title": "seqret(1)", "description": "seqret – Reads and writes (returns) sequences"}
+{"id": 411781, "section": "1", "name": "seqretall", "url": "/docs/linux/man/1-seqretall/", "title": "seqretall(1)", "description": "seqretall – Reads and writes (returns) a set of sequences one at a time"}
+{"id": 411782, "section": "1", "name": "seqretallfeat", "url": "/docs/linux/man/1-seqretallfeat/", "title": "seqretallfeat(1)", "description": "seqretallfeat – Reads and writes (returns) one or more sequences"}
+{"id": 411783, "section": "1", "name": "seqretset", "url": "/docs/linux/man/1-seqretset/", "title": "seqretset(1)", "description": "seqretset – Reads and writes (returns) a set of sequences all at once"}
+{"id": 411784, "section": "1", "name": "seqretsetall", "url": "/docs/linux/man/1-seqretsetall/", "title": "seqretsetall(1)", "description": "seqretsetall – Reads and writes (returns) many sets of sequences"}
+{"id": 411785, "section": "1", "name": "seqretsingle", "url": "/docs/linux/man/1-seqretsingle/", "title": "seqretsingle(1)", "description": "seqretsingle – Reads and writes (returns) a single sequence"}
+{"id": 411786, "section": "1", "name": "seqretsplit", "url": "/docs/linux/man/1-seqretsplit/", "title": "seqretsplit(1)", "description": "seqretsplit – Reads sequences and writes them to individual files"}
+{"id": 411787, "section": "1", "name": "seqrettype", "url": "/docs/linux/man/1-seqrettype/", "title": "seqrettype(1)", "description": "seqrettype – Reads and writes (returns) sequences"}
+{"id": 411788, "section": "1", "name": "seqsearch", "url": "/docs/linux/man/1-seqsearch/", "title": "seqsearch(1)", "description": "seqsearch – Generate PSI-BLAST hits (DHF file) from a DAF file."}
+{"id": 411789, "section": "1", "name": "seqsort", "url": "/docs/linux/man/1-seqsort/", "title": "seqsort(1)", "description": "seqsort – Remove ambiguous classified sequences from DHF files."}
+{"id": 411790, "section": "1", "name": "seqsplit", "url": "/docs/linux/man/1-seqsplit/", "title": "seqsplit(1)", "description": "seqsplit – split seqs into chunks of defined size and overlap"}
+{"id": 411791, "section": "1", "name": "seqstat", "url": "/docs/linux/man/1-seqstat/", "title": "seqstat(1)", "description": "seqstat reads a sequence file seqfile and shows a number of simple statistics about it."}
+{"id": 411792, "section": "1", "name": "seqtax", "url": "/docs/linux/man/1-seqtax/", "title": "seqtax(1)", "description": "seqtax – Extract a list of taxonomy ids from a sequence entry"}
+{"id": 411793, "section": "1", "name": "seqtk", "url": "/docs/linux/man/1-seqtk/", "title": "seqtk(1)", "description": "seqtk – sampling, trimming, fastq2fasta, subsequence, reverse complement"}
+{"id": 411794, "section": "1", "name": "sequencediversity", "url": "/docs/linux/man/1-sequencediversity/", "title": "sequenceDiversity(1)", "description": "sequenceDiversity"}
+{"id": 411795, "section": "1", "name": "sequin", "url": "/docs/linux/man/1-sequin/", "title": "sequin(1)", "description": "Psequin – submit sequences to Genbank, EMBL, and DDBJ"}
+{"id": 411796, "section": "1", "name": "seqwords", "url": "/docs/linux/man/1-seqwords/", "title": "seqwords(1)", "description": "seqwords – Generates DHF files from keyword search of UniProt."}
+{"id": 411797, "section": "1", "name": "seqxref", "url": "/docs/linux/man/1-seqxref/", "title": "seqxref(1)", "description": "seqxref – Retrieve all database cross-references for a sequence entry"}
+{"id": 411798, "section": "1", "name": "seqxrefall", "url": "/docs/linux/man/1-seqxrefall/", "title": "seqxrefall(1)", "description": "seqxrefall – Retrieve all cross-references for a sequence record"}
+{"id": 411799, "section": "1", "name": "seqxrefget", "url": "/docs/linux/man/1-seqxrefget/", "title": "seqxrefget(1)", "description": "seqxrefget – Retrieve all cross-referenced data for a sequence entry"}
+{"id": 411800, "section": "1", "name": "servertell", "url": "/docs/linux/man/1-servertell/", "title": "servertell(1)", "description": "servertell – Display information about a public server"}
+{"id": 411801, "section": "1", "name": "session-token", "url": "/docs/linux/man/1-session-token/", "title": "session-token(1)", "description": "session-token – command-line script for generating session tokens"}
+{"id": 411802, "section": "1", "name": "setbfree", "url": "/docs/linux/man/1-setbfree/", "title": "setBfree(1)", "description": "setBfree – DSP tonewheel organ"}
+{"id": 411803, "section": "1", "name": "setbfreeui", "url": "/docs/linux/man/1-setbfreeui/", "title": "setBfreeUI(1)", "description": "setBfree – DSP tonewheel organ Graphical User Interface"}
+{"id": 411804, "section": "1", "name": "setfdprm", "url": "/docs/linux/man/1-setfdprm/", "title": "setfdprm(1)", "description": "setfdprm – sets user-provided floppy disk parameters"}
+{"id": 411805, "section": "1", "name": "setfondname", "url": "/docs/linux/man/1-setfondname/", "title": "setfondname(1)", "description": "setfondname – sets FOND name"}
+{"id": 411806, "section": "1", "name": "setforward", "url": "/docs/linux/man/1-setforward/", "title": "setforward(1)", "description": "setforward – create a forwarding database"}
+{"id": 411807, "section": "1", "name": "seticons", "url": "/docs/linux/man/1-seticons/", "title": "seticons(1)", "description": "seticons – sets the icon images used in Window Maker"}
+{"id": 411808, "section": "1", "name": "setmaillist", "url": "/docs/linux/man/1-setmaillist/", "title": "setmaillist(1)", "description": "setmaillist – create a binary mailing list"}
+{"id": 411809, "section": "1", "name": "setpdfbackground", "url": "/docs/linux/man/1-setpdfbackground/", "title": "setpdfbackground(1)", "description": "setpdfbackground – Apply a background color to a PDF page"}
+{"id": 411810, "section": "1", "name": "setpdfpage", "url": "/docs/linux/man/1-setpdfpage/", "title": "setpdfpage(1)", "description": "setpdfpage – Replace a page of PDF layout"}
+{"id": 411811, "section": "1", "name": "setstyle", "url": "/docs/linux/man/1-setstyle/", "title": "setstyle(1)", "description": "setstyle – set style related options for Window Maker or loads a theme"}
+{"id": 411812, "section": "1", "name": "settle-ls", "url": "/docs/linux/man/1-settle-ls/", "title": "settle-ls(1)", "description": "settle ls – list things not related to notes"}
+{"id": 411813, "section": "1", "name": "settle-query", "url": "/docs/linux/man/1-settle-query/", "title": "settle-query(1)", "description": "settle query – query the database"}
+{"id": 411814, "section": "1", "name": "settle-sync", "url": "/docs/linux/man/1-settle-sync/", "title": "settle-sync(1)", "description": "settle sync – sync the database"}
+{"id": 411815, "section": "1", "name": "settle", "url": "/docs/linux/man/1-settle/", "title": "settle(1)", "description": "settle – CLI tool to manage a digital Zettelkasten"}
+{"id": 411816, "section": "1", "name": "setuid", "url": "/docs/linux/man/1-setuid/", "title": "setuid(1)", "description": "setuid – run a command with a different uid."}
+{"id": 411817, "section": "1", "name": "setup-packaging-environment", "url": "/docs/linux/man/1-setup-packaging-environment/", "title": "setup-packaging-environment(1)", "description": "setup-packaging-environment – helps one to get started with Ubuntu development"}
