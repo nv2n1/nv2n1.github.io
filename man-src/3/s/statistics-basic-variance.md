@@ -1,0 +1,41 @@
+---
+title: "Statistics::Basic::Variance(3)"
+name: "statistics-basic-variance"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-statistics-basic-variance/"
+description: "Statistics::Basic::Variance – find the variance of a list"
+---
+
+<p>Statistics::Basic::Variance – find the variance of a list</p> <h2>SYNOPSIS</h2>
+<p>Invoke it this way:</p><pre><code>    my $variance = variance(1,2,3);</code></pre><p>Or this way:</p><pre><code>    my $v1  = vector(1,2,3);
+    my $var = var($v1);</code></pre><p>And then either query the values or print them like so:</p><pre><code>    print "The variance of $v1: $variance\n";
+    my $vq = $var-&gt;query;
+    my $v0 = 0+$var;</code></pre><p>Create a 20 point "moving" variance like so:</p><pre><code>    use Statistics::Basic qw(:all nofill);
+    my $sth = $dbh-&gt;prepare("select col1 from data where something");
+    my $len = 20;
+    my $var = var()-&gt;set_size($len);
+    $sth-&gt;execute or die $dbh-&gt;errstr;
+    $sth-&gt;bind_columns( my $val ) or die $dbh-&gt;errstr;
+    while( $sth-&gt;fetch ) {
+        $var-&gt;insert( $val );
+        if( defined( my $v = $var-&gt;query ) ) {
+            print "Variance: $v\n";
+        }
+        # This would also work:
+        # print "Variance: $v\n" if $var-&gt;query_filled;
+    }</code></pre><h2>METHODS</h2>
+<dl> 
+<dt><b></b><b>new()</b><b></b></dt> 
+<dd>The constructor takes a list of values, a single array ref, or a single Statistics::Basic::Vector as arguments. It returns a Statistics::Basic::Variance object. <p>Note: normally you'd use the <b>mean()</b> constructor, rather than building these by hand using &quot;new()&quot;.</p> </dd> 
+<dt><b></b><b>query_mean()</b><b></b></dt> 
+<dd>Returns the Statistics::Basic::Mean object used in the variance computation.</dd> 
+<dt><b></b><b>_OVB::import()</b><b></b></dt> 
+<dd>This module also inherits all the overloads and methods from Statistics::Basic::_OneVectorBase.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Paul Miller &quot;&lt;jettero@cpan.org&gt;&quot;</p>
+<p>I am using this software in my own projects... If you find bugs, please please please let me know. :) Actually, let me know if you find it handy at all. Half the fun of releasing this stuff is knowing that people use it.</p> <h2>OVERLOADS</h2>
+<p>This object is overloaded. It tries to return an appropriate string for the calculation or the value of the computation in numeric context.</p>
+<p>In boolean context, this object is always true (even when empty).</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2012 Paul Miller -- Licensed under the LGPL</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-perl/">perl</a></b>(1), Statistics::Basic, Statistics::Basic::_OneVectorBase, Statistics::Basic::Vector</p>
