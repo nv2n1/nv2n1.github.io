@@ -116008,3 +116008,208 @@
 {"id": 411200, "section": "1", "name": "resynth", "url": "/docs/linux/man/1-resynth/", "title": "resynth(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
 {"id": 411201, "section": "1", "name": "retry", "url": "/docs/linux/man/1-retry/", "title": "retry(1)", "description": "retry – Repeat command until a criteria is met, usually success."}
 {"id": 411202, "section": "1", "name": "revcomp", "url": "/docs/linux/man/1-revcomp/", "title": "revcomp(1)", "description": "revcomp – reverse complement a nucleic acid sequence"}
+{"id": 411203, "section": "1", "name": "reverse-depends", "url": "/docs/linux/man/1-reverse-depends/", "title": "reverse-depends(1)", "description": "reverse-depends – List the reverse-dependencies (or build-dependencies) of a package"}
+{"id": 411204, "section": "1", "name": "revertpdf", "url": "/docs/linux/man/1-revertpdf/", "title": "revertpdf(1)", "description": "revertpdf – Remove the last edits to a PDF document"}
+{"id": 411205, "section": "1", "name": "revseq", "url": "/docs/linux/man/1-revseq/", "title": "revseq(1)", "description": "revseq – Reverse and complement a nucleotide sequence"}
+{"id": 411206, "section": "1", "name": "revu-build", "url": "/docs/linux/man/1-revu-build/", "title": "revu-build(1)", "description": "revu-build – Debian packages reviewing tool"}
+{"id": 411207, "section": "1", "name": "revu-orig", "url": "/docs/linux/man/1-revu-orig/", "title": "revu-orig(1)", "description": "revu-orig – Debian packages reviewing tool"}
+{"id": 411208, "section": "1", "name": "revu-report", "url": "/docs/linux/man/1-revu-report/", "title": "revu-report(1)", "description": "revu-report – Debian packages reviewing tool"}
+{"id": 411209, "section": "1", "name": "revu-review", "url": "/docs/linux/man/1-revu-review/", "title": "revu-review(1)", "description": "revu-review – Debian packages reviewing tool"}
+{"id": 411210, "section": "1", "name": "rewritepdf", "url": "/docs/linux/man/1-rewritepdf/", "title": "rewritepdf(1)", "description": "rewritepdf – Rebuild a PDF file"}
+{"id": 411211, "section": "1", "name": "rex", "url": "/docs/linux/man/1-rex/", "title": "rex(1)", "description": "rex – execute tasks defined in a Rexfile"}
+{"id": 411212, "section": "1", "name": "rexify", "url": "/docs/linux/man/1-rexify/", "title": "rexify(1)", "description": "$::module_name – {{ SHORT DESCRIPTION }}"}
+{"id": 411213, "section": "1", "name": "rexplorer", "url": "/docs/linux/man/1-rexplorer/", "title": "rexplorer(1)", "description": "rexplorer – rexplorer"}
+{"id": 411214, "section": "1", "name": "rexx-regina-rexx", "url": "/docs/linux/man/1-rexx-regina-rexx/", "title": "rexx-regina-rexx(1)", "description": "regina – The Regina Rexx Interpreter"}
+{"id": 411215, "section": "1", "name": "rexx", "url": "/docs/linux/man/1-rexx/", "title": "rexx(1)", "description": "regina – The Regina Rexx Interpreter"}
+{"id": 411216, "section": "1", "name": "rfcomm-tester", "url": "/docs/linux/man/1-rfcomm-tester/", "title": "rfcomm-tester(1)", "description": "rfcomm-tester – Kernel RFCOMM implementation test tool"}
+{"id": 411217, "section": "1", "name": "rfigui", "url": "/docs/linux/man/1-rfigui/", "title": "rfigui(1)", "description": "AOFlagger – analyze the time-frequency information in radio astronomical observations"}
+{"id": 411218, "section": "1", "name": "rgb2pat", "url": "/docs/linux/man/1-rgb2pat/", "title": "rgb2pat(1)", "description": "rgb2pat – Converts an image file from 24-bit RGB to PAT format."}
+{"id": 411219, "section": "1", "name": "rgbasm", "url": "/docs/linux/man/1-rgbasm/", "title": "rgbasm(1)", "description": "rgbasm – Game Boy assembler"}
+{"id": 411220, "section": "1", "name": "rgbcorrelator", "url": "/docs/linux/man/1-rgbcorrelator/", "title": "rgbcorrelator(1)", "description": "rgbcorrelator – PyMca image correlation analysis application"}
+{"id": 411221, "section": "1", "name": "rgbfix", "url": "/docs/linux/man/1-rgbfix/", "title": "rgbfix(1)", "description": "rgbfix – Game Boy header utility and checksum fixer"}
+{"id": 411222, "section": "1", "name": "rgbgfx", "url": "/docs/linux/man/1-rgbgfx/", "title": "rgbgfx(1)", "description": "rgbgfx – Game Boy graphics converter"}
+{"id": 411223, "section": "1", "name": "rgblink", "url": "/docs/linux/man/1-rgblink/", "title": "rgblink(1)", "description": "rgblink – Game Boy linker"}
+{"id": 411224, "section": "1", "name": "rgbmap", "url": "/docs/linux/man/1-rgbmap/", "title": "rgbmap(1)", "description": "allegro-dev-tools – collection of useful tools for Allegro 4 developers"}
+{"id": 411225, "section": "1", "name": "rgfa-findcrisprs", "url": "/docs/linux/man/1-rgfa-findcrisprs/", "title": "rgfa-findcrisprs(1)", "description": "rgfa-findcrisprs – find CRISPRs in assembly graphs"}
+{"id": 411226, "section": "1", "name": "rgfa-mergelinear", "url": "/docs/linux/man/1-rgfa-mergelinear/", "title": "rgfa-mergelinear(1)", "description": "rgfa-mergelinear – merge linear paths in assembly graphs"}
+{"id": 411227, "section": "1", "name": "rgfa-simdebruijn", "url": "/docs/linux/man/1-rgfa-simdebruijn/", "title": "rgfa-simdebruijn(1)", "description": "rgfa-simdebruijn – simulate de Bruijn graphs"}
+{"id": 411228, "section": "1", "name": "rhash", "url": "/docs/linux/man/1-rhash/", "title": "rhash(1)", "description": "rhash – calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other message digests."}
+{"id": 411229, "section": "1", "name": "rhost", "url": "/docs/linux/man/1-rhost/", "title": "rhost(1)", "description": "rhost – resolve a single ip address"}
+{"id": 411230, "section": "1", "name": "ribbon", "url": "/docs/linux/man/1-ribbon/", "title": "ribbon(1)", "description": "ribbon – Raster3D molecular graphics package ribbon-drawer"}
+{"id": 411231, "section": "1", "name": "rifftree", "url": "/docs/linux/man/1-rifftree/", "title": "rifftree(1)", "description": "rifftree – Print RIFF tree structure of an arbitrary RIFF file."}
+{"id": 411232, "section": "1", "name": "rigctl-jtdx", "url": "/docs/linux/man/1-rigctl-jtdx/", "title": "rigctl-jtdx(1)", "description": "rigctl-jtdx – Hamlib 3 rigctld server."}
+{"id": 411233, "section": "1", "name": "rigctlcom-jtdx", "url": "/docs/linux/man/1-rigctlcom-jtdx/", "title": "rigctlcom-jtdx(1)", "description": "rigctlcom-jtdx – Hamlib 4 rigctlcom Serial port passthru Kenwood TS-2000 emulator."}
+{"id": 411234, "section": "1", "name": "rigctld-jtdx", "url": "/docs/linux/man/1-rigctld-jtdx/", "title": "rigctld-jtdx(1)", "description": "rigctld-jtdx – Hamlib 3 rigctld server."}
+{"id": 411235, "section": "1", "name": "rings3d", "url": "/docs/linux/man/1-rings3d/", "title": "rings3d(1)", "description": "rigns3d – produces a file of ring-filling triangles from a PDB file"}
+{"id": 411236, "section": "1", "name": "ringstat", "url": "/docs/linux/man/1-ringstat/", "title": "ringstat(1)", "description": "ringstat – Perform a simple test of FXS (station) port ring and audio paths."}
+{"id": 411237, "section": "1", "name": "ripdataflac", "url": "/docs/linux/man/1-ripdataflac/", "title": "ripdataflac(1)", "description": "flactag – A tagger for whole album FLACs using data from the MusicBrainz service"}
+{"id": 411238, "section": "1", "name": "ripe-atlas", "url": "/docs/linux/man/1-ripe-atlas/", "title": "ripe-atlas(1)", "description": "ripe-atlas – command-line client for RIPE Atlas"}
+{"id": 411239, "section": "1", "name": "ripflac", "url": "/docs/linux/man/1-ripflac/", "title": "ripflac(1)", "description": "flactag – A tagger for whole album FLACs using data from the MusicBrainz service"}
+{"id": 411240, "section": "1", "name": "ris2bib", "url": "/docs/linux/man/1-ris2bib/", "title": "ris2bib(1)", "description": "ris2bib – script to convert RIS format files to BibTeX format files"}
+{"id": 411241, "section": "1", "name": "rist2rist", "url": "/docs/linux/man/1-rist2rist/", "title": "rist2rist(1)", "description": "rist2rist – tunnel a RIST connection between two URIs"}
+{"id": 411242, "section": "1", "name": "ristosds", "url": "/docs/linux/man/1-ristosds/", "title": "ristosds(1)", "description": "ristosds – convert several RIS8 images to one 3D SDS"}
+{"id": 411243, "section": "1", "name": "ristreceiver", "url": "/docs/linux/man/1-ristreceiver/", "title": "ristreceiver(1)", "description": "ristreceiver – receive a stream via RIST"}
+{"id": 411244, "section": "1", "name": "ristsender", "url": "/docs/linux/man/1-ristsender/", "title": "ristsender(1)", "description": "ristsender – send a stream via RIST"}
+{"id": 411245, "section": "1", "name": "ristsrppasswd", "url": "/docs/linux/man/1-ristsrppasswd/", "title": "ristsrppasswd(1)", "description": "ristsrppasswd – generate passwords for authenticating RIST streams"}
+{"id": 411246, "section": "1", "name": "risttunnel", "url": "/docs/linux/man/1-risttunnel/", "title": "risttunnel(1)", "description": "risttunnel – IP tunnel over RIST with ARQ packet recovery"}
+{"id": 411247, "section": "1", "name": "rivescript", "url": "/docs/linux/man/1-rivescript/", "title": "rivescript(1)", "description": "rivescript – A command line frontend to the Perl RiveScript interpreter."}
+{"id": 411248, "section": "1", "name": "rkill", "url": "/docs/linux/man/1-rkill/", "title": "rkill(1)", "description": "pslist – control processes and their descendants"}
+{"id": 411249, "section": "1", "name": "rl2sniff", "url": "/docs/linux/man/1-rl2sniff/", "title": "rl2sniff(1)", "description": "rl2sniff – Sniffer tool for RasterLite2"}
+{"id": 411250, "section": "1", "name": "rl2tool", "url": "/docs/linux/man/1-rl2tool/", "title": "rl2tool(1)", "description": "rl2tool – CLI tool for RasterLite2"}
+{"id": 411251, "section": "1", "name": "rlock", "url": "/docs/linux/man/1-rlock/", "title": "rlock(1)", "description": "rlock – run program with a lockfile"}
+{"id": 411252, "section": "1", "name": "rlpq", "url": "/docs/linux/man/1-rlpq/", "title": "rlpq(1)", "description": "rlpq – remote line printer queue examination program"}
+{"id": 411253, "section": "1", "name": "rlpr", "url": "/docs/linux/man/1-rlpr/", "title": "rlpr(1)", "description": "rlpr – remote off-line print"}
+{"id": 411254, "section": "1", "name": "rlprm", "url": "/docs/linux/man/1-rlprm/", "title": "rlprm(1)", "description": "rlprm – remove jobs from a remote line printer spooling queue"}
+{"id": 411255, "section": "1", "name": "rmccmt", "url": "/docs/linux/man/1-rmccmt/", "title": "rmccmt(1)", "description": "rmccmt – remove comments from C and C++ programs"}
+{"id": 411256, "section": "1", "name": "rmd160", "url": "/docs/linux/man/1-rmd160/", "title": "rmd160(1)", "description": "hashalot – read a passphrase and print a hash"}
+{"id": 411257, "section": "1", "name": "rmgdiff", "url": "/docs/linux/man/1-rmgdiff/", "title": "rmgdiff(1)", "description": "rmgdiff – use almost any graphical file difference browser to recursively view the differences between two directories."}
+{"id": 411258, "section": "1", "name": "rmsgcat", "url": "/docs/linux/man/1-rmsgcat/", "title": "rmsgcat(1)", "description": "rmsgcat – concatenates and merges PO files"}
+{"id": 411259, "section": "1", "name": "rmsgfmt", "url": "/docs/linux/man/1-rmsgfmt/", "title": "rmsgfmt(1)", "description": "rmsgfmt – compile message catalog to binary format"}
+{"id": 411260, "section": "1", "name": "rmsginit", "url": "/docs/linux/man/1-rmsginit/", "title": "rmsginit(1)", "description": "rmsginit – create a new .po file with user's environment and input"}
+{"id": 411261, "section": "1", "name": "rmsgmerge", "url": "/docs/linux/man/1-rmsgmerge/", "title": "rmsgmerge(1)", "description": "rmsgmerge – Extract translatable string from given input ruby script files."}
+{"id": 411262, "section": "1", "name": "rmsk2bed", "url": "/docs/linux/man/1-rmsk2bed/", "title": "rmsk2bed(1)", "description": "rmsk2bed – manual page for rmsk2bed 2.4.42+dfsg"}
+{"id": 411263, "section": "1", "name": "rmsk2starch", "url": "/docs/linux/man/1-rmsk2starch/", "title": "rmsk2starch(1)", "description": "rmsk2starch – manual page for rmsk2starch 2.4.42+dfsg"}
+{"id": 411264, "section": "1", "name": "rmvirtualenv", "url": "/docs/linux/man/1-rmvirtualenv/", "title": "rmvirtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 411265, "section": "1", "name": "rn", "url": "/docs/linux/man/1-rn/", "title": "rn(1)", "description": "trn – threaded read news program"}
+{"id": 411266, "section": "1", "name": "rnacalibrate", "url": "/docs/linux/man/1-rnacalibrate/", "title": "RNAcalibrate(1)", "description": "RNAcalibrate – calibrate statistics of secondary structure hybridisations of RNAs"}
+{"id": 411267, "section": "1", "name": "rnaeffective", "url": "/docs/linux/man/1-rnaeffective/", "title": "RNAeffective(1)", "description": "RNAeffective – calculation of effective numbers of orthologous miRNA targets"}
+{"id": 411268, "section": "1", "name": "rnahybrid", "url": "/docs/linux/man/1-rnahybrid/", "title": "RNAhybrid(1)", "description": "RNAhybrid – calculate secondary structure hybridisations of RNAs"}
+{"id": 411269, "section": "1", "name": "rnmail", "url": "/docs/linux/man/1-rnmail/", "title": "Rnmail(1)", "description": "Rnmail – a program for replying via mail"}
+{"id": 411270, "section": "1", "name": "rnr-lsi", "url": "/docs/linux/man/1-rnr-lsi/", "title": "rnr-lsi(1)", "description": "rnr-lsi – computes three flavors of leaf stability index for each taxon"}
+{"id": 411271, "section": "1", "name": "rnr-mast", "url": "/docs/linux/man/1-rnr-mast/", "title": "rnr-mast(1)", "description": "rnr-mast – computes maximum agreement trees for unrooted input sets"}
+{"id": 411272, "section": "1", "name": "rnr-prune", "url": "/docs/linux/man/1-rnr-prune/", "title": "rnr-prune(1)", "description": "rnr-prune – prunes a list of taxa from a bootstrap tree or a single tree with branch lengths"}
+{"id": 411273, "section": "1", "name": "rnr-tii", "url": "/docs/linux/man/1-rnr-tii/", "title": "rnr-tii(1)", "description": "rnr-tii – computes the taxonomic instability index"}
+{"id": 411274, "section": "1", "name": "rnx2rtcm", "url": "/docs/linux/man/1-rnx2rtcm/", "title": "rnx2rtcm(1)", "description": "rnx2rtcm – rinex to rtcm converter"}
+{"id": 411275, "section": "1", "name": "rnx2rtkp", "url": "/docs/linux/man/1-rnx2rtkp/", "title": "rnx2rtkp(1)", "description": "rnx2rtkp – read message log files and computer receiver positions"}
+{"id": 411276, "section": "1", "name": "roary-pan_genome_reorder_spreadsheet", "url": "/docs/linux/man/1-roary-pan_genome_reorder_spreadsheet/", "title": "roary-pan_genome_reorder_spreadsheet(1)", "description": "pan_genome_reorder_spreadsheet – Take in a tree and a spreadsheet and output a reordered spreadsheet"}
+{"id": 411277, "section": "1", "name": "roary-query_pan_genome", "url": "/docs/linux/man/1-roary-query_pan_genome/", "title": "roary-query_pan_genome(1)", "description": "query_pan_genome – Take in a groups file and the protein fasta files and output selected data"}
+{"id": 411278, "section": "1", "name": "roary-unique_genes_per_sample", "url": "/docs/linux/man/1-roary-unique_genes_per_sample/", "title": "roary-unique_genes_per_sample(1)", "description": "roary-unique_genes_per_sample – Take in the clustered file and produce a sorted file with the frequency of each samples unique genes"}
+{"id": 411279, "section": "1", "name": "roary", "url": "/docs/linux/man/1-roary/", "title": "roary(1)", "description": "roary – Create a pan genome from a set of GFF files"}
+{"id": 411280, "section": "1", "name": "roc-at-cutoff-pl", "url": "/docs/linux/man/1-roc-at-cutoff-pl/", "title": "roc-at-cutoff.pl(1)", "description": "roc-at-cutoff.pl – computes ROC/sensitivity/specificity at various/all thresholds"}
+{"id": 411281, "section": "1", "name": "roc-copy", "url": "/docs/linux/man/1-roc-copy/", "title": "roc-copy(1)", "description": "roc-copy – copy local audio"}
+{"id": 411282, "section": "1", "name": "roc-recv", "url": "/docs/linux/man/1-roc-recv/", "title": "roc-recv(1)", "description": "roc-recv – receive real-time audio"}
+{"id": 411283, "section": "1", "name": "roc-send", "url": "/docs/linux/man/1-roc-send/", "title": "roc-send(1)", "description": "roc-send – send real-time audio"}
+{"id": 411284, "section": "1", "name": "rocm-podman-create", "url": "/docs/linux/man/1-rocm-podman-create/", "title": "rocm-podman-create(1)", "description": "rocm-podman-create – rocm-podman-create"}
+{"id": 411285, "section": "1", "name": "rocm-podman-run", "url": "/docs/linux/man/1-rocm-podman-run/", "title": "rocm-podman-run(1)", "description": "rocm-podman-run – rocm-podman-run"}
+{"id": 411286, "section": "1", "name": "rocm-podman-setup", "url": "/docs/linux/man/1-rocm-podman-setup/", "title": "rocm-podman-setup(1)", "description": "rocm-podman-setup – rocm-podman-setup"}
+{"id": 411287, "section": "1", "name": "rocm-qemu-run", "url": "/docs/linux/man/1-rocm-qemu-run/", "title": "rocm-qemu-run(1)", "description": "rocm-qemu-run – rocm-qemu-run"}
+{"id": 411288, "section": "1", "name": "rocm-qemu-setup", "url": "/docs/linux/man/1-rocm-qemu-setup/", "title": "rocm-qemu-setup(1)", "description": "rocm-qemu-setup – rocm-qemu-setup"}
+{"id": 411289, "section": "1", "name": "rocm-target-arch", "url": "/docs/linux/man/1-rocm-target-arch/", "title": "rocm-target-arch(1)", "description": "rocm-target-arch – rocm-target-arch"}
+{"id": 411290, "section": "1", "name": "rocm-test-launcher", "url": "/docs/linux/man/1-rocm-test-launcher/", "title": "rocm-test-launcher(1)", "description": "rocm-test-launcher – rocm-test-launcher"}
+{"id": 411291, "section": "1", "name": "rods", "url": "/docs/linux/man/1-rods/", "title": "rods(1)", "description": "rods – Raster3D preprocessor for ball-and-stick models"}
+{"id": 411292, "section": "1", "name": "rofi-sensible-terminal", "url": "/docs/linux/man/1-rofi-sensible-terminal/", "title": "rofi-sensible-terminal(1)", "description": "rofi-sensible-terminal – launches $TERMINAL with fallbacks"}
+{"id": 411293, "section": "1", "name": "rofi-theme-selector", "url": "/docs/linux/man/1-rofi-theme-selector/", "title": "rofi-theme-selector(1)", "description": "rofi-theme-selector – Preview and apply themes for rofi"}
+{"id": 411294, "section": "1", "name": "rofi", "url": "/docs/linux/man/1-rofi/", "title": "rofi(1)", "description": "rofi – A window switcher, application launcher, ssh dialog, dmenu replacement and more"}
+{"id": 411295, "section": "1", "name": "rofiles-fuse", "url": "/docs/linux/man/1-rofiles-fuse/", "title": "rofiles-fuse(1)", "description": "rofiles-fuse – Use FUSE to create a view where directories are writable, files are immutable"}
+{"id": 411296, "section": "1", "name": "roget_components", "url": "/docs/linux/man/1-roget_components/", "title": "roget_components(1)", "description": "sgbdemos – Examples of the use of The Stanford GraphBase"}
+{"id": 411297, "section": "1", "name": "roguenarok-parallel", "url": "/docs/linux/man/1-roguenarok-parallel/", "title": "roguenarok-parallel(1)", "description": "roguenarok-parallel – implements the RogueNaRok algorithm for rogue taxon identification (parallel version)"}
+{"id": 411298, "section": "1", "name": "roguenarok-single", "url": "/docs/linux/man/1-roguenarok-single/", "title": "roguenarok-single(1)", "description": "roguenarok-single – implements the RogueNaRok algorithm for rogue taxon identification (single core version)"}
+{"id": 411299, "section": "1", "name": "ros-discovery", "url": "/docs/linux/man/1-ros-discovery/", "title": "ros-discovery(1)", "description": "fast-discovery-server – centralized broker for DDS service discovery"}
+{"id": 411300, "section": "1", "name": "rotarydelta", "url": "/docs/linux/man/1-rotarydelta/", "title": "rotarydelta(1)", "description": "rotarydelta – Vismach Virtual Machine GUI"}
+{"id": 411301, "section": "1", "name": "rotateoidckeys", "url": "/docs/linux/man/1-rotateoidckeys/", "title": "rotateOidcKeys(1)", "description": "rotateOidcKeys – rotate OpenID Connect signing keys"}
+{"id": 411302, "section": "1", "name": "roughness-prefilter", "url": "/docs/linux/man/1-roughness-prefilter/", "title": "roughness-prefilter(1)", "description": "roughness-prefilter – filament material tools"}
+{"id": 411303, "section": "1", "name": "rougify", "url": "/docs/linux/man/1-rougify/", "title": "rougify(1)", "description": "rougify – rouge is a pure-ruby syntax highlighter"}
+{"id": 411304, "section": "1", "name": "routino-router-lib-slim", "url": "/docs/linux/man/1-routino-router-lib-slim/", "title": "routino-router+lib-slim(1)", "description": "routino-router+lib-slim – calculate routes using the routino database and shared library"}
+{"id": 411305, "section": "1", "name": "routino-router-lib", "url": "/docs/linux/man/1-routino-router-lib/", "title": "routino-router+lib(1)", "description": "routino-router+lib – calculate routes using the routino database and shared library"}
+{"id": 411306, "section": "1", "name": "routino-router-slim", "url": "/docs/linux/man/1-routino-router-slim/", "title": "routino-router-slim(1)", "description": "routino-router-slim – calculate routes using the routino database"}
+{"id": 411307, "section": "1", "name": "routino-router", "url": "/docs/linux/man/1-routino-router/", "title": "routino-router(1)", "description": "routino-router – calculate routes using the routino database"}
+{"id": 411308, "section": "1", "name": "rpi-eeprom-config", "url": "/docs/linux/man/1-rpi-eeprom-config/", "title": "rpi-eeprom-config(1)", "description": "rpi-eeprom-config – Bootloader EEPROM configuration tool for the Raspberry Pi 4/5"}
+{"id": 411309, "section": "1", "name": "rpi-eeprom-digest", "url": "/docs/linux/man/1-rpi-eeprom-digest/", "title": "rpi-eeprom-digest(1)", "description": "rpi-eeprom-digest – Bootloader EEPROM signature generation tool"}
+{"id": 411310, "section": "1", "name": "rpi-eeprom-update", "url": "/docs/linux/man/1-rpi-eeprom-update/", "title": "rpi-eeprom-update(1)", "description": "rpi-eeprom-update – Checks whether the Raspberry Pi bootloader EEPROM is up-to-date and updates the EEPROM"}
+{"id": 411311, "section": "1", "name": "rplay", "url": "/docs/linux/man/1-rplay/", "title": "rplay(1)", "description": "rplay – play, pause, continue, and stop sounds"}
+{"id": 411312, "section": "1", "name": "rplaydsp", "url": "/docs/linux/man/1-rplaydsp/", "title": "rplaydsp(1)", "description": "rplaydsp – intercept data bound for /dev/dsp and route it to rplayd"}
+{"id": 411313, "section": "1", "name": "rpost", "url": "/docs/linux/man/1-rpost/", "title": "rpost(1)", "description": "rpost – post an article to an NNTP news server"}
+{"id": 411314, "section": "1", "name": "rptp", "url": "/docs/linux/man/1-rptp/", "title": "rptp(1)", "description": "rptp – communicate with rplayd using RPTP"}
+{"id": 411315, "section": "1", "name": "rq", "url": "/docs/linux/man/1-rq/", "title": "rq(1)", "description": "rq – RQ command line tool."}
+{"id": 411316, "section": "1", "name": "rqinfo", "url": "/docs/linux/man/1-rqinfo/", "title": "rqinfo(1)", "description": "rqinfo – Command line monitor for RQ"}
+{"id": 411317, "section": "1", "name": "rqsh", "url": "/docs/linux/man/1-rqsh/", "title": "rqsh(1)", "description": "rqsh – SPARQL database shell"}
+{"id": 411318, "section": "1", "name": "rqworker", "url": "/docs/linux/man/1-rqworker/", "title": "rqworker(1)", "description": "rqworker – Command line monitor to start an RQ worker."}
+{"id": 411319, "section": "1", "name": "rr-collect-symbols", "url": "/docs/linux/man/1-rr-collect-symbols/", "title": "rr-collect-symbols(1)", "description": "rr-collect-symbols – add symbols to rr traces"}
+{"id": 411320, "section": "1", "name": "rr", "url": "/docs/linux/man/1-rr/", "title": "rr(1)", "description": "rr – record and replay application execution"}
+{"id": 411321, "section": "1", "name": "rrenice", "url": "/docs/linux/man/1-rrenice/", "title": "rrenice(1)", "description": "pslist – control processes and their descendants"}
+{"id": 411322, "section": "1", "name": "rrjson", "url": "/docs/linux/man/1-rrjson/", "title": "rrjson(1)", "description": "rrjson – convert from/to miscellaneous JSON formats"}
+{"id": 411323, "section": "1", "name": "rs274", "url": "/docs/linux/man/1-rs274/", "title": "rs274(1)", "description": "rs274 – standalone G-code interpreter"}
+{"id": 411324, "section": "1", "name": "rs6", "url": "/docs/linux/man/1-rs6/", "title": "rs6(1)", "description": "rs6 – A security assessment tool for attack vectors based on ICMPv6 Router Solicitation messages"}
+{"id": 411325, "section": "1", "name": "rsbackup-cron", "url": "/docs/linux/man/1-rsbackup-cron/", "title": "rsbackup.cron(1)", "description": "rsbackup.cron – cron script for rsbackup"}
+{"id": 411326, "section": "1", "name": "rsbackup-mount", "url": "/docs/linux/man/1-rsbackup-mount/", "title": "rsbackup-mount(1)", "description": "rsbackup-mount – mount encrypted or unencrypted disks used by rsbackup"}
+{"id": 411327, "section": "1", "name": "rsbackup-snapshot-hook", "url": "/docs/linux/man/1-rsbackup-snapshot-hook/", "title": "rsbackup-snapshot-hook(1)", "description": "rsbackup-snapshot-hook – rsync-based backup utility"}
+{"id": 411328, "section": "1", "name": "rsbackup", "url": "/docs/linux/man/1-rsbackup/", "title": "rsbackup(1)", "description": "rsbackup – rsync-based backup utility"}
+{"id": 411329, "section": "1", "name": "rskeygen", "url": "/docs/linux/man/1-rskeygen/", "title": "rskeygen(1)", "description": "rskeygen – generate private key pairs for TI graphing calculators"}
+{"id": 411330, "section": "1", "name": "rsop-armor", "url": "/docs/linux/man/1-rsop-armor/", "title": "rsop-armor(1)", "description": "rsop-armor – Converts binary OpenPGP data to ASCII"}
+{"id": 411331, "section": "1", "name": "rsop-certify-userid", "url": "/docs/linux/man/1-rsop-certify-userid/", "title": "rsop-certify-userid(1)", "description": "rsop-certify-userid – Certify OpenPGP Certificate User IDs"}
+{"id": 411332, "section": "1", "name": "rsop-change-key-password", "url": "/docs/linux/man/1-rsop-change-key-password/", "title": "rsop-change-key-password(1)", "description": "rsop-change-key-password – Updates a key's password"}
+{"id": 411333, "section": "1", "name": "rsop-dearmor", "url": "/docs/linux/man/1-rsop-dearmor/", "title": "rsop-dearmor(1)", "description": "rsop-dearmor – Converts ASCII OpenPGP data to binary"}
+{"id": 411334, "section": "1", "name": "rsop-decrypt", "url": "/docs/linux/man/1-rsop-decrypt/", "title": "rsop-decrypt(1)", "description": "rsop-decrypt – Decrypts a Message"}
+{"id": 411335, "section": "1", "name": "rsop-encrypt", "url": "/docs/linux/man/1-rsop-encrypt/", "title": "rsop-encrypt(1)", "description": "rsop-encrypt – Encrypts a Message"}
+{"id": 411336, "section": "1", "name": "rsop-extract-cert", "url": "/docs/linux/man/1-rsop-extract-cert/", "title": "rsop-extract-cert(1)", "description": "rsop-extract-cert – Extracts a Certificate from a Secret Key"}
+{"id": 411337, "section": "1", "name": "rsop-generate-key", "url": "/docs/linux/man/1-rsop-generate-key/", "title": "rsop-generate-key(1)", "description": "rsop-generate-key – Generates a Secret Key"}
+{"id": 411338, "section": "1", "name": "rsop-inline-detach", "url": "/docs/linux/man/1-rsop-inline-detach/", "title": "rsop-inline-detach(1)", "description": "rsop-inline-detach – Splits Signatures from an Inline-Signed Message"}
+{"id": 411339, "section": "1", "name": "rsop-inline-sign", "url": "/docs/linux/man/1-rsop-inline-sign/", "title": "rsop-inline-sign(1)", "description": "rsop-inline-sign – Creates Inline-Signed Messages"}
+{"id": 411340, "section": "1", "name": "rsop-inline-verify", "url": "/docs/linux/man/1-rsop-inline-verify/", "title": "rsop-inline-verify(1)", "description": "rsop-inline-verify – Verifies Inline-Signed Messages"}
+{"id": 411341, "section": "1", "name": "rsop-list-profiles", "url": "/docs/linux/man/1-rsop-list-profiles/", "title": "rsop-list-profiles(1)", "description": "rsop-list-profiles – Emits a list of profiles supported by the identified subcommand"}
+{"id": 411342, "section": "1", "name": "rsop-merge-certs", "url": "/docs/linux/man/1-rsop-merge-certs/", "title": "rsop-merge-certs(1)", "description": "rsop-merge-certs – Merge OpenPGP Certificates"}
+{"id": 411343, "section": "1", "name": "rsop-revoke-key", "url": "/docs/linux/man/1-rsop-revoke-key/", "title": "rsop-revoke-key(1)", "description": "rsop-revoke-key – Creates a Revocation Certificate"}
+{"id": 411344, "section": "1", "name": "rsop-sign", "url": "/docs/linux/man/1-rsop-sign/", "title": "rsop-sign(1)", "description": "rsop-sign – Creates Detached Signatures"}
+{"id": 411345, "section": "1", "name": "rsop-update-key", "url": "/docs/linux/man/1-rsop-update-key/", "title": "rsop-update-key(1)", "description": "rsop-update-key – Keep a Secret Key Up-To-Date"}
+{"id": 411346, "section": "1", "name": "rsop-validate-userid", "url": "/docs/linux/man/1-rsop-validate-userid/", "title": "rsop-validate-userid(1)", "description": "rsop-validate-userid – Validate a User ID in an OpenPGP Certificate"}
+{"id": 411347, "section": "1", "name": "rsop-verify", "url": "/docs/linux/man/1-rsop-verify/", "title": "rsop-verify(1)", "description": "rsop-verify – Verifies Detached Signatures"}
+{"id": 411348, "section": "1", "name": "rsop-version", "url": "/docs/linux/man/1-rsop-version/", "title": "rsop-version(1)", "description": "rsop-version – Prints version information"}
+{"id": 411349, "section": "1", "name": "rsop", "url": "/docs/linux/man/1-rsop/", "title": "rsop(1)", "description": "rsop – An implementation of the Stateless OpenPGP Command Line Interface using rsop 0.6.4"}
+{"id": 411350, "section": "1", "name": "rsopv-inline-verify", "url": "/docs/linux/man/1-rsopv-inline-verify/", "title": "rsopv-inline-verify(1)", "description": "rsopv-inline-verify – Verifies Inline-Signed Messages"}
+{"id": 411351, "section": "1", "name": "rsopv-verify", "url": "/docs/linux/man/1-rsopv-verify/", "title": "rsopv-verify(1)", "description": "rsopv-verify – Verifies Detached Signatures"}
+{"id": 411352, "section": "1", "name": "rsopv-version", "url": "/docs/linux/man/1-rsopv-version/", "title": "rsopv-version(1)", "description": "rsopv-version – Prints version information"}
+{"id": 411353, "section": "1", "name": "rsopv", "url": "/docs/linux/man/1-rsopv/", "title": "rsopv(1)", "description": "rsopv – An implementation of the verification-only subset of the Stateless OpenPGP Command Line Interface using rsopv 0.6.4"}
+{"id": 411354, "section": "1", "name": "rspserver", "url": "/docs/linux/man/1-rspserver/", "title": "rspserver(1)", "description": "rspserver – RSerPool Server (PE) for multiple example services"}
+{"id": 411355, "section": "1", "name": "rspterminal", "url": "/docs/linux/man/1-rspterminal/", "title": "rspterminal(1)", "description": "rspterminal – RSerPool terminal (PU) for services like Echo, Discard, Daytime, CharGen"}
+{"id": 411356, "section": "1", "name": "rst_deck", "url": "/docs/linux/man/1-rst_deck/", "title": "rst_deck(1)", "description": "rst_deck – Convert simulation deck to a deck ready for restart"}
+{"id": 411357, "section": "1", "name": "rsurfaceinfo", "url": "/docs/linux/man/1-rsurfaceinfo/", "title": "rsurfaceinfo(1)", "description": "rsurfaceinfo – displays info on a Gerris terrain database."}
+{"id": 411358, "section": "1", "name": "rsurfacequery", "url": "/docs/linux/man/1-rsurfacequery/", "title": "rsurfacequery(1)", "description": "rsurfacequery – queries a Gerris terrain database."}
+{"id": 411359, "section": "1", "name": "rsync-ssl-tunnel", "url": "/docs/linux/man/1-rsync-ssl-tunnel/", "title": "rsync-ssl-tunnel(1)", "description": "rsync-ssl-tunnel – Allows rsync to tunnel over TLS"}
+{"id": 411360, "section": "1", "name": "rt-assets-import-csv-5", "url": "/docs/linux/man/1-rt-assets-import-csv-5/", "title": "rt-assets-import-csv-5(1)", "description": "rt-assets-import – import assets to rt"}
+{"id": 411361, "section": "1", "name": "rt-crontool", "url": "/docs/linux/man/1-rt-crontool/", "title": "rt-crontool(1)", "description": "rt-crontool – Command-line interface to Request Tracker"}
+{"id": 411362, "section": "1", "name": "rt-mailgate", "url": "/docs/linux/man/1-rt-mailgate/", "title": "rt-mailgate(1)", "description": "rt-mailgate – Mail gateway for Request Tracker"}
+{"id": 411363, "section": "1", "name": "rt-run-scheduled-processes", "url": "/docs/linux/man/1-rt-run-scheduled-processes/", "title": "rt-run-scheduled-processes(1)", "description": "rt-run-scheduled-processes – Run scheduled processes for Request Tracker them"}
+{"id": 411364, "section": "1", "name": "rt", "url": "/docs/linux/man/1-rt/", "title": "rt(1)", "description": "rt – Command-line interface to Request Tracker"}
+{"id": 411365, "section": "1", "name": "rtapi_app", "url": "/docs/linux/man/1-rtapi_app/", "title": "rtapi_app(1)", "description": "rtapi_app – creates a simulated real time environment"}
+{"id": 411366, "section": "1", "name": "rtd", "url": "/docs/linux/man/1-rtd/", "title": "rtd(1)", "description": "rtd – real-time image display application"}
+{"id": 411367, "section": "1", "name": "rtdclient", "url": "/docs/linux/man/1-rtdclient/", "title": "rtdClient(1)", "description": "rtdClient – image event client for RTD"}
+{"id": 411368, "section": "1", "name": "rtdcubedisplay", "url": "/docs/linux/man/1-rtdcubedisplay/", "title": "rtdCubeDisplay(1)", "description": "rtdCubeDisplay – simple FITS cube display program"}
+{"id": 411369, "section": "1", "name": "rtdserver", "url": "/docs/linux/man/1-rtdserver/", "title": "rtdServer(1)", "description": "rtdServer – image event dispatcher for RTD"}
+{"id": 411370, "section": "1", "name": "rtf2brl", "url": "/docs/linux/man/1-rtf2brl/", "title": "rtf2brl(1)", "description": "rtf2brl – Translate an RTF file into an embosser-ready Braille file."}
+{"id": 411371, "section": "1", "name": "rtf2rtf", "url": "/docs/linux/man/1-rtf2rtf/", "title": "rtf2rtf(1)", "description": "rtf2rtf – programs to postprocess the raw RTF generated by the mapping files"}
+{"id": 411372, "section": "1", "name": "rtin", "url": "/docs/linux/man/1-rtin/", "title": "rtin(1)", "description": "tin, rtin – Usenet newsreader"}
+{"id": 411373, "section": "1", "name": "rtkconv_qt", "url": "/docs/linux/man/1-rtkconv_qt/", "title": "rtkconv_qt(1)", "description": "rtkconv_qt – RTK Navi"}
+{"id": 411374, "section": "1", "name": "rtkget_qt", "url": "/docs/linux/man/1-rtkget_qt/", "title": "rtkget_qt(1)", "description": "rtkget_qt – RTK Get Qt"}
+{"id": 411375, "section": "1", "name": "rtklaunch_qt", "url": "/docs/linux/man/1-rtklaunch_qt/", "title": "rtklaunch_qt(1)", "description": "rtklaunch_qt – rtklib application launcher Qt"}
+{"id": 411376, "section": "1", "name": "rtknavi_qt", "url": "/docs/linux/man/1-rtknavi_qt/", "title": "rtknavi_qt(1)", "description": "rtknavi_qt – RTK Navi Qt"}
+{"id": 411377, "section": "1", "name": "rtkplot_qt", "url": "/docs/linux/man/1-rtkplot_qt/", "title": "rtkplot_qt(1)", "description": "rtkplot_qt – RTK plot"}
+{"id": 411378, "section": "1", "name": "rtkpost_qt", "url": "/docs/linux/man/1-rtkpost_qt/", "title": "rtkpost_qt(1)", "description": "rtkpost_qt – RTK post"}
+{"id": 411379, "section": "1", "name": "rtkrcv", "url": "/docs/linux/man/1-rtkrcv/", "title": "rtkrcv(1)", "description": "rtkrcv – realtime positioning"}
+{"id": 411380, "section": "1", "name": "rtl_adsb", "url": "/docs/linux/man/1-rtl_adsb/", "title": "rtl_adsb(1)", "description": "rtl_adsb – a simple ADS-B decoder"}
+{"id": 411381, "section": "1", "name": "rtl_biast", "url": "/docs/linux/man/1-rtl_biast/", "title": "rtl_biast(1)", "description": "rtl_biast – a tool for turning the bias tee or any GPIO on and off"}
+{"id": 411382, "section": "1", "name": "rtl_eeprom", "url": "/docs/linux/man/1-rtl_eeprom/", "title": "rtl_eeprom(1)", "description": "rtl-eeprom – EEPROM programming tool for RTL2832 based DVB-T receivers"}
+{"id": 411383, "section": "1", "name": "rtl_fm", "url": "/docs/linux/man/1-rtl_fm/", "title": "rtl_fm(1)", "description": "rtl_fm – a simple FM demodulator for RTL2832 based DVB-T receivers"}
+{"id": 411384, "section": "1", "name": "rtl_power", "url": "/docs/linux/man/1-rtl_power/", "title": "rtl_power(1)", "description": "rtl_power: – wideband spectrum monitor utility"}
+{"id": 411385, "section": "1", "name": "rtl_sdr", "url": "/docs/linux/man/1-rtl_sdr/", "title": "rtl_sdr(1)", "description": "rtl-sdr – an I/Q recorder for RTL2832 based DVB-T receivers"}
+{"id": 411386, "section": "1", "name": "rtl_tcp", "url": "/docs/linux/man/1-rtl_tcp/", "title": "rtl_tcp(1)", "description": "rtl_tcp – an I/Q spectrum server for RTL2832 based DVB-T receivers"}
+{"id": 411387, "section": "1", "name": "rtl_test", "url": "/docs/linux/man/1-rtl_test/", "title": "rtl_test(1)", "description": "rtl_test – a benchmark tool for RTL2832 based DVB-T receivers"}
+{"id": 411388, "section": "1", "name": "rtp2264", "url": "/docs/linux/man/1-rtp2264/", "title": "rtp2264(1)", "description": "rtp2264 – convert H.264 in RTP into H.264 ES"}
+{"id": 411389, "section": "1", "name": "rtpfeed", "url": "/docs/linux/man/1-rtpfeed/", "title": "rtpfeed(1)", "description": "rtpfeed – Feed a DVB-S card with an RTP unicast/multicast/broacast stream"}
+{"id": 411390, "section": "1", "name": "rubiks_cubex", "url": "/docs/linux/man/1-rubiks_cubex/", "title": "rubiks_cubex(1)", "description": "rubiks_cubex – fast non-optimal solver for 3x3x3 Rubik's cube"}
+{"id": 411391, "section": "1", "name": "rubiks_dikcube", "url": "/docs/linux/man/1-rubiks_dikcube/", "title": "rubiks_dikcube(1)", "description": "rubiks_dikcube – solver for 3x3x3 Rubik's cube using Kociemba's algorithm"}
+{"id": 411392, "section": "1", "name": "rubiks_optimal", "url": "/docs/linux/man/1-rubiks_optimal/", "title": "rubiks_optimal(1)", "description": "rubiks_optimal – optimal solver for 3x3x3 Rubik's cube"}
+{"id": 411393, "section": "1", "name": "ruby-beautify", "url": "/docs/linux/man/1-ruby-beautify/", "title": "ruby-beautify(1)", "description": "ruby-beautify, rbeautify – CLI binary that will pretty up Ruby code"}
+{"id": 411394, "section": "1", "name": "ruby-build", "url": "/docs/linux/man/1-ruby-build/", "title": "ruby-build(1)", "description": "ruby-build – Download, compile, and install a version of Ruby"}
+{"id": 411395, "section": "1", "name": "ruby-mdl", "url": "/docs/linux/man/1-ruby-mdl/", "title": "ruby-mdl(1)", "description": "markdownlint – Markdown lint tool"}
+{"id": 411396, "section": "1", "name": "ruby2gv", "url": "/docs/linux/man/1-ruby2gv/", "title": "ruby2gv(1)", "description": "ruby2gv – create a dependency graph from a ruby script"}
+{"id": 411397, "section": "1", "name": "ruli-getaddrinfo", "url": "/docs/linux/man/1-ruli-getaddrinfo/", "title": "ruli-getaddrinfo(1)", "description": "srvsearch, sync_srvsearch, smtpsearch, sync_smtpsearch, httpsearch, sync_httpsearch, ruli-getaddrinfo, getaddrinfo – Sample programs for RULI Library (RFC 2782)"}
+{"id": 411398, "section": "1", "name": "rumbad", "url": "/docs/linux/man/1-rumbad/", "title": "rumbad(1)", "description": "rumbad – rumbad"}
+{"id": 411399, "section": "1", "name": "rumur-run", "url": "/docs/linux/man/1-rumur-run/", "title": "rumur-run(1)", "description": "rumur – Yet another explicit state model checker"}
+{"id": 411400, "section": "1", "name": "rumur", "url": "/docs/linux/man/1-rumur/", "title": "rumur(1)", "description": "rumur – Yet another explicit state model checker"}
+{"id": 411401, "section": "1", "name": "run-mummer1", "url": "/docs/linux/man/1-run-mummer1/", "title": "run-mummer1(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411402, "section": "1", "name": "run-mummer3", "url": "/docs/linux/man/1-run-mummer3/", "title": "run-mummer3(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411403, "section": "1", "name": "run-one-constantly", "url": "/docs/linux/man/1-run-one-constantly/", "title": "run-one-constantly(1)", "description": "run-one – run just one instance at a time of some command and unique set of arguments (useful for cronjobs, eg)"}
+{"id": 411404, "section": "1", "name": "run-one-until-failure", "url": "/docs/linux/man/1-run-one-until-failure/", "title": "run-one-until-failure(1)", "description": "run-one – run just one instance at a time of some command and unique set of arguments (useful for cronjobs, eg)"}
+{"id": 411405, "section": "1", "name": "run-one-until-success", "url": "/docs/linux/man/1-run-one-until-success/", "title": "run-one-until-success(1)", "description": "run-one – run just one instance at a time of some command and unique set of arguments (useful for cronjobs, eg)"}
+{"id": 411406, "section": "1", "name": "run-one", "url": "/docs/linux/man/1-run-one/", "title": "run-one(1)", "description": "run-one – run just one instance at a time of some command and unique set of arguments (useful for cronjobs, eg)"}
+{"id": 411407, "section": "1", "name": "run-split-theme-d-program", "url": "/docs/linux/man/1-run-split-theme-d-program/", "title": "run-split-theme-d-program(1)", "description": "run-split-theme-d-program – run Theme-D program with split target"}
