@@ -108628,3 +108628,208 @@
 {"id": 403820, "section": "1", "name": "cpandb", "url": "/docs/linux/man/1-cpandb/", "title": "cpandb(1)", "description": "cpandb – interface to \"CPAN::SQLite\""}
 {"id": 403821, "section": "1", "name": "cpangraph", "url": "/docs/linux/man/1-cpangraph/", "title": "cpangraph(1)", "description": "cpangraph – Generate dependency chain graphs for CPAN modules"}
 {"id": 403822, "section": "1", "name": "cpaninject", "url": "/docs/linux/man/1-cpaninject/", "title": "cpaninject(1)", "description": "cpaninject – Inject a distribution for installation via the CPAN shell"}
+{"id": 403823, "section": "1", "name": "cpchop", "url": "/docs/linux/man/1-cpchop/", "title": "cpchop(1)", "description": "cpchop – Upscale simple statistics"}
+{"id": 403824, "section": "1", "name": "cpchop_depthtrend", "url": "/docs/linux/man/1-cpchop_depthtrend/", "title": "cpchop_depthtrend(1)", "description": "cpchop_depthtrend – Upscale simple statistics"}
+{"id": 403825, "section": "1", "name": "cpegui", "url": "/docs/linux/man/1-cpegui/", "title": "cpeGui(1)", "description": "cpeGui – graphical tool that allows you to assemble and run CPE"}
+{"id": 403826, "section": "1", "name": "cpgplot", "url": "/docs/linux/man/1-cpgplot/", "title": "cpgplot(1)", "description": "cpgplot – Identify and plot CpG islands in nucleotide sequence(s)"}
+{"id": 403827, "section": "1", "name": "cpgreport", "url": "/docs/linux/man/1-cpgreport/", "title": "cpgreport(1)", "description": "cpgreport – Identify and report CpG-rich regions in nucleotide sequence(s)"}
+{"id": 403828, "section": "1", "name": "cpif", "url": "/docs/linux/man/1-cpif/", "title": "cpif(1)", "description": "cpif – selectively update files"}
+{"id": 403829, "section": "1", "name": "cpio-filter", "url": "/docs/linux/man/1-cpio-filter/", "title": "cpio-filter(1)", "description": "cpio-filter – transform a cpio archive"}
+{"id": 403830, "section": "1", "name": "cpmchattr", "url": "/docs/linux/man/1-cpmchattr/", "title": "cpmchattr(1)", "description": "cpmchattr – change file attributes on CP/M files"}
+{"id": 403831, "section": "1", "name": "cpmchmod", "url": "/docs/linux/man/1-cpmchmod/", "title": "cpmchmod(1)", "description": "cpmchmod – change file mode on CP/M files"}
+{"id": 403832, "section": "1", "name": "cpmcp", "url": "/docs/linux/man/1-cpmcp/", "title": "cpmcp(1)", "description": "cpmcp – copy files from and to CP/M disks"}
+{"id": 403833, "section": "1", "name": "cpmls", "url": "/docs/linux/man/1-cpmls/", "title": "cpmls(1)", "description": "cpmls – list sorted contents of directory"}
+{"id": 403834, "section": "1", "name": "cpmrm", "url": "/docs/linux/man/1-cpmrm/", "title": "cpmrm(1)", "description": "cpmrm – remove files on CP/M disks"}
+{"id": 403835, "section": "1", "name": "cpregularize", "url": "/docs/linux/man/1-cpregularize/", "title": "cpregularize(1)", "description": "cpregularize – Program to regularize cornerpoint grids"}
+{"id": 403836, "section": "1", "name": "cpulimit_fork", "url": "/docs/linux/man/1-cpulimit_fork/", "title": "cpulimit_fork(1)", "description": "cpulimit_fork – 限制指定进程CPU使用率的工具"}
+{"id": 403837, "section": "1", "name": "cpvirtualenv", "url": "/docs/linux/man/1-cpvirtualenv/", "title": "cpvirtualenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 403838, "section": "1", "name": "cpx2ps", "url": "/docs/linux/man/1-cpx2ps/", "title": "cpx2ps(1)", "description": "cpx2ps – Produce various eps codes from complex data files."}
+{"id": 403839, "section": "1", "name": "cqmakedb", "url": "/docs/linux/man/1-cqmakedb/", "title": "cqmakedb(1)", "description": "cqmakedb – create codequery database"}
+{"id": 403840, "section": "1", "name": "cqsearch", "url": "/docs/linux/man/1-cqsearch/", "title": "cqsearch(1)", "description": "cqsearch – create codequery database"}
+{"id": 403841, "section": "1", "name": "crashexport", "url": "/docs/linux/man/1-crashexport/", "title": "crashexport(1)", "description": "crashexport – Export CrashMail configuration"}
+{"id": 403842, "section": "1", "name": "crashgetnode", "url": "/docs/linux/man/1-crashgetnode/", "title": "crashgetnode(1)", "description": "crashgetnode – Lookup node in CrashMail nodelist"}
+{"id": 403843, "section": "1", "name": "crashlist", "url": "/docs/linux/man/1-crashlist/", "title": "crashlist(1)", "description": "crashlist – Compile a CrashMail nodelist"}
+{"id": 403844, "section": "1", "name": "crashlistout", "url": "/docs/linux/man/1-crashlistout/", "title": "crashlistout(1)", "description": "crashlistout – List the mail files waiting to go out in the specified directory."}
+{"id": 403845, "section": "1", "name": "crashmail", "url": "/docs/linux/man/1-crashmail/", "title": "crashmail(1)", "description": "crashmail – A Fidonet *.JAM and MSG tosser"}
+{"id": 403846, "section": "1", "name": "crashmaint", "url": "/docs/linux/man/1-crashmaint/", "title": "crashmaint(1)", "description": "crashmaint – Do maintenence on CrashMail message bases"}
+{"id": 403847, "section": "1", "name": "crashstats", "url": "/docs/linux/man/1-crashstats/", "title": "crashstats(1)", "description": "crashstats – Display CrashMail statistics"}
+{"id": 403848, "section": "1", "name": "crashwrite", "url": "/docs/linux/man/1-crashwrite/", "title": "crashwrite(1)", "description": "crashwrite – Creates PKT file from text file"}
+{"id": 403849, "section": "1", "name": "crc_test", "url": "/docs/linux/man/1-crc_test/", "title": "crc_test(1)", "description": "crc_test – OsmocomTETRA"}
+{"id": 403850, "section": "1", "name": "create-microhope-env", "url": "/docs/linux/man/1-create-microhope-env/", "title": "create-microhope-env(1)", "description": "create-microhope-env – program to create a local copy of the development files and of the libraries of microhope for the end user."}
+{"id": 403851, "section": "1", "name": "create-modulino", "url": "/docs/linux/man/1-create-modulino/", "title": "create-modulino(1)", "description": "create-modulino – Create CLI wrapper around a modulino"}
+{"id": 403852, "section": "1", "name": "create_bmp_for_circ_in_circ", "url": "/docs/linux/man/1-create_bmp_for_circ_in_circ/", "title": "create_bmp_for_circ_in_circ(1)", "description": "create_bmp_for_circ_in_circ – bitmap generator for circular conductor inside circular conductor (part of atlc)"}
+{"id": 403853, "section": "1", "name": "create_bmp_for_circ_in_rect", "url": "/docs/linux/man/1-create_bmp_for_circ_in_rect/", "title": "create_bmp_for_circ_in_rect(1)", "description": "create_bmp_for_circ_in_rect – bitmap generator for a circular conductor inside a rectangular conductor (part of atlc)"}
+{"id": 403854, "section": "1", "name": "create_bmp_for_microstrip_coupler", "url": "/docs/linux/man/1-create_bmp_for_microstrip_coupler/", "title": "create_bmp_for_microstrip_coupler(1)", "description": "create_bmp_for_microstrip_coupler – bitmap generator for microstrip coupler (part of atlc)"}
+{"id": 403855, "section": "1", "name": "create_bmp_for_rect_cen_in_rect", "url": "/docs/linux/man/1-create_bmp_for_rect_cen_in_rect/", "title": "create_bmp_for_rect_cen_in_rect(1)", "description": "create_bmp_for_rect_cen_in_rect – bitmap generator for rectangular conductor inside rectangular conductor (part of atlc)"}
+{"id": 403856, "section": "1", "name": "create_bmp_for_rect_cen_in_rect_coupler", "url": "/docs/linux/man/1-create_bmp_for_rect_cen_in_rect_coupler/", "title": "create_bmp_for_rect_cen_in_rect_coupler(1)", "description": "sorry_no_written_yet – part of atlc"}
+{"id": 403857, "section": "1", "name": "create_bmp_for_rect_in_circ", "url": "/docs/linux/man/1-create_bmp_for_rect_in_circ/", "title": "create_bmp_for_rect_in_circ(1)", "description": "sorry_no_written_yet – part of atlc"}
+{"id": 403858, "section": "1", "name": "create_bmp_for_rect_in_rect", "url": "/docs/linux/man/1-create_bmp_for_rect_in_rect/", "title": "create_bmp_for_rect_in_rect(1)", "description": "create_bmp_for_rect_in_rect – bitmap generator for rectangular conductor inside rectangular conductor (part of atlc)"}
+{"id": 403859, "section": "1", "name": "create_bmp_for_stripline_coupler", "url": "/docs/linux/man/1-create_bmp_for_stripline_coupler/", "title": "create_bmp_for_stripline_coupler(1)", "description": "create_bmp_for_stripline_coupler – bitmap generator for coupler with thin striplines between two infinitely wide groundplanes (part of atlc)"}
+{"id": 403860, "section": "1", "name": "create_bmp_for_symmetrical_stripline", "url": "/docs/linux/man/1-create_bmp_for_symmetrical_stripline/", "title": "create_bmp_for_symmetrical_stripline(1)", "description": "create_bmp_for_symmetrical_stripline – bitmap generator for thin conductor between two infinite groundplanes (part of atlc)"}
+{"id": 403861, "section": "1", "name": "create_compressed_fs", "url": "/docs/linux/man/1-create_compressed_fs/", "title": "create_compressed_fs(1)", "description": "create_compressed_fs, extract_compressed_fs – convert and extract a filesystem to/from a cloop volume"}
+{"id": 403862, "section": "1", "name": "create_genomicsdb_workspace", "url": "/docs/linux/man/1-create_genomicsdb_workspace/", "title": "create_genomicsdb_workspace(1)", "description": "create_genomicsdb_workspace – creator of a GenomicsDB workspace"}
+{"id": 403863, "section": "1", "name": "create_matrix", "url": "/docs/linux/man/1-create_matrix/", "title": "create_matrix(1)", "description": "create_matrix – calculate the genome abundance similarity matrix"}
+{"id": 403864, "section": "1", "name": "create_pan_genome", "url": "/docs/linux/man/1-create_pan_genome/", "title": "create_pan_genome(1)", "description": "create_pan_genome – Create a pan genome from a set of GFF files with WTSI defaults"}
+{"id": 403865, "section": "1", "name": "create_pan_genome_plots", "url": "/docs/linux/man/1-create_pan_genome_plots/", "title": "create_pan_genome_plots(1)", "description": "create_plots.R – Create R plots"}
+{"id": 403866, "section": "1", "name": "create_shapefiles_from_schedule", "url": "/docs/linux/man/1-create_shapefiles_from_schedule/", "title": "create_shapefiles_from_schedule(1)", "description": "create_shapefiles_from_schedule – create shapefiles for each Pass outline form XML schedule files"}
+{"id": 403867, "section": "1", "name": "createbackbonemfa", "url": "/docs/linux/man/1-createbackbonemfa/", "title": "createBackboneMFA(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 403868, "section": "1", "name": "createcats", "url": "/docs/linux/man/1-createcats/", "title": "createcats(1)", "description": "createcats – create epgsearchcats.conf from the VDR's EPG data"}
+{"id": 403869, "section": "1", "name": "creategermlines-py", "url": "/docs/linux/man/1-creategermlines-py/", "title": "CreateGermlines.py(1)", "description": "CreateGermlines.py – Repertoire clonal assignment toolkit (Python 3)"}
+{"id": 403870, "section": "1", "name": "createsummary", "url": "/docs/linux/man/1-createsummary/", "title": "createsummary(1)", "description": "createsummary – Scalar File Summarization Tool"}
+{"id": 403871, "section": "1", "name": "crip", "url": "/docs/linux/man/1-crip/", "title": "crip(1)", "description": "crip – a terminal-based ripper/encoder/tagger tool"}
+{"id": 403872, "section": "1", "name": "critcl_application", "url": "/docs/linux/man/1-critcl_application/", "title": "critcl_application(1)", "description": "critcl – CriTcl Application Reference"}
+{"id": 403873, "section": "1", "name": "criticaleditor-cgi", "url": "/docs/linux/man/1-criticaleditor-cgi/", "title": "criticaleditor.cgi(1)", "description": "criticaleditor.cgi – Xymon Critical Systems View Editor CGI"}
+{"id": 403874, "section": "1", "name": "criticalview-cgi", "url": "/docs/linux/man/1-criticalview-cgi/", "title": "criticalview.cgi(1)", "description": "criticalview.cgi – Xymon Critical Systems view CGI"}
+{"id": 403875, "section": "1", "name": "crm114", "url": "/docs/linux/man/1-crm114/", "title": "crm114(1)", "description": "crm114 – The Controllable Regex Mutilator"}
+{"id": 403876, "section": "1", "name": "crunchjpgs", "url": "/docs/linux/man/1-crunchjpgs/", "title": "crunchjpgs(1)", "description": "crunchjpgs – Compress all JPG images in a PDF"}
+{"id": 403877, "section": "1", "name": "cs", "url": "/docs/linux/man/1-cs/", "title": "cs(1)", "description": "Csound – a powerful and versatile sound synthesis system"}
+{"id": 403878, "section": "1", "name": "csaf-downloader", "url": "/docs/linux/man/1-csaf-downloader/", "title": "csaf-downloader(1)", "description": "csaf-downloader – CSAF Downloader"}
+{"id": 403879, "section": "1", "name": "csaf-rolie", "url": "/docs/linux/man/1-csaf-rolie/", "title": "csaf-rolie(1)", "description": "csaf-rolie – Build ROLIE (Resource-Oriented Lightweight Information Exchange) feed"}
+{"id": 403880, "section": "1", "name": "csaf-validator", "url": "/docs/linux/man/1-csaf-validator/", "title": "csaf-validator(1)", "description": "csaf-validator – CSAF Validator"}
+{"id": 403881, "section": "1", "name": "csaf2html", "url": "/docs/linux/man/1-csaf2html/", "title": "csaf2html(1)", "description": "csaf2html – Convert CSAF documents in HTML"}
+{"id": 403882, "section": "1", "name": "csanalyze", "url": "/docs/linux/man/1-csanalyze/", "title": "csanalyze(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 403883, "section": "1", "name": "csb-bfit", "url": "/docs/linux/man/1-csb-bfit/", "title": "csb-bfit(1)", "description": "csb-bfit – models non-rigid displacements in protein ensembles with outlier-tolerant probability distributions"}
+{"id": 403884, "section": "1", "name": "csb-bfite", "url": "/docs/linux/man/1-csb-bfite/", "title": "csb-bfite(1)", "description": "csb-bfite – models non-rigid displacements in protein ensembles with outlier-tolerant probability distributions"}
+{"id": 403885, "section": "1", "name": "csb-buildhmm", "url": "/docs/linux/man/1-csb-buildhmm/", "title": "csb-buildhmm(1)", "description": "csb-buildhmm – build an HMM from a FASTA sequence"}
+{"id": 403886, "section": "1", "name": "csb-csfrag", "url": "/docs/linux/man/1-csb-csfrag/", "title": "csb-csfrag(1)", "description": "csb-csfrag – build a dynamic library of analogous fragments"}
+{"id": 403887, "section": "1", "name": "csb-embd", "url": "/docs/linux/man/1-csb-embd/", "title": "csb-embd(1)", "description": "csb-embd – Sharpening of EM maps by non-negative blind deconvolution"}
+{"id": 403888, "section": "1", "name": "csb-hhfrag", "url": "/docs/linux/man/1-csb-hhfrag/", "title": "csb-hhfrag(1)", "description": "csb-hhfrag – build a dynamic variable-length fragment library for protein structure"}
+{"id": 403889, "section": "1", "name": "csb-hhsearch", "url": "/docs/linux/man/1-csb-hhsearch/", "title": "csb-hhsearch(1)", "description": "csb-hhsearch – Python bindings for the HHsearch program"}
+{"id": 403890, "section": "1", "name": "csb-precision", "url": "/docs/linux/man/1-csb-precision/", "title": "csb-precision(1)", "description": "csb-precision – measure the precision and coverage of a fragment library"}
+{"id": 403891, "section": "1", "name": "csb-promix", "url": "/docs/linux/man/1-csb-promix/", "title": "csb-promix(1)", "description": "csb-promix – find a mixture of rigid segments or a mixture of conformers in a protein structure ensemble"}
+{"id": 403892, "section": "1", "name": "csb-test", "url": "/docs/linux/man/1-csb-test/", "title": "csb-test(1)", "description": "csb-test – CSB Test Runner Console"}
+{"id": 403893, "section": "1", "name": "csb64enc", "url": "/docs/linux/man/1-csb64enc/", "title": "csb64enc(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 403894, "section": "1", "name": "csbeats", "url": "/docs/linux/man/1-csbeats/", "title": "csbeats(1)", "description": "Csound – a powerful and versatile sound synthesis system"}
+{"id": 403895, "section": "1", "name": "csdebugger", "url": "/docs/linux/man/1-csdebugger/", "title": "csdebugger(1)", "description": "Csound – a powerful and versatile sound synthesis system"}
+{"id": 403896, "section": "1", "name": "csdp-complement", "url": "/docs/linux/man/1-csdp-complement/", "title": "csdp-complement(1)", "description": "csdp – semidefinite program solver"}
+{"id": 403897, "section": "1", "name": "csdp-graphtoprob", "url": "/docs/linux/man/1-csdp-graphtoprob/", "title": "csdp-graphtoprob(1)", "description": "csdp – semidefinite program solver"}
+{"id": 403898, "section": "1", "name": "csdp-rand_graph", "url": "/docs/linux/man/1-csdp-rand_graph/", "title": "csdp-rand_graph(1)", "description": "csdp – semidefinite program solver"}
+{"id": 403899, "section": "1", "name": "csdp-randgraph", "url": "/docs/linux/man/1-csdp-randgraph/", "title": "csdp-randgraph(1)", "description": "csdp – semidefinite program solver"}
+{"id": 403900, "section": "1", "name": "csdp-theta", "url": "/docs/linux/man/1-csdp-theta/", "title": "csdp-theta(1)", "description": "csdp – semidefinite program solver"}
+{"id": 403901, "section": "1", "name": "csdp", "url": "/docs/linux/man/1-csdp/", "title": "csdp(1)", "description": "csdp – semidefinite program solver"}
+{"id": 403902, "section": "1", "name": "csearch", "url": "/docs/linux/man/1-csearch/", "title": "csearch(1)", "description": "csearch – like grep(1) over all indexed files"}
+{"id": 403903, "section": "1", "name": "cset-proc", "url": "/docs/linux/man/1-cset-proc/", "title": "cset-proc(1)", "description": "cset-proc – manage processes running in cpusets"}
+{"id": 403904, "section": "1", "name": "cset-set", "url": "/docs/linux/man/1-cset-set/", "title": "cset-set(1)", "description": "cset-set – manage sets of cpus"}
+{"id": 403905, "section": "1", "name": "cset-shield", "url": "/docs/linux/man/1-cset-shield/", "title": "cset-shield(1)", "description": "cset-shield – cpuset supercommand which implements cpu shielding"}
+{"id": 403906, "section": "1", "name": "cset", "url": "/docs/linux/man/1-cset/", "title": "cset(1)", "description": "cset – manage cpusets functions in the Linux kernel"}
+{"id": 403907, "section": "1", "name": "csound-utils", "url": "/docs/linux/man/1-csound-utils/", "title": "csound-utils(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 403908, "section": "1", "name": "csound", "url": "/docs/linux/man/1-csound/", "title": "csound(1)", "description": "Csound – a powerful and versatile sound synthesis system"}
+{"id": 403909, "section": "1", "name": "csound_extract", "url": "/docs/linux/man/1-csound_extract/", "title": "csound_extract(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 403910, "section": "1", "name": "csp_helper", "url": "/docs/linux/man/1-csp_helper/", "title": "csp_helper(1)", "description": "csp_helper – A collection of caspar helper scripts"}
+{"id": 403911, "section": "1", "name": "csp_install", "url": "/docs/linux/man/1-csp_install/", "title": "csp_install(1)", "description": "csp_helper – A collection of caspar helper scripts"}
+{"id": 403912, "section": "1", "name": "csp_mkdircp", "url": "/docs/linux/man/1-csp_mkdircp/", "title": "csp_mkdircp(1)", "description": "csp_helper – A collection of caspar helper scripts"}
+{"id": 403913, "section": "1", "name": "csp_scp_keep_mode", "url": "/docs/linux/man/1-csp_scp_keep_mode/", "title": "csp_scp_keep_mode(1)", "description": "csp_helper – A collection of caspar helper scripts"}
+{"id": 403914, "section": "1", "name": "csp_sucp", "url": "/docs/linux/man/1-csp_sucp/", "title": "csp_sucp(1)", "description": "csp_helper – A collection of caspar helper scripts"}
+{"id": 403915, "section": "1", "name": "cspmonitor", "url": "/docs/linux/man/1-cspmonitor/", "title": "cspmonitor(1)", "description": "cspmonitor – CSP server for monitoring RSerPool components"}
+{"id": 403916, "section": "1", "name": "css-beautify-js", "url": "/docs/linux/man/1-css-beautify-js/", "title": "css-beautify-js(1)", "description": "css-beautify – beautify, unpack or deobfuscate CSS"}
+{"id": 403917, "section": "1", "name": "css-beautify", "url": "/docs/linux/man/1-css-beautify/", "title": "css-beautify(1)", "description": "css-beautify – beautify, unpack or deobfuscate CSS"}
+{"id": 403918, "section": "1", "name": "csscapture", "url": "/docs/linux/man/1-csscapture/", "title": "csscapture(1)", "description": "csscapture – Downloads CSS stylesheets."}
+{"id": 403919, "section": "1", "name": "csscapture_py3", "url": "/docs/linux/man/1-csscapture_py3/", "title": "csscapture_py3(1)", "description": "csscapture – Downloads CSS stylesheets."}
+{"id": 403920, "section": "1", "name": "csscombine", "url": "/docs/linux/man/1-csscombine/", "title": "csscombine(1)", "description": "csscombine – Utility to combine several stylesheets into one."}
+{"id": 403921, "section": "1", "name": "csscombine_py3", "url": "/docs/linux/man/1-csscombine_py3/", "title": "csscombine_py3(1)", "description": "csscombine – Utility to combine several stylesheets into one."}
+{"id": 403922, "section": "1", "name": "cssdiff", "url": "/docs/linux/man/1-cssdiff/", "title": "cssdiff(1)", "description": "cssdiff – generate a difference summary of two .css files"}
+{"id": 403923, "section": "1", "name": "cssparse", "url": "/docs/linux/man/1-cssparse/", "title": "cssparse(1)", "description": "cssparse – A CSS parser."}
+{"id": 403924, "section": "1", "name": "cssparse_py3", "url": "/docs/linux/man/1-cssparse_py3/", "title": "cssparse_py3(1)", "description": "cssparse – A CSS parser."}
+{"id": 403925, "section": "1", "name": "cssutil", "url": "/docs/linux/man/1-cssutil/", "title": "cssutil(1)", "description": "cssutil – utility to measure and manipulate CRM114 statistics files."}
+{"id": 403926, "section": "1", "name": "cst", "url": "/docs/linux/man/1-cst/", "title": "cst(1)", "description": "cst – Code Signing Tool for generating binary CSF files for NXP secure boot"}
+{"id": 403927, "section": "1", "name": "cstdn", "url": "/docs/linux/man/1-cstdn/", "title": "cstdn(1)", "description": "cstdn – control script for custodian"}
+{"id": 403928, "section": "1", "name": "cstr", "url": "/docs/linux/man/1-cstr/", "title": "cstr(1)", "description": "cstr – print out string literals in C source code"}
+{"id": 403929, "section": "1", "name": "csv2", "url": "/docs/linux/man/1-csv2/", "title": "csv2(1)", "description": "xml2 – convert xml documents in a flat format"}
+{"id": 403930, "section": "1", "name": "csv2kml", "url": "/docs/linux/man/1-csv2kml/", "title": "csv2kml(1)", "description": "csv2kml – convert a CSV file into a KML"}
+{"id": 403931, "section": "1", "name": "csv2mipe", "url": "/docs/linux/man/1-csv2mipe/", "title": "csv2mipe(1)", "description": "csv2mipe.pl – Generates MIPE file based on 3 tab-delimited files based on MIPE version v1.1 arguments: * tab-delimited file with PCR-level data * tab-delimited file with SNP-level data * tab-delimited file with..."}
+{"id": 403932, "section": "1", "name": "csv2pdf", "url": "/docs/linux/man/1-csv2pdf/", "title": "csv2pdf(1)", "description": "csv2pdf – A simple but yet powerful LaTeX::Table example application."}
+{"id": 403933, "section": "1", "name": "csv2pskc", "url": "/docs/linux/man/1-csv2pskc/", "title": "csv2pskc(1)", "description": "csv2pskc – Convert a CSV file to PSKC"}
+{"id": 403934, "section": "1", "name": "csv2rdf", "url": "/docs/linux/man/1-csv2rdf/", "title": "csv2rdf(1)", "description": "csv2rdf – converts CSV to RDF"}
+{"id": 403935, "section": "1", "name": "csv2rec", "url": "/docs/linux/man/1-csv2rec/", "title": "csv2rec(1)", "description": "csv2rec – csv to rec converter"}
+{"id": 403936, "section": "1", "name": "csv2shp", "url": "/docs/linux/man/1-csv2shp/", "title": "csv2shp(1)", "description": "csv2shp – converts a character delimited file to a ESRI shapefile"}
+{"id": 403937, "section": "1", "name": "csv_to_gene_db", "url": "/docs/linux/man/1-csv_to_gene_db/", "title": "csv_to_gene_db(1)", "description": "csv_to_gene_db – generate the appropriate headers for srst2"}
+{"id": 403938, "section": "1", "name": "csvclean", "url": "/docs/linux/man/1-csvclean/", "title": "csvclean(1)", "description": "csvclean – csvclean Documentation"}
+{"id": 403939, "section": "1", "name": "csvcut", "url": "/docs/linux/man/1-csvcut/", "title": "csvcut(1)", "description": "csvcut – csvcut Documentation"}
+{"id": 403940, "section": "1", "name": "csvformat", "url": "/docs/linux/man/1-csvformat/", "title": "csvformat(1)", "description": "csvformat – csvformat Documentation"}
+{"id": 403941, "section": "1", "name": "csvgrep", "url": "/docs/linux/man/1-csvgrep/", "title": "csvgrep(1)", "description": "csvgrep – csvgrep Documentation"}
+{"id": 403942, "section": "1", "name": "csvinfo-cgi", "url": "/docs/linux/man/1-csvinfo-cgi/", "title": "csvinfo.cgi(1)", "description": "csvinfo.cgi – CGI program to show host information from a CSV file"}
+{"id": 403943, "section": "1", "name": "csvjoin", "url": "/docs/linux/man/1-csvjoin/", "title": "csvjoin(1)", "description": "csvjoin – csvjoin Documentation"}
+{"id": 403944, "section": "1", "name": "csvjson", "url": "/docs/linux/man/1-csvjson/", "title": "csvjson(1)", "description": "csvjson – csvjson Documentation"}
+{"id": 403945, "section": "1", "name": "csvlook", "url": "/docs/linux/man/1-csvlook/", "title": "csvlook(1)", "description": "csvlook – csvlook Documentation"}
+{"id": 403946, "section": "1", "name": "csvmidi", "url": "/docs/linux/man/1-csvmidi/", "title": "csvmidi(1)", "description": "csvmidi – encode CSV file as MIDI"}
+{"id": 403947, "section": "1", "name": "csvpy", "url": "/docs/linux/man/1-csvpy/", "title": "csvpy(1)", "description": "csvpy – csvpy Documentation"}
+{"id": 403948, "section": "1", "name": "csvsort", "url": "/docs/linux/man/1-csvsort/", "title": "csvsort(1)", "description": "csvsort – csvsort Documentation"}
+{"id": 403949, "section": "1", "name": "csvsql", "url": "/docs/linux/man/1-csvsql/", "title": "csvsql(1)", "description": "csvsql – csvsql Documentation"}
+{"id": 403950, "section": "1", "name": "csvstack", "url": "/docs/linux/man/1-csvstack/", "title": "csvstack(1)", "description": "csvstack – csvstack Documentation"}
+{"id": 403951, "section": "1", "name": "csvstat", "url": "/docs/linux/man/1-csvstat/", "title": "csvstat(1)", "description": "csvstat – csvstat Documentation"}
+{"id": 403952, "section": "1", "name": "ctanglex", "url": "/docs/linux/man/1-ctanglex/", "title": "ctanglex(1)", "description": "ctanglex, cweavex – translate CWEB(x) to C (or C++) and/or TeX"}
+{"id": 403953, "section": "1", "name": "ctsim", "url": "/docs/linux/man/1-ctsim/", "title": "ctsim(1)", "description": "ctsim – A Graphical Computed Tomography Simulator"}
+{"id": 403954, "section": "1", "name": "ctsimtext", "url": "/docs/linux/man/1-ctsimtext/", "title": "ctsimtext(1)", "description": "ctsimtext – A Text-Based Computed Tomography Simulator"}
+{"id": 403955, "section": "1", "name": "cudf2lp", "url": "/docs/linux/man/1-cudf2lp/", "title": "cudf2lp(1)", "description": "cudf2lp – a preprocessor for CUDF documents"}
+{"id": 403956, "section": "1", "name": "cuebreakpoints", "url": "/docs/linux/man/1-cuebreakpoints/", "title": "cuebreakpoints(1)", "description": "cuebreakpoints – report track breakpoints from a CUE or TOC file"}
+{"id": 403957, "section": "1", "name": "cueconvert", "url": "/docs/linux/man/1-cueconvert/", "title": "cueconvert(1)", "description": "cueconvert – convert files between CUE and TOC formats"}
+{"id": 403958, "section": "1", "name": "cueprint", "url": "/docs/linux/man/1-cueprint/", "title": "cueprint(1)", "description": "cueprint – report disc and track information from a CUE or TOC file"}
+{"id": 403959, "section": "1", "name": "cuetag", "url": "/docs/linux/man/1-cuetag/", "title": "cuetag(1)", "description": "cuetag – tag files based on cue/toc file information"}
+{"id": 403960, "section": "1", "name": "cufilter", "url": "/docs/linux/man/1-cufilter/", "title": "cufilter(1)", "description": "cufilter – Filter emails through Mail::CheckUser"}
+{"id": 403961, "section": "1", "name": "cundecl", "url": "/docs/linux/man/1-cundecl/", "title": "cundecl(1)", "description": "cundecl – encode C type declarations"}
+{"id": 403962, "section": "1", "name": "cunloop", "url": "/docs/linux/man/1-cunloop/", "title": "cunloop(1)", "description": "cunloop – unloop C loops"}
+{"id": 403963, "section": "1", "name": "currencyconverter", "url": "/docs/linux/man/1-currencyconverter/", "title": "CurrencyConverter(1)", "description": "gnustep-examples – various example GNUstep tools/applications"}
+{"id": 403964, "section": "1", "name": "cusp", "url": "/docs/linux/man/1-cusp/", "title": "cusp(1)", "description": "cusp – Create a codon usage table from nucleotide sequence(s)"}
+{"id": 403965, "section": "1", "name": "cut_slc", "url": "/docs/linux/man/1-cut_slc/", "title": "cut_slc(1)", "description": "cut_slc – cut_slc"}
+{"id": 403966, "section": "1", "name": "cutgextract", "url": "/docs/linux/man/1-cutgextract/", "title": "cutgextract(1)", "description": "cutgextract – Extract codon usage tables from CUTG database"}
+{"id": 403967, "section": "1", "name": "cutseq", "url": "/docs/linux/man/1-cutseq/", "title": "cutseq(1)", "description": "cutseq – Removes a section from a sequence"}
+{"id": 403968, "section": "1", "name": "cvanal", "url": "/docs/linux/man/1-cvanal/", "title": "cvanal(1)", "description": "csound-utils – Utilities for Csound"}
+{"id": 403969, "section": "1", "name": "cve-count", "url": "/docs/linux/man/1-cve-count/", "title": "cve-count(1)", "description": "cve-count – Display the total count of CVE records,..."}
+{"id": 403970, "section": "1", "name": "cve-list", "url": "/docs/linux/man/1-cve-list/", "title": "cve-list(1)", "description": "cve-list – Filter and list reserved CVE IDs owned by..."}
+{"id": 403971, "section": "1", "name": "cve-org-users", "url": "/docs/linux/man/1-cve-org-users/", "title": "cve-org-users(1)", "description": "cve-org-users – List all users in your organization."}
+{"id": 403972, "section": "1", "name": "cve-org", "url": "/docs/linux/man/1-cve-org/", "title": "cve-org(1)", "description": "cve-org – Show information about your organization."}
+{"id": 403973, "section": "1", "name": "cve-ping", "url": "/docs/linux/man/1-cve-ping/", "title": "cve-ping(1)", "description": "cve-ping – Ping the CVE Services API to see if it is up."}
+{"id": 403974, "section": "1", "name": "cve-publish-adp", "url": "/docs/linux/man/1-cve-publish-adp/", "title": "cve-publish-adp(1)", "description": "cve-publish-adp – Add or update an ADP container in a CVE..."}
+{"id": 403975, "section": "1", "name": "cve-publish", "url": "/docs/linux/man/1-cve-publish/", "title": "cve-publish(1)", "description": "cve-publish – Publish a CNA container of a CVE record..."}
+{"id": 403976, "section": "1", "name": "cve-quota", "url": "/docs/linux/man/1-cve-quota/", "title": "cve-quota(1)", "description": "cve-quota – Display the available CVE ID quota for..."}
+{"id": 403977, "section": "1", "name": "cve-reject", "url": "/docs/linux/man/1-cve-reject/", "title": "cve-reject(1)", "description": "cve-reject – Reject a CVE record for a reserved or..."}
+{"id": 403978, "section": "1", "name": "cve-reserve", "url": "/docs/linux/man/1-cve-reserve/", "title": "cve-reserve(1)", "description": "cve-reserve – Reserve one or more CVE IDs."}
+{"id": 403979, "section": "1", "name": "cve-show", "url": "/docs/linux/man/1-cve-show/", "title": "cve-show(1)", "description": "cve-show – Display a specific CVE ID (and optionally..."}
+{"id": 403980, "section": "1", "name": "cve-transfer", "url": "/docs/linux/man/1-cve-transfer/", "title": "cve-transfer(1)", "description": "cve-transfer – Transfer ownership of a CVE ID to another..."}
+{"id": 403981, "section": "1", "name": "cve-undo-reject", "url": "/docs/linux/man/1-cve-undo-reject/", "title": "cve-undo-reject(1)", "description": "cve-undo-reject – Move a rejected CVE ID without a record..."}
+{"id": 403982, "section": "1", "name": "cve-user-create", "url": "/docs/linux/man/1-cve-user-create/", "title": "cve-user-create(1)", "description": "cve-user-create – Create a user in your organization."}
+{"id": 403983, "section": "1", "name": "cve-user-reset-key", "url": "/docs/linux/man/1-cve-user-reset-key/", "title": "cve-user-reset-key(1)", "description": "cve-user-reset-key – Reset a user's personal access token (API..."}
+{"id": 403984, "section": "1", "name": "cve-user-update", "url": "/docs/linux/man/1-cve-user-update/", "title": "cve-user-update(1)", "description": "cve-user-update – Update a user."}
+{"id": 403985, "section": "1", "name": "cve-user", "url": "/docs/linux/man/1-cve-user/", "title": "cve-user(1)", "description": "cve-user – Show information about a user."}
+{"id": 403986, "section": "1", "name": "cve-validate", "url": "/docs/linux/man/1-cve-validate/", "title": "cve-validate(1)", "description": "cve-validate – Validate a CVE record against the 5.1.1..."}
+{"id": 403987, "section": "1", "name": "cvs-fast-export", "url": "/docs/linux/man/1-cvs-fast-export/", "title": "cvs-fast-export(1)", "description": "cvs-fast-export – fast-export history from a CVS repository or RCS collection."}
+{"id": 403988, "section": "1", "name": "cvschroot", "url": "/docs/linux/man/1-cvschroot/", "title": "cvschroot(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403989, "section": "1", "name": "cvsco", "url": "/docs/linux/man/1-cvsco/", "title": "cvsco(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403990, "section": "1", "name": "cvsconvert", "url": "/docs/linux/man/1-cvsconvert/", "title": "cvsconvert(1)", "description": "cvsconvert – perform a Git conversion and test against the CVS original"}
+{"id": 403991, "section": "1", "name": "cvsdiscard", "url": "/docs/linux/man/1-cvsdiscard/", "title": "cvsdiscard(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403992, "section": "1", "name": "cvsdo", "url": "/docs/linux/man/1-cvsdo/", "title": "cvsdo(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403993, "section": "1", "name": "cvsmgdiff", "url": "/docs/linux/man/1-cvsmgdiff/", "title": "cvsmgdiff(1)", "description": "cvsmgdiff – uses mgdiff to display differences between any two cvs revisions."}
+{"id": 403994, "section": "1", "name": "cvsnotag", "url": "/docs/linux/man/1-cvsnotag/", "title": "cvsnotag(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403995, "section": "1", "name": "cvspurge", "url": "/docs/linux/man/1-cvspurge/", "title": "cvspurge(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403996, "section": "1", "name": "cvss", "url": "/docs/linux/man/1-cvss/", "title": "cvss(1)", "description": "cvss – CVSS (Common Vulnerability Scoring System) command line interface"}
+{"id": 403997, "section": "1", "name": "cvssync", "url": "/docs/linux/man/1-cvssync/", "title": "cvssync(1)", "description": "cvssync – fetch CVS repository masters via rsync"}
+{"id": 403998, "section": "1", "name": "cvstrim", "url": "/docs/linux/man/1-cvstrim/", "title": "cvstrim(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 403999, "section": "1", "name": "cvsu", "url": "/docs/linux/man/1-cvsu/", "title": "cvsu(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 404000, "section": "1", "name": "cvsutils", "url": "/docs/linux/man/1-cvsutils/", "title": "cvsutils(1)", "description": "cvsutils – CVS utilities for use in working directories"}
+{"id": 404001, "section": "1", "name": "cw", "url": "/docs/linux/man/1-cw/", "title": "cw(1)", "description": "cw – sound characters as Morse code on the soundcard or console speaker"}
+{"id": 404002, "section": "1", "name": "cweavex", "url": "/docs/linux/man/1-cweavex/", "title": "cweavex(1)", "description": "ctanglex, cweavex – translate CWEB(x) to C (or C++) and/or TeX"}
+{"id": 404003, "section": "1", "name": "cwebx", "url": "/docs/linux/man/1-cwebx/", "title": "cwebx(1)", "description": "ctanglex, cweavex – translate CWEB(x) to C (or C++) and/or TeX"}
+{"id": 404004, "section": "1", "name": "cwgen", "url": "/docs/linux/man/1-cwgen/", "title": "cwgen(1)", "description": "cwgen – generate groups of random characters for Morse code practice"}
+{"id": 404005, "section": "1", "name": "cwm", "url": "/docs/linux/man/1-cwm/", "title": "cwm(1)", "description": "cwm – a lightweight and efficient window manager for X11"}
+{"id": 404006, "section": "1", "name": "cws-11d-x", "url": "/docs/linux/man/1-cws-11d-x/", "title": "cws-11d.x(1)", "description": "cws.x, cws-<num>d.x – create weight systems and combined weight systems."}
+{"id": 404007, "section": "1", "name": "cws-4d-x", "url": "/docs/linux/man/1-cws-4d-x/", "title": "cws-4d.x(1)", "description": "cws.x, cws-<num>d.x – create weight systems and combined weight systems."}
+{"id": 404008, "section": "1", "name": "cws-5d-x", "url": "/docs/linux/man/1-cws-5d-x/", "title": "cws-5d.x(1)", "description": "cws.x, cws-<num>d.x – create weight systems and combined weight systems."}
+{"id": 404009, "section": "1", "name": "cws-6d-x", "url": "/docs/linux/man/1-cws-6d-x/", "title": "cws-6d.x(1)", "description": "cws.x, cws-<num>d.x – create weight systems and combined weight systems."}
+{"id": 404010, "section": "1", "name": "cws-x", "url": "/docs/linux/man/1-cws-x/", "title": "cws.x(1)", "description": "cws.x, cws-<num>d.x – create weight systems and combined weight systems."}
+{"id": 404011, "section": "1", "name": "cxref-cc", "url": "/docs/linux/man/1-cxref-cc/", "title": "cxref-cc(1)", "description": "cxref-cc – compile and document/cross-reference a C source file"}
+{"id": 404012, "section": "1", "name": "cxref-cpp-configure", "url": "/docs/linux/man/1-cxref-cpp-configure/", "title": "cxref-cpp-configure(1)", "description": "cxref-cpp-configure – A program to generate the cxref-cpp.defines file for cxref-cpp."}
+{"id": 404013, "section": "1", "name": "cxref-cpp-upstream", "url": "/docs/linux/man/1-cxref-cpp-upstream/", "title": "cxref-cpp.upstream(1)", "description": "cxref-cpp – A modified C preprocessor to use with cxref."}
+{"id": 404014, "section": "1", "name": "cxref-cpp", "url": "/docs/linux/man/1-cxref-cpp/", "title": "cxref-cpp(1)", "description": "cxref-cpp – A modified C preprocessor to use with cxref."}
+{"id": 404015, "section": "1", "name": "cxref-query", "url": "/docs/linux/man/1-cxref-query/", "title": "cxref-query(1)", "description": "cxref-query – A program to query the cross reference database from cxref."}
+{"id": 404016, "section": "1", "name": "cxxtools-config", "url": "/docs/linux/man/1-cxxtools-config/", "title": "cxxtools-config(1)", "description": "cxxtools-config – output compiler flags for cxxflags usage"}
+{"id": 404017, "section": "1", "name": "cyclone", "url": "/docs/linux/man/1-cyclone/", "title": "cyclone(1)", "description": "cyclone – tornado screen saver."}
+{"id": 404018, "section": "1", "name": "cygdb", "url": "/docs/linux/man/1-cygdb/", "title": "cygdb(1)", "description": "cygdb – run compiled Cython code under the GNU debugger"}
+{"id": 404019, "section": "1", "name": "cygdb3", "url": "/docs/linux/man/1-cygdb3/", "title": "cygdb3(1)", "description": "cygdb – run compiled Cython code under the GNU debugger"}
+{"id": 404020, "section": "1", "name": "cymruwhois", "url": "/docs/linux/man/1-cymruwhois/", "title": "cymruwhois(1)", "description": "cymruwhois – program to lookup ip addresses using the cymru whois service"}
+{"id": 404021, "section": "1", "name": "cyr", "url": "/docs/linux/man/1-cyr/", "title": "cyr(1)", "description": "cyr – setup Cyrillic on Linux console"}
+{"id": 404022, "section": "1", "name": "cyrus-httptest", "url": "/docs/linux/man/1-cyrus-httptest/", "title": "cyrus-httptest(1)", "description": "httptest – Cyrus IMAP documentation"}
+{"id": 404023, "section": "1", "name": "cyrus-imtest", "url": "/docs/linux/man/1-cyrus-imtest/", "title": "cyrus-imtest(1)", "description": "imtest – Cyrus IMAP documentation"}
+{"id": 404024, "section": "1", "name": "cyrus-lmtptest", "url": "/docs/linux/man/1-cyrus-lmtptest/", "title": "cyrus-lmtptest(1)", "description": "lmtptest – Cyrus IMAP documentation"}
+{"id": 404025, "section": "1", "name": "cyrus-nntptest", "url": "/docs/linux/man/1-cyrus-nntptest/", "title": "cyrus-nntptest(1)", "description": "nntptest – Cyrus IMAP documentation"}
+{"id": 404026, "section": "1", "name": "cyrus-pop3test", "url": "/docs/linux/man/1-cyrus-pop3test/", "title": "cyrus-pop3test(1)", "description": "pop3test – Cyrus IMAP documentation"}
+{"id": 404027, "section": "1", "name": "cyrus-sivtest", "url": "/docs/linux/man/1-cyrus-sivtest/", "title": "cyrus-sivtest(1)", "description": "sivtest – Cyrus IMAP documentation"}
