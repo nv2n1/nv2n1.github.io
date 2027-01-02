@@ -1,0 +1,157 @@
+---
+title: "buildah-push(1)"
+name: "buildah-push"
+section: "1"
+letter: "b"
+url: "/docs/linux/man/1-buildah-push/"
+description: "buildah-push – Push an image, manifest list or image index from local storage to elsewhere."
+---
+
+<p>buildah-push – Push an image, manifest list or image index from local storage to elsewhere.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>buildah push [options] image [destination]</code></pre><h2>DESCRIPTION</h2>
+<p>Pushes an image from local storage to a specified destination, decompressing and recompessing layers as needed.</p>
+ <h2>imageID</h2>
+<p>Image stored in local container/storage</p>
+ <h2>DESTINATION</h2>
+<p>DESTINATION is the location the container image is pushed to. It supports all transports from <b><a href="/docs/linux/man/5-containers-transports/">containers-transports</a>(5)</b> (see examples below). If no transport is specified, the <b>docker</b> (i.e., container registry) transport is used.</p>
+ <h2>OPTIONS</h2>
+<p><b>--all</b></p>
+
+<p>If specified image is a manifest list or image index, push the images in addition to the list or index itself.</p>
+
+<p><b>--authfile</b> <i>path</i></p>
+
+<p>Path of the authentication file. Default is ${XDG_RUNTIME_DIR}/containers/auth.json. See <a href="/docs/linux/man/5-containers-auth-json/">containers-auth.json</a>(5) for more information. This file is created using <b>buildah login</b>.</p>
+
+<p>If the authorization state is not found there, $HOME/.docker/config.json is checked, which is set using <b>docker login</b>.</p>
+
+<p>Note: You can also override the default path of the authentication file by setting the REGISTRY_AUTH_FILE environment variable. <b>export REGISTRY_AUTH_FILE=path</b></p>
+
+<p><b>--cert-dir</b> <i>path</i></p>
+
+<p>Use certificates at <i>path</i> (*.crt, *.cert, *.key) to connect to the registry. The default certificates directory is <i>/etc/containers/certs.d</i>.</p>
+
+<p><b>--compression-format</b> <i>format</i></p>
+
+<p>Specifies the compression format to use. Supported values are: <b>gzip</b>, <b>zstd</b> and <b>zstd:chunked</b>. <b>zstd:chunked</b> is incompatible with encrypting images, and will be treated as <b>zstd</b> with a warning in that case.</p>
+
+<p><b>--compression-level</b> <i>level</i></p>
+
+<p>Specify the compression level used with the compression.</p>
+
+<p>Specifies the compression level to use. The value is specific to the compression algorithm used, e.g. for zstd the accepted values are in the range 1-20 (inclusive), while for gzip it is 1-9 (inclusive).</p>
+
+<p><b>--creds</b> <i>creds</i></p>
+
+<p>The [username[:password]] to use to authenticate with the registry if required. If one or both values are not supplied, a command line prompt will appear and the value can be entered. The password is entered without echo.</p>
+
+<p><b>--digestfile</b> <i>Digestfile</i></p>
+
+<p>After copying the image, write the digest of the resulting image to the file.</p>
+
+<p><b>--disable-compression</b>, <b>-D</b></p>
+
+<p>Don't compress copies of filesystem layers which will be pushed.</p>
+
+<p><b>--encrypt-layer</b> <i>layer(s)</i></p>
+
+<p>Layer(s) to encrypt: 0-indexed layer indices with support for negative indexing (e.g. 0 is the first layer, -1 is the last layer). If not defined, will encrypt all layers if encryption-key flag is specified.</p>
+
+<p><b>--encryption-key</b> <i>key</i></p>
+
+<p>The [protocol:keyfile] specifies the encryption protocol, which can be JWE (RFC7516), PGP (RFC4880), and PKCS7 (RFC2315) and the key material required for image encryption. For instance, jwe:/path/to/key.pem or pgp:admin@example.com or pkcs7:/path/to/x509-file.</p>
+
+<p><b>--force-compression</b></p>
+
+<p>If set, push uses the specified compression algorithm even if the destination contains a differently-compressed variant already. Defaults to <b>true</b> if <b>--compression-format</b> is explicitly specified on the command-line, <b>false</b> otherwise.</p>
+
+<p><b>--format</b>, <b>-f</b></p>
+
+<p>Manifest Type (oci, v2s2, or v2s1) to use when pushing an image. (default is manifest type of the source image, with fallbacks)</p>
+
+<p><b>--quiet</b>, <b>-q</b></p>
+
+<p>When writing the output image, suppress progress output.</p>
+
+<p><b>--remove-signatures</b></p>
+
+<p>Don't copy signatures when pushing images.</p>
+
+<p><b>--retry</b> <i>attempts</i></p>
+
+<p>Number of times to retry in case of failure when performing push of images to registry.</p>
+
+<p>Defaults to <b>3</b>.</p>
+
+<p><b>--retry-delay</b> <i>duration</i></p>
+
+<p>Duration of delay between retry attempts in case of failure when performing push of images to registry.</p>
+
+<p>Defaults to <b>2s</b>.</p>
+
+<p><b>--rm</b></p>
+
+<p>When pushing a manifest list or image index, delete them from local storage if pushing succeeds.</p>
+
+<p><b>--sign-by</b> <i>fingerprint</i></p>
+
+<p>Sign the pushed image using the GPG key that matches the specified fingerprint.</p>
+
+<p><b>--tls-verify</b> <i>bool-value</i></p>
+
+<p>Require HTTPS and verification of certificates when talking to container registries (defaults to true). TLS verification cannot be used when talking to an insecure registry.</p>
+ <h2>EXAMPLE</h2>
+<p>This example pushes the image specified by the imageID to a local directory in docker format.</p>
+
+<p><b># buildah push imageID dir:/path/to/image</b></p>
+
+<p>This example pushes the image specified by the imageID to a local directory in oci format.</p>
+
+<p><b># buildah push imageID oci:/path/to/layout:image:tag</b></p>
+
+<p>This example pushes the image specified by the imageID to a tar archive in oci format.</p>
+
+<p><b># buildah push imageID oci-archive:/path/to/archive:image:tag</b></p>
+
+<p>This example pushes the image specified by the imageID to a container registry named registry.example.com.</p>
+
+<p><b># buildah push imageID docker://registry.example.com/repository:tag</b></p>
+
+<p>This example pushes the image specified by the imageID to a container registry named registry.example.com and saves the digest in the specified digestfile.</p>
+
+<p><b># buildah push --digestfile=/tmp/mydigest imageID docker://registry.example.com/repository:tag</b></p>
+
+<p>This example works like <b>docker push</b>, assuming <i>registry.example.com/my_image</i> is a local image.</p>
+
+<p><b># buildah push registry.example.com/my_image</b></p>
+
+<p>This example pushes the image specified by the imageID to a private container registry named registry.example.com with authentication from /tmp/auths/myauths.json.</p>
+
+<p><b># buildah push --authfile /tmp/auths/myauths.json imageID docker://registry.example.com/repository:tag</b></p>
+
+<p>This example pushes the image specified by the imageID and puts it into the local docker container store.</p>
+
+<p><b># buildah push imageID docker-daemon:image:tag</b></p>
+
+<p>This example pushes the image specified by the imageID and puts it into the registry on the localhost while turning off tls verification. <br/> <b># buildah push --tls-verify=false imageID localhost:5000/my-imageID</b></p>
+
+<p>This example pushes the image specified by the imageID and puts it into the registry on the localhost using credentials and certificates for authentication. <br/> <b># buildah push --cert-dir ~/auth --tls-verify=true --creds=username:password imageID localhost:5000/my-imageID</b></p>
+ <h2>ENVIRONMENT</h2>
+<p><b>BUILD_REGISTRY_SOURCES</b></p>
+
+<p>BUILD_REGISTRY_SOURCES, if set, is treated as a JSON object which contains lists of registry names under the keys <b>insecureRegistries</b>, <b>blockedRegistries</b>, and <b>allowedRegistries</b>.</p>
+
+<p>When pushing an image to a registry, if the portion of the destination image name that corresponds to a registry is compared to the items in the <b>blockedRegistries</b> list, and if it matches any of them, the push attempt is denied. If there are registries in the <b>allowedRegistries</b> list, and the portion of the name that corresponds to the registry is not in the list, the push attempt is denied.</p>
+
+<p><b>TMPDIR</b> The TMPDIR environment variable allows the user to specify where temporary files are stored while pulling and pushing images. Defaults to '/var/tmp'.</p>
+ <h2>FILES</h2>
+<p><b>registries.conf</b> (<b>/etc/containers/registries.conf</b>)</p>
+
+<p>registries.conf is the configuration file which specifies which container registries should be consulted when completing image names which do not include a registry or domain portion.</p>
+
+<p><b>policy.json</b> (<b>/etc/containers/policy.json</b>)</p>
+
+<p>Signature policy file. This defines the trust policy for container images. Controls which container registries can be used for image, and whether or not the tool should trust the images.</p>
+ <h2>SEE ALSO</h2>
+<p>buildah(1), buildah-login(1), <a href="/docs/linux/man/5-containers-policy-json/">containers-policy.json</a>(5), <a href="/docs/linux/man/1-docker-login/">docker-login</a>(1), <a href="/docs/linux/man/5-containers-registries-conf/">containers-registries.conf</a>(5), buildah-manifest(1), <a href="/docs/linux/man/5-containers-transports/">containers-transports</a>(5), <a href="/docs/linux/man/5-containers-auth-json/">containers-auth.json</a>(5)</p>
