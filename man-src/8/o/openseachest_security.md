@@ -1,0 +1,258 @@
+---
+title: "openSeaChest_Security(8)"
+name: "openseachest_security"
+section: "8"
+letter: "o"
+url: "/docs/linux/man/8-openseachest_security/"
+description: "openSeaChest_Security – manual page for openSeaChest_Security =========================================================================================="
+---
+
+<p>openSeaChest_Security – manual page for openSeaChest_Security ==========================================================================================</p> <h2>DESCRIPTION</h2>
+<p>==========================================================================================</p>
+<dl> 
+ 
+<dd>openSeaChest_Security - openSeaChest drive utilities - NVMe Enabled Copyright (c) 2014-2026 Seagate Technology LLC and/or its Affiliates, All Rights Reserved openSeaChest_Security Version: 26.03.2 X86_64 Build Date: May 18 2026 Today: 20260605T144117 User: current user</dd>
+</dl>
+<p>========================================================================================== Usage =====</p>
+<dl> 
+ 
+<dd>openSeaChest_Security [-d &lt;sg_device&gt;] {arguments} {options}</dd>
+</dl>
+<p>Examples ========</p>
+<dl> 
+ 
+<dd>openSeaChest_Security <b>--scan</b> openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>-i</b> openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>--SATInfo</b> openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>--llInfo</b> openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>--ataSecurityInfo</b> openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>--ataSecureErase</b> enhanced openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>--ataSecureErase</b> enhanced <b>--ataSecPassword</b> AutoATAWindowsString12345678901 <b>--ataSecPassType</b> user openSeaChest_Security <b>-d</b> /dev/sg&lt;#&gt; <b>--disableATASecPW</b> <b>--ataSecPassword</b> AutoATAWindowsString12345678901 <b>--ataSecPassType</b> user</dd>
+</dl>
+<p>Return codes ============</p>
+<dl> 
+ 
+<dd>Generic/Common exit codes 0 = No Error Found 1 = Error in command line options 2 = Invalid Device Handle or Missing Device Handle 3 = Operation Failure 4 = Operation not supported 5 = Operation Aborted 6 = File Path Not Found 7 = Cannot Open File 8 = File Already Exists 9 = Need Elevated Privileges 10 = Not enough resources 11 = Error Writing File 12 = Device not found when opening handle. 13 = Device not opened. Handle is busy. 14 = Insecure Directory to read or write file <b>---openSeaChest_Security</b> specific exit codes--- 32 = Zero Validation Failure Anything else = unknown error</dd>
+</dl>
+<p>Utility Options ===============</p>
+<p><b>--csmiIgnorePort</b> (Obsolete)</p>
+<dl> 
+ 
+<dd>This option is obsolete and will be removed in future versions.</dd>
+</dl>
+<p><b>--csmiUsePort</b> (Obsolete)</p>
+<dl> 
+ 
+<dd>This option is obsolete and will be removed in future versions.</dd>
+</dl>
+<p><b>--csmiVerbose</b> (Obsolete)</p>
+<dl> 
+ 
+<dd>This option is obsolete and will be removed in future versions.</dd>
+</dl>
+<p><b>--echoCommandLine</b></p>
+<dl> 
+ 
+<dd>Echo the command line entered into the utility on the screen.</dd>
+</dl>
+<p><b>--enableLegacyUSBPassthrough</b></p>
+<dl> 
+ 
+<dd>Only use this option on old USB or IEEE1394 (Firewire) products that do not otherwise work with the tool. This option will enable a trial and error method that attempts sending various ATA Identify commands through vendor specific means. Because of this, certain products that may respond in unintended ways since they may interpret these commands differently than the bridge chip the command was designed for.</dd>
+</dl>
+<p><b>--forceATA</b></p>
+<dl> 
+ 
+<dd>Using this option will force the current drive to be treated as a ATA drive. Only ATA commands will be used to talk to the drive.</dd>
+</dl>
+<dl> 
+<dt><b>--forceATADMA</b></dt> 
+<dd>(SATA Only)</dd>
+<dd>Using this option will force the tool to issue SAT commands to ATA device using the protocol set to DMA whenever possible (on DMA commands). This option can be combined with <b>--forceATA</b></dd></dl>
+<dl> 
+<dt><b>--forceATAPIO</b></dt> 
+<dd>(SATA Only)</dd>
+<dd>Using this option will force the tool to issue PIO commands to ATA device when possible. This option can be combined with <b>--forceATA</b></dd></dl>
+<dl> 
+<dt><b>--forceATAUDMA</b></dt> 
+<dd>(SATA Only)</dd>
+<dd>Using this option will force the tool to issue SAT commands to ATA device using the protocol set to UDMA whenever possible (on DMA commands). This option can be combined with <b>--forceATA</b></dd></dl>
+<p><b>--forceSCSI</b></p>
+<dl> 
+ 
+<dd>Using this option will force the current drive to be treated as a SCSI drive. Only SCSI commands will be used to talk to the drive.</dd>
+</dl>
+<p><b>-h</b>, <b>--help</b></p>
+<dl> 
+ 
+<dd>Show utility options and example usage (this output you see now) Please report bugs/suggestions to seaboard@seagate.com. Include the output of <b>--version</b> information in the email.</dd>
+</dl>
+<p><b>--license</b></p>
+<dl> 
+ 
+<dd>Display the Seagate End User License Agreement (EULA).</dd>
+</dl>
+<p><b>--modelMatch</b> [model Number]</p>
+<dl> 
+ 
+<dd>Use this option to run on all drives matching the provided model number. This option will provide a closest match although an exact match is preferred. Ex: ST500 will match ST500LM0001</dd>
+</dl>
+<p><b>--noBanner</b></p>
+<dl> 
+ 
+<dd>Use this option to suppress the text banner that displays each time openSeaChest is run.</dd>
+</dl>
+<p><b>--onlyFW</b> [firmware revision]</p>
+<dl> 
+ 
+<dd>Use this option to run on all drives matching the provided firmware revision. This option will only do an exact match.</dd>
+</dl>
+<p><b>--onlySeagate</b></p>
+<dl> 
+ 
+<dd>Use this option to match only Seagate drives for the options provided</dd>
+</dl>
+<p><b>-q</b>, <b>--quiet</b></p>
+<dl> 
+ 
+<dd>Run openSeaChest_Security in quiet mode. This is the same as <b>-v</b> 0 or <b>--verbose</b> 0</dd>
+</dl>
+<p><b>-v</b> [0-4], <b>--verbose</b> [0 | 1 | 2 | 3 | 4]</p>
+<dl> 
+ 
+<dd>Show verbose information. Verbosity levels are: 0 - quiet 1 - default 2 - command descriptions 3 - command descriptions and values 4 - command descriptions, values, and data buffers Example: <b>-v</b> 3 or <b>--verbose</b> 3</dd>
+</dl>
+<p><b>-V</b>, <b>--version</b></p>
+<dl> 
+ 
+<dd>Show openSeaChest_Security version and copyright information &amp; exit</dd>
+</dl>
+<p>Utility arguments =================</p>
+<p><b>-d</b>, <b>--device</b> [deviceHandle | all]</p>
+<dl> 
+ 
+<dd>Use this option with most commands to specify the device handle on which to perform an operation. Example: /dev/sg&lt;#&gt; CSMI device handles can be specified as &lt;error&lt;#&gt;&lt;#&gt;&lt;#&gt;&gt; To run across all devices detected in the system, use the &quot;all&quot; argument instead of a device handle. Example: <b>-d</b> all NOTE: The &quot;all&quot; argument is handled by running the</dd>
+</dl>
+<dl> 
+<dt>specified options on each drive detected in the</dt> 
+<dd>OS sequentially. For parallel operations, please use a script opening a separate instance for each device handle.</dd>
+</dl>
+<p><b>--displayLBA</b> [LBA]</p>
+<dl> 
+ 
+<dd>This option will read and display the contents of the specified LBA to the screen. The display format is hexadecimal with an ASCII translation on the side (when available).</dd>
+</dl>
+<p><b>-F</b>, <b>--scanFlags</b> [option list]</p>
+<dl> 
+ 
+<dd>Use this option to control the output from scan with the options listed below. Multiple options can be combined.</dd>
+</dl>
+<dl> 
+<dt>ata - show only ATA (SATA) devices</dt> 
+<dd>usb - show only USB devices scsi - show only SCSI (SAS) devices nvme - show only NVMe devices interfaceATA - show devices on an ATA interface interfaceUSB - show devices on a USB interface interfaceSCSI - show devices on a SCSI or SAS interface interfaceNVME = show devices on an NVMe interface sd - show sd device handles sgtosd - show the sd and sg device handle mapping ignoreCSMI - do not scan for any CSMI devices allowDuplicates - allow drives with both CSMI and PD handles</dd>
+<dd>to show up multiple times in the list</dd></dl>
+<p><b>-i</b>, <b>--deviceInfo</b></p>
+<dl> 
+ 
+<dd>Show information and features for the storage device</dd>
+</dl>
+<p><b>--llInfo</b></p>
+<dl> 
+ 
+<dd>Dump low-level information about the device to assist with debugging.</dd>
+</dl>
+<p><b>-s</b>, <b>--scan</b></p>
+<dl> 
+ 
+<dd>Scan the system and list all storage devices with logical /dev/sg&lt;#&gt; assignments. Shows model, serial and firmware numbers. If your device is not listed on a scan immediately after booting, then wait 10 seconds and run it again.</dd>
+</dl>
+<p><b>-S</b>, <b>--Scan</b></p>
+<dl> 
+ 
+<dd>This option is the same as <b>--scan</b> or <b>-s</b>, however it will also perform a low level rescan to pick up other devices. This low level rescan may wake devices from low power states and may cause the OS to re-enumerate them. Use this option when a device is plugged in and not discovered in a normal scan. NOTE: A low-level rescan may not be available on all interfaces or all OSs. The low-level rescan is not guaranteed to find additional devices in the system when the device is unable to come to a ready state.</dd>
+</dl>
+<p><b>--SATInfo</b></p>
+<dl> 
+ 
+<dd>Displays SATA device information on any interface using both SCSI Inquiry / VPD / Log reported data (translated according to SAT) and the ATA Identify / Log reported data.</dd>
+</dl>
+<p><b>--testUnitReady</b></p>
+<dl> 
+ 
+<dd>Issues a SCSI Test Unit Ready command and displays the status. If the drive is not ready, the sense key, asc, ascq, and fru will be displayed and a human readable translation from the SPC spec will be displayed if one is available.</dd>
+</dl>
+<p><b>--fastDiscovery</b></p>
+<dl> 
+<dt>Use this option</dt> 
+<dd>to issue a fast scan on the specified drive.</dd>
+</dl>
+<p><b>--zeroVerify</b> [full | quick]</p>
+<dl> 
+ 
+<dd>Use this option to verify drive content, whether it's set to zero or not. This operation will read user accessible address and validate if content at that address is zero or not. Validation modes:</dd> 
+ 
+<dd>full - Complete drive will be scanned for verification. quick - 0.1% of total capacity will be scanned for ID and OD validation along with</dd> 
+ 
+<dd>2 random addresses from 10000 equal size sections each.</dd> 
+ 
+<dd>SATA Only: ========= <b>--ataSATsecurityProtocol</b> [enable | disable] (SATA only)</dd> 
+ 
+<dd>This option can be used to force enable or disable using the ATA security protocol as specified in the SAT specification. By default, the tool will use this method when it is supported to allow the SATL to understand and manage the security commands being performed and prevent other issues.</dd>
+</dl>
+<dl> 
+<dt><b>--ataSecFreeze</b></dt> 
+<dd>(SATA only)</dd>
+<dd>This option will send the ATA security freezelock command to a device. This command prevents all other ATA security commands from being processed until the next reset or power cycle.</dd></dl>
+<dl> 
+<dt><b>--ataSecPassword</b> [&quot;ASCII password&quot; | SeaChest | empty]</dt> 
+<dd>(SATA only)</dd>
+<dd>Use this option to specify a password to use with an ATA security operation. If specifying a password with spaces, quotes must be used. If SeaChest is given, the default SeaChest password will be used. If empty is given, an empty password will be used. Examples:</dd> 
+ 
+<dd>&quot;This is a valid password&quot; ThisIsAlsoValid &quot;This password uses \&quot;quotes\&quot; &quot;This password is \/\/eird&quot;</dd></dl>
+<dl> 
+<dt><b>--ataSecPassType</b> [user | master]</dt> 
+<dd>(SATA only)</dd>
+<dd>Use this option to specify if the password being given with the <b>--ataSecPassword</b> option is a user or a master password. If this option is not provided, user is assumed.</dd></dl>
+<p><b>--ataSecPWMod</b> [byteswapped | zeropad | spacepad | fpad | leftAlign | rightAlign | uppercase | lowercase | invertcase] (SATA Only)</p>
+<dl> 
+ 
+<dd>Use this option to have the utility make modifications to the ATA security password to attempt other various ways it may be sent by a system bios. These are not guaranteed to work, but may help unlock a drive that was locked by a BIOS that encoded the password in a unique way. This option can be presented multiple times to select multiple modificaitons. EX: <b>--ataSecPWMod</b> byteswapped <b>--ataSecPWMod</b> invertcase</dd> 
+ 
+<dd>byteswapped - byteswaps the password. EX: blah -&gt; lbha zeropad - zero pads the password if less than 32 characters spacepad - space pads the password if less than 32 characters fpad - pads the passwords with Fh (all 1's) if less than 32characters leftAlign - left aligns the password in the buffer rightAlign - right aligns the password in the buffer uppercase - sends the password as all uppercase lowercase - sends the password as all lowercase invertcase - switches uppercase for lower, and lowercase for upper</dd>
+</dl>
+<dl> 
+<dt><b>--ataSecurityInfo</b></dt> 
+<dd>(SATA only)</dd>
+<dd>This option shows information about the ATA security feature on ATA devices. It will show the security state and flags related to the state, Master password capability &amp; ID, time to perform a secure erase, whether user data is encrypted, and whether sanitize can override ATA security to repurpose a drive.</dd></dl>
+<dl> 
+<dt><b>--disableATASecPW</b></dt> 
+<dd>(SATA Only)</dd>
+<dd>Use this option to disable an ATA security password. If the drive is in high security mode, either user or master password may be provided. In maximum security mode only the user password can be provided to unlock and disable the ATA security password. The master may only be used to erase the drive in maximum security mode. Use the <b>--ataSecPassword</b> option to provide the password to use and <b>--ataSecPassType</b> to specify whether it is the user or master password. If a drive lost power during an ATA Security Erase in openSeaChest_Security, then providing <b>--ataSecPassword</b> SeaChest will use the default SeaChest password used during the erase.</dd> 
+ 
+<dd>To disable a password set by a BIOS, the BIOS must have set the</dd> 
+ 
+<dd>password in ASCII. A BIOS may choose to hash or modify the password typed in the configuration however it chooses and this utility has no idea how to match what the BIOS has done so it may not always work to remove a password set by something other than this utility.</dd></dl>
+<dl> 
+<dt><b>--unlockATASec</b></dt> 
+<dd>(SATA only)</dd>
+<dd>Use this option along with the <b>--ataSecPassword</b> option and <b>--ataSecPassType</b> option to unlock a drive with the provided password. If the drive is in maximum security mode, only the user password may be used to unlock the device.</dd></dl>
+<p>Data Destructive Commands (Seagate only) ========================================</p>
+<dl> 
+ 
+<dd>SATA Only: ========= <b>--ataSecureErase</b> [normal | enhanced] (SATA only) (Clear | Purge)</dd> 
+ 
+<dd>Use &quot;normal&quot; to start a standard ATA security erase (Clear) or &quot;enhanced&quot; to start an enhanced ATA security erase (Purge).</dd> 
+ 
+<dd>ATA Security Erase takes a very long time to complete at approximately three (3) hours per Tera-byte (HDD). Some Seagate SED models will perform a quick cryptographic erase in enhanced mode and the time for completion is reported as 2 minutes by the drive, but will take only seconds. This industry standard command begins by locking the drive with a temporary password which is cleared at the end of the erasure. Do not run this command unless you have ample time to allow it to run through to the end. If the procedure is interrupted prior to completion, then the drive will remain in a locked state and you must manually restart from the beginning again. The tool will attempt to automatically clear the password that was set upon failure. The default password used by the tool is &quot;SeaChest&quot;, plain ASCII letters without the quotes</dd> 
+ 
+<dd>* normal writes binary zeros (0) or ones (1) to all user data areas.</dd> 
+ 
+<dd>* enhanced will fill all user data areas and reallocated user data with a vendor specific pattern. Some Seagate Instant Secure Erase will perform a cryptographic erase instead of an overwrite.</dd> 
+ 
+<dd>openSeaChest_Security - openSeaChest drive utilities - NVMe Enabled Copyright (c) 2014-2026 Seagate Technology LLC and/or its Affiliates, All Rights Reserved openSeaChest_Security Version: 26.03.2 X86_64 Build Date: May 18 2026 Today: 20260605T144117 User: current user</dd>
+</dl>
+<p>========================================================================================== Version Info for openSeaChest_Security:</p>
+<dl> 
+ 
+<dd>Utility Version: 26.03.2 opensea-common Version: 6.1.0 opensea-transport Version: 10.3.0 opensea-operations Version: 9.4.0 Build Date: May 18 2026 Compiled Architecture: X86_64 Detected Endianness: Little Endian Compiler Used: GCC Compiler Version: 14.2.0 Operating System Type: Linux Operating System Version: 6.6.114-1 Operating System Name: Ubuntu 24.04.4 LTS</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>openSeaChest_Security</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>openSeaChest_Security</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info openSeaChest_Security</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>
