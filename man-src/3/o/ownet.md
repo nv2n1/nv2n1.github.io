@@ -1,0 +1,113 @@
+---
+title: "ownet(3)"
+name: "ownet"
+section: "3"
+letter: "o"
+url: "/docs/linux/man/3-ownet/"
+description: "ownet , (libownet) – easy C-language 1-wire interface to the owserver protocol"
+---
+
+<p><b>ownet</b> , <b>(libownet)</b> - easy C-language 1-wire interface to the owserver protocol</p> <h2>SYNOPSIS</h2>
+<p>libownet library to link with your program</p><h3>Handle</h3><p>OWNET_HANDLE Handle to each owserver connection</p><h3>Initialization</h3><p>OWNET_HANDLE OWNET_init( const char * owserver_tcp_address_and_port ) Associate an owserver (1) tcp/ip address with a handle.</p><h3>Directory listing</h3><p>int OWNET_dirlist( OWNET_HANDLE owserver_handle , const char * onewire_path , char ** comma_separated_list ) Create a comma-separated list of directory elements.</p><p>int OWNET_dirprocess( OWNET_HANDLE owserver_handle , const char * onewire_path , void (* dirfunc ) (void *, const char *), void * passed_on_value ) void dirfunc ( void * passed_on_value , const char * directory_element ) Apply function dirfunc to each directory element, along with an arbitrary passed_on_value.</p><h3>Get data</h3><p>int OWNET_read( OWNET_HANDLE owserver_handle , const char * onewire_path , const char ** return_string ) Read a value (of specified size) from a 1-wire device.</p><p>int OWNET_lread( OWNET_HANDLE owserver_handle , const char * onewire_path , const char ** return_string , size_t size , off_t offset ) Read a value (of specified size and offset) from a 1-wire device.</p><p>int OWNET_present( OWNET_HANDLE owserver_handle , const char * onewire_path ) Check if a 1-wire device is present.</p><h3>Set data</h3><p>int OWNET_put( OWNET_HANDLE owserver_handle , const char * onewire_path , const char * value_string , size_t size ) Write a value (of specified size) to a 1-wire device.</p><p>int OWNET_lwrite( OWNET_HANDLE owserver_handle , const char * onewire_path , const char * value_string , size_t size , off_t offset ) Write a value (of specified size and offset) to a 1-wire device.</p><h3>Close</h3><p>void OWNET_close( OWNET_HANDLE owserver_handle ) Close the connection to a particular owserver.</p><p>void OWNET_closeall( void ) Close all open owserver connections.</p><p>void OWNET_finish( void ) Close all open owserver connections and free all memory.</p><h3>Temperature scale</h3><p>void OWNET_set_temperature_scale( char temperature_scale ) char OWNET_get_temperature_scale( void ) Set and retrieve the temperature scale used for all communications.</p><h3>Device format</h3><p>void OWNET_set_device_format( const char * device_format ) const char * OWNET_get_device_format( void ) Set and retrieve the 1-wire device serial number format used for all communications.</p><h2>FUNCTIONS</h2> <h3>OW_init</h3>
+<p><i>OW_init_string</i> offers the full flexibility of the <b>owfs (1)</b> and <b>owhttpd (1)</b> command line.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd>Can be as simple as jus the device name, a full parameter specification. One or more device names (includes tcp, serial, usb...) and command line switches. See <b>owfs (1)</b> for full syntax.</dd> 
+<dt><i>Returns</i></dt> 
+<dd>0 for success. -1 on error and <i>errno</i> will be set. <i>OW_finish</i> does not need to be called if <i>OW_init</i> fails.</dd> 
+<dt><i>Sequence</i></dt> 
+<dd>One of the <i>init</i> functions must be called before accessing the 1-wire bus. <i>OW_finish</i> is optional.</dd>
+</dl> <h3>OW_init_args</h3>
+<p><i>OW_init_args</i> offers the full flexibility of the <b>owfs (1)</b> and <b>owhttpd (1)</b> command line.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd>One or more device names (includes tcp, serial, usb...) and command line switches. See <b>owfs (1)</b> for full syntax. Unlike <i>OW_init_string</i> the arguments are in argv/argc format.</dd> 
+<dt><i>Returns</i></dt> 
+<dd>0 for success. -1 on error and <i>errno</i> will be set. <i>OW_finish</i> does not need to be called if <i>OW_init</i> fails.</dd> 
+<dt><i>Sequence</i></dt> 
+<dd>One of the <i>init</i> functions must be called before accessing the 1-wire bus. <i>OW_finish</i> is optional.</dd>
+</dl> <h3>OW_get</h3>
+<p><i>OW_get</i> is used to get directory listings and file contents. The results are put in a dynamically allocated buffer.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd><i>path</i> is the path to the directory or file (property). <i>*buffer</i> returns a pointer to a buffer containing the directory (comma separated) or value. <i>buffer_length</i> returns the length of the value/string in <i>buffer</i></dd> 
+<dt><i>Returns</i></dt> 
+<dd>number of bytes on success. -1 on error (and <i>errno</i> is set).</dd> 
+<dt><i>Sequence</i></dt> 
+<dd>One of the <i>init</i> functions must be called before accessing the 1-wire bus. <i>OW_finish</i> is optional.</dd> 
+<dt><i>Important note</i></dt> 
+<dd><i>buffer</i> is allocated ( with malloc ) by <i>OW_get</i> but must be freed in your program. See <b>malloc (3)</b> and <b>free (3)</b></dd>
+</dl> <h3>OW_lread</h3>
+<p><i>OW_lread</i> is used to read 1-wire memory chips. Think of it as a combination of <i>lseek</i> and <i>read</i> It allows random-access to the memory, specifying location and length. Unlike <i>OW_get</i> directories cannot be obtained and the buffer must be pre-allocated rather than allocated by the routine. <i>buffer</i> must be at least <i>size</i> length.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd><i>path</i> is the path to the file (property). <i>buffer</i> is the (pre-allocated) memory area where the value will be placed. <i>size</i> is the length of bytes requested. <i>offset</i> is the position in file to start reading.</dd> 
+<dt><i>Returns</i></dt> 
+<dd>number of bytes on success. -1 on error (and <i>errno</i> is set).</dd> 
+<dt><i>Sequence</i></dt> 
+<dd>One of the <i>init</i> functions must be called before accessing the 1-wire bus. <i>OW_finish</i> is optional.</dd>
+</dl> <h3>OW_put</h3>
+<p><i>OW_put</i> is an easy way to write to 1-wire chips.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd><i>path</i> is the path to the file (property). <i>buffer</i> is the value to be written. <i>buffer_length</i> is the length of the value <i>buffer.</i> <i>Returns</i> number of bytes on success. -1 on error (and <i>errno</i> is set).</dd> 
+<dt><i>Sequence</i></dt> 
+<dd>One of the <i>init</i> functions must be called before accessing the 1-wire bus. <i>OW_finish</i> is optional.</dd>
+</dl> <h3>OW_lwrite</h3>
+<p><i>OW_lwrite</i> is the companion of <i>OW_lread.</i> It allows writing to arbitrary positions in 1-wire memory. Think of it as a combination of <i>lseek</i> and <i>write.</i> <i>buffer</i> must be at least <i>size</i> length.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd><i>path</i> is the path to the file (property). <i>buffer</i> is the data to be written. <i>size</i> is the length of bytes to be written. <i>offset</i> is the position in file to start writing.</dd> 
+<dt><i>Returns</i></dt> 
+<dd>number of bytes on success. -1 on error (and <i>errno</i> is set).</dd> 
+<dt><i>Sequence</i></dt> 
+<dd>One of the <i>init</i> functions must be called before accessing the 1-wire bus. <i>OW_finish</i> is optional.</dd>
+</dl> <h3>OW_finish</h3>
+<p><i>OW_finish</i> cleans up the <i>OWFS</i> 1-wire routines, releases devices and memory.</p>
+<dl> 
+<dt><i>Arguments</i></dt> 
+<dd>None.</dd> 
+<dt><i>Returns</i></dt> 
+<dd>None</dd> 
+<dt><i>Sequence</i></dt> 
+<dd><i>OW_finish</i> is optional since cleanup is automatic on program exit.</dd>
+</dl> <h2>DESCRIPTION</h2> <h3>1-Wire</h3>
+<p><i>1-wire</i> is a wiring protocol and series of devices designed and manufactured by Dallas Semiconductor, Inc. The bus is a low-power low-speed low-connector scheme where the data line can also provide power.</p>
+<p>Each device is uniquely and unalterably numbered during manufacture. There are a wide variety of devices, including memory, sensors (humidity, temperature, voltage, contact, current), switches, timers and data loggers. More complex devices (like thermocouple sensors) can be built with these basic devices. There are also 1-wire devices that have encryption included.</p>
+<p>The 1-wire scheme uses a single <i>bus master</i> and multiple <i>slaves</i> on the same wire. The bus master initiates all communication. The slaves can be individually discovered and addressed using their unique ID.</p>
+<p>Bus masters come in a variety of configurations including serial, parallel, i2c, network or USB adapters.</p> <h3>OWFS design</h3>
+<p><i>OWFS</i> is a suite of programs that designed to make the 1-wire bus and its devices easily accessible. The underlying principle is to create a virtual filesystem, with the unique ID being the directory, and the individual properties of the device are represented as simple files that can be read and written.</p>
+<p>Details of the individual slave or master design are hidden behind a consistent interface. The goal is to provide an easy set of tools for a software designer to create monitoring or control applications. There are some performance enhancements in the implementation, including data caching, parallel access to bus masters, and aggregation of device communication. Still the fundamental goal has been ease of use, flexibility and correctness rather than speed.</p> <h3>libowcapi</h3>
+<p><b>libowcapi (1)</b> is an encapsulation of the full <b>libow</b> library for C programs.</p>
+<p><b>libowcapi (1)</b> allows a C program to use <i>OWFS</i> principles (consistent naming scheme, multiple adapters, devices, and compatibility) directly from a C program. There are analogous modules for other programming languages:</p>
+<dl> 
+<dt><i>C</i></dt> 
+<dd>libowcapi</dd> 
+<dt><i>perl</i></dt> 
+<dd>owperl</dd> 
+<dt><i>php</i></dt> 
+<dd>owphp</dd> 
+<dt><i>python</i></dt> 
+<dd>owpython</dd> 
+<dt><i>tcl</i></dt> 
+<dd>owtcl</dd>
+</dl> <h2>EXAMPLE</h2>
+<p>/* Simple directory listing -- no error checking */ <br/> #include &lt;ownetapi.h&gt; <br/> char * buf; <br/> size_t s ; <br/> OWNET_init(&quot;localhost:4304&quot;); <br/> OWNET_dirlist(&quot;/&quot;,&amp;buf,&amp;s) ; <br/> printf(&quot;Directory %s0,buf); <br/> free(buf); <br/> OWNET_finish() ;</p> <h2>SEE ALSO</h2> <h3>Programs</h3>
+<p><b>owfs (1) owhttpd (1) owftpd (1) owserver (1)</b> <b>owdir (1) owread (1) owwrite (1) owpresent (1)</b> <b>owtap (1)</b></p> <h3>Configuration and testing</h3>
+<p><b>owfs (5) owtap (1) owmon (1)</b></p> <h3>Language bindings</h3>
+<p><b>owtcl (3) owperl (3) owcapi (3)</b></p> <h3>Clocks</h3>
+<p><b>DS1427 (3) DS1904(3) DS1994 (3) DS2404 (3) DS2404S (3) DS2415 (3) DS2417 (3)</b></p> <h3>ID</h3>
+<p><b>DS2401 (3) DS2411 (3) DS1990A (3)</b></p> <h3>Memory</h3>
+<p><b>DS1982 (3) DS1985 (3) DS1986 (3) DS1991 (3) DS1992 (3) DS1993 (3) DS1995 (3) DS1996 (3) DS2430A (3) DS2431 (3) DS2433 (3) DS2502 (3) DS2506 (3) DS28E04 (3) DS28EC20 (3)</b></p> <h3>Switches</h3>
+<p><b>DS2405 (3) DS2406 (3) DS2408 (3) DS2409 (3) DS2413 (3) DS28EA00 (3)</b></p> <h3>Temperature</h3>
+<p><b>DS1822 (3) DS1825 (3) DS1820 (3) DS18B20 (3) DS18S20 (3) DS1920 (3) DS1921 (3) DS1821 (3) DS28EA00 (3) DS28E04 (3)</b></p> <h3>Humidity</h3>
+<p><b>DS1922 (3)</b></p> <h3>Voltage</h3>
+<p><b>DS2450 (3)</b></p> <h3>Resistance</h3>
+<p><b>DS2890 (3)</b></p> <h3>Multifunction (current, voltage, temperature)</h3>
+<p><b>DS2436 (3) DS2437 (3) DS2438 (3) DS2751 (3) DS2755 (3) DS2756 (3) DS2760 (3) DS2770 (3) DS2780 (3) DS2781 (3) DS2788 (3) DS2784 (3)</b></p> <h3>Counter</h3>
+<p><b>DS2423 (3)</b></p> <h3>LCD Screen</h3>
+<p><b>LCD (3) DS2408 (3)</b></p> <h3>Crypto</h3>
+<p><b>DS1977 (3)</b></p> <h3>Pressure</h3>
+<p><b>DS2406 (3) -- TAI8570</b></p> <h2>AVAILABILITY</h2>
+<p>http://www.owfs.org</p> <h2>AUTHOR</h2>
+<p>Paul Alfille (paul.alfille@gmail.com)</p>
