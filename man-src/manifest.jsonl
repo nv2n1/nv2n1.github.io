@@ -116418,3 +116418,251 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "1", "name": "make2graph", "url": "/docs/linux/man/1-make2graph/", "title": "make2graph(1)", "description": "makefile2graph – Creates a graph of dependencies from GNU-Make"}
+{"id": 411614, "section": "1", "name": "make_combined_log2", "url": "/docs/linux/man/1-make_combined_log2/", "title": "make_combined_log2(1)", "description": "make_combined_log.pl – make combined logfile from SQL database"}
+{"id": 411615, "section": "1", "name": "make_db", "url": "/docs/linux/man/1-make_db/", "title": "make_db(1)", "description": "make_db – Create the image database needed by pixelize"}
+{"id": 411616, "section": "1", "name": "makechs", "url": "/docs/linux/man/1-makechs/", "title": "makechs(1)", "description": "makechs – A program that can be used to create additional translation tables for use by JamNNTPd."}
+{"id": 411617, "section": "1", "name": "makedic", "url": "/docs/linux/man/1-makedic/", "title": "makedic(1)", "description": "makedic – Utility program for generating your own \"kanjidic\" style dictionaries"}
+{"id": 411618, "section": "1", "name": "makeedict", "url": "/docs/linux/man/1-makeedict/", "title": "makeedict(1)", "description": "makeedict – Utility program for generating your own \"edict\" style dictionaries"}
+{"id": 411619, "section": "1", "name": "makefamesh", "url": "/docs/linux/man/1-makefamesh/", "title": "makeFaMesh(1)", "description": "makeFaMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411620, "section": "1", "name": "makefile2graph", "url": "/docs/linux/man/1-makefile2graph/", "title": "makefile2graph(1)", "description": "makefile2graph – Creates a graph of dependencies from GNU-Make"}
+{"id": 411621, "section": "1", "name": "makensis", "url": "/docs/linux/man/1-makensis/", "title": "makensis(1)", "description": "makensis – A program to create Windows installers."}
+{"id": 411622, "section": "1", "name": "makepatch", "url": "/docs/linux/man/1-makepatch/", "title": "makepatch(1)", "description": "makepatch – create script to update a source tree"}
+{"id": 411623, "section": "1", "name": "makexvpics", "url": "/docs/linux/man/1-makexvpics/", "title": "makexvpics(1)", "description": "makexvpics – create xv-compatible thumbnails"}
+{"id": 411624, "section": "1", "name": "manderlbot", "url": "/docs/linux/man/1-manderlbot/", "title": "manderlbot(1)", "description": "manderlbot – An erlang IRC bot"}
+{"id": 411625, "section": "1", "name": "mapcache_detail", "url": "/docs/linux/man/1-mapcache_detail/", "title": "mapcache_detail(1)", "description": "mapcache_detail – coverage analysis tool for SQLite caches"}
+{"id": 411626, "section": "1", "name": "mapcache_seed", "url": "/docs/linux/man/1-mapcache_seed/", "title": "mapcache_seed(1)", "description": "mapcache_seed – generate tiles to seed mapcache"}
+{"id": 411627, "section": "1", "name": "mapfields", "url": "/docs/linux/man/1-mapfields/", "title": "mapFields(1)", "description": "mapFields – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411628, "section": "1", "name": "mapfieldspar", "url": "/docs/linux/man/1-mapfieldspar/", "title": "mapFieldsPar(1)", "description": "mapFieldsPar – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411629, "section": "1", "name": "maruku", "url": "/docs/linux/man/1-maruku/", "title": "maruku(1)", "description": "maruku – converts markdown files to various output"}
+{"id": 411630, "section": "1", "name": "marutex", "url": "/docs/linux/man/1-marutex/", "title": "marutex(1)", "description": "marutex – converts markdown files to PDF using pdfLaTeX"}
+{"id": 411631, "section": "1", "name": "maskdump", "url": "/docs/linux/man/1-maskdump/", "title": "maskdump(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411632, "section": "1", "name": "maskfilter", "url": "/docs/linux/man/1-maskfilter/", "title": "maskfilter(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411633, "section": "1", "name": "matchbox-remote", "url": "/docs/linux/man/1-matchbox-remote/", "title": "matchbox-remote(1)", "description": "matchbox-remote – communicate with matchbox-window-manager process"}
+{"id": 411634, "section": "1", "name": "matchbox-window-manager", "url": "/docs/linux/man/1-matchbox-window-manager/", "title": "matchbox-window-manager(1)", "description": "matchbox-window-manager – window manager for resource-limited systems"}
+{"id": 411635, "section": "1", "name": "matcherrc2perlfilter", "url": "/docs/linux/man/1-matcherrc2perlfilter/", "title": "matcherrc2perlfilter(1)", "description": "matcherrc2perlfilter – convert matcherrc rules to Perl"}
+{"id": 411636, "section": "1", "name": "mbedflsh", "url": "/docs/linux/man/1-mbedflsh/", "title": "mbedflsh(1)", "description": "mbedflsh – flash Mbed Enabled devices from the command line"}
+{"id": 411637, "section": "1", "name": "mbedhtrun", "url": "/docs/linux/man/1-mbedhtrun/", "title": "mbedhtrun(1)", "description": "mbedhtrun – flash, reset and perform host-supervised tests on Mbed platforms"}
+{"id": 411638, "section": "1", "name": "mbedls", "url": "/docs/linux/man/1-mbedls/", "title": "mbedls(1)", "description": "mbedls – detect and list Mbed Enabled devices connected to the host computer"}
+{"id": 411639, "section": "1", "name": "mbt", "url": "/docs/linux/man/1-mbt/", "title": "mbt(1)", "description": "MBT – Memory Based Tagger"}
+{"id": 411640, "section": "1", "name": "mbtg", "url": "/docs/linux/man/1-mbtg/", "title": "mbtg(1)", "description": "MBTG – Memory Based Tagger generator"}
+{"id": 411641, "section": "1", "name": "mcdisplay", "url": "/docs/linux/man/1-mcdisplay/", "title": "mcdisplay(1)", "description": "mcdisplay – mcstas Graphical display of simulations"}
+{"id": 411642, "section": "1", "name": "mcdisplay-pyqtgraph", "url": "/docs/linux/man/1-mcdisplay-pyqtgraph/", "title": "mcdisplay-pyqtgraph(1)", "description": "mcdisplay – mcstas Graphical display of simulations"}
+{"id": 411643, "section": "1", "name": "mcon-tool", "url": "/docs/linux/man/1-mcon-tool/", "title": "mcon-tool(1)", "description": "mcon-tool – Convert MCON files"}
+{"id": 411644, "section": "1", "name": "mcplot", "url": "/docs/linux/man/1-mcplot/", "title": "mcplot(1)", "description": "mcplot – Plotting the results of a mcstas simulation"}
+{"id": 411645, "section": "1", "name": "mcplot-pyqtgraph", "url": "/docs/linux/man/1-mcplot-pyqtgraph/", "title": "mcplot-pyqtgraph(1)", "description": "mcplot – Plotting the results of a mcstas simulation"}
+{"id": 411646, "section": "1", "name": "mcstas", "url": "/docs/linux/man/1-mcstas/", "title": "mcstas(1)", "description": "mcstas Compiler of the mcstas neutron ray-trace simulation package"}
+{"id": 411647, "section": "1", "name": "mctree-mean-lengths", "url": "/docs/linux/man/1-mctree-mean-lengths/", "title": "mctree-mean-lengths(1)", "description": "tree-mean-lengths – Compute the mean lengths for branches in the given topology."}
+{"id": 411648, "section": "1", "name": "mcxtrace", "url": "/docs/linux/man/1-mcxtrace/", "title": "mcxtrace(1)", "description": "mcxtrace Compiler of the mcxtrace xray ray-trace simulation package"}
+{"id": 411649, "section": "1", "name": "mda2psf", "url": "/docs/linux/man/1-mda2psf/", "title": "mda2psf(1)", "description": "mda2psf – extract the font from a dump of the IBM PC MDA ROM"}
+{"id": 411650, "section": "1", "name": "mdequilibrationfoam", "url": "/docs/linux/man/1-mdequilibrationfoam/", "title": "mdEquilibrationFoam(1)", "description": "mdEquilibrationFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411651, "section": "1", "name": "mdfoam", "url": "/docs/linux/man/1-mdfoam/", "title": "mdFoam(1)", "description": "mdFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411652, "section": "1", "name": "mdinitialise", "url": "/docs/linux/man/1-mdinitialise/", "title": "mdInitialise(1)", "description": "mdInitialise – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411653, "section": "1", "name": "mdioblock", "url": "/docs/linux/man/1-mdioblock/", "title": "mdioblock(1)", "description": "mdioblock – Qualcomm Atheros Clause 22 MDIO Instruction Block Assembler"}
+{"id": 411654, "section": "1", "name": "mdioblock2", "url": "/docs/linux/man/1-mdioblock2/", "title": "mdioblock2(1)", "description": "mdioblock2 – Qualcomm Atheros Clause 45 MDIO Instruction Block Assembler"}
+{"id": 411655, "section": "1", "name": "mdiodump", "url": "/docs/linux/man/1-mdiodump/", "title": "mdiodump(1)", "description": "mdiodump – Qualcomm Atheros MDIO Custom Module Analyser"}
+{"id": 411656, "section": "1", "name": "mdiogen", "url": "/docs/linux/man/1-mdiogen/", "title": "mdiogen(1)", "description": "mdiogen – Qualcomm Atheros MDIO Custom Module Generator"}
+{"id": 411657, "section": "1", "name": "mdustats", "url": "/docs/linux/man/1-mdustats/", "title": "mdustats(1)", "description": "mdustats – MDU traffic statistics"}
+{"id": 411658, "section": "1", "name": "megactl", "url": "/docs/linux/man/1-megactl/", "title": "megactl(1)", "description": "megactl – diagnostics on megaraid adapters and attached disks."}
+{"id": 411659, "section": "1", "name": "megasasctl", "url": "/docs/linux/man/1-megasasctl/", "title": "megasasctl(1)", "description": "megasasctl – diagnostics on megaraid adapters and attached disks."}
+{"id": 411660, "section": "1", "name": "melt", "url": "/docs/linux/man/1-melt/", "title": "melt(1)", "description": "melt – author, play, and encode multitrack audio/video compositions"}
+{"id": 411661, "section": "1", "name": "menulibre", "url": "/docs/linux/man/1-menulibre/", "title": "menulibre(1)", "description": "menulibre – advanced fd.o compliant menu editor"}
+{"id": 411662, "section": "1", "name": "menulibre-menu-validate", "url": "/docs/linux/man/1-menulibre-menu-validate/", "title": "menulibre-menu-validate(1)", "description": "menulibre-menu-validate – display GMenu debug output"}
+{"id": 411663, "section": "1", "name": "merci", "url": "/docs/linux/man/1-merci/", "title": "merci(1)", "description": "merci – short-read biological sequence assembler"}
+{"id": 411664, "section": "1", "name": "mergebad", "url": "/docs/linux/man/1-mergebad/", "title": "mergebad(1)", "description": "mergebad – merge multiple images into one"}
+{"id": 411665, "section": "1", "name": "mergemeshes", "url": "/docs/linux/man/1-mergemeshes/", "title": "mergeMeshes(1)", "description": "mergeMeshes – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411666, "section": "1", "name": "mergeorsplitbaffles", "url": "/docs/linux/man/1-mergeorsplitbaffles/", "title": "mergeOrSplitBaffles(1)", "description": "mergeOrSplitBaffles – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411667, "section": "1", "name": "mesh2voxel", "url": "/docs/linux/man/1-mesh2voxel/", "title": "mesh2voxel(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411668, "section": "1", "name": "meshconvert", "url": "/docs/linux/man/1-meshconvert/", "title": "meshconvert(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411669, "section": "1", "name": "meshfilter", "url": "/docs/linux/man/1-meshfilter/", "title": "meshfilter(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411670, "section": "1", "name": "meterec", "url": "/docs/linux/man/1-meterec/", "title": "meterec(1)", "description": "meterec – console multitrack audio recorder"}
+{"id": 411671, "section": "1", "name": "meterec-init-conf", "url": "/docs/linux/man/1-meterec-init-conf/", "title": "meterec-init-conf(1)", "description": "meterec-init-conf – session-file creation for meterec."}
+{"id": 411672, "section": "1", "name": "mfscli", "url": "/docs/linux/man/1-mfscli/", "title": "mfscli(1)", "description": "mfscli – GUI's counterpart in TXT mode"}
+{"id": 411673, "section": "1", "name": "mhdfoam", "url": "/docs/linux/man/1-mhdfoam/", "title": "mhdFoam(1)", "description": "mhdFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411674, "section": "1", "name": "micropeak", "url": "/docs/linux/man/1-micropeak/", "title": "micropeak(1)", "description": "micropeak – MicroPeak logging altimeter download and analysis"}
+{"id": 411675, "section": "1", "name": "midge", "url": "/docs/linux/man/1-midge/", "title": "midge(1)", "description": "midge – generate midi file from text description of music"}
+{"id": 411676, "section": "1", "name": "midi2mg", "url": "/docs/linux/man/1-midi2mg/", "title": "midi2mg(1)", "description": "midi2mg – convert a midi file into midge(1) text format."}
+{"id": 411677, "section": "1", "name": "midish", "url": "/docs/linux/man/1-midish/", "title": "midish(1)", "description": "midish – MIDI sequencer and filter"}
+{"id": 411678, "section": "1", "name": "minia", "url": "/docs/linux/man/1-minia/", "title": "minia(1)", "description": "minia – short-read biological sequence assembler"}
+{"id": 411679, "section": "1", "name": "minilzip", "url": "/docs/linux/man/1-minilzip/", "title": "minilzip(1)", "description": "minilzip – reduces the size of files"}
+{"id": 411680, "section": "1", "name": "miniunzip", "url": "/docs/linux/man/1-miniunzip/", "title": "miniunzip(1)", "description": "miniunzip – uncompress and examine ZIP archives"}
+{"id": 411681, "section": "1", "name": "minizip", "url": "/docs/linux/man/1-minizip/", "title": "minizip(1)", "description": "minizip – create ZIP archives"}
+{"id": 411682, "section": "1", "name": "miri_fm", "url": "/docs/linux/man/1-miri_fm/", "title": "miri_fm(1)", "description": "miri_fm – a simple narrow band FM demodulator for Mirics based receivers"}
+{"id": 411683, "section": "1", "name": "miri_sdr", "url": "/docs/linux/man/1-miri_sdr/", "title": "miri_sdr(1)", "description": "miri_sdr – an I/Q recorder for Mirics SDR devices"}
+{"id": 411684, "section": "1", "name": "mirror_grid", "url": "/docs/linux/man/1-mirror_grid/", "title": "mirror_grid(1)", "description": "mirror_grid – Mirror the grid in one direction."}
+{"id": 411685, "section": "1", "name": "mirrormesh", "url": "/docs/linux/man/1-mirrormesh/", "title": "mirrorMesh(1)", "description": "mirrorMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411686, "section": "1", "name": "miwm", "url": "/docs/linux/man/1-miwm/", "title": "miwm(1)", "description": "miwm – a minimal appearance, full-function window manager"}
+{"id": 411687, "section": "1", "name": "miwm-session", "url": "/docs/linux/man/1-miwm-session/", "title": "miwm-session(1)", "description": "miwm-session – Start up the MIWM window Manager"}
+{"id": 411688, "section": "1", "name": "mixconv", "url": "/docs/linux/man/1-mixconv/", "title": "mixconv(1)", "description": "mixconv – transcode mixed-encoding files"}
+{"id": 411689, "section": "1", "name": "mixtureadiabaticflamet", "url": "/docs/linux/man/1-mixtureadiabaticflamet/", "title": "mixtureAdiabaticFlameT(1)", "description": "mixtureAdiabaticFlameT – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411690, "section": "1", "name": "mkdarts", "url": "/docs/linux/man/1-mkdarts/", "title": "mkdarts(1)", "description": "mkdarts – convert sorted dictionary data to DoubleArray File"}
+{"id": 411691, "section": "1", "name": "mkeot", "url": "/docs/linux/man/1-mkeot/", "title": "mkeot(1)", "description": "mkeot – generate Embedded OpenType"}
+{"id": 411692, "section": "1", "name": "mklibs-copy", "url": "/docs/linux/man/1-mklibs-copy/", "title": "mklibs-copy(1)", "description": "mklibs-small – make a minimal set of libraries"}
+{"id": 411693, "section": "1", "name": "mklibs-readelf", "url": "/docs/linux/man/1-mklibs-readelf/", "title": "mklibs-readelf(1)", "description": "mklibs – prints informations about ELF shared objects and executables"}
+{"id": 411694, "section": "1", "name": "mkxlax", "url": "/docs/linux/man/1-mkxlax/", "title": "mkxlax(1)", "description": "mkxlax – xlax and xterm startup program"}
+{"id": 411695, "section": "1", "name": "mlagan", "url": "/docs/linux/man/1-mlagan/", "title": "mlagan(1)", "description": "mlagan – highly parametrizable pairwise global aligner"}
+{"id": 411696, "section": "1", "name": "mlcc", "url": "/docs/linux/man/1-mlcc/", "title": "mlcc(1)", "description": "mlcc – simple configurator for mlterm"}
+{"id": 411697, "section": "1", "name": "mlclient", "url": "/docs/linux/man/1-mlclient/", "title": "mlclient(1)", "description": "mlclient – client for mlterm"}
+{"id": 411698, "section": "1", "name": "mlterm", "url": "/docs/linux/man/1-mlterm/", "title": "mlterm(1)", "description": "mlterm – Multi Lingual TERMinal emulator on X"}
+{"id": 411699, "section": "1", "name": "mme", "url": "/docs/linux/man/1-mme/", "title": "mme(1)", "description": "mme – Qualcomm Atheros vendor-specific message enumerator"}
+{"id": 411700, "section": "1", "name": "mmsctl", "url": "/docs/linux/man/1-mmsctl/", "title": "mmsctl(1)", "description": "mmsctl – Control mmsdtng to Send and receive MMS messages"}
+{"id": 411701, "section": "1", "name": "mmsdtng", "url": "/docs/linux/man/1-mmsdtng/", "title": "mmsdtng(1)", "description": "mmsd-tng – Send and receive MMS messages"}
+{"id": 411702, "section": "1", "name": "mn", "url": "/docs/linux/man/1-mn/", "title": "mn(1)", "description": "mn – create a Mininet network."}
+{"id": 411703, "section": "1", "name": "mnexec", "url": "/docs/linux/man/1-mnexec/", "title": "mnexec(1)", "description": "mnexec – execution utility for Mininet."}
+{"id": 411704, "section": "1", "name": "mobical", "url": "/docs/linux/man/1-mobical/", "title": "mobical(1)", "description": "mobical – CaDiCaL Simplified Satisfiability Solver"}
+{"id": 411705, "section": "1", "name": "model_p", "url": "/docs/linux/man/1-model_p/", "title": "model_P(1)", "description": "model_P – Compute marginal likelihoods using stabilized harmonic mean estimator"}
+{"id": 411706, "section": "1", "name": "modifymesh", "url": "/docs/linux/man/1-modifymesh/", "title": "modifyMesh(1)", "description": "modifyMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411707, "section": "1", "name": "modpib", "url": "/docs/linux/man/1-modpib/", "title": "modpib(1)", "description": "modpib – Qualcomm Atheros PIB File Editor"}
+{"id": 411708, "section": "1", "name": "monkeysphere-validation-agent", "url": "/docs/linux/man/1-monkeysphere-validation-agent/", "title": "monkeysphere-validation-agent(1)", "description": "msva-perl – Perl implementation of a Monkeysphere Validation Agent"}
+{"id": 411709, "section": "1", "name": "moonphases", "url": "/docs/linux/man/1-moonphases/", "title": "moonphases(1)", "description": "moonphases – display moon phases for a given period"}
+{"id": 411710, "section": "1", "name": "morph", "url": "/docs/linux/man/1-morph/", "title": "morph(1)", "description": "xmorph – image warping and dissolving (morphing) for X window system"}
+{"id": 411711, "section": "1", "name": "movedynamicmesh", "url": "/docs/linux/man/1-movedynamicmesh/", "title": "moveDynamicMesh(1)", "description": "moveDynamicMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411712, "section": "1", "name": "moveenginemesh", "url": "/docs/linux/man/1-moveenginemesh/", "title": "moveEngineMesh(1)", "description": "moveEngineMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411713, "section": "1", "name": "movemesh", "url": "/docs/linux/man/1-movemesh/", "title": "moveMesh(1)", "description": "moveMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411714, "section": "1", "name": "mp32", "url": "/docs/linux/man/1-mp32/", "title": "mp32(1)", "description": "mp64 – high-performance word generator with a per-position configurable charset"}
+{"id": 411715, "section": "1", "name": "mp3blaster", "url": "/docs/linux/man/1-mp3blaster/", "title": "mp3blaster(1)", "description": "mp3blaster – An interactive text-console based mp3 player."}
+{"id": 411716, "section": "1", "name": "mp3tag", "url": "/docs/linux/man/1-mp3tag/", "title": "mp3tag(1)", "description": "mp3tag – view and manipulate ID3v1 tags."}
+{"id": 411717, "section": "1", "name": "mp64", "url": "/docs/linux/man/1-mp64/", "title": "mp64(1)", "description": "mp64 – high-performance word generator with a per-position configurable charset"}
+{"id": 411718, "section": "1", "name": "mpack", "url": "/docs/linux/man/1-mpack/", "title": "mpack(1)", "description": "mpack – pack a file in MIME format"}
+{"id": 411719, "section": "1", "name": "mpb-mpi", "url": "/docs/linux/man/1-mpb-mpi/", "title": "mpb-mpi(1)", "description": "mpb-mpi – parallel (MPI) version of mpb mpbi-mpi - parallel (MPI) version of mpbi"}
+{"id": 411720, "section": "1", "name": "mpbi-mpi", "url": "/docs/linux/man/1-mpbi-mpi/", "title": "mpbi-mpi(1)", "description": "mpb-mpi – parallel (MPI) version of mpb mpbi-mpi – parallel (MPI) version of mpbi"}
+{"id": 411721, "section": "1", "name": "mpd-sima", "url": "/docs/linux/man/1-mpd-sima/", "title": "mpd-sima(1)", "description": "mpd-sima – mpd-sima will try to maintain some titles ahead in the queue following different policies."}
+{"id": 411722, "section": "1", "name": "mppicdymfoam", "url": "/docs/linux/man/1-mppicdymfoam/", "title": "MPPICDyMFoam(1)", "description": "MPPICDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411723, "section": "1", "name": "mppicfoam", "url": "/docs/linux/man/1-mppicfoam/", "title": "MPPICFoam(1)", "description": "MPPICFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411724, "section": "1", "name": "mppicinterfoam", "url": "/docs/linux/man/1-mppicinterfoam/", "title": "MPPICInterFoam(1)", "description": "MPPICInterFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411725, "section": "1", "name": "mraverageheader", "url": "/docs/linux/man/1-mraverageheader/", "title": "mraverageheader(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411726, "section": "1", "name": "mrcalc", "url": "/docs/linux/man/1-mrcalc/", "title": "mrcalc(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411727, "section": "1", "name": "mrcat", "url": "/docs/linux/man/1-mrcat/", "title": "mrcat(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411728, "section": "1", "name": "mrcentroid", "url": "/docs/linux/man/1-mrcentroid/", "title": "mrcentroid(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411729, "section": "1", "name": "mrcheckerboardmask", "url": "/docs/linux/man/1-mrcheckerboardmask/", "title": "mrcheckerboardmask(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411730, "section": "1", "name": "mrclusterstats", "url": "/docs/linux/man/1-mrclusterstats/", "title": "mrclusterstats(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411731, "section": "1", "name": "mrcolour", "url": "/docs/linux/man/1-mrcolour/", "title": "mrcolour(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411732, "section": "1", "name": "mrconvert", "url": "/docs/linux/man/1-mrconvert/", "title": "mrconvert(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411733, "section": "1", "name": "mrdegibbs", "url": "/docs/linux/man/1-mrdegibbs/", "title": "mrdegibbs(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411734, "section": "1", "name": "mrdump", "url": "/docs/linux/man/1-mrdump/", "title": "mrdump(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411735, "section": "1", "name": "mredit", "url": "/docs/linux/man/1-mredit/", "title": "mredit(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411736, "section": "1", "name": "mrfilter", "url": "/docs/linux/man/1-mrfilter/", "title": "mrfilter(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411737, "section": "1", "name": "mrgrid", "url": "/docs/linux/man/1-mrgrid/", "title": "mrgrid(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411738, "section": "1", "name": "mrhistmatch", "url": "/docs/linux/man/1-mrhistmatch/", "title": "mrhistmatch(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411739, "section": "1", "name": "mrhistogram", "url": "/docs/linux/man/1-mrhistogram/", "title": "mrhistogram(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411740, "section": "1", "name": "mrinfo", "url": "/docs/linux/man/1-mrinfo/", "title": "mrinfo(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411741, "section": "1", "name": "mrmath", "url": "/docs/linux/man/1-mrmath/", "title": "mrmath(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411742, "section": "1", "name": "mrmetric", "url": "/docs/linux/man/1-mrmetric/", "title": "mrmetric(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411743, "section": "1", "name": "mrregister", "url": "/docs/linux/man/1-mrregister/", "title": "mrregister(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411744, "section": "1", "name": "mrstats", "url": "/docs/linux/man/1-mrstats/", "title": "mrstats(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411745, "section": "1", "name": "mrthreshold", "url": "/docs/linux/man/1-mrthreshold/", "title": "mrthreshold(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411746, "section": "1", "name": "mrtransform", "url": "/docs/linux/man/1-mrtransform/", "title": "mrtransform(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411747, "section": "1", "name": "mrtrix3", "url": "/docs/linux/man/1-mrtrix3/", "title": "mrtrix3(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411748, "section": "1", "name": "mrtrix3-py", "url": "/docs/linux/man/1-mrtrix3-py/", "title": "mrtrix3.py(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411749, "section": "1", "name": "mrtrix_cleanup", "url": "/docs/linux/man/1-mrtrix_cleanup/", "title": "mrtrix_cleanup(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411750, "section": "1", "name": "mrview", "url": "/docs/linux/man/1-mrview/", "title": "mrview(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411751, "section": "1", "name": "msgconvert", "url": "/docs/linux/man/1-msgconvert/", "title": "msgconvert(1)", "description": "msgconvert – Convert Outlook .msg files to mbox format"}
+{"id": 411752, "section": "1", "name": "mshtofoam", "url": "/docs/linux/man/1-mshtofoam/", "title": "mshToFoam(1)", "description": "mshToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411753, "section": "1", "name": "msiecfexport", "url": "/docs/linux/man/1-msiecfexport/", "title": "msiecfexport(1)", "description": "msiecfexport – exports items stored in a MSIE Cache File (index.dat)"}
+{"id": 411754, "section": "1", "name": "msiecfinfo", "url": "/docs/linux/man/1-msiecfinfo/", "title": "msiecfinfo(1)", "description": "msiecfinfo – determines information about a MSIE Cache File (index.dat)"}
+{"id": 411755, "section": "1", "name": "msva-perl", "url": "/docs/linux/man/1-msva-perl/", "title": "msva-perl(1)", "description": "msva-perl – Perl implementation of a Monkeysphere Validation Agent"}
+{"id": 411756, "section": "1", "name": "msva-query-agent", "url": "/docs/linux/man/1-msva-query-agent/", "title": "msva-query-agent(1)", "description": "msva-query-agent – query a Monkeysphere Validation Agent"}
+{"id": 411757, "section": "1", "name": "mtnormalise", "url": "/docs/linux/man/1-mtnormalise/", "title": "mtnormalise(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411758, "section": "1", "name": "multimon", "url": "/docs/linux/man/1-multimon/", "title": "multimon(1)", "description": "multimon – program to decode radio transmissions"}
+{"id": 411759, "section": "1", "name": "multiphaseeulerfoam", "url": "/docs/linux/man/1-multiphaseeulerfoam/", "title": "multiphaseEulerFoam(1)", "description": "multiphaseEulerFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411760, "section": "1", "name": "multiphaseinterfoam", "url": "/docs/linux/man/1-multiphaseinterfoam/", "title": "multiphaseInterFoam(1)", "description": "multiphaseInterFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411761, "section": "1", "name": "multiwatch", "url": "/docs/linux/man/1-multiwatch/", "title": "multiwatch(1)", "description": "multiwatch – forks and watches multiple instances of a program in the same environment"}
+{"id": 411762, "section": "1", "name": "mumble-server", "url": "/docs/linux/man/1-mumble-server/", "title": "mumble-server(1)", "description": "mumble-server – VoIP server."}
+{"id": 411763, "section": "1", "name": "mumble-server-user-wrapper", "url": "/docs/linux/man/1-mumble-server-user-wrapper/", "title": "mumble-server-user-wrapper(1)", "description": "mumble-server-user-wrapper – User wrapper for mumble-server."}
+{"id": 411764, "section": "1", "name": "munpack", "url": "/docs/linux/man/1-munpack/", "title": "munpack(1)", "description": "munpack – unpack messages in MIME or split-uuencode format"}
+{"id": 411765, "section": "1", "name": "mustache", "url": "/docs/linux/man/1-mustache/", "title": "mustache(1)", "description": "mustache – Mustache processor"}
+{"id": 411766, "section": "1", "name": "mwlquery", "url": "/docs/linux/man/1-mwlquery/", "title": "mwlQuery(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411767, "section": "1", "name": "mxdisplay", "url": "/docs/linux/man/1-mxdisplay/", "title": "mxdisplay(1)", "description": "mxdisplay – mcxtrace Graphical display of simulations"}
+{"id": 411768, "section": "1", "name": "mxdisplay-pyqtgraph", "url": "/docs/linux/man/1-mxdisplay-pyqtgraph/", "title": "mxdisplay-pyqtgraph(1)", "description": "mxdisplay – mcxtrace Graphical display of simulations"}
+{"id": 411769, "section": "1", "name": "mxplot", "url": "/docs/linux/man/1-mxplot/", "title": "mxplot(1)", "description": "mxplot – Plotting the results of a mcxtrace simulation"}
+{"id": 411770, "section": "1", "name": "mxplot-pyqtgraph", "url": "/docs/linux/man/1-mxplot-pyqtgraph/", "title": "mxplot-pyqtgraph(1)", "description": "mxplot – Plotting the results of a mcxtrace simulation"}
+{"id": 411771, "section": "1", "name": "mydumper", "url": "/docs/linux/man/1-mydumper/", "title": "mydumper(1)", "description": "mydumper – multi-threaded MySQL dumping"}
+{"id": 411772, "section": "1", "name": "myloader", "url": "/docs/linux/man/1-myloader/", "title": "myloader(1)", "description": "myloader – multi-threaded MySQL loader"}
+{"id": 411773, "section": "1", "name": "mysql-schema-diff", "url": "/docs/linux/man/1-mysql-schema-diff/", "title": "mysql-schema-diff(1)", "description": "mysql-schema-diff – compare MySQL database schemas"}
+{"id": 411774, "section": "1", "name": "mysql2dbf", "url": "/docs/linux/man/1-mysql2dbf/", "title": "mysql2dbf(1)", "description": "dbf2mysql, mysql2dbf – convert between xBase and MySQL databases"}
+{"id": 411775, "section": "1", "name": "mysql_import_combined_log2", "url": "/docs/linux/man/1-mysql_import_combined_log2/", "title": "mysql_import_combined_log2(1)", "description": "mysql_import_combined_log.pl – Imports an Apache combined log into a MySQL database."}
+{"id": 411776, "section": "1", "name": "mythpython", "url": "/docs/linux/man/1-mythpython/", "title": "mythpython(1)", "description": "mythpython – MythTV Python Shell"}
+{"id": 411777, "section": "1", "name": "mythtv-status", "url": "/docs/linux/man/1-mythtv-status/", "title": "mythtv-status(1)", "description": "mythtv-status – Display the status of a MythTV backend"}
+{"id": 411778, "section": "1", "name": "mythtv_recording_now", "url": "/docs/linux/man/1-mythtv_recording_now/", "title": "mythtv_recording_now(1)", "description": "mythtv_recording_now – test whether a MythTV backend is recording now"}
+{"id": 411779, "section": "1", "name": "mythtv_recording_soon", "url": "/docs/linux/man/1-mythtv_recording_soon/", "title": "mythtv_recording_soon(1)", "description": "mythtv_recording_soon – test whether a MythTV backend will be recording soon"}
+{"id": 411780, "section": "1", "name": "mythwikiscripts", "url": "/docs/linux/man/1-mythwikiscripts/", "title": "mythwikiscripts(1)", "description": "mythwikiscripts – MythTV Wikiscript fetcher"}
+{"id": 411781, "section": "1", "name": "nagzillac", "url": "/docs/linux/man/1-nagzillac/", "title": "nagzillac(1)", "description": "nagzillac – jabber relay bot client"}
+{"id": 411782, "section": "1", "name": "nagzillad", "url": "/docs/linux/man/1-nagzillad/", "title": "nagzillad(1)", "description": "nagzillad – jabber relay bot daemon"}
+{"id": 411783, "section": "1", "name": "ncoils", "url": "/docs/linux/man/1-ncoils/", "title": "ncoils(1)", "description": "ncoils – prediction of coiled-coil secondary structure elements"}
+{"id": 411784, "section": "1", "name": "ndselect", "url": "/docs/linux/man/1-ndselect/", "title": "ndselect(1)", "description": "ndselect – select lines and fields for numdiff"}
+{"id": 411785, "section": "1", "name": "netconf-subsystem", "url": "/docs/linux/man/1-netconf-subsystem/", "title": "netconf-subsystem(1)", "description": "netconf-subsystem – thin client to access netconfd server"}
+{"id": 411786, "section": "1", "name": "netconfd", "url": "/docs/linux/man/1-netconfd/", "title": "netconfd(1)", "description": "netconfd – YANG-based NETCONF-over-SSH server"}
+{"id": 411787, "section": "1", "name": "netgenneutraltofoam", "url": "/docs/linux/man/1-netgenneutraltofoam/", "title": "netgenNeutralToFoam(1)", "description": "netgenNeutralToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411788, "section": "1", "name": "netgroup", "url": "/docs/linux/man/1-netgroup/", "title": "netgroup(1)", "description": "netgroup – List netgroup members"}
+{"id": 411789, "section": "1", "name": "netmdcli", "url": "/docs/linux/man/1-netmdcli/", "title": "netmdcli(1)", "description": "netmdcli – Command line interface for accessing NetMD Walkman"}
+{"id": 411790, "section": "1", "name": "netperf", "url": "/docs/linux/man/1-netperf/", "title": "netperf(1)", "description": "netperf – a network performance benchmark"}
+{"id": 411791, "section": "1", "name": "netrik", "url": "/docs/linux/man/1-netrik/", "title": "netrik(1)", "description": "netrik – The ANTRIK internet browser"}
+{"id": 411792, "section": "1", "name": "netserver", "url": "/docs/linux/man/1-netserver/", "title": "netserver(1)", "description": "netserver – a network performance benchmark server"}
+{"id": 411793, "section": "1", "name": "newnet", "url": "/docs/linux/man/1-newnet/", "title": "newnet(1)", "description": "newnet – launch a command in a new PID and network namespace"}
+{"id": 411794, "section": "1", "name": "newpid", "url": "/docs/linux/man/1-newpid/", "title": "newpid(1)", "description": "newpid – launch a command in a new PID namespace"}
+{"id": 411795, "section": "1", "name": "newsbody", "url": "/docs/linux/man/1-newsbody/", "title": "newsbody(1)", "description": "newsbody – Run a program on the body of a mail or news message"}
+{"id": 411796, "section": "1", "name": "nex", "url": "/docs/linux/man/1-nex/", "title": "nex(1)", "description": "ex, vi, view – text editors"}
+{"id": 411797, "section": "1", "name": "ngp2", "url": "/docs/linux/man/1-ngp2/", "title": "ngp2(1)", "description": "ngp2 – convert ngp files to image"}
+{"id": 411798, "section": "1", "name": "ngraph", "url": "/docs/linux/man/1-ngraph/", "title": "ngraph(1)", "description": "Ngraph – creating scientific 2-dimensional graphs"}
+{"id": 411799, "section": "1", "name": "nics", "url": "/docs/linux/man/1-nics/", "title": "nics(1)", "description": "nics – Host Network Interface Enumerator"}
+{"id": 411800, "section": "1", "name": "nilicense", "url": "/docs/linux/man/1-nilicense/", "title": "niLicense(1)", "description": "niLicense – register a license key for OpenNI middleware modules"}
+{"id": 411801, "section": "1", "name": "nireg", "url": "/docs/linux/man/1-nireg/", "title": "niReg(1)", "description": "niReg – register/unregister an OpenNI hardware or middleware driver"}
+{"id": 411802, "section": "1", "name": "nmixer", "url": "/docs/linux/man/1-nmixer/", "title": "nmixer(1)", "description": "nmixer – An interactive text-based sound-mixer control program"}
+{"id": 411803, "section": "1", "name": "nntp-get", "url": "/docs/linux/man/1-nntp-get/", "title": "nntp-get(1)", "description": "nntp-get – print out a single article"}
+{"id": 411804, "section": "1", "name": "nntp-list", "url": "/docs/linux/man/1-nntp-list/", "title": "nntp-list(1)", "description": "nntp-list – print a list of available newsgroups"}
+{"id": 411805, "section": "1", "name": "nntp-pull", "url": "/docs/linux/man/1-nntp-pull/", "title": "nntp-pull(1)", "description": "nntp-pull – fetch articles from the server to the mbox"}
+{"id": 411806, "section": "1", "name": "nntp-push", "url": "/docs/linux/man/1-nntp-push/", "title": "nntp-push(1)", "description": "nntp-push – send an article to the server"}
+{"id": 411807, "section": "1", "name": "noise", "url": "/docs/linux/man/1-noise/", "title": "noise(1)", "description": "noise – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411808, "section": "1", "name": "nonnewtonianicofoam", "url": "/docs/linux/man/1-nonnewtonianicofoam/", "title": "nonNewtonianIcoFoam(1)", "description": "nonNewtonianIcoFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411809, "section": "1", "name": "noshell", "url": "/docs/linux/man/1-noshell/", "title": "noshell(1)", "description": "noshell – shell for administrative users that should never log in"}
+{"id": 411810, "section": "1", "name": "notfound", "url": "/docs/linux/man/1-notfound/", "title": "notfound(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411811, "section": "1", "name": "nova-manage", "url": "/docs/linux/man/1-nova-manage/", "title": "nova-manage(1)", "description": "nova-manage – Management tool for the OpenStack Compute services."}
+{"id": 411812, "section": "1", "name": "nova-rootwrap", "url": "/docs/linux/man/1-nova-rootwrap/", "title": "nova-rootwrap(1)", "description": "nova-rootwrap – Root wrapper daemon for the OpenStack Compute service."}
+{"id": 411813, "section": "1", "name": "nplam", "url": "/docs/linux/man/1-nplam/", "title": "NPlam(1)", "description": "NetPIPE – Network Protocol Independent Performance Evaluator"}
+{"id": 411814, "section": "1", "name": "nplam2", "url": "/docs/linux/man/1-nplam2/", "title": "NPlam2(1)", "description": "NetPIPE – Network Protocol Independent Performance Evaluator"}
+{"id": 411815, "section": "1", "name": "npopenmpi", "url": "/docs/linux/man/1-npopenmpi/", "title": "NPopenmpi(1)", "description": "NetPIPE – Network Protocol Independent Performance Evaluator"}
+{"id": 411816, "section": "1", "name": "npopenmpi2", "url": "/docs/linux/man/1-npopenmpi2/", "title": "NPopenmpi2(1)", "description": "NetPIPE – Network Protocol Independent Performance Evaluator"}
+{"id": 411817, "section": "1", "name": "nsm-data", "url": "/docs/linux/man/1-nsm-data/", "title": "nsm-data(1)", "description": "nsm-data – manual page for nsm-data 1.1"}
+{"id": 411818, "section": "1", "name": "ntcard", "url": "/docs/linux/man/1-ntcard/", "title": "ntcard(1)", "description": "ntcard – Streaming algorithm to estimate cardinality in genomics datasets"}
+{"id": 411819, "section": "1", "name": "nthll", "url": "/docs/linux/man/1-nthll/", "title": "nthll(1)", "description": "nthll – Streaming algorithm to estimate cardinality in genomics datasets"}
+{"id": 411820, "section": "1", "name": "num", "url": "/docs/linux/man/1-num/", "title": "num(1)", "description": "num – number utilities for mathematics"}
+{"id": 411821, "section": "1", "name": "numdiff", "url": "/docs/linux/man/1-numdiff/", "title": "numdiff(1)", "description": "numdiff – compare similar files with numeric fields"}
+{"id": 411822, "section": "1", "name": "nut", "url": "/docs/linux/man/1-nut/", "title": "nut(1)", "description": "nut – analyze meals with the USDA Nutrient Database"}
+{"id": 411823, "section": "1", "name": "nvchecker", "url": "/docs/linux/man/1-nvchecker/", "title": "nvchecker(1)", "description": "nvchecker – New version checker for software releases"}
+{"id": 411824, "section": "1", "name": "nvchecker-ini2toml", "url": "/docs/linux/man/1-nvchecker-ini2toml/", "title": "nvchecker-ini2toml(1)", "description": "nvchecker – New version checker for software releases"}
+{"id": 411825, "section": "1", "name": "nvchecker-notify", "url": "/docs/linux/man/1-nvchecker-notify/", "title": "nvchecker-notify(1)", "description": "nvchecker – New version checker for software releases"}
+{"id": 411826, "section": "1", "name": "nvcmp", "url": "/docs/linux/man/1-nvcmp/", "title": "nvcmp(1)", "description": "nvchecker – New version checker for software releases"}
+{"id": 411827, "section": "1", "name": "nvi", "url": "/docs/linux/man/1-nvi/", "title": "nvi(1)", "description": "ex, vi, view – text editors"}
+{"id": 411828, "section": "1", "name": "nview", "url": "/docs/linux/man/1-nview/", "title": "nview(1)", "description": "ex, vi, view – text editors"}
+{"id": 411829, "section": "1", "name": "nvmmerge", "url": "/docs/linux/man/1-nvmmerge/", "title": "nvmmerge(1)", "description": "nvmmerge – Qualcomm Atheros PLC Firmware Image File Splicer"}
+{"id": 411830, "section": "1", "name": "nvmsplit", "url": "/docs/linux/man/1-nvmsplit/", "title": "nvmsplit(1)", "description": "nvmsplit – Qualcomm Atheros PLC Firmware Image File Slicer"}
+{"id": 411831, "section": "1", "name": "nvtake", "url": "/docs/linux/man/1-nvtake/", "title": "nvtake(1)", "description": "nvchecker – New version checker for software releases"}
+{"id": 411832, "section": "1", "name": "objtovtk", "url": "/docs/linux/man/1-objtovtk/", "title": "objToVTK(1)", "description": "objToVTK – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411833, "section": "1", "name": "ocaml-m4", "url": "/docs/linux/man/1-ocaml-m4/", "title": "ocaml.m4(1)", "description": "ocaml.m4 – Autoconf macros for OCaml"}
+{"id": 411834, "section": "1", "name": "ocamldot", "url": "/docs/linux/man/1-ocamldot/", "title": "ocamldot(1)", "description": "ocamldot – generate dependency graphs of ocaml programs"}
+{"id": 411835, "section": "1", "name": "occt-draw", "url": "/docs/linux/man/1-occt-draw/", "title": "occt-draw(1)", "description": "occt-draw – OpenCASCADE command interpreter and graphical test system"}
+{"id": 411836, "section": "1", "name": "ocproxy", "url": "/docs/linux/man/1-ocproxy/", "title": "ocproxy(1)", "description": "ocproxy – lwip based proxy for openconnect"}
+{"id": 411837, "section": "1", "name": "ods2tsv", "url": "/docs/linux/man/1-ods2tsv/", "title": "ods2tsv(1)", "description": "ods2tsv – convert ods to tsv files"}
+{"id": 411838, "section": "1", "name": "ojph_compress", "url": "/docs/linux/man/1-ojph_compress/", "title": "ojph_compress(1)", "description": "ojph_compress – This program reads in an image of a certain type and converts it to a HTJ2K (JPH) file. It is part of the OpenJPH library."}
+{"id": 411839, "section": "1", "name": "ojph_expand", "url": "/docs/linux/man/1-ojph_expand/", "title": "ojph_expand(1)", "description": "ojph_expand – This program reads in a ht2jk (JPH) image and converts it to another image type. It is part of the OpenJPH library."}
+{"id": 411840, "section": "1", "name": "olecfexport", "url": "/docs/linux/man/1-olecfexport/", "title": "olecfexport(1)", "description": "olecfexport – exports items stored in a Object Linking and Embedding (OLE) Compound File (CF)"}
+{"id": 411841, "section": "1", "name": "olecfinfo", "url": "/docs/linux/man/1-olecfinfo/", "title": "olecfinfo(1)", "description": "olecfinfo – determines information about a Object Linking and Embedding (OLE) Compound File (CF)"}
+{"id": 411842, "section": "1", "name": "onionbalance", "url": "/docs/linux/man/1-onionbalance/", "title": "onionbalance(1)", "description": "Onionbalance – an Onion Service descriptor publisher that works as a load balancer"}
+{"id": 411843, "section": "1", "name": "onionbalance-config", "url": "/docs/linux/man/1-onionbalance-config/", "title": "onionbalance-config(1)", "description": "onionbalance-config – tool for generating onionbalance(1) config files and keys"}
+{"id": 411844, "section": "1", "name": "openaptxdec", "url": "/docs/linux/man/1-openaptxdec/", "title": "openaptxdec(1)", "description": "openaptxdec – aptX decoder utility 0.2.0 (using libopenaptx 0.2.0)"}
+{"id": 411845, "section": "1", "name": "openaptxenc", "url": "/docs/linux/man/1-openaptxenc/", "title": "openaptxenc(1)", "description": "openaptxenc – aptX encoder utility 0.2.0 (using libopenaptx 0.2.0)"}
+{"id": 411846, "section": "1", "name": "openxr_runtime_list", "url": "/docs/linux/man/1-openxr_runtime_list/", "title": "openxr_runtime_list(1)", "description": "openxr_runtime_list – A minimal OpenXR application that reports information about your OpenXR runtime"}
+{"id": 411847, "section": "1", "name": "openxr_runtime_list_json", "url": "/docs/linux/man/1-openxr_runtime_list_json/", "title": "openxr_runtime_list_json(1)", "description": "openxr_runtime_list_json – A small OpenXR application that reports information about your OpenXR runtime in a JSON format"}
+{"id": 411848, "section": "1", "name": "optirun", "url": "/docs/linux/man/1-optirun/", "title": "optirun(1)", "description": "optirun – run programs on the discrete video card"}
+{"id": 411849, "section": "1", "name": "orientfacezone", "url": "/docs/linux/man/1-orientfacezone/", "title": "orientFaceZone(1)", "description": "orientFaceZone – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411850, "section": "1", "name": "os-autoinst-generate-needle-preview", "url": "/docs/linux/man/1-os-autoinst-generate-needle-preview/", "title": "os-autoinst-generate-needle-preview(1)", "description": "os-autoinst-generate-needle-preview – generate an .svg file with the needle information as an overlay"}
+{"id": 411851, "section": "1", "name": "osmo-arfcn", "url": "/docs/linux/man/1-osmo-arfcn/", "title": "osmo-arfcn(1)", "description": "osmo-arfcn – Utility program for ARFCN / frequency calculations"}
+{"id": 411852, "section": "1", "name": "osmo-auc-gen", "url": "/docs/linux/man/1-osmo-auc-gen/", "title": "osmo-auc-gen(1)", "description": "osmo-auc-gen – GSM/GPRS/3G authentication testing tool"}
+{"id": 411853, "section": "1", "name": "osmo-trx-lms", "url": "/docs/linux/man/1-osmo-trx-lms/", "title": "osmo-trx-lms(1)", "description": "OsmoTRX – osmo-trx-lms"}
+{"id": 411854, "section": "1", "name": "osmo-trx-uhd", "url": "/docs/linux/man/1-osmo-trx-uhd/", "title": "osmo-trx-uhd(1)", "description": "osmo-trx-uhd – SDR transceiver that implements Layer 1 of a GSM BTS"}
+{"id": 411855, "section": "1", "name": "ospenroll", "url": "/docs/linux/man/1-ospenroll/", "title": "ospenroll(1)", "description": "ospenroll – OSP enroll script"}
+{"id": 411856, "section": "1", "name": "osptest", "url": "/docs/linux/man/1-osptest/", "title": "osptest(1)", "description": "osptest – OSP test application"}
+{"id": 411857, "section": "1", "name": "otcldoc", "url": "/docs/linux/man/1-otcldoc/", "title": "otcldoc(1)", "description": "otcldoc – simple script for translating otcl classes into an html hyperlinked document"}
+{"id": 411858, "section": "1", "name": "otclsh", "url": "/docs/linux/man/1-otclsh/", "title": "otclsh(1)", "description": "otclsh – Tcl Shell containing object-oriented scripting language OTcl"}
+{"id": 411859, "section": "1", "name": "overbuoyantpimpledymfoam", "url": "/docs/linux/man/1-overbuoyantpimpledymfoam/", "title": "overBuoyantPimpleDyMFoam(1)", "description": "overBuoyantPimpleDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411860, "section": "1", "name": "overinterdymfoam", "url": "/docs/linux/man/1-overinterdymfoam/", "title": "overInterDyMFoam(1)", "description": "overInterDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
