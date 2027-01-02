@@ -1,0 +1,62 @@
+---
+title: "WWW::Search::Test(3)"
+name: "www-search-test"
+section: "3"
+letter: "w"
+url: "/docs/linux/man/3-www-search-test/"
+description: "WWW::Search::Test – utilities to aid in testing WWW::Search backends"
+---
+
+<p>WWW::Search::Test – utilities to aid in testing WWW::Search backends</p> <h2>SYNOPSIS</h2>
+<pre><code>  $oTest = new WWW::Search::Test('HotBot,Yahoo,Excite');
+  $oTest-&gt;test('HotBot', 'Kingpin', 'one', $sQuery, $TEST_RANGE, 1, 10);</code></pre><h2>DESCRIPTION</h2>
+<p>See file test.pl in the WWW-Search-HotBot distribution for a detailed &quot;real-world&quot; example.</p> <h2>METHODS AND FUNCTIONS</h2> <h3>find_websearch</h3>
+<p>Returns the full path of an executable WebSearch program, or undef if none can be found.</p> <h3>new</h3>
+<p>Create a new WWW::Search::Test object. All arguments are strings, names of backends that this object will be able to test. If no arguments are given, will be able to test all backends.</p> <h3>mode</h3>
+<p>Set / get the test mode of this object. If an argument is given, sets the mode to that value. Returns the current (or newly set) value.</p>
+<p>There are three test modes available. They are:</p>
+
+<pre>  $MODE_INTERNAL: parse URLs out of saved pages (as a sanity check or regression test);
+  $MODE_EXTERNAL: send the query to the search engine &quot;live&quot;, parse the results, and compare them to the previously saved results;
+and
+  $MODE_UPDATE: send the query to the search engine &quot;live&quot;, parse the results, and save them for future testing.
+</pre> <h3>relevant_test</h3>
+<p>Given the name of a backend, returns true if this Test object is able to test that backend.</p> <h3>eval_test</h3>
+<p>Given the name of a backend, grabs the $TEST_CASES variable from that backend and evaluates it.</p> <h3>test</h3>
+<p>Run test(s) for a backend. Arguments are, in order: name of a backend to test (string, required); name of backend maintainer (string, if undef $backend::MAINTAINER will be used); filename for results storage/comparison (string, required); query to be sent to backend (string, required); test method (required, one of the following).</p>
+<p>Several test methods are possible:</p>
+
+<pre>  $TEST_EXACTLY: list of URLs must match exactly (line for line, in order);
+  $TEST_BY_COUNTING: test passes if number of resulting URLs is equal;
+  $TEST_GREATER_THAN: test passes if we get more than N result URLs;
+and
+  $TEST_RANGE: like $TEST_GREATER_THAN but constrained on both ends.
+</pre> <h3>no_test</h3>
+<p>Prints a message stating that this backend does not have a test suite. Takes two arguments, the backend name and the name of the maintainer.</p> <h3>not_working</h3>
+<p>Prints a message stating that this backend is known to be broken. Takes two arguments, the backend name and the name of the maintainer.</p> <h3>not_working_with_tests</h3>
+<p>Prints a message stating that this backend is known to be broken even though it has a test suite. Takes two arguments, the backend name and the name of the maintainer.</p> <h3>not_working_and_abandoned</h3>
+<p>Prints a message stating that this backend is known to be broken and is not being actively maintained. Takes two arguments, the backend name and the name of the maintainer.</p> <h3>reset_error_count</h3>
+<p>Reset the counter of errors to zero. You probably want to call this before each call to <b>test()</b> or <b>eval_test()</b>.</p> <h3>wc_l (private, not a method)</h3>
+<p>Given a filename, count the number of lines of text contained within the file. (I.e. simulate running UNIX command &quot;wc -l&quot; on a file)</p> <h3>diff (private, not a method)</h3>
+<p>Given two files, returns TRUE if contents are line-by-line different, or FALSE if contents are line-by-line same. (I.e. like the UNIX command diff, but just reports true or false)</p> <h3>Shortcuts for running backend tests</h3>
+<p>WWW::Search::Test keeps its own count of test numbers, so if you want to mix-and-match these functions with your own tests, use the $WWW::Search::Test::iTest counter.</p> <h3>new_engine</h3>
+<p>One argument: the name of a backend suitable to be passed to <b>WWW::Search::new()</b>. Prints 'ok' or 'not ok' and the test number. Creates a WWW::Search object internally, to be used for all subsequent calls to run_test and run_gui_test (see below).</p> <h3>tm_new_engine</h3>
+<p>Same as <b>new_engine()</b>, but uses Test::More instead of just printing 'ok'.</p> <h3>run_test</h3>
+<p>Three arguments: a query string, NOT escaped; a minimum number of expected results; and a maximum number of expected results. Optional fourth argument: integer value to be used as the search_debug. Optional fifth argument: send any true value to dump the search results. Optional sixth argument: reference to hash of search options (see backend documentation). Optional seventh argument: send any true value to NOT escape the query string.</p>
+<p>If the minimum is undef, assumes zero. If the maximum is undef, does not check.</p>
+<p>Prints 'ok' or 'not ok' and the test number.</p> <h3>run_gui_test</h3>
+<p>Same as <b>run_test()</b>, but calls <b>gui_query()</b> instead of <b>native_query()</b>.</p> <h3>tm_run_test</h3>
+<p>Same as <b>run_test()</b>, but uses Test::More rather than just printing 'ok'.</p>
+<p>Note: If you use this function inside a TODO block, you must set global variable $TODO rather than a local $TODO, and you must set the global $TODO back to empty-string (or undef) at the end of your TODO block. For example:</p>
+
+<pre>  TODO:
+    {
+    $TODO = 'I have not fixed this yet';
+    tm_run_test(...);
+    $TODO = '';
+    } # end of TODO block
+</pre> <h3>tm_run_test_no_approx</h3>
+<p>Same as tm_run_test, but does NOT check the approximate_result_count.</p> <h3>count_results</h3>
+<p>Run a query, and return the actual (not approximate) number of hits. Required first argument determines which backend query method to call: 'gui' to call <b>gui_query()</b>, anything else to call <b>native_query()</b>. Remaining arguments are same as all the <b>run_test()</b> arguments.</p> <h3>skip_test</h3>
+<p>You can call this function instead of <b>run_test()</b> or <b>run_gui_test()</b> if the current test must be skipped for any reason.</p> <h3>test_most_results</h3>
+<p>Given an arrayref of things to test, runs all those things against all the results of the most-recently executed test search.</p>
