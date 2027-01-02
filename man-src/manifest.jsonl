@@ -106578,3 +106578,207 @@
 {"id": 401770, "section": "3", "name": "soseparatorkit", "url": "/docs/linux/man/3-soseparatorkit/", "title": "SoSeparatorKit(3)", "description": "SoSeparatorKit – separator nodekit class"}
 {"id": 401771, "section": "3", "name": "sosfbitmask", "url": "/docs/linux/man/3-sosfbitmask/", "title": "SoSFBitMask(3)", "description": "SoSFBitMask – single-value field containing a set of bit flags"}
 {"id": 401772, "section": "3", "name": "sosfbool", "url": "/docs/linux/man/3-sosfbool/", "title": "SoSFBool(3)", "description": "SoSFBool – field containing a single boolean value"}
+{"id": 401773, "section": "5", "name": "xymonserver-cfg", "url": "/docs/linux/man/5-xymonserver-cfg/", "title": "xymonserver.cfg(5)", "description": "xymonserver.cfg – Xymon environment variables"}
+{"id": 401774, "section": "5", "name": "xymonweb", "url": "/docs/linux/man/5-xymonweb/", "title": "xymonweb(5)", "description": "Xymon-Web-Templates – web page headers, footers and forms."}
+{"id": 401775, "section": "5", "name": "xymonwebaccess", "url": "/docs/linux/man/5-xymonwebaccess/", "title": "xymonwebaccess(5)", "description": "xymon-webaccess – Web-based access controls in Xymon"}
+{"id": 401776, "section": "5", "name": "yagi", "url": "/docs/linux/man/5-yagi/", "title": "yagi(5)", "description": "yagi – yagi binary output format"}
+{"id": 401777, "section": "5", "name": "yambar", "url": "/docs/linux/man/5-yambar/", "title": "yambar(5)", "description": "yambar – configuration file"}
+{"id": 401778, "section": "5", "name": "yambar-decorations", "url": "/docs/linux/man/5-yambar-decorations/", "title": "yambar-decorations(5)", "description": "yambar-decorations – configuration file"}
+{"id": 401779, "section": "5", "name": "yambar-modules", "url": "/docs/linux/man/5-yambar-modules/", "title": "yambar-modules(5)", "description": "yambar-modules – configuration file"}
+{"id": 401780, "section": "5", "name": "yambar-modules-alsa", "url": "/docs/linux/man/5-yambar-modules-alsa/", "title": "yambar-modules-alsa(5)", "description": "alsa – Monitors an alsa soundcard for volume and mute/unmute changes"}
+{"id": 401781, "section": "5", "name": "yambar-modules-backlight", "url": "/docs/linux/man/5-yambar-modules-backlight/", "title": "yambar-modules-backlight(5)", "description": "backlight – This module reads monitor backlight status"}
+{"id": 401782, "section": "5", "name": "yambar-modules-battery", "url": "/docs/linux/man/5-yambar-modules-battery/", "title": "yambar-modules-battery(5)", "description": "battery – This module reads battery status"}
+{"id": 401783, "section": "5", "name": "yambar-modules-clock", "url": "/docs/linux/man/5-yambar-modules-clock/", "title": "yambar-modules-clock(5)", "description": "clock – This module provides the current date and time"}
+{"id": 401784, "section": "5", "name": "yambar-modules-cpu", "url": "/docs/linux/man/5-yambar-modules-cpu/", "title": "yambar-modules-cpu(5)", "description": "cpu – This module provides the CPU usage"}
+{"id": 401785, "section": "5", "name": "yambar-modules-disk-io", "url": "/docs/linux/man/5-yambar-modules-disk-io/", "title": "yambar-modules-disk-io(5)", "description": "disk-io – This module keeps track of the amount of bytes being read/written from/to disk. It can distinguish between all partitions currently present in the machine."}
+{"id": 401786, "section": "5", "name": "yambar-modules-dwl", "url": "/docs/linux/man/5-yambar-modules-dwl/", "title": "yambar-modules-dwl(5)", "description": "dwl – This module provides information about dwl tags, and information."}
+{"id": 401787, "section": "5", "name": "yambar-modules-foreign-toplevel", "url": "/docs/linux/man/5-yambar-modules-foreign-toplevel/", "title": "yambar-modules-foreign-toplevel(5)", "description": "foreign-toplevel – This module provides information about toplevel windows in Wayland"}
+{"id": 401788, "section": "5", "name": "yambar-modules-i3", "url": "/docs/linux/man/5-yambar-modules-i3/", "title": "yambar-modules-i3(5)", "description": "i3 – This module monitors i3 and sway workspaces"}
+{"id": 401789, "section": "5", "name": "yambar-modules-label", "url": "/docs/linux/man/5-yambar-modules-label/", "title": "yambar-modules-label(5)", "description": "label – This module renders the provided content particle"}
+{"id": 401790, "section": "5", "name": "yambar-modules-mem", "url": "/docs/linux/man/5-yambar-modules-mem/", "title": "yambar-modules-mem(5)", "description": "mem – This module provides the memory usage"}
+{"id": 401791, "section": "5", "name": "yambar-modules-mpd", "url": "/docs/linux/man/5-yambar-modules-mpd/", "title": "yambar-modules-mpd(5)", "description": "mpd – This module provides MPD status such as currently playing artist/album/song"}
+{"id": 401792, "section": "5", "name": "yambar-modules-network", "url": "/docs/linux/man/5-yambar-modules-network/", "title": "yambar-modules-network(5)", "description": "network – This module monitors network connection state"}
+{"id": 401793, "section": "5", "name": "yambar-modules-pipewire", "url": "/docs/linux/man/5-yambar-modules-pipewire/", "title": "yambar-modules-pipewire(5)", "description": "pipewire – Monitors pipewire for volume, mute/unmute, device change"}
+{"id": 401794, "section": "5", "name": "yambar-modules-pulse", "url": "/docs/linux/man/5-yambar-modules-pulse/", "title": "yambar-modules-pulse(5)", "description": "pulse – Monitors a PulseAudio source and/or sink"}
+{"id": 401795, "section": "5", "name": "yambar-modules-removables", "url": "/docs/linux/man/5-yambar-modules-removables/", "title": "yambar-modules-removables(5)", "description": "removables – This module detects removable drives"}
+{"id": 401796, "section": "5", "name": "yambar-modules-river", "url": "/docs/linux/man/5-yambar-modules-river/", "title": "yambar-modules-river(5)", "description": "river – This module provides information about the river tags"}
+{"id": 401797, "section": "5", "name": "yambar-modules-script", "url": "/docs/linux/man/5-yambar-modules-script/", "title": "yambar-modules-script(5)", "description": "script – This module executes a user-provided script (or binary!)"}
+{"id": 401798, "section": "5", "name": "yambar-modules-sway", "url": "/docs/linux/man/5-yambar-modules-sway/", "title": "yambar-modules-sway(5)", "description": "Please use the i3 (yambar-modules-i3(5)) module, as it is fully compatible with Sway"}
+{"id": 401799, "section": "5", "name": "yambar-modules-sway-xkb", "url": "/docs/linux/man/5-yambar-modules-sway-xkb/", "title": "yambar-modules-sway-xkb(5)", "description": "sway-xkb – This module monitor input devices' active XKB layout"}
+{"id": 401800, "section": "5", "name": "yambar-modules-xkb", "url": "/docs/linux/man/5-yambar-modules-xkb/", "title": "yambar-modules-xkb(5)", "description": "xkb – This module monitors the currently active XKB keyboard layout"}
+{"id": 401801, "section": "5", "name": "yambar-particles", "url": "/docs/linux/man/5-yambar-particles/", "title": "yambar-particles(5)", "description": "yambar-particles – configuration file"}
+{"id": 401802, "section": "5", "name": "yambar-tags", "url": "/docs/linux/man/5-yambar-tags/", "title": "yambar-tags(5)", "description": "yambar-tags – configuration file"}
+{"id": 401803, "section": "5", "name": "z-mk", "url": "/docs/linux/man/5-z-mk/", "title": "z.mk(5)", "description": "z.mk – library for writing featureful Makefiles"}
+{"id": 401804, "section": "5", "name": "zmk-allclean", "url": "/docs/linux/man/5-zmk-allclean/", "title": "zmk.AllClean(5)", "description": "AllClean – template for files that can built and cleaned"}
+{"id": 401805, "section": "5", "name": "zmk-configure", "url": "/docs/linux/man/5-zmk-configure/", "title": "zmk.Configure(5)", "description": "Configure – module providing build time configuration system"}
+{"id": 401806, "section": "5", "name": "zmk-coverity", "url": "/docs/linux/man/5-zmk-coverity/", "title": "zmk.Coverity(5)", "description": "Coverity – Module for interacting with Coverity static analysis tool"}
+{"id": 401807, "section": "5", "name": "zmk-directories", "url": "/docs/linux/man/5-zmk-directories/", "title": "zmk.Directories(5)", "description": "Directories – module providing names and rules for common directories"}
+{"id": 401808, "section": "5", "name": "zmk-library-a", "url": "/docs/linux/man/5-zmk-library-a/", "title": "zmk.Library.A(5)", "description": "Library.A – template for compiling C/C++/ObjC static libraries"}
+{"id": 401809, "section": "5", "name": "zmk-library-dylib", "url": "/docs/linux/man/5-zmk-library-dylib/", "title": "zmk.Library.DyLib(5)", "description": "Library.So – template for compiling C/C++/ObjC shared Mach-O libraries"}
+{"id": 401810, "section": "5", "name": "zmk-library-so", "url": "/docs/linux/man/5-zmk-library-so/", "title": "zmk.Library.So(5)", "description": "Library.So – template for compiling C/C++/ObjC shared ELF libraries"}
+{"id": 401811, "section": "5", "name": "zmk-os", "url": "/docs/linux/man/5-zmk-os/", "title": "zmk.OS(5)", "description": "OS – module providing operating system information"}
+{"id": 401812, "section": "5", "name": "zmk-program", "url": "/docs/linux/man/5-zmk-program/", "title": "zmk.Program(5)", "description": "Program – template for compiling C/C++/ObjC programs"}
+{"id": 401813, "section": "5", "name": "zmk-script", "url": "/docs/linux/man/5-zmk-script/", "title": "zmk.Script(5)", "description": "Script – template for describing interpreted scripts"}
+{"id": 401814, "section": "5", "name": "zmk-silent", "url": "/docs/linux/man/5-zmk-silent/", "title": "zmk.Silent(5)", "description": "Silent – module for supporting silent rules"}
+{"id": 401815, "section": "5", "name": "zmk-symlink", "url": "/docs/linux/man/5-zmk-symlink/", "title": "zmk.Symlink(5)", "description": "Symlink – template for creating symbolic links"}
+{"id": 401816, "section": "5", "name": "zmk-toolchain", "url": "/docs/linux/man/5-zmk-toolchain/", "title": "zmk.Toolchain(5)", "description": "Toolchain – module providing information and configuration about compiler toolchain"}
+{"id": 401817, "section": "5", "name": "zonefs", "url": "/docs/linux/man/5-zonefs/", "title": "zonefs(5)", "description": "zonefs – layout and mount options for the zonefs filesystem"}
+{"id": 401818, "section": "5", "name": "zplug-as", "url": "/docs/linux/man/5-zplug-as/", "title": "zplug-as(5)", "description": "zplug-as – Specify whether to register the package as plugins or commands"}
+{"id": 401819, "section": "5", "name": "zplug-at", "url": "/docs/linux/man/5-zplug-at/", "title": "zplug-at(5)", "description": "zplug-at – Branch, tag, or commit to use"}
+{"id": 401820, "section": "5", "name": "zplug-defer", "url": "/docs/linux/man/5-zplug-defer/", "title": "zplug-defer(5)", "description": "zplug-defer – Defers the loading of a package"}
+{"id": 401821, "section": "5", "name": "zplug-depth", "url": "/docs/linux/man/5-zplug-depth/", "title": "zplug-depth(5)", "description": "zplug-depth – The number of commits to include in the cloned repository"}
+{"id": 401822, "section": "5", "name": "zplug-dir", "url": "/docs/linux/man/5-zplug-dir/", "title": "zplug-dir(5)", "description": "zplug-dir – Installation directory which is managed by zplug"}
+{"id": 401823, "section": "5", "name": "zplug-from", "url": "/docs/linux/man/5-zplug-from/", "title": "zplug-from(5)", "description": "zplug-from – Specify the service from which you install"}
+{"id": 401824, "section": "5", "name": "zplug-frozen", "url": "/docs/linux/man/5-zplug-frozen/", "title": "zplug-frozen(5)", "description": "zplug-frozen – Do not update unless explicitly specified"}
+{"id": 401825, "section": "5", "name": "zplug-hook-build", "url": "/docs/linux/man/5-zplug-hook-build/", "title": "zplug-hook-build(5)", "description": "zplug-hook-build – Commands to run after installation/update"}
+{"id": 401826, "section": "5", "name": "zplug-hook-load", "url": "/docs/linux/man/5-zplug-hook-load/", "title": "zplug-hook-load(5)", "description": "zplug-hook-load – Commands to run after loading"}
+{"id": 401827, "section": "5", "name": "zplug-if", "url": "/docs/linux/man/5-zplug-if/", "title": "zplug-if(5)", "description": "zplug-if – The conditions under which to install and/or use the package"}
+{"id": 401828, "section": "5", "name": "zplug-ignore", "url": "/docs/linux/man/5-zplug-ignore/", "title": "zplug-ignore(5)", "description": "zplug-ignore – Specify exception pattern of files that you don´t want to load"}
+{"id": 401829, "section": "5", "name": "zplug-lazy", "url": "/docs/linux/man/5-zplug-lazy/", "title": "zplug-lazy(5)", "description": "zplug-lazy – Lazy-load"}
+{"id": 401830, "section": "5", "name": "zplug-on", "url": "/docs/linux/man/5-zplug-on/", "title": "zplug-on(5)", "description": "zplug-on – Dependencies"}
+{"id": 401831, "section": "5", "name": "zplug-rename-to", "url": "/docs/linux/man/5-zplug-rename-to/", "title": "zplug-rename-to(5)", "description": "zplug-rename-to – Specify the filename you want to rename to"}
+{"id": 401832, "section": "5", "name": "zplug-use", "url": "/docs/linux/man/5-zplug-use/", "title": "zplug-use(5)", "description": "zplug-use – Specify the pattern of the files to source or add to `$PATH`"}
+{"id": 401833, "section": "6", "name": "accc", "url": "/docs/linux/man/6-accc/", "title": "accc(6)", "description": "accc – Ac3d Compiler"}
+{"id": 401834, "section": "6", "name": "ace-canfield", "url": "/docs/linux/man/6-ace-canfield/", "title": "ace-canfield(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401835, "section": "6", "name": "ace-freecell", "url": "/docs/linux/man/6-ace-freecell/", "title": "ace-freecell(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401836, "section": "6", "name": "ace-golf", "url": "/docs/linux/man/6-ace-golf/", "title": "ace-golf(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401837, "section": "6", "name": "ace-mastermind", "url": "/docs/linux/man/6-ace-mastermind/", "title": "ace-mastermind(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401838, "section": "6", "name": "ace-merlin", "url": "/docs/linux/man/6-ace-merlin/", "title": "ace-merlin(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401839, "section": "6", "name": "ace-minesweeper", "url": "/docs/linux/man/6-ace-minesweeper/", "title": "ace-minesweeper(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401840, "section": "6", "name": "ace-of-penguins", "url": "/docs/linux/man/6-ace-of-penguins/", "title": "ace-of-penguins(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401841, "section": "6", "name": "ace-pegged", "url": "/docs/linux/man/6-ace-pegged/", "title": "ace-pegged(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401842, "section": "6", "name": "ace-solitaire", "url": "/docs/linux/man/6-ace-solitaire/", "title": "ace-solitaire(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401843, "section": "6", "name": "ace-spider", "url": "/docs/linux/man/6-ace-spider/", "title": "ace-spider(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401844, "section": "6", "name": "ace-taipedit", "url": "/docs/linux/man/6-ace-taipedit/", "title": "ace-taipedit(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401845, "section": "6", "name": "ace-taipei", "url": "/docs/linux/man/6-ace-taipei/", "title": "ace-taipei(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401846, "section": "6", "name": "ace-thornq", "url": "/docs/linux/man/6-ace-thornq/", "title": "ace-thornq(6)", "description": "ace-of_penguins – Solitaire-games with penguin-look"}
+{"id": 401847, "section": "6", "name": "adventure", "url": "/docs/linux/man/6-adventure/", "title": "adventure(6)", "description": "adventure – an exploration game"}
+{"id": 401848, "section": "6", "name": "aicolson", "url": "/docs/linux/man/6-aicolson/", "title": "aiColson(6)", "description": "aiColson, aiConway, aiDummy – Computer players for xfrisk"}
+{"id": 401849, "section": "6", "name": "aiconway", "url": "/docs/linux/man/6-aiconway/", "title": "aiConway(6)", "description": "aiColson, aiConway, aiDummy – Computer players for xfrisk"}
+{"id": 401850, "section": "6", "name": "aidummy", "url": "/docs/linux/man/6-aidummy/", "title": "aiDummy(6)", "description": "aiColson, aiConway, aiDummy – Computer players for xfrisk"}
+{"id": 401851, "section": "6", "name": "anemone", "url": "/docs/linux/man/6-anemone/", "title": "anemone(6)", "description": "anemone – wiggling tentacles."}
+{"id": 401852, "section": "6", "name": "anemotaxis", "url": "/docs/linux/man/6-anemotaxis/", "title": "anemotaxis(6)", "description": "anemotaxis – directional search on a plane."}
+{"id": 401853, "section": "6", "name": "antinspect", "url": "/docs/linux/man/6-antinspect/", "title": "antinspect(6)", "description": "antinspect – ant model inspection screenhack"}
+{"id": 401854, "section": "6", "name": "antmaze", "url": "/docs/linux/man/6-antmaze/", "title": "antmaze(6)", "description": "antmaze – ant maze walker"}
+{"id": 401855, "section": "6", "name": "antspotlight", "url": "/docs/linux/man/6-antspotlight/", "title": "antspotlight(6)", "description": "antspotlight – ant spotlight screenhack"}
+{"id": 401856, "section": "6", "name": "apollonian", "url": "/docs/linux/man/6-apollonian/", "title": "apollonian(6)", "description": "apollonian – Descartes Circle Theorem."}
+{"id": 401857, "section": "6", "name": "apple2", "url": "/docs/linux/man/6-apple2/", "title": "apple2(6)", "description": "apple2 – Apple ][ display emulator"}
+{"id": 401858, "section": "6", "name": "arithmetic", "url": "/docs/linux/man/6-arithmetic/", "title": "arithmetic(6)", "description": "arithmetic – quiz on simple arithmetic"}
+{"id": 401859, "section": "6", "name": "asc", "url": "/docs/linux/man/6-asc/", "title": "asc(6)", "description": "asc – Advanced Strategic Command - turn based strategy game"}
+{"id": 401860, "section": "6", "name": "asc_demount", "url": "/docs/linux/man/6-asc_demount/", "title": "asc_demount(6)", "description": "asc_demount – Advanced Strategic Command demount"}
+{"id": 401861, "section": "6", "name": "asc_mapedit", "url": "/docs/linux/man/6-asc_mapedit/", "title": "asc_mapedit(6)", "description": "asc_mapedit – map editor for Advanced Strategic Command game"}
+{"id": 401862, "section": "6", "name": "asc_mount", "url": "/docs/linux/man/6-asc_mount/", "title": "asc_mount(6)", "description": "asc_mount – Advanced Strategic Command mount"}
+{"id": 401863, "section": "6", "name": "asc_weaponguide", "url": "/docs/linux/man/6-asc_weaponguide/", "title": "asc_weaponguide(6)", "description": "asc – Advanced Strategic Command weaponguide generator"}
+{"id": 401864, "section": "6", "name": "atc", "url": "/docs/linux/man/6-atc/", "title": "atc(6)", "description": "atc – air traffic controller game"}
+{"id": 401865, "section": "6", "name": "atlantis", "url": "/docs/linux/man/6-atlantis/", "title": "atlantis(6)", "description": "atlantis – draw swimming sharks, whales, and dolphins."}
+{"id": 401866, "section": "6", "name": "attraction", "url": "/docs/linux/man/6-attraction/", "title": "attraction(6)", "description": "attraction – interactions of opposing forces"}
+{"id": 401867, "section": "6", "name": "atunnel", "url": "/docs/linux/man/6-atunnel/", "title": "atunnel(6)", "description": "atunnel – hypnotic GL tunnel journey"}
+{"id": 401868, "section": "6", "name": "b1ff", "url": "/docs/linux/man/6-b1ff/", "title": "b1ff(6)", "description": "b1ff – assorted text filters"}
+{"id": 401869, "section": "6", "name": "backgammon", "url": "/docs/linux/man/6-backgammon/", "title": "backgammon(6)", "description": "backgammon – the game of backgammon teachgammon — learn to play backgammon"}
+{"id": 401870, "section": "6", "name": "baldurs-gate", "url": "/docs/linux/man/6-baldurs-gate/", "title": "baldurs-gate(6)", "description": "GemRB – a reimplementation of the Infinity Engine"}
+{"id": 401871, "section": "6", "name": "baldurs-gate-2-tob", "url": "/docs/linux/man/6-baldurs-gate-2-tob/", "title": "baldurs-gate-2-tob(6)", "description": "GemRB – a reimplementation of the Infinity Engine"}
+{"id": 401872, "section": "6", "name": "baldurs-gate-tosc", "url": "/docs/linux/man/6-baldurs-gate-tosc/", "title": "baldurs-gate-tosc(6)", "description": "GemRB – a reimplementation of the Infinity Engine"}
+{"id": 401873, "section": "6", "name": "barcode", "url": "/docs/linux/man/6-barcode/", "title": "barcode(6)", "description": "barcode – draws a random sequence of barcodes for the products you enjoy"}
+{"id": 401874, "section": "6", "name": "battlestar", "url": "/docs/linux/man/6-battlestar/", "title": "battlestar(6)", "description": "battlestar – a tropical adventure game"}
+{"id": 401875, "section": "6", "name": "bcd", "url": "/docs/linux/man/6-bcd/", "title": "bcd(6)", "description": "bcd, ppt, morse – reformat input as punch cards, paper tape or morse code"}
+{"id": 401876, "section": "6", "name": "bearoffdump", "url": "/docs/linux/man/6-bearoffdump/", "title": "bearoffdump(6)", "description": "bearoffdump – dump a position from the GNU Backgammon bearoff database"}
+{"id": 401877, "section": "6", "name": "beats", "url": "/docs/linux/man/6-beats/", "title": "beats(6)", "description": "beats – create offset beating figures"}
+{"id": 401878, "section": "6", "name": "beilagen", "url": "/docs/linux/man/6-beilagen/", "title": "beilagen(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401879, "section": "6", "name": "bi2cf", "url": "/docs/linux/man/6-bi2cf/", "title": "bi2cf(6)", "description": "NAME bi2cf – a map conversion tool for Crimson Fields"}
+{"id": 401880, "section": "6", "name": "blackhole", "url": "/docs/linux/man/6-blackhole/", "title": "blackhole(6)", "description": "blackhole, mori1, mori2, yasiti – draws funny things on an XDisplay"}
+{"id": 401881, "section": "6", "name": "blaster", "url": "/docs/linux/man/6-blaster/", "title": "blaster(6)", "description": "blaster – simulation of space combat"}
+{"id": 401882, "section": "6", "name": "blinkbox", "url": "/docs/linux/man/6-blinkbox/", "title": "blinkbox(6)", "description": "blinkbox – shows a ball inside a box."}
+{"id": 401883, "section": "6", "name": "blitspin", "url": "/docs/linux/man/6-blitspin/", "title": "blitspin(6)", "description": "blitspin – rotate a bitmap in an interesting way"}
+{"id": 401884, "section": "6", "name": "blocktube", "url": "/docs/linux/man/6-blocktube/", "title": "blocktube(6)", "description": "blocktube – draws a swirling, falling tunnel of reflective slabs"}
+{"id": 401885, "section": "6", "name": "boggle", "url": "/docs/linux/man/6-boggle/", "title": "boggle(6)", "description": "boggle – word search game"}
+{"id": 401886, "section": "6", "name": "boing", "url": "/docs/linux/man/6-boing/", "title": "boing(6)", "description": "boing – draws a bouncing ball like the ancient Amiga demo"}
+{"id": 401887, "section": "6", "name": "boom", "url": "/docs/linux/man/6-boom/", "title": "boom(6)", "description": "dsda-doom – DSDA-Doom, a version of Doom for Unix, Linux and Windows systems"}
+{"id": 401888, "section": "6", "name": "bouboule", "url": "/docs/linux/man/6-bouboule/", "title": "bouboule(6)", "description": "bouboule – draws spinning 3D blobs"}
+{"id": 401889, "section": "6", "name": "bouncingcow", "url": "/docs/linux/man/6-bouncingcow/", "title": "bouncingcow(6)", "description": "bouncingcow – a happy cow on a trampoline in 3D. Moo."}
+{"id": 401890, "section": "6", "name": "boxed", "url": "/docs/linux/man/6-boxed/", "title": "boxed(6)", "description": "boxed – draws a box full of 3D bouncing balls that explode."}
+{"id": 401891, "section": "6", "name": "boxfit", "url": "/docs/linux/man/6-boxfit/", "title": "boxfit(6)", "description": "boxfit – fills space with a gradient of growing boxes or circles."}
+{"id": 401892, "section": "6", "name": "braid", "url": "/docs/linux/man/6-braid/", "title": "braid(6)", "description": "braid – draws random color-cycling braids around a circle"}
+{"id": 401893, "section": "6", "name": "brot", "url": "/docs/linux/man/6-brot/", "title": "brot(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401894, "section": "6", "name": "bsdgames-adventure", "url": "/docs/linux/man/6-bsdgames-adventure/", "title": "bsdgames-adventure(6)", "description": "adventure – an exploration game"}
+{"id": 401895, "section": "6", "name": "bubble3d", "url": "/docs/linux/man/6-bubble3d/", "title": "bubble3d(6)", "description": "bubble3d – 3d rising bubbles."}
+{"id": 401896, "section": "6", "name": "bumps", "url": "/docs/linux/man/6-bumps/", "title": "bumps(6)", "description": "bumps – move distorting spotlight around desktop"}
+{"id": 401897, "section": "6", "name": "caesar", "url": "/docs/linux/man/6-caesar/", "title": "caesar(6)", "description": "caesar, rot13 – decrypt caesar ciphers"}
+{"id": 401898, "section": "6", "name": "cage", "url": "/docs/linux/man/6-cage/", "title": "cage(6)", "description": "cage – Escher's impossible cage, for xscreensaver."}
+{"id": 401899, "section": "6", "name": "canfield", "url": "/docs/linux/man/6-canfield/", "title": "canfield(6)", "description": "canfield, cfscores – the solitaire card game canfield"}
+{"id": 401900, "section": "6", "name": "carousel", "url": "/docs/linux/man/6-carousel/", "title": "carousel(6)", "description": "carousel – displays multiple images rotating in a circular formation"}
+{"id": 401901, "section": "6", "name": "ccurve", "url": "/docs/linux/man/6-ccurve/", "title": "ccurve(6)", "description": "ccurve – self-similar linear fractals."}
+{"id": 401902, "section": "6", "name": "cdbdiff", "url": "/docs/linux/man/6-cdbdiff/", "title": "cdbdiff(6)", "description": "cdbdiff – program to operate cookie (fortune) database"}
+{"id": 401903, "section": "6", "name": "cdbsplit", "url": "/docs/linux/man/6-cdbsplit/", "title": "cdbsplit(6)", "description": "cdbsplit – program to operate cookie (fortune) database"}
+{"id": 401904, "section": "6", "name": "ceferino", "url": "/docs/linux/man/6-ceferino/", "title": "ceferino(6)", "description": "ceferino – action game similar to Super Pang"}
+{"id": 401905, "section": "6", "name": "ceferinoeditor", "url": "/docs/linux/man/6-ceferinoeditor/", "title": "ceferinoeditor(6)", "description": "ceferino – action game similar to Super Pang"}
+{"id": 401906, "section": "6", "name": "ceferinosetup", "url": "/docs/linux/man/6-ceferinosetup/", "title": "ceferinosetup(6)", "description": "ceferino – action game similar to Super Pang"}
+{"id": 401907, "section": "6", "name": "celtic", "url": "/docs/linux/man/6-celtic/", "title": "celtic(6)", "description": "celtic – draws celtic cross-stich patterns"}
+{"id": 401908, "section": "6", "name": "censor", "url": "/docs/linux/man/6-censor/", "title": "censor(6)", "description": "censor – assorted text filters"}
+{"id": 401909, "section": "6", "name": "cevomapcheck", "url": "/docs/linux/man/6-cevomapcheck/", "title": "cevomapcheck(6)", "description": "cevomapcheck – Map Checker for C-Evo"}
+{"id": 401910, "section": "6", "name": "cevomapgen", "url": "/docs/linux/man/6-cevomapgen/", "title": "cevomapgen(6)", "description": "cevomapgen – External Map Generator for C-Evo"}
+{"id": 401911, "section": "6", "name": "cevomapgencli", "url": "/docs/linux/man/6-cevomapgencli/", "title": "cevomapgencli(6)", "description": "cevomapgencli – Generate a C-evo map from a template file"}
+{"id": 401912, "section": "6", "name": "cfed", "url": "/docs/linux/man/6-cfed/", "title": "cfed(6)", "description": "NAME cfed – a level compiler for Crimson Fields"}
+{"id": 401913, "section": "6", "name": "cfscores", "url": "/docs/linux/man/6-cfscores/", "title": "cfscores(6)", "description": "canfield, cfscores – the solitaire card game canfield"}
+{"id": 401914, "section": "6", "name": "chef", "url": "/docs/linux/man/6-chef/", "title": "chef(6)", "description": "chef – assorted text filters"}
+{"id": 401915, "section": "6", "name": "chkfont", "url": "/docs/linux/man/6-chkfont/", "title": "chkfont(6)", "description": "chkfont – checks figlet 2.0 and up font files for format errors"}
+{"id": 401916, "section": "6", "name": "chocolate-doom", "url": "/docs/linux/man/6-chocolate-doom/", "title": "chocolate-doom(6)", "description": "chocolate-doom – historically compatible Doom engine"}
+{"id": 401917, "section": "6", "name": "chocolate-doom-setup", "url": "/docs/linux/man/6-chocolate-doom-setup/", "title": "chocolate-doom-setup(6)", "description": "chocolate-doom-setup – configuration tool for chocolate-doom"}
+{"id": 401918, "section": "6", "name": "chocolate-heretic", "url": "/docs/linux/man/6-chocolate-heretic/", "title": "chocolate-heretic(6)", "description": "chocolate-heretic – historically compatible Heretic engine"}
+{"id": 401919, "section": "6", "name": "chocolate-heretic-setup", "url": "/docs/linux/man/6-chocolate-heretic-setup/", "title": "chocolate-heretic-setup(6)", "description": "chocolate-heretic-setup – configuration tool for chocolate-heretic"}
+{"id": 401920, "section": "6", "name": "chocolate-hexen", "url": "/docs/linux/man/6-chocolate-hexen/", "title": "chocolate-hexen(6)", "description": "chocolate-hexen – historically compatible Hexen engine"}
+{"id": 401921, "section": "6", "name": "chocolate-hexen-setup", "url": "/docs/linux/man/6-chocolate-hexen-setup/", "title": "chocolate-hexen-setup(6)", "description": "chocolate-hexen-setup – configuration tool for chocolate-hexen"}
+{"id": 401922, "section": "6", "name": "chocolate-server", "url": "/docs/linux/man/6-chocolate-server/", "title": "chocolate-server(6)", "description": "chocolate-server – dedicated server for chocolate-doom"}
+{"id": 401923, "section": "6", "name": "chocolate-setup", "url": "/docs/linux/man/6-chocolate-setup/", "title": "chocolate-setup(6)", "description": "chocolate-doom-setup – configuration tool for chocolate-doom"}
+{"id": 401924, "section": "6", "name": "chocolate-strife", "url": "/docs/linux/man/6-chocolate-strife/", "title": "chocolate-strife(6)", "description": "chocolate-strife – historically compatible Strife engine"}
+{"id": 401925, "section": "6", "name": "chocolate-strife-setup", "url": "/docs/linux/man/6-chocolate-strife-setup/", "title": "chocolate-strife-setup(6)", "description": "chocolate-strife-setup – configuration tool for chocolate-strife"}
+{"id": 401926, "section": "6", "name": "chompytower", "url": "/docs/linux/man/6-chompytower/", "title": "chompytower(6)", "description": "chompytower – a tree with teeth."}
+{"id": 401927, "section": "6", "name": "circuit", "url": "/docs/linux/man/6-circuit/", "title": "circuit(6)", "description": "circuit – animates a number of 3D electronic components."}
+{"id": 401928, "section": "6", "name": "cityflow", "url": "/docs/linux/man/6-cityflow/", "title": "cityflow(6)", "description": "cityflow – waves of boxes."}
+{"id": 401929, "section": "6", "name": "ckifzs", "url": "/docs/linux/man/6-ckifzs/", "title": "ckifzs(6)", "description": "ckifzs – Verifies a QUETZAL/IFZS file"}
+{"id": 401930, "section": "6", "name": "cloudlife", "url": "/docs/linux/man/6-cloudlife/", "title": "cloudlife(6)", "description": "cloudlife – a cellular automaton based on Conway's Life"}
+{"id": 401931, "section": "6", "name": "cmail", "url": "/docs/linux/man/6-cmail/", "title": "cmail(6)", "description": "xboard – X graphical user interface for chess"}
+{"id": 401932, "section": "6", "name": "cockney", "url": "/docs/linux/man/6-cockney/", "title": "cockney(6)", "description": "cockney – assorted text filters"}
+{"id": 401933, "section": "6", "name": "comet", "url": "/docs/linux/man/6-comet/", "title": "comet(6)", "description": "NAME comet – a mission editor for Crimson Fields"}
+{"id": 401934, "section": "6", "name": "companioncube", "url": "/docs/linux/man/6-companioncube/", "title": "companioncube(6)", "description": "companioncube – a vital aparatus."}
+{"id": 401935, "section": "6", "name": "compass", "url": "/docs/linux/man/6-compass/", "title": "compass(6)", "description": "compass – draws a spinning compass."}
+{"id": 401936, "section": "6", "name": "construct_mohawk", "url": "/docs/linux/man/6-construct_mohawk/", "title": "construct_mohawk(6)", "description": "construct_mohawk – Mohawk archive construction tool"}
+{"id": 401937, "section": "6", "name": "cookietool", "url": "/docs/linux/man/6-cookietool/", "title": "cookietool(6)", "description": "cookietool – program to operate cookie (fortune) database"}
+{"id": 401938, "section": "6", "name": "coral", "url": "/docs/linux/man/6-coral/", "title": "coral(6)", "description": "coral – simulates coral growth, albeit somewhat slowly."}
+{"id": 401939, "section": "6", "name": "countmail", "url": "/docs/linux/man/6-countmail/", "title": "countmail(6)", "description": "countmail – be obnoxious about how much mail you have"}
+{"id": 401940, "section": "6", "name": "covid19", "url": "/docs/linux/man/6-covid19/", "title": "covid19(6)", "description": "covid19 – the most 2020 of all screen savers."}
+{"id": 401941, "section": "6", "name": "crackberg", "url": "/docs/linux/man/6-crackberg/", "title": "crackberg(6)", "description": "crackberg – Lose your way wandering some height fields, and enjoy candy."}
+{"id": 401942, "section": "6", "name": "cribbage", "url": "/docs/linux/man/6-cribbage/", "title": "cribbage(6)", "description": "cribbage – the card game cribbage"}
+{"id": 401943, "section": "6", "name": "crimson", "url": "/docs/linux/man/6-crimson/", "title": "crimson(6)", "description": "NAME crimson – a hex-based tactical combat game"}
+{"id": 401944, "section": "6", "name": "crispy-doom", "url": "/docs/linux/man/6-crispy-doom/", "title": "crispy-doom(6)", "description": "crispy-doom – historically compatible Doom engine"}
+{"id": 401945, "section": "6", "name": "crispy-doom-setup", "url": "/docs/linux/man/6-crispy-doom-setup/", "title": "crispy-doom-setup(6)", "description": "crispy-doom-setup – configuration tool for crispy-doom"}
+{"id": 401946, "section": "6", "name": "crispy-heretic", "url": "/docs/linux/man/6-crispy-heretic/", "title": "crispy-heretic(6)", "description": "crispy-heretic – historically compatible Heretic engine"}
+{"id": 401947, "section": "6", "name": "crispy-heretic-setup", "url": "/docs/linux/man/6-crispy-heretic-setup/", "title": "crispy-heretic-setup(6)", "description": "crispy-heretic-setup – configuration tool for crispy-heretic"}
+{"id": 401948, "section": "6", "name": "crispy-hexen", "url": "/docs/linux/man/6-crispy-hexen/", "title": "crispy-hexen(6)", "description": "crispy-hexen – historically compatible Hexen engine"}
+{"id": 401949, "section": "6", "name": "crispy-hexen-setup", "url": "/docs/linux/man/6-crispy-hexen-setup/", "title": "crispy-hexen-setup(6)", "description": "crispy-hexen-setup – configuration tool for crispy-hexen"}
+{"id": 401950, "section": "6", "name": "crispy-setup", "url": "/docs/linux/man/6-crispy-setup/", "title": "crispy-setup(6)", "description": "crispy-doom-setup – configuration tool for crispy-doom"}
+{"id": 401951, "section": "6", "name": "crispy-strife", "url": "/docs/linux/man/6-crispy-strife/", "title": "crispy-strife(6)", "description": "crispy-strife – historically compatible Strife engine"}
+{"id": 401952, "section": "6", "name": "crispy-strife-setup", "url": "/docs/linux/man/6-crispy-strife-setup/", "title": "crispy-strife-setup(6)", "description": "crispy-strife-setup – configuration tool for crispy-strife"}
+{"id": 401953, "section": "6", "name": "criticalmass", "url": "/docs/linux/man/6-criticalmass/", "title": "criticalmass(6)", "description": "criticalmass – Space shootemup resembling Galaxian"}
+{"id": 401954, "section": "6", "name": "critter", "url": "/docs/linux/man/6-critter/", "title": "critter(6)", "description": "criticalmass – Space shootemup resembling Galaxian"}
+{"id": 401955, "section": "6", "name": "crosstable", "url": "/docs/linux/man/6-crosstable/", "title": "crosstable(6)", "description": "crosstable – Utility script to print a crosstable from a set of .pgn files"}
+{"id": 401956, "section": "6", "name": "crumbler", "url": "/docs/linux/man/6-crumbler/", "title": "crumbler(6)", "description": "crumbler – voronoi divisions of a sphere."}
+{"id": 401957, "section": "6", "name": "crystal", "url": "/docs/linux/man/6-crystal/", "title": "crystal(6)", "description": "crystal – kaleidescope."}
+{"id": 401958, "section": "6", "name": "cube21", "url": "/docs/linux/man/6-cube21/", "title": "cube21(6)", "description": "cube21 – animates the Cube 21 puzzle"}
+{"id": 401959, "section": "6", "name": "cubenetic", "url": "/docs/linux/man/6-cubenetic/", "title": "cubenetic(6)", "description": "cubenetic – cubist 3D undulating blob."}
+{"id": 401960, "section": "6", "name": "cubestack", "url": "/docs/linux/man/6-cubestack/", "title": "cubestack(6)", "description": "cubestack – An endless stack of unfolding, translucent cubes."}
+{"id": 401961, "section": "6", "name": "cubestorm", "url": "/docs/linux/man/6-cubestorm/", "title": "cubestorm(6)", "description": "cubestorm – a series of 3D boxes that fill space"}
+{"id": 401962, "section": "6", "name": "cubetwist", "url": "/docs/linux/man/6-cubetwist/", "title": "cubetwist(6)", "description": "cubetwist – A series of nested cubes rotate and slide recursively."}
+{"id": 401963, "section": "6", "name": "cubicgrid", "url": "/docs/linux/man/6-cubicgrid/", "title": "cubicgrid(6)", "description": "cubicgrid – rotating 3D lattice seen from inside"}
+{"id": 401964, "section": "6", "name": "cubocteversion", "url": "/docs/linux/man/6-cubocteversion/", "title": "cubocteversion(6)", "description": "cubocteversion – Displays a cuboctahedron eversion."}
+{"id": 401965, "section": "6", "name": "cynosure", "url": "/docs/linux/man/6-cynosure/", "title": "cynosure(6)", "description": "cynosure – gentle overlapping squares screen saver."}
+{"id": 401966, "section": "6", "name": "dab", "url": "/docs/linux/man/6-dab/", "title": "dab(6)", "description": "dab – Dots and Boxes game"}
+{"id": 401967, "section": "6", "name": "dangerball", "url": "/docs/linux/man/6-dangerball/", "title": "dangerball(6)", "description": "dangerball – a 3D ball that periodically extrudes spikes. Ouch!"}
+{"id": 401968, "section": "6", "name": "decayscreen", "url": "/docs/linux/man/6-decayscreen/", "title": "decayscreen(6)", "description": "decayscreen – make a screen meltdown."}
+{"id": 401969, "section": "6", "name": "decine", "url": "/docs/linux/man/6-decine/", "title": "decine(6)", "description": "decine – Delphine Cinematique engine script decompiler"}
+{"id": 401970, "section": "6", "name": "decompile", "url": "/docs/linux/man/6-decompile/", "title": "decompile(6)", "description": "decompile – Engine script decompiler"}
+{"id": 401971, "section": "6", "name": "deepstars", "url": "/docs/linux/man/6-deepstars/", "title": "deepstars(6)", "description": "deepstars – screen saver."}
+{"id": 401972, "section": "6", "name": "degob", "url": "/docs/linux/man/6-degob/", "title": "degob(6)", "description": "degob – Coktel Vision TOT script decompiler"}
+{"id": 401973, "section": "6", "name": "dekyra", "url": "/docs/linux/man/6-dekyra/", "title": "dekyra(6)", "description": "dekyra – Kyrandia script disassembler"}
+{"id": 401974, "section": "6", "name": "deluxe", "url": "/docs/linux/man/6-deluxe/", "title": "deluxe(6)", "description": "deluxe – pulsing sequence of stars, circles, and lines."}
+{"id": 401975, "section": "6", "name": "demon", "url": "/docs/linux/man/6-demon/", "title": "demon(6)", "description": "demon – cellular automaton."}
+{"id": 401976, "section": "6", "name": "deprince", "url": "/docs/linux/man/6-deprince/", "title": "deprince(6)", "description": "deprince – Prince script decompiler"}
