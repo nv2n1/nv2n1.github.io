@@ -106578,3 +106578,207 @@
 {"id": 401770, "section": "3", "name": "soseparatorkit", "url": "/docs/linux/man/3-soseparatorkit/", "title": "SoSeparatorKit(3)", "description": "SoSeparatorKit – separator nodekit class"}
 {"id": 401771, "section": "3", "name": "sosfbitmask", "url": "/docs/linux/man/3-sosfbitmask/", "title": "SoSFBitMask(3)", "description": "SoSFBitMask – single-value field containing a set of bit flags"}
 {"id": 401772, "section": "3", "name": "sosfbool", "url": "/docs/linux/man/3-sosfbool/", "title": "SoSFBool(3)", "description": "SoSFBool – field containing a single boolean value"}
+{"id": 401773, "section": "6", "name": "mori1", "url": "/docs/linux/man/6-mori1/", "title": "mori1(6)", "description": "blackhole, mori1, mori2, yasiti – draws funny things on an XDisplay"}
+{"id": 401774, "section": "6", "name": "mori2", "url": "/docs/linux/man/6-mori2/", "title": "mori2(6)", "description": "blackhole, mori1, mori2, yasiti – draws funny things on an XDisplay"}
+{"id": 401775, "section": "6", "name": "morph3d", "url": "/docs/linux/man/6-morph3d/", "title": "morph3d(6)", "description": "morph3d – 3d morphing objects."}
+{"id": 401776, "section": "6", "name": "morse", "url": "/docs/linux/man/6-morse/", "title": "morse(6)", "description": "bcd, ppt, morse – reformat input as punch cards, paper tape or morse code"}
+{"id": 401777, "section": "6", "name": "mountain", "url": "/docs/linux/man/6-mountain/", "title": "mountain(6)", "description": "mountain – random 3D plots that look vaguely mountainous."}
+{"id": 401778, "section": "6", "name": "munch", "url": "/docs/linux/man/6-munch/", "title": "munch(6)", "description": "munch – munching squares"}
+{"id": 401779, "section": "6", "name": "nakagin", "url": "/docs/linux/man/6-nakagin/", "title": "nakagin(6)", "description": "nakagin – Nakagin Capsule Tower screen saver."}
+{"id": 401780, "section": "6", "name": "nbbattleship", "url": "/docs/linux/man/6-nbbattleship/", "title": "nbbattleship(6)", "description": "battleship, nbbattleship"}
+{"id": 401781, "section": "6", "name": "nbcheckers", "url": "/docs/linux/man/6-nbcheckers/", "title": "nbcheckers(6)", "description": "checkers, nbcheckers"}
+{"id": 401782, "section": "6", "name": "nbdarrt", "url": "/docs/linux/man/6-nbdarrt/", "title": "nbdarrt(6)", "description": "darrt, nbdarrt"}
+{"id": 401783, "section": "6", "name": "nbfifteen", "url": "/docs/linux/man/6-nbfifteen/", "title": "nbfifteen(6)", "description": "fifteen, nbfifteen"}
+{"id": 401784, "section": "6", "name": "nbfisher", "url": "/docs/linux/man/6-nbfisher/", "title": "nbfisher(6)", "description": "fisher, nbfisher"}
+{"id": 401785, "section": "6", "name": "nbjewels", "url": "/docs/linux/man/6-nbjewels/", "title": "nbjewels(6)", "description": "jewels, nbjewels"}
+{"id": 401786, "section": "6", "name": "nbmemoblocks", "url": "/docs/linux/man/6-nbmemoblocks/", "title": "nbmemoblocks(6)", "description": "memoblocks, nbmemoblocks"}
+{"id": 401787, "section": "6", "name": "nbmiketron", "url": "/docs/linux/man/6-nbmiketron/", "title": "nbmiketron(6)", "description": "miketron, nbmiketron"}
+{"id": 401788, "section": "6", "name": "nbmines", "url": "/docs/linux/man/6-nbmines/", "title": "nbmines(6)", "description": "mines, nbmines"}
+{"id": 401789, "section": "6", "name": "nbmuncher", "url": "/docs/linux/man/6-nbmuncher/", "title": "nbmuncher(6)", "description": "muncher, nbmuncher"}
+{"id": 401790, "section": "6", "name": "nbpipes", "url": "/docs/linux/man/6-nbpipes/", "title": "nbpipes(6)", "description": "pipes, nbpipes"}
+{"id": 401791, "section": "6", "name": "nbrabbithole", "url": "/docs/linux/man/6-nbrabbithole/", "title": "nbrabbithole(6)", "description": "rabbithole, nbrabbithole"}
+{"id": 401792, "section": "6", "name": "nbredsquare", "url": "/docs/linux/man/6-nbredsquare/", "title": "nbredsquare(6)", "description": "redsquare, nbredsquare"}
+{"id": 401793, "section": "6", "name": "nbreversi", "url": "/docs/linux/man/6-nbreversi/", "title": "nbreversi(6)", "description": "reversi, nbreversi"}
+{"id": 401794, "section": "6", "name": "nbsnakeduel", "url": "/docs/linux/man/6-nbsnakeduel/", "title": "nbsnakeduel(6)", "description": "snakeduel, nbsnakeduel"}
+{"id": 401795, "section": "6", "name": "nbsos", "url": "/docs/linux/man/6-nbsos/", "title": "nbsos(6)", "description": "sos, nbsos"}
+{"id": 401796, "section": "6", "name": "nbsudoku", "url": "/docs/linux/man/6-nbsudoku/", "title": "nbsudoku(6)", "description": "sudoku, nbsudoku"}
+{"id": 401797, "section": "6", "name": "nerverot", "url": "/docs/linux/man/6-nerverot/", "title": "nerverot(6)", "description": "nerverot – induces edginess in the viewer"}
+{"id": 401798, "section": "6", "name": "nethack", "url": "/docs/linux/man/6-nethack/", "title": "nethack(6)", "description": "nethack – Exploring The Mazes of Menace"}
+{"id": 401799, "section": "6", "name": "nethackify", "url": "/docs/linux/man/6-nethackify/", "title": "nethackify(6)", "description": "nethackify – assorted text filters"}
+{"id": 401800, "section": "6", "name": "newspeak", "url": "/docs/linux/man/6-newspeak/", "title": "newspeak(6)", "description": "newspeak – assorted text filters"}
+{"id": 401801, "section": "6", "name": "nfs2ac", "url": "/docs/linux/man/6-nfs2ac/", "title": "nfs2ac(6)", "description": "nfs2ac – Car model converter from 'Need for Speed' to Ac3d"}
+{"id": 401802, "section": "6", "name": "nfsperf", "url": "/docs/linux/man/6-nfsperf/", "title": "nfsperf(6)", "description": "nfsperf – Car Specifications Converter"}
+{"id": 401803, "section": "6", "name": "noof", "url": "/docs/linux/man/6-noof/", "title": "noof(6)", "description": "noof – draw rotatey patterns"}
+{"id": 401804, "section": "6", "name": "noseguy", "url": "/docs/linux/man/6-noseguy/", "title": "noseguy(6)", "description": "noseguy – a little guy with a big nose wanders around being witty"}
+{"id": 401805, "section": "6", "name": "nsaconv", "url": "/docs/linux/man/6-nsaconv/", "title": "nsaconv(6)", "description": "nsaconv – NSA archive converter"}
+{"id": 401806, "section": "6", "name": "nsadec", "url": "/docs/linux/man/6-nsadec/", "title": "nsadec(6)", "description": "nsadec – NSA archive decompresser"}
+{"id": 401807, "section": "6", "name": "number", "url": "/docs/linux/man/6-number/", "title": "number(6)", "description": "number – convert Arabic numerals to English"}
+{"id": 401808, "section": "6", "name": "nyc", "url": "/docs/linux/man/6-nyc/", "title": "nyc(6)", "description": "nyc – assorted text filters"}
+{"id": 401809, "section": "6", "name": "onscripter", "url": "/docs/linux/man/6-onscripter/", "title": "onscripter(6)", "description": "onscripter – NScripter-compatible visual novel games engine"}
+{"id": 401810, "section": "6", "name": "onscripter-1byte", "url": "/docs/linux/man/6-onscripter-1byte/", "title": "onscripter-1byte(6)", "description": "onscripter – NScripter-compatible visual novel games engine"}
+{"id": 401811, "section": "6", "name": "openmw", "url": "/docs/linux/man/6-openmw/", "title": "openmw(6)", "description": "openmw – Reimplementation of the Morrowind Engine"}
+{"id": 401812, "section": "6", "name": "openmw-iniimporter", "url": "/docs/linux/man/6-openmw-iniimporter/", "title": "openmw-iniimporter(6)", "description": "mwiniimport – Import the ini variables from Morrowind to OpenMW"}
+{"id": 401813, "section": "6", "name": "openmw-launcher", "url": "/docs/linux/man/6-openmw-launcher/", "title": "openmw-launcher(6)", "description": "omwlauncher – Graphical launcher for OpenMW"}
+{"id": 401814, "section": "6", "name": "packer", "url": "/docs/linux/man/6-packer/", "title": "Packer(6)", "description": "criticalmass – Shoot-em-up a la galaxian"}
+{"id": 401815, "section": "6", "name": "pacman", "url": "/docs/linux/man/6-pacman/", "title": "pacman(6)", "description": "pacman – simulates a game of Pac-Man on a randomly-created level."}
+{"id": 401816, "section": "6", "name": "papercube", "url": "/docs/linux/man/6-papercube/", "title": "papercube(6)", "description": "papercube – how to fold a glueless paper cube."}
+{"id": 401817, "section": "6", "name": "pedal", "url": "/docs/linux/man/6-pedal/", "title": "pedal(6)", "description": "pedal – pretty geometric picture program"}
+{"id": 401818, "section": "6", "name": "peepers", "url": "/docs/linux/man/6-peepers/", "title": "peepers(6)", "description": "peepers – floating eyeballs."}
+{"id": 401819, "section": "6", "name": "penetrate", "url": "/docs/linux/man/6-penetrate/", "title": "penetrate(6)", "description": "penetrate – simulates a classic arcade shooting game"}
+{"id": 401820, "section": "6", "name": "petri", "url": "/docs/linux/man/6-petri/", "title": "petri(6)", "description": "petri – simulates mold growing in a petri dish"}
+{"id": 401821, "section": "6", "name": "pgnfix", "url": "/docs/linux/man/6-pgnfix/", "title": "pgnfix(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401822, "section": "6", "name": "pgnscid", "url": "/docs/linux/man/6-pgnscid/", "title": "pgnscid(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401823, "section": "6", "name": "phantasia", "url": "/docs/linux/man/6-phantasia/", "title": "phantasia(6)", "description": "phantasia – an interterminal fantasy game"}
+{"id": 401824, "section": "6", "name": "phosphor", "url": "/docs/linux/man/6-phosphor/", "title": "phosphor(6)", "description": "phosphor – simulates an old terminal with long-sustain phosphor"}
+{"id": 401825, "section": "6", "name": "photopile", "url": "/docs/linux/man/6-photopile/", "title": "photopile(6)", "description": "photopile – displays multiple images in a periodically shuffled pile"}
+{"id": 401826, "section": "6", "name": "piecewise", "url": "/docs/linux/man/6-piecewise/", "title": "piecewise(6)", "description": "piecewise – lots of moving circles intersecting in interesting ways."}
+{"id": 401827, "section": "6", "name": "pig", "url": "/docs/linux/man/6-pig/", "title": "pig(6)", "description": "pig – eformatray inputway asway Igpay Atinlay"}
+{"id": 401828, "section": "6", "name": "pinion", "url": "/docs/linux/man/6-pinion/", "title": "pinion(6)", "description": "pinion – draws a scrolling sequence of interconnected gears"}
+{"id": 401829, "section": "6", "name": "pioneers", "url": "/docs/linux/man/6-pioneers/", "title": "pioneers(6)", "description": "pioneers – network implementation of Settlers of Catan"}
+{"id": 401830, "section": "6", "name": "pioneers-editor", "url": "/docs/linux/man/6-pioneers-editor/", "title": "pioneers-editor(6)", "description": "pioneers-editor – Editor for the Pioneers boardgame"}
+{"id": 401831, "section": "6", "name": "pioneers-server-console", "url": "/docs/linux/man/6-pioneers-server-console/", "title": "pioneers-server-console(6)", "description": "pioneers-server-console – command-line game server for Pioneers"}
+{"id": 401832, "section": "6", "name": "pioneers-server-gtk", "url": "/docs/linux/man/6-pioneers-server-gtk/", "title": "pioneers-server-gtk(6)", "description": "pioneers-server-gtk – graphical game server for Pioneers"}
+{"id": 401833, "section": "6", "name": "pioneersai", "url": "/docs/linux/man/6-pioneersai/", "title": "pioneersai(6)", "description": "pioneersai – Computer player for Pioneers"}
+{"id": 401834, "section": "6", "name": "pipes", "url": "/docs/linux/man/6-pipes/", "title": "pipes(6)", "description": "pipes – fill the screen with a plumbing system."}
+{"id": 401835, "section": "6", "name": "pirate", "url": "/docs/linux/man/6-pirate/", "title": "pirate(6)", "description": "pirate – assorted text filters"}
+{"id": 401836, "section": "6", "name": "plaetzchen", "url": "/docs/linux/man/6-plaetzchen/", "title": "plaetzchen(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401837, "section": "6", "name": "polygen-data", "url": "/docs/linux/man/6-polygen-data/", "title": "polygen-data(6)", "description": "polygen-data – assorted polygen grammars"}
+{"id": 401838, "section": "6", "name": "polyhedra", "url": "/docs/linux/man/6-polyhedra/", "title": "polyhedra(6)", "description": "polyhedra – draws the 80 uniform polyhedra and their duals"}
+{"id": 401839, "section": "6", "name": "polyominoes", "url": "/docs/linux/man/6-polyominoes/", "title": "polyominoes(6)", "description": "polyominoes – fill a rectangle with irregularly-shaped blocks."}
+{"id": 401840, "section": "6", "name": "polytopes", "url": "/docs/linux/man/6-polytopes/", "title": "polytopes(6)", "description": "polytopes – Draws one of the six regular 4d polytopes rotating in 4d."}
+{"id": 401841, "section": "6", "name": "pom", "url": "/docs/linux/man/6-pom/", "title": "pom(6)", "description": "pom – display the phase of the moon"}
+{"id": 401842, "section": "6", "name": "pong", "url": "/docs/linux/man/6-pong/", "title": "pong(6)", "description": "pong – Pong Home Video Game Emulator"}
+{"id": 401843, "section": "6", "name": "ppt", "url": "/docs/linux/man/6-ppt/", "title": "ppt(6)", "description": "bcd, ppt, morse – reformat input as punch cards, paper tape or morse code"}
+{"id": 401844, "section": "6", "name": "primes", "url": "/docs/linux/man/6-primes/", "title": "primes(6)", "description": "primes – generate primes"}
+{"id": 401845, "section": "6", "name": "projectiveplane", "url": "/docs/linux/man/6-projectiveplane/", "title": "projectiveplane(6)", "description": "projectiveplane – Draws a 4d embedding of the real projective plane."}
+{"id": 401846, "section": "6", "name": "providence", "url": "/docs/linux/man/6-providence/", "title": "providence(6)", "description": "providence – eye in glory screenhack"}
+{"id": 401847, "section": "6", "name": "pulsar", "url": "/docs/linux/man/6-pulsar/", "title": "pulsar(6)", "description": "pulsar – intersecting planes, alpha blending, fog, and textures."}
+{"id": 401848, "section": "6", "name": "pyro", "url": "/docs/linux/man/6-pyro/", "title": "pyro(6)", "description": "pyro – simulate fireworks"}
+{"id": 401849, "section": "6", "name": "qix", "url": "/docs/linux/man/6-qix/", "title": "qix(6)", "description": "qix – bounce colored lines around a window"}
+{"id": 401850, "section": "6", "name": "quasicrystal", "url": "/docs/linux/man/6-quasicrystal/", "title": "quasicrystal(6)", "description": "quasicrystal – aperiodic plane tilings."}
+{"id": 401851, "section": "6", "name": "queens", "url": "/docs/linux/man/6-queens/", "title": "queens(6)", "description": "queens – n queens screensaver"}
+{"id": 401852, "section": "6", "name": "quiz", "url": "/docs/linux/man/6-quiz/", "title": "quiz(6)", "description": "quiz – random knowledge tests"}
+{"id": 401853, "section": "6", "name": "rain", "url": "/docs/linux/man/6-rain/", "title": "rain(6)", "description": "rain – animated raindrops display"}
+{"id": 401854, "section": "6", "name": "random", "url": "/docs/linux/man/6-random/", "title": "random(6)", "description": "random – random lines from a file or random numbers"}
+{"id": 401855, "section": "6", "name": "rasterman", "url": "/docs/linux/man/6-rasterman/", "title": "rasterman(6)", "description": "rasterman – assorted text filters"}
+{"id": 401856, "section": "6", "name": "raverhoop", "url": "/docs/linux/man/6-raverhoop/", "title": "raverhoop(6)", "description": "raverhoop – Simulates an LED hula hoop in a dark room."}
+{"id": 401857, "section": "6", "name": "razzledazzle", "url": "/docs/linux/man/6-razzledazzle/", "title": "razzledazzle(6)", "description": "razzledazzle – screen saver."}
+{"id": 401858, "section": "6", "name": "rdbomb", "url": "/docs/linux/man/6-rdbomb/", "title": "rdbomb(6)", "description": "rd-bomb – reaction/diffusion textures"}
+{"id": 401859, "section": "6", "name": "recover", "url": "/docs/linux/man/6-recover/", "title": "recover(6)", "description": "recover – recover a NetHack game interrupted by disaster"}
+{"id": 401860, "section": "6", "name": "regeln", "url": "/docs/linux/man/6-regeln/", "title": "regeln(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401861, "section": "6", "name": "risk", "url": "/docs/linux/man/6-risk/", "title": "risk(6)", "description": "risk – start up a single-player version of risk"}
+{"id": 401862, "section": "6", "name": "robots", "url": "/docs/linux/man/6-robots/", "title": "robots(6)", "description": "robots – fight off villainous robots"}
+{"id": 401863, "section": "6", "name": "rocks", "url": "/docs/linux/man/6-rocks/", "title": "rocks(6)", "description": "rocks – animation of flying through an asteroid field"}
+{"id": 401864, "section": "6", "name": "romanboy", "url": "/docs/linux/man/6-romanboy/", "title": "romanboy(6)", "description": "romanboy – Draws a 3d immersion of the real projective plane that smoothly deforms between the Roman surface and the Boy surface."}
+{"id": 401865, "section": "6", "name": "rorschach", "url": "/docs/linux/man/6-rorschach/", "title": "rorschach(6)", "description": "rorschach – simulate ink-blot patterns"}
+{"id": 401866, "section": "6", "name": "rot13", "url": "/docs/linux/man/6-rot13/", "title": "rot13(6)", "description": "caesar, rot13 – decrypt caesar ciphers"}
+{"id": 401867, "section": "6", "name": "rotzoomer", "url": "/docs/linux/man/6-rotzoomer/", "title": "rotzoomer(6)", "description": "rotzoomer – animated rotations and scalings of portions of the screen"}
+{"id": 401868, "section": "6", "name": "rubik", "url": "/docs/linux/man/6-rubik/", "title": "rubik(6)", "description": "rubik – screen saver that solves Rubik's Cube."}
+{"id": 401869, "section": "6", "name": "rubikblocks", "url": "/docs/linux/man/6-rubikblocks/", "title": "rubikblocks(6)", "description": "rubikblocks – animates the Rubik's Mirror Blocks puzzle"}
+{"id": 401870, "section": "6", "name": "sail", "url": "/docs/linux/man/6-sail/", "title": "sail(6)", "description": "sail – multi-user wooden ships and iron men"}
+{"id": 401871, "section": "6", "name": "salat", "url": "/docs/linux/man/6-salat/", "title": "salat(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401872, "section": "6", "name": "sarconv", "url": "/docs/linux/man/6-sarconv/", "title": "sarconv(6)", "description": "sarconv – program to convert SAR archive"}
+{"id": 401873, "section": "6", "name": "sardec", "url": "/docs/linux/man/6-sardec/", "title": "sardec(6)", "description": "sardec – SAR archive decompresser"}
+{"id": 401874, "section": "6", "name": "sballs", "url": "/docs/linux/man/6-sballs/", "title": "sballs(6)", "description": "sballs – draws balls spinning like crazy in GL"}
+{"id": 401875, "section": "6", "name": "sc_addmove", "url": "/docs/linux/man/6-sc_addmove/", "title": "sc_addmove(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401876, "section": "6", "name": "sc_eco", "url": "/docs/linux/man/6-sc_eco/", "title": "sc_eco(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401877, "section": "6", "name": "sc_epgn", "url": "/docs/linux/man/6-sc_epgn/", "title": "sc_epgn(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401878, "section": "6", "name": "sc_import", "url": "/docs/linux/man/6-sc_import/", "title": "sc_import(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401879, "section": "6", "name": "sc_remote", "url": "/docs/linux/man/6-sc_remote/", "title": "sc_remote(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401880, "section": "6", "name": "sc_spell", "url": "/docs/linux/man/6-sc_spell/", "title": "sc_spell(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401881, "section": "6", "name": "sc_tree", "url": "/docs/linux/man/6-sc_tree/", "title": "sc_tree(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401882, "section": "6", "name": "scid", "url": "/docs/linux/man/6-scid/", "title": "scid(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401883, "section": "6", "name": "scidlet", "url": "/docs/linux/man/6-scidlet/", "title": "scidlet(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401884, "section": "6", "name": "scidpgn", "url": "/docs/linux/man/6-scidpgn/", "title": "scidpgn(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401885, "section": "6", "name": "scidt", "url": "/docs/linux/man/6-scidt/", "title": "scidt(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401886, "section": "6", "name": "scmerge", "url": "/docs/linux/man/6-scmerge/", "title": "scmerge(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401887, "section": "6", "name": "scorched3d", "url": "/docs/linux/man/6-scorched3d/", "title": "scorched3d(6)", "description": "scorched3d – 3D game similar to Scorched Earth"}
+{"id": 401888, "section": "6", "name": "scorched3dc", "url": "/docs/linux/man/6-scorched3dc/", "title": "scorched3dc(6)", "description": "scorched3dc – Scorched 3D game client"}
+{"id": 401889, "section": "6", "name": "scorched3ds", "url": "/docs/linux/man/6-scorched3ds/", "title": "scorched3ds(6)", "description": "scorched3ds – Scorched 3D network server"}
+{"id": 401890, "section": "6", "name": "scottish", "url": "/docs/linux/man/6-scottish/", "title": "scottish(6)", "description": "scottish – assorted text filters"}
+{"id": 401891, "section": "6", "name": "scramble", "url": "/docs/linux/man/6-scramble/", "title": "scramble(6)", "description": "scramble – assorted text filters"}
+{"id": 401892, "section": "6", "name": "shamax", "url": "/docs/linux/man/6-shamax/", "title": "shamax(6)", "description": "fairymax – xboard-compatible chess and chess-variant engine 'Fairy-Max'"}
+{"id": 401893, "section": "6", "name": "showfigfonts", "url": "/docs/linux/man/6-showfigfonts/", "title": "showfigfonts(6)", "description": "showfigfonts – prints a list of available figlet fonts"}
+{"id": 401894, "section": "6", "name": "sierpinski", "url": "/docs/linux/man/6-sierpinski/", "title": "sierpinski(6)", "description": "sierpinski – draws Sierpinski triangle fractals"}
+{"id": 401895, "section": "6", "name": "sierpinski3d", "url": "/docs/linux/man/6-sierpinski3d/", "title": "sierpinski3d(6)", "description": "sierpinski3d – 3D Sierpinski triangle fractal."}
+{"id": 401896, "section": "6", "name": "skulloop", "url": "/docs/linux/man/6-skulloop/", "title": "skulloop(6)", "description": "skulloop – recursive descent into a Platonic unit skull."}
+{"id": 401897, "section": "6", "name": "skytentacles", "url": "/docs/linux/man/6-skytentacles/", "title": "skytentacles(6)", "description": "skytentacles – 3D tentacles from the sky!"}
+{"id": 401898, "section": "6", "name": "slip", "url": "/docs/linux/man/6-slip/", "title": "slip(6)", "description": "slip – sucks your screen into a jet engine"}
+{"id": 401899, "section": "6", "name": "snake", "url": "/docs/linux/man/6-snake/", "title": "snake(6)", "description": "snake, snscore – display chase game"}
+{"id": 401900, "section": "6", "name": "snscore", "url": "/docs/linux/man/6-snscore/", "title": "snscore(6)", "description": "snake, snscore – display chase game"}
+{"id": 401901, "section": "6", "name": "sonar", "url": "/docs/linux/man/6-sonar/", "title": "sonar(6)", "description": "sonar – display a sonar scope"}
+{"id": 401902, "section": "6", "name": "sopwith", "url": "/docs/linux/man/6-sopwith/", "title": "sopwith(6)", "description": "sopwith – classic aerial combat shoot em up game"}
+{"id": 401903, "section": "6", "name": "spammer", "url": "/docs/linux/man/6-spammer/", "title": "spammer(6)", "description": "spammer – assorted text filters"}
+{"id": 401904, "section": "6", "name": "speedmine", "url": "/docs/linux/man/6-speedmine/", "title": "speedmine(6)", "description": "speedmine – simulates speeding down a rocky mineshaft, or a funky dancing worm"}
+{"id": 401905, "section": "6", "name": "spf2spi", "url": "/docs/linux/man/6-spf2spi/", "title": "spf2spi(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401906, "section": "6", "name": "sphereeversion", "url": "/docs/linux/man/6-sphereeversion/", "title": "sphereeversion(6)", "description": "sphereeversion – Displays a sphere eversion."}
+{"id": 401907, "section": "6", "name": "spheremonics", "url": "/docs/linux/man/6-spheremonics/", "title": "spheremonics(6)", "description": "spheremonics – 3d spherical harmonic shapes."}
+{"id": 401908, "section": "6", "name": "spliteco", "url": "/docs/linux/man/6-spliteco/", "title": "spliteco(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401909, "section": "6", "name": "splitflap", "url": "/docs/linux/man/6-splitflap/", "title": "splitflap(6)", "description": "splitflap – a simulation of a split-flap electromechanical display."}
+{"id": 401910, "section": "6", "name": "splodesic", "url": "/docs/linux/man/6-splodesic/", "title": "splodesic(6)", "description": "splodesic – k A geodesic sphere experiences a series of eruptions."}
+{"id": 401911, "section": "6", "name": "spotlight", "url": "/docs/linux/man/6-spotlight/", "title": "spotlight(6)", "description": "spotlight – move spotlight around desktop"}
+{"id": 401912, "section": "6", "name": "sproingies", "url": "/docs/linux/man/6-sproingies/", "title": "sproingies(6)", "description": "sproingies – Q-Bert meets Marble Madness!"}
+{"id": 401913, "section": "6", "name": "spruch", "url": "/docs/linux/man/6-spruch/", "title": "spruch(6)", "description": "spruch – print a random German adage regeln - print a random German peasant's maxim"}
+{"id": 401914, "section": "6", "name": "squiral", "url": "/docs/linux/man/6-squiral/", "title": "squiral(6)", "description": "squiral – square spirals screensaver"}
+{"id": 401915, "section": "6", "name": "squirtorus", "url": "/docs/linux/man/6-squirtorus/", "title": "squirtorus(6)", "description": "squirtorus – how rainbows are made."}
+{"id": 401916, "section": "6", "name": "stairs", "url": "/docs/linux/man/6-stairs/", "title": "stairs(6)", "description": "stairs – Escher's infinite staircase."}
+{"id": 401917, "section": "6", "name": "starfish", "url": "/docs/linux/man/6-starfish/", "title": "starfish(6)", "description": "starfish – radially-symmetric throbbing colormap-hacking graphics demo"}
+{"id": 401918, "section": "6", "name": "starwars", "url": "/docs/linux/man/6-starwars/", "title": "starwars(6)", "description": "starwars – draws a perspective text crawl, like at the beginning of the movie"}
+{"id": 401919, "section": "6", "name": "stonerview", "url": "/docs/linux/man/6-stonerview/", "title": "stonerview(6)", "description": "stonerview – 3D undulating ribbons of squares."}
+{"id": 401920, "section": "6", "name": "strange", "url": "/docs/linux/man/6-strange/", "title": "strange(6)", "description": "strange – draws strange attractors"}
+{"id": 401921, "section": "6", "name": "strife", "url": "/docs/linux/man/6-strife/", "title": "strife(6)", "description": "chocolate-strife – historically compatible Strife engine"}
+{"id": 401922, "section": "6", "name": "studly", "url": "/docs/linux/man/6-studly/", "title": "studly(6)", "description": "studly – assorted text filters"}
+{"id": 401923, "section": "6", "name": "substrate", "url": "/docs/linux/man/6-substrate/", "title": "substrate(6)", "description": "substrate – Grow crystal-like lines on a computational substrate"}
+{"id": 401924, "section": "6", "name": "superquadrics", "url": "/docs/linux/man/6-superquadrics/", "title": "superquadrics(6)", "description": "superquadrics – morphing 3d shapes."}
+{"id": 401925, "section": "6", "name": "suppe", "url": "/docs/linux/man/6-suppe/", "title": "suppe(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401926, "section": "6", "name": "surfaces", "url": "/docs/linux/man/6-surfaces/", "title": "surfaces(6)", "description": "surfaces – Draws some interesting 3d parametric surfaces."}
+{"id": 401927, "section": "6", "name": "tangram", "url": "/docs/linux/man/6-tangram/", "title": "tangram(6)", "description": "tangram – watch the computer solve tangram puzzles."}
+{"id": 401928, "section": "6", "name": "tcscid", "url": "/docs/linux/man/6-tcscid/", "title": "tcscid(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401929, "section": "6", "name": "teachgammon", "url": "/docs/linux/man/6-teachgammon/", "title": "teachgammon(6)", "description": "backgammon – the game of backgammon teachgammon — learn to play backgammon"}
+{"id": 401930, "section": "6", "name": "teddy", "url": "/docs/linux/man/6-teddy/", "title": "teddy(6)", "description": "xteddy – cuddly teddy bear for your X Windows desktop."}
+{"id": 401931, "section": "6", "name": "tegclient", "url": "/docs/linux/man/6-tegclient/", "title": "tegclient(6)", "description": "tegclient – Tenes Empanadas Graciela client"}
+{"id": 401932, "section": "6", "name": "tegrobot", "url": "/docs/linux/man/6-tegrobot/", "title": "tegrobot(6)", "description": "tegrobot – Tenes Empanadas Graciela robot"}
+{"id": 401933, "section": "6", "name": "tegserver", "url": "/docs/linux/man/6-tegserver/", "title": "tegserver(6)", "description": "tegserver – Tenes Empanadas Graciela server"}
+{"id": 401934, "section": "6", "name": "tetris-bsd", "url": "/docs/linux/man/6-tetris-bsd/", "title": "tetris-bsd(6)", "description": "tetris – the game of tetris"}
+{"id": 401935, "section": "6", "name": "texmapper", "url": "/docs/linux/man/6-texmapper/", "title": "texmapper(6)", "description": "texmapper – Texture Auto Mapper"}
+{"id": 401936, "section": "6", "name": "timetunnel", "url": "/docs/linux/man/6-timetunnel/", "title": "timetunnel(6)", "description": "timetunnel – Plasma tunnels fade in and out"}
+{"id": 401937, "section": "6", "name": "tkscid", "url": "/docs/linux/man/6-tkscid/", "title": "tkscid(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401938, "section": "6", "name": "topblock", "url": "/docs/linux/man/6-topblock/", "title": "topblock(6)", "description": "topblock – a 3D world of falling blocks that build up and up."}
+{"id": 401939, "section": "6", "name": "torcs", "url": "/docs/linux/man/6-torcs/", "title": "torcs(6)", "description": "torcs – Racing car simulator"}
+{"id": 401940, "section": "6", "name": "tourney-manager", "url": "/docs/linux/man/6-tourney-manager/", "title": "tourney-manager(6)", "description": "tourney-manager – perl interface to run chess engine tourneys"}
+{"id": 401941, "section": "6", "name": "trackgen", "url": "/docs/linux/man/6-trackgen/", "title": "trackgen(6)", "description": "trackgen – Terrain generator for tracks"}
+{"id": 401942, "section": "6", "name": "transpose-freecell-board", "url": "/docs/linux/man/6-transpose-freecell-board/", "title": "transpose-freecell-board(6)", "description": "transpose-freecell-board.py – transpose a Freecell/etc. layout from play-stacks in text-columns to play-stacks in text lines."}
+{"id": 401943, "section": "6", "name": "trek", "url": "/docs/linux/man/6-trek/", "title": "trek(6)", "description": "trek – trekkie game"}
+{"id": 401944, "section": "6", "name": "triangle", "url": "/docs/linux/man/6-triangle/", "title": "triangle(6)", "description": "triangle – random mountains using iterative subdivision of triangles."}
+{"id": 401945, "section": "6", "name": "tronbit", "url": "/docs/linux/man/6-tronbit/", "title": "tronbit(6)", "description": "tronbit – Yes. Yes. No. Yes. Yes. No. Yes. Yes yes yes yes yes."}
+{"id": 401946, "section": "6", "name": "truchet", "url": "/docs/linux/man/6-truchet/", "title": "truchet(6)", "description": "truchet – draws curved or angular Truchet patterns"}
+{"id": 401947, "section": "6", "name": "twang", "url": "/docs/linux/man/6-twang/", "title": "twang(6)", "description": "twang – pluck pieces of the screen"}
+{"id": 401948, "section": "6", "name": "twic2scid", "url": "/docs/linux/man/6-twic2scid/", "title": "twic2scid(6)", "description": "scid, pgnfix, pgnscid, sc_addmove, sc_eco, sc_epgn, sc_import, sc_remote, sc_spell, sc_tree, scidlet, scidpgn, scmerge, spliteco, tcscid, tkscid, twic2scid – chess database and utility programs"}
+{"id": 401949, "section": "6", "name": "uhexen2", "url": "/docs/linux/man/6-uhexen2/", "title": "uhexen2(6)", "description": "uhexen2 – Hammer of Thyrion is an Hexen II engine"}
+{"id": 401950, "section": "6", "name": "unicrud", "url": "/docs/linux/man/6-unicrud/", "title": "unicrud(6)", "description": "unicrud – Bounces a random Unicode character on the screen."}
+{"id": 401951, "section": "6", "name": "uniencode", "url": "/docs/linux/man/6-uniencode/", "title": "uniencode(6)", "description": "uniencode – assorted text filters"}
+{"id": 401952, "section": "6", "name": "unknownpleasures", "url": "/docs/linux/man/6-unknownpleasures/", "title": "unknownpleasures(6)", "description": "unknownpleasures – a waterfall graph of the signal from pulsar PSR B1919+21."}
+{"id": 401953, "section": "6", "name": "upside-down", "url": "/docs/linux/man/6-upside-down/", "title": "upside-down(6)", "description": "upside-down – assorted text filters"}
+{"id": 401954, "section": "6", "name": "vermiculate", "url": "/docs/linux/man/6-vermiculate/", "title": "vermiculate(6)", "description": "vermiculate – to move in a worm-like manner."}
+{"id": 401955, "section": "6", "name": "vfeedback", "url": "/docs/linux/man/6-vfeedback/", "title": "vfeedback(6)", "description": "vfeedback – Simulates video feedback."}
+{"id": 401956, "section": "6", "name": "vidwhacker", "url": "/docs/linux/man/6-vidwhacker/", "title": "vidwhacker(6)", "description": "vidwhacker – grab images and apply random filters to them"}
+{"id": 401957, "section": "6", "name": "vigilance", "url": "/docs/linux/man/6-vigilance/", "title": "vigilance(6)", "description": "vigilance – screen saver."}
+{"id": 401958, "section": "6", "name": "voronoi", "url": "/docs/linux/man/6-voronoi/", "title": "voronoi(6)", "description": "voronoi – draws a randomly-colored Voronoi tessellation"}
+{"id": 401959, "section": "6", "name": "vorspeise", "url": "/docs/linux/man/6-vorspeise/", "title": "vorspeise(6)", "description": "spruch – print a random German adage regeln – print a random German peasant's maxim"}
+{"id": 401960, "section": "6", "name": "wander", "url": "/docs/linux/man/6-wander/", "title": "wander(6)", "description": "wander – colorful random-walk."}
+{"id": 401961, "section": "6", "name": "wargames", "url": "/docs/linux/man/6-wargames/", "title": "wargames(6)", "description": "wargames – shall we play a game?"}
+{"id": 401962, "section": "6", "name": "whirlwindwarp", "url": "/docs/linux/man/6-whirlwindwarp/", "title": "whirlwindwarp(6)", "description": "whirlwindwarp – crazy moving stars"}
+{"id": 401963, "section": "6", "name": "winduprobot", "url": "/docs/linux/man/6-winduprobot/", "title": "winduprobot(6)", "description": "winduprobot – screen saver."}
+{"id": 401964, "section": "6", "name": "wolf4sdl", "url": "/docs/linux/man/6-wolf4sdl/", "title": "wolf4sdl(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401965, "section": "6", "name": "wolf4sdl-sdm", "url": "/docs/linux/man/6-wolf4sdl-sdm/", "title": "wolf4sdl-sdm(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401966, "section": "6", "name": "wolf4sdl-sod", "url": "/docs/linux/man/6-wolf4sdl-sod/", "title": "wolf4sdl-sod(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401967, "section": "6", "name": "wolf4sdl-wl1", "url": "/docs/linux/man/6-wolf4sdl-wl1/", "title": "wolf4sdl-wl1(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401968, "section": "6", "name": "wolf4sdl-wl6", "url": "/docs/linux/man/6-wolf4sdl-wl6/", "title": "wolf4sdl-wl6(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401969, "section": "6", "name": "wolf4sdl-wl6a", "url": "/docs/linux/man/6-wolf4sdl-wl6a/", "title": "wolf4sdl-wl6a(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401970, "section": "6", "name": "wolf4sdl-wl6a1", "url": "/docs/linux/man/6-wolf4sdl-wl6a1/", "title": "wolf4sdl-wl6a1(6)", "description": "wolf4sdl – An open-source port of id Software's classic first-person shooter"}
+{"id": 401971, "section": "6", "name": "worm", "url": "/docs/linux/man/6-worm/", "title": "worm(6)", "description": "worm – Play the growing worm game"}
+{"id": 401972, "section": "6", "name": "wormhole", "url": "/docs/linux/man/6-wormhole/", "title": "wormhole(6)", "description": "wormhole – animation of flying through a wormhole"}
+{"id": 401973, "section": "6", "name": "worms", "url": "/docs/linux/man/6-worms/", "title": "worms(6)", "description": "worms – animate worms on a display terminal"}
+{"id": 401974, "section": "6", "name": "wtf", "url": "/docs/linux/man/6-wtf/", "title": "wtf(6)", "description": "wtf – translates acronyms for you"}
+{"id": 401975, "section": "6", "name": "wump", "url": "/docs/linux/man/6-wump/", "title": "wump(6)", "description": "wump – hunt the wumpus in an underground cave"}
+{"id": 401976, "section": "6", "name": "xalex", "url": "/docs/linux/man/6-xalex/", "title": "xalex(6)", "description": "xteddy – cuddly teddy bear for your X Windows desktop."}
