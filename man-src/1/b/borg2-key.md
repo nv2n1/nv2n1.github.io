@@ -1,0 +1,19 @@
+---
+title: "borg2-key(1)"
+name: "borg2-key"
+section: "1"
+letter: "b"
+url: "/docs/linux/man/1-borg2-key/"
+description: "borg-key – Manage the keyfile or repokey of a repository"
+---
+
+<p>borg-key - Manage the keyfile or repokey of a repository</p> <h2>SYNOPSIS</h2>
+<pre><code>borg [common options] key export ...
+borg [common options] key import ...
+borg [common options] key change-passphrase ...
+borg [common options] key add ...
+borg [common options] key remove ...
+borg [common options] key list ...
+borg [common options] key change-location ...</code></pre><h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-borg-common/">borg-common</a>(1)</i>, <i><a href="/docs/linux/man/1-borg-key-export/">borg-key-export</a>(1)</i>, <i><a href="/docs/linux/man/1-borg-key-import/">borg-key-import</a>(1)</i>, <i><a href="/docs/linux/man/1-borg-key-change-passphrase/">borg-key-change-passphrase</a>(1)</i>, <i>borg-key-add(1)</i>, <i>borg-key-remove(1)</i>, <i>borg-key-list(1)</i>, <i>borg-key-change-location(1)</i></p> <h2>Author</h2>
+<p>The Borg Collective</p>
