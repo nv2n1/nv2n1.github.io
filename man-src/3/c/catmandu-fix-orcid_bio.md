@@ -1,0 +1,14 @@
+---
+title: "Catmandu::Fix::orcid_bio(3)"
+name: "catmandu-fix-orcid_bio"
+section: "3"
+letter: "c"
+url: "/docs/linux/man/3-catmandu-fix-orcid_bio/"
+description: "Catmandu::Fix::orcid_bio – find an ORCID bio for an identifier"
+---
+
+<p>Catmandu::Fix::orcid_bio – find an ORCID bio for an identifier</p> <h2>SYNOPSIS</h2>
+<pre><code>   # Find an ORCID bio for an identifier
+   # orcid: '0000-0001-8390-6171'
+   orcid_bio(orcid)</code></pre><h2>SEE ALSO</h2>
+<p>Catmandu::Fix, WWW::ORCID</p>
