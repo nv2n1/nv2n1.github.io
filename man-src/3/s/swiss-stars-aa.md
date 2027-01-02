@@ -1,0 +1,28 @@
+---
+title: "SWISS::Stars::aa(3)"
+name: "swiss-stars-aa"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-swiss-stars-aa/"
+description: "SWISS::aa.pm"
+---
+
+<p>SWISS::aa.pm</p> <h2>Description</h2>
+<p><b>SWISS/Stars/aa.pm</b> represents the unstructured part of the &quot;annotator's section&quot; (source section) within an SWISS-PROT + TrEMBL entry. The &quot;annotator's section&quot; is not visible to the public. The unstructured part of it has the line tag '** '. See also the general description in Stars.html.</p>  <h2>Attributes</h2>
+<dl> 
+<dt>&quot;list&quot; Each line is stored as one element of the list.</dt> 
+
+</dl> <h3>Standard methods</h3>
+<dl> 
+<dt>new</dt> 
+ 
+<dt>fromText</dt> 
+ 
+<dt>toText</dt> 
+
+</dl> <h2>POD ERRORS</h2>
+<p>Hey! <b>The above document had some coding errors, which are explained below:</b></p>
+<dl> 
+<dt>Around line 103:</dt> 
+<dd>=back doesn't take any parameters, but you said =back =head1 Methods</dd>
+</dl>
