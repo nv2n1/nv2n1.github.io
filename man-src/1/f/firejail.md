@@ -1,0 +1,550 @@
+---
+title: "firejail(1)"
+name: "firejail"
+section: "1"
+letter: "f"
+url: "/docs/linux/man/1-firejail/"
+description: "Firejail – Linux namespaces sandbox program"
+---
+
+<p>Firejail – Linux namespaces sandbox program</p> <h2>SYNOPSIS</h2>
+<p>Start a sandbox:</p><p>firejail [OPTIONS] [program and arguments]</p><p>Start an AppImage program:</p><p>firejail [OPTIONS] --appimage [OPTIONS] [appimage-file and arguments]</p><p>File transfer from an existing sandbox</p><p>firejail {--ls | --get | --put | --cat} dir_or_filename</p><p>Network traffic shaping for an existing sandbox:</p><p>firejail --bandwidth={name|pid} bandwidth-command</p><p>Monitoring:</p><p>firejail {--list | --netstats | --top | --tree}</p><p>Miscellaneous:</p><p>firejail {-? | --debug-caps | --debug-errnos | --debug-syscalls | --debug-syscalls32 | --debug-protocols | --help | --version}</p><h2>DESCRIPTION</h2>
+<p>Firejail is a SUID sandbox program that reduces the risk of security breaches by restricting the running environment of untrusted applications using Linux namespaces, seccomp-bpf and Linux capabilities. It allows a process and all its descendants to have their own private view of the globally shared kernel resources, such as the network stack, process table, mount table. Firejail can work in a SELinux or AppArmor environment, and it is integrated with Linux Control Groups.</p>
+<p>Written in C with virtually no dependencies, the software runs on any Linux computer with a 3.x kernel version or newer. It can sandbox any type of processes: servers, graphical applications, and even user login sessions.</p>
+<p>Firejail allows the user to manage application security using security profiles. Each profile defines a set of permissions for a specific application or group of applications. The software includes security profiles for a number of more common Linux programs, such as Mozilla Firefox, Chromium, VLC, Transmission etc.</p>
+<p>Firejail is currently implemented as an SUID binary, which means that if a malicious or compromised user account manages to exploit a bug in Firejail, that could ultimately lead to a privilege escalation to root. To mitigate this, it is recommended to only allow trusted users to run firejail (see firejail-users(5) for details on how to achieve that). For more details on the security/usability tradeoffs of Firejail, see: <a href="https://github.com/netblue30/firejail/discussions/4601">#4601</a>.</p>
+<p>Alternative sandbox technologies like Snap (see <a href="https://snapcraft.io">https://snapcraft.io</a>) and Flatpak (see <a href="https://flatpak.org">https://flatpak.org</a>) are not supported. Snap and Flatpak packages have their own native management tools and will not work when sandboxed with Firejail.</p>
+ <h2>USAGE</h2>
+<p>Without any options, the sandbox consists of a filesystem build in a new mount namespace, and new PID and UTS namespaces. IPC, network and user namespaces can be added using the command line options. The default Firejail filesystem is based on the host filesystem with the main system directories mounted read-only. These directories are /etc, /var, /usr, /bin, /sbin, /lib, /lib32, /libx32 and /lib64. Only /home and /tmp are writable.</p>
+<p>Upon execution Firejail first looks in ~/.config/firejail/ for a profile and if it doesn't find one, it looks in /etc/firejail/. If an appropriate profile is not found, Firejail will use a default profile. The default profile is quite restrictive. In case the application doesn't work, use --noprofile option to disable it.</p>
+<p>If a program argument is not specified, Firejail starts the user's preferred shell. Examples:</p>
+<p>$ firejail [OPTIONS] # starting the program specified in $SHELL, usually /bin/bash</p>
+<p>$ firejail [OPTIONS] /usr/bin/firefox # starting Mozilla Firefox</p>
+<p># sudo firejail [OPTIONS] /etc/init.d/nginx start</p>
+<p>When an option is specified multiple times (whether in a profile, on the command line, or both) or conflicts with a related option, the precedence/behavior is option-specific and usually documented in the <b>OPTIONS</b> section below. Note that an option specified in a profile can generally be disabled on the command line using <b>--ignore</b>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--</b></dt> 
+<dd>Signal the end of options and disables further option processing.</dd> 
+<dt><b>--allow-bwrap</b></dt> 
+<dd>By default firejail replaces /usr/bin/bwrap executable with a do-nothing program. Our replacement just runs the bubblewrap target, and is visible only inside firejail sandbox. Use this option to disable this default functionality. <p>Example: <br/> $ firejail --noprofile --allow-bwrap bwrap --help <br/> firejail version 0.9.77</p> <p>Parent pid 44129, child pid 44130 <br/> Base filesystem installed in 0.04 ms <br/> Child process initialized in 5.02 ms <br/> usage: bwrap [OPTIONS...] [--] COMMAND [ARGS...]</p> <p> <br/> --help Print this help <br/> --version Print version <br/> --args FD Parse NUL-separated args from FD</p>  </dd> 
+<dt><b>--allow-debuggers</b></dt> 
+<dd>Allow tools such as strace and gdb inside the sandbox by whitelisting system calls ptrace and process_vm_readv. This option is only available when running on Linux kernels 4.8 or newer - a kernel bug in ptrace system call allows a full bypass of the seccomp filter. <p>Example: <br/> $ firejail --allow-debuggers --profile=/etc/firejail/firefox.profile strace -f /usr/bin/firefox</p> <p>See also <b>--private-etc</b> and <b>--trace</b>.</p> </dd> 
+<dt><b>--allusers</b></dt> 
+<dd>All directories under /home are visible inside the sandbox. By default, only current user home directory is visible. <p>Example: <br/> $ firejail --allusers</p> </dd> 
+<dt><b>--apparmor</b></dt> 
+<dd>Enable AppArmor confinement with the &quot;firejail-default&quot; AppArmor profile. For more information, please see <b>APPARMOR</b> section below.</dd> 
+<dt><b>--apparmor=profile_name</b></dt> 
+<dd>Enable AppArmor confinement with a custom AppArmor profile. Note that profile in question must already be loaded into the kernel. For more information, please see <b>APPARMOR</b> section below.</dd> 
+<dt><b>--apparmor.print=name|pid</b></dt> 
+<dd>Print the AppArmor confinement status for the sandbox identified by name or by PID. <p>Example: <br/> $ firejail --apparmor.print=browser <br/> 5074:netblue:/usr/bin/firejail /usr/bin/firefox-esr <br/> AppArmor: firejail-default enforce</p> </dd> 
+<dt><b>--appimage</b></dt> 
+<dd>Sandbox an AppImage (see <a href="https://appimage.org">https://appimage.org</a>) application. If the sandbox is started as a regular user, nonewprivs and a default capabilities filter are enabled. private-bin and private-lib are disabled by default when running appimages. <p>Example: <br/> $ firejail --appimage --profile=krita krita-3.0-x86_64.appimage <br/> $ firejail --quiet --appimage --private --profile=krita krita-3.0-x86_64.appimage <br/> $ firejail --appimage --net=none --x11 --profile=krita krita-3.0-x86_64.appimage</p> <p>Note: When using both <b>--appimage</b> and <b>--profile</b>, it is recommended to always specify the former before the latter, so that any <b>?HAS_APPIMAGE</b> conditionals inside of the profile evaluate to true (see <b>?CONDITIONAL</b> in firejail-profile(5)).</p> </dd> 
+<dt><b>--bandwidth=name|pid</b></dt> 
+<dd>Set bandwidth limits for the sandbox identified by name or PID, see <b>TRAFFIC SHAPING</b> section for more details.</dd> 
+<dt><b>--bind=filename1,filename2</b></dt> 
+<dd>Mount-bind filename1 on top of filename2. This option is only available when running as root. <p>Example: <br/> # firejail --bind=/config/etc/passwd,/etc/passwd</p> </dd> 
+<dt><b>--blacklist=dirname_or_filename</b></dt> 
+<dd>Blacklist directory or file. This makes a file or directory completely inaccessible. All other files and directories are unaffected. The blacklisted file or directory is still visible on the filesystem, even if it's inaccessible. <p>Symbolic link handling: Blacklisting a path that is a symbolic link will also blacklist the path that it points to. For example, if ~/foo is blacklisted and it points to /bar, then /bar will also be blacklisted.</p> <p>File globbing is supported, see <b>FILE GLOBBING</b> section for more details.</p> <p>Example: <br/> $ firejail --blacklist=/sbin --blacklist=/usr/sbin <br/> $ firejail --blacklist=~/.mozilla <br/> $ firejail --blacklist=&quot;/home/username/My Virtual Machines&quot;</p> </dd> 
+<dt><b>--build</b></dt> 
+<dd>The command builds a whitelisted profile. The profile is printed on the screen. The program is run in a very relaxed sandbox, with only --caps.drop=all and --seccomp=!chroot. Programs that raise user privileges are not supported. <p>Note: This option is intended for profile debugging and development. The profile that is generated may be incomplete, non-functional and lacking in security. If you want to try to create a new profile, see CONTRIBUTING.md.</p> <p>Example: <br/> $ firejail --build /usr/bin/vlc ~/Videos/test.mp4 <br/> $ firejail --build --appimage ~/Downloads/Subsurface.AppImage</p> </dd> 
+<dt><b>--build=profile-file</b></dt> 
+<dd>The command builds a whitelisted profile, and saves it in profile-file. The program is run in a very relaxed sandbox, with only --caps.drop=all and --seccomp=!chroot. Programs that raise user privileges are not supported. <p>Note: This option is intended for profile debugging and development. The profile that is generated may be incomplete, non-functional and lacking in security. If you want to try to create a new profile, see CONTRIBUTING.md.</p> <p>Example: <br/> $ firejail --build=vlc.profile /usr/bin/vlc ~/Videos/test.mp4 <br/> $ firejail --build=Subsurface.profile --appimage ~/Downloads/Subsurface.AppImage</p> </dd> 
+<dt><b>-c</b></dt> 
+<dd>Login shell compatibility option. This option is use by some login programs when executing the login shell, such as when firejail is used as a restricted login shell. It currently does not change the execution of firejail.</dd> 
+<dt><b>--caps</b></dt> 
+<dd>Linux capabilities is a kernel feature designed to split up the root privilege into a set of distinct privileges. These privileges can be enabled or disabled independently, thus restricting what a process running as root can do in the system. See <a href="/docs/linux/man/7-capabilities/">capabilities</a>(7) for details. <p>By default root programs run with all capabilities enabled. --caps option disables the following capabilities: CAP_SYS_MODULE, CAP_SYS_RAWIO, CAP_SYS_BOOT, CAP_SYS_NICE, CAP_SYS_TTY_CONFIG, CAP_SYSLOG, CAP_MKNOD, CAP_SYS_ADMIN. The filter is applied to all processes started in the sandbox.</p> <p>Example: <br/> $ sudo firejail --caps /etc/init.d/nginx start</p>  </dd> 
+<dt><b>--caps.drop=all</b></dt> 
+<dd>Drop all capabilities for the processes running in the sandbox. This option is recommended for running GUI programs or any other program that doesn't require root privileges. It is a must-have option for sandboxing untrusted programs installed from unofficial sources - such as games, Java programs, etc. <p>Example: <br/> $ firejail --caps.drop=all /usr/bin/warzone2100</p>  </dd> 
+<dt><b>--caps.drop=capability,capability,capability</b></dt> 
+<dd>Define a custom blacklist Linux capabilities filter. <p>Example: <br/> $ firejail --caps.drop=net_broadcast,net_admin,net_raw</p>  </dd> 
+<dt><b>--caps.keep=capability,capability,capability</b></dt> 
+<dd>Define a custom whitelist Linux capabilities filter. <p>Example: <br/> $ sudo firejail --caps.keep=chown,net_bind_service,setgid,\ setuid /etc/init.d/nginx start</p>  </dd> 
+<dt><b>--caps.print=name|pid</b></dt> 
+<dd>Print the caps filter for the sandbox identified by name or by PID. <p>Example: <br/> $ firejail --name=mygame --caps.drop=all /usr/bin/warzone2100 &amp; <br/> $ firejail --caps.print=mygame</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --caps.print=3272</p>  </dd> 
+<dt><b>--cat=name|pid filename</b></dt> 
+<dd>Print content of file from sandbox container, see FILE TRANSFER section for more details.</dd> 
+<dt><b>--chroot=dirname</b></dt> 
+<dd>Chroot the sandbox into a root filesystem. Unlike the regular filesystem container, the system directories are mounted read-write. If the sandbox is started as a regular user, nonewprivs and a default capabilities filter are enabled. <p>Example: <br/> $ firejail --chroot=/media/ubuntu /usr/bin/warzone2100</p> <p>For automatic mounting of X11 and PulseAudio sockets set environment variables FIREJAIL_CHROOT_X11 and FIREJAIL_CHROOT_PULSE.</p> <p>Note: Support for this command is controlled in firejail.config with the <b>chroot</b> option.</p> </dd> 
+<dt><b>--cpu=cpu-number,cpu-number,cpu-number</b></dt> 
+<dd>Set CPU affinity. <p>Example: <br/> $ firejail --cpu=0,1 /usr/bin/handbrake</p>  </dd> 
+<dt><b>--cpu.print=name|pid</b></dt> 
+<dd>Print the CPU cores in use by the sandbox identified by name or by PID. <p>Example: <br/> $ firejail --name=mygame --caps.drop=all /usr/bin/warzone2100 &amp; <br/> $ firejail --cpu.print=mygame</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --cpu.print=3272</p> </dd> 
+<dt><b>--dbus-log=file</b></dt> 
+<dd>Specify the location for the DBus log file. <p>The log file contains events for both the system and session buses if both of the --dbus-system.log and --dbus-user.log options are specified. If no log file path is given, logs are written to the standard output instead.</p> <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.log \ <br/> --dbus-log=dbus.txt</p>  </dd> 
+<dt><b>--dbus-system=filter|none</b></dt> 
+<dd>Set system DBus sandboxing policy. <p>The <b>filter</b> policy enables the system DBus filter. This option requires installing the xdg-dbus-proxy utility. Permissions for well-known can be specified with the --dbus-system.talk and --dbus-system.own options.</p> <p>The <b>none</b> policy disables access to the system DBus.</p> <p>Only the regular system DBus UNIX socket is handled by this option. To disable the abstract sockets (and force applications to use the filtered UNIX socket) you would need to request a new network namespace using --net command. Another option is to remove unix from the --protocol set.</p> <p>Example: <br/> $ firejail --dbus-system=none</p>  </dd> 
+<dt><b>--dbus-system.broadcast=name=[member][@path]</b></dt> 
+<dd>Allows the application to receive broadcast signals from the indicated interface member at the indicated object path exposed by the indicated bus name on the system DBus. The name may have a .* suffix to match all names underneath it, including itself. The interface member may have a .* to match all members of an interface, or be * to match all interfaces. The path may have a /* suffix to indicate all objects underneath it, including itself. Omitting the interface member or the object path will match all members and object paths, respectively. <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.broadcast=\ <br/> org.freedesktop.Notifications=\ <br/> org.freedesktop.Notifications.*@/org/freedesktop/Notifications</p>  </dd> 
+<dt><b>--dbus-system.call=name=[member][@path]</b></dt> 
+<dd>Allows the application to call the indicated interface member at the indicated object path exposed by the indicated bus name on the system DBus. The name may have a .* suffix to match all names underneath it, including itself. The interface member may have a .* to match all members of an interface, or be * to match all interfaces. The path may have a /* suffix to indicate all objects underneath it, including itself. Omitting the interface member or the object path will match all members and object paths, respectively. <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.call=\ <br/> org.freedesktop.Notifications=\ <br/> org.freedesktop.Notifications.*@/org/freedesktop/Notifications</p>  </dd> 
+<dt><b>--dbus-system.log</b></dt> 
+<dd>Turn on DBus logging for the system DBus. This option requires --dbus-system=filter. <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.log</p>  </dd> 
+<dt><b>--dbus-system.own=name</b></dt> 
+<dd>Allows the application to own the specified well-known name on the system DBus. The name may have a .* suffix to match all names underneath it, including itself (e.g. &quot;foo.bar.*&quot; matches &quot;foo.bar&quot;, &quot;foo.bar.baz&quot; and &quot;foo.bar.baz.quux&quot;, but not &quot;foobar&quot;). <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.own=\ <br/> org.gnome.ghex.*</p>  </dd> 
+<dt><b>--dbus-system.see=name</b></dt> 
+<dd>Allows the application to see, but not talk to the specified well-known name on the system DBus. The name may have a .* suffix to match all names underneath it, including itself (e.g. &quot;foo.bar.*&quot; matches &quot;foo.bar&quot;, &quot;foo.bar.baz&quot; and &quot;foo.bar.baz.quux&quot;, but not &quot;foobar&quot;). <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.see=\ <br/> org.freedesktop.Notifications</p>  </dd> 
+<dt><b>--dbus-system.talk=name</b></dt> 
+<dd>Allows the application to talk to the specified well-known name on the system DBus. The name may have a .* suffix to match all names underneath it, including itself (e.g. &quot;foo.bar.*&quot; matches &quot;foo.bar&quot;, &quot;foo.bar.baz&quot; and &quot;foo.bar.baz.quux&quot;, but not &quot;foobar&quot;). <p>Example: <br/> $ firejail --dbus-system=filter --dbus-system.talk=\ <br/> org.freedesktop.Notifications</p>  </dd> 
+<dt><b>--dbus-user=filter|none</b></dt> 
+<dd>Set session DBus sandboxing policy. <p>The <b>filter</b> policy enables the session DBus filter. This option requires installing the xdg-dbus-proxy utility. Permissions for well-known names can be added with the --dbus-user.talk and --dbus-user.own options.</p> <p>The <b>none</b> policy disables access to the session DBus.</p> <p>Only the regular session DBus UNIX socket is handled by this option. To disable the abstract sockets (and force applications to use the filtered UNIX socket) you would need to request a new network namespace using --net command. Another option is to remove unix from the --protocol set.</p> <p>Example: <br/> $ firejail --dbus-user=none</p>  </dd> 
+<dt><b>--dbus-user.broadcast=name=[member][@path]</b></dt> 
+<dd>Allows the application to receive broadcast signals from the indicated interface member at the indicated object path exposed by the indicated bus name on the session DBus. The name may have a .* suffix to match all names underneath it, including itself. The interface member may have a .* to match all members of an interface, or be * to match all interfaces. The path may have a /* suffix to indicate all objects underneath it, including itself. Omitting the interface member or the object path will match all members and object paths, respectively. <p>Example: <br/> $ firejail --dbus-user=filter --dbus-user.broadcast=\ <br/> org.freedesktop.Notifications=\ <br/> org.freedesktop.Notifications.*@/org/freedesktop/Notifications</p>  </dd> 
+<dt><b>--dbus-user.call=name=[member][@path]</b></dt> 
+<dd>Allows the application to call the indicated interface member at the indicated object path exposed by the indicated bus name on the session DBus. The name may have a .* suffix to match all names underneath it, including itself. The interface member may have a .* to match all members of an interface, or be * to match all interfaces. The path may have a /* suffix to indicate all objects underneath it, including itself. Omitting the interface member or the object path will match all members and object paths, respectively. <p>Example: <br/> $ firejail --dbus-user=filter --dbus-user.call=\ <br/> org.freedesktop.Notifications=\ <br/> org.freedesktop.Notifications.*@/org/freedesktop/Notifications</p>  </dd> 
+<dt><b>--dbus-user.log</b></dt> 
+<dd>Turn on DBus logging for the session DBus. This option requires --dbus-user=filter. <p>Example: <br/> $ firejail --dbus-user=filter --dbus-user.log</p>  </dd> 
+<dt><b>--dbus-user.own=name</b></dt> 
+<dd>Allows the application to own the specified well-known name on the session DBus. The name may have a .* suffix to match all names underneath it, including itself (e.g. &quot;foo.bar.*&quot; matches &quot;foo.bar&quot;, &quot;foo.bar.baz&quot; and &quot;foo.bar.baz.quux&quot;, but not &quot;foobar&quot;). <p>Example: <br/> $ firejail --dbus-user=filter --dbus-user.own=org.gnome.ghex.*</p>  </dd> 
+<dt><b>--dbus-user.see=name</b></dt> 
+<dd>Allows the application to see, but not talk to the specified well-known name on the session DBus. The name may have a .* suffix to match all names underneath it, including itself (e.g. &quot;foo.bar.*&quot; matches &quot;foo.bar&quot;, &quot;foo.bar.baz&quot; and &quot;foo.bar.baz.quux&quot;, but not &quot;foobar&quot;). <p>Example: <br/> $ firejail --dbus-user=filter --dbus-user.see=\ <br/> org.freedesktop.Notifications</p>  </dd> 
+<dt><b>--dbus-user.talk=name</b></dt> 
+<dd>Allows the application to talk to the specified well-known name on the session DBus. The name may have a .* suffix to match all names underneath it, including itself (e.g. &quot;foo.bar.*&quot; matches &quot;foo.bar&quot;, &quot;foo.bar.baz&quot; and &quot;foo.bar.baz.quux&quot;, but not &quot;foobar&quot;). <p>Example: <br/> $ firejail --dbus-user=filter --dbus-user.talk=\ <br/> org.freedesktop.Notifications</p> </dd> 
+<dt><b>--debug</b></dt> 
+<dd>Print debug messages. <p>Example: <br/> $ firejail --debug /usr/bin/firefox</p>  </dd> 
+<dt><b>--debug-blacklists</b></dt> 
+<dd>Debug blacklisting. <p>Example: <br/> $ firejail --debug-blacklists /usr/bin/firefox</p>  </dd> 
+<dt><b>--debug-caps</b></dt> 
+<dd>Print all recognized capabilities in the current Firejail software build and exit. <p>Example: <br/> $ firejail --debug-caps</p>  </dd> 
+<dt><b>--debug-errnos</b></dt> 
+<dd>Print all recognized error numbers in the current Firejail software build and exit. <p>Example: <br/> $ firejail --debug-errnos</p> </dd> 
+<dt><b>--debug-protocols</b></dt> 
+<dd>Print all recognized protocols in the current Firejail software build and exit. <p>Example: <br/> $ firejail --debug-protocols</p> </dd> 
+<dt><b>--debug-syscall-groups[=@group1,@group2,@all,...]</b></dt> 
+<dd>Print all system call groups and descriptions then exit. <p>Specify seccomp groups separated by a comma to print their system calls in the current Firejail software build and exit. The special group @all can be used to print all seccomp groups and related syscalls.</p> <p>Example: <br/> $ firejail --debug-syscall-groups <br/> $ firejail --debug-syscall-groups=@chown,@mount,@swap <br/> $ firejail --debug-syscall-groups=@all</p> </dd> 
+<dt><b>--debug-syscalls</b></dt> 
+<dd>Print all recognized system calls in the current Firejail software build and exit. <p>Example: <br/> $ firejail --debug-syscalls</p> <p>Note: The syscall mapping comes directly from the architecture-specific .tbl files in the Linux kernel sources, which are transformed into header files in src/include and built into firejail. Only syscalls for the build target architecture and 32-bit variants (if applicable) are included in the build, such as for x86_64 and x86 (respectively). If a syscall number or name is not listed, it is not recognized by firejail. This may be due to a syscall not being present in the .tbl file (such as for obsolete syscalls), not having been added to firejail yet or the current build of firejail being too old.</p> <p>Example .tbl files for x86_64 and x86 on Linux v6.19:</p> <p><a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/x86/entry/syscalls/syscall_64.tbl?h=v6.19">https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/x86/entry/syscalls/syscall_64.tbl?h=v6.19</a> <br/> <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/x86/entry/syscalls/syscall_32.tbl?h=v6.19">https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/x86/entry/syscalls/syscall_32.tbl?h=v6.19</a></p> </dd> 
+<dt><b>--debug-syscalls32</b></dt> 
+<dd>Print all recognized 32 bit system calls in the current Firejail software build and exit. This is the same as <b>--debug-syscalls</b>, but for the 32-bit syscalls.</dd> 
+<dt><b>--debug-whitelists</b></dt> 
+<dd>Debug whitelisting. <p>Example: <br/> $ firejail --debug-whitelists /usr/bin/firefox</p> </dd> 
+<dt><b>--defaultgw=address</b></dt> 
+<dd>Use this address as default gateway in the new network namespace. <p>Example: <br/> $ firejail --net=eth0 --defaultgw=10.10.20.1 /usr/bin/firefox</p>  </dd> 
+<dt><b>--deterministic-exit-code</b></dt> 
+<dd>Always exit firejail with the first child's exit status. The default behavior is to use the exit status of the final child to exit, which can be nondeterministic.  </dd> 
+<dt><b>--deterministic-shutdown</b></dt> 
+<dd>Always shut down the sandbox after the first child has terminated. The default behavior is to keep the sandbox alive as long as it contains running processes.  </dd> 
+<dt><b>--disable-mnt</b></dt> 
+<dd>Blacklist /mnt, /media, /run/mount and /run/media access. <p>Example: <br/> $ firejail --disable-mnt /usr/bin/firefox</p>  </dd> 
+<dt><b>--dns=address</b></dt> 
+<dd>Set a DNS server for the sandbox. Up to three DNS servers can be defined. Use this option if you don't trust the DNS setup on your network. <p>Example: <br/> $ firejail --dns=8.8.8.8 --dns=8.8.4.4 /usr/bin/firefox</p> <p>Note: this feature is not supported on systemd-resolved setups.</p> </dd> 
+<dt><b>--dns.print=name|pid</b></dt> 
+<dd>Print DNS configuration for a sandbox identified by name or by PID. <p>Example: <br/> $ firejail --name=mygame --caps.drop=all /usr/bin/warzone2100 &amp; <br/> $ firejail --dns.print=mygame</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --dns.print=3272</p>  </dd> 
+<dt><b>--dnstrace[=name|pid]</b></dt> 
+<dd>Monitor DNS queries. The sandbox can be specified by name or pid. Only networked sandboxes created with --net are supported. This option is only available when running the sandbox as root. <p>Without a name/pid, Firejail will monitor the main system network namespace.</p> <p>Example: <br/> $ sudo firejail --dnstrace <br/> 11:31:43 9.9.9.9 linux.com (type 1) <br/> 11:31:45 9.9.9.9 fonts.googleapis.com (type 1) NXDOMAIN <br/> 11:31:45 9.9.9.9 js.hs-scripts.com (type 1) NXDOMAIN <br/> 11:31:45 9.9.9.9 www.linux.com (type 1) <br/> 11:31:45 9.9.9.9 fonts.googleapis.com (type 1) NXDOMAIN <br/> 11:31:52 9.9.9.9 js.hs-scripts.com (type 1) NXDOMAIN <br/> 11:32:05 9.9.9.9 secure.gravatar.com (type 1) <br/> 11:32:06 9.9.9.9 secure.gravatar.com (type 1) <br/> 11:32:08 9.9.9.9 taikai.network (type 1) <br/> 11:32:08 9.9.9.9 cdn.jsdelivr.net (type 1) <br/> 11:32:08 9.9.9.9 taikai.azureedge.net (type 1) <br/> 11:32:08 9.9.9.9 www.youtube.com (type 1)</p>  </dd> 
+<dt><b>--env=name=value</b></dt> 
+<dd>Set environment variable in the new sandbox. <p>Example: <br/> $ firejail --env=LD_LIBRARY_PATH=/opt/test/lib</p>  </dd> 
+<dt><b>--fs.print=name|pid</b></dt> 
+<dd>Print the filesystem log for the sandbox identified by name or by PID. <p>Example: <br/> $ firejail --name=mygame --caps.drop=all /usr/bin/warzone2100 &amp; <br/> $ firejail --fs.print=mygame</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --fs.print=3272</p>  </dd> 
+<dt><b>--get=name|pid filename</b></dt> 
+<dd>Get a file from sandbox container, see <b>FILE TRANSFER</b> section for more details.</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Print options end exit.   </dd> 
+<dt><b>--hostname=name</b></dt> 
+<dd>Set sandbox hostname. <br/> This is incompatible with <b>--hostname-randomize</b>. <br/> For valid names, see the <b>NAME VALIDATION</b> section. <p>Example: <br/> $ firejail --hostname=officepc /usr/bin/firefox</p>  </dd> 
+<dt><b>--hostname-randomize</b></dt> 
+<dd>Set sandbox hostname to a random value generated by firejail. <br/> This is incompatible with <b>--hostname</b>. <p>Example: <br/> $ firejail --hostname-randomize /usr/bin/firefox <br/> Note: Changing the hostname may cause breakage related to networking (see <a href="https://github.com/netblue30/firejail/issues/7048">#7048</a>) and may cause X11 programs to crash on startup due to not being able to authenticate to the X server (see <a href="https://github.com/netblue30/firejail/issues/7062">#7062</a>).</p>  </dd> 
+<dt><b>--hosts-file=file</b></dt> 
+<dd>Use file as /etc/hosts. <p>Example: <br/> $ firejail --hosts-file=~/myhosts /usr/bin/firefox</p>  </dd> 
+<dt><b>--icmptrace[=name|pid]</b></dt> 
+<dd>Monitor ICMP traffic. The sandbox can be specified by name or pid. Only networked sandboxes created with --net are supported. This option is only available when running the sandbox as root. <p>Without a name/pid, Firejail will monitor the main system network namespace.</p> <p>Example <br/> $ sudo firejail --icmptrace <br/> 20:53:54 192.168.1.60 -&gt; 142.250.65.174 - 98 bytes - Echo request/0 <br/> 20:53:54 142.250.65.174 -&gt; 192.168.1.60 - 98 bytes - Echo reply/0 <br/> 20:53:55 192.168.1.60 -&gt; 142.250.65.174 - 98 bytes - Echo request/0 <br/> 20:53:55 142.250.65.174 -&gt; 192.168.1.60 - 98 bytes - Echo reply/0 <br/> 20:53:55 192.168.1.60 -&gt; 1.1.1.1 - 154 bytes - Destination unreachable/Port unreachable</p>  </dd> 
+<dt><b>--ignore=command</b></dt> 
+<dd>Ignore command in profile file. <p>Example: <br/> $ firejail --ignore=seccomp --ignore=caps /usr/bin/firefox <br/> $ firejail --ignore=&quot;net eth0&quot; /usr/bin/firefox</p>  </dd> 
+<dt><b>--include=file.profile</b></dt> 
+<dd>Include a profile file before the regular profiles are used. <p>Example: <br/> $ firejail --include=/etc/firejail/disable-devel.inc /usr/bin/gedit</p>  </dd> 
+<dt><b>--interface=interface</b></dt> 
+<dd>Move interface in a new network namespace. Up to four --interface options can be specified. Note: wlan devices are not supported for this option. <p>Example: <br/> $ firejail --interface=eth1 --interface=eth0.vlan100</p>  </dd> 
+<dt><b>--ip=address</b></dt> 
+<dd>Assign IP addresses to the last network interface defined by a --net option. A default gateway is assigned by default. <p>Example: <br/> $ firejail --net=eth0 --ip=10.10.20.56 /usr/bin/firefox</p>  </dd> 
+<dt><b>--ip=dhcp</b></dt> 
+<dd>Acquire an IP address and default gateway for the last interface defined by a --net option, as well as set the DNS servers according to the DHCP response. This option requires the ISC dhclient DHCP client to be installed and will start it automatically inside the sandbox. <p>Example: <br/> $ firejail --net=br0 --ip=dhcp</p> <p>This option should not be used in conjunction with the --dns option if the DHCP server is set to configure DNS servers for the clients, because the manually specified DNS servers will be overwritten.</p> <p>The DHCP client will NOT release the DHCP lease when the sandbox terminates. If your DHCP server requires leases to be explicitly released, consider running a DHCP client and releasing the lease manually in conjunction with the --net=none option.</p>  </dd> 
+<dt><b>--ip=none</b></dt> 
+<dd>No IP address and no default gateway are configured for the last interface defined by a --net option. Use this option in case you intend to start an external DHCP client in the sandbox. <p>Example: <br/> $ firejail --net=eth0 --ip=none</p> <p>If the corresponding interface doesn't have an IP address configured, this option is enabled by default.</p>  </dd> 
+<dt><b>--ip6=address</b></dt> 
+<dd>Assign IPv6 addresses to the last network interface defined by a --net option. <p>Example: <br/> $ firejail --net=eth0 --ip6=2001:0db8:0:f101::1/64 /usr/bin/firefox</p> <p>Note: you don't need this option if you obtain your ip6 address from router via SLAAC (your ip6 address and default route will be configured by kernel automatically).</p>  </dd> 
+<dt><b>--ip6=dhcp</b></dt> 
+<dd>Acquire an IPv6 address and default gateway for the last interface defined by a --net option, as well as set the DNS servers according to the DHCP response. This option requires the ISC dhclient DHCP client to be installed and will start it automatically inside the sandbox. <p>Example: <br/> $ firejail --net=br0 --ip6=dhcp</p> <p>This option should not be used in conjunction with the --dns option if the DHCP server is set to configure DNS servers for the clients, because the manually specified DNS servers will be overwritten.</p> <p>The DHCP client will NOT release the DHCP lease when the sandbox terminates. If your DHCP server requires leases to be explicitly released, consider running a DHCP client and releasing the lease manually.</p>  </dd> 
+<dt><b>--iprange=address,address</b></dt> 
+<dd>Assign an IP address in the provided range to the last network interface defined by a --net option. A default gateway is assigned by default. <p>Example: <br/> $ firejail --net=eth0 --iprange=192.168.1.100,192.168.1.150</p>  </dd> 
+<dt><b>--ipc-namespace</b></dt> 
+<dd>Enable a new IPC namespace if the sandbox was started as a regular user. IPC namespace is enabled by default for sandboxes started as root. <p>Note: This only affects the IPC resources that are mentioned in <b><a href="/docs/linux/man/7-ipc_namespaces/">ipc_namespaces</a></b>(7). It does not affect other IPC resources, such as Unix sockets (see <b><a href="/docs/linux/man/7-unix/">unix</a></b>(7)).</p> <p>Example: <br/> $ firejail --ipc-namespace /usr/bin/firefox</p> </dd> 
+<dt><b>--join=name|pid</b></dt> 
+<dd>Join the sandbox identified by name or by PID. By default a /bin/bash shell is started after joining the sandbox. If a program is specified, the program is run in the sandbox. If --join command is issued as a regular user, all security filters are configured for the new process the same they are configured in the sandbox. If --join command is issued as root, the security filters and cpus configurations are not applied to the process joining the sandbox. <p>Example: <br/> $ firejail --name=mygame --caps.drop=all /usr/bin/warzone2100 &amp; <br/> $ firejail --join=mygame</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --join=3272</p>  </dd> 
+<dt><b>--join-filesystem=name|pid</b></dt> 
+<dd>Join the mount namespace of the sandbox identified by name or PID. By default a /bin/bash shell is started after joining the sandbox. If a program is specified, the program is run in the sandbox. This command is available only to root user. Security filters and cpus configurations are not applied to the process joining the sandbox.</dd> 
+<dt><b>--join-network=name|pid</b></dt> 
+<dd>Join the network namespace of the sandbox identified by name. By default a /bin/bash shell is started after joining the sandbox. If a program is specified, the program is run in the sandbox. This command is available only to root user. Security filters and cpus configurations are not applied to the process joining the sandbox. Example: <p># start firefox <br/> $ firejail --net=eth0 --name=browser /usr/bin/firefox &amp;</p> <p># change netfilter configuration <br/> $ sudo firejail --join-network=browser bash -c &quot;cat /etc/firejail/nolocal.net | /sbin/iptables-restore&quot;</p> <p># verify netfilter configuration <br/> $ sudo firejail --join-network=browser /sbin/iptables -vL</p> <p># verify IP addresses <br/> $ sudo firejail --join-network=browser ip addr <br/> Switching to pid 1932, the first child process inside the sandbox <br/> 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default <br/> link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 <br/> inet 127.0.0.1/8 scope host lo <br/> valid_lft forever preferred_lft forever <br/> inet6 ::1/128 scope host <br/> valid_lft forever preferred_lft forever <br/> 2: eth0-1931: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UNKNOWN group default <br/> link/ether 76:58:14:42:78:e4 brd ff:ff:ff:ff:ff:ff <br/> inet 192.168.1.158/24 brd 192.168.1.255 scope global eth0-1931 <br/> valid_lft forever preferred_lft forever <br/> inet6 fe80::7458:14ff:fe42:78e4/64 scope link <br/> valid_lft forever preferred_lft forever</p> </dd> 
+<dt><b>--join-or-start=name</b></dt> 
+<dd>Join the sandbox identified by name or start a new one. Same as &quot;firejail --join=name&quot; if sandbox with specified name exists, otherwise same as &quot;firejail --name=name ...&quot;. See <b>--name</b> for details. <br/> Note that in contrary to other join options there is respective profile option.  </dd> 
+<dt><b>--keep-config-pulse</b></dt> 
+<dd>Disable automatic ~/.config/pulse init, for complex setups such as remote pulse servers or non-standard socket paths. <p>Example: <br/> $ firejail --keep-config-pulse /usr/bin/firefox</p>  </dd> 
+<dt><b>--keep-dev-ntsync</b></dt> 
+<dd>Allow access to the /dev/ntsync character device (even with <b>--private-dev</b>), which is blocked by default. This device is mostly intended to increase performance and compatibility when running certain programs through Wine. <p>Example: <br/> $ firejail --keep-dev-ntsync --private-dev</p>  </dd> 
+<dt><b>--keep-dev-shm</b></dt> 
+<dd>/dev/shm directory is untouched (even with --private-dev) <p>Example: <br/> $ firejail --keep-dev-shm --private-dev</p>  </dd> 
+<dt><b>--keep-dev-tpm</b></dt> 
+<dd>Allow access to Trusted Cryptography Module (TCM) and Trusted Platform Module (TPM) devices (even with <b>--private-dev</b>), which are blocked by default. <p>Paths: <br/> /dev/tcm[0-9]* <br/> /dev/tcmrm[0-9]* <br/> /dev/tpm[0-9]* <br/> /dev/tpmrm[0-9]*</p> <p>Example: <br/> $ firejail --keep-dev-tpm --private-dev</p>  </dd> 
+<dt><b>--keep-fd=all</b></dt> 
+<dd>Inherit all open file descriptors to the sandbox. By default only file descriptors 0, 1 and 2 are inherited to the sandbox, and all other file descriptors are closed. <p>Example: <br/> $ firejail --keep-fd=all</p>  </dd> 
+<dt><b>--keep-fd=file_descriptor</b></dt> 
+<dd>Don't close specified open file descriptors. By default only file descriptors 0, 1 and 2 are inherited to the sandbox, and all other file descriptors are closed. <p>Example: <br/> $ firejail --keep-fd=3,4,5</p>  </dd> 
+<dt><b>--keep-shell-rc</b></dt> 
+<dd>By default, when using a private home directory, firejail copies files from the system's user home template (/etc/skel) into it, which overrides attempts to whitelist the original files (such as ~/.bashrc and ~/.zshrc). This option disables this feature, and enables the user to whitelist the original files.  </dd> 
+<dt><b>--keep-var-tmp</b></dt> 
+<dd>/var/tmp directory is untouched. <p>Example: <br/> $ firejail --keep-var-tmp</p>  </dd> 
+<dt><b>--landlock.enforce</b> (experimental)</dt> 
+<dd>Enforce the Landlock ruleset. Without it, the other Landlock commands have no effect. See the <b>LANDLOCK</b> section for more information.</dd> 
+<dt><b>--landlock.fs.read=path</b> (experimental)</dt> 
+<dd>Create a Landlock ruleset (if it doesn't already exist) and add a read access rule for path.</dd> 
+<dt><b>--landlock.fs.write=path</b> (experimental)</dt> 
+<dd>Create a Landlock ruleset (if it doesn't already exist) and add a write access rule for path.</dd> 
+<dt><b>--landlock.fs.makeipc=path</b> (experimental)</dt> 
+<dd>Create a Landlock ruleset (if it doesn't already exist) and add a rule that allows the creation of named pipes (FIFOs) and Unix domain sockets beneath the given path.</dd> 
+<dt><b>--landlock.fs.makedev=path</b> (experimental)</dt> 
+<dd>Create a Landlock ruleset (if it doesn't already exist) and add a rule that allows the creation of block devices and character devices beneath the given path.</dd> 
+<dt><b>--landlock.fs.execute=path</b> (experimental)</dt> 
+<dd>Create a Landlock ruleset (if it doesn't already exist) and add an execution permission rule for path. <p>Example: <br/> $ firejail --landlock.fs.read=/ --landlock.fs.write=/home --landlock.fs.execute=/usr --landlock.enforce</p> </dd> 
+<dt><b>--list</b></dt> 
+<dd>List all sandboxes, see <b>MONITORING</b> section for more details. <p>Example: <br/> $ firejail --list <br/> 7015:netblue:browser:firejail /usr/bin/firefox <br/> 7056:netblue:torrent:firejail --net=eth0 /usr/bin/transmission-gtk <br/> 7064:netblue::firejail --noroot /usr/bin/xterm</p> </dd> 
+<dt><b>--ls=name|pid dir_or_filename</b></dt> 
+<dd>List files in sandbox container, see <b>FILE TRANSFER</b> section for more details.</dd> 
+<dt><b>--mac=address</b></dt> 
+<dd>Assign MAC addresses to the last network interface defined by a --net option. This option is not supported for wireless interfaces. <p>Example: <br/> $ firejail --net=eth0 --mac=00:11:22:33:44:55 /usr/bin/firefox</p> </dd> 
+<dt><b>--machine-id</b></dt> 
+<dd>Spoof id number in /etc/machine-id file - a new random id is generated inside the sandbox. Note that this breaks audio support. Enable it when sound is not required. <p>Example: <br/> $ firejail --machine-id</p>  </dd> 
+<dt><b>--memory-deny-write-execute</b></dt> 
+<dd>Install a seccomp filter to block attempts to create memory mappings that are both writable and executable, to change mappings to be executable, or to create executable shared memory. The filter examines the arguments of mmap, mmap2, mprotect, pkey_mprotect, memfd_create and shmat system calls and returns error EPERM to the process (or kills it or log the attempt, see --seccomp-error-action below) if necessary. <p>Note: shmat is not implemented as a system call on some platforms including i386, and it cannot be handled by seccomp-bpf.</p>  </dd> 
+<dt><b>--mkdir=dirname</b></dt> 
+<dd>Create a directory in user home. Parent directories are created as needed. <p>Example: <br/> $ firejail --mkdir=~/work/project</p>  </dd> 
+<dt><b>--mkfile=filename</b></dt> 
+<dd>Create an empty file in user home. <p>Example: <br/> $ firejail --mkfile=~/work/project/readme</p>  </dd> 
+<dt><b>--mtu=number</b></dt> 
+<dd>Assign a MTU value to the last network interface defined by a --net option. <p>Example: <br/> $ firejail --net=eth0 --mtu=1492</p> </dd> 
+<dt><b>--name=name</b></dt> 
+<dd>Set sandbox name. Several options, such as --join and --shutdown, can use this name to identify a sandbox. The name cannot contain only digits, as that is treated as a PID in the other options, such as in --join. <br/> For valid names, see the <b>NAME VALIDATION</b> section. <p>In case the name supplied by the user is already in use by another sandbox, Firejail will assign a new name as &quot;name-PID&quot;, where PID is the process ID of the sandbox. This functionality can be disabled at run time in /etc/firejail/firejail.config file, by setting &quot;name-change&quot; flag to &quot;no&quot;.</p> <p>Example: <br/> $ firejail --name=browser /usr/bin/firefox &amp; <br/> $ firejail --name=browser --private /usr/bin/firefox --no-remote &amp; <br/> $ firejail --list <br/> 1198:netblue:browser:firejail --name=browser /usr/bin/firefox <br/> 1312:netblue:browser-1312:firejail --name=browser --private /usr/bin/firefox --no-remote</p> </dd> 
+<dt><b>--net=bridge_interface</b></dt> 
+<dd>Enable a new network namespace and connect it to this bridge interface. Unless specified with option --ip and --defaultgw, an IP address and a default gateway will be assigned automatically to the sandbox. The IP address is verified using ARP before assignment. The address configured as default gateway is the bridge device IP address. Up to four --net options can be specified. <p>Example: <br/> $ sudo brctl addbr br0 <br/> $ sudo ifconfig br0 10.10.20.1/24 <br/> $ sudo brctl addbr br1 <br/> $ sudo ifconfig br1 10.10.30.1/24 <br/> $ firejail --net=br0 --net=br1</p>  </dd> 
+<dt><b>--net=ethernet_interface|wireless_interface</b></dt> 
+<dd>Enable a new network namespace and connect it to this ethernet interface using the standard Linux macvlan|ipvlan driver. Unless specified with option --ip and --defaultgw, an IP address and a default gateway will be assigned automatically to the sandbox. The IP address is verified using ARP before assignment. The address configured as default gateway is the default gateway of the host. Up to four --net options can be specified. Support for ipvlan driver was introduced in Linux kernel 3.19. <p>Example: <br/> $ firejail --net=eth0 --ip=192.168.1.80 --dns=8.8.8.8 /usr/bin/firefox <br/> $ firejail --net=wlan0 /usr/bin/firefox</p> </dd> 
+<dt><b>--net=none</b></dt> 
+<dd>Enable a new, unconnected network namespace. The only interface available in the new namespace is a new loopback interface (lo). Use this option to deny network access to programs that don't really need network access. <p>Example: <br/> $ firejail --net=none /usr/bin/vlc</p> <p>Note: --net=none can crash the application on some platforms. In these cases, it can be replaced with --protocol=unix.</p> </dd> 
+<dt><b>--net=tap_interface</b></dt> 
+<dd>Enable a new network namespace and connect it to this ethernet tap interface using the standard Linux macvlan driver. If the tap interface is not configured, the sandbox will not try to configure the interface inside the sandbox. Please use --ip, --netmask and --defaultgw to specify the configuration. <p>Example: <br/> $ firejail --net=tap0 --ip=10.10.20.80 --netmask=255.255.255.0 --defaultgw=10.10.20.1 /usr/bin/firefox</p>  </dd> 
+<dt><b>--net.print=name|pid</b></dt> 
+<dd>If a new network namespace is enabled, print network interface configuration for the sandbox specified by name or PID. Example: <p>$ firejail --net.print=browser <br/> Switching to pid 1853, the first child process inside the sandbox <br/> Interface MAC IP Mask Status <br/> lo 127.0.0.1 255.0.0.0 UP <br/> eth0-1852 5e:fb:8e:27:29:26 192.168.1.186 255.255.255.0 UP</p>  </dd> 
+<dt><b>--netfilter</b></dt> 
+<dd>Enable a default firewall if a new network namespace is created inside the sandbox. This option has no effect for sandboxes using the system network namespace. <p>The default firewall is optimized for regular desktop applications. No incoming connections are accepted:</p> <p>*filter <br/> :INPUT DROP [0:0] <br/> :FORWARD DROP [0:0] <br/> :OUTPUT ACCEPT [0:0] <br/> -A INPUT -i lo -j ACCEPT <br/> -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT <br/> # allow ping <br/> -A INPUT -p icmp --icmp-type destination-unreachable -j ACCEPT <br/> -A INPUT -p icmp --icmp-type time-exceeded -j ACCEPT <br/> -A INPUT -p icmp --icmp-type echo-request -j ACCEPT <br/> # drop STUN (WebRTC) requests <br/> -A OUTPUT -p udp --dport 3478 -j DROP <br/> -A OUTPUT -p udp --dport 3479 -j DROP <br/> -A OUTPUT -p tcp --dport 3478 -j DROP <br/> -A OUTPUT -p tcp --dport 3479 -j DROP <br/> COMMIT</p> <p>Example: <br/> $ firejail --net=eth0 --netfilter /usr/bin/firefox</p> </dd> 
+<dt><b>--netfilter=filename</b></dt> 
+<dd>Enable the firewall specified by filename if a new network namespace is created inside the sandbox. This option has no effect for sandboxes using the system network namespace. <p>Please use the regular iptables-save/iptables-restore format for the filter file. The following examples are available in /etc/firejail directory:</p> <p><b>webserver.net</b> is a webserver firewall that allows access only to TCP ports 80 and 443. Example:</p> <p>$ firejail --netfilter=/etc/firejail/webserver.net --net=eth0 \ <br/> /etc/init.d/apache2 start</p> <p><b>nolocal.net/nolocal6.net</b> is a desktop client firewall that disable access to local network. Example:</p> <p>$ firejail --netfilter=/etc/firejail/nolocal.net \ <br/> --net=eth0 /usr/bin/firefox</p>  </dd> 
+<dt><b>--netfilter=filename,arg1,arg2,arg3 ...</b></dt> 
+<dd>This is the template version of the previous command. $ARG1, $ARG2, $ARG3 ... in the firewall script are replaced with arg1, arg2, arg3 ... passed on the command line. Up to 16 arguments are supported. Example: <p>$ firejail --net=eth0 --ip=192.168.1.105 \ <br/> --netfilter=/etc/firejail/tcpserver.net,5001 server-program</p>  </dd> 
+<dt><b>--netfilter.print=name|pid</b></dt> 
+<dd>Print the firewall installed in the sandbox specified by name or PID. Example: <p>$ firejail --name=browser --net=eth0 --netfilter /usr/bin/firefox &amp; <br/> $ firejail --netfilter.print=browser</p>  </dd> 
+<dt><b>--netfilter6=filename</b></dt> 
+<dd>Enable the IPv6 firewall specified by filename if a new network namespace is created inside the sandbox. This option has no effect for sandboxes using the system network namespace. Please use the regular iptables-save/iptables-restore format for the filter file.  </dd> 
+<dt><b>--netfilter6.print=name|pid</b></dt> 
+<dd>Print the IPv6 firewall installed in the sandbox specified by name or PID. Example: <p>$ firejail --name=browser --net=eth0 --netfilter /usr/bin/firefox &amp; <br/> $ firejail --netfilter6.print=browser</p>  </dd> 
+<dt><b>--netlock</b></dt> 
+<dd>Several type of programs (email clients, multiplayer games etc.) talk to a very small number of IP addresses. But the best example is tor browser. It only talks to a guard node, and there are two or three more on standby in case the main one fails. During startup, the browser contacts all of them, after that it keeps talking to the main one... for weeks! <p>Use the network locking feature to build and deploy a custom network firewall in your sandbox. The firewall allows only the traffic to the IP addresses detected during the program startup. Traffic to any other address is quietly dropped. By default the network monitoring time is one minute.</p> <p>A network namespace (--net=eth0) is required for this feature to work. Example:</p> <p>$ firejail --net=eth0 --netlock \ <br/> --private=~/tor-browser_en-US ./start-tor-browser.desktop</p>   </dd> 
+<dt><b>--netmask=address</b></dt> 
+<dd>Use this option when you want to assign an IP address in a new namespace and the parent interface specified by --net is not configured. An IP address and a default gateway address also have to be added. By default the new namespace interface comes without IP address and default gateway configured. Example: <p>$ sudo /sbin/brctl addbr br0 <br/> $ sudo /sbin/ifconfig br0 up <br/> $ firejail --ip=10.10.20.67 --netmask=255.255.255.0 --defaultgw=10.10.20.1</p>  </dd> 
+<dt><b>--netns=name</b></dt> 
+<dd>Run the program in a named, persistent network namespace. These can be created and configured using &quot;ip netns&quot;.  </dd> 
+<dt><b>--netstats</b></dt> 
+<dd>Monitor network namespace statistics, see <b>MONITORING</b> section for more details. <p>Example:</p> <p>$ firejail --netstats <br/> PID User RX(KB/s) TX(KB/s) Command <br/> 1294 netblue 53.355 1.473 firejail --net=eth0 /usr/bin/firefox <br/> 7383 netblue 9.045 0.112 firejail --net=eth0 /usr/bin/transmission</p> </dd> 
+<dt><b>--nettrace[=name|pid]</b></dt> 
+<dd>Monitor received TCP. UDP, and ICMP traffic. The sandbox can be specified by name or pid. Only networked sandboxes created with --net are supported. This option is only available when running the sandbox as root. <p>Without a name/pid, Firejail will monitor the main system network namespace.</p> <p>Example: <br/> $ sudo firejail --nettrace <br/> 93 KB/s address:port (protocol) network <br/> 14 B/s ** 104.24.8.4:443(QUIC) Cloudflare <br/> 80 KB/s ***************** 192.187.97.90:443(TLS) BitChute <br/> 1 B/s 149.56.228.45:443(DoH) Canada <br/> (D)isplay, (S)ave, (C)lear, e(X)it</p> <p>If /usr/bin/geoiplookup is installed (geoip-bin package in Debian), the country the traffic originates from is added to the trace. We also use the static IP map in /usr/lib/firejail/static-ip-map to print the domain names for some of the more common websites and cloud platforms. No external services are contacted for reverse IP lookup.</p> </dd> 
+<dt><b>--nice=value</b></dt> 
+<dd>Set nice value for all processes running inside the sandbox. Only root may specify a negative value. <p>Example: <br/> $ firejail --nice=2 /usr/bin/firefox</p>  </dd> 
+<dt><b>--no3d</b></dt> 
+<dd>Disable 3D hardware acceleration. <p>Example: <br/> $ firejail --no3d /usr/bin/firefox</p>  </dd> 
+<dt><b>--noautopulse</b> (deprecated)</dt> 
+<dd>See --keep-config-pulse.  </dd> 
+<dt><b>--noblacklist=dirname_or_filename</b></dt> 
+<dd>Disable blacklist for this directory or file. <p>Note that blacklist entries containing ${PATH} can not currently be partially disabled for individual expanded paths. Only the whole unexpanded path including ${PATH} can be disabled, which then applies to all expansions. This limitation does not apply to expansions of other variables or wildcards. For details, see <a href="https://github.com/netblue30/firejail/issues/6360">#6360</a>.</p> <p>Example: <br/> $ firejail <br/> $ nc dict.org 2628 <br/> bash: /bin/nc: Permission denied <br/> $ exit</p> <p>$ firejail --noblacklist=/bin/nc <br/> bash: /bin/nc: Permission denied <br/> $ exit</p> <p>$ firejail --noblacklist='${PATH}/nc' <br/> $ nc dict.org 2628 <br/> 220 pan.alephnull.com dictd 1.12.1/rf on Linux 3.14-1-amd64</p> </dd> 
+<dt><b>--nodbus</b> (deprecated)</dt> 
+<dd>Disable D-Bus access (both system and session buses). Equivalent to --dbus-system=none --dbus-user=none. <p>Example: <br/> $ firejail --nodbus --net=none</p> </dd> 
+<dt><b>--nodvd</b></dt> 
+<dd>Disable DVD and audio CD devices. <p>Example: <br/> $ firejail --nodvd</p> </dd> 
+<dt><b>--noexec=dirname_or_filename</b></dt> 
+<dd>Remount directory or file noexec, nodev and nosuid. File globbing is supported, see <b>FILE GLOBBING</b> section for more details. <p>Example: <br/> $ firejail --noexec=/tmp</p> <p>/etc and /var are noexec by default if the sandbox was started as a regular user.</p>  </dd> 
+<dt><b>--nogroups</b></dt> 
+<dd>Disable supplementary groups. Without this option, supplementary groups are enabled for the user starting the sandbox. For root user supplementary groups are always disabled. <p>Note: By default all regular user groups are removed with the exception of the current user. This can be changed using --allusers command option.</p> <p>Example: <br/> $ id <br/> uid=1000(netblue) gid=1000(netblue) groups=1000(netblue),24(cdrom),25(floppy),27(sudo),29(audio) <br/> $ firejail --nogroups <br/> Parent pid 8704, child pid 8705 <br/> Child process initialized <br/> $ id <br/> uid=1000(netblue) gid=1000(netblue) groups=1000(netblue) <br/> $</p>  </dd> 
+<dt><b>--noinput</b></dt> 
+<dd>Disable input devices. <p>Example: <br/> $ firejail --noinput</p>  </dd> 
+<dt><b>--nonewprivs</b></dt> 
+<dd>Sets the NO_NEW_PRIVS prctl. This ensures that child processes cannot acquire new privileges using <a href="/docs/linux/man/2-execve/">execve</a>(2); in particular, this means that calling a suid binary (or one with file capabilities) does not result in an increase of privilege. This option is enabled by default if seccomp filter is activated.  </dd> 
+<dt><b>--noprinters</b></dt> 
+<dd>Disable printers.  </dd> 
+<dt><b>--noprofile</b></dt> 
+<dd>Do not use a security profile. <p>Example: <br/> $ firejail <br/> Reading profile /etc/firejail/default.profile <br/> Parent pid 8553, child pid 8554 <br/> Child process initialized <br/> [...]</p> <p>$ firejail --noprofile <br/> Parent pid 8553, child pid 8554 <br/> Child process initialized <br/> [...]</p> </dd> 
+<dt><b>--noroot</b></dt> 
+<dd>Install a user namespace with a single user - the current user. root user does not exist in the new namespace. This option requires a Linux kernel version 3.8 or newer. The option is not supported for --chroot and --appimage configurations, or for sandboxes started as root. <p>Example: <br/> $ firejail --noroot <br/> Parent pid 8553, child pid 8554 <br/> Child process initialized <br/> $ ping google.com <br/> ping: icmp open socket: Operation not permitted <br/> $</p> </dd> 
+<dt><b>--nosound</b></dt> 
+<dd>Disable sound system. <p>Example: <br/> $ firejail --nosound /usr/bin/firefox</p> </dd> 
+<dt><b>--notpm</b> (deprecated)</dt> 
+<dd>Ignored for compatibility. <br/> TPM devices are now blocked by default, see <b>--keep-dev-tpm</b>.</dd> 
+<dt><b>--notv</b></dt> 
+<dd>Disable DVB (Digital Video Broadcasting) TV devices. <p>Example: <br/> $ firejail --notv /usr/bin/vlc</p>  </dd> 
+<dt><b>--nou2f</b></dt> 
+<dd>Disable U2F devices. <p>Example: <br/> $ firejail --nou2f</p>  </dd> 
+<dt><b>--novideo</b></dt> 
+<dd>Disable video devices.  </dd> 
+<dt><b>--nowhitelist=dirname_or_filename</b></dt> 
+<dd>Disable whitelist for this directory or file.  </dd> 
+<dt><b>--oom=value</b></dt> 
+<dd>Configure kernel's OutOfMemory-killer score for this sandbox. The acceptable score values are between 0 and 1000 for regular users, and -1000 to 1000 for root. For more information on OOM kernel feature see <b>man choom</b>. <p>Example: <br/> $ firejail --oom=300 /usr/bin/firefox</p>  </dd> 
+<dt><b>--output=logfile</b></dt> 
+<dd>stdout logging and log rotation. Copy stdout to logfile, and keep the size of the file under 500KB using log rotation. Five files with prefixes .1 to .5 are used in rotation. <p>Example: <br/> $ firejail --output=sandboxlog /bin/bash <br/> [...] <br/> $ ls -l sandboxlog* <br/> -rw-r--r-- 1 netblue netblue 333890 Jun 2 07:48 sandboxlog <br/> -rw-r--r-- 1 netblue netblue 511488 Jun 2 07:48 sandboxlog.1 <br/> -rw-r--r-- 1 netblue netblue 511488 Jun 2 07:48 sandboxlog.2 <br/> -rw-r--r-- 1 netblue netblue 511488 Jun 2 07:48 sandboxlog.3 <br/> -rw-r--r-- 1 netblue netblue 511488 Jun 2 07:48 sandboxlog.4 <br/> -rw-r--r-- 1 netblue netblue 511488 Jun 2 07:48 sandboxlog.5</p>  </dd> 
+<dt><b>--output-stderr=logfile</b></dt> 
+<dd>Similar to --output, but stderr is also stored.  </dd> 
+<dt><b>--private</b></dt> 
+<dd>Mount new /root and /home/user directories in temporary filesystems. All modifications are discarded when the sandbox is closed. <p>Example: <br/> $ firejail --private /usr/bin/firefox</p>  </dd> 
+<dt><b>--private=directory</b></dt> 
+<dd>Use directory as user home. --private and --private=directory cannot be used together. <p>Example: <br/> $ firejail --private=/home/netblue/firefox-home /usr/bin/firefox</p> <p>Bug: Even with this enabled, some firejail commands (such as <b>mkdir</b>, <b>mkfile</b> and <b>private-cache</b>) will still operate on the original home directory. Workaround: Disable the incompatible commands, such as by using &quot;ignore mkdir&quot; and &quot;ignore mkfile&quot;. For details, see <a href="https://github.com/netblue30/firejail/issues/903">#903</a>.</p>  </dd> 
+<dt><b>--private-bin=file,file</b></dt> 
+<dd>Build a new /bin in a temporary filesystem, and copy the programs in the list. The files in the list must be expressed as relative to the /bin, /sbin, /usr/bin, /usr/sbin, or /usr/local/bin directories. If no listed files are found, /bin directory will be empty. The same directory is also bind-mounted over /sbin, /usr/bin, /usr/sbin and /usr/local/bin. All modifications are discarded when the sandbox is closed. Multiple private-bin commands are allowed and they accumulate. File globbing is supported, see <b>FILE GLOBBING</b> section for more details. <p>Example: <br/> $ firejail --private-bin=bash,cat,ls,sed <br/> Parent pid 20841, child pid 20842 <br/> Child process initialized <br/> $ ls /bin <br/> bash cat ls sed</p>  </dd> 
+<dt><b>--private-cache</b></dt> 
+<dd>Mount an empty temporary filesystem on top of the .cache directory in user home. All modifications are discarded when the sandbox is closed. <p>Example: <br/> $ firejail --private-cache /usr/bin/openbox</p>  </dd> 
+<dt><b>--private-cwd</b></dt> 
+<dd>Set working directory inside jail to the home directory, and failing that, the root directory. Does not impact working directory of profile include paths. <p>Example: <br/> $ pwd <br/> /tmp <br/> $ firejail --private-cwd <br/> $ pwd <br/> /home/user</p>  </dd> 
+<dt><b>--private-cwd=directory</b></dt> 
+<dd>Set working directory inside the jail. Full directory path is required. Symbolic links are not allowed. Does not impact working directory of profile include paths. <p>Example: <br/> $ pwd <br/> /tmp <br/> $ firejail --private-cwd=/opt <br/> $ pwd <br/> /opt</p>  </dd> 
+<dt><b>--private-dev</b></dt> 
+<dd>Create a new /dev directory. Only disc, dri, dvb, full, hidraw, log, null, ptmx, pts, random, shm, snd, tty, urandom, usb, video and zero devices are available. Use the options --no3d, --nodvd, --nosound, --notv, --nou2f and --novideo for additional restrictions. <p>Example: <br/> $ firejail --private-dev <br/> Parent pid 9887, child pid 9888 <br/> Child process initialized <br/> $ ls /dev <br/> cdrom cdrw dri dvd dvdrw full log null ptmx pts random shm snd sr0 tty urandom zero <br/> $</p> </dd> 
+<dt><b>--private-etc, --private-etc=@group,file,directory</b></dt> 
+<dd>The files installed by --private-etc are copies of the original system files from /etc directory. By default, the command brings in a skeleton of files and directories used by most console tools: <p>$ firejail --private-etc /usr/bin/dig debian.org</p> <p>For X11/GTK/QT/Gnome/KDE programs add @x11 group as a parameter. Example:</p> <p>$ firejail --private-etc=@x11,gcrypt,python* /usr/bin/gimp</p> <p>gcrypt and /etc/python* directories are not part of the generic @x11 group. File globbing is supported.</p> <p>For games, add @games group:</p> <p>$ firejail --private-etc=@games,@x11 /usr/bin/warzone2100</p> <p>Sound and networking files are included automatically, unless --nosound or --net=none are specified. Files for encrypted TLS/SSL protocol are in @tls-ca group.</p> <p>$ firejail --private-etc=@tls-ca,wgetrc /usr/bin/wget https://debian.org</p> <p>Note: The easiest way to extract the list of /etc files accessed by your program is by using the <b>strace</b> utility.</p> <p>Example:</p> <p>$ strace -f --trace=%file /usr/bin/transmission-qt 2&gt;&amp;1 | grep etc</p> <p>$ firejail --allow-debuggers --profile=/etc/firejail/transmission-qt.profile strace -f --trace=%file /usr/bin/transmission-qt 2&gt;&amp;1 | grep etc</p> <p>See also <b>--allow-debuggers</b> and <b>--trace</b>.</p> </dd> 
+<dt><b>--private-home=file,directory</b></dt> 
+<dd>Build a new user home in a temporary filesystem, and copy the files and directories in the list in the new home. The files and directories in the list must be expressed as relative to the current user's home directory. All modifications are discarded when the sandbox is closed. <p>Example: <br/> $ firejail --private-home=.mozilla /usr/bin/firefox</p> </dd> 
+<dt><b>--private-opt=file,directory</b></dt> 
+<dd>Build a new /opt in a temporary filesystem, and copy the files and directories in the list. The files and directories in the list must be expressed as relative to the /opt directory, and must not contain the / character (e.g., /opt/foo must be expressed as foo, but /opt/foo/bar -- expressed as foo/bar -- is disallowed). If no listed file is found, /opt directory will be empty. All modifications are discarded when the sandbox is closed. <p>Example: <br/> $ firejail --private-opt=firefox /opt/firefox/firefox</p> <p>Note: Program installations in /opt tend to be relatively large and private-opt copies the entire path(s) into RAM, which may significantly increase RAM usage and break <b>file-copy-limit</b> in firejail.config. Therefore, in general it is recommended to use &quot;whitelist /opt/PATH&quot; instead of &quot;private-opt PATH&quot;. For details, see <a href="https://github.com/netblue30/firejail/discussions/5307">#5307</a>.</p>  </dd> 
+<dt><b>--private-srv=file,directory</b></dt> 
+<dd>Build a new /srv in a temporary filesystem, and copy the files and directories in the list. The files and directories in the list must be expressed as relative to the /srv directory, and must not contain the / character (e.g., /srv/foo must be expressed as foo, but /srv/foo/bar -- expressed as srv/bar -- is disallowed). If no listed file is found, /srv directory will be empty. All modifications are discarded when the sandbox is closed. <p>Example: <br/> # firejail --private-srv=www /etc/init.d/apache2 start</p>  </dd> 
+<dt><b>--private-tmp</b></dt> 
+<dd>Mount an empty temporary filesystem on top of /tmp directory whitelisting X11 and PulseAudio sockets. <p>Example: <br/> $ firejail --private-tmp <br/> $ ls -al /tmp <br/> drwxrwxrwt 4 nobody nogroup 80 Apr 30 11:46 . <br/> drwxr-xr-x 30 nobody nogroup 4096 Apr 26 22:18 .. <br/> drwx------ 2 nobody nogroup 4096 Apr 30 10:52 pulse-PKdhtXMmr18n <br/> drwxrwxrwt 2 nobody nogroup 4096 Apr 30 10:52 .X11-unix</p>  </dd> 
+<dt><b>--profile=filename|appname</b></dt> 
+<dd>Load a custom security profile from filename, or use the name of a specific application. <p>If the command line option --profile is not provided, Firejail will attempt to extract the appname from the target program filename. It will then search ~/.config/firejail directory for a suitable profile, followed by a search in /etc/firejail/directory.</p> <p>Example: <br/> $ firejail /usr/bin/firefox <br/> Reading profile /home/netblue/.config/firejail/firefox.profile <br/> Reading profile /etc/firejail/firefox.profile <br/> Reading profile /etc/firejail/firefox-common.profile <br/> [...]</p> <p>When using a filename, please include a full path or a relative path.</p> <p>$ firejail --profile=./firefox.profile /usr/bin/firefox <br/> Reading profile ./firefox.profile <br/> Reading profile /etc/firejail/firefox.profile <br/> Reading profile /etc/firejail/firefox-common.profile <br/> [...]</p> <p>--profile=appname comes in handy when running appimages:</p> <p>$ firejail --appimage --profile=firefox firefox-nightly-148.0.r20260103-x86_64.AppImage <br/> Reading profile /home/netblue/.config/firejail/firefox.profile <br/> Reading profile /etc/firejail/firefox.profile <br/> Reading profile /etc/firejail/firefox-common.profile <br/> [...]</p> <p>See <b>man 5 firejail-profile</b> for profile file syntax information. For profile resolution details see https://github.com/netblue30/firejail/wiki/Creating-Profiles.</p>  </dd> 
+<dt><b>--profile.print=name|pid</b></dt> 
+<dd>Print the name of the profile file for the sandbox identified by name or or PID. <p>Example: <br/> $ firejail --profile.print=browser <br/> /etc/firejail/firefox.profile</p> </dd> 
+<dt><b>--protocol=protocol,protocol,protocol</b></dt> 
+<dd>Enable protocol filter. The filter is based on seccomp and checks the first argument to socket system call. Recognized values: unix, inet, inet6, netlink, packet, and bluetooth. This option is not supported for i386 architecture. Multiple protocol commands are allowed and they accumulate. <p>Example: <br/> $ firejail --protocol=unix,inet,inet6 /usr/bin/firefox</p> </dd> 
+<dt><b>--protocol.print=name|pid</b></dt> 
+<dd>Print the protocol filter for the sandbox identified by name or PID. <p>Example: <br/> $ firejail --name=mybrowser /usr/bin/firefox &amp; <br/> $ firejail --protocol.print=mybrowser <br/> unix,inet,inet6,netlink</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --protocol.print=3272 <br/> unix,inet,inet6,netlink</p> </dd> 
+<dt><b>--put=name|pid src-filename dest-filename</b></dt> 
+<dd>Put a file in sandbox container, see <b>FILE TRANSFER</b> section for more details.</dd> 
+<dt><b>--quiet</b></dt> 
+<dd>Turn off Firejail's output. <p>The same effect can be obtained by setting an environment variable FIREJAIL_QUIET to yes.</p> </dd> 
+<dt><b>--read-only=dirname_or_filename</b></dt> 
+<dd>Set directory or file read-only. File globbing is supported, see <b>FILE GLOBBING</b> section for more details. <p>Example: <br/> $ firejail --read-only=~/.mozilla /usr/bin/firefox</p> </dd> 
+<dt><b>--read-write=dirname_or_filename</b></dt> 
+<dd>Set directory or file read-write. Only files or directories belonging to the current user are allowed for this operation. File globbing is supported, see <b>FILE GLOBBING</b> section for more details. Example: <p>$ mkdir ~/test <br/> $ touch ~/test/a <br/> $ firejail --read-only=~/test --read-write=~/test/a</p>   </dd> 
+<dt><b>--restrict-namespaces</b></dt> 
+<dd>Install a seccomp filter that blocks attempts to create new cgroup, ipc, net, mount, pid, time, user or uts namespaces. <p>Example: <br/> $ firejail --restrict-namespaces</p>  </dd> 
+<dt><b>--restrict-namespaces=cgroup,ipc,net,mnt,pid,time,user,uts</b></dt> 
+<dd>Install a seccomp filter that blocks attempts to create any of the specified namespaces. The filter examines the arguments of clone, unshare and setns system calls and returns error EPERM to the process (or kills it or logs the attempt, see --seccomp-error-action below) if necessary. Note that the filter is not able to examine the arguments of clone3 system calls, and always responds to these calls with error ENOSYS. <p>Example: <br/> $ firejail --restrict-namespaces=user,net</p>  </dd> 
+<dt><b>--rlimit-as=number</b></dt> 
+<dd>Set the maximum size of the process's virtual memory (address space) in bytes. You can use K(ibibyte), M(ebibyte) or G(ibibyte) as a suffix, such as &quot;100M&quot; (which is equivalent to 104857600 bytes).  </dd> 
+<dt><b>--rlimit-cpu=number</b></dt> 
+<dd>Set the maximum limit, in seconds, for the amount of CPU time each sandboxed process can consume. When the limit is reached, the processes are killed. <p>The CPU limit is a limit on CPU seconds rather than elapsed time. CPU seconds is basically how many seconds the CPU has been in use and does not necessarily directly relate to the elapsed time. Linux kernel keeps track of CPU seconds for each process independently.</p>  </dd> 
+<dt><b>--rlimit-fsize=number</b></dt> 
+<dd>Set the maximum file size that can be created by a process. You can use K(ibibyte), M(ebibyte) or G(ibibyte) as a suffix, such as &quot;100M&quot; (which is equivalent to 104857600 bytes).</dd> 
+<dt><b>--rlimit-nofile=number</b></dt> 
+<dd>Set the maximum number of files that can be opened by a process.</dd> 
+<dt><b>--rlimit-nproc=number</b></dt> 
+<dd>Set the maximum number of processes that can be created for the real user ID of the calling process.</dd> 
+<dt><b>--rlimit-sigpending=number</b></dt> 
+<dd>Set the maximum number of pending signals for a process.  </dd> 
+<dt><b>--rmenv=name</b></dt> 
+<dd>Remove environment variable in the new sandbox. <p>Example: <br/> $ firejail --rmenv=DBUS_SESSION_BUS_ADDRESS</p> </dd> 
+<dt><b>--scan</b></dt> 
+<dd>ARP-scan all the networks from inside a network namespace. This makes it possible to detect macvlan kernel device drivers running on the current host. <p>Example: <br/> $ firejail --net=eth0 --scan</p> </dd> 
+<dt><b>--seccomp</b></dt> 
+<dd>Enable seccomp filter and blacklist the syscalls in the default list, which is @default-nodebuggers unless --allow-debuggers is specified, then it is @default. <p>To help creating useful seccomp filters more easily, the following system call groups are defined: @aio, @basic-io, @chown, @clock, @cpu-emulation, @debug, @default, @default-nodebuggers, @default-keep, @file-system, @io-event, @ipc, @keyring, @memfd, @memlock, @module, @mount, @network-io, @obsolete, @privileged, @process, @raw-io, @reboot, @resources, @sandbox, @setuid, @swap, @sync, @system-service and @timer. More information about groups can be found in /usr/share/doc/firejail/syscalls.txt and see also --debug-syscall-groups.</p> <p>The default list can be customized, see --seccomp= for a description. It can be customized also globally in /etc/firejail/firejail.config file.</p> <p>System architecture is strictly imposed only if flag --seccomp.block-secondary is used. The filter is applied at run time only if the correct architecture was detected. For the case of I386 and AMD64 both 32-bit and 64-bit filters are installed.</p> <p>Firejail will print seccomp violations to the audit log if the kernel was compiled with audit support (CONFIG_AUDIT flag).</p> <p>Example: <br/> $ firejail --seccomp</p>   </dd> 
+<dt><b>--seccomp=syscall,@group,!syscall2</b></dt> 
+<dd>Enable seccomp filter, blacklist the default list and the syscalls or syscall groups specified by the command, but don't blacklist &quot;syscall2&quot;. On a 64 bit architecture, an additional filter for 32 bit system calls can be installed with --seccomp.32. <p>Example: <br/> $ firejail --seccomp=utime,utimensat,utimes /usr/bin/firefox <br/> $ firejail --seccomp=@clock,mkdir,unlinkat /usr/bin/transmission-gtk <br/> $ firejail '--seccomp=@ipc,!pipe,!pipe2' audacious</p> <p>Syscalls can be specified by their number if the &quot;$&quot; prefix is added, so for example &quot;$165&quot; corresponds to &quot;mount&quot; on the x86_64 architecture.</p> <p>The syscall numbers and names for <b>--seccomp</b> can be found by using <b>--debug-syscalls</b> and <b>--debug-syscalls32</b> for <b>--seccomp.32</b>.</p> <p>Instead of dropping the syscall by returning EPERM, another error number can be returned using <b>syscall:errno</b> syntax. This can be also changed globally with --seccomp-error-action or in /etc/firejail/firejail.config file. The process can also be killed by using <b>syscall:kill</b> syntax, or the attempt may be logged with <b>syscall:log</b>.</p> <p>Example: <br/> $ firejail --seccomp=unlinkat:ENOENT,utimensat,utimes <br/> Parent pid 10662, child pid 10663 <br/> Child process initialized <br/> $ touch testfile <br/> $ ls testfile <br/> testfile <br/> $ rm testfile <br/> rm: cannot remove `testfile': No such file or directory</p> <p>If the blocked system calls would also block Firejail from operating, they are handled by adding a preloaded library which performs seccomp system calls later. However, this is incompatible with 32 bit seccomp filters.</p> <p>Example: <br/> $ firejail --noprofile --seccomp=execve sh <br/> Parent pid 32751, child pid 32752 <br/> Post-exec seccomp protector enabled <br/> list in: execve, check list: @default-keep prelist: (null), postlist: execve <br/> Child process initialized in 46.44 ms <br/> $ ls <br/> Operation not permitted</p>  </dd> 
+<dt><b>--seccomp.block-secondary</b></dt> 
+<dd>Enable seccomp filter and filter system call architectures so that only the native architecture is allowed. For example, on amd64, i386 and x32 system calls are blocked as well as changing the execution domain with <a href="/docs/linux/man/2-personality/">personality</a>(2) system call.  </dd> 
+<dt><b>--seccomp.drop=syscall,@group</b></dt> 
+<dd>Enable seccomp filter, and blacklist the syscalls or the syscall groups specified by the command. On a 64 bit architecture, an additional filter for 32 bit system calls can be installed with --seccomp.32.drop. <p>Example: <br/> $ firejail --seccomp.drop=utime,utimensat,utimes,@clock</p> <p>Instead of dropping the syscall by returning EPERM, another error number can be returned using <b>syscall:errno</b> syntax. This can be also changed globally with --seccomp-error-action or in /etc/firejail/firejail.config file. The process can also be killed by using <b>syscall:kill</b> syntax, or the attempt may be logged with <b>syscall:log</b>.</p> <p>Example: <br/> $ firejail --seccomp.drop=unlinkat:ENOENT,utimensat,utimes <br/> Parent pid 10662, child pid 10663 <br/> Child process initialized <br/> $ touch testfile <br/> $ ls testfile <br/> testfile <br/> $ rm testfile <br/> rm: cannot remove `testfile': No such file or directory</p>  </dd> 
+<dt><b>--seccomp.keep=syscall,@group,!syscall2</b></dt> 
+<dd>Enable seccomp filter, blacklist all syscall not listed and &quot;syscall2&quot;. The system calls needed by Firejail (group @default-keep: prctl, execve, execveat) are handled with the preload library. On a 64 bit architecture, an additional filter for 32 bit system calls can be installed with --seccomp.32.keep. <p>Example: <br/> $ firejail --seccomp.keep=poll,select,[...] /usr/bin/transmission-gtk</p>  </dd> 
+<dt><b>--seccomp.print=name|pid</b></dt> 
+<dd>Print the seccomp filter for the sandbox identified by name or PID. <p>Example: <br/> $ firejail --name=browser /usr/bin/firefox &amp; <br/> $ firejail --seccomp.print=browser <br/> line OP JT JF K <br/> ================================= <br/> 0000: 20 00 00 00000004 ld data.architecture <br/> 0001: 15 01 00 c000003e jeq ARCH_64 0003 (false 0002) <br/> 0002: 06 00 00 7fff0000 ret ALLOW <br/> 0003: 20 00 00 00000000 ld data.syscall-number <br/> 0004: 35 01 00 40000000 jge X32_ABI true:0006 (false 0005) <br/> 0005: 35 01 00 00000000 jge read 0007 (false 0006) <br/> 0006: 06 00 00 00050001 ret <a href="/docs/linux/man/1-errno/">ERRNO</a>(1) <br/> 0007: 15 41 00 0000009a jeq modify_ldt 0049 (false 0008) <br/> 0008: 15 40 00 000000d4 jeq lookup_dcookie 0049 (false 0009) <br/> 0009: 15 3f 00 0000012a jeq perf_event_open 0049 (false 000a) <br/> 000a: 15 3e 00 00000137 jeq process_vm_writev 0049 (false 000b) <br/> 000b: 15 3d 00 0000009c jeq _sysctl 0049 (false 000c) <br/> 000c: 15 3c 00 000000b7 jeq afs_syscall 0049 (false 000d) <br/> 000d: 15 3b 00 000000ae jeq create_module 0049 (false 000e) <br/> 000e: 15 3a 00 000000b1 jeq get_kernel_syms 0049 (false 000f) <br/> 000f: 15 39 00 000000b5 jeq getpmsg 0049 (false 0010) <br/> 0010: 15 38 00 000000b6 jeq putpmsg 0049 (false 0011) <br/> 0011: 15 37 00 000000b2 jeq query_module 0049 (false 0012) <br/> 0012: 15 36 00 000000b9 jeq security 0049 (false 0013) <br/> 0013: 15 35 00 0000008b jeq sysfs 0049 (false 0014) <br/> 0014: 15 34 00 000000b8 jeq tuxcall 0049 (false 0015) <br/> 0015: 15 33 00 00000086 jeq uselib 0049 (false 0016) <br/> 0016: 15 32 00 00000088 jeq ustat 0049 (false 0017) <br/> 0017: 15 31 00 000000ec jeq vserver 0049 (false 0018) <br/> 0018: 15 30 00 0000009f jeq adjtimex 0049 (false 0019) <br/> 0019: 15 2f 00 00000131 jeq clock_adjtime 0049 (false 001a) <br/> 001a: 15 2e 00 000000e3 jeq clock_settime 0049 (false 001b) <br/> 001b: 15 2d 00 000000a4 jeq settimeofday 0049 (false 001c) <br/> 001c: 15 2c 00 000000b0 jeq delete_module 0049 (false 001d) <br/> 001d: 15 2b 00 00000139 jeq finit_module 0049 (false 001e) <br/> 001e: 15 2a 00 000000af jeq init_module 0049 (false 001f) <br/> 001f: 15 29 00 000000ad jeq ioperm 0049 (false 0020) <br/> 0020: 15 28 00 000000ac jeq iopl 0049 (false 0021) <br/> 0021: 15 27 00 000000f6 jeq kexec_load 0049 (false 0022) <br/> 0022: 15 26 00 00000140 jeq kexec_file_load 0049 (false 0023) <br/> 0023: 15 25 00 000000a9 jeq reboot 0049 (false 0024) <br/> 0024: 15 24 00 000000a7 jeq swapon 0049 (false 0025) <br/> 0025: 15 23 00 000000a8 jeq swapoff 0049 (false 0026) <br/> 0026: 15 22 00 000000a3 jeq acct 0049 (false 0027) <br/> 0027: 15 21 00 00000141 jeq bpf 0049 (false 0028) <br/> 0028: 15 20 00 000000a1 jeq chroot 0049 (false 0029) <br/> 0029: 15 1f 00 000000a5 jeq mount 0049 (false 002a) <br/> 002a: 15 1e 00 000000b4 jeq nfsservctl 0049 (false 002b) <br/> 002b: 15 1d 00 0000009b jeq pivot_root 0049 (false 002c) <br/> 002c: 15 1c 00 000000ab jeq setdomainname 0049 (false 002d) <br/> 002d: 15 1b 00 000000aa jeq sethostname 0049 (false 002e) <br/> 002e: 15 1a 00 000000a6 jeq umount2 0049 (false 002f) <br/> 002f: 15 19 00 00000099 jeq vhangup 0049 (false 0030) <br/> 0030: 15 18 00 000000ee jeq set_mempolicy 0049 (false 0031) <br/> 0031: 15 17 00 00000100 jeq migrate_pages 0049 (false 0032) <br/> 0032: 15 16 00 00000117 jeq move_pages 0049 (false 0033) <br/> 0033: 15 15 00 000000ed jeq mbind 0049 (false 0034) <br/> 0034: 15 14 00 00000130 jeq open_by_handle_at 0049 (false 0035) <br/> 0035: 15 13 00 0000012f jeq name_to_handle_at 0049 (false 0036) <br/> 0036: 15 12 00 000000fb jeq ioprio_set 0049 (false 0037) <br/> 0037: 15 11 00 00000067 jeq syslog 0049 (false 0038) <br/> 0038: 15 10 00 0000012c jeq fanotify_init 0049 (false 0039) <br/> 0039: 15 0f 00 00000138 jeq kcmp 0049 (false 003a) <br/> 003a: 15 0e 00 000000f8 jeq add_key 0049 (false 003b) <br/> 003b: 15 0d 00 000000f9 jeq request_key 0049 (false 003c) <br/> 003c: 15 0c 00 000000fa jeq keyctl 0049 (false 003d) <br/> 003d: 15 0b 00 000000ce jeq io_setup 0049 (false 003e) <br/> 003e: 15 0a 00 000000cf jeq io_destroy 0049 (false 003f) <br/> 003f: 15 09 00 000000d0 jeq io_getevents 0049 (false 0040) <br/> 0040: 15 08 00 000000d1 jeq io_submit 0049 (false 0041) <br/> 0041: 15 07 00 000000d2 jeq io_cancel 0049 (false 0042) <br/> 0042: 15 06 00 000000d8 jeq remap_file_pages 0049 (false 0043) <br/> 0043: 15 05 00 00000116 jeq vmsplice 0049 (false 0044) <br/> 0044: 15 04 00 00000087 jeq personality 0049 (false 0045) <br/> 0045: 15 03 00 00000143 jeq userfaultfd 0049 (false 0046) <br/> 0046: 15 02 00 00000065 jeq ptrace 0049 (false 0047) <br/> 0047: 15 01 00 00000136 jeq process_vm_readv 0049 (false 0048) <br/> 0048: 06 00 00 7fff0000 ret ALLOW <br/> 0049: 06 00 01 00000000 ret KILL <br/> $</p>  </dd> 
+<dt><b>--seccomp-error-action= kill | ERRNO | log</b></dt> 
+<dd>By default, if a seccomp filter blocks a system call, the process gets EPERM as the error. With --seccomp-error-action=error, another error number can be returned, for example ENOSYS or EACCES. The process can also be killed (like in versions &lt;0.9.63 of Firejail) by using --seccomp-error-action=kill syntax, or the attempt may be logged with --seccomp-error-action=log. Not killing the process weakens Firejail slightly when trying to contain intrusion, but it may also allow tighter filters if the only alternative is to allow a system call.  </dd> 
+<dt><b>--shutdown=name|pid</b></dt> 
+<dd>Shutdown the sandbox identified by name or PID. <p>Example: <br/> $ firejail --name=mygame --caps.drop=all /usr/bin/warzone2100 &amp; <br/> $ firejail --shutdown=mygame</p> <p>Example: <br/> $ firejail --list <br/> 3272:netblue::firejail --private /usr/bin/firefox <br/> $ firejail --shutdown=3272</p>  </dd> 
+<dt><b>--snitrace[=name|pid]</b></dt> 
+<dd>Monitor Server Name Indication (TLS/SNI). The sandbox can be specified by name or pid. Only networked sandboxes created with --net are supported. This option is only available when running the sandbox as root. <p>Without a name/pid, Firejail will monitor the main system network namespace.</p> <p>Example: <br/> $ sudo firejail --snitrace <br/> 07:49:51 23.185.0.3 linux.com <br/> 07:49:51 23.185.0.3 www.linux.com <br/> 07:50:05 192.0.73.2 secure.gravatar.com <br/> 07:52:35 172.67.68.93 www.howtoforge.com <br/> 07:52:37 13.225.103.59 sf.ezoiccdn.com <br/> 07:52:42 142.250.176.3 www.gstatic.com <br/> 07:53:03 173.236.250.32 www.linuxlinks.com <br/> 07:53:05 192.0.77.37 c0.wp.com <br/> 07:53:08 192.0.78.32 jetpack.wordpress.com <br/> 07:53:09 192.0.77.32 s0.wp.com <br/> 07:53:09 192.0.77.2 i0.wp.com <br/> 07:53:10 192.0.77.2 i0.wp.com <br/> 07:53:11 192.0.73.2 1.gravatar.com</p>  </dd> 
+<dt><b>--tab</b></dt> 
+<dd>Enable shell tab completion in sandboxes using private or whitelisted home directories. <p>$ firejail --private --tab</p> </dd> 
+<dt><b>--timeout=hh:mm:ss</b></dt> 
+<dd>Kill the sandbox automatically after the time has elapsed. The time is specified in hours/minutes/seconds format. <p>$ firejail --timeout=01:30:00 /usr/bin/firefox</p> </dd> 
+<dt><b>--tmpfs=dirname</b></dt> 
+<dd>Mount a writable tmpfs filesystem on directory dirname. Directories outside user home or not owned by the user are not allowed. Sandboxes running as root are exempt from these restrictions. File globbing is supported, see <b>FILE GLOBBING</b> section for more details. <p>Example: <br/> $ firejail --tmpfs=~/.local/share</p> </dd> 
+<dt><b>--top</b></dt> 
+<dd>Monitor the most CPU-intensive sandboxes, see <b>MONITORING</b> section for more details. <p>Example: <br/> $ firejail --top</p> </dd> 
+<dt><b>--trace[=filename]</b></dt> 
+<dd>Trace open, access and connect system calls. If filename is specified, log trace output to filename, otherwise log to console. <p>Example: <br/> $ firejail --trace /usr/bin/wget -q www.debian.org <br/> Reading profile /etc/firejail/wget.profile <br/> 3:wget:fopen64 /etc/wgetrc:0x5c8e8ce6c0 <br/> 3:wget:fopen /etc/hosts:0x5c8e8cfb70 <br/> 3:wget:socket AF_INET SOCK_DGRAM IPPROTO_IP:3 <br/> 3:wget:connect 3 8.8.8.8 port 53:0 <br/> 3:wget:socket AF_INET SOCK_STREAM IPPROTO_IP:3 <br/> 3:wget:connect 3 130.89.148.14 port 80:0 <br/> 3:wget:fopen64 index.html:0x5c8e8d1a60</p> <p>parent is shutting down, bye...</p> <p>See also <b>--allow-debuggers</b> and <b>--private-etc</b>.</p> </dd> 
+<dt><b>--tracelog</b></dt> 
+<dd>This option enables auditing blacklisted files and directories. A message is sent to syslog in case the file or the directory is accessed. <p>Example: <br/> $ firejail --tracelog /usr/bin/firefox</p> <p>Sample messages: <br/> $ sudo tail -f /var/log/syslog <br/> [...] <br/> Dec 3 11:43:25 debian firejail[70]: blacklist violation - sandbox 26370, exe firefox, syscall open64, path /etc/shadow <br/> Dec 3 11:46:17 debian firejail[70]: blacklist violation - sandbox 26370, exe firefox, syscall opendir, path /boot <br/> [...]</p> <p>Note: Support for this command is controlled in firejail.config with the <b>tracelog</b> option.</p> </dd> 
+<dt><b>--tree</b></dt> 
+<dd>Print a tree of all sandboxed processes, see <b>MONITORING</b> section for more details. <p>Example: <br/> $ firejail --tree <br/> 11903:netblue:firejail /usr/bin/iceweasel <br/> 11904:netblue:iceweasel <br/> 11957:netblue:/usr/lib/iceweasel/plugin-container <br/> 11969:netblue:firejail --net=eth0 /usr/bin/transmission-gtk <br/> 11970:netblue:transmission-gtk</p>  </dd> 
+<dt><b>--unhide-pid1</b></dt> 
+<dd>Pid 1 is always present inside Firejail sandbox. By restricting access to /proc kernel interface, general tools like ps are unable to view and access this process. --unhide-pid1 option disables this functionality. Example: <p>$ firejail --name=test ### by default pid 1 is not visible <br/> [...] <br/> Child process initialized in 59.41 ms <br/> $ ps a <br/> PID TTY STAT TIME COMMAND <br/> 4 ? S 0:00 /bin/bash <br/> 5 ? R+ 0:00 ps a <br/> $ exit <br/> Parent is shutting down, bye…</p>  <p>$ firejail --name=test --unhide-pid1 ### pid 1 is visible <br/> [...] <br/> Child process initialized in 58.29 ms <br/> $ ps a <br/> PID TTY STAT TIME COMMAND <br/> 1 ? S 0:00 firejail --name=test --unhide-pid1 <br/> 4 ? S 0:00 /bin/bash <br/> 6 ? R+ 0:00 ps a <br/> $ exit <br/> Parent is shutting down, bye…</p>    </dd> 
+<dt><b>--version</b></dt> 
+<dd>Print program version/compile time support and exit. <p>Example: <br/> $ firejail --version <br/> firejail version 0.9.27</p> <p>Compile time support: <br/> - AppArmor support is enabled <br/> - AppImage support is enabled <br/> - chroot support is enabled <br/> - file and directory whitelisting support is enabled <br/> - file transfer support is enabled <br/> - firetunnel support is enabled <br/> - networking support is enabled <br/> - private-home support is enabled <br/> - seccomp-bpf support is enabled <br/> - user namespace support is enabled <br/> - X11 sandboxing support is enabled</p> </dd> 
+<dt><b>--veth-name=name</b></dt> 
+<dd>Use this name for the interface connected to the bridge for --net=bridge_interface commands, instead of the default one. <p>Example: <br/> $ firejail --net=br0 --veth-name=if0</p> </dd> 
+<dt><b>--whitelist=dirname_or_filename</b></dt> 
+<dd>Whitelist directory or file. A temporary file system is mounted on the top directory. In the context of firejail, top directory means, if the whitelisted file's path is for example /etc/somedir/somefile, then the top directory would be /etc. All other top directories like /opt, /usr and so on, haven't changed, so all files there are still accessible, unless a file or directory inside them is also whitelisted. This is why sometimes it's beneficial to use blacklist in combination with whitelist, if used for different top directories. <p>The whitelisted files are mount-binded inside. Modifications to whitelisted files are persistent, everything else in the same top directory is discarded when the sandbox is closed.</p> <p>The top directory can be most directories in /, but there are some special cases. The /proc and /sys top directories aren't allowed, but /sys/module is allowed. Also /run/user/$UID, $HOME and all directories in /usr are treated as a top directory.</p> <p>Symbolic link handling: Whitelisting a path that is a symbolic link will also whitelist the path that it points to. For example, if ~/foo is whitelisted and it points to ~/bar, then ~/bar will also be whitelisted. <br/> Restrictions: With the exception of the user home directory, both the link and the real file should be in the same top directory. For symbolic links in the user home directory, both the link and the real file should be owned by the user.</p> <p>File globbing is supported, see <b>FILE GLOBBING</b> section for more details.</p> <p>Example: <br/> $ firejail --noprofile --whitelist=~/.mozilla <br/> $ firejail --whitelist=/tmp/.X11-unix --whitelist=/dev/null <br/> $ firejail --whitelist=&quot;/home/username/My Virtual Machines&quot; <br/> $ firejail --whitelist=/home/username/My\ Virtual\ Machines <br/> $ firejail --whitelist=~/work* --whitelist=/var/backups*</p>  </dd> 
+<dt><b>--writable-etc</b></dt> 
+<dd>Mount /etc directory read-write. <p>Example: <br/> $ sudo firejail --writable-etc</p>  </dd> 
+<dt><b>--writable-run-user</b></dt> 
+<dd>Disable the default blacklisting of /run/user/$UID/systemd and /run/user/$UID/gnupg. <p>Example: <br/> $ sudo firejail --writable-run-user</p>  </dd> 
+<dt><b>--writable-var</b></dt> 
+<dd>Mount /var directory read-write. <p>Example: <br/> $ sudo firejail --writable-var</p>  </dd> 
+<dt><b>--writable-var-log</b></dt> 
+<dd>Use the real /var/log directory, not a clone. By default, a tmpfs is mounted on top of /var/log directory, and a skeleton filesystem is created based on the original /var/log. <p>Example: <br/> $ sudo firejail --writable-var-log</p>  </dd> 
+<dt><b>--x11</b></dt> 
+<dd>Sandbox the application using Xpra, Xephyr, Xvfb or Xorg security extension. The sandbox will prevent screenshot and keylogger applications started inside the sandbox from accessing clients running outside the sandbox. Firejail will try Xephyr first, and if Xephyr is not installed on the system, it will try to find Xpra. If all fails, Firejail will not attempt to use Xvfb or X11 security extension. <p>Xpra, Xephyr and Xvfb modes require a network namespace to be instantiated in order to disable X11 abstract Unix socket. If this is not possible, the user can disable the abstract socket by adding &quot;-nolisten local&quot; on Xorg command line at system level.</p> <p>Example: <br/> $ firejail --x11 --net=eth0 /usr/bin/firefox</p>  </dd> 
+<dt><b>--x11=none</b></dt> 
+<dd>Blacklist /tmp/.X11-unix directory, ${HOME}/.Xauthority and the file specified in ${XAUTHORITY} environment variable. Remove DISPLAY and XAUTHORITY environment variables. Stop with error message if X11 abstract socket will be accessible in jail.  </dd> 
+<dt><b>--x11=xephyr</b></dt> 
+<dd>Start Xephyr and attach the sandbox to this server. Xephyr is a display server implementing the X11 display server protocol. A network namespace needs to be instantiated in order to deny access to X11 abstract Unix domain socket. <p>Xephyr runs in a window just like any other X11 application. The default window size is 800x600. This can be modified in /etc/firejail/firejail.config file.</p> <p>The recommended way to use this feature is to run a window manager inside the sandbox. A security profile for OpenBox is provided.</p> <p>Xephyr is developed by Xorg project. On Debian platforms it is installed with the command <b>sudo apt-get install xserver-xephyr</b>. This feature is not available when running as root.</p> <p>Example: <br/> $ firejail --x11=xephyr --net=eth0 /usr/bin/openbox</p>  </dd> 
+<dt><b>--x11=xorg</b></dt> 
+<dd>Sandbox the application using the untrusted mode implemented by X11 security extension. The extension is available in Xorg package and it is installed by default on most Linux distributions. It provides support for a simple trusted/untrusted connection model. Untrusted clients are restricted in certain ways to prevent them from reading window contents of other clients, stealing input events, etc. <p>The untrusted mode has several limitations. A lot of regular programs assume they are a trusted X11 clients and will crash or lock up when run in untrusted mode. Chromium browser and xterm are two examples. Firefox and transmission-gtk seem to be working fine. A network namespace is not required for this option.</p> <p>Example: <br/> $ firejail --x11=xorg /usr/bin/firefox</p>  </dd> 
+<dt><b>--x11=xpra</b></dt> 
+<dd>Start Xpra (see <a href="https://xpra.org">https://xpra.org</a>) and attach the sandbox to this server. Xpra is a persistent remote display server and client for forwarding X11 applications and desktop screens. A network namespace needs to be instantiated in order to deny access to X11 abstract Unix domain socket. <p>On Debian platforms Xpra is installed with the command <b>sudo apt-get install xpra</b>. This feature is not available when running as root.</p> <p>Example: <br/> $ firejail --x11=xpra --net=eth0 /usr/bin/firefox</p>   </dd> 
+<dt><b>--x11=xvfb</b></dt> 
+<dd>Start Xvfb X11 server and attach the sandbox to this server. Xvfb, short for X virtual framebuffer, performs all graphical operations in memory without showing any screen output. Xvfb is mainly used for remote access and software testing on headless servers. <p>On Debian platforms Xvfb is installed with the command <b>sudo apt-get install xvfb</b>. This feature is not available when running as root.</p> <p>Example: remote VNC access</p> <p>On the server we start a sandbox using Xvfb and openbox window manager. The default size of Xvfb screen is 800x600 - it can be changed in /etc/firejail/firejail.config (xvfb-screen). Some sort of networking (--net) is required in order to isolate the abstract sockets used by other X servers.</p> <p>$ firejail --net=none --x11=xvfb /usr/bin/openbox</p> <p>*** Attaching to Xvfb display 792 ***</p> <p>Reading profile /etc/firejail/openbox.profile <br/> Reading profile /etc/firejail/disable-common.inc <br/> Reading profile /etc/firejail/disable-common.local <br/> Parent pid 5400, child pid 5401</p> <p>On the server we also start a VNC server and attach it to the display handled by our Xvfb server (792).</p> <p>$ x11vnc -display :792</p> <p>On the client machine we start a VNC viewer and use it to connect to our server:</p> <p>$ vncviewer</p>  </dd> 
+<dt><b>--xephyr-extra-params=OPTIONS</b></dt> 
+<dd>Set Xephyr server command extra parameters for x11 --x11=xephyr. The setting will overwrite the default set in /etc/firejail/firejail.config for the current sandbox. Run Xephyr -help to get a list of available options. <p>Example: <br/> $ firejail --net=eth0 --x11=xephyr --xephyr-extra-params=&quot;-title firefox&quot; /usr/bin/firefox</p>  </dd> 
+<dt><b>--xephyr-screen=WIDTHxHEIGHT</b></dt> 
+<dd>Set screen size for --x11=xephyr. The setting will overwrite the default set in /etc/firejail/firejail.config for the current sandbox. Run xrandr to get a list of supported resolutions on your computer. <p>Example: <br/> $ firejail --net=eth0 --x11=xephyr --xephyr-screen=640x480 /usr/bin/firefox</p>  </dd>
+</dl> <h2>APPARMOR</h2>
+<dl> 
+<dt>AppArmor support is disabled by default at compile time. Use --enable-apparmor configuration option to enable it:</dt> 
+<dd> <p>$ ./configure --prefix=/usr --enable-apparmor</p> </dd> 
+<dt>During software install, a generic AppArmor profile file, firejail-default, is placed in /etc/apparmor.d directory. The local customizations must be placed in /etc/apparmor.d/local/firejail-local. The profile needs to be loaded into the kernel by reloading apparmor.service, rebooting the system or running the following command as root:</dt> 
+<dd> <p># apparmor_parser -r /etc/apparmor.d/firejail-default</p> </dd> 
+<dt>The installed profile is supplemental for main firejail functions and among other things does the following:</dt> 
+<dd> <p>- Disable ptrace. With ptrace it is possible to inspect and hijack running programs. Usually this is needed only for debugging. You should have no problems running Chromium or Firefox. This feature is available only on Ubuntu kernels.</p> <p>- Whitelist write access to several files under /run, /proc and /sys.</p> <p>- Allow running programs only from well-known system paths, such as /bin, /sbin, /usr/bin etc. Those paths are available as read-only. Running programs and scripts from user home or other directories writable by the user is not allowed.</p> <p>- Prevent using non-standard network sockets. Only unix, inet, inet6, netlink, raw and packet are allowed.</p> <p>- Deny access to known sensitive paths like .snapshots.</p>  </dd> 
+<dt>To enable AppArmor confinement on top of your current Firejail security features, pass <b>--apparmor</b> flag to Firejail command line. You can also include <b>apparmor</b> command in a Firejail profile file. Example:</dt> 
+<dd> <p>$ firejail --apparmor /usr/bin/firefox</p>  </dd>
+</dl> <h2>DESKTOP INTEGRATION</h2>
+<p>A symbolic link to /usr/bin/firejail under the name of a program, will start the program in Firejail sandbox. The symbolic link should be placed in the first $PATH position. On most systems, a good place is /usr/local/bin directory. Example:</p>
+ <p>Make a firefox symlink to /usr/bin/firejail:</p>
+<p>$ sudo ln -s /usr/bin/firejail /usr/local/bin/firefox</p>
+<p>Verify $PATH</p>
+<p>$ which -a firefox <br/> /usr/local/bin/firefox <br/> /usr/bin/firefox</p>
+<p>Starting firefox in this moment, automatically invokes “firejail /usr/bin/firefox”.</p> <p>This works for clicking on desktop environment icons, menus etc. Use &quot;firejail --tree&quot; to verify the program is sandboxed.</p>
+ <p>$ firejail --tree <br/> 1189:netblue:firejail /usr/bin/firefox <br/> 1190:netblue:firejail /usr/bin/firefox <br/> 1220:netblue:/bin/sh -c &quot;/usr/lib/firefox/firefox&quot; <br/> 1221:netblue:/usr/lib/firefox/firefox</p> <p>We provide a tool that automates all this integration, please see <b>firecfg</b>(1) for more details.</p>
+ <h2>EXAMPLES</h2>
+<dl> 
+<dt><b>firejail</b></dt> 
+<dd>Sandbox a regular shell session.</dd> 
+<dt><b>firejail /usr/bin/firefox</b></dt> 
+<dd>Start Mozilla Firefox.</dd> 
+<dt><b>firejail --debug /usr/bin/firefox</b></dt> 
+<dd>Debug Firefox sandbox.</dd> 
+<dt><b>firejail --private /usr/bin/firefox</b></dt> 
+<dd>Start Firefox with a new, empty home directory.</dd> 
+<dt><b>firejail --net=none /usr/bin/vlc</b></dt> 
+<dd>Start VLC in an unconnected network namespace.</dd> 
+<dt><b>firejail --net=eth0 /usr/bin/firefox</b></dt> 
+<dd>Start Firefox in a new network namespace. An IP address is assigned automatically.</dd> 
+<dt><b>firejail --net=br0 --ip=10.10.20.5 --net=br1 --net=br2</b></dt> 
+<dd>Start a shell session in a new network namespace and connect it to br0, br1, and br2 host bridge devices. IP addresses are assigned automatically for the interfaces connected to br1 and b2</dd> 
+<dt><b>firejail --list</b></dt> 
+<dd>List all sandboxed processes.  </dd>
+</dl> <h2>FILE GLOBBING</h2>
+<dl> 
+<dt>Globbing is the operation that expands a wildcard pattern into the</dt> 
+<dd>list of pathnames matching the pattern. This pattern is matched at firejail <b>start</b>, and is NOT UPDATED at runtime. <b>Files matching</b> <b>a blacklist, but created after firejail start will be accessible within</b> <b>the jail.</b> Matching is defined by: <p>- '?' matches any character <br/> - '*' matches any string <br/> - '[' denotes a range of characters</p> </dd> 
+<dt>The globbing feature is implemented using glibc glob command. For</dt> 
+<dd>more information on the wildcard syntax see man 7 glob.  </dd> 
+<dt>The following command line options are supported: --blacklist,</dt> 
+<dd>--private-bin, --noexec, --read-only, --read-write, --tmpfs, and --whitelist.  </dd> 
+<dt>Examples:</dt> 
+<dd> <p>$ firejail --private-bin=sh,bash,python* <br/> $ firejail --blacklist=~/dir[1234] <br/> $ firejail --read-only=~/dir[1-4]</p>  </dd>
+</dl> <h2>FILE TRANSFER</h2>
+<p>These features allow the user to inspect the filesystem container of an existing sandbox and transfer files between the container and the host filesystem.</p>
+
+<dl> 
+<dt><b>--cat=name|pid filename</b></dt> 
+<dd>Write content of a container file to standard out. The container is specified by name or PID. If standard out is a terminal, all ASCII control characters except new line and horizontal tab are replaced.  </dd> 
+<dt><b>--get=name|pid filename</b></dt> 
+<dd>Retrieve the container file and store it on the host in the current working directory. The container is specified by name or PID.  </dd> 
+<dt><b>--ls=name|pid dir_or_filename</b></dt> 
+<dd>List container files. The container is specified by name or PID.  </dd> 
+<dt><b>--put=name|pid src-filename dest-filename</b></dt> 
+<dd>Put src-filename in sandbox container. The container is specified by name or PID.  </dd> 
+<dt>Examples:</dt> 
+<dd> <p>$ firejail --name=mybrowser --private /usr/bin/firefox</p> <p>$ firejail --ls=mybrowser ~/Downloads <br/> drwxr-xr-x netblue netblue 4096 . <br/> drwxr-xr-x netblue netblue 4096 .. <br/> -rw-r--r-- netblue netblue 7847 x11-x305.png <br/> -rw-r--r-- netblue netblue 6800 x11-x642.png <br/> -rw-r--r-- netblue netblue 34139 xpra-clipboard.png</p> <p>$ firejail --get=mybrowser ~/Downloads/xpra-clipboard.png</p> <p>$ firejail --put=mybrowser xpra-clipboard.png ~/Downloads/xpra-clipboard.png</p> <p>$ firejail --cat=mybrowser ~/.bashrc</p>  </dd>
+</dl> <h2>LANDLOCK</h2>
+<p>Warning: Landlock support in firejail is considered experimental and unstable. The contents of landlock-common.inc are likely to change and the feature is still being expanded upon in the Linux kernel. Also, note that its functionality overlaps with existing firejail features, such as the <b>blacklist</b>, <b>read-only</b> and <b>read-write</b> commands. Its filesystem access rules can currently only restrict direct access to paths; it is not able to make only select paths appear in the sandbox such as with the <b>whitelist</b> and <b>private-etc</b> commands (see also unveil(2) on OpenBSD). Lastly, note that depending on the Linux kernel version, Landlock may not protect all of the relevant syscalls (see the kernel's Landlock documentation for details). Therefore, it is recommended to treat Landlock as an extra layer of protection, to be used together with other firejail features (rather than as a bulletproof mechanism by itself).</p>
+<p>Landlock is a Linux security module first introduced in version 5.13 of the Linux kernel. It allows unprivileged processes to restrict their access to the filesystem. Once imposed, these restrictions can never be removed, and all child processes created by a Landlock-restricted processes inherit these restrictions. Firejail supports Landlock as an additional sandboxing feature. It can be used to ensure that a sandboxed application can only access files and directories that it was explicitly allowed to access. Firejail supports populating the ruleset with both a basic set of rules (see landlock-common.inc) and with a custom set of rules.</p>
+<dl> 
+<dt>Important notes:</dt> 
+
+</dl>
+
+<p>- Currently only Landlock ABI version 1 is supported.</p><p>- If &quot;lsm=&quot; is used in the kernel command line, it should contain &quot;landlock&quot; (such as &quot;lsm=apparmor,landlock&quot;), or else it will be disabled.</p>
+<p>- A process can install a Landlock ruleset only if it has either <b>CAP_SYS_ADMIN</b> in its effective capability set, or the &quot;No New Privileges&quot; restriction enabled. Because of this, enabling the Landlock feature will also cause Firejail to enable the &quot;No New Privileges&quot; restriction, regardless of the profile or the <b>--nonewprivs</b> command line option.</p>
+<p>- Access to the /etc directory is automatically allowed. To override this, use the <b>--writable-etc</b> command line option. You can also use the <b>--private-etc</b> option to restrict access to the /etc directory.</p> <p>To enable Landlock self-restriction on top of your current Firejail security features, pass <b>--landlock.enforce</b> flag to Firejail command line. Without it, the other Landlock commands have no effect. Example:</p>
+<p>$ firejail --landlock.enforce --landlock.fs.read=/media /usr/bin/mc</p>
+<p>To disable Landlock self-restriction, use <b>--ignore=landlock.enforce</b>.</p>
+ <h2>MONITORING</h2>
+<p>Option --list prints a list of all sandboxes. The format for each process entry is as follows:</p>
+<p>	PID:USER:Sandbox Name:Command</p>
+<p>Option --tree prints the tree of processes running in the sandbox. The format for each process entry is as follows:</p>
+<p>	PID:USER:Sandbox Name:Command</p>
+<p>Option --top is similar to the UNIX top command, however it applies only to sandboxes.</p>
+<p>Option --netstats prints network statistics for active sandboxes installing new network namespaces.</p>
+<p>Listed below are the available fields (columns) in alphabetical order for --top and --netstats options:</p>
+
+<dl> 
+<dt>Command</dt> 
+<dd>Command used to start the sandbox.</dd> 
+<dt>CPU%</dt> 
+<dd>CPU usage, the sandbox share of the elapsed CPU time since the last screen update</dd> 
+<dt>PID</dt> 
+<dd>Unique process ID for the task controlling the sandbox.</dd> 
+<dt>Prcs</dt> 
+<dd>Number of processes running in sandbox, including the controlling process.</dd> 
+<dt>RES</dt> 
+<dd>Resident Memory Size (KiB), sandbox non-swapped physical memory. It is a sum of the RES values for all processes running in the sandbox.</dd> 
+<dt>RX(KB/s)</dt> 
+<dd>Network receive speed.</dd> 
+<dt>Sandbox Name</dt> 
+<dd>The name of the sandbox, if any.</dd> 
+<dt>SHR</dt> 
+<dd>Shared Memory Size (KiB), it reflects memory shared with other processes. It is a sum of the SHR values for all processes running in the sandbox, including the controlling process.</dd> 
+<dt>TX(KB/s)</dt> 
+<dd>Network transmit speed.</dd> 
+<dt>Uptime</dt> 
+<dd>Sandbox running time in hours:minutes:seconds format.</dd> 
+<dt>USER</dt> 
+<dd>The owner of the sandbox.  </dd>
+</dl> <h2>NAME VALIDATION</h2>
+<p>For simplicity, the same name validation is used for multiple options. Rules:</p>
+<p>The name must be 1-253 characters long. The name can only contain ASCII letters, digits and the special characters &quot;-._&quot; (that is, the name cannot contain spaces or control characters). The name cannot contain only digits. The first and last characters must be an ASCII letter or digit and the name may contain special characters in the middle.</p>
+ <h2>RESTRICTED SHELL</h2>
+<p>To configure a restricted shell, replace /bin/bash with /usr/bin/firejail in /etc/passwd file for each user that needs to be restricted. Alternatively, you can specify /usr/bin/firejail in adduser command:</p>
+<p>adduser --shell /usr/bin/firejail username</p>
+<p>Additional arguments passed to firejail executable upon login are declared in /etc/firejail/login.users file.</p>
+ <h2>TRAFFIC SHAPING</h2>
+<p>Network bandwidth is an expensive resource shared among all sandboxes running on a system. Traffic shaping allows the user to increase network performance by controlling the amount of data that flows into and out of the sandboxes.</p>
+<p>Firejail implements a simple rate-limiting shaper based on Linux command tc. The shaper works at sandbox level, and can be used only for sandboxes configured with new network namespaces.</p>
+<p>Set rate-limits:</p>
+<p>	$ firejail --bandwidth=name|pid set network download upload</p>
+<p>Clear rate-limits:</p>
+<p>	$ firejail --bandwidth=name|pid clear network</p>
+<p>Status:</p>
+<p>	$ firejail --bandwidth=name|pid status</p>
+<p>where: <br/> name - sandbox name <br/> pid - sandbox pid <br/> network - network interface as used by --net option <br/> download - download speed in KB/s (kilobyte per second) <br/> upload - upload speed in KB/s (kilobyte per second)</p>
+<p>Example: <br/> $ firejail --name=mybrowser --net=eth0 /usr/bin/firefox &amp; <br/> $ firejail --bandwidth=mybrowser set eth0 80 20 <br/> $ firejail --bandwidth=mybrowser status <br/> $ firejail --bandwidth=mybrowser clear eth0</p> <h2>LICENSE</h2>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>Homepage: <a href="https://firejail.wordpress.com">https://firejail.wordpress.com</a></p> <h2>SEE ALSO</h2>
+<p><b>firemon</b>(1), <b>firecfg</b>(1), <b>firejail-profile</b>(5), <b>firejail-login</b>(5), <b>firejail-users</b>(5), <b>jailcheck</b>(1)</p>
+<p><a href="https://github.com/netblue30/firejail/wiki">https://github.com/netblue30/firejail/wiki</a>, <a href="https://github.com/netblue30/firejail">https://github.com/netblue30/firejail</a></p>
