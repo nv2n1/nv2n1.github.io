@@ -117648,3 +117648,208 @@
 {"id": 412840, "section": "1", "name": "texifylisp", "url": "/docs/linux/man/1-texifylisp/", "title": "texifylisp(1)", "description": "texify – format code for use with LaTeX"}
 {"id": 412841, "section": "1", "name": "texifylogla", "url": "/docs/linux/man/1-texifylogla/", "title": "texifylogla(1)", "description": "texify – format code for use with LaTeX"}
 {"id": 412842, "section": "1", "name": "texifymatlab", "url": "/docs/linux/man/1-texifymatlab/", "title": "texifymatlab(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412843, "section": "1", "name": "texifyml", "url": "/docs/linux/man/1-texifyml/", "title": "texifyml(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412844, "section": "1", "name": "texifyperl", "url": "/docs/linux/man/1-texifyperl/", "title": "texifyperl(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412845, "section": "1", "name": "texifypromela", "url": "/docs/linux/man/1-texifypromela/", "title": "texifypromela(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412846, "section": "1", "name": "texifypython", "url": "/docs/linux/man/1-texifypython/", "title": "texifypython(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412847, "section": "1", "name": "texifyruby", "url": "/docs/linux/man/1-texifyruby/", "title": "texifyruby(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412848, "section": "1", "name": "texifyscheme", "url": "/docs/linux/man/1-texifyscheme/", "title": "texifyscheme(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412849, "section": "1", "name": "texifysim", "url": "/docs/linux/man/1-texifysim/", "title": "texifysim(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412850, "section": "1", "name": "texifysql", "url": "/docs/linux/man/1-texifysql/", "title": "texifysql(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412851, "section": "1", "name": "texifyvhdl", "url": "/docs/linux/man/1-texifyvhdl/", "title": "texifyvhdl(1)", "description": "texify – format code for use with LaTeX"}
+{"id": 412852, "section": "1", "name": "texindy", "url": "/docs/linux/man/1-texindy/", "title": "texindy(1)", "description": "texindy – create sorted and tagged index from raw LaTeX index"}
+{"id": 412853, "section": "1", "name": "text2odf", "url": "/docs/linux/man/1-text2odf/", "title": "text2odf(1)", "description": "text2odf – Text to OpenDocument conversion"}
+{"id": 412854, "section": "1", "name": "text2ps", "url": "/docs/linux/man/1-text2ps/", "title": "text2ps(1)", "description": "text2ps – convert text files to PostScript"}
+{"id": 412855, "section": "1", "name": "text2table", "url": "/docs/linux/man/1-text2table/", "title": "text2table(1)", "description": "text2table – flat text conversion to OpenDocument spreadsheet"}
+{"id": 412856, "section": "1", "name": "text2tt", "url": "/docs/linux/man/1-text2tt/", "title": "text2tt(1)", "description": "text2tt – Convert text to Touch Tone representation"}
+{"id": 412857, "section": "1", "name": "textconv", "url": "/docs/linux/man/1-textconv/", "title": "textconv(1)", "description": "allegro-dev-tools – collection of useful tools for Allegro 4 developers"}
+{"id": 412858, "section": "1", "name": "textget", "url": "/docs/linux/man/1-textget/", "title": "textget(1)", "description": "textget – Get text data entries"}
+{"id": 412859, "section": "1", "name": "textpack", "url": "/docs/linux/man/1-textpack/", "title": "textpack(1)", "description": "textpack – Pack and unpack Flex files containing text"}
+{"id": 412860, "section": "1", "name": "textrr", "url": "/docs/linux/man/1-textrr/", "title": "textrr(1)", "description": "textrr – rewrite rules compiler"}
+{"id": 412861, "section": "1", "name": "textsearch", "url": "/docs/linux/man/1-textsearch/", "title": "textsearch(1)", "description": "textsearch – Search the textual description of sequence(s)"}
+{"id": 412862, "section": "1", "name": "texttotext", "url": "/docs/linux/man/1-texttotext/", "title": "texttotext(1)", "description": "texttotext – Convert a plain text format to a different format"}
+{"id": 412863, "section": "1", "name": "texttoxml", "url": "/docs/linux/man/1-texttoxml/", "title": "texttoxml(1)", "description": "texttoxml – Convert a plain text format to an XML format"}
+{"id": 412864, "section": "1", "name": "textvalid", "url": "/docs/linux/man/1-textvalid/", "title": "textvalid(1)", "description": "textvalid – Check a plain text format is valid"}
+{"id": 412865, "section": "1", "name": "tf-clean", "url": "/docs/linux/man/1-tf-clean/", "title": "tf-clean(1)", "description": "transfuse – Transfuse"}
+{"id": 412866, "section": "1", "name": "tf-extract", "url": "/docs/linux/man/1-tf-extract/", "title": "tf-extract(1)", "description": "transfuse – Transfuse"}
+{"id": 412867, "section": "1", "name": "tf-inject", "url": "/docs/linux/man/1-tf-inject/", "title": "tf-inject(1)", "description": "transfuse – Transfuse"}
+{"id": 412868, "section": "1", "name": "tfet", "url": "/docs/linux/man/1-tfet/", "title": "tfet(1)", "description": "tfet – Tool for Function Entity-type Tables"}
+{"id": 412869, "section": "1", "name": "tfextract", "url": "/docs/linux/man/1-tfextract/", "title": "tfextract(1)", "description": "tfextract – Process TRANSFAC transcription factor database for use by tfscan"}
+{"id": 412870, "section": "1", "name": "tfm", "url": "/docs/linux/man/1-tfm/", "title": "tfm(1)", "description": "tfm – Displays full documentation for an application"}
+{"id": 412871, "section": "1", "name": "tfman", "url": "/docs/linux/man/1-tfman/", "title": "tfman(1)", "description": "tfman – Swank manual page browser"}
+{"id": 412872, "section": "1", "name": "tform", "url": "/docs/linux/man/1-tform/", "title": "tform(1)", "description": "FORM – Symbolic manipulation system"}
+{"id": 412873, "section": "1", "name": "tfrt", "url": "/docs/linux/man/1-tfrt/", "title": "tfrt(1)", "description": "tfrt – Tool for Function Refinement Trees"}
+{"id": 412874, "section": "1", "name": "tfscan", "url": "/docs/linux/man/1-tfscan/", "title": "tfscan(1)", "description": "tfscan – Identify transcription factor binding sites in DNA sequences"}
+{"id": 412875, "section": "1", "name": "tgainfo", "url": "/docs/linux/man/1-tgainfo/", "title": "tgainfo(1)", "description": "tgainfo – display information about a Targa image"}
+{"id": 412876, "section": "1", "name": "tgd", "url": "/docs/linux/man/1-tgd/", "title": "tgd(1)", "description": "tgd – Tool for Generic Diagrams"}
+{"id": 412877, "section": "1", "name": "tgt", "url": "/docs/linux/man/1-tgt/", "title": "tgt(1)", "description": "tgt – Tool for Generic Tables"}
+{"id": 412878, "section": "1", "name": "tgtt", "url": "/docs/linux/man/1-tgtt/", "title": "tgtt(1)", "description": "tgtt – Tool for Generic Textual Trees"}
+{"id": 412879, "section": "1", "name": "theme-d-compile", "url": "/docs/linux/man/1-theme-d-compile/", "title": "theme-d-compile(1)", "description": "theme-d-compile – the Theme-D compiler"}
+{"id": 412880, "section": "1", "name": "theme-d-link", "url": "/docs/linux/man/1-theme-d-link/", "title": "theme-d-link(1)", "description": "theme-d-link – the Theme-D linker"}
+{"id": 412881, "section": "1", "name": "theoraenc", "url": "/docs/linux/man/1-theoraenc/", "title": "theoraenc(1)", "description": "theoraenc – A simple and minimalist Ogg Theora encoder."}
+{"id": 412882, "section": "1", "name": "thermistor", "url": "/docs/linux/man/1-thermistor/", "title": "thermistor(1)", "description": "thermistor – compute temperature indicated by a thermistor"}
+{"id": 412883, "section": "1", "name": "thesaurus2any", "url": "/docs/linux/man/1-thesaurus2any/", "title": "thesaurus2any(1)", "description": "thesaurus2any – translate thesaurus like notation to xml catalogue format"}
+{"id": 412884, "section": "1", "name": "thesaurus2htmls", "url": "/docs/linux/man/1-thesaurus2htmls/", "title": "thesaurus2htmls(1)", "description": "thesaurus2htmls – generates a HTML site (one file for each term)"}
+{"id": 412885, "section": "1", "name": "thesaurus2tex", "url": "/docs/linux/man/1-thesaurus2tex/", "title": "thesaurus2tex(1)", "description": "thesaurus2tex – ISO-Thesaurus completion and LaTeX translator"}
+{"id": 412886, "section": "1", "name": "thesaurustranslate", "url": "/docs/linux/man/1-thesaurustranslate/", "title": "thesaurusTranslate(1)", "description": "thesaurusTranslate – Change baselanguage of a thesaurus ISO..."}
+{"id": 412887, "section": "1", "name": "theta", "url": "/docs/linux/man/1-theta/", "title": "theta(1)", "description": "dsdp5 – semidefinite program solver"}
+{"id": 412888, "section": "1", "name": "thumbnailer-service", "url": "/docs/linux/man/1-thumbnailer-service/", "title": "thumbnailer-service(1)", "description": "thumbnailer-service – Thumbnailer service"}
+{"id": 412889, "section": "1", "name": "thumbor-config", "url": "/docs/linux/man/1-thumbor-config/", "title": "thumbor-config(1)", "description": "thumbor-config – Sample config file generator for Thumbor"}
+{"id": 412890, "section": "1", "name": "thumbor-doctor", "url": "/docs/linux/man/1-thumbor-doctor/", "title": "thumbor-doctor(1)", "description": "thumbor-doctor – diagnostic tool for Thumbor image service"}
+{"id": 412891, "section": "1", "name": "thumbor-url", "url": "/docs/linux/man/1-thumbor-url/", "title": "thumbor-url(1)", "description": "thumbor-url – Signed URL generator for Thumbor"}
+{"id": 412892, "section": "1", "name": "thumbor", "url": "/docs/linux/man/1-thumbor/", "title": "thumbor(1)", "description": "thumbor – Thumbnailing service"}
+{"id": 412893, "section": "1", "name": "tidyall", "url": "/docs/linux/man/1-tidyall/", "title": "tidyall(1)", "description": "tidyall – Your all-in-one code tidier and validator"}
+{"id": 412894, "section": "1", "name": "tidygff3", "url": "/docs/linux/man/1-tidygff3/", "title": "tidygff3(1)", "description": "tidygff3 – tidy GFF3 file"}
+{"id": 412895, "section": "1", "name": "tiff2jp2", "url": "/docs/linux/man/1-tiff2jp2/", "title": "tiff2jp2(1)", "description": "tiff2jp2 – convert TIFF to JPEG 2000."}
+{"id": 412896, "section": "1", "name": "tifffastcrop", "url": "/docs/linux/man/1-tifffastcrop/", "title": "tifffastcrop(1)", "description": "tifffastcrop takes a single-image TIFF file, reads the rectangular region of width w, length l, and top left corner at position (x,y) in pixels and stores it into a new file."}
+{"id": 412897, "section": "1", "name": "tiffmakemosaic", "url": "/docs/linux/man/1-tiffmakemosaic/", "title": "tiffmakemosaic(1)", "description": "tiffmakemosaic takes one or more single-image TIFF files and creates, for each one of these, a mosaic (if needed)."}
+{"id": 412898, "section": "1", "name": "tiffsplittiles", "url": "/docs/linux/man/1-tiffsplittiles/", "title": "tiffsplittiles(1)", "description": "tiffsplittiles opens file.tif and deals with its first image only (other images, if present, will be omitted)."}
+{"id": 412899, "section": "1", "name": "tifftodicom", "url": "/docs/linux/man/1-tifftodicom/", "title": "TIFFToDicom(1)", "description": "TIFFToDicom – Read a TIFF image input format file and create an image of a specified or appropriate SOP Class."}
+{"id": 412900, "section": "1", "name": "tiger-hash", "url": "/docs/linux/man/1-tiger-hash/", "title": "tiger-hash(1)", "description": "rhash – calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other message digests."}
+{"id": 412901, "section": "1", "name": "tigervncconfig", "url": "/docs/linux/man/1-tigervncconfig/", "title": "tigervncconfig(1)", "description": "tigervncconfig – configure and control a VNC server"}
+{"id": 412902, "section": "1", "name": "tigervncserver", "url": "/docs/linux/man/1-tigervncserver/", "title": "tigervncserver(1)", "description": "tigervncserver – start or stop a TigerVNC standalone server"}
+{"id": 412903, "section": "1", "name": "tightvncconnect", "url": "/docs/linux/man/1-tightvncconnect/", "title": "tightvncconnect(1)", "description": "vncconnect – connect a VNC server to a VNC viewer"}
+{"id": 412904, "section": "1", "name": "tightvncpasswd", "url": "/docs/linux/man/1-tightvncpasswd/", "title": "tightvncpasswd(1)", "description": "vncpasswd – set passwords for VNC server"}
+{"id": 412905, "section": "1", "name": "tightvncserver", "url": "/docs/linux/man/1-tightvncserver/", "title": "tightvncserver(1)", "description": "vncserver – a wrapper to launch an X server for VNC."}
+{"id": 412906, "section": "1", "name": "tigr-anomaly", "url": "/docs/linux/man/1-tigr-anomaly/", "title": "tigr-anomaly(1)", "description": "tigr-glimmer – The program lacks a description"}
+{"id": 412907, "section": "1", "name": "tigr-build-icm", "url": "/docs/linux/man/1-tigr-build-icm/", "title": "tigr-build-icm(1)", "description": "tigr-glimmer – Creates and outputs an interpolated Markov model(IMM)"}
+{"id": 412908, "section": "1", "name": "tigr-extract", "url": "/docs/linux/man/1-tigr-extract/", "title": "tigr-extract(1)", "description": "tigr-glimmer – Fine start/stop positions of genes in genome sequence"}
+{"id": 412909, "section": "1", "name": "tigr-glimmer", "url": "/docs/linux/man/1-tigr-glimmer/", "title": "tigr-glimmer(1)", "description": "tigr-glimmer – runs various programs of the TIGR Glimmer suite"}
+{"id": 412910, "section": "1", "name": "tigr-glimmer3", "url": "/docs/linux/man/1-tigr-glimmer3/", "title": "tigr-glimmer3(1)", "description": "tigr-glimmer – Find/Score potential genes in genome-file using the probability model in icm-file"}
+{"id": 412911, "section": "1", "name": "tigr-long-orfs", "url": "/docs/linux/man/1-tigr-long-orfs/", "title": "tigr-long-orfs(1)", "description": "long-orfs – Find/Score potential genes in genome-file using the probability model in icm-file"}
+{"id": 412912, "section": "1", "name": "tigr-run-glimmer3", "url": "/docs/linux/man/1-tigr-run-glimmer3/", "title": "tigr-run-glimmer3(1)", "description": "tigr-glimmer – Apply the suite of programs within glimmer3 to a a prokaryotic or archean genome."}
+{"id": 412913, "section": "1", "name": "tile4ms", "url": "/docs/linux/man/1-tile4ms/", "title": "tile4ms(1)", "description": "tile4ms – create a tile index Shape data set for use with MapServer's TILEINDEX feature"}
+{"id": 412914, "section": "1", "name": "tiled", "url": "/docs/linux/man/1-tiled/", "title": "tiled(1)", "description": "tiled – tile map editor"}
+{"id": 412915, "section": "1", "name": "tilt_analysis", "url": "/docs/linux/man/1-tilt_analysis/", "title": "tilt_analysis(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 412916, "section": "1", "name": "tilt_synthesis", "url": "/docs/linux/man/1-tilt_synthesis/", "title": "tilt_synthesis(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 412917, "section": "1", "name": "timed-process", "url": "/docs/linux/man/1-timed-process/", "title": "timed-process(1)", "description": "timed-process – Run background process for limited amount of time"}
+{"id": 412918, "section": "1", "name": "timelimit-netpipes", "url": "/docs/linux/man/1-timelimit-netpipes/", "title": "timelimit.netpipes(1)", "description": "timelimit.netpipes – limit execution time of foreground tasks"}
+{"id": 412919, "section": "1", "name": "timeshift-gtk", "url": "/docs/linux/man/1-timeshift-gtk/", "title": "timeshift-gtk(1)", "description": "Timeshift-gtk – manual page for Timeshift-gtk 25.12.4"}
+{"id": 412920, "section": "1", "name": "timeshift-launcher", "url": "/docs/linux/man/1-timeshift-launcher/", "title": "timeshift-launcher(1)", "description": "timeshift-launcher – a system restore utility"}
+{"id": 412921, "section": "1", "name": "timeshift", "url": "/docs/linux/man/1-timeshift/", "title": "timeshift(1)", "description": "Timeshift – manual page for Timeshift 25.12.4"}
+{"id": 412922, "section": "1", "name": "timew-annotate", "url": "/docs/linux/man/1-timew-annotate/", "title": "timew-annotate(1)", "description": "timew-annotate – add an annotation to intervals"}
+{"id": 412923, "section": "1", "name": "timew-cancel", "url": "/docs/linux/man/1-timew-cancel/", "title": "timew-cancel(1)", "description": "timew-cancel – cancel time tracking"}
+{"id": 412924, "section": "1", "name": "timew-chart", "url": "/docs/linux/man/1-timew-chart/", "title": "timew-chart(1)", "description": "timew-chart – display chart report"}
+{"id": 412925, "section": "1", "name": "timew-config", "url": "/docs/linux/man/1-timew-config/", "title": "timew-config(1)", "description": "timew-config – get and set Timewarrior configuration"}
+{"id": 412926, "section": "1", "name": "timew-continue", "url": "/docs/linux/man/1-timew-continue/", "title": "timew-continue(1)", "description": "timew-continue – resume tracking of existing interval"}
+{"id": 412927, "section": "1", "name": "timew-delete", "url": "/docs/linux/man/1-timew-delete/", "title": "timew-delete(1)", "description": "timew-delete – delete intervals"}
+{"id": 412928, "section": "1", "name": "timew-diagnostics", "url": "/docs/linux/man/1-timew-diagnostics/", "title": "timew-diagnostics(1)", "description": "timew-diagnostics – show diagnostic information"}
+{"id": 412929, "section": "1", "name": "timew-export", "url": "/docs/linux/man/1-timew-export/", "title": "timew-export(1)", "description": "timew-export – export tracked time in JSON"}
+{"id": 412930, "section": "1", "name": "timew-extensions", "url": "/docs/linux/man/1-timew-extensions/", "title": "timew-extensions(1)", "description": "timew-extensions – list available extensions"}
+{"id": 412931, "section": "1", "name": "timew-fill", "url": "/docs/linux/man/1-timew-fill/", "title": "timew-fill(1)", "description": "timew-fill – adjust intervals to fill in surrounding gaps"}
+{"id": 412932, "section": "1", "name": "timew-gaps", "url": "/docs/linux/man/1-timew-gaps/", "title": "timew-gaps(1)", "description": "timew-gaps – display time tracking gaps"}
+{"id": 412933, "section": "1", "name": "timew-get", "url": "/docs/linux/man/1-timew-get/", "title": "timew-get(1)", "description": "timew-get – display DOM values"}
+{"id": 412934, "section": "1", "name": "timew-help", "url": "/docs/linux/man/1-timew-help/", "title": "timew-help(1)", "description": "timew-help – display help"}
+{"id": 412935, "section": "1", "name": "timew-import", "url": "/docs/linux/man/1-timew-import/", "title": "timew-import(1)", "description": "timew-import – import time-tracking data from files"}
+{"id": 412936, "section": "1", "name": "timew-join", "url": "/docs/linux/man/1-timew-join/", "title": "timew-join(1)", "description": "timew-join – join intervals"}
+{"id": 412937, "section": "1", "name": "timew-lengthen", "url": "/docs/linux/man/1-timew-lengthen/", "title": "timew-lengthen(1)", "description": "timew-lengthen – lengthen intervals"}
+{"id": 412938, "section": "1", "name": "timew-modify", "url": "/docs/linux/man/1-timew-modify/", "title": "timew-modify(1)", "description": "timew-modify – change the range of an interval"}
+{"id": 412939, "section": "1", "name": "timew-move", "url": "/docs/linux/man/1-timew-move/", "title": "timew-move(1)", "description": "timew-move – change interval start-time"}
+{"id": 412940, "section": "1", "name": "timew-report", "url": "/docs/linux/man/1-timew-report/", "title": "timew-report(1)", "description": "timew-report – run an extension report"}
+{"id": 412941, "section": "1", "name": "timew-resize", "url": "/docs/linux/man/1-timew-resize/", "title": "timew-resize(1)", "description": "timew-resize – set interval duration"}
+{"id": 412942, "section": "1", "name": "timew-retag", "url": "/docs/linux/man/1-timew-retag/", "title": "timew-retag(1)", "description": "timew-retag – replace all tags in intervals"}
+{"id": 412943, "section": "1", "name": "timew-shorten", "url": "/docs/linux/man/1-timew-shorten/", "title": "timew-shorten(1)", "description": "timew-shorten – shorten intervals"}
+{"id": 412944, "section": "1", "name": "timew-show", "url": "/docs/linux/man/1-timew-show/", "title": "timew-show(1)", "description": "timew-show – display configuration"}
+{"id": 412945, "section": "1", "name": "timew-split", "url": "/docs/linux/man/1-timew-split/", "title": "timew-split(1)", "description": "timew-split – split intervals"}
+{"id": 412946, "section": "1", "name": "timew-start", "url": "/docs/linux/man/1-timew-start/", "title": "timew-start(1)", "description": "timew-start – start time tracking"}
+{"id": 412947, "section": "1", "name": "timew-stop", "url": "/docs/linux/man/1-timew-stop/", "title": "timew-stop(1)", "description": "timew-stop – stop time tracking"}
+{"id": 412948, "section": "1", "name": "timew-summary", "url": "/docs/linux/man/1-timew-summary/", "title": "timew-summary(1)", "description": "timew-summary – display a time-tracking summary"}
+{"id": 412949, "section": "1", "name": "timew-tag", "url": "/docs/linux/man/1-timew-tag/", "title": "timew-tag(1)", "description": "timew-tag – add tags to intervals"}
+{"id": 412950, "section": "1", "name": "timew-tags", "url": "/docs/linux/man/1-timew-tags/", "title": "timew-tags(1)", "description": "timew-tags – display a list of tags"}
+{"id": 412951, "section": "1", "name": "timew-track", "url": "/docs/linux/man/1-timew-track/", "title": "timew-track(1)", "description": "timew-track – add intervals to the database"}
+{"id": 412952, "section": "1", "name": "timew-undo", "url": "/docs/linux/man/1-timew-undo/", "title": "timew-undo(1)", "description": "timew-undo – revert Timewarrior commands"}
+{"id": 412953, "section": "1", "name": "timew-untag", "url": "/docs/linux/man/1-timew-untag/", "title": "timew-untag(1)", "description": "timew-untag – remove tags from intervals"}
+{"id": 412954, "section": "1", "name": "timew", "url": "/docs/linux/man/1-timew/", "title": "timew(1)", "description": "timew – a command line time tracker"}
+{"id": 412955, "section": "1", "name": "tin", "url": "/docs/linux/man/1-tin/", "title": "tin(1)", "description": "tin, rtin – Usenet newsreader"}
+{"id": 412956, "section": "1", "name": "tirex-backend-manager", "url": "/docs/linux/man/1-tirex-backend-manager/", "title": "tirex-backend-manager(1)", "description": "tirex-backend-manager – manages Tirex rendering backend workers"}
+{"id": 412957, "section": "1", "name": "tirex-batch", "url": "/docs/linux/man/1-tirex-batch/", "title": "tirex-batch(1)", "description": "tirex-batch – send rendering requests to tirex master"}
+{"id": 412958, "section": "1", "name": "tirex-check-config", "url": "/docs/linux/man/1-tirex-check-config/", "title": "tirex-check-config(1)", "description": "tirex-check-config – check Tirex config files"}
+{"id": 412959, "section": "1", "name": "tirex-master", "url": "/docs/linux/man/1-tirex-master/", "title": "tirex-master(1)", "description": "tirex-master – tirex master daemon"}
+{"id": 412960, "section": "1", "name": "tirex-rendering-control", "url": "/docs/linux/man/1-tirex-rendering-control/", "title": "tirex-rendering-control(1)", "description": "tirex-rendering-control – send messages to control rendering"}
+{"id": 412961, "section": "1", "name": "tirex-send", "url": "/docs/linux/man/1-tirex-send/", "title": "tirex-send(1)", "description": "tirex-send – send messages to a tirex daemon"}
+{"id": 412962, "section": "1", "name": "tirex-status", "url": "/docs/linux/man/1-tirex-status/", "title": "tirex-status(1)", "description": "tirex-status – show status of tirex master"}
+{"id": 412963, "section": "1", "name": "tirex-tiledir-check", "url": "/docs/linux/man/1-tirex-tiledir-check/", "title": "tirex-tiledir-check(1)", "description": "tirex-tiledir-check – check tile dir"}
+{"id": 412964, "section": "1", "name": "tirex-tiledir-stat", "url": "/docs/linux/man/1-tirex-tiledir-stat/", "title": "tirex-tiledir-stat(1)", "description": "tirex-tiledir-stat – display statistics about tile dir"}
+{"id": 412965, "section": "1", "name": "titanium-starter", "url": "/docs/linux/man/1-titanium-starter/", "title": "titanium-starter(1)", "description": "titanium-starter – creates a skeleton Titanium project"}
+{"id": 412966, "section": "1", "name": "tixindex", "url": "/docs/linux/man/1-tixindex/", "title": "tixindex(1)", "description": "tixindex – build tclIndex file for the Tix widgets"}
+{"id": 412967, "section": "1", "name": "tj3", "url": "/docs/linux/man/1-tj3/", "title": "tj3(1)", "description": "tj3 – schedules tj3 projects and generates reports"}
+{"id": 412968, "section": "1", "name": "tj3client", "url": "/docs/linux/man/1-tj3client/", "title": "tj3client(1)", "description": "tj3client – send commands and data to the TaskJuggler daemon"}
+{"id": 412969, "section": "1", "name": "tj3d", "url": "/docs/linux/man/1-tj3d/", "title": "tj3d(1)", "description": "tjd3 – the TaskJuggler daemon"}
+{"id": 412970, "section": "1", "name": "tj3man", "url": "/docs/linux/man/1-tj3man/", "title": "tj3man(1)", "description": "tj3man – get documentation for TaskJuggler keywords or generate user manual"}
+{"id": 412971, "section": "1", "name": "tj3ss_receiver", "url": "/docs/linux/man/1-tj3ss_receiver/", "title": "tj3ss_receiver(1)", "description": "tj3ss_receiver – receive filled-out status sheets via email"}
+{"id": 412972, "section": "1", "name": "tj3ss_sender", "url": "/docs/linux/man/1-tj3ss_sender/", "title": "tj3ss_sender(1)", "description": "tj3ss_sender – send out status sheets templates via email"}
+{"id": 412973, "section": "1", "name": "tj3ts_receiver", "url": "/docs/linux/man/1-tj3ts_receiver/", "title": "tj3ts_receiver(1)", "description": "tj3ts_receiver – receive filled-out time sheets via email"}
+{"id": 412974, "section": "1", "name": "tj3ts_sender", "url": "/docs/linux/man/1-tj3ts_sender/", "title": "tj3ts_sender(1)", "description": "tj3ts_sender – send out time sheets templates via email"}
+{"id": 412975, "section": "1", "name": "tj3ts_summary", "url": "/docs/linux/man/1-tj3ts_summary/", "title": "tj3ts_summary(1)", "description": "tj3ts_summary – send out individual copies and a summary of accepted time sheets"}
+{"id": 412976, "section": "1", "name": "tj3webd", "url": "/docs/linux/man/1-tj3webd/", "title": "tj3webd(1)", "description": "tj3webd – TaskJuggler reports web server"}
+{"id": 412977, "section": "1", "name": "tkcon", "url": "/docs/linux/man/1-tkcon/", "title": "tkcon(1)", "description": "tkcon – Tk console replacement"}
+{"id": 412978, "section": "1", "name": "tkdesk", "url": "/docs/linux/man/1-tkdesk/", "title": "tkdesk(1)", "description": "TkDesk – a Graphical File and Desktop Manager for the X Window System"}
+{"id": 412979, "section": "1", "name": "tkdict", "url": "/docs/linux/man/1-tkdict/", "title": "tkdict(1)", "description": "tkdict – a perl client for accessing network dictionary servers"}
+{"id": 412980, "section": "1", "name": "tkgate", "url": "/docs/linux/man/1-tkgate/", "title": "tkgate(1)", "description": "tkgate – Tcl/Tk based digital circuit editor and simulator"}
+{"id": 412981, "section": "1", "name": "tkill", "url": "/docs/linux/man/1-tkill/", "title": "tkill(1)", "description": "tkill – Terminate LAM on one node."}
+{"id": 412982, "section": "1", "name": "tkmore", "url": "/docs/linux/man/1-tkmore/", "title": "tkmore(1)", "description": "tkmore – a Perl/Tk based pager"}
+{"id": 412983, "section": "1", "name": "tkpod", "url": "/docs/linux/man/1-tkpod/", "title": "tkpod(1)", "description": "tkpod – Perl/Tk Pod browser"}
+{"id": 412984, "section": "1", "name": "tlswrapper-smtp", "url": "/docs/linux/man/1-tlswrapper-smtp/", "title": "tlswrapper-smtp(1)", "description": "tlswrapper-smtp – TLS encryption wrapper - smtp helper"}
+{"id": 412985, "section": "1", "name": "tlswrapper-tcp", "url": "/docs/linux/man/1-tlswrapper-tcp/", "title": "tlswrapper-tcp(1)", "description": "tlswrapper-tcp – TLS encryption wrapper - tcp client"}
+{"id": 412986, "section": "1", "name": "tlswrapper", "url": "/docs/linux/man/1-tlswrapper/", "title": "tlswrapper(1)", "description": "tlswrapper – TLS encryption wrapper"}
+{"id": 412987, "section": "1", "name": "tmap", "url": "/docs/linux/man/1-tmap/", "title": "tmap(1)", "description": "tmap – Predict and plot transmembrane segments in protein sequences"}
+{"id": 412988, "section": "1", "name": "tmx-explode", "url": "/docs/linux/man/1-tmx-explode/", "title": "tmx-explode(1)", "description": "tmx-explode – Explodes tmx files in a file per language"}
+{"id": 412989, "section": "1", "name": "tmx-postagger", "url": "/docs/linux/man/1-tmx-postagger/", "title": "tmx-POStagger(1)", "description": "tmx-POStagger – POStaggers translation units on a tmx file."}
+{"id": 412990, "section": "1", "name": "tmx-tokenize", "url": "/docs/linux/man/1-tmx-tokenize/", "title": "tmx-tokenize(1)", "description": "tmx-tokenize – Tokenizes translation units on a tmx file."}
+{"id": 412991, "section": "1", "name": "tmx2html", "url": "/docs/linux/man/1-tmx2html/", "title": "tmx2html(1)", "description": "tmx2html – Converts a TMX to an HTML formatted page"}
+{"id": 412992, "section": "1", "name": "tmx2tmx", "url": "/docs/linux/man/1-tmx2tmx/", "title": "tmx2tmx(1)", "description": "tmx2tmx – Utility to convert and filter TMX files"}
+{"id": 412993, "section": "1", "name": "tmxclean", "url": "/docs/linux/man/1-tmxclean/", "title": "tmxclean(1)", "description": "tmxclean – Simple tool to clean TMX files"}
+{"id": 412994, "section": "1", "name": "tmxgrep", "url": "/docs/linux/man/1-tmxgrep/", "title": "tmxgrep(1)", "description": "tmxgrep – grep translation units in a TMX file"}
+{"id": 412995, "section": "1", "name": "tmxrasterizer", "url": "/docs/linux/man/1-tmxrasterizer/", "title": "tmxrasterizer(1)", "description": "tmxrasterizer – renders a tile map to an image"}
+{"id": 412996, "section": "1", "name": "tmxsplit", "url": "/docs/linux/man/1-tmxsplit/", "title": "tmxsplit(1)", "description": "tmxsplit – Splits a TMX file several files, one for each language"}
+{"id": 412997, "section": "1", "name": "tmxuniq", "url": "/docs/linux/man/1-tmxuniq/", "title": "tmxuniq(1)", "description": "tmxuniq – removes duplicated translation units from TMXs"}
+{"id": 412998, "section": "1", "name": "tmxviewer", "url": "/docs/linux/man/1-tmxviewer/", "title": "tmxviewer(1)", "description": "tmxviewer – a simple tile map viewer"}
+{"id": 412999, "section": "1", "name": "tmxwc", "url": "/docs/linux/man/1-tmxwc/", "title": "tmxwc(1)", "description": "tmxwc – Gives statistics about tmx file."}
+{"id": 413000, "section": "1", "name": "tnat64", "url": "/docs/linux/man/1-tnat64/", "title": "tnat64(1)", "description": "tnat64 – Shell wrapper to simplify the use of the tnat64(8) library to transparently allow an application to connect to IPv4 hosts via NAT64 on IPv6-only systems when the application doesn't support IPv6 itself."}
+{"id": 413001, "section": "1", "name": "tntnet-defcomp", "url": "/docs/linux/man/1-tntnet-defcomp/", "title": "tntnet-defcomp(1)", "description": "tntnet – default components for tntnet(8)"}
+{"id": 413002, "section": "1", "name": "to_fasta-py", "url": "/docs/linux/man/1-to_fasta-py/", "title": "to_fasta.py(1)", "description": "to_fasta.py – Remove adapters and collapse reads from FASTQ to FASTA"}
+{"id": 413003, "section": "1", "name": "tobin", "url": "/docs/linux/man/1-tobin/", "title": "tobin(1)", "description": "tobin – convert a series of files into a series of macbinary files"}
+{"id": 413004, "section": "1", "name": "tofi-drun", "url": "/docs/linux/man/1-tofi-drun/", "title": "tofi-drun(1)", "description": "tofi – Tiny dynamic menu for Wayland, inspired by rofi(1) and dmenu(1)."}
+{"id": 413005, "section": "1", "name": "tofi-run", "url": "/docs/linux/man/1-tofi-run/", "title": "tofi-run(1)", "description": "tofi – Tiny dynamic menu for Wayland, inspired by rofi(1) and dmenu(1)."}
+{"id": 413006, "section": "1", "name": "tofi", "url": "/docs/linux/man/1-tofi/", "title": "tofi(1)", "description": "tofi – Tiny dynamic menu for Wayland, inspired by rofi(1) and dmenu(1)."}
+{"id": 413007, "section": "1", "name": "tog", "url": "/docs/linux/man/1-tog/", "title": "tog(1)", "description": "tog – Git repository browser"}
+{"id": 413008, "section": "1", "name": "togeomview", "url": "/docs/linux/man/1-togeomview/", "title": "togeomview(1)", "description": "togeomview – send commands or OOGL objects to geomview"}
+{"id": 413009, "section": "1", "name": "toggleglobalsitepackages", "url": "/docs/linux/man/1-toggleglobalsitepackages/", "title": "toggleglobalsitepackages(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 413010, "section": "1", "name": "togrimmformat", "url": "/docs/linux/man/1-togrimmformat/", "title": "toGrimmFormat(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 413011, "section": "1", "name": "toix", "url": "/docs/linux/man/1-toix/", "title": "toix(1)", "description": "flip, toms, toix – do newline conversions between **IX and MS-DOS"}
+{"id": 413012, "section": "1", "name": "tokens", "url": "/docs/linux/man/1-tokens/", "title": "tokens(1)", "description": "tokens, tokens.krb – Displays the issuer's tokens"}
+{"id": 413013, "section": "1", "name": "tomac", "url": "/docs/linux/man/1-tomac/", "title": "tomac(1)", "description": "tomac – Transmit files to the Mac"}
+{"id": 413014, "section": "1", "name": "tomf", "url": "/docs/linux/man/1-tomf/", "title": "tomf(1)", "description": "tomf – copies files to a multifile"}
+{"id": 413015, "section": "1", "name": "toms", "url": "/docs/linux/man/1-toms/", "title": "toms(1)", "description": "flip, toms, toix – do newline conversions between **IX and MS-DOS"}
+{"id": 413016, "section": "1", "name": "tomultifasta", "url": "/docs/linux/man/1-tomultifasta/", "title": "toMultiFastA(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 413017, "section": "1", "name": "tonedebug", "url": "/docs/linux/man/1-tonedebug/", "title": "tonedebug(1)", "description": "tonedebug – Test parameters for the libvpb programmable tone detector"}
+{"id": 413018, "section": "1", "name": "tonegen", "url": "/docs/linux/man/1-tonegen/", "title": "tonegen(1)", "description": "tonegen – Test the Voicetronix programmable tone generator"}
+{"id": 413019, "section": "1", "name": "tonetrain", "url": "/docs/linux/man/1-tonetrain/", "title": "tonetrain(1)", "description": "tonetrain – Analyse telephony signal tones for the libvpb programmable detector"}
+{"id": 413020, "section": "1", "name": "tool_mmap_read", "url": "/docs/linux/man/1-tool_mmap_read/", "title": "tool_mmap_read(1)", "description": "tool_mmap_read – A component of the tool database system (an alternative to the classic tooltable)"}
+{"id": 413021, "section": "1", "name": "tool_watch", "url": "/docs/linux/man/1-tool_watch/", "title": "tool_watch(1)", "description": "tool_watch – A component of the tool database system (an alternative to the classic tooltable)"}
+{"id": 413022, "section": "1", "name": "tooledit", "url": "/docs/linux/man/1-tooledit/", "title": "tooledit(1)", "description": "tooledit – tool table editor"}
+{"id": 413023, "section": "1", "name": "topal-fix-email", "url": "/docs/linux/man/1-topal-fix-email/", "title": "topal-fix-email(1)", "description": "topal – GPG/GnuPG and Alpine/Pine integration"}
+{"id": 413024, "section": "1", "name": "topal-fix-folder", "url": "/docs/linux/man/1-topal-fix-folder/", "title": "topal-fix-folder(1)", "description": "topal – GPG/GnuPG and Alpine/Pine integration"}
+{"id": 413025, "section": "1", "name": "topal", "url": "/docs/linux/man/1-topal/", "title": "topal(1)", "description": "topal – GPG/GnuPG and Alpine/Pine integration"}
+{"id": 413026, "section": "1", "name": "topcom-b_a", "url": "/docs/linux/man/1-topcom-b_a/", "title": "topcom-B_A(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413027, "section": "1", "name": "topcom-b_a_center", "url": "/docs/linux/man/1-topcom-b_a_center/", "title": "topcom-B_A_center(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413028, "section": "1", "name": "topcom-b_d", "url": "/docs/linux/man/1-topcom-b_d/", "title": "topcom-B_D(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413029, "section": "1", "name": "topcom-b_d_center", "url": "/docs/linux/man/1-topcom-b_d_center/", "title": "topcom-B_D_center(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413030, "section": "1", "name": "topcom-b_s", "url": "/docs/linux/man/1-topcom-b_s/", "title": "topcom-B_S(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413031, "section": "1", "name": "topcom-b_s_center", "url": "/docs/linux/man/1-topcom-b_s_center/", "title": "topcom-B_S_center(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413032, "section": "1", "name": "topcom-binomial", "url": "/docs/linux/man/1-topcom-binomial/", "title": "topcom-binomial(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413033, "section": "1", "name": "topcom-check", "url": "/docs/linux/man/1-topcom-check/", "title": "topcom-check(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413034, "section": "1", "name": "topcom-checkregularity", "url": "/docs/linux/man/1-topcom-checkregularity/", "title": "topcom-checkregularity(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413035, "section": "1", "name": "topcom-chiro2allfinetriangs", "url": "/docs/linux/man/1-topcom-chiro2allfinetriangs/", "title": "topcom-chiro2allfinetriangs(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413036, "section": "1", "name": "topcom-chiro2alltriangs", "url": "/docs/linux/man/1-topcom-chiro2alltriangs/", "title": "topcom-chiro2alltriangs(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413037, "section": "1", "name": "topcom-chiro2circuits", "url": "/docs/linux/man/1-topcom-chiro2circuits/", "title": "topcom-chiro2circuits(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413038, "section": "1", "name": "topcom-chiro2cocircuits", "url": "/docs/linux/man/1-topcom-chiro2cocircuits/", "title": "topcom-chiro2cocircuits(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413039, "section": "1", "name": "topcom-chiro2dual", "url": "/docs/linux/man/1-topcom-chiro2dual/", "title": "topcom-chiro2dual(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413040, "section": "1", "name": "topcom-chiro2finetriang", "url": "/docs/linux/man/1-topcom-chiro2finetriang/", "title": "topcom-chiro2finetriang(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413041, "section": "1", "name": "topcom-chiro2finetriangs", "url": "/docs/linux/man/1-topcom-chiro2finetriangs/", "title": "topcom-chiro2finetriangs(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413042, "section": "1", "name": "topcom-chiro2mintriang", "url": "/docs/linux/man/1-topcom-chiro2mintriang/", "title": "topcom-chiro2mintriang(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413043, "section": "1", "name": "topcom-chiro2nallfinetriangs", "url": "/docs/linux/man/1-topcom-chiro2nallfinetriangs/", "title": "topcom-chiro2nallfinetriangs(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413044, "section": "1", "name": "topcom-chiro2nalltriangs", "url": "/docs/linux/man/1-topcom-chiro2nalltriangs/", "title": "topcom-chiro2nalltriangs(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413045, "section": "1", "name": "topcom-chiro2ncircuits", "url": "/docs/linux/man/1-topcom-chiro2ncircuits/", "title": "topcom-chiro2ncircuits(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413046, "section": "1", "name": "topcom-chiro2ncocircuits", "url": "/docs/linux/man/1-topcom-chiro2ncocircuits/", "title": "topcom-chiro2ncocircuits(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
+{"id": 413047, "section": "1", "name": "topcom-chiro2nfinetriangs", "url": "/docs/linux/man/1-topcom-chiro2nfinetriangs/", "title": "topcom-chiro2nfinetriangs(1)", "description": "TOPCOM – Triangulations Of Point Configurations and Oriented Matroids"}
