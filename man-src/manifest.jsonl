@@ -116418,3 +116418,252 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "1", "name": "damapper", "url": "/docs/linux/man/1-damapper/", "title": "damapper(1)", "description": "damapper – long read to reference genome mapping tool"}
+{"id": 411614, "section": "1", "name": "darkice", "url": "/docs/linux/man/1-darkice/", "title": "darkice(1)", "description": "darkice – an icecast / shoutcast live audio streamer"}
+{"id": 411615, "section": "1", "name": "darts", "url": "/docs/linux/man/1-darts/", "title": "darts(1)", "description": "darts – program to do common prefix search interactively"}
+{"id": 411616, "section": "1", "name": "dattofoam", "url": "/docs/linux/man/1-dattofoam/", "title": "datToFoam(1)", "description": "datToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411617, "section": "1", "name": "dawgdic-build", "url": "/docs/linux/man/1-dawgdic-build/", "title": "dawgdic-build(1)", "description": "dawgdic-build – build a DAWG-based dictionary"}
+{"id": 411618, "section": "1", "name": "dawgdic-find", "url": "/docs/linux/man/1-dawgdic-find/", "title": "dawgdic-find(1)", "description": "dawgdic-find – find words in a DAWG-based dictionary"}
+{"id": 411619, "section": "1", "name": "dbeacon", "url": "/docs/linux/man/1-dbeacon/", "title": "dbeacon(1)", "description": "dbeacon – Distributed IPv4/IPv6 multicast beacon"}
+{"id": 411620, "section": "1", "name": "dbf2mysql", "url": "/docs/linux/man/1-dbf2mysql/", "title": "dbf2mysql(1)", "description": "dbf2mysql, mysql2dbf – convert between xBase and MySQL databases"}
+{"id": 411621, "section": "1", "name": "dbusxx-introspect", "url": "/docs/linux/man/1-dbusxx-introspect/", "title": "dbusxx-introspect(1)", "description": "dbusxx-introspect – produce D-Bus XML interface descriptions."}
+{"id": 411622, "section": "1", "name": "dbusxx-xml2cpp", "url": "/docs/linux/man/1-dbusxx-xml2cpp/", "title": "dbusxx-xml2cpp(1)", "description": "dbusxx-xml2cpp – generate proxy and adapter interfaces."}
+{"id": 411623, "section": "1", "name": "dcm-dump", "url": "/docs/linux/man/1-dcm-dump/", "title": "dcm-dump(1)", "description": "dcm-dump – print metadata content of DICOM PS3.10 file to standard output"}
+{"id": 411624, "section": "1", "name": "dcm-getframe", "url": "/docs/linux/man/1-dcm-getframe/", "title": "dcm-getframe(1)", "description": "dcm-getframe – print a frame from a DICOM PS3.10 file to standard output"}
+{"id": 411625, "section": "1", "name": "dcm2niibatch", "url": "/docs/linux/man/1-dcm2niibatch/", "title": "dcm2niibatch(1)", "description": "dcm2niibatch – DICOM to NifTI batch converter"}
+{"id": 411626, "section": "1", "name": "dcm2niix", "url": "/docs/linux/man/1-dcm2niix/", "title": "dcm2niix(1)", "description": "dcm2niix – DICOM to NifTI converter"}
+{"id": 411627, "section": "1", "name": "dcm_add_fragments", "url": "/docs/linux/man/1-dcm_add_fragments/", "title": "dcm_add_fragments(1)", "description": "dcm_add_fragments – Dump element from DICOM file to another"}
+{"id": 411628, "section": "1", "name": "dcm_create_object", "url": "/docs/linux/man/1-dcm_create_object/", "title": "dcm_create_object(1)", "description": "dcm_create_object – Create a object in a DICOM File"}
+{"id": 411629, "section": "1", "name": "dcm_ctnto10", "url": "/docs/linux/man/1-dcm_ctnto10/", "title": "dcm_ctnto10(1)", "description": "dcm_ctnto10 – Convert a CTN DICOM file to Part 10 conforming format."}
+{"id": 411630, "section": "1", "name": "dcm_diff", "url": "/docs/linux/man/1-dcm_diff/", "title": "dcm_diff(1)", "description": "dcm_diff – Compare the attributes in two DICOM files."}
+{"id": 411631, "section": "1", "name": "dcm_dump_compressed", "url": "/docs/linux/man/1-dcm_dump_compressed/", "title": "dcm_dump_compressed(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411632, "section": "1", "name": "dcm_dump_element", "url": "/docs/linux/man/1-dcm_dump_element/", "title": "dcm_dump_element(1)", "description": "dcm_dump_element – Dump element from a DICOM file into to another"}
+{"id": 411633, "section": "1", "name": "dcm_dump_file", "url": "/docs/linux/man/1-dcm_dump_file/", "title": "dcm_dump_file(1)", "description": "dcm_dump_file – Dump the contents of a DICOM File"}
+{"id": 411634, "section": "1", "name": "dcm_make_object", "url": "/docs/linux/man/1-dcm_make_object/", "title": "dcm_make_object(1)", "description": "dcm_make_object – Make a DICOM information object from an ASCII description."}
+{"id": 411635, "section": "1", "name": "dcm_map_to_8", "url": "/docs/linux/man/1-dcm_map_to_8/", "title": "dcm_map_to_8(1)", "description": "dcm_map_to_8 – map original pixel data (10, 12 bit) to 8 bit"}
+{"id": 411636, "section": "1", "name": "dcm_mask_image", "url": "/docs/linux/man/1-dcm_mask_image/", "title": "dcm_mask_image(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411637, "section": "1", "name": "dcm_modify_elements", "url": "/docs/linux/man/1-dcm_modify_elements/", "title": "dcm_modify_elements(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411638, "section": "1", "name": "dcm_modify_object", "url": "/docs/linux/man/1-dcm_modify_object/", "title": "dcm_modify_object(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411639, "section": "1", "name": "dcm_print_dictionary", "url": "/docs/linux/man/1-dcm_print_dictionary/", "title": "dcm_print_dictionary(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411640, "section": "1", "name": "dcm_resize", "url": "/docs/linux/man/1-dcm_resize/", "title": "dcm_resize(1)", "description": "dcm_resize – Resize a DICOM image"}
+{"id": 411641, "section": "1", "name": "dcm_rm_element", "url": "/docs/linux/man/1-dcm_rm_element/", "title": "dcm_rm_element(1)", "description": "dcm_rm_element – Remove an element from a DICOM file"}
+{"id": 411642, "section": "1", "name": "dcm_rm_group", "url": "/docs/linux/man/1-dcm_rm_group/", "title": "dcm_rm_group(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411643, "section": "1", "name": "dcm_snoop", "url": "/docs/linux/man/1-dcm_snoop/", "title": "dcm_snoop(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411644, "section": "1", "name": "dcm_strip_odd_groups", "url": "/docs/linux/man/1-dcm_strip_odd_groups/", "title": "dcm_strip_odd_groups(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411645, "section": "1", "name": "dcm_template", "url": "/docs/linux/man/1-dcm_template/", "title": "dcm_template(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411646, "section": "1", "name": "dcm_to_html", "url": "/docs/linux/man/1-dcm_to_html/", "title": "dcm_to_html(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411647, "section": "1", "name": "dcm_to_text", "url": "/docs/linux/man/1-dcm_to_text/", "title": "dcm_to_text(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411648, "section": "1", "name": "dcm_verify", "url": "/docs/linux/man/1-dcm_verify/", "title": "dcm_verify(1)", "description": "dcm_verify – Verify DICOM File"}
+{"id": 411649, "section": "1", "name": "dcm_vr_patterns", "url": "/docs/linux/man/1-dcm_vr_patterns/", "title": "dcm_vr_patterns(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411650, "section": "1", "name": "dcm_x_disp", "url": "/docs/linux/man/1-dcm_x_disp/", "title": "dcm_x_disp(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411651, "section": "1", "name": "dcmedit", "url": "/docs/linux/man/1-dcmedit/", "title": "dcmedit(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411652, "section": "1", "name": "dcminfo", "url": "/docs/linux/man/1-dcminfo/", "title": "dcminfo(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411653, "section": "1", "name": "ddsperf", "url": "/docs/linux/man/1-ddsperf/", "title": "ddsperf(1)", "description": "ddsperf – DDS performance measuring"}
+{"id": 411654, "section": "1", "name": "ddstool", "url": "/docs/linux/man/1-ddstool/", "title": "ddstool(1)", "description": "ddstool – simple shell script to manage dds tapes"}
+{"id": 411655, "section": "1", "name": "ddtc", "url": "/docs/linux/man/1-ddtc/", "title": "ddtc(1)", "description": "ddtc – ddts client tool to help translators and reviewers."}
+{"id": 411656, "section": "1", "name": "debsecan", "url": "/docs/linux/man/1-debsecan/", "title": "debsecan(1)", "description": "debsecan – Debian Security Analyzer"}
+{"id": 411657, "section": "1", "name": "debsigs", "url": "/docs/linux/man/1-debsigs/", "title": "debsigs(1)", "description": "debsigs – process signatures in .deb packages"}
+{"id": 411658, "section": "1", "name": "debsigs-autosign", "url": "/docs/linux/man/1-debsigs-autosign/", "title": "debsigs-autosign(1)", "description": "debsigs-autosign – batch-sign Debian package files"}
+{"id": 411659, "section": "1", "name": "debsigs-installer", "url": "/docs/linux/man/1-debsigs-installer/", "title": "debsigs-installer(1)", "description": "debsigs-installer – process signatures in .deb packages"}
+{"id": 411660, "section": "1", "name": "debsigs-signchanges", "url": "/docs/linux/man/1-debsigs-signchanges/", "title": "debsigs-signchanges(1)", "description": "debsigs-signchanges – cryptographically sign Debian packages based on package changes file"}
+{"id": 411661, "section": "1", "name": "debugperl", "url": "/docs/linux/man/1-debugperl/", "title": "debugperl(1)", "description": "perl – The Perl 5 language interpreter"}
+{"id": 411662, "section": "1", "name": "decode_teergrube", "url": "/docs/linux/man/1-decode_teergrube/", "title": "decode_teergrube(1)", "description": "decode_teergrube – reveal the sender of a sugarplum teergrube address"}
+{"id": 411663, "section": "1", "name": "decomposepar", "url": "/docs/linux/man/1-decomposepar/", "title": "decomposePar(1)", "description": "decomposePar – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411664, "section": "1", "name": "deformedgeom", "url": "/docs/linux/man/1-deformedgeom/", "title": "deformedGeom(1)", "description": "deformedGeom – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411665, "section": "1", "name": "delly", "url": "/docs/linux/man/1-delly/", "title": "delly(1)", "description": "Delly – call, discover and genotype structural variants"}
+{"id": 411666, "section": "1", "name": "demux", "url": "/docs/linux/man/1-demux/", "title": "demux(1)", "description": "demux – Convert XPLOR distance restraints to Gromacs format"}
+{"id": 411667, "section": "1", "name": "detachtty", "url": "/docs/linux/man/1-detachtty/", "title": "detachtty(1)", "description": "detachtty, attachtty – run an interactive program with io to a unix-domain socket"}
+{"id": 411668, "section": "1", "name": "devcal", "url": "/docs/linux/man/1-devcal/", "title": "devcal(1)", "description": "devcal – An FM deviation calibration utility for the SvxLink system"}
+{"id": 411669, "section": "1", "name": "dfarc", "url": "/docs/linux/man/1-dfarc/", "title": "dfarc(1)", "description": "dfarc – An integrated frontend and .dmod installer."}
+{"id": 411670, "section": "1", "name": "dfm-burner", "url": "/docs/linux/man/1-dfm-burner/", "title": "dfm-burner(1)", "description": "dfm-burner – optical disc burning tool for DDE"}
+{"id": 411671, "section": "1", "name": "dfm-searcher", "url": "/docs/linux/man/1-dfm-searcher/", "title": "dfm-searcher(1)", "description": "dfm-searcher – file search tool for DDE"}
+{"id": 411672, "section": "1", "name": "dh-make-r", "url": "/docs/linux/man/1-dh-make-r/", "title": "dh-make-R(1)", "description": "dh-make-R – prepare Debian packaging for an original source archive of R software"}
+{"id": 411673, "section": "1", "name": "dh-update-r", "url": "/docs/linux/man/1-dh-update-r/", "title": "dh-update-R(1)", "description": "dh-update-R – Updates d/control for a debian R package"}
+{"id": 411674, "section": "1", "name": "dh_elpa", "url": "/docs/linux/man/1-dh_elpa/", "title": "dh_elpa(1)", "description": "dh_elpa – install emacs lisp packages into package build directories"}
+{"id": 411675, "section": "1", "name": "dh_elpa_test", "url": "/docs/linux/man/1-dh_elpa_test/", "title": "dh_elpa_test(1)", "description": "dh_elpa_test – run ELPA package testsuites"}
+{"id": 411676, "section": "1", "name": "dh_germinate_clean", "url": "/docs/linux/man/1-dh_germinate_clean/", "title": "dh_germinate_clean(1)", "description": "dh_germinate_clean – clean up files left by germinate-update-metapackage"}
+{"id": 411677, "section": "1", "name": "dh_germinate_metapackage", "url": "/docs/linux/man/1-dh_germinate_metapackage/", "title": "dh_germinate_metapackage(1)", "description": "dh_germinate_metapackage – create metapackages based on seeds"}
+{"id": 411678, "section": "1", "name": "dh_lua", "url": "/docs/linux/man/1-dh_lua/", "title": "dh_lua(1)", "description": "dh_lua – postprocess a lua package"}
+{"id": 411679, "section": "1", "name": "dh_make", "url": "/docs/linux/man/1-dh_make/", "title": "dh_make(1)", "description": "dh_make – prepare upstream source for Debian packaging"}
+{"id": 411680, "section": "1", "name": "dh_makefont", "url": "/docs/linux/man/1-dh_makefont/", "title": "dh_makefont(1)", "description": "dh_makefont – Debian Font packaging helper"}
+{"id": 411681, "section": "1", "name": "dhelp", "url": "/docs/linux/man/1-dhelp/", "title": "dhelp(1)", "description": "dhelp – Debian online help"}
+{"id": 411682, "section": "1", "name": "dht_bootstrap", "url": "/docs/linux/man/1-dht_bootstrap/", "title": "DHT_bootstrap(1)", "description": "DHT_bootstrap – A simple DHT bootstrap node"}
+{"id": 411683, "section": "1", "name": "diamond", "url": "/docs/linux/man/1-diamond/", "title": "diamond(1)", "description": "diamond – accelerated BLAST compatible local sequence aligner"}
+{"id": 411684, "section": "1", "name": "diamond-aligner", "url": "/docs/linux/man/1-diamond-aligner/", "title": "diamond-aligner(1)", "description": "diamond – accelerated BLAST compatible local sequence aligner"}
+{"id": 411685, "section": "1", "name": "dicom_echo", "url": "/docs/linux/man/1-dicom_echo/", "title": "dicom_echo(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411686, "section": "1", "name": "dicp", "url": "/docs/linux/man/1-dicp/", "title": "dicp(1)", "description": "dish – tool for parallel sysadmin of multiple hosts"}
+{"id": 411687, "section": "1", "name": "diction", "url": "/docs/linux/man/1-diction/", "title": "diction(1)", "description": "diction – print wordy and commonly misused phrases in sentences"}
+{"id": 411688, "section": "1", "name": "didiwiki", "url": "/docs/linux/man/1-didiwiki/", "title": "didiwiki(1)", "description": "ciwiki – simple wiki implementation with built-in webserver"}
+{"id": 411689, "section": "1", "name": "diff-cover", "url": "/docs/linux/man/1-diff-cover/", "title": "diff-cover(1)", "description": "diff-cover – find diff lines that need test coverage"}
+{"id": 411690, "section": "1", "name": "diff-quality", "url": "/docs/linux/man/1-diff-quality/", "title": "diff-quality(1)", "description": "diff-quality – find diff lines with quality violations"}
+{"id": 411691, "section": "1", "name": "dirconv", "url": "/docs/linux/man/1-dirconv/", "title": "dirconv(1)", "description": "dirconv – locate and transcode mixed-encoding file names"}
+{"id": 411692, "section": "1", "name": "dircproxy", "url": "/docs/linux/man/1-dircproxy/", "title": "dircproxy(1)", "description": "dircproxy – Detachable Internal Relay Chat Proxy Server"}
+{"id": 411693, "section": "1", "name": "dircproxy-crypt", "url": "/docs/linux/man/1-dircproxy-crypt/", "title": "dircproxy-crypt(1)", "description": "dircproxy-crypt – Generate encrypted password for dircproxy"}
+{"id": 411694, "section": "1", "name": "dirfile2ascii", "url": "/docs/linux/man/1-dirfile2ascii/", "title": "dirfile2ascii(1)", "description": "dirfile2ascii – output dirfile database vectors as ASCII text"}
+{"id": 411695, "section": "1", "name": "dirflip", "url": "/docs/linux/man/1-dirflip/", "title": "dirflip(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411696, "section": "1", "name": "dirgen", "url": "/docs/linux/man/1-dirgen/", "title": "dirgen(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411697, "section": "1", "name": "dirmerge", "url": "/docs/linux/man/1-dirmerge/", "title": "dirmerge(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411698, "section": "1", "name": "dirorder", "url": "/docs/linux/man/1-dirorder/", "title": "dirorder(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411699, "section": "1", "name": "dirstat", "url": "/docs/linux/man/1-dirstat/", "title": "dirstat(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411700, "section": "1", "name": "dish", "url": "/docs/linux/man/1-dish/", "title": "dish(1)", "description": "dish – tool for parallel sysadmin of multiple hosts"}
+{"id": 411701, "section": "1", "name": "djxl", "url": "/docs/linux/man/1-djxl/", "title": "djxl(1)", "description": "djxl – manual page for djxl 0.11.2"}
+{"id": 411702, "section": "1", "name": "dleyna-renderer-service", "url": "/docs/linux/man/1-dleyna-renderer-service/", "title": "dleyna-renderer-service(1)", "description": "dleyna-renderer-service – Accessing DLNA renderers on the network"}
+{"id": 411703, "section": "1", "name": "dleyna-server-service", "url": "/docs/linux/man/1-dleyna-server-service/", "title": "dleyna-server-service(1)", "description": "dleyna-server-service – Accessing DLNA media servers on the network"}
+{"id": 411704, "section": "1", "name": "dlg", "url": "/docs/linux/man/1-dlg/", "title": "dlg(1)", "description": "dlg – DFA Lexical Analyzer Generator"}
+{"id": 411705, "section": "1", "name": "dll", "url": "/docs/linux/man/1-dll/", "title": "dll(1)", "description": "dll – A user-program downloader for the RCX."}
+{"id": 411706, "section": "1", "name": "dlocate", "url": "/docs/linux/man/1-dlocate/", "title": "dlocate(1)", "description": "dlocate – view debian package information"}
+{"id": 411707, "section": "1", "name": "dmg2img", "url": "/docs/linux/man/1-dmg2img/", "title": "dmg2img(1)", "description": "dmg2img – convert compressed dmg to standard (hfsplus) image disk files"}
+{"id": 411708, "section": "1", "name": "dns2tcpc", "url": "/docs/linux/man/1-dns2tcpc/", "title": "dns2tcpc(1)", "description": "dns2tcpc – A tunneling tool that encapsulate TCP traffic over DNS."}
+{"id": 411709, "section": "1", "name": "dns2tcpd", "url": "/docs/linux/man/1-dns2tcpd/", "title": "dns2tcpd(1)", "description": "dns2tcpd – A tunneling tool that encapsulate TCP traffic over DNS."}
+{"id": 411710, "section": "1", "name": "dnscap", "url": "/docs/linux/man/1-dnscap/", "title": "dnscap(1)", "description": "dnscap – DNS network traffic capture utility"}
+{"id": 411711, "section": "1", "name": "dnscap-rssm-rssac002", "url": "/docs/linux/man/1-dnscap-rssm-rssac002/", "title": "dnscap-rssm-rssac002(1)", "description": "dnscap-rssm-rssac002 – Combine RSSAC002v3 YAML files"}
+{"id": 411712, "section": "1", "name": "dnsfoam", "url": "/docs/linux/man/1-dnsfoam/", "title": "dnsFoam(1)", "description": "dnsFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411713, "section": "1", "name": "dnsmap", "url": "/docs/linux/man/1-dnsmap/", "title": "dnsmap(1)", "description": "dnsmap – scan for subdomains using bruteforcing techniques"}
+{"id": 411714, "section": "1", "name": "dnsmap-bulk", "url": "/docs/linux/man/1-dnsmap-bulk/", "title": "dnsmap-bulk(1)", "description": "dnsmap-bulk – mass scan using dnsmap"}
+{"id": 411715, "section": "1", "name": "doas", "url": "/docs/linux/man/1-doas/", "title": "doas(1)", "description": "doas – execute commands as another user"}
+{"id": 411716, "section": "1", "name": "dokuwiki-addsite", "url": "/docs/linux/man/1-dokuwiki-addsite/", "title": "dokuwiki-addsite(1)", "description": "dokuwiki-addsite – Create a new site driven by DokuWiki"}
+{"id": 411717, "section": "1", "name": "dokuwiki-delsite", "url": "/docs/linux/man/1-dokuwiki-delsite/", "title": "dokuwiki-delsite(1)", "description": "dokuwiki-delsite – Remove and existing site driven by DokuWiki"}
+{"id": 411718, "section": "1", "name": "donkey", "url": "/docs/linux/man/1-donkey/", "title": "donkey(1)", "description": "donkey – alternative for S/KEY's \"key\" command."}
+{"id": 411719, "section": "1", "name": "dotextwrap", "url": "/docs/linux/man/1-dotextwrap/", "title": "dotextwrap(1)", "description": "dotextwrap – line-folding (text-wrapping) filter program with i18n support"}
+{"id": 411720, "section": "1", "name": "dpe", "url": "/docs/linux/man/1-dpe/", "title": "dpe(1)", "description": "terminate – Complex SVs using double paired-end signatures"}
+{"id": 411721, "section": "1", "name": "dpkg-checkdeps", "url": "/docs/linux/man/1-dpkg-checkdeps/", "title": "dpkg-checkdeps(1)", "description": "dpkg-checkdeps.rb – Utility to check deb dependency"}
+{"id": 411722, "section": "1", "name": "dpkg-ruby", "url": "/docs/linux/man/1-dpkg-ruby/", "title": "dpkg-ruby(1)", "description": "dpkg-ruby – Utility to read a dpkg style db file, dpkg-awk clone"}
+{"id": 411723, "section": "1", "name": "dpmdymfoam", "url": "/docs/linux/man/1-dpmdymfoam/", "title": "DPMDyMFoam(1)", "description": "DPMDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411724, "section": "1", "name": "dpmfoam", "url": "/docs/linux/man/1-dpmfoam/", "title": "DPMFoam(1)", "description": "DPMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411725, "section": "1", "name": "draw-tree", "url": "/docs/linux/man/1-draw-tree/", "title": "draw-tree(1)", "description": "draw-tree – Draw NEWICK (and some other) formatted files."}
+{"id": 411726, "section": "1", "name": "drc", "url": "/docs/linux/man/1-drc/", "title": "drc(1)", "description": "drc – a program for acoustic compensation of audio systems"}
+{"id": 411727, "section": "1", "name": "driftfluxfoam", "url": "/docs/linux/man/1-driftfluxfoam/", "title": "driftFluxFoam(1)", "description": "driftFluxFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411728, "section": "1", "name": "dsh", "url": "/docs/linux/man/1-dsh/", "title": "dsh(1)", "description": "dsh – Distributed shell, or dancer's shell"}
+{"id": 411729, "section": "1", "name": "dsmcfoam", "url": "/docs/linux/man/1-dsmcfoam/", "title": "dsmcFoam(1)", "description": "dsmcFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411730, "section": "1", "name": "dsmcinitialise", "url": "/docs/linux/man/1-dsmcinitialise/", "title": "dsmcInitialise(1)", "description": "dsmcInitialise – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411731, "section": "1", "name": "dtblint", "url": "/docs/linux/man/1-dtblint/", "title": "dtblint(1)", "description": "dtblint – Run some lints on a device tree file"}
+{"id": 411732, "section": "1", "name": "duc", "url": "/docs/linux/man/1-duc/", "title": "duc(1)", "description": "duc – index, query and graph disk usage"}
+{"id": 411733, "section": "1", "name": "duc-nox", "url": "/docs/linux/man/1-duc-nox/", "title": "duc-nox(1)", "description": "duc – index, query and graph disk usage"}
+{"id": 411734, "section": "1", "name": "dump_commit_requests", "url": "/docs/linux/man/1-dump_commit_requests/", "title": "dump_commit_requests(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411735, "section": "1", "name": "dump_xsettings", "url": "/docs/linux/man/1-dump_xsettings/", "title": "dump_xsettings(1)", "description": "dump_xsettings – prints X11 application settings from an XSETTINGS provider"}
+{"id": 411736, "section": "1", "name": "dumppdf", "url": "/docs/linux/man/1-dumppdf/", "title": "dumppdf(1)", "description": "dumppdf – dumps internal contents of a PDF files"}
+{"id": 411737, "section": "1", "name": "dumpsexp", "url": "/docs/linux/man/1-dumpsexp/", "title": "dumpsexp(1)", "description": "dumpsexp – Debug tool for S-expressions"}
+{"id": 411738, "section": "1", "name": "dune", "url": "/docs/linux/man/1-dune/", "title": "dune(1)", "description": "dune – composable build system for OCaml"}
+{"id": 411739, "section": "1", "name": "dune-build", "url": "/docs/linux/man/1-dune-build/", "title": "dune-build(1)", "description": "dune-build – Build the given targets, or the default ones if none are given."}
+{"id": 411740, "section": "1", "name": "dune-cache", "url": "/docs/linux/man/1-dune-cache/", "title": "dune-cache(1)", "description": "dune-cache – Manage Dune's shared cache of build artifacts."}
+{"id": 411741, "section": "1", "name": "dune-clean", "url": "/docs/linux/man/1-dune-clean/", "title": "dune-clean(1)", "description": "dune-clean – Clean the project."}
+{"id": 411742, "section": "1", "name": "dune-describe", "url": "/docs/linux/man/1-dune-describe/", "title": "dune-describe(1)", "description": "dune-describe – Describe the workspace."}
+{"id": 411743, "section": "1", "name": "dune-diagnostics", "url": "/docs/linux/man/1-dune-diagnostics/", "title": "dune-diagnostics(1)", "description": "dune-diagnostics – Fetch and return errors from the current build."}
+{"id": 411744, "section": "1", "name": "dune-exec", "url": "/docs/linux/man/1-dune-exec/", "title": "dune-exec(1)", "description": "dune-exec – Execute a command in a similar environment as if installation was performed."}
+{"id": 411745, "section": "1", "name": "dune-external-lib-deps", "url": "/docs/linux/man/1-dune-external-lib-deps/", "title": "dune-external-lib-deps(1)", "description": "dune-external-lib-deps – Moved to dune describe external-lib-deps."}
+{"id": 411746, "section": "1", "name": "dune-fmt", "url": "/docs/linux/man/1-dune-fmt/", "title": "dune-fmt(1)", "description": "dune-fmt – Format source code."}
+{"id": 411747, "section": "1", "name": "dune-format-dune-file", "url": "/docs/linux/man/1-dune-format-dune-file/", "title": "dune-format-dune-file(1)", "description": "dune-format-dune-file – Format dune files."}
+{"id": 411748, "section": "1", "name": "dune-help", "url": "/docs/linux/man/1-dune-help/", "title": "dune-help(1)", "description": "dune-help – Additional Dune help."}
+{"id": 411749, "section": "1", "name": "dune-init", "url": "/docs/linux/man/1-dune-init/", "title": "dune-init(1)", "description": "dune-init – Command group for initializing Dune components."}
+{"id": 411750, "section": "1", "name": "dune-install", "url": "/docs/linux/man/1-dune-install/", "title": "dune-install(1)", "description": "dune-install – Install packages defined in the workspace."}
+{"id": 411751, "section": "1", "name": "dune-installed-libraries", "url": "/docs/linux/man/1-dune-installed-libraries/", "title": "dune-installed-libraries(1)", "description": "dune-installed-libraries – Print out libraries installed on the system."}
+{"id": 411752, "section": "1", "name": "dune-internal", "url": "/docs/linux/man/1-dune-internal/", "title": "dune-internal(1)", "description": "dune-internal"}
+{"id": 411753, "section": "1", "name": "dune-monitor", "url": "/docs/linux/man/1-dune-monitor/", "title": "dune-monitor(1)", "description": "dune-monitor – Connect to a Dune RPC server and monitor it."}
+{"id": 411754, "section": "1", "name": "dune-ocaml", "url": "/docs/linux/man/1-dune-ocaml/", "title": "dune-ocaml(1)", "description": "dune-ocaml – Command group related to OCaml."}
+{"id": 411755, "section": "1", "name": "dune-ocaml-merlin", "url": "/docs/linux/man/1-dune-ocaml-merlin/", "title": "dune-ocaml-merlin(1)", "description": "dune-ocaml-merlin – Start a merlin configuration server."}
+{"id": 411756, "section": "1", "name": "dune-package", "url": "/docs/linux/man/1-dune-package/", "title": "dune-package(1)", "description": "dune-package – Experimental package management"}
+{"id": 411757, "section": "1", "name": "dune-pkg", "url": "/docs/linux/man/1-dune-pkg/", "title": "dune-pkg(1)", "description": "dune-pkg – Experimental package management"}
+{"id": 411758, "section": "1", "name": "dune-printenv", "url": "/docs/linux/man/1-dune-printenv/", "title": "dune-printenv(1)", "description": "dune-printenv – An alias for env."}
+{"id": 411759, "section": "1", "name": "dune-promote", "url": "/docs/linux/man/1-dune-promote/", "title": "dune-promote(1)", "description": "dune-promote – An alias for promotion apply."}
+{"id": 411760, "section": "1", "name": "dune-promotion", "url": "/docs/linux/man/1-dune-promotion/", "title": "dune-promotion(1)", "description": "dune-promotion – Control how changes are propagated back to source code."}
+{"id": 411761, "section": "1", "name": "dune-rocq", "url": "/docs/linux/man/1-dune-rocq/", "title": "dune-rocq(1)", "description": "dune-rocq – Command group related to Rocq."}
+{"id": 411762, "section": "1", "name": "dune-rpc", "url": "/docs/linux/man/1-dune-rpc/", "title": "dune-rpc(1)", "description": "dune-rpc – Dune's RPC mechanism. Experimental."}
+{"id": 411763, "section": "1", "name": "dune-rules", "url": "/docs/linux/man/1-dune-rules/", "title": "dune-rules(1)", "description": "dune-rules – Dump rules."}
+{"id": 411764, "section": "1", "name": "dune-runtest", "url": "/docs/linux/man/1-dune-runtest/", "title": "dune-runtest(1)", "description": "dune-runtest – Run tests."}
+{"id": 411765, "section": "1", "name": "dune-show", "url": "/docs/linux/man/1-dune-show/", "title": "dune-show(1)", "description": "dune-show – Command group for showing information about the workspace"}
+{"id": 411766, "section": "1", "name": "dune-shutdown", "url": "/docs/linux/man/1-dune-shutdown/", "title": "dune-shutdown(1)", "description": "dune-shutdown – Cancel and shutdown any builds in the current workspace."}
+{"id": 411767, "section": "1", "name": "dune-subst", "url": "/docs/linux/man/1-dune-subst/", "title": "dune-subst(1)", "description": "dune-subst – Substitute watermarks in source files."}
+{"id": 411768, "section": "1", "name": "dune-test", "url": "/docs/linux/man/1-dune-test/", "title": "dune-test(1)", "description": "dune-test – An alias for runtest."}
+{"id": 411769, "section": "1", "name": "dune-tools", "url": "/docs/linux/man/1-dune-tools/", "title": "dune-tools(1)", "description": "dune-tools – Command group for wrapped tools."}
+{"id": 411770, "section": "1", "name": "dune-top", "url": "/docs/linux/man/1-dune-top/", "title": "dune-top(1)", "description": "dune-top – Print a list of toplevel directives for including directories and loading cma files."}
+{"id": 411771, "section": "1", "name": "dune-trace", "url": "/docs/linux/man/1-dune-trace/", "title": "dune-trace(1)", "description": "dune-trace – Commands to view dune's event trace"}
+{"id": 411772, "section": "1", "name": "dune-uninstall", "url": "/docs/linux/man/1-dune-uninstall/", "title": "dune-uninstall(1)", "description": "dune-uninstall – Uninstall packages defined in the workspace."}
+{"id": 411773, "section": "1", "name": "dune-upgrade", "url": "/docs/linux/man/1-dune-upgrade/", "title": "dune-upgrade(1)", "description": "dune-upgrade – Upgrade projects across major Dune versions."}
+{"id": 411774, "section": "1", "name": "dune-utop", "url": "/docs/linux/man/1-dune-utop/", "title": "dune-utop(1)", "description": "dune-utop – Load library in utop."}
+{"id": 411775, "section": "1", "name": "dup2dds", "url": "/docs/linux/man/1-dup2dds/", "title": "dup2dds(1)", "description": "Pescetti – dup2dds converts Duplimate (DUP) format to dds"}
+{"id": 411776, "section": "1", "name": "dv4l", "url": "/docs/linux/man/1-dv4l/", "title": "dv4l(1)", "description": "dv4l – make a dv1394 camcorder available for video4linux programs"}
+{"id": 411777, "section": "1", "name": "dv4lstart", "url": "/docs/linux/man/1-dv4lstart/", "title": "dv4lstart(1)", "description": "dv4lstart – redirect V4L API to access a camcorder from a V4L program"}
+{"id": 411778, "section": "1", "name": "dvbtune", "url": "/docs/linux/man/1-dvbtune/", "title": "dvbtune(1)", "description": "dvbtune – command-line tuning application for DVB cards"}
+{"id": 411779, "section": "1", "name": "dwdiff", "url": "/docs/linux/man/1-dwdiff/", "title": "dwdiff(1)", "description": "dwdiff – a delimited word diff program"}
+{"id": 411780, "section": "1", "name": "dwfilter", "url": "/docs/linux/man/1-dwfilter/", "title": "dwfilter(1)", "description": "dwfilter – reformat text with dwdiff for further processing"}
+{"id": 411781, "section": "1", "name": "dwi2adc", "url": "/docs/linux/man/1-dwi2adc/", "title": "dwi2adc(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411782, "section": "1", "name": "dwi2fod", "url": "/docs/linux/man/1-dwi2fod/", "title": "dwi2fod(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411783, "section": "1", "name": "dwi2mask", "url": "/docs/linux/man/1-dwi2mask/", "title": "dwi2mask(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411784, "section": "1", "name": "dwi2response", "url": "/docs/linux/man/1-dwi2response/", "title": "dwi2response(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411785, "section": "1", "name": "dwi2tensor", "url": "/docs/linux/man/1-dwi2tensor/", "title": "dwi2tensor(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411786, "section": "1", "name": "dwibiascorrect", "url": "/docs/linux/man/1-dwibiascorrect/", "title": "dwibiascorrect(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411787, "section": "1", "name": "dwicat", "url": "/docs/linux/man/1-dwicat/", "title": "dwicat(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411788, "section": "1", "name": "dwidenoise", "url": "/docs/linux/man/1-dwidenoise/", "title": "dwidenoise(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411789, "section": "1", "name": "dwiextract", "url": "/docs/linux/man/1-dwiextract/", "title": "dwiextract(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411790, "section": "1", "name": "dwifslpreproc", "url": "/docs/linux/man/1-dwifslpreproc/", "title": "dwifslpreproc(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411791, "section": "1", "name": "dwigradcheck", "url": "/docs/linux/man/1-dwigradcheck/", "title": "dwigradcheck(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411792, "section": "1", "name": "dwinormalise", "url": "/docs/linux/man/1-dwinormalise/", "title": "dwinormalise(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411793, "section": "1", "name": "dwishellmath", "url": "/docs/linux/man/1-dwishellmath/", "title": "dwishellmath(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411794, "section": "1", "name": "dxf2vrml", "url": "/docs/linux/man/1-dxf2vrml/", "title": "dxf2vrml(1)", "description": "dxf2vrml – program to convert .dxf formatted 3-D datasets to .VRML format."}
+{"id": 411795, "section": "1", "name": "dxfsphere", "url": "/docs/linux/man/1-dxfsphere/", "title": "dxfsphere(1)", "description": "dxfsphere – generate a triangle mesh approximating a sphere by recursive subdivision in .dxf format using libdime"}
+{"id": 411796, "section": "1", "name": "e2lpr", "url": "/docs/linux/man/1-e2lpr/", "title": "e2lpr(1)", "description": "e2ps – converts plain text into PostScript"}
+{"id": 411797, "section": "1", "name": "e2ps", "url": "/docs/linux/man/1-e2ps/", "title": "e2ps(1)", "description": "e2ps – converts plain text into PostScript"}
+{"id": 411798, "section": "1", "name": "ebumeter", "url": "/docs/linux/man/1-ebumeter/", "title": "ebumeter(1)", "description": "ebumeter – a audio loudness meter for Jack Audio Connection Kit"}
+{"id": 411799, "section": "1", "name": "ebur128", "url": "/docs/linux/man/1-ebur128/", "title": "ebur128(1)", "description": "ebur128 – a command line app measuring loudness on audio files."}
+{"id": 411800, "section": "1", "name": "edru", "url": "/docs/linux/man/1-edru/", "title": "edru(1)", "description": "edru – Qualcomm Atheros Ethernet II Data Read Utility"}
+{"id": 411801, "section": "1", "name": "edsu", "url": "/docs/linux/man/1-edsu/", "title": "edsu(1)", "description": "edsu – Qualcomm Atheros Ethernet II Data Send Utility"}
+{"id": 411802, "section": "1", "name": "efbu", "url": "/docs/linux/man/1-efbu/", "title": "efbu(1)", "description": "efbu – Ethernet Frame Blast Utility"}
+{"id": 411803, "section": "1", "name": "efeu", "url": "/docs/linux/man/1-efeu/", "title": "efeu(1)", "description": "efeu – HomePlug AV Packet Reflector"}
+{"id": 411804, "section": "1", "name": "efru", "url": "/docs/linux/man/1-efru/", "title": "efru(1)", "description": "efru – HomePlug AV Packet Listener"}
+{"id": 411805, "section": "1", "name": "efsu", "url": "/docs/linux/man/1-efsu/", "title": "efsu(1)", "description": "efsu – Ethernet Frame Send Utility"}
+{"id": 411806, "section": "1", "name": "einfo", "url": "/docs/linux/man/1-einfo/", "title": "einfo(1)", "description": "einfo – shows information of an EPUB document"}
+{"id": 411807, "section": "1", "name": "electrostaticfoam", "url": "/docs/linux/man/1-electrostaticfoam/", "title": "electrostaticFoam(1)", "description": "electrostaticFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411808, "section": "1", "name": "elektroid", "url": "/docs/linux/man/1-elektroid/", "title": "elektroid(1)", "description": "elektroid – Sample and MIDI device manager (GUI)"}
+{"id": 411809, "section": "1", "name": "elektroid-cli", "url": "/docs/linux/man/1-elektroid-cli/", "title": "elektroid-cli(1)", "description": "elektroid-cli – Sample and MIDI device manager (CLI)"}
+{"id": 411810, "section": "1", "name": "elf-arch", "url": "/docs/linux/man/1-elf-arch/", "title": "elf-arch(1)", "description": "elf-arch – recognize architecture of an ELF executable/shlib"}
+{"id": 411811, "section": "1", "name": "elk", "url": "/docs/linux/man/1-elk/", "title": "elk(1)", "description": "elk, scheme-elk – extensible Scheme interpreter"}
+{"id": 411812, "section": "1", "name": "em-py", "url": "/docs/linux/man/1-em-py/", "title": "em.py(1)", "description": "empy – A powerful and robust templating system for Python"}
+{"id": 411813, "section": "1", "name": "emmax", "url": "/docs/linux/man/1-emmax/", "title": "emmax(1)", "description": "emmax: – emmax"}
+{"id": 411814, "section": "1", "name": "emmax-kin", "url": "/docs/linux/man/1-emmax-kin/", "title": "emmax-kin(1)", "description": "emmax-kin: – emmax-kin"}
+{"id": 411815, "section": "1", "name": "emot", "url": "/docs/linux/man/1-emot/", "title": "emot(1)", "description": "emot – show emoji and codepoint"}
+{"id": 411816, "section": "1", "name": "empy", "url": "/docs/linux/man/1-empy/", "title": "empy(1)", "description": "empy – A powerful and robust templating system for Python"}
+{"id": 411817, "section": "1", "name": "emu8051", "url": "/docs/linux/man/1-emu8051/", "title": "emu8051(1)", "description": "emu8051 – Simulator/emulator for the Intel 8051 family of microcontrollers"}
+{"id": 411818, "section": "1", "name": "emu8051-cli", "url": "/docs/linux/man/1-emu8051-cli/", "title": "emu8051-cli(1)", "description": "emu8051 – Simulator/emulator for the Intel 8051 family of microcontrollers"}
+{"id": 411819, "section": "1", "name": "enginecompratio", "url": "/docs/linux/man/1-enginecompratio/", "title": "engineCompRatio(1)", "description": "engineCompRatio – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411820, "section": "1", "name": "enginefoam", "url": "/docs/linux/man/1-enginefoam/", "title": "engineFoam(1)", "description": "engineFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411821, "section": "1", "name": "engineswirl", "url": "/docs/linux/man/1-engineswirl/", "title": "engineSwirl(1)", "description": "engineSwirl – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411822, "section": "1", "name": "enq_ctndisp", "url": "/docs/linux/man/1-enq_ctndisp/", "title": "enq_ctndisp(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411823, "section": "1", "name": "enq_ctnnetwork", "url": "/docs/linux/man/1-enq_ctnnetwork/", "title": "enq_ctnnetwork(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411824, "section": "1", "name": "envify", "url": "/docs/linux/man/1-envify/", "title": "envify(1)", "description": "envify – execute a command in the environment saved with envstore"}
+{"id": 411825, "section": "1", "name": "envstore", "url": "/docs/linux/man/1-envstore/", "title": "envstore(1)", "description": "envstore – save and restore environment variables"}
+{"id": 411826, "section": "1", "name": "eotinfo", "url": "/docs/linux/man/1-eotinfo/", "title": "eotinfo(1)", "description": "eotinfo – display data from an EOT file in a readable way"}
+{"id": 411827, "section": "1", "name": "epinfo", "url": "/docs/linux/man/1-epinfo/", "title": "epinfo(1)", "description": "epinfo – extract technical information from digital camera generated files"}
+{"id": 411828, "section": "1", "name": "equilibriumco", "url": "/docs/linux/man/1-equilibriumco/", "title": "equilibriumCO(1)", "description": "equilibriumCO – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411829, "section": "1", "name": "equilibriumflamet", "url": "/docs/linux/man/1-equilibriumflamet/", "title": "equilibriumFlameT(1)", "description": "equilibriumFlameT – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411830, "section": "1", "name": "esnacc", "url": "/docs/linux/man/1-esnacc/", "title": "esnacc(1)", "description": "esnacc – ASN.1 compiler which generates C/C++ code suitable for encoding/decoding BER and PER"}
+{"id": 411831, "section": "1", "name": "etktab", "url": "/docs/linux/man/1-etktab/", "title": "eTktab(1)", "description": "eTktab – Tk based ascii guitar tab editor"}
+{"id": 411832, "section": "1", "name": "eviacam", "url": "/docs/linux/man/1-eviacam/", "title": "eviacam(1)", "description": "eviacam – webcam based mouse emulator"}
+{"id": 411833, "section": "1", "name": "eviacamloader", "url": "/docs/linux/man/1-eviacamloader/", "title": "eviacamloader(1)", "description": "eviacamloader – loader for eviacam"}
+{"id": 411834, "section": "1", "name": "evse", "url": "/docs/linux/man/1-evse/", "title": "evse(1)", "description": "evse – Qualcomm Atheros Electric Vehicle Supply Equipment Emulator"}
+{"id": 411835, "section": "1", "name": "evtxexport", "url": "/docs/linux/man/1-evtxexport/", "title": "evtxexport(1)", "description": "evtxexport – exports items stored in a Windows XML EventViewer Log (EVTX) file"}
+{"id": 411836, "section": "1", "name": "evtxinfo", "url": "/docs/linux/man/1-evtxinfo/", "title": "evtxinfo(1)", "description": "evtxinfo – determines information about a Windows XML EventViewer Log (EVTX) file"}
+{"id": 411837, "section": "1", "name": "ex1_initiator", "url": "/docs/linux/man/1-ex1_initiator/", "title": "ex1_initiator(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411838, "section": "1", "name": "ex2_initiator", "url": "/docs/linux/man/1-ex2_initiator/", "title": "ex2_initiator(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411839, "section": "1", "name": "ex3_acceptor", "url": "/docs/linux/man/1-ex3_acceptor/", "title": "ex3_acceptor(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411840, "section": "1", "name": "ex3_initiator", "url": "/docs/linux/man/1-ex3_initiator/", "title": "ex3_initiator(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411841, "section": "1", "name": "ex4_acceptor", "url": "/docs/linux/man/1-ex4_acceptor/", "title": "ex4_acceptor(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411842, "section": "1", "name": "ex4_initiator", "url": "/docs/linux/man/1-ex4_initiator/", "title": "ex4_initiator(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411843, "section": "1", "name": "exabgp", "url": "/docs/linux/man/1-exabgp/", "title": "exabgp(1)", "description": "exabgp – Influence or control network using BGP"}
+{"id": 411844, "section": "1", "name": "execute-json-from-fifo", "url": "/docs/linux/man/1-execute-json-from-fifo/", "title": "execute-json-from-fifo(1)", "description": "execute-json-from-fifo – Read a fifo stream of POSIX commands serialized as JSON and run them."}
+{"id": 411845, "section": "1", "name": "explain", "url": "/docs/linux/man/1-explain/", "title": "explain(1)", "description": "explain – explain system call error messages"}
+{"id": 411846, "section": "1", "name": "explain_lca2010", "url": "/docs/linux/man/1-explain_lca2010/", "title": "explain_lca2010(1)", "description": "explain_lca2010 – No medium found: when it's time to stop trying to read strerror(3)'s mind."}
+{"id": 411847, "section": "1", "name": "extrace", "url": "/docs/linux/man/1-extrace/", "title": "extrace(1)", "description": "extrace – trace exec() calls system-wide"}
+{"id": 411848, "section": "1", "name": "extract-ancestors", "url": "/docs/linux/man/1-extract-ancestors/", "title": "extract-ancestors(1)", "description": "extract-ancestors – Extract and name ancestral sequences according to node- and branch- queries."}
+{"id": 411849, "section": "1", "name": "extract_metadata", "url": "/docs/linux/man/1-extract_metadata/", "title": "extract_metadata(1)", "description": "extract_metadata – read column metadata from SPSS and Stata binary files, and format it as JSON"}
+{"id": 411850, "section": "1", "name": "extrude2dmesh", "url": "/docs/linux/man/1-extrude2dmesh/", "title": "extrude2DMesh(1)", "description": "extrude2DMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411851, "section": "1", "name": "extrudemesh", "url": "/docs/linux/man/1-extrudemesh/", "title": "extrudeMesh(1)", "description": "extrudeMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411852, "section": "1", "name": "extrudetoregionmesh", "url": "/docs/linux/man/1-extrudetoregionmesh/", "title": "extrudeToRegionMesh(1)", "description": "extrudeToRegionMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411853, "section": "1", "name": "fab-cewl", "url": "/docs/linux/man/1-fab-cewl/", "title": "fab-cewl(1)", "description": "fab-cewl – extract metadata from files"}
+{"id": 411854, "section": "1", "name": "faceagglomerate", "url": "/docs/linux/man/1-faceagglomerate/", "title": "faceAgglomerate(1)", "description": "faceAgglomerate – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411855, "section": "1", "name": "faithpd", "url": "/docs/linux/man/1-faithpd/", "title": "faithpd(1)", "description": "faithpd – high-performance phylogenetic diversity calculations"}
+{"id": 411856, "section": "1", "name": "fasta_to_raw", "url": "/docs/linux/man/1-fasta_to_raw/", "title": "fasta_to_raw(1)", "description": "fasta_to_raw – Convert fasta to raw input for pscan_chip"}
+{"id": 411857, "section": "1", "name": "fastaseqs", "url": "/docs/linux/man/1-fastaseqs/", "title": "fastaseqs(1)", "description": "fastaseqs – converts a file of sequences to FASTA format"}
+{"id": 411858, "section": "1", "name": "fastdnaml", "url": "/docs/linux/man/1-fastdnaml/", "title": "fastDNAml(1)", "description": "fastDNAml – DNA Maximum Likelihood program"}
+{"id": 411859, "section": "1", "name": "fastdnaml-util", "url": "/docs/linux/man/1-fastdnaml-util/", "title": "fastDNAml-util(1)", "description": "fastDNAml – DNA Maximum Likelihood program"}
+{"id": 411860, "section": "1", "name": "fauhdlc", "url": "/docs/linux/man/1-fauhdlc/", "title": "fauhdlc(1)", "description": "fauhdlc – Compile VHDL files to intermediate code."}
+{"id": 411861, "section": "1", "name": "fauhdli", "url": "/docs/linux/man/1-fauhdli/", "title": "fauhdli(1)", "description": "fauhdli – Interprete intermediate code that was generated from fauhdlc."}
