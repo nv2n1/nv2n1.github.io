@@ -1,0 +1,53 @@
+---
+title: "tj3ss_receiver(1)"
+name: "tj3ss_receiver"
+section: "1"
+letter: "t"
+url: "/docs/linux/man/1-tj3ss_receiver/"
+description: "tj3ss_receiver – receive filled-out status sheets via email"
+---
+
+<p>tj3ss_receiver – receive filled-out status sheets via email</p> <h2>SYNOPSIS</h2>
+<pre><code>tj3ss_receiver [options]</code></pre><h2>DESCRIPTION</h2>
+<p>This program can be used to receive filled-out status sheets via email. It reads the emails from STDIN and extracts the status sheet from the attached files. The status sheet is checked for correctness. Good status sheets are filed away. The sender be informed by email that the status sheets was accepted or rejected.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c</b>, <b>--config</b> &lt;FILE&gt;</dt> 
+<dd>Use the specified YAML configuration file</dd> 
+<dt><b>--silent</b></dt> 
+<dd>Don't show program and progress information</dd> 
+<dt><b>--no-color</b></dt> 
+<dd>Don't use ANSI contol sequences to color the terminal output. Colors should only be used when spooling to an ANSI terminal. In case the detection fails, you can use this option to force colors to be off.</dd> 
+<dt><b>--debug</b></dt> 
+<dd>Enable Ruby debug mode</dd> 
+<dt><b>-d</b>, <b>--directory</b> &lt;DIR&gt;</dt> 
+<dd>Use the specified directory as working directory</dd> 
+<dt><b>--dryrun</b></dt> 
+<dd>Don't send out any emails or do SCM commits</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show this message</dd> 
+<dt><b>--version</b></dt> 
+<dd>Show version info</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>HOME</b></dt> 
+<dd>The user's home folder. Used to search for configuration file if not specified.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><b>.taskjugglerrc</b> or <b>taskjuggler.rc</b></dt> 
+<dd>tj3d searches for a config file named .taskjugglerrc or taskjuggler.rc in the current path, the user's home path as specified by the HOME environment variable or /etc/. At a minimum the file must configure an e-mail delivery method and sender e-mail e.g.: <p>_global: <br/> emailDeliveryMethod: smtp <br/> smtpServer: smtp.your_company.com <br/> _statussheets: <br/> senderEmail: 'TaskJuggler &lt;statussheets@taskjuggler.amd.com&gt;'</p> <p>An alternative config file location may be specified using the -c, --config FILE option.</p>  </dd> 
+<dt><b>statussheets.log</b></dt> 
+<dd>The statussheets log file, created in the working directory.  </dd> 
+<dt><b>StatusSheets/FailedMails/</b></dt> 
+<dd>Directory created in the working directory to store the failed emails.  </dd> 
+<dt><b>StatusSheets/FailedSheets/</b></dt> 
+<dd>Directory created in the working directory to store the failed status sheets.</dd>
+</dl> <h2>COPYRIGHT</h2>
+<p>Copyright © 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020</p>
+<dl> 
+ 
+<dd>by Chris Schlaeger &lt;cs@taskjuggler.org&gt;</dd>
+</dl>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of version 2 of the GNU General Public License as published by the Free Software Foundation.</p>
+<p>For more info about TaskJuggler see http://www.taskjuggler.org</p> <h2>SEE ALSO</h2>
+<p>tj3ss_sender(1)</p>
+<p>The full TaskJuggler manual is available online at http://www.taskjuggler.org/tj3/manual/, or via the tj3man command.</p>
