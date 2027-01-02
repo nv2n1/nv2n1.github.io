@@ -116418,3 +116418,251 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "1", "name": "rpitalk-emulator", "url": "/docs/linux/man/1-rpitalk-emulator/", "title": "rpitalk-emulator(1)", "description": "rpitalk-emulator – Raspberry Pi hardware speech synthesizer emulator"}
+{"id": 411614, "section": "1", "name": "rpki-rov", "url": "/docs/linux/man/1-rpki-rov/", "title": "rpki-rov(1)", "description": "rpki-rov – rpki route origin validator"}
+{"id": 411615, "section": "1", "name": "rpws", "url": "/docs/linux/man/1-rpws/", "title": "rpws(1)", "description": "rpws – Implements multiple workspaces in ratpoison"}
+{"id": 411616, "section": "1", "name": "rpyc_classic", "url": "/docs/linux/man/1-rpyc_classic/", "title": "rpyc_classic(1)", "description": "rpyc_classic – RPyC classic server"}
+{"id": 411617, "section": "1", "name": "rpyc_registry", "url": "/docs/linux/man/1-rpyc_registry/", "title": "rpyc_registry(1)", "description": "rpyc_registry – RPyC registry"}
+{"id": 411618, "section": "1", "name": "rsysinfo", "url": "/docs/linux/man/1-rsysinfo/", "title": "rsysinfo(1)", "description": "rsysinfo – remote system information display"}
+{"id": 411619, "section": "1", "name": "rt-app", "url": "/docs/linux/man/1-rt-app/", "title": "rt-app(1)", "description": "rt-app – Test application for simulating a real-time periodic load"}
+{"id": 411620, "section": "1", "name": "rt-repeat-ticket", "url": "/docs/linux/man/1-rt-repeat-ticket/", "title": "rt-repeat-ticket(1)", "description": "rt-repeat-ticket – repeat ticket"}
+{"id": 411621, "section": "1", "name": "rtc-testbench-mirror", "url": "/docs/linux/man/1-rtc-testbench-mirror/", "title": "rtc-testbench-mirror(1)", "description": "rtc-testbench-mirror – Linux RealTime Communication Testbench mirror application"}
+{"id": 411622, "section": "1", "name": "rtc-testbench-reference", "url": "/docs/linux/man/1-rtc-testbench-reference/", "title": "rtc-testbench-reference(1)", "description": "rtc-testbench-reference – Linux RealTime Communication Testbench reference application"}
+{"id": 411623, "section": "1", "name": "rtimulibcal", "url": "/docs/linux/man/1-rtimulibcal/", "title": "RTIMULibCal(1)", "description": "RTIMULibCal – Calibration tool for the Sense HAT IMU"}
+{"id": 411624, "section": "1", "name": "rtimulibdrive11", "url": "/docs/linux/man/1-rtimulibdrive11/", "title": "RTIMULibDrive11(1)", "description": "RTIMULibDrive11 – Command line demo for the Sense HAT IMU"}
+{"id": 411625, "section": "1", "name": "rtpengine-ctl", "url": "/docs/linux/man/1-rtpengine-ctl/", "title": "rtpengine-ctl(1)", "description": "rtpengine-ctl – utility for sending commands to ngcp-rtpengine-daemon service"}
+{"id": 411626, "section": "1", "name": "rtpengine-ng-client", "url": "/docs/linux/man/1-rtpengine-ng-client/", "title": "rtpengine-ng-client(1)", "description": "rtpengine-ng-client – utility for sending client commands to ngcp-rtpengine-daemon service"}
+{"id": 411627, "section": "1", "name": "rtrclient", "url": "/docs/linux/man/1-rtrclient/", "title": "rtrclient(1)", "description": "rtrclient – rtr rpki client"}
+{"id": 411628, "section": "1", "name": "ru_speak", "url": "/docs/linux/man/1-ru_speak/", "title": "ru_speak(1)", "description": "ru_tts – software Russian TTS engine"}
+{"id": 411629, "section": "1", "name": "ru_tts", "url": "/docs/linux/man/1-ru_tts/", "title": "ru_tts(1)", "description": "ru_tts – software Russian TTS engine"}
+{"id": 411630, "section": "1", "name": "ruby_parse", "url": "/docs/linux/man/1-ruby_parse/", "title": "ruby_parse(1)", "description": "ruby_parse – ruby_parse checks syntax of ruby files"}
+{"id": 411631, "section": "1", "name": "rulex", "url": "/docs/linux/man/1-rulex/", "title": "rulex(1)", "description": "rulex – Simple Russian text markup utility for better pronunciation"}
+{"id": 411632, "section": "1", "name": "runzip", "url": "/docs/linux/man/1-runzip/", "title": "runzip(1)", "description": "rzip – a large-file compression program"}
+{"id": 411633, "section": "1", "name": "rup", "url": "/docs/linux/man/1-rup/", "title": "rup(1)", "description": "rup – remote uptime display"}
+{"id": 411634, "section": "1", "name": "rxrx", "url": "/docs/linux/man/1-rxrx/", "title": "rxrx(1)", "description": "rxrx – command-line REPL and wrapper for Regexp::Debugger"}
+{"id": 411635, "section": "1", "name": "rzip", "url": "/docs/linux/man/1-rzip/", "title": "rzip(1)", "description": "rzip – a large-file compression program"}
+{"id": 411636, "section": "1", "name": "s3gdump", "url": "/docs/linux/man/1-s3gdump/", "title": "s3gdump(1)", "description": "s3gdump – s3g decompiler"}
+{"id": 411637, "section": "1", "name": "sada", "url": "/docs/linux/man/1-sada/", "title": "sada(1)", "description": "sada – slave authorization/deauthorization"}
+{"id": 411638, "section": "1", "name": "sarg", "url": "/docs/linux/man/1-sarg/", "title": "sarg(1)", "description": "sarg – Squid Analysis Report Generator"}
+{"id": 411639, "section": "1", "name": "sarg-reports", "url": "/docs/linux/man/1-sarg-reports/", "title": "sarg-reports(1)", "description": "sarg-reports – Daily/Weekly/Monthly squid usage reports creation tool"}
+{"id": 411640, "section": "1", "name": "sawriter", "url": "/docs/linux/man/1-sawriter/", "title": "sawriter(1)", "description": "sawriter – generate suffix arrays for nucleotide sequences"}
+{"id": 411641, "section": "1", "name": "sbws", "url": "/docs/linux/man/1-sbws/", "title": "sbws(1)", "description": "sbws – Simple Bandwidth Scanner"}
+{"id": 411642, "section": "1", "name": "scalartransportfoam", "url": "/docs/linux/man/1-scalartransportfoam/", "title": "scalarTransportFoam(1)", "description": "scalarTransportFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411643, "section": "1", "name": "scdoc", "url": "/docs/linux/man/1-scdoc/", "title": "scdoc(1)", "description": "scdoc – generate man(7) manual pages"}
+{"id": 411644, "section": "1", "name": "scheme-elk", "url": "/docs/linux/man/1-scheme-elk/", "title": "scheme-elk(1)", "description": "elk, scheme-elk – extensible Scheme interpreter"}
+{"id": 411645, "section": "1", "name": "schubmult", "url": "/docs/linux/man/1-schubmult/", "title": "schubmult(1)", "description": "schubmult – Expand a product of two Schubert polynomials in the basis of Schubert polynomials"}
+{"id": 411646, "section": "1", "name": "sciplot-realtime", "url": "/docs/linux/man/1-sciplot-realtime/", "title": "sciplot-realtime(1)", "description": "SciPlot – real-time SciPlot demonstration"}
+{"id": 411647, "section": "1", "name": "sciplot-xyplot", "url": "/docs/linux/man/1-sciplot-xyplot/", "title": "sciplot-xyplot(1)", "description": "SciPlot – plot x/y or polar data files"}
+{"id": 411648, "section": "1", "name": "screen-ir", "url": "/docs/linux/man/1-screen-ir/", "title": "screen-ir(1)", "description": "screen-ir – Interactively Reattach to GNU Screen sessions"}
+{"id": 411649, "section": "1", "name": "scsi_vendor", "url": "/docs/linux/man/1-scsi_vendor/", "title": "scsi_vendor(1)", "description": "scsi_vendor – script displays SCSI vendors"}
+{"id": 411650, "section": "1", "name": "sdr-zmq-daemon", "url": "/docs/linux/man/1-sdr-zmq-daemon/", "title": "sdr-zmq-daemon(1)", "description": "sdr-zmq-daemon – ZeroMQ daemon for Software Defined Radios (SDRs)"}
+{"id": 411651, "section": "1", "name": "sdram", "url": "/docs/linux/man/1-sdram/", "title": "sdram(1)", "description": "sdram – Atheros SDRAM Configuration File Generator"}
+{"id": 411652, "section": "1", "name": "seatd-launch", "url": "/docs/linux/man/1-seatd-launch/", "title": "seatd-launch(1)", "description": "seatd-launch – Start a process with its own seatd instance"}
+{"id": 411653, "section": "1", "name": "segemehl", "url": "/docs/linux/man/1-segemehl/", "title": "segemehl(1)", "description": "segemehl – Heuristic mapping of short sequences"}
+{"id": 411654, "section": "1", "name": "selectcells", "url": "/docs/linux/man/1-selectcells/", "title": "selectCells(1)", "description": "selectCells – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411655, "section": "1", "name": "send_image", "url": "/docs/linux/man/1-send_image/", "title": "send_image(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411656, "section": "1", "name": "send_results", "url": "/docs/linux/man/1-send_results/", "title": "send_results(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411657, "section": "1", "name": "send_study", "url": "/docs/linux/man/1-send_study/", "title": "send_study(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411658, "section": "1", "name": "seqdiff", "url": "/docs/linux/man/1-seqdiff/", "title": "seqdiff(1)", "description": "seqdiff – <short_description>"}
+{"id": 411659, "section": "1", "name": "setalphafield", "url": "/docs/linux/man/1-setalphafield/", "title": "setAlphaField(1)", "description": "setAlphaField – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411660, "section": "1", "name": "setexprboundaryfields", "url": "/docs/linux/man/1-setexprboundaryfields/", "title": "setExprBoundaryFields(1)", "description": "setExprBoundaryFields – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411661, "section": "1", "name": "setexprfields", "url": "/docs/linux/man/1-setexprfields/", "title": "setExprFields(1)", "description": "setExprFields – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411662, "section": "1", "name": "setfields", "url": "/docs/linux/man/1-setfields/", "title": "setFields(1)", "description": "setFields – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411663, "section": "1", "name": "setpdfmetadata", "url": "/docs/linux/man/1-setpdfmetadata/", "title": "setpdfmetadata(1)", "description": "setpdfmetadata – PDF Metadata Updater"}
+{"id": 411664, "section": "1", "name": "setpib", "url": "/docs/linux/man/1-setpib/", "title": "setpib(1)", "description": "setpib – Qualcomm Atheros PIB File Editor"}
+{"id": 411665, "section": "1", "name": "setset", "url": "/docs/linux/man/1-setset/", "title": "setSet(1)", "description": "setSet – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411666, "section": "1", "name": "setstozones", "url": "/docs/linux/man/1-setstozones/", "title": "setsToZones(1)", "description": "setsToZones – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411667, "section": "1", "name": "seyon", "url": "/docs/linux/man/1-seyon/", "title": "seyon(1)", "description": "Seyon – X11 Telecommunications Package."}
+{"id": 411668, "section": "1", "name": "seyon-emu", "url": "/docs/linux/man/1-seyon-emu/", "title": "seyon-emu(1)", "description": "Seyon – X11 Telecommunications Package."}
+{"id": 411669, "section": "1", "name": "sftovkb", "url": "/docs/linux/man/1-sftovkb/", "title": "sftovkb(1)", "description": "Vkeybd – program included in the DeMuDi distribution"}
+{"id": 411670, "section": "1", "name": "sh2amp", "url": "/docs/linux/man/1-sh2amp/", "title": "sh2amp(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411671, "section": "1", "name": "sh2peaks", "url": "/docs/linux/man/1-sh2peaks/", "title": "sh2peaks(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411672, "section": "1", "name": "sh2power", "url": "/docs/linux/man/1-sh2power/", "title": "sh2power(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411673, "section": "1", "name": "sh2response", "url": "/docs/linux/man/1-sh2response/", "title": "sh2response(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411674, "section": "1", "name": "shallowwaterfoam", "url": "/docs/linux/man/1-shallowwaterfoam/", "title": "shallowWaterFoam(1)", "description": "shallowWaterFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411675, "section": "1", "name": "shbasis", "url": "/docs/linux/man/1-shbasis/", "title": "shbasis(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411676, "section": "1", "name": "shconv", "url": "/docs/linux/man/1-shconv/", "title": "shconv(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411677, "section": "1", "name": "shiboken6-genpyi", "url": "/docs/linux/man/1-shiboken6-genpyi/", "title": "shiboken6-genpyi(1)", "description": "shiboken6-genpyi – shiboken6-genpyi"}
+{"id": 411678, "section": "1", "name": "showtable", "url": "/docs/linux/man/1-showtable/", "title": "showtable(1)", "description": "showtable – Show data in nicely formatted columns"}
+{"id": 411679, "section": "1", "name": "shview", "url": "/docs/linux/man/1-shview/", "title": "shview(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411680, "section": "1", "name": "sibelia", "url": "/docs/linux/man/1-sibelia/", "title": "Sibelia(1)", "description": "Sibelia – comparative genomics tool"}
+{"id": 411681, "section": "1", "name": "sidplayfp", "url": "/docs/linux/man/1-sidplayfp/", "title": "sidplayfp(1)", "description": "sidplayfp – a C64 and SID chip emulator for playing Commodore 64 music."}
+{"id": 411682, "section": "1", "name": "sift_for_submitting_fasta_seq-csh", "url": "/docs/linux/man/1-sift_for_submitting_fasta_seq-csh/", "title": "SIFT_for_submitting_fasta_seq.csh(1)", "description": "SIFT_for_submitting_fasta_seq.csh – predict effect of an amino acid substitution on protein function"}
+{"id": 411683, "section": "1", "name": "siglevdetcal", "url": "/docs/linux/man/1-siglevdetcal/", "title": "siglevdetcal(1)", "description": "siglevdetcal – The SvxLink signal level detector calibration utility"}
+{"id": 411684, "section": "1", "name": "sigmon", "url": "/docs/linux/man/1-sigmon/", "title": "sigmon(1)", "description": "sigmon – Vodafone 3G/GPRS datacard signal strength monitor"}
+{"id": 411685, "section": "1", "name": "simkamin", "url": "/docs/linux/man/1-simkamin/", "title": "simkaMin(1)", "description": "simkaMin – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 411686, "section": "1", "name": "simkamin_update", "url": "/docs/linux/man/1-simkamin_update/", "title": "simkaMin_update(1)", "description": "simkaMin_update – comparative metagenomics method dedicated to NGS datasets"}
+{"id": 411687, "section": "1", "name": "simple-cdd", "url": "/docs/linux/man/1-simple-cdd/", "title": "simple-cdd(1)", "description": "build-simple-cdd – create custom debian-installer images"}
+{"id": 411688, "section": "1", "name": "simple_pacs", "url": "/docs/linux/man/1-simple_pacs/", "title": "simple_pacs(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411689, "section": "1", "name": "simple_storage", "url": "/docs/linux/man/1-simple_storage/", "title": "simple_storage(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411690, "section": "1", "name": "simplecoalparcelfoam", "url": "/docs/linux/man/1-simplecoalparcelfoam/", "title": "simpleCoalParcelFoam(1)", "description": "simpleCoalParcelFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411691, "section": "1", "name": "simplefoam", "url": "/docs/linux/man/1-simplefoam/", "title": "simpleFoam(1)", "description": "simpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411692, "section": "1", "name": "simplereactingparcelfoam", "url": "/docs/linux/man/1-simplereactingparcelfoam/", "title": "simpleReactingParcelFoam(1)", "description": "simpleReactingParcelFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411693, "section": "1", "name": "simplesprayfoam", "url": "/docs/linux/man/1-simplesprayfoam/", "title": "simpleSprayFoam(1)", "description": "simpleSprayFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411694, "section": "1", "name": "simrisc", "url": "/docs/linux/man/1-simrisc/", "title": "simrisc(1)", "description": "simrisc – This program performs simulations in the context of breast and lung cancer"}
+{"id": 411695, "section": "1", "name": "singlecellmesh", "url": "/docs/linux/man/1-singlecellmesh/", "title": "singleCellMesh(1)", "description": "singleCellMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411696, "section": "1", "name": "sinntp", "url": "/docs/linux/man/1-sinntp/", "title": "sinntp(1)", "description": "sinntp – tiny non-interactive NNTP client"}
+{"id": 411697, "section": "1", "name": "sipcrack", "url": "/docs/linux/man/1-sipcrack/", "title": "sipcrack(1)", "description": "sipcrack – A suite of tools to sniff and crack the digest authentications within the SIP protocol."}
+{"id": 411698, "section": "1", "name": "sipdump", "url": "/docs/linux/man/1-sipdump/", "title": "sipdump(1)", "description": "sipdump – Part of SIPcrack, A suite of tools to sniff and crack the digest authentications within the SIP protocol."}
+{"id": 411699, "section": "1", "name": "siqs_ftdi", "url": "/docs/linux/man/1-siqs_ftdi/", "title": "siqs_ftdi(1)", "description": "siqs_ftdi – Sdr IQ Server"}
+{"id": 411700, "section": "1", "name": "sixel2png", "url": "/docs/linux/man/1-sixel2png/", "title": "sixel2png(1)", "description": "sixel2png – convert DEC SIXEL images into PNG format images"}
+{"id": 411701, "section": "1", "name": "skales-dtbtool", "url": "/docs/linux/man/1-skales-dtbtool/", "title": "skales-dtbtool(1)", "description": "skales-dtbtool – Clone of dtbTool from Android (creates a QCDT image)"}
+{"id": 411702, "section": "1", "name": "skales-mkbootimg", "url": "/docs/linux/man/1-skales-mkbootimg/", "title": "skales-mkbootimg(1)", "description": "skales-mkbootimg – Creates a boot.img for fastboot"}
+{"id": 411703, "section": "1", "name": "smaptofoam", "url": "/docs/linux/man/1-smaptofoam/", "title": "smapToFoam(1)", "description": "smapToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411704, "section": "1", "name": "smarteigenstrat", "url": "/docs/linux/man/1-smarteigenstrat/", "title": "smarteigenstrat(1)", "description": "smarteigenstrat – reduction of population bias for genetic analyses"}
+{"id": 411705, "section": "1", "name": "smfplay", "url": "/docs/linux/man/1-smfplay/", "title": "smfplay(1)", "description": "smfplay – play a standard MIDI file"}
+{"id": 411706, "section": "1", "name": "smfrec", "url": "/docs/linux/man/1-smfrec/", "title": "smfrec(1)", "description": "smfrec – record a standard MIDI file"}
+{"id": 411707, "section": "1", "name": "snappy", "url": "/docs/linux/man/1-snappy/", "title": "snappy(1)", "description": "snappy, unsnappy – Snappy compression and decompression with and without framing"}
+{"id": 411708, "section": "1", "name": "snappyhexmesh", "url": "/docs/linux/man/1-snappyhexmesh/", "title": "snappyHexMesh(1)", "description": "snappyHexMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411709, "section": "1", "name": "snappyrefinemesh", "url": "/docs/linux/man/1-snappyrefinemesh/", "title": "snappyRefineMesh(1)", "description": "snappyRefineMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411710, "section": "1", "name": "snp_to_files", "url": "/docs/linux/man/1-snp_to_files/", "title": "snp_to_files(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411711, "section": "1", "name": "socksify", "url": "/docs/linux/man/1-socksify/", "title": "socksify(1)", "description": "socksify – runtime socksification of selected programs"}
+{"id": 411712, "section": "1", "name": "soliddisplacementfoam", "url": "/docs/linux/man/1-soliddisplacementfoam/", "title": "solidDisplacementFoam(1)", "description": "solidDisplacementFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411713, "section": "1", "name": "solidequilibriumdisplacementfoam", "url": "/docs/linux/man/1-solidequilibriumdisplacementfoam/", "title": "solidEquilibriumDisplacementFoam(1)", "description": "solidEquilibriumDisplacementFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411714, "section": "1", "name": "solo", "url": "/docs/linux/man/1-solo/", "title": "solo(1)", "description": "solo1 – command line interface for SoloKeys Solo 1"}
+{"id": 411715, "section": "1", "name": "solo1", "url": "/docs/linux/man/1-solo1/", "title": "solo1(1)", "description": "solo1 – command line interface for SoloKeys Solo 1"}
+{"id": 411716, "section": "1", "name": "some_modes", "url": "/docs/linux/man/1-some_modes/", "title": "some_modes(1)", "description": "some_modes – generate common Modelines for Xorg and fbset"}
+{"id": 411717, "section": "1", "name": "sonicdymfoam", "url": "/docs/linux/man/1-sonicdymfoam/", "title": "sonicDyMFoam(1)", "description": "sonicDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411718, "section": "1", "name": "sonicfoam", "url": "/docs/linux/man/1-sonicfoam/", "title": "sonicFoam(1)", "description": "sonicFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411719, "section": "1", "name": "sonicliquidfoam", "url": "/docs/linux/man/1-sonicliquidfoam/", "title": "sonicLiquidFoam(1)", "description": "sonicLiquidFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411720, "section": "1", "name": "sp32", "url": "/docs/linux/man/1-sp32/", "title": "sp32(1)", "description": "sp64 – word generator based on per-position Markov chains"}
+{"id": 411721, "section": "1", "name": "sp64", "url": "/docs/linux/man/1-sp64/", "title": "sp64(1)", "description": "sp64 – word generator based on per-position Markov chains"}
+{"id": 411722, "section": "1", "name": "spectemu", "url": "/docs/linux/man/1-spectemu/", "title": "spectemu(1)", "description": "xspect, vgaspect – ZX Spectrum emulator"}
+{"id": 411723, "section": "1", "name": "spfquery-mail-spf-perl", "url": "/docs/linux/man/1-spfquery-mail-spf-perl/", "title": "spfquery.mail-spf-perl(1)", "description": "spfquery – (Mail::SPF) – Checks if a given set of e-mail parameters matches a domain's SPF policy"}
+{"id": 411724, "section": "1", "name": "spheresurfactantfoam", "url": "/docs/linux/man/1-spheresurfactantfoam/", "title": "sphereSurfactantFoam(1)", "description": "sphereSurfactantFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411725, "section": "1", "name": "spi-config", "url": "/docs/linux/man/1-spi-config/", "title": "spi-config(1)", "description": "spi-config – set or query SPI configuration."}
+{"id": 411726, "section": "1", "name": "spi-pipe", "url": "/docs/linux/man/1-spi-pipe/", "title": "spi-pipe(1)", "description": "spi-pipe – full-duplex SPI communication tool."}
+{"id": 411727, "section": "1", "name": "spike2sdf", "url": "/docs/linux/man/1-spike2sdf/", "title": "spike2sdf(1)", "description": "spike2sdf – compute SDF (spike density function)."}
+{"id": 411728, "section": "1", "name": "spim", "url": "/docs/linux/man/1-spim/", "title": "spim(1)", "description": "spim – A MIPS32 Simulator"}
+{"id": 411729, "section": "1", "name": "spipe", "url": "/docs/linux/man/1-spipe/", "title": "spipe(1)", "description": "spipe – spiped client utility"}
+{"id": 411730, "section": "1", "name": "spiped", "url": "/docs/linux/man/1-spiped/", "title": "spiped(1)", "description": "spiped – secure pipe daemon"}
+{"id": 411731, "section": "1", "name": "spirv-reflect", "url": "/docs/linux/man/1-spirv-reflect/", "title": "spirv-reflect(1)", "description": "spirv-reflect – SPIRV-Reflect"}
+{"id": 411732, "section": "1", "name": "spirv-reflect-pp", "url": "/docs/linux/man/1-spirv-reflect-pp/", "title": "spirv-reflect-pp(1)", "description": "spirv-reflect-pp – SPIRV-Reflect"}
+{"id": 411733, "section": "1", "name": "splitcells", "url": "/docs/linux/man/1-splitcells/", "title": "splitCells(1)", "description": "splitCells – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411734, "section": "1", "name": "splitmesh", "url": "/docs/linux/man/1-splitmesh/", "title": "splitMesh(1)", "description": "splitMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411735, "section": "1", "name": "splitmeshregions", "url": "/docs/linux/man/1-splitmeshregions/", "title": "splitMeshRegions(1)", "description": "splitMeshRegions – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411736, "section": "1", "name": "spotlighter", "url": "/docs/linux/man/1-spotlighter/", "title": "spotlighter(1)", "description": "Spotlighter – gtk interface to make annotations on the screen"}
+{"id": 411737, "section": "1", "name": "spotlighter-1", "url": "/docs/linux/man/1-spotlighter-1/", "title": "spotlighter.1(1)", "description": "Spotlighter – gtk interface to make annotations on the screen"}
+{"id": 411738, "section": "1", "name": "spraydymfoam", "url": "/docs/linux/man/1-spraydymfoam/", "title": "sprayDyMFoam(1)", "description": "sprayDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411739, "section": "1", "name": "sprayfoam", "url": "/docs/linux/man/1-sprayfoam/", "title": "sprayFoam(1)", "description": "sprayFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411740, "section": "1", "name": "sprockets", "url": "/docs/linux/man/1-sprockets/", "title": "sprockets(1)", "description": "sprockets – command line tool for Sprockets library."}
+{"id": 411741, "section": "1", "name": "squeezelite", "url": "/docs/linux/man/1-squeezelite/", "title": "squeezelite(1)", "description": "squeezelite – Lightweight headless Squeezebox emulator"}
+{"id": 411742, "section": "1", "name": "squeezelite-pa", "url": "/docs/linux/man/1-squeezelite-pa/", "title": "squeezelite-pa(1)", "description": "squeezelite – Lightweight headless Squeezebox emulator"}
+{"id": 411743, "section": "1", "name": "sreview-detect", "url": "/docs/linux/man/1-sreview-detect/", "title": "sreview-detect(1)", "description": "sreview-detect – detect new files for SReview"}
+{"id": 411744, "section": "1", "name": "sreview-import", "url": "/docs/linux/man/1-sreview-import/", "title": "sreview-import(1)", "description": "sreview-import – Import an event schedule from an event's upstream"}
+{"id": 411745, "section": "1", "name": "srfpimplefoam", "url": "/docs/linux/man/1-srfpimplefoam/", "title": "SRFPimpleFoam(1)", "description": "SRFPimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411746, "section": "1", "name": "srfsimplefoam", "url": "/docs/linux/man/1-srfsimplefoam/", "title": "SRFSimpleFoam(1)", "description": "SRFSimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411747, "section": "1", "name": "ssake", "url": "/docs/linux/man/1-ssake/", "title": "ssake(1)", "description": "ssake – assembling millions of very short DNA sequences"}
+{"id": 411748, "section": "1", "name": "ssdpy-discover", "url": "/docs/linux/man/1-ssdpy-discover/", "title": "ssdpy-discover(1)", "description": "ssdpy-discover – Run an SSDP M-SEARCH"}
+{"id": 411749, "section": "1", "name": "ssdpy-server", "url": "/docs/linux/man/1-ssdpy-server/", "title": "ssdpy-server(1)", "description": "ssdpy-server – Start an SSDP server"}
+{"id": 411750, "section": "1", "name": "ssh-proxy-ice-cli", "url": "/docs/linux/man/1-ssh-proxy-ice-cli/", "title": "ssh-proxy-ice-cli(1)", "description": "ssh-proxy-ice-cli – program to connect to ssh-proxy-ice-srv"}
+{"id": 411751, "section": "1", "name": "ssh-proxy-ice-srv", "url": "/docs/linux/man/1-ssh-proxy-ice-srv/", "title": "ssh-proxy-ice-srv(1)", "description": "ssh-proxy-ice-srv – program to accepts connections from ssh-proxy-ice-cli"}
+{"id": 411752, "section": "1", "name": "ssu", "url": "/docs/linux/man/1-ssu/", "title": "ssu(1)", "description": "ssu – high-performance phylogenetic diversity calculations"}
+{"id": 411753, "section": "1", "name": "ssw-align", "url": "/docs/linux/man/1-ssw-align/", "title": "ssw-align(1)", "description": "ssw-align – fast Smith-Waterman aligner"}
+{"id": 411754, "section": "1", "name": "ssw_test", "url": "/docs/linux/man/1-ssw_test/", "title": "ssw_test(1)", "description": "ssw-align – fast Smith-Waterman aligner"}
+{"id": 411755, "section": "1", "name": "star4tofoam", "url": "/docs/linux/man/1-star4tofoam/", "title": "star4ToFoam(1)", "description": "star4ToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411756, "section": "1", "name": "start_clients", "url": "/docs/linux/man/1-start_clients/", "title": "start_clients(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411757, "section": "1", "name": "start_his_client", "url": "/docs/linux/man/1-start_his_client/", "title": "start_his_client(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411758, "section": "1", "name": "start_his_server", "url": "/docs/linux/man/1-start_his_server/", "title": "start_his_server(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411759, "section": "1", "name": "start_img_client", "url": "/docs/linux/man/1-start_img_client/", "title": "start_img_client(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411760, "section": "1", "name": "start_img_displays", "url": "/docs/linux/man/1-start_img_displays/", "title": "start_img_displays(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411761, "section": "1", "name": "start_img_server", "url": "/docs/linux/man/1-start_img_server/", "title": "start_img_server(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411762, "section": "1", "name": "start_pacs_client", "url": "/docs/linux/man/1-start_pacs_client/", "title": "start_pacs_client(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411763, "section": "1", "name": "start_pacs_server", "url": "/docs/linux/man/1-start_pacs_server/", "title": "start_pacs_server(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411764, "section": "1", "name": "start_print_client", "url": "/docs/linux/man/1-start_print_client/", "title": "start_print_client(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411765, "section": "1", "name": "statreport", "url": "/docs/linux/man/1-statreport/", "title": "statreport(1)", "description": "statreport – Compute summary statistics for tab-delimited data files."}
+{"id": 411766, "section": "1", "name": "stats-select", "url": "/docs/linux/man/1-stats-select/", "title": "stats-select(1)", "description": "stats-select – Select columns from a Tracer-format data file."}
+{"id": 411767, "section": "1", "name": "steadyparticletracks", "url": "/docs/linux/man/1-steadyparticletracks/", "title": "steadyParticleTracks(1)", "description": "steadyParticleTracks – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411768, "section": "1", "name": "stg-cvs", "url": "/docs/linux/man/1-stg-cvs/", "title": "stg-cvs(1)", "description": "stg-cvs – manage a mixed CVS/StGit working copy"}
+{"id": 411769, "section": "1", "name": "stg-gitk", "url": "/docs/linux/man/1-stg-gitk/", "title": "stg-gitk(1)", "description": "stg-gitk – graphically display an StGit stack in gitk"}
+{"id": 411770, "section": "1", "name": "stg-k", "url": "/docs/linux/man/1-stg-k/", "title": "stg-k(1)", "description": "stg-k – execute an StGit command while preserving local changes"}
+{"id": 411771, "section": "1", "name": "stg-mdiff", "url": "/docs/linux/man/1-stg-mdiff/", "title": "stg-mdiff(1)", "description": "stg-mdiff – display meta-diffs (diffs of diffs)"}
+{"id": 411772, "section": "1", "name": "stg-unnew", "url": "/docs/linux/man/1-stg-unnew/", "title": "stg-unnew(1)", "description": "stg-unnew – reverse an ‘stg new’ operation"}
+{"id": 411773, "section": "1", "name": "stitchmesh", "url": "/docs/linux/man/1-stitchmesh/", "title": "stitchMesh(1)", "description": "stitchMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411774, "section": "1", "name": "stompcat", "url": "/docs/linux/man/1-stompcat/", "title": "stompcat(1)", "description": "stompcat – display output from an STOMP destination"}
+{"id": 411775, "section": "1", "name": "stop_img_displays", "url": "/docs/linux/man/1-stop_img_displays/", "title": "stop_img_displays(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411776, "section": "1", "name": "storage_classes", "url": "/docs/linux/man/1-storage_classes/", "title": "storage_classes(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411777, "section": "1", "name": "storage_commit", "url": "/docs/linux/man/1-storage_commit/", "title": "storage_commit(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411778, "section": "1", "name": "style", "url": "/docs/linux/man/1-style/", "title": "style(1)", "description": "style – analyse surface characteristics of a document"}
+{"id": 411779, "section": "1", "name": "subsetmesh", "url": "/docs/linux/man/1-subsetmesh/", "title": "subsetMesh(1)", "description": "subsetMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411780, "section": "1", "name": "subuser", "url": "/docs/linux/man/1-subuser/", "title": "subuser(1)", "description": "subuser – install, administer, and run desktop applications with Docker."}
+{"id": 411781, "section": "1", "name": "summarize-ancestors", "url": "/docs/linux/man/1-summarize-ancestors/", "title": "summarize-ancestors(1)", "description": "summarize-ancestors – Construct alignments with internal sequences for labeled nodes in query tree."}
+{"id": 411782, "section": "1", "name": "surfaceadd", "url": "/docs/linux/man/1-surfaceadd/", "title": "surfaceAdd(1)", "description": "surfaceAdd – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411783, "section": "1", "name": "surfacebooleanfeatures", "url": "/docs/linux/man/1-surfacebooleanfeatures/", "title": "surfaceBooleanFeatures(1)", "description": "surfaceBooleanFeatures – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411784, "section": "1", "name": "surfacecheck", "url": "/docs/linux/man/1-surfacecheck/", "title": "surfaceCheck(1)", "description": "surfaceCheck – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411785, "section": "1", "name": "surfaceclean", "url": "/docs/linux/man/1-surfaceclean/", "title": "surfaceClean(1)", "description": "surfaceClean – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411786, "section": "1", "name": "surfacecoarsen", "url": "/docs/linux/man/1-surfacecoarsen/", "title": "surfaceCoarsen(1)", "description": "surfaceCoarsen – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411787, "section": "1", "name": "surfaceconvert", "url": "/docs/linux/man/1-surfaceconvert/", "title": "surfaceConvert(1)", "description": "surfaceConvert – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411788, "section": "1", "name": "surfacefeatureconvert", "url": "/docs/linux/man/1-surfacefeatureconvert/", "title": "surfaceFeatureConvert(1)", "description": "surfaceFeatureConvert – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411789, "section": "1", "name": "surfacefeatureextract", "url": "/docs/linux/man/1-surfacefeatureextract/", "title": "surfaceFeatureExtract(1)", "description": "surfaceFeatureExtract – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411790, "section": "1", "name": "surfacefind", "url": "/docs/linux/man/1-surfacefind/", "title": "surfaceFind(1)", "description": "surfaceFind – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411791, "section": "1", "name": "surfacehookup", "url": "/docs/linux/man/1-surfacehookup/", "title": "surfaceHookUp(1)", "description": "surfaceHookUp – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411792, "section": "1", "name": "surfaceinertia", "url": "/docs/linux/man/1-surfaceinertia/", "title": "surfaceInertia(1)", "description": "surfaceInertia – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411793, "section": "1", "name": "surfaceinflate", "url": "/docs/linux/man/1-surfaceinflate/", "title": "surfaceInflate(1)", "description": "surfaceInflate – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411794, "section": "1", "name": "surfacelambdamusmooth", "url": "/docs/linux/man/1-surfacelambdamusmooth/", "title": "surfaceLambdaMuSmooth(1)", "description": "surfaceLambdaMuSmooth – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411795, "section": "1", "name": "surfacemeshconvert", "url": "/docs/linux/man/1-surfacemeshconvert/", "title": "surfaceMeshConvert(1)", "description": "surfaceMeshConvert – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411796, "section": "1", "name": "surfacemeshexport", "url": "/docs/linux/man/1-surfacemeshexport/", "title": "surfaceMeshExport(1)", "description": "surfaceMeshExport – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411797, "section": "1", "name": "surfacemeshextract", "url": "/docs/linux/man/1-surfacemeshextract/", "title": "surfaceMeshExtract(1)", "description": "surfaceMeshExtract – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411798, "section": "1", "name": "surfacemeshimport", "url": "/docs/linux/man/1-surfacemeshimport/", "title": "surfaceMeshImport(1)", "description": "surfaceMeshImport – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411799, "section": "1", "name": "surfacemeshinfo", "url": "/docs/linux/man/1-surfacemeshinfo/", "title": "surfaceMeshInfo(1)", "description": "surfaceMeshInfo – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411800, "section": "1", "name": "surfaceorient", "url": "/docs/linux/man/1-surfaceorient/", "title": "surfaceOrient(1)", "description": "surfaceOrient – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411801, "section": "1", "name": "surfacepatch", "url": "/docs/linux/man/1-surfacepatch/", "title": "surfacePatch(1)", "description": "surfacePatch – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411802, "section": "1", "name": "surfacepointmerge", "url": "/docs/linux/man/1-surfacepointmerge/", "title": "surfacePointMerge(1)", "description": "surfacePointMerge – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411803, "section": "1", "name": "surfaceredistributepar", "url": "/docs/linux/man/1-surfaceredistributepar/", "title": "surfaceRedistributePar(1)", "description": "surfaceRedistributePar – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411804, "section": "1", "name": "surfacerefineredgreen", "url": "/docs/linux/man/1-surfacerefineredgreen/", "title": "surfaceRefineRedGreen(1)", "description": "surfaceRefineRedGreen – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411805, "section": "1", "name": "surfacesplitbypatch", "url": "/docs/linux/man/1-surfacesplitbypatch/", "title": "surfaceSplitByPatch(1)", "description": "surfaceSplitByPatch – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411806, "section": "1", "name": "surfacesplitbytopology", "url": "/docs/linux/man/1-surfacesplitbytopology/", "title": "surfaceSplitByTopology(1)", "description": "surfaceSplitByTopology – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411807, "section": "1", "name": "surfacesplitnonmanifolds", "url": "/docs/linux/man/1-surfacesplitnonmanifolds/", "title": "surfaceSplitNonManifolds(1)", "description": "surfaceSplitNonManifolds – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411808, "section": "1", "name": "surfacesubset", "url": "/docs/linux/man/1-surfacesubset/", "title": "surfaceSubset(1)", "description": "surfaceSubset – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411809, "section": "1", "name": "surfacetopatch", "url": "/docs/linux/man/1-surfacetopatch/", "title": "surfaceToPatch(1)", "description": "surfaceToPatch – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411810, "section": "1", "name": "surfacetransformpoints", "url": "/docs/linux/man/1-surfacetransformpoints/", "title": "surfaceTransformPoints(1)", "description": "surfaceTransformPoints – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411811, "section": "1", "name": "surfactantfoam", "url": "/docs/linux/man/1-surfactantfoam/", "title": "surfactantFoam(1)", "description": "surfactantFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411812, "section": "1", "name": "svxreflector", "url": "/docs/linux/man/1-svxreflector/", "title": "svxreflector(1)", "description": "svxreflector – The SvxLink conference server audio reflector"}
+{"id": 411813, "section": "1", "name": "sxhkd", "url": "/docs/linux/man/1-sxhkd/", "title": "sxhkd(1)", "description": "sxhkd – Simple X hotkey daemon"}
+{"id": 411814, "section": "1", "name": "sxid", "url": "/docs/linux/man/1-sxid/", "title": "sxid(1)", "description": "sxid – check for changes in s[ug]id files and directories"}
+{"id": 411815, "section": "1", "name": "sylseg-sk", "url": "/docs/linux/man/1-sylseg-sk/", "title": "sylseg-sk(1)", "description": "sylseg-sk – segments a Slovak words into the sylables"}
+{"id": 411816, "section": "1", "name": "sylseg-sk-training", "url": "/docs/linux/man/1-sylseg-sk-training/", "title": "sylseg-sk-training(1)", "description": "sylseg-sk-training – train the statistic for the syllabic segmentation"}
+{"id": 411817, "section": "1", "name": "sysrepocfg", "url": "/docs/linux/man/1-sysrepocfg/", "title": "sysrepocfg(1)", "description": "sysrepocfg – sysrepo configuration manipulation tool"}
+{"id": 411818, "section": "1", "name": "sysrepoctl", "url": "/docs/linux/man/1-sysrepoctl/", "title": "sysrepoctl(1)", "description": "sysrepoctl – sysrepo YANG schema manipulation tool"}
+{"id": 411819, "section": "1", "name": "t3keyc", "url": "/docs/linux/man/1-t3keyc/", "title": "t3keyc(1)", "description": "t3keyc – terminal key sequences database checker"}
+{"id": 411820, "section": "1", "name": "t3learnkeys", "url": "/docs/linux/man/1-t3learnkeys/", "title": "t3learnkeys(1)", "description": "t3learnkeys – learn key sequences for terminal"}
+{"id": 411821, "section": "1", "name": "taglog", "url": "/docs/linux/man/1-taglog/", "title": "taglog(1)", "description": "taglog – Time Management and Recording system"}
+{"id": 411822, "section": "1", "name": "tapeout", "url": "/docs/linux/man/1-tapeout/", "title": "tapeout(1)", "description": "tapeout – Output tapefiles to real tape"}
+{"id": 411823, "section": "1", "name": "tck2connectome", "url": "/docs/linux/man/1-tck2connectome/", "title": "tck2connectome(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411824, "section": "1", "name": "tck2fixel", "url": "/docs/linux/man/1-tck2fixel/", "title": "tck2fixel(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411825, "section": "1", "name": "tckconvert", "url": "/docs/linux/man/1-tckconvert/", "title": "tckconvert(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411826, "section": "1", "name": "tckdfc", "url": "/docs/linux/man/1-tckdfc/", "title": "tckdfc(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411827, "section": "1", "name": "tckedit", "url": "/docs/linux/man/1-tckedit/", "title": "tckedit(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411828, "section": "1", "name": "tckgen", "url": "/docs/linux/man/1-tckgen/", "title": "tckgen(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411829, "section": "1", "name": "tckglobal", "url": "/docs/linux/man/1-tckglobal/", "title": "tckglobal(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411830, "section": "1", "name": "tckinfo", "url": "/docs/linux/man/1-tckinfo/", "title": "tckinfo(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411831, "section": "1", "name": "tckmap", "url": "/docs/linux/man/1-tckmap/", "title": "tckmap(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411832, "section": "1", "name": "tckresample", "url": "/docs/linux/man/1-tckresample/", "title": "tckresample(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411833, "section": "1", "name": "tcksample", "url": "/docs/linux/man/1-tcksample/", "title": "tcksample(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411834, "section": "1", "name": "tcksift", "url": "/docs/linux/man/1-tcksift/", "title": "tcksift(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411835, "section": "1", "name": "tcksift2", "url": "/docs/linux/man/1-tcksift2/", "title": "tcksift2(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411836, "section": "1", "name": "tckstats", "url": "/docs/linux/man/1-tckstats/", "title": "tckstats(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411837, "section": "1", "name": "tcktransform", "url": "/docs/linux/man/1-tcktransform/", "title": "tcktransform(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411838, "section": "1", "name": "tcl2c", "url": "/docs/linux/man/1-tcl2c/", "title": "tcl2c++(1)", "description": "tcl2c++ – converts tcl scripts into a C++ static character array"}
+{"id": 411839, "section": "1", "name": "tcpdump2xplot", "url": "/docs/linux/man/1-tcpdump2xplot/", "title": "tcpdump2xplot(1)", "description": "tcpdump2xplot – converts tcpdump output to xplot input for analysis"}
+{"id": 411840, "section": "1", "name": "tcpprof", "url": "/docs/linux/man/1-tcpprof/", "title": "tcpprof(1)", "description": "tcpprof – report profile of network traffic"}
+{"id": 411841, "section": "1", "name": "tcpstat", "url": "/docs/linux/man/1-tcpstat/", "title": "tcpstat(1)", "description": "tcpstat – report network interface statistics"}
+{"id": 411842, "section": "1", "name": "td", "url": "/docs/linux/man/1-td/", "title": "td(1)", "description": "td – Program for drawing geometric figures with ASCII art"}
+{"id": 411843, "section": "1", "name": "tdiary-convert2", "url": "/docs/linux/man/1-tdiary-convert2/", "title": "tdiary-convert2(1)", "description": "tdiary-convert2 – program to convert old tDiary data to new one."}
+{"id": 411844, "section": "1", "name": "tdiary-setup", "url": "/docs/linux/man/1-tdiary-setup/", "title": "tdiary-setup(1)", "description": "tdiary-setup – installer to set up tdiary files for a user"}
+{"id": 411845, "section": "1", "name": "telegps", "url": "/docs/linux/man/1-telegps/", "title": "telegps(1)", "description": "altosui – Rocket flight monitor"}
+{"id": 411846, "section": "1", "name": "temporalinterpolate", "url": "/docs/linux/man/1-temporalinterpolate/", "title": "temporalInterpolate(1)", "description": "temporalInterpolate – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411847, "section": "1", "name": "tensor2metric", "url": "/docs/linux/man/1-tensor2metric/", "title": "tensor2metric(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411848, "section": "1", "name": "tentacle_client", "url": "/docs/linux/man/1-tentacle_client/", "title": "tentacle_client(1)", "description": "tentacle_client – a client file transfer protocol"}
+{"id": 411849, "section": "1", "name": "tetgentofoam", "url": "/docs/linux/man/1-tetgentofoam/", "title": "tetgenToFoam(1)", "description": "tetgenToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411850, "section": "1", "name": "tetrafile", "url": "/docs/linux/man/1-tetrafile/", "title": "tetrafile(1)", "description": "tetrafile – Tetrahedral Microphone Processor"}
+{"id": 411851, "section": "1", "name": "tetraproc", "url": "/docs/linux/man/1-tetraproc/", "title": "tetraproc(1)", "description": "tetraproc – Tetrahedral Microphone Processor"}
+{"id": 411852, "section": "1", "name": "textdraw", "url": "/docs/linux/man/1-textdraw/", "title": "textdraw(1)", "description": "td – Program for drawing geometric figures with ASCII art"}
+{"id": 411853, "section": "1", "name": "textile", "url": "/docs/linux/man/1-textile/", "title": "textile(1)", "description": "textile – Translate Textile markup language to HTML"}
+{"id": 411854, "section": "1", "name": "th-cmd", "url": "/docs/linux/man/1-th-cmd/", "title": "th-cmd(1)", "description": "th-cmd – triggerhappy commander"}
+{"id": 411855, "section": "1", "name": "thd", "url": "/docs/linux/man/1-thd/", "title": "thd(1)", "description": "thd – triggerhappy global hotkey daemon"}
+{"id": 411856, "section": "1", "name": "thermofoam", "url": "/docs/linux/man/1-thermofoam/", "title": "thermoFoam(1)", "description": "thermoFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411857, "section": "1", "name": "thin", "url": "/docs/linux/man/1-thin/", "title": "thin(1)", "description": "thin – fast and very simple Ruby web server"}
+{"id": 411858, "section": "1", "name": "thinkfan", "url": "/docs/linux/man/1-thinkfan/", "title": "thinkfan(1)", "description": "thinkfan – A simple fan control program"}
+{"id": 411859, "section": "1", "name": "tiff_findskew", "url": "/docs/linux/man/1-tiff_findskew/", "title": "tiff_findskew(1)", "description": "tiff_findskew – determine text skew angle"}
+{"id": 411860, "section": "1", "name": "timblclient", "url": "/docs/linux/man/1-timblclient/", "title": "timblclient(1)", "description": "timblclient – a simple client to access the Tilburg Memory Based Learner Server"}
