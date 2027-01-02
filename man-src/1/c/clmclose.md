@@ -1,0 +1,31 @@
+---
+title: "clmclose(1)"
+name: "clmclose"
+section: "1"
+letter: "c"
+url: "/docs/linux/man/1-clmclose/"
+description: "clm_close – Fetch connected components from graphs or subgraphs"
+---
+
+<p>clm_close – Fetch connected components from graphs or subgraphs</p>
+<p>clmclose is not in actual fact a program. This manual page documents the behaviour and options of the clm program when invoked in mode <i>close</i>. The options <b>-h</b>, <b>--apropos</b>, <b>--version</b>, <b>-set</b>, <b>--nop</b> are accessible in all <b>clm</b> modes. They are described in the <b>clm</b> manual page.</p> <h2>SYNOPSIS</h2>
+<p>clm close -imx &lt;fname&gt; [options]</p><p>clm close -imx fname (specify matrix input) -abc fname (specify label input) -dom fname (input domain/cluster file) [-o fname (output file)] [--is-undirected (trust input graph to be undirected)] [-levels LO/STEP/HI[/prefix] (write cluster size distribution for each cutoff)] [-levels-norm num (divide each level by num to define cutoff)] [--write-count (output component count)] [--write-sizes (output component sizes (default))] [--write-size-counts (output compressed list of component sizes)] [--write-cc (output components as clustering)] [--write-block (output graph restricted to -dom argument)] [--write-blockc (output graph complement of -dom argument)] [-cc-bound num (select components with size at least num)] [--sl (output single linkage tree as list of joins (for -imx input))] [-write-sl-list fname (write list of join order with weights)] [-tf spec (apply tf-spec to input matrix)] [-h (print synopsis, exit)] [--apropos (print synopsis, exit)] [--version (print version, exit)]</p><h2>DESCRIPTION</h2><p>Use <b>clm close</b> to fetch the connected components from a graph. Different output modes are supported (see below). In matrix mode (i.e. using the <b>-imx</b> option) the output returned with <b>--write-cc</b> can be used in conjunction with <b>mcxsubs</b> to retrieve individual subgraphs corresponding to connected components.</p> <h2>OPTIONS</h2><p> <br/> <b>-abc</b> &lt;fname&gt; (<i>label input</i>) <br/> The file name for input that is in label format. <br/>
+</p>
+<p> <br/> <b>-imx</b> &lt;fname&gt; (<i>input matrix</i>) <br/> The file name for input that is in mcl native matrix format. <br/>
+</p>
+<p> <br/> <b>-o</b> fname (<i>output file</i>) <br/> Specify the file where output is sent to. The default is STDOUT. <br/>
+</p>
+<p> <br/> <b>-dom</b> fname (<i>input domain/cluster file</i>) <br/> If this option is used, clm close will, as a first step, for each of the domains in file <i>fname</i> retrieve the associated subgraph from the input graph. These are then further decomposed into connected components, and the program will process these in the normal manner. <br/>
+</p>
+<p> <br/> <b>--write-count</b> (<i>output component count</i>) <br/> <br/> <br/> <b>--write-sizes</b> (<i>output component sizes (default)</i>) <br/> <br/> <br/> <b>--write-size-counts</b> (<i>output compressed list of component sizes</i>) <br/> <br/> <br/> <b>--write-cc</b> (<i>output components as clustering</i>) <br/> <br/> <br/> <b>--write-block</b> (<i>output graph restricted to -dom argument</i>) <br/> <br/> <br/> <b>--write-blockc</b> (<i>output graph complement of -dom argument</i>) <br/> <br/> <br/> The default behaviour is currently to output the sizes of the connected components. It is also possible to simply output the number of components with <b>--write-count</b>, to write a counted list of sizes with <b>--write-size-counts</b>, or to write the components as a clustering in mcl format with <b>-write-cc</b>. Even more options exist: it is possible to output the restriction of the input graph to a domain, or to output the complement of this restriction. <br/>
+</p>
+<p> <br/> <b>-levels</b> LO/STEP/HI[/prefix] (<i>write cluster size distribution for each cutoff</i>) <br/> <br/> <br/> <b>-levels-norm</b> num (<i>divide each level by num to define cutoff</i>) <br/> <br/> <br/> Use <b>-levels</b> to inspect the cluster size distribution at various cut-offs by specifying a triplet of numbers (separated by forward slashes), the first of which is the starting point, the second is the step size, and the third is the end point. If a fourth argument (preceded by another slash) is given, all clusterings are written to a file based on the supplied argument as file name prefix. The cut-off can be further varied by the argument to <b>-levels-norm</b>. <br/>
+</p>
+<p> <br/> <b>--sl</b> (<i>output single linkage tree as list of joins (for -imx input)</i>) <br/> <br/> <br/> <b>-write-sl-list</b> fname (<i>write list of join order with weights</i>) <br/> <br/> <br/> A primary use case for this is to apply single link clustering to the rcl (restricted contingency linkage) graph that is output by <b>clm vol</b> with its <b>write-rcl</b> option. This rcl graph encodes a consensus clustering derived from the multiple clusterings that are given to <b>clm vol</b>.</p>
+<p>The output (save with <b>-o</b> or UNIX redirection) can be supplied to <b>rcl-res.pl</b> with a list of varying resolution parameters to produce a small number of nested clusterings. The resolution parameters (second and subsequent arguments) to <b>rcl-res.pl</b> are set sizes; For each of the supplied resolutions <i>res</i> the script will descend the tree as long as the current node has some split below it where both clusters are of size at least <i>res</i>. Note that the resulting clustering may still have smaller clusters and singletons (resulting from other splits).</p>
+<p>The mcl distribution has an example script <b>graphs/rcl-example.sh</b> that illustrates the different steps. <br/>
+</p>
+<p> <br/> <b>--is-undirected</b> (<i>omit graph undirected check</i>) <br/> With this option the transformation to make sure that the input is undirected is omitted. This will be slightly faster. Using this option while the input is directed may lead to erronenous results. <br/>
+</p>
+<p> <br/> <b>-cc-bound</b> num (<i>select components with size at least num</i>) <br/> Transform the input matrix values according to the syntax described in <b>mcxio(5)</b>. <br/>
+</p> <h2>AUTHOR</h2><p>Stijn van Dongen.</p> <h2>SEE ALSO</h2><p><b>mclfamily(7)</b> for an overview of all the documentation and the utilities in the mcl family.</p>
