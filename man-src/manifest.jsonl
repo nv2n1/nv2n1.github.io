@@ -107193,3 +107193,208 @@
 {"id": 402385, "section": "1", "name": "bamfixflags-py", "url": "/docs/linux/man/1-bamfixflags-py/", "title": "bamfixflags.py(1)", "description": "bamfixflags.py – filter readgroup(s) from a BAM file"}
 {"id": 402386, "section": "1", "name": "bamgroupreads-py", "url": "/docs/linux/man/1-bamgroupreads-py/", "title": "bamgroupreads.py(1)", "description": "bamgroupreads.py – Group BAM file by read IDs without sorting"}
 {"id": 402387, "section": "1", "name": "bamheadrg-py", "url": "/docs/linux/man/1-bamheadrg-py/", "title": "bamheadrg.py(1)", "description": "bamheadrg.py – Inject readgroup info"}
+{"id": 402388, "section": "1", "name": "bamlibs-py", "url": "/docs/linux/man/1-bamlibs-py/", "title": "bamlibs.py(1)", "description": "bamlibs.py – output comma delimited string of read group IDs for each library"}
+{"id": 402389, "section": "1", "name": "bamtofastq-py", "url": "/docs/linux/man/1-bamtofastq-py/", "title": "bamtofastq.py(1)", "description": "bamtofastq.py – Convert a coordinate sorted BAM file to FASTQ"}
+{"id": 402390, "section": "1", "name": "bamtools", "url": "/docs/linux/man/1-bamtools/", "title": "bamtools(1)", "description": "bamtools – toolkit for manipulating BAM (genome alignment) files"}
+{"id": 402391, "section": "1", "name": "banana", "url": "/docs/linux/man/1-banana/", "title": "banana(1)", "description": "banana – Plot bending and curvature data for B-DNA"}
+{"id": 402392, "section": "1", "name": "barcode_split", "url": "/docs/linux/man/1-barcode_split/", "title": "Barcode_split(1)", "description": "Barcode_split – simple tool to split sequencing summary report in per barcodes"}
+{"id": 402393, "section": "1", "name": "bardecode", "url": "/docs/linux/man/1-bardecode/", "title": "bardecode(1)", "description": "bardecode – barcode recognition tool of the ExactImage toolkit"}
+{"id": 402394, "section": "1", "name": "barman-archive-wal", "url": "/docs/linux/man/1-barman-archive-wal/", "title": "barman-archive-wal(1)", "description": "barman-archive-wal – Barman Sub-Commands"}
+{"id": 402395, "section": "1", "name": "barman-backup", "url": "/docs/linux/man/1-barman-backup/", "title": "barman-backup(1)", "description": "barman-backup – Barman Sub-Commands"}
+{"id": 402396, "section": "1", "name": "barman-check-backup", "url": "/docs/linux/man/1-barman-check-backup/", "title": "barman-check-backup(1)", "description": "barman-check-backup – Barman Sub-Commands"}
+{"id": 402397, "section": "1", "name": "barman-check", "url": "/docs/linux/man/1-barman-check/", "title": "barman-check(1)", "description": "barman-check – Barman Sub-Commands"}
+{"id": 402398, "section": "1", "name": "barman-cloud-backup-delete", "url": "/docs/linux/man/1-barman-cloud-backup-delete/", "title": "barman-cloud-backup-delete(1)", "description": "barman-cloud-backup-delete – Barman-cloud Commands"}
+{"id": 402399, "section": "1", "name": "barman-cloud-backup-keep", "url": "/docs/linux/man/1-barman-cloud-backup-keep/", "title": "barman-cloud-backup-keep(1)", "description": "barman-cloud-backup-keep – Barman-cloud Commands"}
+{"id": 402400, "section": "1", "name": "barman-cloud-backup-list", "url": "/docs/linux/man/1-barman-cloud-backup-list/", "title": "barman-cloud-backup-list(1)", "description": "barman-cloud-backup-list – Barman-cloud Commands"}
+{"id": 402401, "section": "1", "name": "barman-cloud-backup-show", "url": "/docs/linux/man/1-barman-cloud-backup-show/", "title": "barman-cloud-backup-show(1)", "description": "barman-cloud-backup-show – Barman-cloud Commands"}
+{"id": 402402, "section": "1", "name": "barman-cloud-backup", "url": "/docs/linux/man/1-barman-cloud-backup/", "title": "barman-cloud-backup(1)", "description": "barman-cloud-backup – Barman-cloud Commands"}
+{"id": 402403, "section": "1", "name": "barman-cloud-check-wal-archive", "url": "/docs/linux/man/1-barman-cloud-check-wal-archive/", "title": "barman-cloud-check-wal-archive(1)", "description": "barman-cloud-check-wal-archive – Barman-cloud Commands"}
+{"id": 402404, "section": "1", "name": "barman-cloud-restore", "url": "/docs/linux/man/1-barman-cloud-restore/", "title": "barman-cloud-restore(1)", "description": "barman-cloud-restore – Barman-cloud Commands"}
+{"id": 402405, "section": "1", "name": "barman-cloud-wal-archive", "url": "/docs/linux/man/1-barman-cloud-wal-archive/", "title": "barman-cloud-wal-archive(1)", "description": "barman-cloud-wal-archive – Barman-cloud Commands"}
+{"id": 402406, "section": "1", "name": "barman-cloud-wal-restore", "url": "/docs/linux/man/1-barman-cloud-wal-restore/", "title": "barman-cloud-wal-restore(1)", "description": "barman-cloud-wal-restore – Barman-cloud Commands"}
+{"id": 402407, "section": "1", "name": "barman-config-switch", "url": "/docs/linux/man/1-barman-config-switch/", "title": "barman-config-switch(1)", "description": "barman-config-switch – Barman Sub-Commands"}
+{"id": 402408, "section": "1", "name": "barman-config-update", "url": "/docs/linux/man/1-barman-config-update/", "title": "barman-config-update(1)", "description": "barman-config-update – Barman Sub-Commands"}
+{"id": 402409, "section": "1", "name": "barman-cron", "url": "/docs/linux/man/1-barman-cron/", "title": "barman-cron(1)", "description": "barman-cron – Barman Sub-Commands"}
+{"id": 402410, "section": "1", "name": "barman-delete", "url": "/docs/linux/man/1-barman-delete/", "title": "barman-delete(1)", "description": "barman-delete – Barman Sub-Commands"}
+{"id": 402411, "section": "1", "name": "barman-diagnose", "url": "/docs/linux/man/1-barman-diagnose/", "title": "barman-diagnose(1)", "description": "barman-diagnose – Barman Sub-Commands"}
+{"id": 402412, "section": "1", "name": "barman-generate-manifest", "url": "/docs/linux/man/1-barman-generate-manifest/", "title": "barman-generate-manifest(1)", "description": "barman-generate-manifest – Barman Sub-Commands"}
+{"id": 402413, "section": "1", "name": "barman-get-wal", "url": "/docs/linux/man/1-barman-get-wal/", "title": "barman-get-wal(1)", "description": "barman-get-wal – Barman Sub-Commands"}
+{"id": 402414, "section": "1", "name": "barman-keep", "url": "/docs/linux/man/1-barman-keep/", "title": "barman-keep(1)", "description": "barman-keep – Barman Sub-Commands"}
+{"id": 402415, "section": "1", "name": "barman-list-files", "url": "/docs/linux/man/1-barman-list-files/", "title": "barman-list-files(1)", "description": "barman-list-files – Barman Sub-Commands"}
+{"id": 402416, "section": "1", "name": "barman-list-processes", "url": "/docs/linux/man/1-barman-list-processes/", "title": "barman-list-processes(1)", "description": "barman-list-processes – Barman Sub-Commands"}
+{"id": 402417, "section": "1", "name": "barman-list-servers", "url": "/docs/linux/man/1-barman-list-servers/", "title": "barman-list-servers(1)", "description": "barman-list-servers – Barman Sub-Commands"}
+{"id": 402418, "section": "1", "name": "barman-list_backups", "url": "/docs/linux/man/1-barman-list_backups/", "title": "barman-list_backups(1)", "description": "barman-list_backups – Barman Sub-Commands"}
+{"id": 402419, "section": "1", "name": "barman-lock-directory-cleanup", "url": "/docs/linux/man/1-barman-lock-directory-cleanup/", "title": "barman-lock-directory-cleanup(1)", "description": "barman-lock-directory-cleanup – Barman Sub-Commands"}
+{"id": 402420, "section": "1", "name": "barman-put-wal", "url": "/docs/linux/man/1-barman-put-wal/", "title": "barman-put-wal(1)", "description": "barman-put-wal – Barman Sub-Commands"}
+{"id": 402421, "section": "1", "name": "barman-rebuild-xlogdb", "url": "/docs/linux/man/1-barman-rebuild-xlogdb/", "title": "barman-rebuild-xlogdb(1)", "description": "barman-rebuild-xlogdb – Barman Sub-Commands"}
+{"id": 402422, "section": "1", "name": "barman-receive-wal", "url": "/docs/linux/man/1-barman-receive-wal/", "title": "barman-receive-wal(1)", "description": "barman-receive-wal – Barman Sub-Commands"}
+{"id": 402423, "section": "1", "name": "barman-replication-status", "url": "/docs/linux/man/1-barman-replication-status/", "title": "barman-replication-status(1)", "description": "barman-replication-status – Barman Sub-Commands"}
+{"id": 402424, "section": "1", "name": "barman-restore", "url": "/docs/linux/man/1-barman-restore/", "title": "barman-restore(1)", "description": "barman-restore – Barman Sub-Commands"}
+{"id": 402425, "section": "1", "name": "barman-show-backup", "url": "/docs/linux/man/1-barman-show-backup/", "title": "barman-show-backup(1)", "description": "barman-show-backup – Barman Sub-Commands"}
+{"id": 402426, "section": "1", "name": "barman-show-servers", "url": "/docs/linux/man/1-barman-show-servers/", "title": "barman-show-servers(1)", "description": "barman-show-servers – Barman Sub-Commands"}
+{"id": 402427, "section": "1", "name": "barman-status", "url": "/docs/linux/man/1-barman-status/", "title": "barman-status(1)", "description": "barman-status – Barman Sub-Commands"}
+{"id": 402428, "section": "1", "name": "barman-switch-wal", "url": "/docs/linux/man/1-barman-switch-wal/", "title": "barman-switch-wal(1)", "description": "barman-switch-wal – Barman Sub-Commands"}
+{"id": 402429, "section": "1", "name": "barman-switch-xlog", "url": "/docs/linux/man/1-barman-switch-xlog/", "title": "barman-switch-xlog(1)", "description": "barman-switch-xlog – Barman Sub-Commands"}
+{"id": 402430, "section": "1", "name": "barman-sync-backup", "url": "/docs/linux/man/1-barman-sync-backup/", "title": "barman-sync-backup(1)", "description": "barman-sync-backup – Barman Sub-Commands"}
+{"id": 402431, "section": "1", "name": "barman-sync-info", "url": "/docs/linux/man/1-barman-sync-info/", "title": "barman-sync-info(1)", "description": "barman-sync-info – Barman Sub-Commands"}
+{"id": 402432, "section": "1", "name": "barman-sync-wals", "url": "/docs/linux/man/1-barman-sync-wals/", "title": "barman-sync-wals(1)", "description": "barman-sync-wals – Barman Sub-Commands"}
+{"id": 402433, "section": "1", "name": "barman-terminate-process", "url": "/docs/linux/man/1-barman-terminate-process/", "title": "barman-terminate-process(1)", "description": "barman-terminate-process – Barman Sub-Commands"}
+{"id": 402434, "section": "1", "name": "barman-verify-backup", "url": "/docs/linux/man/1-barman-verify-backup/", "title": "barman-verify-backup(1)", "description": "barman-verify-backup – Barman Sub-Commands"}
+{"id": 402435, "section": "1", "name": "barman-verify", "url": "/docs/linux/man/1-barman-verify/", "title": "barman-verify(1)", "description": "barman-verify – Barman Sub-Commands"}
+{"id": 402436, "section": "1", "name": "barman-wal-archive", "url": "/docs/linux/man/1-barman-wal-archive/", "title": "barman-wal-archive(1)", "description": "barman-wal-archive – Barman-cli Commands"}
+{"id": 402437, "section": "1", "name": "barman-wal-restore", "url": "/docs/linux/man/1-barman-wal-restore/", "title": "barman-wal-restore(1)", "description": "barman-wal-restore – Barman-cli Commands"}
+{"id": 402438, "section": "1", "name": "barman", "url": "/docs/linux/man/1-barman/", "title": "barman(1)", "description": "barman – Barman Commands"}
+{"id": 402439, "section": "1", "name": "base16", "url": "/docs/linux/man/1-base16/", "title": "base16(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402440, "section": "1", "name": "base32hex", "url": "/docs/linux/man/1-base32hex/", "title": "base32hex(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402441, "section": "1", "name": "base32plain", "url": "/docs/linux/man/1-base32plain/", "title": "base32plain(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402442, "section": "1", "name": "base64mime", "url": "/docs/linux/man/1-base64mime/", "title": "base64mime(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402443, "section": "1", "name": "base64pem", "url": "/docs/linux/man/1-base64pem/", "title": "base64pem(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402444, "section": "1", "name": "base64plain", "url": "/docs/linux/man/1-base64plain/", "title": "base64plain(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402445, "section": "1", "name": "base64url", "url": "/docs/linux/man/1-base64url/", "title": "base64url(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402446, "section": "1", "name": "base_evolve", "url": "/docs/linux/man/1-base_evolve/", "title": "base_evolve(1)", "description": "base_evolve – Produce a synthetic alignment by simulating evolution according to"}
+{"id": 402447, "section": "1", "name": "basex", "url": "/docs/linux/man/1-basex/", "title": "basex(1)", "description": "basex – XML database system and XPath/XQuery processor (command line mode)"}
+{"id": 402448, "section": "1", "name": "basexclient", "url": "/docs/linux/man/1-basexclient/", "title": "basexclient(1)", "description": "basexclient – XML database system and XPath/XQuery processor (client mode)"}
+{"id": 402449, "section": "1", "name": "basexgui", "url": "/docs/linux/man/1-basexgui/", "title": "basexgui(1)", "description": "basexgui – XML database system and XPath/XQuery processor (graphical mode)"}
+{"id": 402450, "section": "1", "name": "basexserver", "url": "/docs/linux/man/1-basexserver/", "title": "basexserver(1)", "description": "basexserver – XML database system and XPath/XQuery processor (server mode)"}
+{"id": 402451, "section": "1", "name": "basez", "url": "/docs/linux/man/1-basez/", "title": "basez(1)", "description": "basez – base 16/32/64 encode/decode data to standard output"}
+{"id": 402452, "section": "1", "name": "bash-static", "url": "/docs/linux/man/1-bash-static/", "title": "bash-static(1)", "description": "bash – GNU Bourne-Again SHell"}
+{"id": 402453, "section": "1", "name": "bat2gts", "url": "/docs/linux/man/1-bat2gts/", "title": "bat2gts(1)", "description": "bat2gts – takes a bathymetry file (three columns: longitude, latitude (degree), depth (meters)) and generates a GTS depth file for the given domain."}
+{"id": 402454, "section": "1", "name": "battery-graph", "url": "/docs/linux/man/1-battery-graph/", "title": "battery-graph(1)", "description": "battery-graph – Show a graph of the battery charge"}
+{"id": 402455, "section": "1", "name": "battery-log", "url": "/docs/linux/man/1-battery-log/", "title": "battery-log(1)", "description": "battery-log – Extract battery statistics"}
+{"id": 402456, "section": "1", "name": "bbanalyze", "url": "/docs/linux/man/1-bbanalyze/", "title": "bbAnalyze(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 402457, "section": "1", "name": "bbduk-sh", "url": "/docs/linux/man/1-bbduk-sh/", "title": "bbduk.sh(1)", "description": "bbduk.sh – Filters, trims, or masks reads with kmer matches to an artifact/contaminant file"}
+{"id": 402458, "section": "1", "name": "bbfilter", "url": "/docs/linux/man/1-bbfilter/", "title": "bbFilter(1)", "description": "bbFilter – this is a part of mauveAligner package"}
+{"id": 402459, "section": "1", "name": "bbmap-sh", "url": "/docs/linux/man/1-bbmap-sh/", "title": "bbmap.sh(1)", "description": "bbmap.sh – Fast and accurate splice-aware read aligner."}
+{"id": 402460, "section": "1", "name": "bbnorm-sh", "url": "/docs/linux/man/1-bbnorm-sh/", "title": "bbnorm.sh(1)", "description": "bbnorm.sh – Kmer-based error-correction and normalization tool"}
+{"id": 402461, "section": "1", "name": "bboxx", "url": "/docs/linux/man/1-bboxx/", "title": "bboxx(1)", "description": "bboxx – The program outputs the page number and the Bounding Box parameters for every page in the file filename, by postprocessing the output from the gs bbox device."}
+{"id": 402462, "section": "1", "name": "bcat", "url": "/docs/linux/man/1-bcat/", "title": "bcat(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 402463, "section": "1", "name": "bd_info", "url": "/docs/linux/man/1-bd_info/", "title": "bd_info(1)", "description": "bd_info – show BD disc info"}
+{"id": 402464, "section": "1", "name": "bd_list_titles", "url": "/docs/linux/man/1-bd_list_titles/", "title": "bd_list_titles(1)", "description": "bd_list_titles – List the titles and title info of a BD disc"}
+{"id": 402465, "section": "1", "name": "bd_splice", "url": "/docs/linux/man/1-bd_splice/", "title": "bd_splice(1)", "description": "bdsplice – Find and splice BD disc clips together into destination file"}
+{"id": 402466, "section": "1", "name": "bdf2psf", "url": "/docs/linux/man/1-bdf2psf/", "title": "bdf2psf(1)", "description": "bdf2psf – convert a BDF font to PSF format for the Linux console"}
+{"id": 402467, "section": "1", "name": "bdfimplode", "url": "/docs/linux/man/1-bdfimplode/", "title": "bdfimplode(1)", "description": "bdfimplode – Convert a BDF font into GNU Unifont .hex format"}
+{"id": 402468, "section": "1", "name": "bdftobogl", "url": "/docs/linux/man/1-bdftobogl/", "title": "bdftobogl(1)", "description": "bdftobogl – bogl/bterm font convertor"}
+{"id": 402469, "section": "1", "name": "bdftogd", "url": "/docs/linux/man/1-bdftogd/", "title": "bdftogd(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 402470, "section": "1", "name": "bdy", "url": "/docs/linux/man/1-bdy/", "title": "bdy(1)", "description": "bdy – boundary curve finder"}
+{"id": 402471, "section": "1", "name": "bear-citnames", "url": "/docs/linux/man/1-bear-citnames/", "title": "bear-citnames(1)", "description": "bear-citnames – deduce command semantic"}
+{"id": 402472, "section": "1", "name": "bear-intercept", "url": "/docs/linux/man/1-bear-intercept/", "title": "bear-intercept(1)", "description": "bear-intercept – intercept command executions in user space."}
+{"id": 402473, "section": "1", "name": "bear", "url": "/docs/linux/man/1-bear/", "title": "bear(1)", "description": "Bear – a tool to generate compilation database for Clang tooling."}
+{"id": 402474, "section": "1", "name": "beast2-mcmc", "url": "/docs/linux/man/1-beast2-mcmc/", "title": "beast2-mcmc(1)", "description": "beast2-mcmc – Bayesian MCMC phylogenetic inference"}
+{"id": 402475, "section": "1", "name": "beauti2", "url": "/docs/linux/man/1-beauti2/", "title": "beauti2(1)", "description": "beauti2 – matches beast2-mcmc"}
+{"id": 402476, "section": "1", "name": "bed2bed_display", "url": "/docs/linux/man/1-bed2bed_display/", "title": "bed2bed_display(1)", "description": "bed2bed_display – Convert BED file to BED format suitable for displaying ChIP-seq peaks."}
+{"id": 402477, "section": "1", "name": "bed2sga", "url": "/docs/linux/man/1-bed2sga/", "title": "bed2sga(1)", "description": "bed2sga – Convert BED format into SGA format."}
+{"id": 402478, "section": "1", "name": "bedextract", "url": "/docs/linux/man/1-bedextract/", "title": "bedextract(1)", "description": "bedextract – manual page for bedextract 2.4.42+dfsg"}
+{"id": 402479, "section": "1", "name": "bedmap", "url": "/docs/linux/man/1-bedmap/", "title": "bedmap(1)", "description": "bedmap – manual page for bedmap 2.4.42+dfsg"}
+{"id": 402480, "section": "1", "name": "bedops-starch", "url": "/docs/linux/man/1-bedops-starch/", "title": "bedops-starch(1)", "description": "bedops-starch – manual page for bedops-starch 2.4.42+dfsg"}
+{"id": 402481, "section": "1", "name": "bedops", "url": "/docs/linux/man/1-bedops/", "title": "bedops(1)", "description": "bedops – manual page for bedops 2.4.42+dfsg"}
+{"id": 402482, "section": "1", "name": "beta2uni", "url": "/docs/linux/man/1-beta2uni/", "title": "beta2uni(1)", "description": "beta2uni – Convert a polytonic Greek document from Beta Code to UTF-8"}
+{"id": 402483, "section": "1", "name": "bez2mesh", "url": "/docs/linux/man/1-bez2mesh/", "title": "bez2mesh(1)", "description": "bez2mesh – dices a BEZ file to a list of MESHes"}
+{"id": 402484, "section": "1", "name": "bf-animation-editor", "url": "/docs/linux/man/1-bf-animation-editor/", "title": "bf-animation-editor(1)", "description": "bf-animation-editor – The animation editor for the Bear Engine."}
+{"id": 402485, "section": "1", "name": "bf-level-editor", "url": "/docs/linux/man/1-bf-level-editor/", "title": "bf-level-editor(1)", "description": "bf-level-editor – The level editor for the Bear Engine."}
+{"id": 402486, "section": "1", "name": "bf-model-editor", "url": "/docs/linux/man/1-bf-model-editor/", "title": "bf-model-editor(1)", "description": "bf-model-editor – The model editor for the Bear Engine."}
+{"id": 402487, "section": "1", "name": "bf_compact-bdb", "url": "/docs/linux/man/1-bf_compact-bdb/", "title": "bf_compact-bdb(1)", "description": "bf_compact – shell script to compact a bogofilter directory"}
+{"id": 402488, "section": "1", "name": "bf_compact-sqlite", "url": "/docs/linux/man/1-bf_compact-sqlite/", "title": "bf_compact-sqlite(1)", "description": "bf_compact – shell script to compact a bogofilter directory"}
+{"id": 402489, "section": "1", "name": "bf_copy-bdb", "url": "/docs/linux/man/1-bf_copy-bdb/", "title": "bf_copy-bdb(1)", "description": "bf_copy – shell script to copy a bogofilter working directory"}
+{"id": 402490, "section": "1", "name": "bf_copy-sqlite", "url": "/docs/linux/man/1-bf_copy-sqlite/", "title": "bf_copy-sqlite(1)", "description": "bf_copy – shell script to copy a bogofilter working directory"}
+{"id": 402491, "section": "1", "name": "bf_tar-bdb", "url": "/docs/linux/man/1-bf_tar-bdb/", "title": "bf_tar-bdb(1)", "description": "bf_tar – shell script to write a tar file of a bogofilter directory to stdout"}
+{"id": 402492, "section": "1", "name": "bf_tar-sqlite", "url": "/docs/linux/man/1-bf_tar-sqlite/", "title": "bf_tar-sqlite(1)", "description": "bf_tar – shell script to write a tar file of a bogofilter directory to stdout"}
+{"id": 402493, "section": "1", "name": "bfst", "url": "/docs/linux/man/1-bfst/", "title": "bFst(1)", "description": "bFst"}
+{"id": 402494, "section": "1", "name": "bib2pdf", "url": "/docs/linux/man/1-bib2pdf/", "title": "bib2pdf(1)", "description": "bib2pdf – script to convert BibTeX format files to PDF format files"}
+{"id": 402495, "section": "1", "name": "biber", "url": "/docs/linux/man/1-biber/", "title": "biber(1)", "description": "\"biber\" – A bibtex replacement for users of biblatex"}
+{"id": 402496, "section": "1", "name": "bibhva", "url": "/docs/linux/man/1-bibhva/", "title": "bibhva(1)", "description": "bibhva – A BibTeX wrapper for use with HeVeA"}
+{"id": 402497, "section": "1", "name": "bibtex-pybtex", "url": "/docs/linux/man/1-bibtex-pybtex/", "title": "bibtex.pybtex(1)", "description": "pybtex – BibTeX-compatible bibliography processor in Python"}
+{"id": 402498, "section": "1", "name": "biff", "url": "/docs/linux/man/1-biff/", "title": "biff(1)", "description": "biff – be notified if mail arrives and who it is from"}
+{"id": 402499, "section": "1", "name": "bin2fex", "url": "/docs/linux/man/1-bin2fex/", "title": "bin2fex(1)", "description": "sunxi-fexc – convert between .fex files and the binary representation"}
+{"id": 402500, "section": "1", "name": "bin2h", "url": "/docs/linux/man/1-bin2h/", "title": "bin2h(1)", "description": "bin2h – converter to header file"}
+{"id": 402501, "section": "1", "name": "bin2pass", "url": "/docs/linux/man/1-bin2pass/", "title": "bin2pass(1)", "description": "bin2pass – converts binary input to passwords"}
+{"id": 402502, "section": "1", "name": "bin2rec", "url": "/docs/linux/man/1-bin2rec/", "title": "bin2rec(1)", "description": "bin2rec – converts biosignal data produced with rec2bin, into a gdf file. rec2bin and bin2rec are complementary functions, which can be useful to dump data, edit date and revert it back into the original format."}
+{"id": 402503, "section": "1", "name": "binary2ascii", "url": "/docs/linux/man/1-binary2ascii/", "title": "binary2ascii(1)", "description": "binary2ascii – Convert binary numbers to textual representation"}
+{"id": 402504, "section": "1", "name": "binder-bridge", "url": "/docs/linux/man/1-binder-bridge/", "title": "binder-bridge(1)", "description": "binder-bridge – forward binder transactions between two devices"}
+{"id": 402505, "section": "1", "name": "binder-call", "url": "/docs/linux/man/1-binder-call/", "title": "binder-call(1)", "description": "binder-call – perform binder transactions from the command line"}
+{"id": 402506, "section": "1", "name": "binder-list", "url": "/docs/linux/man/1-binder-list/", "title": "binder-list(1)", "description": "binder-list – list binder services"}
+{"id": 402507, "section": "1", "name": "binder-ping", "url": "/docs/linux/man/1-binder-ping/", "title": "binder-ping(1)", "description": "binder-ping – check if a specific binder service is alive"}
+{"id": 402508, "section": "1", "name": "binfmtasm-interpreter", "url": "/docs/linux/man/1-binfmtasm-interpreter/", "title": "binfmtasm-interpreter(1)", "description": "binfmtasm-interpreter – binfmt_misc Assembly handler"}
+{"id": 402509, "section": "1", "name": "binfmtc-interpreter", "url": "/docs/linux/man/1-binfmtc-interpreter/", "title": "binfmtc-interpreter(1)", "description": "binfmtc-interpreter – binfmt_misc C handler"}
+{"id": 402510, "section": "1", "name": "binfmtcxx-interpreter", "url": "/docs/linux/man/1-binfmtcxx-interpreter/", "title": "binfmtcxx-interpreter(1)", "description": "binfmtcxx-interpreter – binfmt_misc C++ handler"}
+{"id": 402511, "section": "1", "name": "binfmtf-interpreter", "url": "/docs/linux/man/1-binfmtf-interpreter/", "title": "binfmtf-interpreter(1)", "description": "binfmtf-interpreter – binfmt_misc fortran handler"}
+{"id": 402512, "section": "1", "name": "binfmtf95-interpreter", "url": "/docs/linux/man/1-binfmtf95-interpreter/", "title": "binfmtf95-interpreter(1)", "description": "binfmtf-interpreter – binfmt_misc fortran handler"}
+{"id": 402513, "section": "1", "name": "binfmtgcj-interpreter", "url": "/docs/linux/man/1-binfmtgcj-interpreter/", "title": "binfmtgcj-interpreter(1)", "description": "binfmtgcj-interpreter – binfmt_misc gcj handler"}
+{"id": 402514, "section": "1", "name": "binhex", "url": "/docs/linux/man/1-binhex/", "title": "binhex(1)", "description": "binhex – Hexifies a series of files"}
+{"id": 402515, "section": "1", "name": "binvox2bt", "url": "/docs/linux/man/1-binvox2bt/", "title": "binvox2bt(1)", "description": "binvox2bt – convert 3D mesh voxelizer meshes to a single bonsai tree file"}
+{"id": 402516, "section": "1", "name": "bio-rainbow", "url": "/docs/linux/man/1-bio-rainbow/", "title": "bio-rainbow(1)", "description": "bio-rainbow – clustering and assembling short reads for bioinformatics"}
+{"id": 402517, "section": "1", "name": "bioauth", "url": "/docs/linux/man/1-bioauth/", "title": "bioauth(1)", "description": "bioauth – command line binary for biometric authentication"}
+{"id": 402518, "section": "1", "name": "bioctl-helper", "url": "/docs/linux/man/1-bioctl-helper/", "title": "bioctl-helper(1)", "description": "bioctl – control tool for biometric authentication"}
+{"id": 402519, "section": "1", "name": "bioctl", "url": "/docs/linux/man/1-bioctl/", "title": "bioctl(1)", "description": "bioctl – control tool for biometric authentication"}
+{"id": 402520, "section": "1", "name": "biodrvctl", "url": "/docs/linux/man/1-biodrvctl/", "title": "biodrvctl(1)", "description": "bioctl – control tool for biometric device driver"}
+{"id": 402521, "section": "1", "name": "biof", "url": "/docs/linux/man/1-biof/", "title": "biof(1)", "description": "biof – rotating stack of quads."}
+{"id": 402522, "section": "1", "name": "biom", "url": "/docs/linux/man/1-biom/", "title": "biom(1)", "description": "biom – BIOM Documentation [image]"}
+{"id": 402523, "section": "1", "name": "biometric-device-discover", "url": "/docs/linux/man/1-biometric-device-discover/", "title": "biometric-device-discover(1)", "description": "biometric-device-discover – Discover the device supported by biometric authentication services"}
+{"id": 402524, "section": "1", "name": "biorestart", "url": "/docs/linux/man/1-biorestart/", "title": "biorestart(1)", "description": "bioctl – control tool for biometric authentication"}
+{"id": 402525, "section": "1", "name": "biosed", "url": "/docs/linux/man/1-biosed/", "title": "biosed(1)", "description": "biosed – Replace or delete sequence sections"}
+{"id": 402526, "section": "1", "name": "biosig2gdf", "url": "/docs/linux/man/1-biosig2gdf/", "title": "biosig2gdf(1)", "description": "biosig2gdf – converts different biomedical signal file formats into a simplified version of GDF, and can stream the result to stdout. This is useful for reading the data by an unnamed pipe into different programming..."}
+{"id": 402527, "section": "1", "name": "biosig_fhir", "url": "/docs/linux/man/1-biosig_fhir/", "title": "biosig_fhir(1)", "description": "biosig_fhir – provides fhir binary template for biosignal data"}
+{"id": 402528, "section": "1", "name": "birdfont-autotrace", "url": "/docs/linux/man/1-birdfont-autotrace/", "title": "birdfont-autotrace(1)", "description": "birdfont-autotrace – Convert raster image to vector graphics"}
+{"id": 402529, "section": "1", "name": "birdfont-export", "url": "/docs/linux/man/1-birdfont-export/", "title": "birdfont-export(1)", "description": "birdfont-export – generate TTF, EOT and SVG files from BIRDFONT files"}
+{"id": 402530, "section": "1", "name": "birdfont-import", "url": "/docs/linux/man/1-birdfont-import/", "title": "birdfont-import(1)", "description": "birdfont-import – Create a font from SVG files"}
+{"id": 402531, "section": "1", "name": "birdfont", "url": "/docs/linux/man/1-birdfont/", "title": "birdfont(1)", "description": "birdfont – font editor"}
+{"id": 402532, "section": "1", "name": "bisonc", "url": "/docs/linux/man/1-bisonc/", "title": "bisonc++(1)", "description": "bisonc++ – Generate a C++ parser class and parsing function"}
+{"id": 402533, "section": "1", "name": "bitmap-editor", "url": "/docs/linux/man/1-bitmap-editor/", "title": "bitmap-editor(1)", "description": "bitmap-editor – Editor for XBM images"}
+{"id": 402534, "section": "1", "name": "black-primer", "url": "/docs/linux/man/1-black-primer/", "title": "black-primer(1)", "description": "black-primer – CI tool to check a number of projects in parallel using black"}
+{"id": 402535, "section": "1", "name": "black", "url": "/docs/linux/man/1-black/", "title": "black(1)", "description": "black – uncompromising Python code formatter"}
+{"id": 402536, "section": "1", "name": "blackhole6", "url": "/docs/linux/man/1-blackhole6/", "title": "blackhole6(1)", "description": "blackhole6 – A tool to find IPv6 blackholes"}
+{"id": 402537, "section": "1", "name": "bladerf-cli", "url": "/docs/linux/man/1-bladerf-cli/", "title": "bladeRF-cli(1)", "description": "bladeRF-cli – command line interface and test utility"}
+{"id": 402538, "section": "1", "name": "bladerf-fsk", "url": "/docs/linux/man/1-bladerf-fsk/", "title": "bladeRF-fsk(1)", "description": "bladeRF-fsk – command line fsk application"}
+{"id": 402539, "section": "1", "name": "bladerf-install-firmware", "url": "/docs/linux/man/1-bladerf-install-firmware/", "title": "bladeRF-install-firmware(1)", "description": "bladeRF-install-firmware – BladeRF Firmware Utility"}
+{"id": 402540, "section": "1", "name": "bladerf-power", "url": "/docs/linux/man/1-bladerf-power/", "title": "bladeRF-power(1)", "description": "bladeRF-power: – perform power level measurements"}
+{"id": 402541, "section": "1", "name": "bladerf-update", "url": "/docs/linux/man/1-bladerf-update/", "title": "bladeRF-update(1)", "description": "bladeRF-update: – checks for and optionally installs updates"}
+{"id": 402542, "section": "1", "name": "blaeu-cert", "url": "/docs/linux/man/1-blaeu-cert/", "title": "blaeu-cert(1)", "description": "Blaeu – Display the PKIX certificate"}
+{"id": 402543, "section": "1", "name": "blaeu-http", "url": "/docs/linux/man/1-blaeu-http/", "title": "blaeu-http(1)", "description": "Blaeu – Test HTTP, only to anchors"}
+{"id": 402544, "section": "1", "name": "blaeu-ntp", "url": "/docs/linux/man/1-blaeu-ntp/", "title": "blaeu-ntp(1)", "description": "Blaeu – NTP measurements using RIPE Atlas probes"}
+{"id": 402545, "section": "1", "name": "blaeu-reach", "url": "/docs/linux/man/1-blaeu-reach/", "title": "blaeu-reach(1)", "description": "Blaeu – Test reachability of the target, like ping"}
+{"id": 402546, "section": "1", "name": "blaeu-resolve", "url": "/docs/linux/man/1-blaeu-resolve/", "title": "blaeu-resolve(1)", "description": "Blaeu – Use the DNS to resolve the name"}
+{"id": 402547, "section": "1", "name": "blaeu-traceroute", "url": "/docs/linux/man/1-blaeu-traceroute/", "title": "blaeu-traceroute(1)", "description": "Blaeu – Traceroute using RIPE Atlas probes"}
+{"id": 402548, "section": "1", "name": "blast_top_hits", "url": "/docs/linux/man/1-blast_top_hits/", "title": "blast_top_hits(1)", "description": "blast_top_hits – reduces a blast or blat output file to the top hit for each query sequence only"}
+{"id": 402549, "section": "1", "name": "blastn_to_phandango", "url": "/docs/linux/man/1-blastn_to_phandango/", "title": "blastn_to_phandango(1)", "description": "blastn_to_phandango – create a plot file for visualisation in phandango"}
+{"id": 402550, "section": "1", "name": "blat2gff", "url": "/docs/linux/man/1-blat2gff/", "title": "blat2gff(1)", "description": "blat2gff – Converts BLAT output files to GFF formatted files"}
+{"id": 402551, "section": "1", "name": "blitz", "url": "/docs/linux/man/1-blitz/", "title": "blitz(1)", "description": "blitz – Securely transfer files between two workstations through NAT/Firewall."}
+{"id": 402552, "section": "1", "name": "blockdiag3", "url": "/docs/linux/man/1-blockdiag3/", "title": "blockdiag3(1)", "description": "blockdiag3 – generate block-diagram image file from spec-text file."}
+{"id": 402553, "section": "1", "name": "blocksplit", "url": "/docs/linux/man/1-blocksplit/", "title": "blocksplit(1)", "description": "blocksplit – XFMA file splitter script for clonalorigin"}
+{"id": 402554, "section": "1", "name": "blood-elf", "url": "/docs/linux/man/1-blood-elf/", "title": "blood-elf(1)", "description": "blood-elf – Get mescc with dwarfs"}
+{"id": 402555, "section": "1", "name": "bloomfilter-sh", "url": "/docs/linux/man/1-bloomfilter-sh/", "title": "bloomfilter.sh(1)", "description": "bloomfilter.sh – Filters reads potentially sharing a kmer with a reference"}
+{"id": 402556, "section": "1", "name": "bluealsa-aplay", "url": "/docs/linux/man/1-bluealsa-aplay/", "title": "bluealsa-aplay(1)", "description": "bluealsa-aplay – a simple bluealsa player"}
+{"id": 402557, "section": "1", "name": "bluealsa-cli", "url": "/docs/linux/man/1-bluealsa-cli/", "title": "bluealsa-cli(1)", "description": "bluealsa-cli – a simple command line interface for the BlueALSA D-Bus API"}
+{"id": 402558, "section": "1", "name": "bluealsa-rfcomm", "url": "/docs/linux/man/1-bluealsa-rfcomm/", "title": "bluealsa-rfcomm(1)", "description": "bluealsa-rfcomm – a simple RFCOMM terminal for bluealsa"}
+{"id": 402559, "section": "1", "name": "blueman-adapters", "url": "/docs/linux/man/1-blueman-adapters/", "title": "blueman-adapters(1)", "description": "blueman-adapters – an utility to set adapter properties"}
+{"id": 402560, "section": "1", "name": "blueman-applet", "url": "/docs/linux/man/1-blueman-applet/", "title": "blueman-applet(1)", "description": "blueman-applet – a tray applet for managing bluetooth"}
+{"id": 402561, "section": "1", "name": "blueman-manager", "url": "/docs/linux/man/1-blueman-manager/", "title": "blueman-manager(1)", "description": "blueman-manager – bluetooth device manager"}
+{"id": 402562, "section": "1", "name": "blueman-sendto", "url": "/docs/linux/man/1-blueman-sendto/", "title": "blueman-sendto(1)", "description": "blueman-sendto – application for sending files to bluetooth devices"}
+{"id": 402563, "section": "1", "name": "blueman-services", "url": "/docs/linux/man/1-blueman-services/", "title": "blueman-services(1)", "description": "blueman-services – Configure local bluetooth services"}
+{"id": 402564, "section": "1", "name": "blueman-tray", "url": "/docs/linux/man/1-blueman-tray/", "title": "blueman-tray(1)", "description": "blueman-tray – a status icon application for blueman"}
+{"id": 402565, "section": "1", "name": "bluemon-client", "url": "/docs/linux/man/1-bluemon-client/", "title": "bluemon-client(1)", "description": "bluemon-client – Activate or deactivate programs based on bluetooth link quality"}
+{"id": 402566, "section": "1", "name": "bluemon-query", "url": "/docs/linux/man/1-bluemon-query/", "title": "bluemon-query(1)", "description": "bluemon-query – Query the state of and send commands to bluemon(1)"}
+{"id": 402567, "section": "1", "name": "bluemon", "url": "/docs/linux/man/1-bluemon/", "title": "bluemon(1)", "description": "bluemon – Activate or deactivate programs based on bluetooth link quality"}
+{"id": 402568, "section": "1", "name": "bmd-setup", "url": "/docs/linux/man/1-bmd-setup/", "title": "bmd-setup(1)", "description": "bmd-setup – Configuration utility for Blackmagic Design converters"}
+{"id": 402569, "section": "1", "name": "bmore", "url": "/docs/linux/man/1-bmore/", "title": "bmore(1)", "description": "bmore – browse through a binary file"}
+{"id": 402570, "section": "1", "name": "bn_camera", "url": "/docs/linux/man/1-bn_camera/", "title": "bn_camera(1)", "description": "bn_camera – program to publish images from camera to MQTT"}
+{"id": 402571, "section": "1", "name": "bn_darknet", "url": "/docs/linux/man/1-bn_darknet/", "title": "bn_darknet(1)", "description": "bn_darknet – program to analyse images from MQTT by darknet"}
+{"id": 402572, "section": "1", "name": "bn_dashboard", "url": "/docs/linux/man/1-bn_dashboard/", "title": "bn_dashboard(1)", "description": "bn_dashboard – program to display results from MQTT"}
+{"id": 402573, "section": "1", "name": "bn_data_collector", "url": "/docs/linux/man/1-bn_data_collector/", "title": "bn_data_collector(1)", "description": "bn_data_collector – program to collect data from MQTT"}
+{"id": 402574, "section": "1", "name": "bn_gmail", "url": "/docs/linux/man/1-bn_gmail/", "title": "bn_gmail(1)", "description": "bn_gmail – program to send deep learning results from MQTT to gmail"}
+{"id": 402575, "section": "1", "name": "bn_telegram", "url": "/docs/linux/man/1-bn_telegram/", "title": "bn_telegram(1)", "description": "bn_telegram – program to send deep learning results from MQTT to telegram"}
+{"id": 402576, "section": "1", "name": "bnbot", "url": "/docs/linux/man/1-bnbot/", "title": "bnbot(1)", "description": "bnbot – Battle.net text-based chat bot client"}
+{"id": 402577, "section": "1", "name": "bnchat", "url": "/docs/linux/man/1-bnchat/", "title": "bnchat(1)", "description": "bnchat – Battle.net text-based chat client"}
+{"id": 402578, "section": "1", "name": "bnd", "url": "/docs/linux/man/1-bnd/", "title": "bnd(1)", "description": "bnd – Create and diagnose OSGi bundles."}
+{"id": 402579, "section": "1", "name": "bnep-tester", "url": "/docs/linux/man/1-bnep-tester/", "title": "bnep-tester(1)", "description": "bnep-tester – Kernel BNEP test tool"}
+{"id": 402580, "section": "1", "name": "bnetd", "url": "/docs/linux/man/1-bnetd/", "title": "bnetd(1)", "description": "bnetd – Unix Battle.net daemon"}
+{"id": 402581, "section": "1", "name": "bnftp", "url": "/docs/linux/man/1-bnftp/", "title": "bnftp(1)", "description": "bnftp – Battle.net file transfer client"}
+{"id": 402582, "section": "1", "name": "bni2tga", "url": "/docs/linux/man/1-bni2tga/", "title": "bni2tga(1)", "description": "bni2tga – convert a Battle.net icon file to a Targa file"}
+{"id": 402583, "section": "1", "name": "bnibuild", "url": "/docs/linux/man/1-bnibuild/", "title": "bnibuild(1)", "description": "bnibuild – build a Battle.net icon file from a directory of Targa icon files"}
+{"id": 402584, "section": "1", "name": "bniextract", "url": "/docs/linux/man/1-bniextract/", "title": "bniextract(1)", "description": "bniextract – extract a directory of Targa icon files from a Battle.net icon file"}
+{"id": 402585, "section": "1", "name": "bnilist", "url": "/docs/linux/man/1-bnilist/", "title": "bnilist(1)", "description": "bnilist – list contents of a Battle.net icon file"}
+{"id": 402586, "section": "1", "name": "bnpass", "url": "/docs/linux/man/1-bnpass/", "title": "bnpass(1)", "description": "bnpass – bnetd password utility"}
+{"id": 402587, "section": "1", "name": "bnpcap", "url": "/docs/linux/man/1-bnpcap/", "title": "bnpcap(1)", "description": "bnpcap"}
+{"id": 402588, "section": "1", "name": "bnproxy", "url": "/docs/linux/man/1-bnproxy/", "title": "bnproxy(1)", "description": "bnproxy – Battle.net proxy daemon"}
+{"id": 402589, "section": "1", "name": "bnstat", "url": "/docs/linux/man/1-bnstat/", "title": "bnstat(1)", "description": "bnstat – Battle.net statisics client"}
+{"id": 402590, "section": "1", "name": "bntrackd", "url": "/docs/linux/man/1-bntrackd/", "title": "bntrackd(1)", "description": "bnproxy – bnetd tracking daemon"}
+{"id": 402591, "section": "1", "name": "bogofilter-bdb", "url": "/docs/linux/man/1-bogofilter-bdb/", "title": "bogofilter-bdb(1)", "description": "bogofilter – fast Bayesian spam filter"}
+{"id": 402592, "section": "1", "name": "bogofilter-sqlite", "url": "/docs/linux/man/1-bogofilter-sqlite/", "title": "bogofilter-sqlite(1)", "description": "bogofilter – fast Bayesian spam filter"}
