@@ -1,0 +1,111 @@
+---
+title: "News::Scan(3)"
+name: "news-scan"
+section: "3"
+letter: "n"
+url: "/docs/linux/man/3-news-scan/"
+description: "News::Scan – gather and report Usenet newsgroup statistics"
+---
+
+<p>News::Scan – gather and report Usenet newsgroup statistics</p> <h2>SYNOPSIS</h2>
+<pre><code>    use News::Scan;
+    my $scan = News::Scan-&gt;new;</code></pre><h2>DESCRIPTION</h2>
+<p>This module provides a class whose objects can be used to gather and report Usenet newsgroup statistics.</p> <h2>CONSTRUCTOR</h2>
+<dl> 
+<dt>new ( [ OPTIONS ] )</dt> 
+<dd>&quot;OPTIONS&quot; is a list of named parameters (i.e. given in key-value pairs). Valid options are</dd> 
+<dt><b>Group</b></dt> 
+<dd>The value of this option is the name of the newsgroup you wish to scan.</dd> 
+<dt><b>From</b></dt> 
+<dd>The value of this option should be either 'spool' or 'NNTP' (case is not significant). Any other value will produce an error (see the &quot;error&quot; method description below). A value of 'spool' indicates that you would like to scan articles in a spool (see the <b>Spool</b> option below). A value of 'NNTP' indicates that articles should be retrieved from your NNTP server (see the <b>NNTPServer</b> option below).</dd> 
+<dt><b>Spool</b></dt> 
+<dd>The value of this option should be the path to the spool directory that contains the articles you would like to scan. This option is ignored unless the value of <b>From</b> is 'spool'.</dd> 
+<dt><b>NNTPServer</b></dt> 
+<dd>The value of this option (in the form <i>server</i>:<i>port</i>, with both being optional--see Net::NNTP for the semantics of omitting one or both of these parameters) indicates the NNTP server from which to retrieve articles. This option is ignored unless <b>From</b> is 'NNTP'. See the description of the <b>NNTPAuthLogin</b> and <b>NNTPAuthPasswd</b> options below.</dd> 
+<dt><b>NNTPAuthLogin</b></dt> 
+<dd>The value of this option should be a valid NNTP authentication login for your NNTP server. This option is only necessary if your NNTP server requires authentication.</dd> 
+<dt><b>NNTPAuthPasswd</b></dt> 
+<dd>The value of this option should be the password corresponding to the login in <b>NNTPAuthLogin</b>. Having this hardcoded in a script is evil, and there should be a much better way.</dd> 
+<dt><b>Period</b></dt> 
+<dd>The value of this option indicates the length of the period (in days) immediately prior to invocation of the program from which you would like to scan articles. The default period is seven (7) days.</dd> 
+<dt><b>QuoteRE</b></dt> 
+<dd>The value of this option is a Perl regular expression that accepts quoted lines and rejects unquoted or original lines. The default regular expression is &quot;^\s{0,3}(?:&quot;|:|\S+&gt;|\+\+)&gt;.</dd> 
+<dt><b>Exclude</b></dt> 
+<dd>The value of this option should be a reference to an array containing regular expressions that accept email addresses of posters whose articles you wish to ignore.</dd> 
+<dt><b>Aliases</b></dt> 
+<dd>The value of this option should be a reference to a hash whose keys are email addresses that should be transformed into the email addresses that are their corresponding values, i.e. &quot;alias =&quot; 'real@address'&gt;.</dd>
+</dl> <h2>METHODS</h2>
+<dl> 
+<dt>configure ( [ OPTIONS ] )</dt> 
+<dd>&quot;OPTIONS&quot; is a list of named parameters identical to those accepted by &quot;new&quot;. Re-&quot;configure&quot;-ing an object after scanning is probably a bad idea. This method returns &quot;undef&quot; if it encounters an error.</dd>
+</dl>
+<p>The following methods are the actual underlying methods used to set and retrieve the configuration options of the same name (modulo case):</p>
+<dl> 
+<dt>name ( [ NEWSGROUP-NAME ] )</dt> 
+ 
+<dt>spool ( [ SPOOL-DIRECTORY ] )</dt> 
+ 
+<dt>period ( [ INTERVAL-LENGTH ] )</dt> 
+ 
+<dt>aliases ( [ ALIASES-HASHREF ] )</dt> 
+ 
+<dt>from ( 'NNTP' | 'spool' )</dt> 
+ 
+<dt>quote_re ( [ QUOTE-REGEX-ARRAYREF ] )</dt> 
+ 
+<dt>exclude ( [ EXCLUSION-REGEX-ARRAYREF ] )</dt> 
+ 
+<dt>nntp_server ( [ [ NNTP-SERVER ]:[ NNTP-PORT ] ] )</dt> 
+ 
+<dt>nntp_auth_login ( [ LOGIN ] )</dt> 
+ 
+<dt>nntp_auth_passwd ( [ PASSWORD ] )</dt> 
+
+</dl>
+<p>These methods can be used to retrieve information from the &quot;News::Scan&quot; object or ask it to perform some action.</p>
+<dl> 
+<dt>error ( [ MESSAGE ] )</dt> 
+<dd>Use this method to determine whether an object has encountered an error condition. The return value of &quot;error&quot; is guaranteed to be 0 after any method completes successfully (except &quot;error&quot;). (Keep in mind that this will also overwrite any previous error message.) If there has been an error, this method should return some useful message. <p>If provided, &quot;MESSAGE&quot; sets the object's error message.</p> </dd> 
+<dt>articles</dt> 
+<dd>Returns the number of articles accounted for.</dd> 
+<dt>volume</dt> 
+<dd>Returns the volume of traffic (in bytes) to the newsgroup in the period.</dd> 
+<dt>header_volume</dt> 
+<dd>Returns the volume (in bytes) generated by headers.</dd> 
+<dt>header_lines</dt> 
+<dd>Returns the number of lines consumed by headers.</dd> 
+<dt>body_volume</dt> 
+<dd>Returns the volume (in bytes) generated by message bodies.</dd> 
+<dt>body_lines</dt> 
+<dd>Returns the number of lines consumed by message bodies.</dd> 
+<dt>orig_volume</dt> 
+<dd>Returns the volume (in bytes) of text which has been determined to be original (see <b>QuoteRE</b>). Note that original traffic is a subset of body traffic.</dd> 
+<dt>orig_lines</dt> 
+<dd>Returns the number of lines that are determined to be original.</dd> 
+<dt>signatures</dt> 
+<dd>Returns the number of messages that had a cutline (/^-- $/).</dd> 
+<dt>sig_volume</dt> 
+<dd>Returns the volume (in bytes) generated by signatures.</dd> 
+<dt>sig_lines</dt> 
+<dd>Returns the number of lines consumed by signatures.</dd> 
+<dt>earliest ( [ TIME ] )</dt> 
+<dd>Use this method to determine the date (in seconds since the Epoch) that the oldest article found within the period was posted to Usenet. <p>If &quot;TIME&quot; is given, it is treated as a candidate for the earliest article. If &quot;TIME&quot; is successful (i.e. is less than the previous earliest), this method returns 1, else 0.</p> </dd> 
+<dt>latest ( [ TIME ] )</dt> 
+<dd>Use this method to determine the date (in seconds since the Epoch) that the youngest article found within the period was posted to Usenet. <p>If &quot;TIME&quot; is given, it is treated as a candidate for the latest article. If &quot;TIME&quot; is successful (i.e. is greater than the previous latest), this method returns 1, else 0.</p> </dd> 
+<dt>excludes</dt> 
+<dd>Returns the list of regular expressions used to determine whether an article from a given email address should be ignored.</dd> 
+<dt>posters</dt> 
+<dd>Returns a reference to a hash whose keys are email addresses and whose values are &quot;News::Scan::Poster&quot; objects corresponding to those email addresses. See News::Scan::Poster.</dd> 
+<dt>threads</dt> 
+<dd>Returns a reference to a hash whose keys are subjects and whose values are &quot;News::Scan::Thread&quot; objects corresponding to those subjects. See News::Scan::Thread.</dd> 
+<dt>crossposts</dt> 
+<dd>Returns a reference to a hash whose keys are newsgroup names and whose values are the number of times the corresponding groups have been crossposted to.</dd> 
+<dt>collect</dt> 
+<dd>Use this method to mirror the articles from the specified NNTP server to the specified spool. Please be kind to the NNTP server.</dd> 
+<dt>scan</dt> 
+<dd>Instruct the object to gather information about the newsgroup.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>See the <i>eg/</i> directory in the <i>News-Scan</i> distribution, available from the CPAN--<i>http://www.perl.com/CPAN/</i>.</p> <h2>SEE ALSO</h2>
+<p>perlre, News::Scan::Poster, News::Scan::Thread, News::Scan::Article, Net::NNTP</p> <h2>AUTHOR</h2>
+<p>Greg Bacon &lt;gbacon@cs.uah.edu&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 1997 Greg Bacon. All Rights Reserved. This library is free software. You may distribute and/or modify it under the same terms as Perl itself.</p>
