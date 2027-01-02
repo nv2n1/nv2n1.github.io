@@ -1,0 +1,55 @@
+---
+title: "CellServDB(5)"
+name: "cellservdb"
+section: "5"
+letter: "c"
+url: "/docs/linux/man/5-cellservdb/"
+description: "CellServDB – Lists the database server machines in AFS cells"
+---
+
+<p>CellServDB – Lists the database server machines in AFS cells</p> <h2>DESCRIPTION</h2>
+<p>There are two versions of the <i>CellServDB</i> file, both of which have the same format. One version is used by an AFS client and lists all of the database server machines in the local cell and any foreign cell that is to be accessible from the local client machine. The other version is used on servers and need list only the database servers in the local cell; in some configurations it can be a link to the same file the client uses.</p> <h3>Client CellServDB</h3>
+<p>Along with AFSDB and SRV entries in DNS, the client version of the CellServDB file lists the database server machines in the local cell and any foreign cell that is to be accessible from the local client machine. Database server machines run the Authentication Server (optional), Backup Server (optional), Protection Server, and Volume Location (VL) Server (the <b>kaserver</b>, <b>buserver</b>, <b>ptserver</b>, and <b>vlserver</b>) processes, which maintain the cell's administrative AFS databases.</p>
+<p>The Cache Manager and other processes running on a client machine use the list of a cell's database server machines when performing several common functions, including:</p>
+<ul> <li>Fetching files. The Cache Manager contacts the VL Server to learn the location of the volume containing a requested file or directory.</li> <li>Creating, viewing, and manipulating protection groups. The <b>pts</b> command interpreter contacts the Protection Server when users create protection groups or request information from the Protection Database.</li> <li>Populating the contents of the fake <i>root.afs</i> volume mounted at <i>/afs</i> (or the alternative mount point specified in <i>cacheinfo</i>) when <b>afsd</b> is run in &quot;-dynroot&quot; mode. The default contents of this directory will match the cells listed in the client <i>CellServDB</i> file.</li> <li>Authenticating users. Client-side authentication programs (such as an AFS-modified login utility or the <b>klog</b> command interpreter) contact the Authentication Server to obtain a server ticket, which the AFS server processes accept as proof that the user is authenticated. This only applies to AFS cells using the deprecated Authentication Server instead of Kerberos v5 and <b>aklog</b>.</li>
+</ul>
+<p>The Cache Manager reads the CellServDB file into kernel memory as it initializes, and not again until the machine next reboots or the client service restarts. To enable users on the local machine to continue accessing the cell correctly, update the file whenever a database server machine is added to or removed from a cell. To update the kernel-resident list of database server machines without rebooting, use the <b>fs newcell</b> command.</p>
+<p>If the client attempts to access an AFS cell not listed in <i>CellServDB</i> and <b>afsd</b> was started with the <b>-afsdb</b> option, the Cache Manager will attempt a DNS SRV or AFSDB record lookup and dynamically add the database server locations for that cell based on the result of the DNS query. If the <b>-afsdb</b> option was not used, all AFS cells that will be accessed by a client machine must either be listed in <i>CellServDB</i> or added with the <b>fs newcell</b> command.</p>
+<p>The <i>CellServDB</i> file is in ASCII format and must reside in the <i>/etc/openafs</i> directory on each AFS client machine. Use a text editor to create and maintain it.</p>
+<p>The client version of the <i>CellServDB</i> file is distinct from the server version, which resides in the <i>/etc/openafs/server</i> directory on each AFS server machine. The client version lists the database server machines in every AFS cell that the cell administrator wants the machine's users to be able to access, whereas the server version lists only the local cell's database server machines.</p> <h3>Server CellServDB</h3>
+<p>The server version of the <i>CellServDB</i> file lists the local cell's database server machines. These machines run the Authentication Server (optional), Backup Server (optional), Protection Server, and Volume Location (VL) Server (the <b>kaserver</b>, <b>buserver</b>, <b>ptserver</b>, and <b>vlserver</b>) processes, which maintain the cell's administrative AFS databases. The initial version of the file is created with the <b>bos</b> <b>setcellname</b> command during the installation of the cell's server machine, which is automatically recorded as the cell's first database server machine. When adding or removing database server machines, be sure to update this file appropriately. It must reside in the <i>/etc/openafs/server</i> directory on each AFS server machine. The database server processes, in addition to the usual configuration allowing each to be elected synchronization site and coordinate updates, can be set up as readonly database clone servers. Such servers can never be elected as the synchronization site.</p>
+<p>The database server processes consult the <i>CellServDB</i> file to learn about their peers, with which they must maintain constant connections in order to coordinate replication of changes across the multiple copies of each database. The other AFS server processes consult the file to learn which machines to contact for information from the databases when they need it.</p>
+<p>Although the server <i>CellServDB</i> file is in ASCII format, do not use a text editor to alter it. Instead always use the appropriate commands from the <b>bos</b> command suite:</p>
+<ul> <li>The <b>bos addhost</b> command to add a machine to the file.</li> <li>The <b>bos listhosts</b> command to display the list of machines from the file.</li> <li>The <b>bos removehost</b> command to remove a machine from the file.</li>
+</ul>
+<p>In cells that use the Update Server to distribute the contents of the <i>/etc/openafs/server</i> directory, it is customary to edit only the copy of the file stored on the system control machine. Otherwise, edit the file on each server machine individually. For instructions on adding and removing database server machine, see the <i>OpenAFS Quick Start</i> chapter on installing additional server machines. Updates to the server <i>CellServDB</i> will trigger reloading the cell server configurations automatically in the AFS server processes.</p> <h3>CellServDB Format</h3>
+<p>Both <i>CellServDB</i> files have the same format:</p>
+<ul> <li>The first line begins at the left margin with the greater-than character (&quot;&gt;&quot;), followed immediately by the cell's name without an intervening space. Optionally, a comment can follow any number of spaces and a octothorpe (&quot;#&quot;), perhaps to identify the organization associated with the cell. A variant of this allows the definition of a linked cell: after the leading (&quot;&gt;&quot;) and cell name, a space and a second cell name may be listed before the optional spaces, octothorpe and comment.</li> <li>Each subsequent line in the entry identifies one of the cell's database server machines, with the indicated information in order:</li>
+</ul> <ul> <li>The database server machine's IP address in dotted-decimal format, optionally enclosed in square braces (&quot;[&quot;)(&quot;]&quot;) to define a non-voting clone.</li> <li>One or more spaces.</li> <li>An octothorpe (#), followed by the machine's fully qualified hostname without an intervening space. This number sign does not indicate that the hostname is a comment. It is a required field.</li>
+</ul> 
+<p>No extra blank lines or newline characters are allowed in the file, even after the last entry. Their presence can prevent the Cache Manager from reading the file into kernel memory, resulting in an error message.</p>
+<p>For the client <i>CellServDB</i>, it may be desirable to make the client aware of a cell (so that it's listed by default in <i>/afs</i> when the <b>-dynroot</b> flag to <b>afsd</b> is in use, for instance) without specifying the database server machines for that cell. This can be done by including only the cell line (starting with &quot;&gt;&quot;) and omitting any following database server machine lines. <b>afsd</b> must be configured with the <b>-afsdb</b> option to use DNS SRV or AFSDB record lookups to locate database server machines. If the cell has such records and the client is configured to use them, this configuration won't require updates to the client <i>CellServDB</i> file when the IP addresses of the database server machines change.</p>
+<p>grand.central.org maintains a list of the database server machines in all cells that have registered themselves as receptive to access from foreign cells. When a cell's administrators change its database server machines, it is customary to register the change with grand.central.org for inclusion in this file. The file conforms to the required <i>CellServDB</i> format, and so is a suitable basis for the <i>CellServDB</i> file on a client machine. You can download this file from &lt;http://grand.central.org/&gt;.</p> <h2>EXAMPLES</h2>
+<p>The following example shows entries for two cells in a client <i>CellServDB</i> file and illustrates the required format.</p>
+
+<pre>   &gt;example.com         # Example Corporation
+   192.12.105.2         #db1.example.com
+   192.12.105.3         #db2.example.com
+   [192.12.107.3]       #db3.example.com
+   &gt;test.example.com example.com   # Example Corporation Test Cell
+   192.12.108.57        #testdb1.example.com
+   192.12.108.55        #testdb2.example.com
+</pre>
+<p>The following example shows entries for two linked cells in a client <i>CellServDB</i> file. The a.example.com cell is linked to the b.example.com cell.</p>
+
+<pre>   &gt;b.example.com # B cell
+   192.12.108.57 # db1.b.example.com
+   &gt;a.example.com b.example.com # A cell
+   192.12.105.2 # db1.a.example.com
+</pre>
+<p>In such a setup, if a client is looking for a volume in cell a.example.com and that volume doesn't exist, the client will try to find that volume again in cell b.example.com. The order is important. You must list the cell being linked before the cell doing the linking.</p>
+<p>The Windows client supports linking in two directions. The UNIX client does not allow bidirectional linkage.</p> <h2>SEE ALSO</h2>
+<p><b>afsd</b>(8), <b>bos_addhost</b>(8), <b>bos_listhosts</b>(8), <b>bos_removehost</b>(8), <b>bos_setcellname</b>(8), <b>buserver</b>(8), <b>fs_newcell</b>(1), <b>kaserver</b>(8), <b>klog</b>(1), <b>ptserver</b>(8), <b>vlserver</b>(8), <b>upclient</b>(8), <b>upserver</b>(8)</p>
+<p><i>OpenAFS Quick Start</i></p> <h2>COPYRIGHT</h2>
+<p>IBM Corporation 2000. &lt;http://www.ibm.com/&gt; All Rights Reserved.</p>
+<p>This documentation is covered by the IBM Public License Version 1.0. It was converted from HTML to POD by software written by Chas Williams and Russ Allbery, based on work by Alf Wachsmann and Elizabeth Cassell.</p>
