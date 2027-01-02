@@ -118878,3 +118878,208 @@
 {"id": 414070, "section": "1", "name": "whichdb", "url": "/docs/linux/man/1-whichdb/", "title": "whichdb(1)", "description": "whichdb – Search all sequence databases for an entry and retrieve it"}
 {"id": 414071, "section": "1", "name": "whiff", "url": "/docs/linux/man/1-whiff/", "title": "whiff(1)", "description": "whiff – like which, but finds the first of all the given alternatives"}
 {"id": 414072, "section": "1", "name": "whipper", "url": "/docs/linux/man/1-whipper/", "title": "whipper(1)", "description": "whipper – A CD ripping utility focusing on accuracy over speed"}
+{"id": 414073, "section": "1", "name": "whipper-accurip", "url": "/docs/linux/man/1-whipper-accurip/", "title": "whipper-accurip(1)", "description": "whipper-accurip – Handle AccurateRip information"}
+{"id": 414074, "section": "1", "name": "whipper-cd-info", "url": "/docs/linux/man/1-whipper-cd-info/", "title": "whipper-cd-info(1)", "description": "whipper-cd-info – Retrieve information about the currently inserted CD"}
+{"id": 414075, "section": "1", "name": "whipper-cd-rip", "url": "/docs/linux/man/1-whipper-cd-rip/", "title": "whipper-cd-rip(1)", "description": "whipper-cd-rip – Rips a CD"}
+{"id": 414076, "section": "1", "name": "whipper-cd", "url": "/docs/linux/man/1-whipper-cd/", "title": "whipper-cd(1)", "description": "whipper-cd – Display and rip CD-DA and metadata"}
+{"id": 414077, "section": "1", "name": "whipper-drive-analyze", "url": "/docs/linux/man/1-whipper-drive-analyze/", "title": "whipper-drive-analyze(1)", "description": "whipper-drive-analyze – Determine whether cdparanoia can defeat the audio cache of the drive"}
+{"id": 414078, "section": "1", "name": "whipper-drive-list", "url": "/docs/linux/man/1-whipper-drive-list/", "title": "whipper-drive-list(1)", "description": "whipper-drive-analyze – List available CD-DA drives"}
+{"id": 414079, "section": "1", "name": "whipper-drive", "url": "/docs/linux/man/1-whipper-drive/", "title": "whipper-drive(1)", "description": "whipper-drive – Drive utilities"}
+{"id": 414080, "section": "1", "name": "whipper-image-verify", "url": "/docs/linux/man/1-whipper-image-verify/", "title": "whipper-image-verify(1)", "description": "whipper-image-verify – Verifies the image from the given .cue files against the AccurateRip database"}
+{"id": 414081, "section": "1", "name": "whipper-image", "url": "/docs/linux/man/1-whipper-image/", "title": "whipper-image(1)", "description": "whipper-image – Handle disc images"}
+{"id": 414082, "section": "1", "name": "whipper-mblookup", "url": "/docs/linux/man/1-whipper-mblookup/", "title": "whipper-mblookup(1)", "description": "whipper-mblookup – Look up either a MusicBrainz Disc ID or Release ID and output information"}
+{"id": 414083, "section": "1", "name": "whipper-offset-find", "url": "/docs/linux/man/1-whipper-offset-find/", "title": "whipper-offset-find(1)", "description": "whipper-offset-find – Find drive's read offset by ripping tracks from a CD in the AccurateRip database"}
+{"id": 414084, "section": "1", "name": "whipper-offset", "url": "/docs/linux/man/1-whipper-offset/", "title": "whipper-offset(1)", "description": "whipper-offset – Drive offset detection utility"}
+{"id": 414085, "section": "1", "name": "whirlpool-hash", "url": "/docs/linux/man/1-whirlpool-hash/", "title": "whirlpool-hash(1)", "description": "rhash – calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other message digests."}
+{"id": 414086, "section": "1", "name": "whoismac", "url": "/docs/linux/man/1-whoismac/", "title": "whoismac(1)", "description": "whoismac – hcx tools set"}
+{"id": 414087, "section": "1", "name": "wifi-menu", "url": "/docs/linux/man/1-wifi-menu/", "title": "wifi-menu(1)", "description": "wifi-menu – Wireless settings dialog for netctl"}
+{"id": 414088, "section": "1", "name": "wig2bed", "url": "/docs/linux/man/1-wig2bed/", "title": "wig2bed(1)", "description": "wig2bed – manual page for wig2bed 2.4.42+dfsg"}
+{"id": 414089, "section": "1", "name": "wig2starch", "url": "/docs/linux/man/1-wig2starch/", "title": "wig2starch(1)", "description": "wig2starch – manual page for wig2starch 2.4.42+dfsg"}
+{"id": 414090, "section": "1", "name": "wigeon", "url": "/docs/linux/man/1-wigeon/", "title": "WigeoN(1)", "description": "wigeon – reimplementation of the Pintail 16S DNA anomaly detection utility"}
+{"id": 414091, "section": "1", "name": "wiki-toolkit-delete-node", "url": "/docs/linux/man/1-wiki-toolkit-delete-node/", "title": "wiki-toolkit-delete-node(1)", "description": "wiki-toolkit-delete-node – Delete a node stored in a Wiki::Toolkit instance."}
+{"id": 414092, "section": "1", "name": "wiki-toolkit-rename-node", "url": "/docs/linux/man/1-wiki-toolkit-rename-node/", "title": "wiki-toolkit-rename-node(1)", "description": "wiki-toolkit-rename-node – Rename a node stored in a Wiki::Toolkit instance."}
+{"id": 414093, "section": "1", "name": "wiki-toolkit-revert-to-date", "url": "/docs/linux/man/1-wiki-toolkit-revert-to-date/", "title": "wiki-toolkit-revert-to-date(1)", "description": "wiki-toolkit-revert-to-date – Revert the state of a Wiki::Toolkit instance to an earlier point in time."}
+{"id": 414094, "section": "1", "name": "wiki-toolkit-setupdb", "url": "/docs/linux/man/1-wiki-toolkit-setupdb/", "title": "wiki-toolkit-setupdb(1)", "description": "wiki-toolkit-setupdb – Set up a database storage backend for Wiki::Toolkit."}
+{"id": 414095, "section": "1", "name": "wikipedia2text", "url": "/docs/linux/man/1-wikipedia2text/", "title": "wikipedia2text(1)", "description": "wikipedia2text – displays Wikipedia entries on the command line"}
+{"id": 414096, "section": "1", "name": "wily", "url": "/docs/linux/man/1-wily/", "title": "wily(1)", "description": "wily, win, awd – interactive text windows"}
+{"id": 414097, "section": "1", "name": "win", "url": "/docs/linux/man/1-win/", "title": "win(1)", "description": "win – Terminal emulator"}
+{"id": 414098, "section": "1", "name": "windowmaker", "url": "/docs/linux/man/1-windowmaker/", "title": "WindowMaker(1)", "description": "wmaker – X11 window manager with a NEXTSTEP look"}
+{"id": 414099, "section": "1", "name": "wipeenv", "url": "/docs/linux/man/1-wipeenv/", "title": "wipeenv(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 414100, "section": "1", "name": "wirefilter", "url": "/docs/linux/man/1-wirefilter/", "title": "wirefilter(1)", "description": "wirefilter – Wire packet filter for Virtual Distributed Ethernet"}
+{"id": 414101, "section": "1", "name": "wireplumber", "url": "/docs/linux/man/1-wireplumber/", "title": "wireplumber(1)", "description": "wireplumber – PipeWire Session Manager"}
+{"id": 414102, "section": "1", "name": "wit", "url": "/docs/linux/man/1-wit/", "title": "wit(1)", "description": "wit – manipulate Wii and GameCube ISO images and WBFS containers"}
+{"id": 414103, "section": "1", "name": "with-lock-ex", "url": "/docs/linux/man/1-with-lock-ex/", "title": "with-lock-ex(1)", "description": "with-lock-ex – file locker"}
+{"id": 414104, "section": "1", "name": "withdraw-cli", "url": "/docs/linux/man/1-withdraw-cli/", "title": "withdraw-cli(1)", "description": "withdraw-cli – record multi-currency ATM withdrawals in a ledger file"}
+{"id": 414105, "section": "1", "name": "withsctp", "url": "/docs/linux/man/1-withsctp/", "title": "withsctp(1)", "description": "withsctp – Run TCP binaries over SCTP"}
+{"id": 414106, "section": "1", "name": "wj200_vfd", "url": "/docs/linux/man/1-wj200_vfd/", "title": "wj200_vfd(1)", "description": "wj200_vfd – Hitachi wj200 modbus driver"}
+{"id": 414107, "section": "1", "name": "wl-clipboard", "url": "/docs/linux/man/1-wl-clipboard/", "title": "wl-clipboard(1)", "description": "wl-clipboard – Wayland copy and paste command line utilities"}
+{"id": 414108, "section": "1", "name": "wl-copy", "url": "/docs/linux/man/1-wl-copy/", "title": "wl-copy(1)", "description": "wl-clipboard – Wayland copy and paste command line utilities"}
+{"id": 414109, "section": "1", "name": "wl-paste", "url": "/docs/linux/man/1-wl-paste/", "title": "wl-paste(1)", "description": "wl-clipboard – Wayland copy and paste command line utilities"}
+{"id": 414110, "section": "1", "name": "wlancap2wpasec", "url": "/docs/linux/man/1-wlancap2wpasec/", "title": "wlancap2wpasec(1)", "description": "wlancap2wpasec – hcx tools set"}
+{"id": 414111, "section": "1", "name": "wlheadless-run", "url": "/docs/linux/man/1-wlheadless-run/", "title": "wlheadless-run(1)", "description": "wlheadless-run – Run a Wayland client on a dedicated headless Wayland compositor."}
+{"id": 414112, "section": "1", "name": "wlopm", "url": "/docs/linux/man/1-wlopm/", "title": "wlopm(1)", "description": "wlopm – Wayland output power management"}
+{"id": 414113, "section": "1", "name": "wmagnify", "url": "/docs/linux/man/1-wmagnify/", "title": "wmagnify(1)", "description": "wmagnify – magnify parts of the screen"}
+{"id": 414114, "section": "1", "name": "wmaker", "url": "/docs/linux/man/1-wmaker/", "title": "wmaker(1)", "description": "wmaker – X11 window manager with a NEXTSTEP look"}
+{"id": 414115, "section": "1", "name": "wmanager-loop", "url": "/docs/linux/man/1-wmanager-loop/", "title": "wmanager-loop(1)", "description": "wmanager-loop – loop running window managers chosen with wmanager"}
+{"id": 414116, "section": "1", "name": "wmanager", "url": "/docs/linux/man/1-wmanager/", "title": "wmanager(1)", "description": "wmanager – choose a window manager and launch it"}
+{"id": 414117, "section": "1", "name": "wmanagerrc-update", "url": "/docs/linux/man/1-wmanagerrc-update/", "title": "wmanagerrc-update(1)", "description": "wmanagerrc-update – update your wmanager settings automatically"}
+{"id": 414118, "section": "1", "name": "wmb", "url": "/docs/linux/man/1-wmb/", "title": "wmb(1)", "description": "WMb – Website META Language Bug Reporting Tool"}
+{"id": 414119, "section": "1", "name": "wmclockmon-cal", "url": "/docs/linux/man/1-wmclockmon-cal/", "title": "wmclockmon-cal(1)", "description": "wmclockmon-cal – A calendar to use with wmclockmon"}
+{"id": 414120, "section": "1", "name": "wmclockmon-config", "url": "/docs/linux/man/1-wmclockmon-config/", "title": "wmclockmon-config(1)", "description": "wmclockmon-config – A program to configure wmclockmon"}
+{"id": 414121, "section": "1", "name": "wmclockmon", "url": "/docs/linux/man/1-wmclockmon/", "title": "wmclockmon(1)", "description": "wmclockmon – A dockapp to monitor hour, date and alarms"}
+{"id": 414122, "section": "1", "name": "wmd", "url": "/docs/linux/man/1-wmd/", "title": "wmd(1)", "description": "WMd – Website META Language Documentation Browser"}
+{"id": 414123, "section": "1", "name": "wmd_missing", "url": "/docs/linux/man/1-wmd_missing/", "title": "wmd_missing(1)", "description": "WML Missing Doc – Requested Program Not Installed"}
+{"id": 414124, "section": "1", "name": "wmgenmenu", "url": "/docs/linux/man/1-wmgenmenu/", "title": "wmgenmenu(1)", "description": "wmgenmenu – Writes a menu structure usable as ~/GNUstep/Defaults/WMRootMenu to stdout"}
+{"id": 414125, "section": "1", "name": "wmiv", "url": "/docs/linux/man/1-wmiv/", "title": "wmiv(1)", "description": "wmiv – quick image viewer using wrlib"}
+{"id": 414126, "section": "1", "name": "wmk", "url": "/docs/linux/man/1-wmk/", "title": "wmk(1)", "description": "WMk – Website META Language Make"}
+{"id": 414127, "section": "1", "name": "wml-params-conf", "url": "/docs/linux/man/1-wml-params-conf/", "title": "wml-params-conf(1)", "description": "wml-params-conf – displays configuration parameters for the wml installation."}
+{"id": 414128, "section": "1", "name": "wml", "url": "/docs/linux/man/1-wml/", "title": "wml(1)", "description": "WML – Website META Language"}
+{"id": 414129, "section": "1", "name": "wml_aux_htmlinfo", "url": "/docs/linux/man/1-wml_aux_htmlinfo/", "title": "wml_aux_htmlinfo(1)", "description": "htmlinfo – HTML markup code information report"}
+{"id": 414130, "section": "1", "name": "wml_aux_map2html", "url": "/docs/linux/man/1-wml_aux_map2html/", "title": "wml_aux_map2html(1)", "description": "map2html – convert server-side to client-side imagemap"}
+{"id": 414131, "section": "1", "name": "wml_p1_ipp", "url": "/docs/linux/man/1-wml_p1_ipp/", "title": "wml_p1_ipp(1)", "description": "ipp – Include Pre-Processor"}
+{"id": 414132, "section": "1", "name": "wml_p5_divert", "url": "/docs/linux/man/1-wml_p5_divert/", "title": "wml_p5_divert(1)", "description": "Divert – Text Diversion Filter"}
+{"id": 414133, "section": "1", "name": "wml_p6_asubst", "url": "/docs/linux/man/1-wml_p6_asubst/", "title": "wml_p6_asubst(1)", "description": "asubst – Area Substitution"}
+{"id": 414134, "section": "1", "name": "wml_p7_htmlfix", "url": "/docs/linux/man/1-wml_p7_htmlfix/", "title": "wml_p7_htmlfix(1)", "description": "htmlfix – Fixup HTML markup code"}
+{"id": 414135, "section": "1", "name": "wml_p8_htmlstrip", "url": "/docs/linux/man/1-wml_p8_htmlstrip/", "title": "wml_p8_htmlstrip(1)", "description": "htmlstrip – Strip HTML markup code"}
+{"id": 414136, "section": "1", "name": "wml_p9_slice", "url": "/docs/linux/man/1-wml_p9_slice/", "title": "wml_p9_slice(1)", "description": "Slice – Extract pre-defined slices from an ASCII file"}
+{"id": 414137, "section": "1", "name": "wmmenugen", "url": "/docs/linux/man/1-wmmenugen/", "title": "wmmenugen(1)", "description": "wmmenugen – Window Maker PropList menu generator"}
+{"id": 414138, "section": "1", "name": "wmsetbg", "url": "/docs/linux/man/1-wmsetbg/", "title": "wmsetbg(1)", "description": "wmsetbg – sets the background on the X11 display"}
+{"id": 414139, "section": "1", "name": "wmslite", "url": "/docs/linux/man/1-wmslite/", "title": "wmslite(1)", "description": "wmslite – light-weight WMS server supporting RasterLite2 DataSources"}
+{"id": 414140, "section": "1", "name": "wobble", "url": "/docs/linux/man/1-wobble/", "title": "wobble(1)", "description": "wobble – Plot third base position variability in a nucleotide sequence"}
+{"id": 414141, "section": "1", "name": "woff2sfnt-zopfli", "url": "/docs/linux/man/1-woff2sfnt-zopfli/", "title": "woff2sfnt-zopfli(1)", "description": "woff2sfnt-zopfli – decode WOFF file woff, writing OpenType data to stdout"}
+{"id": 414142, "section": "1", "name": "woff2sfnt", "url": "/docs/linux/man/1-woff2sfnt/", "title": "woff2sfnt(1)", "description": "woff2sfnt-zopfli – decode WOFF file woff, writing OpenType data to stdout"}
+{"id": 414143, "section": "1", "name": "wofi", "url": "/docs/linux/man/1-wofi/", "title": "wofi(1)", "description": "wofi – A rofi inspired launcher for wlroots compositors"}
+{"id": 414144, "section": "1", "name": "wopen", "url": "/docs/linux/man/1-wopen/", "title": "wopen(1)", "description": "GWorkspace – GNUstep Workspace Manager"}
+{"id": 414145, "section": "1", "name": "word_components", "url": "/docs/linux/man/1-word_components/", "title": "word_components(1)", "description": "sgbdemos – Examples of the use of The Stanford GraphBase"}
+{"id": 414146, "section": "1", "name": "wordcount", "url": "/docs/linux/man/1-wordcount/", "title": "wordcount(1)", "description": "wordcount – Count and extract unique words in molecular sequence(s)"}
+{"id": 414147, "section": "1", "name": "wordfinder", "url": "/docs/linux/man/1-wordfinder/", "title": "wordfinder(1)", "description": "wordfinder – Match large sequences against one or more other sequences"}
+{"id": 414148, "section": "1", "name": "wordmatch", "url": "/docs/linux/man/1-wordmatch/", "title": "wordmatch(1)", "description": "wordmatch – Finds regions of identity (exact matches) of two sequences"}
+{"id": 414149, "section": "1", "name": "work_queue_factory", "url": "/docs/linux/man/1-work_queue_factory/", "title": "work_queue_factory(1)", "description": "work_queue_factory – maintain a pool of Work Queue workers on a batch system."}
+{"id": 414150, "section": "1", "name": "work_queue_graph_log", "url": "/docs/linux/man/1-work_queue_graph_log/", "title": "work_queue_graph_log(1)", "description": "work_queue_graph_log – plots Work Queue statistics logs."}
+{"id": 414151, "section": "1", "name": "work_queue_graph_workers", "url": "/docs/linux/man/1-work_queue_graph_workers/", "title": "work_queue_graph_workers(1)", "description": "work_queue_graph_workers – visualize Work Queue transaction logs"}
+{"id": 414152, "section": "1", "name": "work_queue_pool", "url": "/docs/linux/man/1-work_queue_pool/", "title": "work_queue_pool(1)", "description": "work_queue_pool – maintain a pool of Work Queue workers on a batch system."}
+{"id": 414153, "section": "1", "name": "work_queue_status", "url": "/docs/linux/man/1-work_queue_status/", "title": "work_queue_status(1)", "description": "work_queue_status – display status of currently running Work Queue applications."}
+{"id": 414154, "section": "1", "name": "work_queue_worker", "url": "/docs/linux/man/1-work_queue_worker/", "title": "work_queue_worker(1)", "description": "work_queue_worker – worker process for executing tasks dispatched through Work Queue"}
+{"id": 414155, "section": "1", "name": "workon", "url": "/docs/linux/man/1-workon/", "title": "workon(1)", "description": "virtualenvwrapper – a set of wrappers to assist with manage your python virtualenvs"}
+{"id": 414156, "section": "1", "name": "worldtovoxel", "url": "/docs/linux/man/1-worldtovoxel/", "title": "worldtovoxel(1)", "description": "voxeltoworld – convert voxel coordinates to world coordinates"}
+{"id": 414157, "section": "1", "name": "wossdata", "url": "/docs/linux/man/1-wossdata/", "title": "wossdata(1)", "description": "wossdata – Finds programs by EDAM data"}
+{"id": 414158, "section": "1", "name": "wossinput", "url": "/docs/linux/man/1-wossinput/", "title": "wossinput(1)", "description": "wossinput – Finds programs by EDAM input data"}
+{"id": 414159, "section": "1", "name": "wossname", "url": "/docs/linux/man/1-wossname/", "title": "wossname(1)", "description": "wossname – Finds programs by keywords in their short description"}
+{"id": 414160, "section": "1", "name": "wossoperation", "url": "/docs/linux/man/1-wossoperation/", "title": "wossoperation(1)", "description": "wossoperation – Finds programs by EDAM operation"}
+{"id": 414161, "section": "1", "name": "wossoutput", "url": "/docs/linux/man/1-wossoutput/", "title": "wossoutput(1)", "description": "wossoutput – Finds programs by EDAM output data"}
+{"id": 414162, "section": "1", "name": "wossparam", "url": "/docs/linux/man/1-wossparam/", "title": "wossparam(1)", "description": "wossparam – Finds programs by EDAM parameter"}
+{"id": 414163, "section": "1", "name": "wosstopic", "url": "/docs/linux/man/1-wosstopic/", "title": "wosstopic(1)", "description": "wosstopic – Finds programs by EDAM topic"}
+{"id": 414164, "section": "1", "name": "wp2t", "url": "/docs/linux/man/1-wp2t/", "title": "wp2t(1)", "description": "wikipedia2text – displays Wikipedia entries on the command line"}
+{"id": 414165, "section": "1", "name": "wpctl", "url": "/docs/linux/man/1-wpctl/", "title": "wpctl(1)", "description": "wpctl – WirePlumber Control CLI"}
+{"id": 414166, "section": "1", "name": "wpe", "url": "/docs/linux/man/1-wpe/", "title": "wpe(1)", "description": "xwpe, xwe, wpe, we – X-Window Programming Environment"}
+{"id": 414167, "section": "1", "name": "wpexec", "url": "/docs/linux/man/1-wpexec/", "title": "wpexec(1)", "description": "wpexec – WirePlumber Script Interpreter"}
+{"id": 414168, "section": "1", "name": "wprefs", "url": "/docs/linux/man/1-wprefs/", "title": "WPrefs(1)", "description": "WPrefs – Window Maker configuration tool"}
+{"id": 414169, "section": "1", "name": "wreplace", "url": "/docs/linux/man/1-wreplace/", "title": "wreplace(1)", "description": "wreplace – Replace an address with the contents of stdin."}
+{"id": 414170, "section": "1", "name": "writebuffer", "url": "/docs/linux/man/1-writebuffer/", "title": "writebuffer(1)", "description": "writebuffer – write output to devices which don't like constant stopping and starting"}
+{"id": 414171, "section": "1", "name": "writems", "url": "/docs/linux/man/1-writems/", "title": "writems(1)", "description": "writems – Create one or more MeasurementSets"}
+{"id": 414172, "section": "1", "name": "wsdl2perl", "url": "/docs/linux/man/1-wsdl2perl/", "title": "wsdl2perl(1)", "description": "wsdl2perl – create perl bindings for SOAP webservices."}
+{"id": 414173, "section": "1", "name": "wserv", "url": "/docs/linux/man/1-wserv/", "title": "wserv(1)", "description": "wserv – little program to be a pipe between a screen or xterm window to the calling ircII process"}
+{"id": 414174, "section": "1", "name": "wsl", "url": "/docs/linux/man/1-wsl/", "title": "wsl(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414175, "section": "1", "name": "wslcred", "url": "/docs/linux/man/1-wslcred/", "title": "wslcred(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414176, "section": "1", "name": "wslecn", "url": "/docs/linux/man/1-wslecn/", "title": "wslecn(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414177, "section": "1", "name": "wslenum", "url": "/docs/linux/man/1-wslenum/", "title": "wslenum(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414178, "section": "1", "name": "wslget", "url": "/docs/linux/man/1-wslget/", "title": "wslget(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414179, "section": "1", "name": "wslid", "url": "/docs/linux/man/1-wslid/", "title": "wslid(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414180, "section": "1", "name": "wslinvoke", "url": "/docs/linux/man/1-wslinvoke/", "title": "wslinvoke(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414181, "section": "1", "name": "wslput", "url": "/docs/linux/man/1-wslput/", "title": "wslput(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414182, "section": "1", "name": "wwt", "url": "/docs/linux/man/1-wwt/", "title": "wwt(1)", "description": "wit – manipulate Wii and GameCube ISO images and WBFS containers"}
+{"id": 414183, "section": "1", "name": "wx-config", "url": "/docs/linux/man/1-wx-config/", "title": "wx-config(1)", "description": "wx-config – wxWidgets configuration search and query tool"}
+{"id": 414184, "section": "1", "name": "wxchordpro", "url": "/docs/linux/man/1-wxchordpro/", "title": "wxchordpro(1)", "description": "wxchordpro – Wx-based GUI for ChordPro"}
+{"id": 414185, "section": "1", "name": "wxdemo", "url": "/docs/linux/man/1-wxdemo/", "title": "wxdemo(1)", "description": "helpviewer – wxPython tools. img2png – wxPython tools. img2py - wxPython tools. img2xpm - wxPython tools. pycrust - wxPython tools. pyshell - wxPython tools. pyslices - wxPython tools. pyslicesshell - wxPython tools...."}
+{"id": 414186, "section": "1", "name": "wxdocs", "url": "/docs/linux/man/1-wxdocs/", "title": "wxdocs(1)", "description": "helpviewer – wxPython tools. img2png – wxPython tools. img2py - wxPython tools. img2xpm - wxPython tools. pycrust - wxPython tools. pyshell - wxPython tools. pyslices - wxPython tools. pyslicesshell - wxPython tools...."}
+{"id": 414187, "section": "1", "name": "wxget", "url": "/docs/linux/man/1-wxget/", "title": "wxget(1)", "description": "helpviewer – wxPython tools. img2png – wxPython tools. img2py - wxPython tools. img2xpm - wxPython tools. pycrust - wxPython tools. pyshell - wxPython tools. pyslices - wxPython tools. pyslicesshell - wxPython tools...."}
+{"id": 414188, "section": "1", "name": "wxmlgetvalue", "url": "/docs/linux/man/1-wxmlgetvalue/", "title": "wxmlgetvalue(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 414189, "section": "1", "name": "wxperl_overload", "url": "/docs/linux/man/1-wxperl_overload/", "title": "wxperl_overload(1)", "description": "wxperl_overload – create overload declarations for wxPerl extensions"}
+{"id": 414190, "section": "1", "name": "wxpython-tools", "url": "/docs/linux/man/1-wxpython-tools/", "title": "wxpython-tools(1)", "description": "helpviewer – wxPython tools. img2png – wxPython tools. img2py - wxPython tools. img2xpm - wxPython tools. pycrust - wxPython tools. pyshell - wxPython tools. pyslices - wxPython tools. pyslicesshell - wxPython tools...."}
+{"id": 414191, "section": "1", "name": "wxrc-tools", "url": "/docs/linux/man/1-wxrc-tools/", "title": "wxrc-tools(1)", "description": "wxrc – command line compiler for wx xml resources."}
+{"id": 414192, "section": "1", "name": "wyrd", "url": "/docs/linux/man/1-wyrd/", "title": "wyrd(1)", "description": "wyrd – a text-based front-end to remind(1), a sophisticated calendar and alarm program."}
+{"id": 414193, "section": "1", "name": "x11vnc", "url": "/docs/linux/man/1-x11vnc/", "title": "x11vnc(1)", "description": "x11vnc – allow VNC connections to real X11 displays version: 0.9.17, lastmod: 2025-04-11"}
+{"id": 414194, "section": "1", "name": "x2goagent", "url": "/docs/linux/man/1-x2goagent/", "title": "x2goagent(1)", "description": "x2goagent – X2Go Agent."}
+{"id": 414195, "section": "1", "name": "x2gobroker-testauth", "url": "/docs/linux/man/1-x2gobroker-testauth/", "title": "x2gobroker-testauth(1)", "description": "x2gobroker-testauth – Session Broker for X2Go (Authentication Test Utility)"}
+{"id": 414196, "section": "1", "name": "x2gobroker", "url": "/docs/linux/man/1-x2gobroker/", "title": "x2gobroker(1)", "description": "x2gobroker{,-daemon,-ssh} – Session Broker for X2Go"}
+{"id": 414197, "section": "1", "name": "x2godesktopsharing", "url": "/docs/linux/man/1-x2godesktopsharing/", "title": "x2godesktopsharing(1)", "description": "x2godesktopsharing – Share an X2Go desktop with other clients and users."}
+{"id": 414198, "section": "1", "name": "x2gooptionsstring", "url": "/docs/linux/man/1-x2gooptionsstring/", "title": "x2gooptionsstring(1)", "description": "x2gooptionsstring – X2Go Agent Options String Manipulator and Extractor"}
+{"id": 414199, "section": "1", "name": "x42-darc", "url": "/docs/linux/man/1-x42-darc/", "title": "x42-darc(1)", "description": "x42-darc – x42-darc JACK Dynamic Audio Compressor"}
+{"id": 414200, "section": "1", "name": "x42-dpl", "url": "/docs/linux/man/1-x42-dpl/", "title": "x42-dpl(1)", "description": "x42-dpl – x42-dpl JACK Peak Limiter"}
+{"id": 414201, "section": "1", "name": "x42-fat1", "url": "/docs/linux/man/1-x42-fat1/", "title": "x42-fat1(1)", "description": "x42-fat1 – x42 JACK Auto Tune"}
+{"id": 414202, "section": "1", "name": "x42-fil4", "url": "/docs/linux/man/1-x42-fil4/", "title": "x42-fil4(1)", "description": "x42-fil4 – x42 JACK Parametric Equalizer"}
+{"id": 414203, "section": "1", "name": "x42-matrixmixer8x8", "url": "/docs/linux/man/1-x42-matrixmixer8x8/", "title": "x42-matrixmixer8x8(1)", "description": "x42-matrixmixer8x8 – JACK Matrix Mixer"}
+{"id": 414204, "section": "1", "name": "x42-meter", "url": "/docs/linux/man/1-x42-meter/", "title": "x42-meter(1)", "description": "x42-meter – JACK Audio Meter Collection"}
+{"id": 414205, "section": "1", "name": "x42-mixtri", "url": "/docs/linux/man/1-x42-mixtri/", "title": "x42-mixtri(1)", "description": "x42-mixtri – JACK Mixer'n'Trigger"}
+{"id": 414206, "section": "1", "name": "x42-phaserotate", "url": "/docs/linux/man/1-x42-phaserotate/", "title": "x42-phaserotate(1)", "description": "x42-phaserotate – x42-phaserotate JACK Audio Phase Rotate"}
+{"id": 414207, "section": "1", "name": "x42-scope", "url": "/docs/linux/man/1-x42-scope/", "title": "x42-scope(1)", "description": "x42-scope – JACK/LV2 Oscilloscope"}
+{"id": 414208, "section": "1", "name": "x42-spectr", "url": "/docs/linux/man/1-x42-spectr/", "title": "x42-spectr(1)", "description": "x42-spectr – x42-spectr Analyzer"}
+{"id": 414209, "section": "1", "name": "x42-stepseq", "url": "/docs/linux/man/1-x42-stepseq/", "title": "x42-stepseq(1)", "description": "x42-stepseq – x42 Step Sequencer"}
+{"id": 414210, "section": "1", "name": "x42-tuna", "url": "/docs/linux/man/1-x42-tuna/", "title": "x42-tuna(1)", "description": "x42-tuna – JACK Music Instrument Tuner"}
+{"id": 414211, "section": "1", "name": "x42-whirl", "url": "/docs/linux/man/1-x42-whirl/", "title": "x42-whirl(1)", "description": "x42-whirl – The B Whirl Speaker"}
+{"id": 414212, "section": "1", "name": "xadump", "url": "/docs/linux/man/1-xadump/", "title": "xadump(1)", "description": "xadump – low level access to a Recoll Xapian index."}
+{"id": 414213, "section": "1", "name": "xalan", "url": "/docs/linux/man/1-xalan/", "title": "Xalan(1)", "description": "Xalan – Process XML documents with XSLT stylesheets"}
+{"id": 414214, "section": "1", "name": "xastir", "url": "/docs/linux/man/1-xastir/", "title": "xastir(1)", "description": "Xastir – graphical application that interfaces HAM radio and APRS(tm) internet access to real-time mapping software."}
+{"id": 414215, "section": "1", "name": "xastir_udp_client", "url": "/docs/linux/man/1-xastir_udp_client/", "title": "xastir_udp_client(1)", "description": "xastir_udp_client – send simple messages to xastir for APRS(tm) network."}
+{"id": 414216, "section": "1", "name": "xbflash-qspi", "url": "/docs/linux/man/1-xbflash-qspi/", "title": "xbflash.qspi(1)", "description": "xbflash.qspi – program, erase, and read QSPI flash on accelerator cards"}
+{"id": 414217, "section": "1", "name": "xbflash2", "url": "/docs/linux/man/1-xbflash2/", "title": "xbflash2(1)", "description": "xbflash2 – program and dump board flash images"}
+{"id": 414218, "section": "1", "name": "xbmgmt", "url": "/docs/linux/man/1-xbmgmt/", "title": "xbmgmt(1)", "description": "xbmgmt – manage and query Xilinx accelerator devices"}
+{"id": 414219, "section": "1", "name": "xbsh", "url": "/docs/linux/man/1-xbsh/", "title": "xbsh(1)", "description": "xbsh – BeanShell: A Java scripting environment (windowed version)."}
+{"id": 414220, "section": "1", "name": "xcas", "url": "/docs/linux/man/1-xcas/", "title": "xcas(1)", "description": "giac – computer algebra system"}
+{"id": 414221, "section": "1", "name": "xclbinutil", "url": "/docs/linux/man/1-xclbinutil/", "title": "xclbinutil(1)", "description": "xclbinutil – inspect, modify, and validate XCLBIN files"}
+{"id": 414222, "section": "1", "name": "xcorr", "url": "/docs/linux/man/1-xcorr/", "title": "xcorr(1)", "description": "xcorr – xcorr"}
+{"id": 414223, "section": "1", "name": "xcos", "url": "/docs/linux/man/1-xcos/", "title": "xcos(1)", "description": "xcos – Scilab's hybrid simulator"}
+{"id": 414224, "section": "1", "name": "xcrysden", "url": "/docs/linux/man/1-xcrysden/", "title": "xcrysden(1)", "description": "xcrysden – crystalline and molecular structure visualizer"}
+{"id": 414225, "section": "1", "name": "xdelta", "url": "/docs/linux/man/1-xdelta/", "title": "xdelta(1)", "description": "xdelta – Invoke Xdelta"}
+{"id": 414226, "section": "1", "name": "xdfcopy", "url": "/docs/linux/man/1-xdfcopy/", "title": "xdfcopy(1)", "description": "xdfcopy – copy and format XDF disks in Linux"}
+{"id": 414227, "section": "1", "name": "xdfformat", "url": "/docs/linux/man/1-xdfformat/", "title": "xdfformat(1)", "description": "xdfcopy – copy and format XDF disks in Linux"}
+{"id": 414228, "section": "1", "name": "xdg-autostart", "url": "/docs/linux/man/1-xdg-autostart/", "title": "xdg-autostart(1)", "description": "xdg-autostart – auto start programs as specified by Freedesktop.org"}
+{"id": 414229, "section": "1", "name": "xduplic-copier", "url": "/docs/linux/man/1-xduplic-copier/", "title": "xduplic-copier(1)", "description": "xduplic-copier – type into multiple X windows at once"}
+{"id": 414230, "section": "1", "name": "xemacs-xemacs21", "url": "/docs/linux/man/1-xemacs-xemacs21/", "title": "xemacs.xemacs21(1)", "description": "xemacs – Emacs: The Next Generation"}
+{"id": 414231, "section": "1", "name": "xfa", "url": "/docs/linux/man/1-xfa/", "title": "xfa(1)", "description": "xfa – A simple archive viewer and extractor for X Window"}
+{"id": 414232, "section": "1", "name": "xfarch", "url": "/docs/linux/man/1-xfarch/", "title": "xfarch(1)", "description": "xfa – A simple archive viewer and extractor for X Window"}
+{"id": 414233, "section": "1", "name": "xfce4-screensaver-command", "url": "/docs/linux/man/1-xfce4-screensaver-command/", "title": "xfce4-screensaver-command(1)", "description": "xfce4-screensaver-command – controls Xfce screensaver"}
+{"id": 414234, "section": "1", "name": "xfce4-screensaver-preferences", "url": "/docs/linux/man/1-xfce4-screensaver-preferences/", "title": "xfce4-screensaver-preferences(1)", "description": "xfce4-screensaver-preferences – Configure Xfce Screensaver"}
+{"id": 414235, "section": "1", "name": "xfce4-screensaver", "url": "/docs/linux/man/1-xfce4-screensaver/", "title": "xfce4-screensaver(1)", "description": "xfce4-screensaver – The Xfce Desktop Screensaver and Locker"}
+{"id": 414236, "section": "1", "name": "xfe", "url": "/docs/linux/man/1-xfe/", "title": "xfe(1)", "description": "xfe – A lightweight file manager for X Window"}
+{"id": 414237, "section": "1", "name": "xfi", "url": "/docs/linux/man/1-xfi/", "title": "xfi(1)", "description": "xfi – A simple image viewer for X Window"}
+{"id": 414238, "section": "1", "name": "xfimage", "url": "/docs/linux/man/1-xfimage/", "title": "xfimage(1)", "description": "xfi – A simple image viewer for X Window"}
+{"id": 414239, "section": "1", "name": "xfm2def", "url": "/docs/linux/man/1-xfm2def/", "title": "xfm2def(1)", "description": "xfm2def – convert a MNI transform file to a deformation volume"}
+{"id": 414240, "section": "1", "name": "xfmconcat", "url": "/docs/linux/man/1-xfmconcat/", "title": "xfmconcat(1)", "description": "xfmconcat – concatenate MNI transform files"}
+{"id": 414241, "section": "1", "name": "xfmflip", "url": "/docs/linux/man/1-xfmflip/", "title": "xfmflip(1)", "description": "xfmflip – flip an MNI transform file"}
+{"id": 414242, "section": "1", "name": "xfminvert", "url": "/docs/linux/man/1-xfminvert/", "title": "xfminvert(1)", "description": "xfminvert – invert an MNI transform file"}
+{"id": 414243, "section": "1", "name": "xfp", "url": "/docs/linux/man/1-xfp/", "title": "xfp(1)", "description": "xfp – A simple package manager for X Window"}
+{"id": 414244, "section": "1", "name": "xfpack", "url": "/docs/linux/man/1-xfpack/", "title": "xfpack(1)", "description": "xfp – A simple package manager for X Window"}
+{"id": 414245, "section": "1", "name": "xfw", "url": "/docs/linux/man/1-xfw/", "title": "xfw(1)", "description": "xfw – A simple text editor for X Window"}
+{"id": 414246, "section": "1", "name": "xfwrite", "url": "/docs/linux/man/1-xfwrite/", "title": "xfwrite(1)", "description": "xfw – A simple text editor for X Window"}
+{"id": 414247, "section": "1", "name": "xgbsplay", "url": "/docs/linux/man/1-xgbsplay/", "title": "xgbsplay(1)", "description": "xgbsplay – X11 frontent to Gameboy sound player"}
+{"id": 414248, "section": "1", "name": "xgettext-tt2", "url": "/docs/linux/man/1-xgettext-tt2/", "title": "xgettext-tt2(1)", "description": "xgettext-tt2 – Extract translatable strings from Template Toolkit 2 templates"}
+{"id": 414249, "section": "1", "name": "xgettext-txt", "url": "/docs/linux/man/1-xgettext-txt/", "title": "xgettext-txt(1)", "description": "xgettext-txt – Create PO files from text files"}
+{"id": 414250, "section": "1", "name": "xgettextdbi", "url": "/docs/linux/man/1-xgettextdbi/", "title": "xgettextdbi(1)", "description": "xgettextdbi – Fetch values for translation from a database"}
+{"id": 414251, "section": "1", "name": "xhc-hb04-accels", "url": "/docs/linux/man/1-xhc-hb04-accels/", "title": "xhc-hb04-accels(1)", "description": "xhc-hb04-accels – Obsolete script for jogging wheel"}
+{"id": 414252, "section": "1", "name": "xhc-hb04", "url": "/docs/linux/man/1-xhc-hb04/", "title": "xhc-hb04(1)", "description": "xhc-hb04 – HAL non-realtime component for the xhc-hb04 pendant."}
+{"id": 414253, "section": "1", "name": "xhc-whb04b-6", "url": "/docs/linux/man/1-xhc-whb04b-6/", "title": "xhc-whb04b-6(1)", "description": "xhc-whb04b-6 – Non-realtime jog dial HAL component for the wireless XHC WHB04B-6 USB device."}
+{"id": 414254, "section": "1", "name": "xhfs", "url": "/docs/linux/man/1-xhfs/", "title": "xhfs(1)", "description": "xhfs – graphical interface for manipulating HFS volumes"}
+{"id": 414255, "section": "1", "name": "xindy", "url": "/docs/linux/man/1-xindy/", "title": "xindy(1)", "description": "xindy – create sorted and tagged index from raw index"}
+{"id": 414256, "section": "1", "name": "xjadeo", "url": "/docs/linux/man/1-xjadeo/", "title": "xjadeo(1)", "description": "xjadeo – X Jack Video Monitor"}
+{"id": 414257, "section": "1", "name": "xjdic", "url": "/docs/linux/man/1-xjdic/", "title": "xjdic(1)", "description": "XJDIC – an electronic Japanese-English dictionary program (V2.4)"}
+{"id": 414258, "section": "1", "name": "xjdic_cl", "url": "/docs/linux/man/1-xjdic_cl/", "title": "xjdic_cl(1)", "description": "XJDIC – an electronic Japanese-English dictionary program (V2.4)"}
+{"id": 414259, "section": "1", "name": "xjdic_sa", "url": "/docs/linux/man/1-xjdic_sa/", "title": "xjdic_sa(1)", "description": "XJDIC – an electronic Japanese-English dictionary program (V2.4)"}
+{"id": 414260, "section": "1", "name": "xjdserver", "url": "/docs/linux/man/1-xjdserver/", "title": "xjdserver(1)", "description": "XJDIC – an electronic Japanese-English dictionary program (V2.4)"}
+{"id": 414261, "section": "1", "name": "xjdxgen", "url": "/docs/linux/man/1-xjdxgen/", "title": "xjdxgen(1)", "description": "XJDIC – an electronic Japanese-English dictionary program (V2.4)"}
+{"id": 414262, "section": "1", "name": "xjremote", "url": "/docs/linux/man/1-xjremote/", "title": "xjremote(1)", "description": "xjremote – X Jack Video Monitor Remote Control"}
+{"id": 414263, "section": "1", "name": "xkbcli-compile-compose", "url": "/docs/linux/man/1-xkbcli-compile-compose/", "title": "xkbcli-compile-compose(1)", "description": "xkbcli-compile-compose – compile an X Keyboard Compose file"}
+{"id": 414264, "section": "1", "name": "xkbcli-compile-keymap", "url": "/docs/linux/man/1-xkbcli-compile-keymap/", "title": "xkbcli-compile-keymap(1)", "description": "xkbcli-compile-keymap – compile an X Keyboard keymap"}
+{"id": 414265, "section": "1", "name": "xkbcli-dump-keymap-wayland", "url": "/docs/linux/man/1-xkbcli-dump-keymap-wayland/", "title": "xkbcli-dump-keymap-wayland(1)", "description": "xkbcli-dump-keymap-wayland – Debugger for XKB keyboard keymaps on Wayland"}
+{"id": 414266, "section": "1", "name": "xkbcli-dump-keymap-x11", "url": "/docs/linux/man/1-xkbcli-dump-keymap-x11/", "title": "xkbcli-dump-keymap-x11(1)", "description": "xkbcli-dump-keymap-x11 – Debugger for XKB keyboard keymaps on X11"}
+{"id": 414267, "section": "1", "name": "xkbcli-how-to-type", "url": "/docs/linux/man/1-xkbcli-how-to-type/", "title": "xkbcli-how-to-type(1)", "description": "xkbcli-how-to-type – query how to type a given Unicode code point or keysym"}
+{"id": 414268, "section": "1", "name": "xkbcli-interactive-evdev", "url": "/docs/linux/man/1-xkbcli-interactive-evdev/", "title": "xkbcli-interactive-evdev(1)", "description": "xkbcli-interactive-evdev – interactive debugger for X Keyboard keymaps"}
+{"id": 414269, "section": "1", "name": "xkbcli-interactive-wayland", "url": "/docs/linux/man/1-xkbcli-interactive-wayland/", "title": "xkbcli-interactive-wayland(1)", "description": "xkbcli-interactive-wayland – interactive debugger for Wayland keyboard keymaps"}
+{"id": 414270, "section": "1", "name": "xkbcli-interactive-x11", "url": "/docs/linux/man/1-xkbcli-interactive-x11/", "title": "xkbcli-interactive-x11(1)", "description": "xkbcli-interactive-x11 – interactive debugger for X Keyboard keymaps"}
+{"id": 414271, "section": "1", "name": "xkbcli-list", "url": "/docs/linux/man/1-xkbcli-list/", "title": "xkbcli-list(1)", "description": "xkbcli-list – list available X Keyboard models, layouts, variants and options"}
+{"id": 414272, "section": "1", "name": "xkbcli", "url": "/docs/linux/man/1-xkbcli/", "title": "xkbcli(1)", "description": "xkbcli – tool to interact with X Keyboard keymaps"}
+{"id": 414273, "section": "1", "name": "xkcdpunk", "url": "/docs/linux/man/1-xkcdpunk/", "title": "xkcdpunk(1)", "description": "xkcdpunk – Display XKCD comics directly in your terminal"}
+{"id": 414274, "section": "1", "name": "xloadimage", "url": "/docs/linux/man/1-xloadimage/", "title": "xloadimage(1)", "description": "xloadimage, xsetbg, xview – load images into an X11 window or onto the root window"}
+{"id": 414275, "section": "1", "name": "xmedcon-config", "url": "/docs/linux/man/1-xmedcon-config/", "title": "xmedcon-config(1)", "description": "xmedcon-config – script to get info about the installed version of (X)MedCon"}
+{"id": 414276, "section": "1", "name": "xmfa2maf", "url": "/docs/linux/man/1-xmfa2maf/", "title": "xmfa2maf(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 414277, "section": "1", "name": "xml2", "url": "/docs/linux/man/1-xml2/", "title": "xml2(1)", "description": "xml2 – convert xml documents in a flat format"}
