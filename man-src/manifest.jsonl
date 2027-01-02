@@ -106578,3 +106578,207 @@
 {"id": 401770, "section": "3", "name": "soseparatorkit", "url": "/docs/linux/man/3-soseparatorkit/", "title": "SoSeparatorKit(3)", "description": "SoSeparatorKit – separator nodekit class"}
 {"id": 401771, "section": "3", "name": "sosfbitmask", "url": "/docs/linux/man/3-sosfbitmask/", "title": "SoSFBitMask(3)", "description": "SoSFBitMask – single-value field containing a set of bit flags"}
 {"id": 401772, "section": "3", "name": "sosfbool", "url": "/docs/linux/man/3-sosfbool/", "title": "SoSFBool(3)", "description": "SoSFBool – field containing a single boolean value"}
+{"id": 401773, "section": "5", "name": "ecasoundrc", "url": "/docs/linux/man/5-ecasoundrc/", "title": "ecasoundrc(5)", "description": "ecasoundrc – ecasound rcfile"}
+{"id": 401774, "section": "5", "name": "editorconfig-format", "url": "/docs/linux/man/5-editorconfig-format/", "title": "editorconfig-format(5)", "description": "editorconfig-format – EditorConfig File Format"}
+{"id": 401775, "section": "5", "name": "eegdev-biosemi", "url": "/docs/linux/man/5-eegdev-biosemi/", "title": "eegdev-biosemi(5)", "description": "eegdev-biosemi – eegdev backend for Biosemi ActiveTwo hardware"}
+{"id": 401776, "section": "5", "name": "eegdev-datafile", "url": "/docs/linux/man/5-eegdev-datafile/", "title": "eegdev-datafile(5)", "description": "eegdev-datafile – eegdev backend for reading from biosignal data file"}
+{"id": 401777, "section": "5", "name": "eegdev-open-options", "url": "/docs/linux/man/5-eegdev-open-options/", "title": "eegdev-open-options(5)", "description": "eegdev-open-options – Device configuration format specification"}
+{"id": 401778, "section": "5", "name": "eegdev-tobiia", "url": "/docs/linux/man/5-eegdev-tobiia/", "title": "eegdev-tobiia(5)", "description": "eegdev-tobiia – eegdev backend for Tobi Interface A"}
+{"id": 401779, "section": "5", "name": "epgsearch-conf", "url": "/docs/linux/man/5-epgsearch-conf/", "title": "epgsearch.conf(5)", "description": "epgsearch.conf – searches and search timers"}
+{"id": 401780, "section": "5", "name": "epgsearchblacklists-conf", "url": "/docs/linux/man/5-epgsearchblacklists-conf/", "title": "epgsearchblacklists.conf(5)", "description": "epgsearchblacklists.conf – blacklist for searches and search timers"}
+{"id": 401781, "section": "5", "name": "epgsearchcats-conf", "url": "/docs/linux/man/5-epgsearchcats-conf/", "title": "epgsearchcats.conf(5)", "description": "epgsearchcats.conf – extended EPG information"}
+{"id": 401782, "section": "5", "name": "epgsearchchangrps-conf", "url": "/docs/linux/man/5-epgsearchchangrps-conf/", "title": "epgsearchchangrps.conf(5)", "description": "epgsearchchangrps.conf – channel groups"}
+{"id": 401783, "section": "5", "name": "epgsearchcmds-conf", "url": "/docs/linux/man/5-epgsearchcmds-conf/", "title": "epgsearchcmds.conf(5)", "description": "epgsearchcmds.conf – EPG commands"}
+{"id": 401784, "section": "5", "name": "epgsearchdirs-conf", "url": "/docs/linux/man/5-epgsearchdirs-conf/", "title": "epgsearchdirs.conf(5)", "description": "epgsearchdirs.conf – recording directories"}
+{"id": 401785, "section": "5", "name": "epgsearchmenu-conf", "url": "/docs/linux/man/5-epgsearchmenu-conf/", "title": "epgsearchmenu.conf(5)", "description": "epgsearchmenu.conf – configuration of EPG menus"}
+{"id": 401786, "section": "5", "name": "epgsearchswitchtimers-conf", "url": "/docs/linux/man/5-epgsearchswitchtimers-conf/", "title": "epgsearchswitchtimers.conf(5)", "description": "epgsearchswitchtimer.conf – switch timers"}
+{"id": 401787, "section": "5", "name": "epgsearchtemplates-conf", "url": "/docs/linux/man/5-epgsearchtemplates-conf/", "title": "epgsearchtemplates.conf(5)", "description": "epgsearchtemplates.conf – templates for searches and search timers"}
+{"id": 401788, "section": "5", "name": "epgsearchuservars-conf", "url": "/docs/linux/man/5-epgsearchuservars-conf/", "title": "epgsearchuservars.conf(5)", "description": "epgsearchuservars.conf – user-defined variables"}
+{"id": 401789, "section": "5", "name": "epn-conf", "url": "/docs/linux/man/5-epn-conf/", "title": "epn.conf(5)", "description": "epn.conf – Expiring Password Notification configuration file"}
+{"id": 401790, "section": "5", "name": "extsmail-conf", "url": "/docs/linux/man/5-extsmail-conf/", "title": "extsmail.conf(5)", "description": "extsmail.conf – configure robust sending of e-mail to external commands"}
+{"id": 401791, "section": "5", "name": "extsmail-externals", "url": "/docs/linux/man/5-extsmail-externals/", "title": "extsmail.externals(5)", "description": "extsmail.externals – configure which external commands to robustly send e-mail via"}
+{"id": 401792, "section": "5", "name": "fai-conf", "url": "/docs/linux/man/5-fai-conf/", "title": "fai.conf(5)", "description": "fai.conf – FAI Configuration"}
+{"id": 401793, "section": "5", "name": "fair-conf", "url": "/docs/linux/man/5-fair-conf/", "title": "fair.conf(5)", "description": "fair.conf – configuration file for the carrousel and transponder daemons"}
+{"id": 401794, "section": "5", "name": "fapi-config", "url": "/docs/linux/man/5-fapi-config/", "title": "fapi-config(5)", "description": "fapi-config – FAPI configuration file"}
+{"id": 401795, "section": "5", "name": "fapi-profile", "url": "/docs/linux/man/5-fapi-profile/", "title": "fapi-profile(5)", "description": "fapi-profile – FAPI Cryptographic Profile"}
+{"id": 401796, "section": "5", "name": "fapolicyd-filter-conf", "url": "/docs/linux/man/5-fapolicyd-filter-conf/", "title": "fapolicyd-filter.conf(5)", "description": "fapolicyd-filter.conf – fapolicyd filter configuration file"}
+{"id": 401797, "section": "5", "name": "fapolicyd-conf", "url": "/docs/linux/man/5-fapolicyd-conf/", "title": "fapolicyd.conf(5)", "description": "fapolicyd.conf – fapolicyd configuration file"}
+{"id": 401798, "section": "5", "name": "fapolicyd-metrics", "url": "/docs/linux/man/5-fapolicyd-metrics/", "title": "fapolicyd.metrics(5)", "description": "fapolicyd.metrics – fapolicyd runtime metrics report file"}
+{"id": 401799, "section": "5", "name": "fapolicyd-rules", "url": "/docs/linux/man/5-fapolicyd-rules/", "title": "fapolicyd.rules(5)", "description": "compiled.rules – compiled fapolicyd rules to determine access rights fapolicyd.rules – deprecated fapolicyd rules to determine access rights"}
+{"id": 401800, "section": "5", "name": "fapolicyd-state", "url": "/docs/linux/man/5-fapolicyd-state/", "title": "fapolicyd.state(5)", "description": "fapolicyd.state – fapolicyd runtime state report file"}
+{"id": 401801, "section": "5", "name": "fapolicyd-timing", "url": "/docs/linux/man/5-fapolicyd-timing/", "title": "fapolicyd.timing(5)", "description": "fapolicyd.timing – fapolicyd manual decision timing report"}
+{"id": 401802, "section": "5", "name": "fapolicyd-trust", "url": "/docs/linux/man/5-fapolicyd-trust/", "title": "fapolicyd.trust(5)", "description": "fapolicyd.trust – fapolicyd's file of trust"}
+{"id": 401803, "section": "5", "name": "farbfeld", "url": "/docs/linux/man/5-farbfeld/", "title": "farbfeld(5)", "description": "farbfeld – suckless image format"}
+{"id": 401804, "section": "5", "name": "fb-modes", "url": "/docs/linux/man/5-fb-modes/", "title": "fb.modes(5)", "description": "fb.modes – frame buffer modes file"}
+{"id": 401805, "section": "5", "name": "feed2imaprc", "url": "/docs/linux/man/5-feed2imaprc/", "title": "feed2imaprc(5)", "description": "feed2imaprc – feed2imap configuration file"}
+{"id": 401806, "section": "5", "name": "feedback-themes", "url": "/docs/linux/man/5-feedback-themes/", "title": "feedback-themes(5)", "description": "feedback-themes – Theme configuration for feedbackd"}
+{"id": 401807, "section": "5", "name": "fennel-reference", "url": "/docs/linux/man/5-fennel-reference/", "title": "fennel-reference(5)", "description": "fennel-reference – Fennel Reference"}
+{"id": 401808, "section": "5", "name": "ffproxy-conf", "url": "/docs/linux/man/5-ffproxy-conf/", "title": "ffproxy.conf(5)", "description": "ffproxy.conf – filtering HTTP/HTTPS proxy server configuration file"}
+{"id": 401809, "section": "5", "name": "filelog", "url": "/docs/linux/man/5-filelog/", "title": "FileLog(5)", "description": "FileLog – Traces File Server operations"}
+{"id": 401810, "section": "5", "name": "filter_syntax", "url": "/docs/linux/man/5-filter_syntax/", "title": "filter_syntax(5)", "description": "rules.filter – Input format for filtergen packet filter compiler"}
+{"id": 401811, "section": "5", "name": "fimrc", "url": "/docs/linux/man/5-fimrc/", "title": "fimrc(5)", "description": "fimrc – fim configuration file and language reference"}
+{"id": 401812, "section": "5", "name": "firejail-login", "url": "/docs/linux/man/5-firejail-login/", "title": "firejail-login(5)", "description": "login.users – Login file syntax for Firejail"}
+{"id": 401813, "section": "5", "name": "firejail-profile", "url": "/docs/linux/man/5-firejail-profile/", "title": "firejail-profile(5)", "description": "profile – Security profile file syntax, and information about building new application profiles."}
+{"id": 401814, "section": "5", "name": "firejail-users", "url": "/docs/linux/man/5-firejail-users/", "title": "firejail-users(5)", "description": "firejail.users – Firejail user access database"}
+{"id": 401815, "section": "5", "name": "fireqos-ack", "url": "/docs/linux/man/5-fireqos-ack/", "title": "fireqos-ack(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401816, "section": "5", "name": "fireqos-acks", "url": "/docs/linux/man/5-fireqos-acks/", "title": "fireqos-acks(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401817, "section": "5", "name": "fireqos-adsl", "url": "/docs/linux/man/5-fireqos-adsl/", "title": "fireqos-adsl(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401818, "section": "5", "name": "fireqos-at", "url": "/docs/linux/man/5-fireqos-at/", "title": "fireqos-at(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401819, "section": "5", "name": "fireqos-atm", "url": "/docs/linux/man/5-fireqos-atm/", "title": "fireqos-atm(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401820, "section": "5", "name": "fireqos-balanced", "url": "/docs/linux/man/5-fireqos-balanced/", "title": "fireqos-balanced(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401821, "section": "5", "name": "fireqos-bfifo", "url": "/docs/linux/man/5-fireqos-bfifo/", "title": "fireqos-bfifo(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401822, "section": "5", "name": "fireqos-burst", "url": "/docs/linux/man/5-fireqos-burst/", "title": "fireqos-burst(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401823, "section": "5", "name": "fireqos-cburst", "url": "/docs/linux/man/5-fireqos-cburst/", "title": "fireqos-cburst(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401824, "section": "5", "name": "fireqos-ceil", "url": "/docs/linux/man/5-fireqos-ceil/", "title": "fireqos-ceil(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401825, "section": "5", "name": "fireqos-class", "url": "/docs/linux/man/5-fireqos-class/", "title": "fireqos-class(5)", "description": "fireqos-class – traffic class definition"}
+{"id": 401826, "section": "5", "name": "fireqos-class-params", "url": "/docs/linux/man/5-fireqos-class-params/", "title": "fireqos-class-params(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401827, "section": "5", "name": "fireqos-class4", "url": "/docs/linux/man/5-fireqos-class4/", "title": "fireqos-class4(5)", "description": "fireqos-class – traffic class definition"}
+{"id": 401828, "section": "5", "name": "fireqos-class46", "url": "/docs/linux/man/5-fireqos-class46/", "title": "fireqos-class46(5)", "description": "fireqos-class – traffic class definition"}
+{"id": 401829, "section": "5", "name": "fireqos-class6", "url": "/docs/linux/man/5-fireqos-class6/", "title": "fireqos-class6(5)", "description": "fireqos-class – traffic class definition"}
+{"id": 401830, "section": "5", "name": "fireqos-codel", "url": "/docs/linux/man/5-fireqos-codel/", "title": "fireqos-codel(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401831, "section": "5", "name": "fireqos-commit", "url": "/docs/linux/man/5-fireqos-commit/", "title": "fireqos-commit(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401832, "section": "5", "name": "fireqos-conf", "url": "/docs/linux/man/5-fireqos-conf/", "title": "fireqos-conf(5)", "description": "fireqos.conf – FireQOS configuration file"}
+{"id": 401833, "section": "5", "name": "fireqos-dport", "url": "/docs/linux/man/5-fireqos-dport/", "title": "fireqos-dport(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401834, "section": "5", "name": "fireqos-dports", "url": "/docs/linux/man/5-fireqos-dports/", "title": "fireqos-dports(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401835, "section": "5", "name": "fireqos-dscp", "url": "/docs/linux/man/5-fireqos-dscp/", "title": "fireqos-dscp(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401836, "section": "5", "name": "fireqos-dst", "url": "/docs/linux/man/5-fireqos-dst/", "title": "fireqos-dst(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401837, "section": "5", "name": "fireqos-ethernet", "url": "/docs/linux/man/5-fireqos-ethernet/", "title": "fireqos-ethernet(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401838, "section": "5", "name": "fireqos-fq_codel", "url": "/docs/linux/man/5-fireqos-fq_codel/", "title": "fireqos-fq_codel(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401839, "section": "5", "name": "fireqos-gre", "url": "/docs/linux/man/5-fireqos-gre/", "title": "fireqos-gre(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401840, "section": "5", "name": "fireqos-host", "url": "/docs/linux/man/5-fireqos-host/", "title": "fireqos-host(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401841, "section": "5", "name": "fireqos-icmp", "url": "/docs/linux/man/5-fireqos-icmp/", "title": "fireqos-icmp(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401842, "section": "5", "name": "fireqos-insidegre", "url": "/docs/linux/man/5-fireqos-insidegre/", "title": "fireqos-insidegre(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401843, "section": "5", "name": "fireqos-interface", "url": "/docs/linux/man/5-fireqos-interface/", "title": "fireqos-interface(5)", "description": "fireqos-interface – create an interface definition"}
+{"id": 401844, "section": "5", "name": "fireqos-interface4", "url": "/docs/linux/man/5-fireqos-interface4/", "title": "fireqos-interface4(5)", "description": "fireqos-interface – create an interface definition"}
+{"id": 401845, "section": "5", "name": "fireqos-interface46", "url": "/docs/linux/man/5-fireqos-interface46/", "title": "fireqos-interface46(5)", "description": "fireqos-interface – create an interface definition"}
+{"id": 401846, "section": "5", "name": "fireqos-interface6", "url": "/docs/linux/man/5-fireqos-interface6/", "title": "fireqos-interface6(5)", "description": "fireqos-interface – create an interface definition"}
+{"id": 401847, "section": "5", "name": "fireqos-ip", "url": "/docs/linux/man/5-fireqos-ip/", "title": "fireqos-ip(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401848, "section": "5", "name": "fireqos-ipv6", "url": "/docs/linux/man/5-fireqos-ipv6/", "title": "fireqos-ipv6(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401849, "section": "5", "name": "fireqos-linklayer", "url": "/docs/linux/man/5-fireqos-linklayer/", "title": "fireqos-linklayer(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401850, "section": "5", "name": "fireqos-mark", "url": "/docs/linux/man/5-fireqos-mark/", "title": "fireqos-mark(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401851, "section": "5", "name": "fireqos-match", "url": "/docs/linux/man/5-fireqos-match/", "title": "fireqos-match(5)", "description": "fireqos-match – QOS traffic match"}
+{"id": 401852, "section": "5", "name": "fireqos-match-params", "url": "/docs/linux/man/5-fireqos-match-params/", "title": "fireqos-match-params(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401853, "section": "5", "name": "fireqos-match4", "url": "/docs/linux/man/5-fireqos-match4/", "title": "fireqos-match4(5)", "description": "fireqos-match – QOS traffic match"}
+{"id": 401854, "section": "5", "name": "fireqos-match46", "url": "/docs/linux/man/5-fireqos-match46/", "title": "fireqos-match46(5)", "description": "fireqos-match – QOS traffic match"}
+{"id": 401855, "section": "5", "name": "fireqos-match6", "url": "/docs/linux/man/5-fireqos-match6/", "title": "fireqos-match6(5)", "description": "fireqos-match – QOS traffic match"}
+{"id": 401856, "section": "5", "name": "fireqos-max", "url": "/docs/linux/man/5-fireqos-max/", "title": "fireqos-max(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401857, "section": "5", "name": "fireqos-min", "url": "/docs/linux/man/5-fireqos-min/", "title": "fireqos-min(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401858, "section": "5", "name": "fireqos-minrate", "url": "/docs/linux/man/5-fireqos-minrate/", "title": "fireqos-minrate(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401859, "section": "5", "name": "fireqos-mpu", "url": "/docs/linux/man/5-fireqos-mpu/", "title": "fireqos-mpu(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401860, "section": "5", "name": "fireqos-mtu", "url": "/docs/linux/man/5-fireqos-mtu/", "title": "fireqos-mtu(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401861, "section": "5", "name": "fireqos-net", "url": "/docs/linux/man/5-fireqos-net/", "title": "fireqos-net(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401862, "section": "5", "name": "fireqos-none", "url": "/docs/linux/man/5-fireqos-none/", "title": "fireqos-none(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401863, "section": "5", "name": "fireqos-overhead", "url": "/docs/linux/man/5-fireqos-overhead/", "title": "fireqos-overhead(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401864, "section": "5", "name": "fireqos-params", "url": "/docs/linux/man/5-fireqos-params/", "title": "fireqos-params(5)", "description": "fireqos-params – shared class/match parameters"}
+{"id": 401865, "section": "5", "name": "fireqos-params-class", "url": "/docs/linux/man/5-fireqos-params-class/", "title": "fireqos-params-class(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401866, "section": "5", "name": "fireqos-params-match", "url": "/docs/linux/man/5-fireqos-params-match/", "title": "fireqos-params-match(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401867, "section": "5", "name": "fireqos-pfifo", "url": "/docs/linux/man/5-fireqos-pfifo/", "title": "fireqos-pfifo(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401868, "section": "5", "name": "fireqos-port", "url": "/docs/linux/man/5-fireqos-port/", "title": "fireqos-port(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401869, "section": "5", "name": "fireqos-ports", "url": "/docs/linux/man/5-fireqos-ports/", "title": "fireqos-ports(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401870, "section": "5", "name": "fireqos-prio", "url": "/docs/linux/man/5-fireqos-prio/", "title": "fireqos-prio(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401871, "section": "5", "name": "fireqos-priority", "url": "/docs/linux/man/5-fireqos-priority/", "title": "fireqos-priority(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401872, "section": "5", "name": "fireqos-proto", "url": "/docs/linux/man/5-fireqos-proto/", "title": "fireqos-proto(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401873, "section": "5", "name": "fireqos-protocol", "url": "/docs/linux/man/5-fireqos-protocol/", "title": "fireqos-protocol(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401874, "section": "5", "name": "fireqos-qdisc", "url": "/docs/linux/man/5-fireqos-qdisc/", "title": "fireqos-qdisc(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401875, "section": "5", "name": "fireqos-quantum", "url": "/docs/linux/man/5-fireqos-quantum/", "title": "fireqos-quantum(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401876, "section": "5", "name": "fireqos-r2q", "url": "/docs/linux/man/5-fireqos-r2q/", "title": "fireqos-r2q(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401877, "section": "5", "name": "fireqos-rate", "url": "/docs/linux/man/5-fireqos-rate/", "title": "fireqos-rate(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401878, "section": "5", "name": "fireqos-sfq", "url": "/docs/linux/man/5-fireqos-sfq/", "title": "fireqos-sfq(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401879, "section": "5", "name": "fireqos-sport", "url": "/docs/linux/man/5-fireqos-sport/", "title": "fireqos-sport(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401880, "section": "5", "name": "fireqos-sports", "url": "/docs/linux/man/5-fireqos-sports/", "title": "fireqos-sports(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401881, "section": "5", "name": "fireqos-src", "url": "/docs/linux/man/5-fireqos-src/", "title": "fireqos-src(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401882, "section": "5", "name": "fireqos-syn", "url": "/docs/linux/man/5-fireqos-syn/", "title": "fireqos-syn(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401883, "section": "5", "name": "fireqos-syns", "url": "/docs/linux/man/5-fireqos-syns/", "title": "fireqos-syns(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401884, "section": "5", "name": "fireqos-tcp", "url": "/docs/linux/man/5-fireqos-tcp/", "title": "fireqos-tcp(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401885, "section": "5", "name": "fireqos-tos", "url": "/docs/linux/man/5-fireqos-tos/", "title": "fireqos-tos(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401886, "section": "5", "name": "fireqos-tsize", "url": "/docs/linux/man/5-fireqos-tsize/", "title": "fireqos-tsize(5)", "description": "fireqos-params-class – optional class parameters"}
+{"id": 401887, "section": "5", "name": "fireqos-udp", "url": "/docs/linux/man/5-fireqos-udp/", "title": "fireqos-udp(5)", "description": "fireqos-params-match – optional match parameters"}
+{"id": 401888, "section": "5", "name": "first", "url": "/docs/linux/man/5-first/", "title": "first(5)", "description": "first – output data file format"}
+{"id": 401889, "section": "5", "name": "fnott-ini", "url": "/docs/linux/man/5-fnott-ini/", "title": "fnott.ini(5)", "description": "fnott – configuration file"}
+{"id": 401890, "section": "5", "name": "foot-ini", "url": "/docs/linux/man/5-foot-ini/", "title": "foot.ini(5)", "description": "foot.ini – configuration file for foot(1)"}
+{"id": 401891, "section": "5", "name": "forcesalvage", "url": "/docs/linux/man/5-forcesalvage/", "title": "FORCESALVAGE(5)", "description": "FORCESALVAGE – Forces salvage of entire partition"}
+{"id": 401892, "section": "5", "name": "fpc-3-2-2-cfg", "url": "/docs/linux/man/5-fpc-3-2-2-cfg/", "title": "fpc-3.2.2.cfg(5)", "description": "fpc.cfg – Free Pascal Compiler (FPC) configuration file, name derived from Free Pascal Compiler."}
+{"id": 401893, "section": "5", "name": "ftpsync-conf", "url": "/docs/linux/man/5-ftpsync-conf/", "title": "ftpsync.conf(5)", "description": "ftpsync.conf – Configuration for ftpsync"}
+{"id": 401894, "section": "5", "name": "gbp-conf", "url": "/docs/linux/man/5-gbp-conf/", "title": "gbp.conf(5)", "description": "gbp.conf – Gbp configuration file"}
+{"id": 401895, "section": "5", "name": "gbsplayrc", "url": "/docs/linux/man/5-gbsplayrc/", "title": "gbsplayrc(5)", "description": "gbsplayrc – Gameboy sound player configuration file"}
+{"id": 401896, "section": "5", "name": "gcli", "url": "/docs/linux/man/5-gcli/", "title": "gcli(5)", "description": "gcli – gcli configuration file formats"}
+{"id": 401897, "section": "5", "name": "gdnsd-config", "url": "/docs/linux/man/5-gdnsd-config/", "title": "gdnsd.config(5)", "description": "gdnsd.config – gdnsd configuration file"}
+{"id": 401898, "section": "5", "name": "gdnsd-zonefile", "url": "/docs/linux/man/5-gdnsd-zonefile/", "title": "gdnsd.zonefile(5)", "description": "gdnsd.zonefile – gdnsd zonefile syntax"}
+{"id": 401899, "section": "5", "name": "gemfile", "url": "/docs/linux/man/5-gemfile/", "title": "gemfile(5)", "description": "Gemfile – A format for describing gem dependencies for Ruby programs"}
+{"id": 401900, "section": "5", "name": "gensio", "url": "/docs/linux/man/5-gensio/", "title": "gensio(5)", "description": "gensio – How to specify a gensio"}
+{"id": 401901, "section": "5", "name": "geomview", "url": "/docs/linux/man/5-geomview/", "title": "geomview(5)", "description": "Geomview(5gv) Geomview(5gv)"}
+{"id": 401902, "section": "5", "name": "gereal-conf", "url": "/docs/linux/man/5-gereal-conf/", "title": "gereal.conf(5)", "description": "gereal.conf – configuration file for the gereal serial console manager"}
+{"id": 401903, "section": "5", "name": "gfarm2-conf", "url": "/docs/linux/man/5-gfarm2-conf/", "title": "gfarm2.conf(5)", "description": "gfarm2.conf – Gfarm configuration file"}
+{"id": 401904, "section": "5", "name": "git-repository", "url": "/docs/linux/man/5-git-repository/", "title": "git-repository(5)", "description": "git-repository – Git repository format"}
+{"id": 401905, "section": "5", "name": "gmobile-udev", "url": "/docs/linux/man/5-gmobile-udev/", "title": "gmobile.udev(5)", "description": "gmobile.udev – Device configuration for gmobile"}
+{"id": 401906, "section": "5", "name": "gopherrc", "url": "/docs/linux/man/5-gopherrc/", "title": "gopherrc(5)", "description": "gopherrc – configuration file for gopher(1)"}
+{"id": 401907, "section": "5", "name": "gosa-conf", "url": "/docs/linux/man/5-gosa-conf/", "title": "gosa.conf(5)", "description": "gosa.conf – GOsa configuration file"}
+{"id": 401908, "section": "5", "name": "got-worktree", "url": "/docs/linux/man/5-got-worktree/", "title": "got-worktree(5)", "description": "got-worktree – Game of Trees work tree format"}
+{"id": 401909, "section": "5", "name": "got-conf", "url": "/docs/linux/man/5-got-conf/", "title": "got.conf(5)", "description": "got.conf – Game of Trees configuration file"}
+{"id": 401910, "section": "5", "name": "gotd-secrets-conf", "url": "/docs/linux/man/5-gotd-secrets-conf/", "title": "gotd-secrets.conf(5)", "description": "gotd-secrets.conf – gotd secrets file"}
+{"id": 401911, "section": "5", "name": "gotd-conf", "url": "/docs/linux/man/5-gotd-conf/", "title": "gotd.conf(5)", "description": "gotd.conf – gotd configuration file"}
+{"id": 401912, "section": "5", "name": "gpib-conf", "url": "/docs/linux/man/5-gpib-conf/", "title": "gpib.conf(5)", "description": "gpib.conf – GPIB library configuration file"}
+{"id": 401913, "section": "5", "name": "graphs-cfg", "url": "/docs/linux/man/5-graphs-cfg/", "title": "graphs.cfg(5)", "description": "graphs.cfg – Configuration of the showgraph CGI"}
+{"id": 401914, "section": "5", "name": "greetd", "url": "/docs/linux/man/5-greetd/", "title": "greetd(5)", "description": "greetd – configuration file"}
+{"id": 401915, "section": "5", "name": "gres-conf", "url": "/docs/linux/man/5-gres-conf/", "title": "gres.conf(5)", "description": "gres.conf – Slurm configuration file for Generic RESource (GRES) management."}
+{"id": 401916, "section": "5", "name": "hare-module", "url": "/docs/linux/man/5-hare-module/", "title": "hare-module(5)", "description": "hare-module – Hare module layout"}
+{"id": 401917, "section": "5", "name": "haredoc", "url": "/docs/linux/man/5-haredoc/", "title": "haredoc(5)", "description": "haredoc – Hare documentation format"}
+{"id": 401918, "section": "5", "name": "helpers-conf", "url": "/docs/linux/man/5-helpers-conf/", "title": "helpers.conf(5)", "description": "helpers.conf – Slurm configuration file for the helpers plugin."}
+{"id": 401919, "section": "5", "name": "heretic-cfg", "url": "/docs/linux/man/5-heretic-cfg/", "title": "heretic.cfg(5)", "description": "heretic.cfg – Chocolate Heretic configuration file"}
+{"id": 401920, "section": "5", "name": "hexen-cfg", "url": "/docs/linux/man/5-hexen-cfg/", "title": "hexen.cfg(5)", "description": "hexen.cfg – Chocolate Hexen configuration file"}
+{"id": 401921, "section": "5", "name": "homed-conf", "url": "/docs/linux/man/5-homed-conf/", "title": "homed.conf(5)", "description": "homed.conf, homed.conf.d – Home area/user account manager configuration files"}
+{"id": 401922, "section": "5", "name": "homed-conf-d", "url": "/docs/linux/man/5-homed-conf-d/", "title": "homed.conf.d(5)", "description": "homed.conf, homed.conf.d – Home area/user account manager configuration files"}
+{"id": 401923, "section": "5", "name": "hosts-cfg", "url": "/docs/linux/man/5-hosts-cfg/", "title": "hosts.cfg(5)", "description": "hosts.cfg – Main Xymon configuration file"}
+{"id": 401924, "section": "5", "name": "ifstate", "url": "/docs/linux/man/5-ifstate/", "title": "ifstate(5)", "description": "/run/ifstate – interface state database"}
+{"id": 401925, "section": "5", "name": "ifupdown-ng-conf", "url": "/docs/linux/man/5-ifupdown-ng-conf/", "title": "ifupdown-ng.conf(5)", "description": "ifupdown-ng.conf – Global configuration file for ifupdown-ng"}
+{"id": 401926, "section": "5", "name": "imv-wayland", "url": "/docs/linux/man/5-imv-wayland/", "title": "imv-wayland(5)", "description": "imv – imv configuration file"}
+{"id": 401927, "section": "5", "name": "imv-x11", "url": "/docs/linux/man/5-imv-x11/", "title": "imv-x11(5)", "description": "imv – imv configuration file"}
+{"id": 401928, "section": "5", "name": "input", "url": "/docs/linux/man/5-input/", "title": "input(5)", "description": "input – input data file format"}
+{"id": 401929, "section": "5", "name": "interfaces-batman", "url": "/docs/linux/man/5-interfaces-batman/", "title": "interfaces-batman(5)", "description": "interfaces-batman – B.A.T.M.A.N. adv. extensions for the interfaces(5) file format"}
+{"id": 401930, "section": "5", "name": "interfaces-bond", "url": "/docs/linux/man/5-interfaces-bond/", "title": "interfaces-bond(5)", "description": "interfaces-bond – Bonding/LAG extensions for the interfaces(5) file format"}
+{"id": 401931, "section": "5", "name": "interfaces-bridge", "url": "/docs/linux/man/5-interfaces-bridge/", "title": "interfaces-bridge(5)", "description": "interfaces-bridge – Bridge extensions for the interfaces(5) file format"}
+{"id": 401932, "section": "5", "name": "interfaces-forward", "url": "/docs/linux/man/5-interfaces-forward/", "title": "interfaces-forward(5)", "description": "interfaces-forward – forwarding vocabulary for the interfaces(5) file format"}
+{"id": 401933, "section": "5", "name": "interfaces-ng", "url": "/docs/linux/man/5-interfaces-ng/", "title": "interfaces-ng(5)", "description": "/etc/network/interfaces – interface configuration database"}
+{"id": 401934, "section": "5", "name": "interfaces-ppp", "url": "/docs/linux/man/5-interfaces-ppp/", "title": "interfaces-ppp(5)", "description": "interfaces-ppp – PPP extensions for the interfaces(5) file format"}
+{"id": 401935, "section": "5", "name": "interfaces-tunnel", "url": "/docs/linux/man/5-interfaces-tunnel/", "title": "interfaces-tunnel(5)", "description": "interfaces-tunnel – Tunnel extensions for the interfaces(5) file format"}
+{"id": 401936, "section": "5", "name": "interfaces-vrf", "url": "/docs/linux/man/5-interfaces-vrf/", "title": "interfaces-vrf(5)", "description": "interfaces-vrf – VRF extensions for the interfaces(5) file format"}
+{"id": 401937, "section": "5", "name": "interfaces-vxlan", "url": "/docs/linux/man/5-interfaces-vxlan/", "title": "interfaces-vxlan(5)", "description": "interfaces-vxlan – VXLAN extensions for the interfaces(5) file format"}
+{"id": 401938, "section": "5", "name": "interfaces-wifi", "url": "/docs/linux/man/5-interfaces-wifi/", "title": "interfaces-wifi(5)", "description": "interfaces-wifi – WiFi vocabulary for the interfaces(5) file format"}
+{"id": 401939, "section": "5", "name": "interfaces-wireguard", "url": "/docs/linux/man/5-interfaces-wireguard/", "title": "interfaces-wireguard(5)", "description": "interfaces-wireguard – Wireguard extensions for the interfaces(5) file format"}
+{"id": 401940, "section": "5", "name": "interfaces-wireguard-quick", "url": "/docs/linux/man/5-interfaces-wireguard-quick/", "title": "interfaces-wireguard-quick(5)", "description": "interfaces-wireguard-quick – wg-quick extensions for the interfaces(5) file format"}
+{"id": 401941, "section": "5", "name": "ipsvd-instruct", "url": "/docs/linux/man/5-ipsvd-instruct/", "title": "ipsvd-instruct(5)", "description": "ipsvd-instruct – format of the ipsvd(8) instructions directory"}
+{"id": 401942, "section": "5", "name": "iptotal_config", "url": "/docs/linux/man/5-iptotal_config/", "title": "iptotal_config(5)", "description": "iptotal_config – iptotal configuration file"}
+{"id": 401943, "section": "5", "name": "ipv6toolkit-conf", "url": "/docs/linux/man/5-ipv6toolkit-conf/", "title": "ipv6toolkit.conf(5)", "description": "ipv6toolkit.conf – Configuration file for the SI6 Networks' IPv6 address monitoring daemon (ipv6mon)"}
+{"id": 401944, "section": "5", "name": "ipwatchd-conf", "url": "/docs/linux/man/5-ipwatchd-conf/", "title": "ipwatchd.conf(5)", "description": "ipwatchd.conf – Configuration file of IPwatchD daemon"}
+{"id": 401945, "section": "5", "name": "ispell", "url": "/docs/linux/man/5-ispell/", "title": "ispell(5)", "description": "ispell – format of ispell dictionaries and affix files"}
+{"id": 401946, "section": "5", "name": "iwd-ap", "url": "/docs/linux/man/5-iwd-ap/", "title": "iwd.ap(5)", "description": "iwd.ap – Access point provisioning files"}
+{"id": 401947, "section": "5", "name": "iwd-config", "url": "/docs/linux/man/5-iwd-config/", "title": "iwd.config(5)", "description": "iwd.config – Configuration file for wireless daemon"}
+{"id": 401948, "section": "5", "name": "iwd-network", "url": "/docs/linux/man/5-iwd-network/", "title": "iwd.network(5)", "description": "iwd.network – Network configuration for wireless daemon"}
+{"id": 401949, "section": "5", "name": "job_container-conf", "url": "/docs/linux/man/5-job_container-conf/", "title": "job_container.conf(5)", "description": "job_container.conf – Slurm configuration file for namespace plugins"}
+{"id": 401950, "section": "5", "name": "just-graph-file", "url": "/docs/linux/man/5-just-graph-file/", "title": "just-graph-file(5)", "description": "just-graph-file – The format of the action graph used by justbuild(1)"}
+{"id": 401951, "section": "5", "name": "just-lock-config", "url": "/docs/linux/man/5-just-lock-config/", "title": "just-lock-config(5)", "description": "just-lock-config – The format of the input configuration used by just-lock(1)"}
+{"id": 401952, "section": "5", "name": "just-mr-repository-config", "url": "/docs/linux/man/5-just-mr-repository-config/", "title": "just-mr-repository-config(5)", "description": "just-mr-repository-config – The format of the repository config used by just-mr(1)"}
+{"id": 401953, "section": "5", "name": "just-mrrc", "url": "/docs/linux/man/5-just-mrrc/", "title": "just-mrrc(5)", "description": "just-mrrc – The format of the configuration used by just-mr(1)"}
+{"id": 401954, "section": "5", "name": "just-profile", "url": "/docs/linux/man/5-just-profile/", "title": "just-profile(5)", "description": "just-profile – The format of profile files written by just-mr(1) and justbuild(1)"}
+{"id": 401955, "section": "5", "name": "just-repository-config", "url": "/docs/linux/man/5-just-repository-config/", "title": "just-repository-config(5)", "description": "just-repository-config – The format of the repository config used by justbuild(1)"}
+{"id": 401956, "section": "5", "name": "just-serve-config", "url": "/docs/linux/man/5-just-serve-config/", "title": "just-serve-config(5)", "description": "just-serve-config – The format of the configuration used by the serve subcommand of justbuild(1)"}
+{"id": 401957, "section": "5", "name": "kafs-client-conf", "url": "/docs/linux/man/5-kafs-client-conf/", "title": "kafs-client.conf(5)", "description": "/etc/kafs/client.conf – kAFS filesystem configuration"}
+{"id": 401958, "section": "5", "name": "kanif-conf", "url": "/docs/linux/man/5-kanif-conf/", "title": "kanif.conf(5)", "description": "kanif.conf – configuration file for kanif"}
+{"id": 401959, "section": "5", "name": "keyfile", "url": "/docs/linux/man/5-keyfile/", "title": "KeyFile(5)", "description": "KeyFile – Defines AFS server encryption keys"}
+{"id": 401960, "section": "5", "name": "keyfileext", "url": "/docs/linux/man/5-keyfileext/", "title": "KeyFileExt(5)", "description": "KeyFileExt – Defines extended AFS server encryption keys"}
+{"id": 401961, "section": "5", "name": "kl2tpd-toml", "url": "/docs/linux/man/5-kl2tpd-toml/", "title": "kl2tpd.toml(5)", "description": "kl2tpd.toml – configuration file for kl2tpd"}
+{"id": 401962, "section": "5", "name": "klutshnik-cfg", "url": "/docs/linux/man/5-klutshnik-cfg/", "title": "klutshnik.cfg(5)", "description": "klutshnik.cfg – configuration for for klutshnik client klutshnik"}
+{"id": 401963, "section": "5", "name": "kmscon-conf", "url": "/docs/linux/man/5-kmscon-conf/", "title": "kmscon.conf(5)", "description": "kmscon.conf – Configuration file for KMS/DRM based System Console"}
+{"id": 401964, "section": "5", "name": "krb-conf", "url": "/docs/linux/man/5-krb-conf/", "title": "krb.conf(5)", "description": "krb.conf – Configures the kerberos realm to AFS cell mapping"}
+{"id": 401965, "section": "5", "name": "krb-excl", "url": "/docs/linux/man/5-krb-excl/", "title": "krb.excl(5)", "description": "krb.excl – Lists exclusions for mapping kerberos principals to AFS identities"}
+{"id": 401966, "section": "5", "name": "krb5-strength", "url": "/docs/linux/man/5-krb5-strength/", "title": "krb5-strength(5)", "description": "krb5-strength – Kerberos password strength checking plugin"}
+{"id": 401967, "section": "5", "name": "kyua-conf", "url": "/docs/linux/man/5-kyua-conf/", "title": "kyua.conf(5)", "description": "kyua.conf – Configuration file for the kyua tool"}
+{"id": 401968, "section": "5", "name": "kyuafile", "url": "/docs/linux/man/5-kyuafile/", "title": "kyuafile(5)", "description": "Kyuafile – Test suite description files"}
+{"id": 401969, "section": "5", "name": "labgrid-device-config", "url": "/docs/linux/man/5-labgrid-device-config/", "title": "labgrid-device-config(5)", "description": "labgrid-device-config – test configuration files"}
+{"id": 401970, "section": "5", "name": "labwc-actions", "url": "/docs/linux/man/5-labwc-actions/", "title": "labwc-actions(5)", "description": "labwc – actions"}
+{"id": 401971, "section": "5", "name": "labwc-config", "url": "/docs/linux/man/5-labwc-config/", "title": "labwc-config(5)", "description": "labwc – configuration files"}
+{"id": 401972, "section": "5", "name": "labwc-menu", "url": "/docs/linux/man/5-labwc-menu/", "title": "labwc-menu(5)", "description": "labwc – menu file"}
+{"id": 401973, "section": "5", "name": "labwc-theme", "url": "/docs/linux/man/5-labwc-theme/", "title": "labwc-theme(5)", "description": "labwc – theme files"}
+{"id": 401974, "section": "5", "name": "lam-helpfile", "url": "/docs/linux/man/5-lam-helpfile/", "title": "lam-helpfile(5)", "description": "lam-helpfile – LAM help message file"}
+{"id": 401975, "section": "5", "name": "ldapscripts", "url": "/docs/linux/man/5-ldapscripts/", "title": "ldapscripts(5)", "description": "ldapscripts – Scripts to manage POSIX accounts in your LDAP directory."}
+{"id": 401976, "section": "5", "name": "ldev-conf", "url": "/docs/linux/man/5-ldev-conf/", "title": "ldev.conf(5)", "description": "/etc/ldev.conf – lustre device configuration file"}
