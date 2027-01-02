@@ -1,0 +1,30 @@
+---
+title: "dafssync-debug_vgcadd(8)"
+name: "dafssync-debug_vgcadd"
+section: "8"
+letter: "d"
+url: "/docs/linux/man/8-dafssync-debug_vgcadd/"
+description: "fssync-debug_vgcadd – Add an entry to the VG cache (FSYNC_VG_UPDATE opcode)"
+---
+
+<p>fssync-debug_vgcadd – Add an entry to the VG cache (FSYNC_VG_UPDATE opcode)</p> <h2>SYNOPSIS</h2>
+<p>fssync-debug vgcadd -partition &lt;exact partition name&gt; -parent &lt;volume ID&gt; -child &lt;volume ID&gt; [-reason &lt;sync protocol reason code&gt;] [-programtype &lt;program type code&gt;] [-help]</p><p>fssync-debug vgca -part &lt;exact partition name&gt; -pare &lt;volume ID&gt; -c &lt;volume ID&gt; [-r &lt;sync protocol reason code&gt;] [-pr &lt;program type code&gt;] [-h]</p><h2>DESCRIPTION</h2>
+<p>The <b>fssync-debug vgcadd</b> command adds an entry to the volume group cache (VGC).</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-partition</b> &lt;<i>exact partition name</i>&gt;</dt> 
+<dd>Specifies the exact partition name (e.g. <i>/vicepa</i>). Abbreviations are not permitted.</dd> 
+<dt><b>-parent</b> &lt;<i>volume ID</i>&gt;</dt> 
+<dd>Specifies the numeric volume ID for the parent volume of the VGC entry.</dd> 
+<dt><b>-child</b> &lt;<i>volume ID</i>&gt;</dt> 
+<dd>Specifies the numeric volume ID for the child volume in the VGC entry.</dd> 
+<dt><b>-reason</b> &lt;<i>sync protocol reason code</i>&gt;</dt> 
+<dd>Specifies numeric sync protocol reason code. Available codes are listed in OpenAFS source file <i>src/vol/fssync_inline.h</i>. For SYNC_REASON_NONE, use <b>-reason </b><b><i>0</i></b>.</dd> 
+<dt><b>-programtype</b> &lt;<i>program type code</i>&gt;</dt> 
+<dd>Specifies program type code. Permitted values are <i>fileServer</i>, <i>volumeUtility</i>, <i>salvager</i>, <i>salvageServer</i>, <i>volumeServer</i> and <i>volumeSalvager</i>.</dd> 
+<dt><b>-help</b></dt> 
+<dd>Prints the online help for this command. All other valid options are ignored.</dd>
+</dl> <h2>PRIVILEGE REQUIRED</h2>
+<p>The issuer must have write access to the file server. Usually, this means that the issuer must be the local superuser &quot;root&quot; on the file server machine.</p> <h2>SEE ALSO</h2>
+<p><b>fssync-debug_vgcdel</b>(8), <b>fssync-debug_vgcquery</b>(8), <b>fssync-debug_vgcscan</b>(8), <b>fssync-debug_vgcscanall</b>(8),</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2010 Sine Nomine Associates</p>
+<p>This documentation is covered by the IBM Public License Version 1.0. This man page was written by Andrew Deason and Davor Ocelic for OpenAFS.</p>
