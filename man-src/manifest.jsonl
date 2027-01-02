@@ -114778,3 +114778,208 @@
 {"id": 409970, "section": "1", "name": "pcapip", "url": "/docs/linux/man/1-pcapip/", "title": "pcapip(1)", "description": "pcapip – filter a pcap for IP addresses"}
 {"id": 409971, "section": "1", "name": "pcappick", "url": "/docs/linux/man/1-pcappick/", "title": "pcappick(1)", "description": "pcappick – pick specific frames out of a pcap file by number"}
 {"id": 409972, "section": "1", "name": "pcapreport", "url": "/docs/linux/man/1-pcapreport/", "title": "pcapreport(1)", "description": "pcapreport – Get info about a TS in a pcap"}
+{"id": 409973, "section": "1", "name": "pcapuc", "url": "/docs/linux/man/1-pcapuc/", "title": "pcapuc(1)", "description": "pcapuc – filter a pcap for IP addresses"}
+{"id": 409974, "section": "1", "name": "pcb-prj2lht", "url": "/docs/linux/man/1-pcb-prj2lht/", "title": "pcb-prj2lht(1)", "description": "pcb-prj2lht – convert old gsch2pcb project file to pcb-rnd project"}
+{"id": 409975, "section": "1", "name": "pcb-rnd", "url": "/docs/linux/man/1-pcb-rnd/", "title": "pcb-rnd(1)", "description": "pcb-rnd – Printed Circuit Board editor"}
+{"id": 409976, "section": "1", "name": "pcp-htop", "url": "/docs/linux/man/1-pcp-htop/", "title": "pcp-htop(1)", "description": "pcp-htop – interactive process viewer"}
+{"id": 409977, "section": "1", "name": "pcpg", "url": "/docs/linux/man/1-pcpg/", "title": "pcpg(1)", "description": "pcpg – parse an Xcode project to determine missing classes"}
+{"id": 409978, "section": "1", "name": "pda", "url": "/docs/linux/man/1-pda/", "title": "pda(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 409979, "section": "1", "name": "pdb2pqr", "url": "/docs/linux/man/1-pdb2pqr/", "title": "pdb2pqr(1)", "description": "pdb2pqr30 – manual page for pdb2pqr30 3.6.1+dfsg"}
+{"id": 409980, "section": "1", "name": "pdb2pqr30", "url": "/docs/linux/man/1-pdb2pqr30/", "title": "pdb2pqr30(1)", "description": "pdb2pqr30 – manual page for pdb2pqr30 3.6.1+dfsg"}
+{"id": 409981, "section": "1", "name": "pdebuild", "url": "/docs/linux/man/1-pdebuild/", "title": "pdebuild(1)", "description": "pdebuild – pbuilder way of doing debuild"}
+{"id": 409982, "section": "1", "name": "pdetach", "url": "/docs/linux/man/1-pdetach/", "title": "pdetach(1)", "description": "pdetach – execute detached processes"}
+{"id": 409983, "section": "1", "name": "pdf-presenter-console", "url": "/docs/linux/man/1-pdf-presenter-console/", "title": "pdf-presenter-console(1)", "description": "pdfpc – PDF presenter console with multi-monitor support"}
+{"id": 409984, "section": "1", "name": "pdf2brl", "url": "/docs/linux/man/1-pdf2brl/", "title": "pdf2brl(1)", "description": "pdf2brl – Translate a PDF file into an embosser-ready Braille file."}
+{"id": 409985, "section": "1", "name": "pdf_presenter_console", "url": "/docs/linux/man/1-pdf_presenter_console/", "title": "pdf_presenter_console(1)", "description": "pdfpc – PDF presenter console with multi-monitor support"}
+{"id": 409986, "section": "1", "name": "pdfbklt", "url": "/docs/linux/man/1-pdfbklt/", "title": "pdfbklt(1)", "description": "pdfbklt.plx – Turns documents into booklets"}
+{"id": 409987, "section": "1", "name": "pdfconcat", "url": "/docs/linux/man/1-pdfconcat/", "title": "pdfconcat(1)", "description": "pdfconcat – program to concatenate several PDF files."}
+{"id": 409988, "section": "1", "name": "pdfinfo-cam-pdf", "url": "/docs/linux/man/1-pdfinfo-cam-pdf/", "title": "pdfinfo.cam-pdf(1)", "description": "pdfinfo.cam-pdf.pl – Print information about PDF file(s)"}
+{"id": 409989, "section": "1", "name": "pdfman", "url": "/docs/linux/man/1-pdfman/", "title": "pdfman(1)", "description": "pdfman – render a manual page in PDF"}
+{"id": 409990, "section": "1", "name": "pdfpc", "url": "/docs/linux/man/1-pdfpc/", "title": "pdfpc(1)", "description": "pdfpc – PDF presenter console with multi-monitor support"}
+{"id": 409991, "section": "1", "name": "pdfrevert", "url": "/docs/linux/man/1-pdfrevert/", "title": "pdfrevert(1)", "description": "pdfrevert.plx – Removes one layer of edits from a PDF file"}
+{"id": 409992, "section": "1", "name": "pdfstamp", "url": "/docs/linux/man/1-pdfstamp/", "title": "pdfstamp(1)", "description": "pdfstamp.plx – Adds the given text in a given fonts, size to all pages at given location"}
+{"id": 409993, "section": "1", "name": "pdftodicomimage", "url": "/docs/linux/man/1-pdftodicomimage/", "title": "PDFToDicomImage(1)", "description": "PDFToDicomImage – Read PDF file, and create a single or multi frame DICOM Secondary Capture image with one frame per page."}
+{"id": 409994, "section": "1", "name": "pdict", "url": "/docs/linux/man/1-pdict/", "title": "pdict(1)", "description": "pdict – a perl client for accessing network dictionary servers"}
+{"id": 409995, "section": "1", "name": "pdistreport3", "url": "/docs/linux/man/1-pdistreport3/", "title": "pdistreport3(1)", "description": "pdistreport3 – Python 3 Pyramid command"}
+{"id": 409996, "section": "1", "name": "pdp1", "url": "/docs/linux/man/1-pdp1/", "title": "pdp1(1)", "description": "pdp1 – simulate a pdp1 computer"}
+{"id": 409997, "section": "1", "name": "pdp10", "url": "/docs/linux/man/1-pdp10/", "title": "pdp10(1)", "description": "pdp10 – simulate a pdp10 computer"}
+{"id": 409998, "section": "1", "name": "pdp11", "url": "/docs/linux/man/1-pdp11/", "title": "pdp11(1)", "description": "pdp11 – simulate a pdp11 computer"}
+{"id": 409999, "section": "1", "name": "pdp15", "url": "/docs/linux/man/1-pdp15/", "title": "pdp15(1)", "description": "pdp15 – simulate a pdp15 computer"}
+{"id": 410000, "section": "1", "name": "pdp4", "url": "/docs/linux/man/1-pdp4/", "title": "pdp4(1)", "description": "pdp4 – simulate a pdp4 computer"}
+{"id": 410001, "section": "1", "name": "pdp7", "url": "/docs/linux/man/1-pdp7/", "title": "pdp7(1)", "description": "pdp7 – simulate a pdp7 computer"}
+{"id": 410002, "section": "1", "name": "pdp8", "url": "/docs/linux/man/1-pdp8/", "title": "pdp8(1)", "description": "pdp8 – simulate a pdp8 computer"}
+{"id": 410003, "section": "1", "name": "pdp9", "url": "/docs/linux/man/1-pdp9/", "title": "pdp9(1)", "description": "pdp9 – simulate a pdp9 computer"}
+{"id": 410004, "section": "1", "name": "pdtcompose", "url": "/docs/linux/man/1-pdtcompose/", "title": "pdtcompose(1)", "description": "pdtcompose – compose a PDT and an FST"}
+{"id": 410005, "section": "1", "name": "pdtexpand", "url": "/docs/linux/man/1-pdtexpand/", "title": "pdtexpand(1)", "description": "pdtexpand – expand a PDT as an FST"}
+{"id": 410006, "section": "1", "name": "pdtinfo", "url": "/docs/linux/man/1-pdtinfo/", "title": "pdtinfo(1)", "description": "pdtinfo – show information about a PDT"}
+{"id": 410007, "section": "1", "name": "pdtreplace", "url": "/docs/linux/man/1-pdtreplace/", "title": "pdtreplace(1)", "description": "pdtreplace – convert an RTN into a PDT"}
+{"id": 410008, "section": "1", "name": "pdtreverse", "url": "/docs/linux/man/1-pdtreverse/", "title": "pdtreverse(1)", "description": "pdtreverse – reverse a PDT"}
+{"id": 410009, "section": "1", "name": "pdtshortestpath", "url": "/docs/linux/man/1-pdtshortestpath/", "title": "pdtshortestpath(1)", "description": "pdtshortestpath – find the shortest path in a PDT"}
+{"id": 410010, "section": "1", "name": "peakidentifier", "url": "/docs/linux/man/1-peakidentifier/", "title": "peakidentifier(1)", "description": "peakidentifier – Given a photon energy, list the possible elements."}
+{"id": 410011, "section": "1", "name": "pedis", "url": "/docs/linux/man/1-pedis/", "title": "pedis(1)", "description": "pedis – disassemble PE sections and functions"}
+{"id": 410012, "section": "1", "name": "peet", "url": "/docs/linux/man/1-peet/", "title": "peet(1)", "description": "peet – piped reverse tee: read from many file descriptors and copy to one"}
+{"id": 410013, "section": "1", "name": "pehash", "url": "/docs/linux/man/1-pehash/", "title": "pehash(1)", "description": "pehash – calculate hashes of PE pieces"}
+{"id": 410014, "section": "1", "name": "pekwm", "url": "/docs/linux/man/1-pekwm/", "title": "pekwm(1)", "description": "pekwm – a tabbed window manager"}
+{"id": 410015, "section": "1", "name": "pekwm_bg", "url": "/docs/linux/man/1-pekwm_bg/", "title": "pekwm_bg(1)", "description": "pekwm_bg – a simple background setting application k"}
+{"id": 410016, "section": "1", "name": "pekwm_dialog", "url": "/docs/linux/man/1-pekwm_dialog/", "title": "pekwm_dialog(1)", "description": "pekwm_dialog – a xmessage inspired dialog application"}
+{"id": 410017, "section": "1", "name": "pekwm_panel", "url": "/docs/linux/man/1-pekwm_panel/", "title": "pekwm_panel(1)", "description": "pekwm_panel – a simple panel for use with pekwm"}
+{"id": 410018, "section": "1", "name": "pekwm_screenshot", "url": "/docs/linux/man/1-pekwm_screenshot/", "title": "pekwm_screenshot(1)", "description": "pekwm_screenshot – a simple screenshot application"}
+{"id": 410019, "section": "1", "name": "pekwm_theme", "url": "/docs/linux/man/1-pekwm_theme/", "title": "pekwm_theme(1)", "description": "pekwm_theme – theme management for pekwm"}
+{"id": 410020, "section": "1", "name": "peldd", "url": "/docs/linux/man/1-peldd/", "title": "peldd(1)", "description": "peldd – shows library dependencies for a given PE file"}
+{"id": 410021, "section": "1", "name": "pelican-import", "url": "/docs/linux/man/1-pelican-import/", "title": "pelican-import(1)", "description": "usage: – import from a feed, Wordpress, or Dotclear files"}
+{"id": 410022, "section": "1", "name": "pelican-plugins", "url": "/docs/linux/man/1-pelican-plugins/", "title": "pelican-plugins(1)", "description": "pelican – manages pelican plugins"}
+{"id": 410023, "section": "1", "name": "pelican-quickstart", "url": "/docs/linux/man/1-pelican-quickstart/", "title": "pelican-quickstart(1)", "description": "usage: – kickstart a Pelican blog"}
+{"id": 410024, "section": "1", "name": "pelican-themes", "url": "/docs/linux/man/1-pelican-themes/", "title": "pelican-themes(1)", "description": "pelican-themes – install themes for Pelican"}
+{"id": 410025, "section": "1", "name": "pelican", "url": "/docs/linux/man/1-pelican/", "title": "pelican(1)", "description": "pelican – tool to generate a static blog"}
+{"id": 410026, "section": "1", "name": "pemmican-mon", "url": "/docs/linux/man/1-pemmican-mon/", "title": "pemmican-mon(1)", "description": "pemmican-mon – pemmican-mon - Monitor PMIC notifications at runtime"}
+{"id": 410027, "section": "1", "name": "pemmican-reset", "url": "/docs/linux/man/1-pemmican-reset/", "title": "pemmican-reset(1)", "description": "pemmican-reset – pemmican-reset - Check boot-time PMIC issues"}
+{"id": 410028, "section": "1", "name": "pen", "url": "/docs/linux/man/1-pen/", "title": "pen(1)", "description": "pen – Load balancer for udp and tcp based protocols"}
+{"id": 410029, "section": "1", "name": "penctl", "url": "/docs/linux/man/1-penctl/", "title": "penctl(1)", "description": "penctl – control a running pen load balancer"}
+{"id": 410030, "section": "1", "name": "penlog", "url": "/docs/linux/man/1-penlog/", "title": "penlog(1)", "description": "penlog – pipe Apache logs to penlogd"}
+{"id": 410031, "section": "1", "name": "penlogd", "url": "/docs/linux/man/1-penlogd/", "title": "penlogd(1)", "description": "penlogd – consolidate web server logs"}
+{"id": 410032, "section": "1", "name": "pepack", "url": "/docs/linux/man/1-pepack/", "title": "pepack(1)", "description": "pepack – check if a PE file is packed"}
+{"id": 410033, "section": "1", "name": "pepcoil", "url": "/docs/linux/man/1-pepcoil/", "title": "pepcoil(1)", "description": "pepcoil – Predicts coiled coil regions in protein sequences"}
+{"id": 410034, "section": "1", "name": "pepdigest", "url": "/docs/linux/man/1-pepdigest/", "title": "pepdigest(1)", "description": "pepdigest – Reports on protein proteolytic enzyme or reagent cleavage sites"}
+{"id": 410035, "section": "1", "name": "pepinfo", "url": "/docs/linux/man/1-pepinfo/", "title": "pepinfo(1)", "description": "pepinfo – Plot amino acid properties of a protein sequence in parallel."}
+{"id": 410036, "section": "1", "name": "pepnet", "url": "/docs/linux/man/1-pepnet/", "title": "pepnet(1)", "description": "pepnet – Draw a helical net for a protein sequence"}
+{"id": 410037, "section": "1", "name": "pepstats", "url": "/docs/linux/man/1-pepstats/", "title": "pepstats(1)", "description": "pepstats – Calculates statistics of protein properties"}
+{"id": 410038, "section": "1", "name": "pepwheel", "url": "/docs/linux/man/1-pepwheel/", "title": "pepwheel(1)", "description": "pepwheel – Draw a helical wheel diagram for a protein sequence"}
+{"id": 410039, "section": "1", "name": "pepwindow", "url": "/docs/linux/man/1-pepwindow/", "title": "pepwindow(1)", "description": "pepwindow – Draw a hydropathy plot for a protein sequence"}
+{"id": 410040, "section": "1", "name": "pepwindowall", "url": "/docs/linux/man/1-pepwindowall/", "title": "pepwindowall(1)", "description": "pepwindowall – Draw Kyte-Doolittle hydropathy plot for a protein alignment"}
+{"id": 410041, "section": "1", "name": "percentid", "url": "/docs/linux/man/1-percentid/", "title": "percentid(1)", "description": "percentid – Calculate the percentage identity of the passed alignment"}
+{"id": 410042, "section": "1", "name": "peres", "url": "/docs/linux/man/1-peres/", "title": "peres(1)", "description": "peres – analyze and extract PE file resources"}
+{"id": 410043, "section": "1", "name": "perfetto", "url": "/docs/linux/man/1-perfetto/", "title": "perfetto(1)", "description": "perfetto – capture traces"}
+{"id": 410044, "section": "1", "name": "perftest", "url": "/docs/linux/man/1-perftest/", "title": "perftest(1)", "description": "perftest – benchmarks for various types of infinabnd performance"}
+{"id": 410045, "section": "1", "name": "perl-reversion", "url": "/docs/linux/man/1-perl-reversion/", "title": "perl-reversion(1)", "description": "perl-reversion – Manipulate project version numbers"}
+{"id": 410046, "section": "1", "name": "perl2html", "url": "/docs/linux/man/1-perl2html/", "title": "perl2html(1)", "description": "perl2html – generate Perl documentation in HTML"}
+{"id": 410047, "section": "1", "name": "perlanet", "url": "/docs/linux/man/1-perlanet/", "title": "perlanet(1)", "description": "perlanet – command line interface to Perlanet.pm"}
+{"id": 410048, "section": "1", "name": "perldig", "url": "/docs/linux/man/1-perldig/", "title": "perldig(1)", "description": "perldig – When using \"perldig\" for the first time, a new index needs to be created."}
+{"id": 410049, "section": "1", "name": "perlimports", "url": "/docs/linux/man/1-perlimports/", "title": "perlimports(1)", "description": "perlimports – A command line utility for cleaning up imports in your Perl code"}
+{"id": 410050, "section": "1", "name": "perlindex", "url": "/docs/linux/man/1-perlindex/", "title": "perlindex(1)", "description": "perlindex – index and query perl manual pages"}
+{"id": 410051, "section": "1", "name": "perltidier", "url": "/docs/linux/man/1-perltidier/", "title": "perltidier(1)", "description": "perltidier – Script to execute Perl::Tidy::Sweetened cleanup"}
+{"id": 410052, "section": "1", "name": "perltidy-sweet", "url": "/docs/linux/man/1-perltidy-sweet/", "title": "perltidy-sweet(1)", "description": "perltidy-sweet – Script to execute Perl::Tidy::Sweetened cleanup"}
+{"id": 410053, "section": "1", "name": "perlver-fast", "url": "/docs/linux/man/1-perlver-fast/", "title": "perlver-fast(1)", "description": "perlver-fast – Minimum perl version detector"}
+{"id": 410054, "section": "1", "name": "permutegpat", "url": "/docs/linux/man/1-permutegpat/", "title": "permuteGPAT++(1)", "description": "permuteGPAT++"}
+{"id": 410055, "section": "1", "name": "permutesmooth", "url": "/docs/linux/man/1-permutesmooth/", "title": "permuteSmooth(1)", "description": "permuteSmooth"}
+{"id": 410056, "section": "1", "name": "perseus", "url": "/docs/linux/man/1-perseus/", "title": "Perseus(1)", "description": "AmpliconNoise – remove noise from high throughput nucleotide sequence data"}
+{"id": 410057, "section": "1", "name": "perseusd", "url": "/docs/linux/man/1-perseusd/", "title": "PerseusD(1)", "description": "AmpliconNoise – remove noise from high throughput nucleotide sequence data"}
+{"id": 410058, "section": "1", "name": "pescan", "url": "/docs/linux/man/1-pescan/", "title": "pescan(1)", "description": "pescan – identify suspicious characteristics in PE files"}
+{"id": 410059, "section": "1", "name": "pesec", "url": "/docs/linux/man/1-pesec/", "title": "pesec(1)", "description": "pesec – check for protections in PE files"}
+{"id": 410060, "section": "1", "name": "pesigcheck", "url": "/docs/linux/man/1-pesigcheck/", "title": "pesigcheck(1)", "description": "pesigcheck – tool for verifying UEFI applications"}
+{"id": 410061, "section": "1", "name": "pesign-client", "url": "/docs/linux/man/1-pesign-client/", "title": "pesign-client(1)", "description": "pesign-client – tool for signing UEFI applications with a pesign server"}
+{"id": 410062, "section": "1", "name": "pesign", "url": "/docs/linux/man/1-pesign/", "title": "pesign(1)", "description": "pesign – tool for signing UEFI applications"}
+{"id": 410063, "section": "1", "name": "pesto", "url": "/docs/linux/man/1-pesto/", "title": "pesto(1)", "description": "pesto – Configure a running passt(1) or pasta(1) instance."}
+{"id": 410064, "section": "1", "name": "pestr", "url": "/docs/linux/man/1-pestr/", "title": "pestr(1)", "description": "pestr – search strings in PE files"}
+{"id": 410065, "section": "1", "name": "petite", "url": "/docs/linux/man/1-petite/", "title": "petite(1)", "description": "chezscheme – Chez Scheme petite – Petite Chez Scheme"}
+{"id": 410066, "section": "1", "name": "pevent", "url": "/docs/linux/man/1-pevent/", "title": "pevent(1)", "description": "pevent – inject specified event into the system"}
+{"id": 410067, "section": "1", "name": "pfs_automerge", "url": "/docs/linux/man/1-pfs_automerge/", "title": "pfs_automerge(1)", "description": "pfs_automerge – Script for scanning all subdirectories of a given directory and merging RAW files into HDR images"}
+{"id": 410068, "section": "1", "name": "pfsabsolute", "url": "/docs/linux/man/1-pfsabsolute/", "title": "pfsabsolute(1)", "description": "pfsabsolute – Convert luminance in images to absolute measure"}
+{"id": 410069, "section": "1", "name": "pfscat", "url": "/docs/linux/man/1-pfscat/", "title": "pfscat(1)", "description": "pfscat – Concatenate frames in PFS stream"}
+{"id": 410070, "section": "1", "name": "pfsclamp", "url": "/docs/linux/man/1-pfsclamp/", "title": "pfsclamp(1)", "description": "pfsclamp – Clamp color and luminance channel values to be within the specified range"}
+{"id": 410071, "section": "1", "name": "pfscolortransform", "url": "/docs/linux/man/1-pfscolortransform/", "title": "pfscolortransform(1)", "description": "pfscolortransform – Apply color calibration using user provided matrix file."}
+{"id": 410072, "section": "1", "name": "pfscut", "url": "/docs/linux/man/1-pfscut/", "title": "pfscut(1)", "description": "pfscut – Extract a rectangle out of a frame in PFS stream"}
+{"id": 410073, "section": "1", "name": "pfsdisplayfunction", "url": "/docs/linux/man/1-pfsdisplayfunction/", "title": "pfsdisplayfunction(1)", "description": "pfsdisplayfunction – Apply display function to color or gray-scale images"}
+{"id": 410074, "section": "1", "name": "pfsextractchannels", "url": "/docs/linux/man/1-pfsextractchannels/", "title": "pfsextractchannels(1)", "description": "pfsextractchannels – Extract selected channels from the stream"}
+{"id": 410075, "section": "1", "name": "pfsflip", "url": "/docs/linux/man/1-pfsflip/", "title": "pfsflip(1)", "description": "pfsflip – Flip images horizontally and/or vertically."}
+{"id": 410076, "section": "1", "name": "pfsgamma", "url": "/docs/linux/man/1-pfsgamma/", "title": "pfsgamma(1)", "description": "pfsgamma – Apply gamma correction to color or gray-scale images"}
+{"id": 410077, "section": "1", "name": "pfshdrcalibrate", "url": "/docs/linux/man/1-pfshdrcalibrate/", "title": "pfshdrcalibrate(1)", "description": "pfshdrcalibrate – Create an HDR image or calibrate a response curve from a set of differently exposed images supplied in PFS stream."}
+{"id": 410078, "section": "1", "name": "pfsin", "url": "/docs/linux/man/1-pfsin/", "title": "pfsin(1)", "description": "pfsin – Read an image in one of the several formats and write pfs stream to the standard output"}
+{"id": 410079, "section": "1", "name": "pfsindcraw", "url": "/docs/linux/man/1-pfsindcraw/", "title": "pfsindcraw(1)", "description": "pfsindcraw – Read an image in a camera RAW file format supported by DCRAW or LIBRAW and write pfs stream to the standard output"}
+{"id": 410080, "section": "1", "name": "pfsinexr", "url": "/docs/linux/man/1-pfsinexr/", "title": "pfsinexr(1)", "description": "pfsinexr – Load images or frames in OpenEXR format"}
+{"id": 410081, "section": "1", "name": "pfsinhdrgen", "url": "/docs/linux/man/1-pfsinhdrgen/", "title": "pfsinhdrgen(1)", "description": "pfsinhdrgen – Create a pfs stream with different exposures defined by hdrgen script."}
+{"id": 410082, "section": "1", "name": "pfsinimgmagick", "url": "/docs/linux/man/1-pfsinimgmagick/", "title": "pfsinimgmagick(1)", "description": "pfsinimgmagick – Load images or frames using ImageMagick++ library"}
+{"id": 410083, "section": "1", "name": "pfsinme", "url": "/docs/linux/man/1-pfsinme/", "title": "pfsinme(1)", "description": "pfsinme – Read image files containing multiple exposures to be merged into an HDR image"}
+{"id": 410084, "section": "1", "name": "pfsinpfm", "url": "/docs/linux/man/1-pfsinpfm/", "title": "pfsinpfm(1)", "description": "pfsinpfm – Load images or frames in PFM format"}
+{"id": 410085, "section": "1", "name": "pfsinppm", "url": "/docs/linux/man/1-pfsinppm/", "title": "pfsinppm(1)", "description": "pfsinppm – Load images or frames in PBM formats"}
+{"id": 410086, "section": "1", "name": "pfsinrgbe", "url": "/docs/linux/man/1-pfsinrgbe/", "title": "pfsinrgbe(1)", "description": "pfsinrgbe – Load images or frames in Radiance RGBE format"}
+{"id": 410087, "section": "1", "name": "pfsintiff", "url": "/docs/linux/man/1-pfsintiff/", "title": "pfsintiff(1)", "description": "pfsintiff – Load images or frames in several variants of TIFF format (both LDR and HDR)"}
+{"id": 410088, "section": "1", "name": "pfsinyuv", "url": "/docs/linux/man/1-pfsinyuv/", "title": "pfsinyuv(1)", "description": "pfsinyuv – Read frames from a single .yuv file used by many video codecs"}
+{"id": 410089, "section": "1", "name": "pfsoctavelum", "url": "/docs/linux/man/1-pfsoctavelum/", "title": "pfsoctavelum(1)", "description": "pfsoctavelum – Process luminance in pfs stream using Octave"}
+{"id": 410090, "section": "1", "name": "pfsoctavergb", "url": "/docs/linux/man/1-pfsoctavergb/", "title": "pfsoctavergb(1)", "description": "pfsoctavergb – Process red, green and blue channels in pfs stream using Octave"}
+{"id": 410091, "section": "1", "name": "pfsout", "url": "/docs/linux/man/1-pfsout/", "title": "pfsout(1)", "description": "pfsout – Read pfs frames from stdin and write them in the format determined by the extension of the file name"}
+{"id": 410092, "section": "1", "name": "pfsoutexr", "url": "/docs/linux/man/1-pfsoutexr/", "title": "pfsoutexr(1)", "description": "pfsoutexr – Write images or frames in OpenEXR format"}
+{"id": 410093, "section": "1", "name": "pfsouthdrhtml", "url": "/docs/linux/man/1-pfsouthdrhtml/", "title": "pfsouthdrhtml(1)", "description": "pfsouthdrhtml – Create a web page with an HDR viewer"}
+{"id": 410094, "section": "1", "name": "pfsoutimgmagick", "url": "/docs/linux/man/1-pfsoutimgmagick/", "title": "pfsoutimgmagick(1)", "description": "pfsoutimgmagick – Write images or frames using Image Magick library"}
+{"id": 410095, "section": "1", "name": "pfsoutpfm", "url": "/docs/linux/man/1-pfsoutpfm/", "title": "pfsoutpfm(1)", "description": "pfsoutpfm – Write images or frames in OpenEXR format"}
+{"id": 410096, "section": "1", "name": "pfsoutppm", "url": "/docs/linux/man/1-pfsoutppm/", "title": "pfsoutppm(1)", "description": "pfsoutppm, pfsouttiff, pfsoutrgbe, pfsoutexr – Write images or frames in one of the several formats"}
+{"id": 410097, "section": "1", "name": "pfsoutrgbe", "url": "/docs/linux/man/1-pfsoutrgbe/", "title": "pfsoutrgbe(1)", "description": "pfsoutrgbe – Write images or frames in Radiance RGBE format"}
+{"id": 410098, "section": "1", "name": "pfsouttiff", "url": "/docs/linux/man/1-pfsouttiff/", "title": "pfsouttiff(1)", "description": "pfsoutppm, pfsouttiff, pfsoutrgbe, pfsoutexr – Write images or frames in one of the several formats"}
+{"id": 410099, "section": "1", "name": "pfsoutyuv", "url": "/docs/linux/man/1-pfsoutyuv/", "title": "pfsoutyuv(1)", "description": "pfsoutyuv – Write frames to .yuv file used by many video codecs"}
+{"id": 410100, "section": "1", "name": "pfspad", "url": "/docs/linux/man/1-pfspad/", "title": "pfspad(1)", "description": "pfspad – Add borders to a frame in PFS stream"}
+{"id": 410101, "section": "1", "name": "pfspanoramic", "url": "/docs/linux/man/1-pfspanoramic/", "title": "pfspanoramic(1)", "description": "pfspanoramic – Perform projective transformations of spherical images"}
+{"id": 410102, "section": "1", "name": "pfsplotresponse", "url": "/docs/linux/man/1-pfsplotresponse/", "title": "pfsplotresponse(1)", "description": "pfsplotresponse – Plot camera response curve using Gnuplot"}
+{"id": 410103, "section": "1", "name": "pfsretime", "url": "/docs/linux/man/1-pfsretime/", "title": "pfsretime(1)", "description": "pfsretime – Retime an animation stream from one frame-rate to another"}
+{"id": 410104, "section": "1", "name": "pfsrotate", "url": "/docs/linux/man/1-pfsrotate/", "title": "pfsrotate(1)", "description": "pfsrotate – Rotate images 90 degrees."}
+{"id": 410105, "section": "1", "name": "pfssize", "url": "/docs/linux/man/1-pfssize/", "title": "pfssize(1)", "description": "pfssize – Resize frames"}
+{"id": 410106, "section": "1", "name": "pfsstat", "url": "/docs/linux/man/1-pfsstat/", "title": "pfsstat(1)", "description": "pfsstat – Show frame / image statistics"}
+{"id": 410107, "section": "1", "name": "pfst", "url": "/docs/linux/man/1-pfst/", "title": "pFst(1)", "description": "pFst"}
+{"id": 410108, "section": "1", "name": "pfstag", "url": "/docs/linux/man/1-pfstag/", "title": "pfstag(1)", "description": "pfstag – Set or remove tags to/from pfs stream"}
+{"id": 410109, "section": "1", "name": "pfstmo_drago03", "url": "/docs/linux/man/1-pfstmo_drago03/", "title": "pfstmo_drago03(1)", "description": "pfstmo_drago03 – Adaptive logarithmic tone mapping operator"}
+{"id": 410110, "section": "1", "name": "pfstmo_durand02", "url": "/docs/linux/man/1-pfstmo_durand02/", "title": "pfstmo_durand02(1)", "description": "pfstmo_durand02 – Fast bilateral filtering for the display of HDR images"}
+{"id": 410111, "section": "1", "name": "pfstmo_fattal02", "url": "/docs/linux/man/1-pfstmo_fattal02/", "title": "pfstmo_fattal02(1)", "description": "pfstmo_fattal02 – Gradient domain high dynamic range compression"}
+{"id": 410112, "section": "1", "name": "pfstmo_ferradans11", "url": "/docs/linux/man/1-pfstmo_ferradans11/", "title": "pfstmo_ferradans11(1)", "description": "pfstmo_ferradans11 – Tone mapping operator with visual adaptation and local contrast enhancement"}
+{"id": 410113, "section": "1", "name": "pfstmo_mai11", "url": "/docs/linux/man/1-pfstmo_mai11/", "title": "pfstmo_mai11(1)", "description": "pfstmo_mai11 – Tone-mapping for backward-compatible compression"}
+{"id": 410114, "section": "1", "name": "pfstmo_mantiuk06", "url": "/docs/linux/man/1-pfstmo_mantiuk06/", "title": "pfstmo_mantiuk06(1)", "description": "pfstmo_mantiuk06 – Tone mapping in the contrast domain"}
+{"id": 410115, "section": "1", "name": "pfstmo_mantiuk08", "url": "/docs/linux/man/1-pfstmo_mantiuk08/", "title": "pfstmo_mantiuk08(1)", "description": "pfstmo_mantiuk08 – Display adaptive tone mapping"}
+{"id": 410116, "section": "1", "name": "pfstmo_pattanaik00", "url": "/docs/linux/man/1-pfstmo_pattanaik00/", "title": "pfstmo_pattanaik00(1)", "description": "pfstmo_pattanaik00 – Time-dependent Visual Adaptation Model"}
+{"id": 410117, "section": "1", "name": "pfstmo_reinhard02", "url": "/docs/linux/man/1-pfstmo_reinhard02/", "title": "pfstmo_reinhard02(1)", "description": "pfstmo_reinhard02 – Photographic Tone Reproduction for Digital Images"}
+{"id": 410118, "section": "1", "name": "pfstmo_reinhard05", "url": "/docs/linux/man/1-pfstmo_reinhard05/", "title": "pfstmo_reinhard05(1)", "description": "pfstmo_reinhard05 – Photoreceptor based dynamic range reduction"}
+{"id": 410119, "section": "1", "name": "pg_auto_failover", "url": "/docs/linux/man/1-pg_auto_failover/", "title": "pg_auto_failover(1)", "description": "pg_auto_failover – pg_auto_failover Documentation"}
+{"id": 410120, "section": "1", "name": "pg_autoctl", "url": "/docs/linux/man/1-pg_autoctl/", "title": "pg_autoctl(1)", "description": "pg_autoctl – pg_autoctl"}
+{"id": 410121, "section": "1", "name": "pg_checksums", "url": "/docs/linux/man/1-pg_checksums/", "title": "pg_checksums(1)", "description": "pg_checksums – enable, disable or check data checksums in a PostgreSQL database cluster"}
+{"id": 410122, "section": "1", "name": "pg_createsubscriber", "url": "/docs/linux/man/1-pg_createsubscriber/", "title": "pg_createsubscriber(1)", "description": "pg_createsubscriber – convert a physical replica into a new logical replica"}
+{"id": 410123, "section": "1", "name": "pg_format", "url": "/docs/linux/man/1-pg_format/", "title": "pg_format(1)", "description": "pg_format – PostgreSQL SQL syntax beautifier"}
+{"id": 410124, "section": "1", "name": "pg_prove", "url": "/docs/linux/man/1-pg_prove/", "title": "pg_prove(1)", "description": "pg_prove – A command-line tool for running and harnessing pgTAP tests"}
+{"id": 410125, "section": "1", "name": "pg_resetwal", "url": "/docs/linux/man/1-pg_resetwal/", "title": "pg_resetwal(1)", "description": "pg_resetwal – reset the write-ahead log and other control information of a PostgreSQL database cluster"}
+{"id": 410126, "section": "1", "name": "pg_rewind", "url": "/docs/linux/man/1-pg_rewind/", "title": "pg_rewind(1)", "description": "pg_rewind – synchronize a PostgreSQL data directory with another data directory that was forked from it"}
+{"id": 410127, "section": "1", "name": "pg_tapgen", "url": "/docs/linux/man/1-pg_tapgen/", "title": "pg_tapgen(1)", "description": "pg_tapgen – Generate schema TAP tests from an existing database"}
+{"id": 410128, "section": "1", "name": "pg_waldump", "url": "/docs/linux/man/1-pg_waldump/", "title": "pg_waldump(1)", "description": "pg_waldump – display a human-readable rendering of the write-ahead log of a PostgreSQL database cluster"}
+{"id": 410129, "section": "1", "name": "pg_walsummary", "url": "/docs/linux/man/1-pg_walsummary/", "title": "pg_walsummary(1)", "description": "pg_walsummary – print contents of WAL summary files"}
+{"id": 410130, "section": "1", "name": "pgagroal-admin", "url": "/docs/linux/man/1-pgagroal-admin/", "title": "pgagroal-admin(1)", "description": "pgagroal-admin – Administration utility for pgagroal"}
+{"id": 410131, "section": "1", "name": "pgagroal-cli", "url": "/docs/linux/man/1-pgagroal-cli/", "title": "pgagroal-cli(1)", "description": "pgagroal-cli – Command line utility for pgagroal"}
+{"id": 410132, "section": "1", "name": "pgagroal-config", "url": "/docs/linux/man/1-pgagroal-config/", "title": "pgagroal-config(1)", "description": "pgagroal-config – Configuration utility for pgagroal"}
+{"id": 410133, "section": "1", "name": "pgagroal-vault", "url": "/docs/linux/man/1-pgagroal-vault/", "title": "pgagroal-vault(1)", "description": "pgagroal-vault – Simple vault that hosts an HTTP server to handle user frontend password requests"}
+{"id": 410134, "section": "1", "name": "pgagroal", "url": "/docs/linux/man/1-pgagroal/", "title": "pgagroal(1)", "description": "pgagroal – High-performance connection pool for PostgreSQL"}
+{"id": 410135, "section": "1", "name": "pgcopydb", "url": "/docs/linux/man/1-pgcopydb/", "title": "pgcopydb(1)", "description": "pgcopydb – pgcopydb"}
+{"id": 410136, "section": "1", "name": "pgiac", "url": "/docs/linux/man/1-pgiac/", "title": "pgiac(1)", "description": "pgiac – perl script for the computer algebra system giac."}
+{"id": 410137, "section": "1", "name": "pglistener-update", "url": "/docs/linux/man/1-pglistener-update/", "title": "pglistener-update(1)", "description": "pglistener-update – postgres listener."}
+{"id": 410138, "section": "1", "name": "pglistener", "url": "/docs/linux/man/1-pglistener/", "title": "pglistener(1)", "description": "pglistener – postgres listener."}
+{"id": 410139, "section": "1", "name": "pgsql2shp", "url": "/docs/linux/man/1-pgsql2shp/", "title": "pgsql2shp(1)", "description": "pgsql2shp – postgis to shapefile dumper"}
+{"id": 410140, "section": "1", "name": "pgsql2sqlite", "url": "/docs/linux/man/1-pgsql2sqlite/", "title": "pgsql2sqlite(1)", "description": "pgsql2sqlite – PostgreSQL/PostGIS to SQLite3 converter"}
+{"id": 410141, "section": "1", "name": "pgtopo_export", "url": "/docs/linux/man/1-pgtopo_export/", "title": "pgtopo_export(1)", "description": "pgtopo_export – postgis topology exporter"}
+{"id": 410142, "section": "1", "name": "pgtopo_import", "url": "/docs/linux/man/1-pgtopo_import/", "title": "pgtopo_import(1)", "description": "pgtopo_import – postgis topology importer"}
+{"id": 410143, "section": "1", "name": "phalignment2anchors-pl", "url": "/docs/linux/man/1-phalignment2anchors-pl/", "title": "phAlignment2anchors.pl(1)", "description": "phAlignment2anchors – converts a PatternHunter alignment into Murasaki anchor format"}
+{"id": 410144, "section": "1", "name": "phase2topo", "url": "/docs/linux/man/1-phase2topo/", "title": "phase2topo(1)", "description": "phase2topo – phase2topo"}
+{"id": 410145, "section": "1", "name": "phasediff", "url": "/docs/linux/man/1-phasediff/", "title": "phasediff(1)", "description": "phasediff – phasediff"}
+{"id": 410146, "section": "1", "name": "phasediff_get_topo_phase", "url": "/docs/linux/man/1-phasediff_get_topo_phase/", "title": "phasediff_get_topo_phase(1)", "description": "phasediff_get_topo_phase – phasediff_get_topo_phase"}
+{"id": 410147, "section": "1", "name": "phasefilt-doris", "url": "/docs/linux/man/1-phasefilt-doris/", "title": "phasefilt.doris(1)", "description": "phasefilt.doris – Filter mph file using Doris"}
+{"id": 410148, "section": "1", "name": "phasefilt", "url": "/docs/linux/man/1-phasefilt/", "title": "phasefilt(1)", "description": "phasefilt – phasefilt"}
+{"id": 410149, "section": "1", "name": "phast", "url": "/docs/linux/man/1-phast/", "title": "phast(1)", "description": "phast – phylogenetic analysis with space/time models"}
+{"id": 410150, "section": "1", "name": "phastbias", "url": "/docs/linux/man/1-phastbias/", "title": "phastBias(1)", "description": "phastBias – Identify regions of the alignment which are affected by gBGC,"}
+{"id": 410151, "section": "1", "name": "phastcons", "url": "/docs/linux/man/1-phastcons/", "title": "phastCons(1)", "description": "phastCons – Identify conserved elements or produce conservation scores, given"}
+{"id": 410152, "section": "1", "name": "phastmotif", "url": "/docs/linux/man/1-phastmotif/", "title": "phastMotif(1)", "description": "phastMotif – Predicts motifs from a set of multiple alignments. Uses"}
+{"id": 410153, "section": "1", "name": "phastodds", "url": "/docs/linux/man/1-phastodds/", "title": "phastOdds(1)", "description": "phastOdds – Compute log-odds scores based on two phylogenetic models or phylo-HMMs,"}
+{"id": 410154, "section": "1", "name": "pherkin", "url": "/docs/linux/man/1-pherkin/", "title": "pherkin(1)", "description": "pherkin – Execute tests written using Test::BDD::Cucumber"}
+{"id": 410155, "section": "1", "name": "phipack-phi", "url": "/docs/linux/man/1-phipack-phi/", "title": "phipack-phi(1)", "description": "phipack-phi – PHI test and other tests of recombination"}
+{"id": 410156, "section": "1", "name": "phipack-ppma_2_bmp", "url": "/docs/linux/man/1-phipack-ppma_2_bmp/", "title": "phipack-ppma_2_bmp(1)", "description": "phipack-ppma_2_bmp – Convert .ppm graph to .bmp"}
+{"id": 410157, "section": "1", "name": "phipack-profile", "url": "/docs/linux/man/1-phipack-profile/", "title": "phipack-profile(1)", "description": "phipack-profile – PHI test and other tests of recombination"}
+{"id": 410158, "section": "1", "name": "phm2helix", "url": "/docs/linux/man/1-phm2helix/", "title": "phm2helix(1)", "description": "phm2helix – calculate projections through a time varying phantom object."}
+{"id": 410159, "section": "1", "name": "phm2if", "url": "/docs/linux/man/1-phm2if/", "title": "phm2if(1)", "description": "phm2if – Generate Phantom (generate phantom for computed tomography simulator)"}
+{"id": 410160, "section": "1", "name": "phm2pj", "url": "/docs/linux/man/1-phm2pj/", "title": "phm2pj(1)", "description": "phm2pj – calculate projections through a phantom object."}
+{"id": 410161, "section": "1", "name": "phmmer", "url": "/docs/linux/man/1-phmmer/", "title": "phmmer(1)", "description": "phmmer – search protein sequence(s) against a protein sequence database"}
+{"id": 410162, "section": "1", "name": "phoc-outputs-states", "url": "/docs/linux/man/1-phoc-outputs-states/", "title": "phoc-outputs-states(1)", "description": "phoc-outputs-states – Inspect phoc's saved outputs states"}
+{"id": 410163, "section": "1", "name": "phoc", "url": "/docs/linux/man/1-phoc/", "title": "phoc(1)", "description": "phoc – A Wayland compositor for mobile devices"}
+{"id": 410164, "section": "1", "name": "phoenix_info", "url": "/docs/linux/man/1-phoenix_info/", "title": "phoenix_info(1)", "description": "phoenix_info – Describe contents of AllWinner \"phoenix\" SD image format"}
+{"id": 410165, "section": "1", "name": "phonopy-bandplot", "url": "/docs/linux/man/1-phonopy-bandplot/", "title": "phonopy-bandplot(1)", "description": "phonopy-bandplot – manual page for phonopy-bandplot 2.48.0"}
+{"id": 410166, "section": "1", "name": "phonopy-calc-convert", "url": "/docs/linux/man/1-phonopy-calc-convert/", "title": "phonopy-calc-convert(1)", "description": "phonopy-calc-convert – manual page for phonopy-calc-convert 2.48.0"}
+{"id": 410167, "section": "1", "name": "phonopy-crystal-born", "url": "/docs/linux/man/1-phonopy-crystal-born/", "title": "phonopy-crystal-born(1)", "description": "phonopy-crystal-born – manual page for phonopy-crystal-born 2.48.0"}
+{"id": 410168, "section": "1", "name": "phonopy-gruneisen", "url": "/docs/linux/man/1-phonopy-gruneisen/", "title": "phonopy-gruneisen(1)", "description": "phonopy-gruneisen – manual page for phonopy-gruneisen 2.48.0"}
+{"id": 410169, "section": "1", "name": "phonopy-gruneisenplot", "url": "/docs/linux/man/1-phonopy-gruneisenplot/", "title": "phonopy-gruneisenplot(1)", "description": "phonopy-gruneisenplot – manual page for phonopy-gruneisenplot 2.48.0"}
+{"id": 410170, "section": "1", "name": "phonopy-load", "url": "/docs/linux/man/1-phonopy-load/", "title": "phonopy-load(1)", "description": "phonopy-load – manual page for phonopy-load 2.48.0"}
+{"id": 410171, "section": "1", "name": "phonopy-pdosplot", "url": "/docs/linux/man/1-phonopy-pdosplot/", "title": "phonopy-pdosplot(1)", "description": "phonopy-pdosplot – manual page for phonopy-pdosplot 2.48.0"}
+{"id": 410172, "section": "1", "name": "phonopy-propplot", "url": "/docs/linux/man/1-phonopy-propplot/", "title": "phonopy-propplot(1)", "description": "phonopy-propplot – manual page for phonopy-propplot 2.48.0"}
+{"id": 410173, "section": "1", "name": "phonopy-qe-born", "url": "/docs/linux/man/1-phonopy-qe-born/", "title": "phonopy-qe-born(1)", "description": "phonopy-qe-born – manual page for phonopy-qe-born 2.48.0"}
+{"id": 410174, "section": "1", "name": "phonopy-qha", "url": "/docs/linux/man/1-phonopy-qha/", "title": "phonopy-qha(1)", "description": "phonopy-qha – manual page for phonopy-qha 2.48.0"}
+{"id": 410175, "section": "1", "name": "phonopy-tdplot", "url": "/docs/linux/man/1-phonopy-tdplot/", "title": "phonopy-tdplot(1)", "description": "phonopy-tdplot – manual page for phonopy-tdplot 2.48.0"}
+{"id": 410176, "section": "1", "name": "phonopy-vasp-born", "url": "/docs/linux/man/1-phonopy-vasp-born/", "title": "phonopy-vasp-born(1)", "description": "phonopy-vasp-born – manual page for phonopy-vasp-born 2.48.0"}
+{"id": 410177, "section": "1", "name": "phonopy", "url": "/docs/linux/man/1-phonopy/", "title": "phonopy(1)", "description": "phonopy – manual page for phonopy 2.48.0"}
