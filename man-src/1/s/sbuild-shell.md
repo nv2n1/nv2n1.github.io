@@ -1,0 +1,28 @@
+---
+title: "sbuild-shell(1)"
+name: "sbuild-shell"
+section: "1"
+letter: "s"
+url: "/docs/linux/man/1-sbuild-shell/"
+description: "sbuild-shell – run a shell in an sbuild chroot"
+---
+
+<p>sbuild-shell – run a shell in an sbuild chroot</p> <h2>SYNOPSIS</h2>
+<pre><code>sbuild-shell [-h|--help | -V|--version] CHROOT</code></pre><h2>DESCRIPTION</h2>
+<p><b>sbuild-shell</b> runs an interactive shell (<i>/bin/sh</i>) inside the specified chroot. The changes will not be discarded, so this can be used to setup a build chroot.</p> <h2>OPTIONS</h2> <h3>Actions</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Display this manual.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Print version information.</dd>
+</dl> <h3>Chroot selection</h3>
+<dl> 
+<dt><b>CHROOT</b></dt> 
+<dd>The chroot to use. Note that ‘o’, ‘s’, ‘t’, ‘u’ and ‘e’ may be used as abbreviations for ‘oldstable’, ‘stable’, ‘testing’, ‘unstable’ and ‘experimental’, respectively.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>To run a shell in the <i>unstable</i> chroot:</p>
+<p>% <b>sbuild-shell unstable</b><b>↵</b> <br/>
+</p> <h2>AUTHORS</h2>
+<pre>Roger Leigh.</pre> <h2>COPYRIGHT</h2>
+<pre>Copyright © 2006–2008 Roger Leigh &lt;rleigh@debian.org&gt;.</pre> <h2>SEE ALSO</h2>
+<p><b>sbuild</b>(1).</p>
