@@ -1,0 +1,15 @@
+---
+title: "s3d_pep_material(3)"
+name: "s3d_pep_material"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-s3d_pep_material/"
+description: "s3d_pep_material – rewrite material"
+---
+
+<p>s3d_pep_material – rewrite material</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;s3d.h&gt;
+int s3d_pep_material(int object, float amb_r, float amb_g, float amb_b, float spec_r, float spec_g, float spec_b, float diff_r, float diff_g, float diff_b);</code></pre><h2>DESCRIPTION</h2>
+<p>Overwriting the latest pushed material, overwriting the current value with the specified one. See s3d_pep_materials_a if you want to pep more materials.</p> <h2>AUTHOR</h2>
+<p><b>Simon Wunderlich</b></p>
+<p>Author of s3d</p>
