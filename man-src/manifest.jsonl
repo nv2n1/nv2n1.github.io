@@ -109448,3 +109448,208 @@
 {"id": 404640, "section": "1", "name": "dpo-wrap", "url": "/docs/linux/man/1-dpo-wrap/", "title": "dpo-wrap(1)", "description": "dpo-tools – set of shell scripts that can aid in the translation of podebconf files"}
 {"id": 404641, "section": "1", "name": "dprof2calltree", "url": "/docs/linux/man/1-dprof2calltree/", "title": "dprof2calltree(1)", "description": "dprof2calltree – convert perl's DProf profiling data to KCachegrind calltree format"}
 {"id": 404642, "section": "1", "name": "dpt", "url": "/docs/linux/man/1-dpt/", "title": "dpt(1)", "description": "dpt – Debian Perl module packaging Tool"}
+{"id": 404643, "section": "1", "name": "dpt-cd", "url": "/docs/linux/man/1-dpt-cd/", "title": "dpt-cd(1)", "description": "dpt-cd – change to package's working directory"}
+{"id": 404644, "section": "1", "name": "dpt-checkout", "url": "/docs/linux/man/1-dpt-checkout/", "title": "dpt-checkout(1)", "description": "dpt-checkout – work on a pkg-perl package"}
+{"id": 404645, "section": "1", "name": "dpt-ci-failures", "url": "/docs/linux/man/1-dpt-ci-failures/", "title": "dpt-ci-failures(1)", "description": "dpt-ci-failures – query ci.debian.net for autopkgtest failures"}
+{"id": 404646, "section": "1", "name": "dpt-clean-mr-repos", "url": "/docs/linux/man/1-dpt-clean-mr-repos/", "title": "dpt-clean-mr-repos(1)", "description": "dpt-clean-mr-repos – remove local repos which are gone from salsa.debian.org"}
+{"id": 404647, "section": "1", "name": "dpt-co", "url": "/docs/linux/man/1-dpt-co/", "title": "dpt-co(1)", "description": "dpt-checkout – work on a pkg-perl package"}
+{"id": 404648, "section": "1", "name": "dpt-dch-note", "url": "/docs/linux/man/1-dpt-dch-note/", "title": "dpt-dch-note(1)", "description": "dpt-dch-note – add notes/TODO items to debian/changelog"}
+{"id": 404649, "section": "1", "name": "dpt-debian-upstream", "url": "/docs/linux/man/1-dpt-debian-upstream/", "title": "dpt-debian-upstream(1)", "description": "dpt-debian-upstream – convert resources from META.{json,yml} to debian/upstream/metadata"}
+{"id": 404650, "section": "1", "name": "dpt-fixup", "url": "/docs/linux/man/1-dpt-fixup/", "title": "dpt-fixup(1)", "description": "dpt-fixup – apply some automatic fixes to packaging"}
+{"id": 404651, "section": "1", "name": "dpt-forward", "url": "/docs/linux/man/1-dpt-forward/", "title": "dpt-forward(1)", "description": "dpt-forward – Forward a bug or a patch upstream"}
+{"id": 404652, "section": "1", "name": "dpt-gc", "url": "/docs/linux/man/1-dpt-gc/", "title": "dpt-gc(1)", "description": "dpt-gc – swipe pkg-perl working directories"}
+{"id": 404653, "section": "1", "name": "dpt-gen-itp", "url": "/docs/linux/man/1-dpt-gen-itp/", "title": "dpt-gen-itp(1)", "description": "dpt-gen-itp – generate ITP trivia"}
+{"id": 404654, "section": "1", "name": "dpt-get-ubuntu-packages", "url": "/docs/linux/man/1-dpt-get-ubuntu-packages/", "title": "dpt-get-ubuntu-packages(1)", "description": "get-ubuntu-packages – returns the list of packages which are maintained by debian-perl team in Ubuntu"}
+{"id": 404655, "section": "1", "name": "dpt-github-oauth", "url": "/docs/linux/man/1-dpt-github-oauth/", "title": "dpt-github-oauth(1)", "description": "dpt-github-oauth – Generate GitHub OAuth2 token"}
+{"id": 404656, "section": "1", "name": "dpt-import-orig", "url": "/docs/linux/man/1-dpt-import-orig/", "title": "dpt-import-orig(1)", "description": "dpt-import-orig – \"gbp import-orig\" wrapper with upstream tracking support"}
+{"id": 404657, "section": "1", "name": "dpt-invite-github", "url": "/docs/linux/man/1-dpt-invite-github/", "title": "dpt-invite-github(1)", "description": "dpt-invite-github – Invite someone to a GitHub organization"}
+{"id": 404658, "section": "1", "name": "dpt-lp-mass-subscribe", "url": "/docs/linux/man/1-dpt-lp-mass-subscribe/", "title": "dpt-lp-mass-subscribe(1)", "description": "lp-mass-subscribe – subscribe to many packages on Launchpad"}
+{"id": 404659, "section": "1", "name": "dpt-missing-pristine-tar", "url": "/docs/linux/man/1-dpt-missing-pristine-tar/", "title": "dpt-missing-pristine-tar(1)", "description": "dpt-missing-pristine-tar – fix missing pristine-tar information"}
+{"id": 404660, "section": "1", "name": "dpt-missing-upload", "url": "/docs/linux/man/1-dpt-missing-upload/", "title": "dpt-missing-upload(1)", "description": "dpt-missing-upload – incorporate package uploads not done from Git"}
+{"id": 404661, "section": "1", "name": "dpt-missing-upstream", "url": "/docs/linux/man/1-dpt-missing-upstream/", "title": "dpt-missing-upstream(1)", "description": "dpt-missing-upstream – fix missing \"upstream\" branch and/or tags"}
+{"id": 404662, "section": "1", "name": "dpt-never-uploaded", "url": "/docs/linux/man/1-dpt-never-uploaded/", "title": "dpt-never-uploaded(1)", "description": "dpt-never-uploaded – list packages in Git which are not in the archive"}
+{"id": 404663, "section": "1", "name": "dpt-new-upstream", "url": "/docs/linux/man/1-dpt-new-upstream/", "title": "dpt-new-upstream(1)", "description": "dpt-new-upstream – list packages with newer upstream versions"}
+{"id": 404664, "section": "1", "name": "dpt-packagecheck", "url": "/docs/linux/man/1-dpt-packagecheck/", "title": "dpt-packagecheck(1)", "description": "dpt-packagecheck – check package source for group policy consistency"}
+{"id": 404665, "section": "1", "name": "dpt-prepare", "url": "/docs/linux/man/1-dpt-prepare/", "title": "dpt-prepare(1)", "description": "dpt-prepare – prepare yourself and a source directory before working on a package"}
+{"id": 404666, "section": "1", "name": "dpt-push", "url": "/docs/linux/man/1-dpt-push/", "title": "dpt-push(1)", "description": "dpt-push – push relevant packaging refs to origin Git remote"}
+{"id": 404667, "section": "1", "name": "dpt-ready-for-upload", "url": "/docs/linux/man/1-dpt-ready-for-upload/", "title": "dpt-ready-for-upload(1)", "description": "dpt-ready-for-upload – list packages in Git which need an upload"}
+{"id": 404668, "section": "1", "name": "dpt-rename-uploader", "url": "/docs/linux/man/1-dpt-rename-uploader/", "title": "dpt-rename-uploader(1)", "description": "dpt-rename-uploader – handle maintainer email changes"}
+{"id": 404669, "section": "1", "name": "dpt-repack-sh", "url": "/docs/linux/man/1-dpt-repack-sh/", "title": "dpt-repack.sh(1)", "description": "dpt-repack.sh – repackaging helper (deprecated)"}
+{"id": 404670, "section": "1", "name": "dpt-salsa", "url": "/docs/linux/man/1-dpt-salsa/", "title": "dpt-salsa(1)", "description": "dpt-salsa – manage repositories and members of the perl-team on salsa.debian.org"}
+{"id": 404671, "section": "1", "name": "dpt-shell-lib", "url": "/docs/linux/man/1-dpt-shell-lib/", "title": "dpt-shell-lib(1)", "description": "dpt-shell-lib – shell integration of dpt(1)"}
+{"id": 404672, "section": "1", "name": "dpt-takeover", "url": "/docs/linux/man/1-dpt-takeover/", "title": "dpt-takeover(1)", "description": "dpt-takeover – take over a package for the Debian Perl Group"}
+{"id": 404673, "section": "1", "name": "dpt-upstream-repo", "url": "/docs/linux/man/1-dpt-upstream-repo/", "title": "dpt-upstream-repo(1)", "description": "dpt-upstreamvcs – add upstream Git repository as git remote upstreamvcs"}
+{"id": 404674, "section": "1", "name": "dpt-upstreamvcs", "url": "/docs/linux/man/1-dpt-upstreamvcs/", "title": "dpt-upstreamvcs(1)", "description": "dpt-upstreamvcs – add upstream Git repository as git remote upstreamvcs"}
+{"id": 404675, "section": "1", "name": "dpt-uscan", "url": "/docs/linux/man/1-dpt-uscan/", "title": "dpt-uscan(1)", "description": "dpt-uscan – a tiny wrapper around \"uscan\" and \"gbp import-orig\""}
+{"id": 404676, "section": "1", "name": "dput", "url": "/docs/linux/man/1-dput/", "title": "dput(1)", "description": "dput – Debian package upload tool"}
+{"id": 404677, "section": "1", "name": "dr_permutate", "url": "/docs/linux/man/1-dr_permutate/", "title": "dr_permutate(1)", "description": "dr_permutate – print randomly permutated arguments or stdin"}
+{"id": 404678, "section": "1", "name": "dr_symlinks", "url": "/docs/linux/man/1-dr_symlinks/", "title": "dr_symlinks(1)", "description": "dr_symlinks – maintain a symlink forest"}
+{"id": 404679, "section": "1", "name": "dr_unsort", "url": "/docs/linux/man/1-dr_unsort/", "title": "dr_unsort(1)", "description": "dr_unsort – unsort the current mpd playlist"}
+{"id": 404680, "section": "1", "name": "dr_watch", "url": "/docs/linux/man/1-dr_watch/", "title": "dr_watch(1)", "description": "dr_watch – execute a program periodically, showing output fullscreen"}
+{"id": 404681, "section": "1", "name": "draai", "url": "/docs/linux/man/1-draai/", "title": "draai(1)", "description": "draai – manage playlists and play audio files"}
+{"id": 404682, "section": "1", "name": "draco_decoder", "url": "/docs/linux/man/1-draco_decoder/", "title": "draco_decoder(1)", "description": "draco_decoder – decompress 3D geometric meshes and point clouds"}
+{"id": 404683, "section": "1", "name": "draco_encoder", "url": "/docs/linux/man/1-draco_encoder/", "title": "draco_encoder(1)", "description": "draco_encoder – compress 3D geometric meshes and point clouds"}
+{"id": 404684, "section": "1", "name": "draco_transcoder", "url": "/docs/linux/man/1-draco_transcoder/", "title": "draco_transcoder(1)", "description": "draco_transcoder – transcode compressed 3D geometric meshes and point clouds"}
+{"id": 404685, "section": "1", "name": "draw_tree", "url": "/docs/linux/man/1-draw_tree/", "title": "draw_tree(1)", "description": "draw_tree – Produces a simple postscript rendering of a tree"}
+{"id": 404686, "section": "1", "name": "drawtool", "url": "/docs/linux/man/1-drawtool/", "title": "drawtool(1)", "description": "drawtool – idraw with extensions"}
+{"id": 404687, "section": "1", "name": "dreadnaut", "url": "/docs/linux/man/1-dreadnaut/", "title": "dreadnaut(1)", "description": "dreadnaut – graph-processing utility from the nauty suite"}
+{"id": 404688, "section": "1", "name": "dreg", "url": "/docs/linux/man/1-dreg/", "title": "dreg(1)", "description": "dreg – Regular expression search of nucleotide sequence(s)"}
+{"id": 404689, "section": "1", "name": "drempels", "url": "/docs/linux/man/1-drempels/", "title": "drempels(1)", "description": "drempels – Hallucinatory desktop enhancer."}
+{"id": 404690, "section": "1", "name": "drfinddata", "url": "/docs/linux/man/1-drfinddata/", "title": "drfinddata(1)", "description": "drfinddata – Find public databases by data type"}
+{"id": 404691, "section": "1", "name": "drfindformat", "url": "/docs/linux/man/1-drfindformat/", "title": "drfindformat(1)", "description": "drfindformat – Find public databases by format"}
+{"id": 404692, "section": "1", "name": "drfindid", "url": "/docs/linux/man/1-drfindid/", "title": "drfindid(1)", "description": "drfindid – Find public databases by identifier"}
+{"id": 404693, "section": "1", "name": "drfindresource", "url": "/docs/linux/man/1-drfindresource/", "title": "drfindresource(1)", "description": "drfindresource – Find public databases by resource"}
+{"id": 404694, "section": "1", "name": "drget", "url": "/docs/linux/man/1-drget/", "title": "drget(1)", "description": "drget – Get data resource entries"}
+{"id": 404695, "section": "1", "name": "drivemap", "url": "/docs/linux/man/1-drivemap/", "title": "drivemap(1)", "description": "drivemap – show block devices in a tree of dependencies"}
+{"id": 404696, "section": "1", "name": "drool-replay", "url": "/docs/linux/man/1-drool-replay/", "title": "drool-replay(1)", "description": "drool – DNS Replay Tool"}
+{"id": 404697, "section": "1", "name": "drool-respdiff", "url": "/docs/linux/man/1-drool-respdiff/", "title": "drool-respdiff(1)", "description": "drool – DNS Replay Tool"}
+{"id": 404698, "section": "1", "name": "drool", "url": "/docs/linux/man/1-drool/", "title": "drool(1)", "description": "drool – DNS Replay Tool"}
+{"id": 404699, "section": "1", "name": "drs_checkthredds", "url": "/docs/linux/man/1-drs_checkthredds/", "title": "drs_checkthredds(1)", "description": "drs_checkthredds – Check metadata in a THREDDS catalog is consistent with the DRS"}
+{"id": 404700, "section": "1", "name": "drs_tool", "url": "/docs/linux/man/1-drs_tool/", "title": "drs_tool(1)", "description": "drs_tool – Command-line interface to DRSLIB"}
+{"id": 404701, "section": "1", "name": "drt-tools-grep-excuses", "url": "/docs/linux/man/1-drt-tools-grep-excuses/", "title": "drt-tools-grep-excuses(1)", "description": "drt-tools-grep-excuses – Grep excuses for a list of packages and/or maintainers"}
+{"id": 404702, "section": "1", "name": "drt-tools-nmu-buildinfo", "url": "/docs/linux/man/1-drt-tools-nmu-buildinfo/", "title": "drt-tools-nmu-buildinfo(1)", "description": "drt-tools-nmu-buildinfo – Prepare binNMUs based on a list of buildinfo files"}
+{"id": 404703, "section": "1", "name": "drt-tools-nmu-eso", "url": "/docs/linux/man/1-drt-tools-nmu-eso/", "title": "drt-tools-nmu-eso(1)", "description": "drt-tools-nmu-eso – Prepare binNMUs to rebuild for outdated Built-Using"}
+{"id": 404704, "section": "1", "name": "drt-tools-nmu-list", "url": "/docs/linux/man/1-drt-tools-nmu-list/", "title": "drt-tools-nmu-list(1)", "description": "drt-tools-nmu-list – BinNMU a list of packages"}
+{"id": 404705, "section": "1", "name": "drt-tools-nmu-transition", "url": "/docs/linux/man/1-drt-tools-nmu-transition/", "title": "drt-tools-nmu-transition(1)", "description": "drt-tools-nmu-transition – Prepare and schedule binNMUs for a transition"}
+{"id": 404706, "section": "1", "name": "drt-tools-nmu-version-skew", "url": "/docs/linux/man/1-drt-tools-nmu-version-skew/", "title": "drt-tools-nmu-version-skew(1)", "description": "drt-tools-nmu-version-skew – Prepare rebuilds for version skew in Multi-Arch: same packages"}
+{"id": 404707, "section": "1", "name": "drt-tools-process-excuses", "url": "/docs/linux/man/1-drt-tools-process-excuses/", "title": "drt-tools-process-excuses(1)", "description": "drt-tools-process-excuses – Process current excuses.yaml and prepare a list of binNMUs required for testing migration and list of unblocks"}
+{"id": 404708, "section": "1", "name": "drt-tools", "url": "/docs/linux/man/1-drt-tools/", "title": "drt-tools(1)", "description": "drt-tools"}
+{"id": 404709, "section": "1", "name": "drtext", "url": "/docs/linux/man/1-drtext/", "title": "drtext(1)", "description": "drtext – Get data resource entries complete text"}
+{"id": 404710, "section": "1", "name": "drumstick-drumgrid", "url": "/docs/linux/man/1-drumstick-drumgrid/", "title": "drumstick-drumgrid(1)", "description": "drumstick-drumgrid – A Drumstick utility emulating a drum box."}
+{"id": 404711, "section": "1", "name": "drumstick-dumpmid", "url": "/docs/linux/man/1-drumstick-dumpmid/", "title": "drumstick-dumpmid(1)", "description": "drumstick-dumpmid – A Drumstick command line utility for decoding MIDI events."}
+{"id": 404712, "section": "1", "name": "drumstick-dumprmi", "url": "/docs/linux/man/1-drumstick-dumprmi/", "title": "drumstick-dumprmi(1)", "description": "drumstick-dumprmi – A Drumstick command line utility for decoding RIFF MIDI files."}
+{"id": 404713, "section": "1", "name": "drumstick-dumpsmf", "url": "/docs/linux/man/1-drumstick-dumpsmf/", "title": "drumstick-dumpsmf(1)", "description": "drumstick-dumpsmf – A Drumstick command line utility for decoding standard MIDI files."}
+{"id": 404714, "section": "1", "name": "drumstick-dumpwrk", "url": "/docs/linux/man/1-drumstick-dumpwrk/", "title": "drumstick-dumpwrk(1)", "description": "drumstick-dumpwrk – A Drumstick command line utility for decoding WRK (Cakewalk) files."}
+{"id": 404715, "section": "1", "name": "drumstick-guiplayer", "url": "/docs/linux/man/1-drumstick-guiplayer/", "title": "drumstick-guiplayer(1)", "description": "drumstick-guiplayer – A Drumstick GUI utility for playing MIDI files."}
+{"id": 404716, "section": "1", "name": "drumstick-metronome", "url": "/docs/linux/man/1-drumstick-metronome/", "title": "drumstick-metronome(1)", "description": "drumstick-metronome – A Drumstick command line utility for playing a metronome pattern."}
+{"id": 404717, "section": "1", "name": "drumstick-playsmf", "url": "/docs/linux/man/1-drumstick-playsmf/", "title": "drumstick-playsmf(1)", "description": "drumstick-playsmf – A Drumstick command line utility for playing standard MIDI files."}
+{"id": 404718, "section": "1", "name": "drumstick-sysinfo", "url": "/docs/linux/man/1-drumstick-sysinfo/", "title": "drumstick-sysinfo(1)", "description": "drumstick-sysinfo – A Drumstick command line utility to get information about the ALSA sequencer."}
+{"id": 404719, "section": "1", "name": "drumstick-vpiano", "url": "/docs/linux/man/1-drumstick-vpiano/", "title": "drumstick-vpiano(1)", "description": "drumstick-vpiano – A Drumstick GUI virtual piano utility."}
+{"id": 404720, "section": "1", "name": "dsc-datatool", "url": "/docs/linux/man/1-dsc-datatool/", "title": "dsc-datatool(1)", "description": "dsc-datatool – Tool for converting, exporting, merging and transforming DSC data."}
+{"id": 404721, "section": "1", "name": "dsc-psl-convert", "url": "/docs/linux/man/1-dsc-psl-convert/", "title": "dsc-psl-convert(1)", "description": "dsc-psl-convert – Convert Public Suffix List (PSL) to DSC TLD List"}
+{"id": 404722, "section": "1", "name": "dsc", "url": "/docs/linux/man/1-dsc/", "title": "dsc(1)", "description": "dsc – DNS Statistics Collector"}
+{"id": 404723, "section": "1", "name": "dsdp5", "url": "/docs/linux/man/1-dsdp5/", "title": "dsdp5(1)", "description": "dsdp5 – semidefinite program solver"}
+{"id": 404724, "section": "1", "name": "dsk2dmk", "url": "/docs/linux/man/1-dsk2dmk/", "title": "dsk2dmk(1)", "description": "empty-dmk, dsk2dmk, svi2dmk, svicpm2dmk, der2dmk, combine-dmk, analyze-dmk – Tools for handling DMK disk image files"}
+{"id": 404725, "section": "1", "name": "dskdump", "url": "/docs/linux/man/1-dskdump/", "title": "dskdump(1)", "description": "dskdump – Sector-level copy from one floppy or image file to another"}
+{"id": 404726, "section": "1", "name": "dskform", "url": "/docs/linux/man/1-dskform/", "title": "dskform(1)", "description": "dskform – floppy or image file formatter for emulated machines"}
+{"id": 404727, "section": "1", "name": "dskid", "url": "/docs/linux/man/1-dskid/", "title": "dskid(1)", "description": "dskid – identify floppy or disc image file for emulated machines"}
+{"id": 404728, "section": "1", "name": "dskscan", "url": "/docs/linux/man/1-dskscan/", "title": "dskscan(1)", "description": "dskscan – Scan a floppy disc for sector headers"}
+{"id": 404729, "section": "1", "name": "dsktrans", "url": "/docs/linux/man/1-dsktrans/", "title": "dsktrans(1)", "description": "dsktrans – Copy from one floppy or image file to another"}
+{"id": 404730, "section": "1", "name": "dskutil", "url": "/docs/linux/man/1-dskutil/", "title": "dskutil(1)", "description": "dskutil – Simple sector edtor for discs and disc images."}
+{"id": 404731, "section": "1", "name": "dst2ascii", "url": "/docs/linux/man/1-dst2ascii/", "title": "dst2ascii(1)", "description": "dst2ascii – Convert DST record files to CSV"}
+{"id": 404732, "section": "1", "name": "dst2csv", "url": "/docs/linux/man/1-dst2csv/", "title": "dst2csv(1)", "description": "dst2csv – Convert DST record files to CSV"}
+{"id": 404733, "section": "1", "name": "dtc", "url": "/docs/linux/man/1-dtc/", "title": "dtc(1)", "description": "dtc – Device Tree Compiler"}
+{"id": 404734, "section": "1", "name": "dtddiff", "url": "/docs/linux/man/1-dtddiff/", "title": "dtddiff(1)", "description": "dtddiff – Compare two SGML/XML DTDs"}
+{"id": 404735, "section": "1", "name": "dtddiff2html", "url": "/docs/linux/man/1-dtddiff2html/", "title": "dtddiff2html(1)", "description": "dtddiff2html – Convert DTD difference to HTML."}
+{"id": 404736, "section": "1", "name": "dtdflatten", "url": "/docs/linux/man/1-dtdflatten/", "title": "dtdflatten(1)", "description": "dtdflatten – Flatten an SGML/XML DTD."}
+{"id": 404737, "section": "1", "name": "dtdformat", "url": "/docs/linux/man/1-dtdformat/", "title": "dtdformat(1)", "description": "dtdformat – Read a DTDParse XML file and produce formatted documentation"}
+{"id": 404738, "section": "1", "name": "dtdiff", "url": "/docs/linux/man/1-dtdiff/", "title": "dtdiff(1)", "description": "dtdiff – compare two different device-tree"}
+{"id": 404739, "section": "1", "name": "dtdparse", "url": "/docs/linux/man/1-dtdparse/", "title": "dtdparse(1)", "description": "dtdparse – Generate an XML representation of an SGML or XML DTD."}
+{"id": 404740, "section": "1", "name": "dte", "url": "/docs/linux/man/1-dte/", "title": "dte(1)", "description": "dte – A small, configurable text editor"}
+{"id": 404741, "section": "1", "name": "dtfits", "url": "/docs/linux/man/1-dtfits/", "title": "dtfits(1)", "description": "dtfits – display FITS table"}
+{"id": 404742, "section": "1", "name": "dtmerge", "url": "/docs/linux/man/1-dtmerge/", "title": "dtmerge(1)", "description": "dtmerge – merge an overlay or parameters into a base device-tree"}
+{"id": 404743, "section": "1", "name": "dtmfcheck", "url": "/docs/linux/man/1-dtmfcheck/", "title": "dtmfcheck(1)", "description": "dtmfcheck – Scan a wav file for DTMF tones"}
+{"id": 404744, "section": "1", "name": "dtos8cvt", "url": "/docs/linux/man/1-dtos8cvt/", "title": "dtos8cvt(1)", "description": "dtos8cvt – tape conversion utility"}
+{"id": 404745, "section": "1", "name": "dtoverlay", "url": "/docs/linux/man/1-dtoverlay/", "title": "dtoverlay(1)", "description": "dtoverlay – load a device-tree overlay"}
+{"id": 404746, "section": "1", "name": "dtparam", "url": "/docs/linux/man/1-dtparam/", "title": "dtparam(1)", "description": "dtparam – mainpulate parameters of the base device-tree"}
+{"id": 404747, "section": "1", "name": "dtsdec", "url": "/docs/linux/man/1-dtsdec/", "title": "dtsdec(1)", "description": "dcadec – decode DTS Coherent Acoustics audio streams"}
+{"id": 404748, "section": "1", "name": "dualcoax", "url": "/docs/linux/man/1-dualcoax/", "title": "dualcoax(1)", "description": "dualcoax – determine impedance of a coaxial structure with two concentric dielectrics."}
+{"id": 404749, "section": "1", "name": "dub-add-local", "url": "/docs/linux/man/1-dub-add-local/", "title": "dub-add-local(1)", "description": "dub-add-local – Adds a local package directory (e.g. a git repository)"}
+{"id": 404750, "section": "1", "name": "dub-add-override", "url": "/docs/linux/man/1-dub-add-override/", "title": "dub-add-override(1)", "description": "dub-add-override – Adds a new package override."}
+{"id": 404751, "section": "1", "name": "dub-add-path", "url": "/docs/linux/man/1-dub-add-path/", "title": "dub-add-path(1)", "description": "dub-add-path – Adds a default package search path"}
+{"id": 404752, "section": "1", "name": "dub-add", "url": "/docs/linux/man/1-dub-add/", "title": "dub-add(1)", "description": "dub-add – Adds dependencies to the package file."}
+{"id": 404753, "section": "1", "name": "dub-build", "url": "/docs/linux/man/1-dub-build/", "title": "dub-build(1)", "description": "dub-build – Builds a package (uses the main package in the current working directory by default)"}
+{"id": 404754, "section": "1", "name": "dub-clean-caches", "url": "/docs/linux/man/1-dub-clean-caches/", "title": "dub-clean-caches(1)", "description": "dub-clean-caches – Removes cached metadata"}
+{"id": 404755, "section": "1", "name": "dub-clean", "url": "/docs/linux/man/1-dub-clean/", "title": "dub-clean(1)", "description": "dub-clean – Removes intermediate build files and cached build results"}
+{"id": 404756, "section": "1", "name": "dub-convert", "url": "/docs/linux/man/1-dub-convert/", "title": "dub-convert(1)", "description": "dub-convert – Converts the file format of the package recipe."}
+{"id": 404757, "section": "1", "name": "dub-describe", "url": "/docs/linux/man/1-dub-describe/", "title": "dub-describe(1)", "description": "dub-describe – Prints a JSON description of the project and its dependencies"}
+{"id": 404758, "section": "1", "name": "dub-dustmite", "url": "/docs/linux/man/1-dub-dustmite/", "title": "dub-dustmite(1)", "description": "dub-dustmite – Create reduced test cases for build errors"}
+{"id": 404759, "section": "1", "name": "dub-fetch", "url": "/docs/linux/man/1-dub-fetch/", "title": "dub-fetch(1)", "description": "dub-fetch – Explicitly retrieves and caches packages"}
+{"id": 404760, "section": "1", "name": "dub-generate", "url": "/docs/linux/man/1-dub-generate/", "title": "dub-generate(1)", "description": "dub-generate – Generates project files using the specified generator"}
+{"id": 404761, "section": "1", "name": "dub-init", "url": "/docs/linux/man/1-dub-init/", "title": "dub-init(1)", "description": "dub-init – Initializes an empty package skeleton"}
+{"id": 404762, "section": "1", "name": "dub-lint", "url": "/docs/linux/man/1-dub-lint/", "title": "dub-lint(1)", "description": "dub-lint – Executes the linter tests of the selected package"}
+{"id": 404763, "section": "1", "name": "dub-list-overrides", "url": "/docs/linux/man/1-dub-list-overrides/", "title": "dub-list-overrides(1)", "description": "dub-list-overrides – Prints a list of all local package overrides"}
+{"id": 404764, "section": "1", "name": "dub-list", "url": "/docs/linux/man/1-dub-list/", "title": "dub-list(1)", "description": "dub-list – Prints a list of all or selected local packages dub is aware of"}
+{"id": 404765, "section": "1", "name": "dub-remove-local", "url": "/docs/linux/man/1-dub-remove-local/", "title": "dub-remove-local(1)", "description": "dub-remove-local – Removes a local package directory"}
+{"id": 404766, "section": "1", "name": "dub-remove-override", "url": "/docs/linux/man/1-dub-remove-override/", "title": "dub-remove-override(1)", "description": "dub-remove-override – Removes an existing package override."}
+{"id": 404767, "section": "1", "name": "dub-remove-path", "url": "/docs/linux/man/1-dub-remove-path/", "title": "dub-remove-path(1)", "description": "dub-remove-path – Removes a package search path"}
+{"id": 404768, "section": "1", "name": "dub-remove", "url": "/docs/linux/man/1-dub-remove/", "title": "dub-remove(1)", "description": "dub-remove – Removes a cached package"}
+{"id": 404769, "section": "1", "name": "dub-run", "url": "/docs/linux/man/1-dub-run/", "title": "dub-run(1)", "description": "dub-run – Builds and runs a package (default command)"}
+{"id": 404770, "section": "1", "name": "dub-search", "url": "/docs/linux/man/1-dub-search/", "title": "dub-search(1)", "description": "dub-search – Search for available packages."}
+{"id": 404771, "section": "1", "name": "dub-test", "url": "/docs/linux/man/1-dub-test/", "title": "dub-test(1)", "description": "dub-test – Executes the tests of the selected package"}
+{"id": 404772, "section": "1", "name": "dub-upgrade", "url": "/docs/linux/man/1-dub-upgrade/", "title": "dub-upgrade(1)", "description": "dub-upgrade – Forces an upgrade of the dependencies"}
+{"id": 404773, "section": "1", "name": "dub", "url": "/docs/linux/man/1-dub/", "title": "dub(1)", "description": "dub – Package and build management system for D"}
+{"id": 404774, "section": "1", "name": "dumbnet-config", "url": "/docs/linux/man/1-dumbnet-config/", "title": "dumbnet-config(1)", "description": "dumbnet-config – provide compiler and linker information for libdumbnet"}
+{"id": 404775, "section": "1", "name": "dump-perl-exports", "url": "/docs/linux/man/1-dump-perl-exports/", "title": "dump-perl-exports(1)", "description": "dump-perl-exports – A command line utility for describing what a class exports"}
+{"id": 404776, "section": "1", "name": "dump3d", "url": "/docs/linux/man/1-dump3d/", "title": "dump3d(1)", "description": "dump3d – text dump of processed survey data file"}
+{"id": 404777, "section": "1", "name": "dump_index", "url": "/docs/linux/man/1-dump_index/", "title": "dump_index(1)", "description": "dump_index – dump the contents of an index"}
+{"id": 404778, "section": "1", "name": "dumpcontigsfromheader", "url": "/docs/linux/man/1-dumpcontigsfromheader/", "title": "dumpContigsFromHeader(1)", "description": "dumpContigsFromHeader"}
+{"id": 404779, "section": "1", "name": "dumpelf", "url": "/docs/linux/man/1-dumpelf/", "title": "dumpelf(1)", "description": "dumpelf – dump internal ELF structure"}
+{"id": 404780, "section": "1", "name": "dumpleases", "url": "/docs/linux/man/1-dumpleases/", "title": "dumpleases(1)", "description": "BusyBox – The Swiss Army Knife of Embedded Linux"}
+{"id": 404781, "section": "1", "name": "dumppsf", "url": "/docs/linux/man/1-dumppsf/", "title": "dumppsf(1)", "description": "dumppsf – converts psf file to readable ASCII file."}
+{"id": 404782, "section": "1", "name": "dumprtp", "url": "/docs/linux/man/1-dumprtp/", "title": "dumprtp(1)", "description": "dumprtp – get an RTP unicast/multicast/broadcast stream and output it"}
+{"id": 404783, "section": "1", "name": "dumpvtt", "url": "/docs/linux/man/1-dumpvtt/", "title": "dumpvtt(1)", "description": "dumpvtt – Print information about WebM VTT streams"}
+{"id": 404784, "section": "1", "name": "dunecontrol", "url": "/docs/linux/man/1-dunecontrol/", "title": "dunecontrol(1)", "description": "dunecontrol – Control program for the Dune build system"}
+{"id": 404785, "section": "1", "name": "dunst", "url": "/docs/linux/man/1-dunst/", "title": "dunst(1)", "description": "dunst – a customizable and lightweight notification-daemon"}
+{"id": 404786, "section": "1", "name": "dunstctl", "url": "/docs/linux/man/1-dunstctl/", "title": "dunstctl(1)", "description": "dunstctl – command line control utility for dunst"}
+{"id": 404787, "section": "1", "name": "dunstify", "url": "/docs/linux/man/1-dunstify/", "title": "dunstify(1)", "description": "dunstify – a program to send desktop notifications"}
+{"id": 404788, "section": "1", "name": "dupdb-admin", "url": "/docs/linux/man/1-dupdb-admin/", "title": "dupdb-admin(1)", "description": "dupdb-admin – Manage the duplicate database for apport-retrace."}
+{"id": 404789, "section": "1", "name": "dupemap", "url": "/docs/linux/man/1-dupemap/", "title": "dupemap(1)", "description": "dupemap – Creates a database of file checksums and uses it to eliminate duplicates"}
+{"id": 404790, "section": "1", "name": "dupload", "url": "/docs/linux/man/1-dupload/", "title": "dupload(1)", "description": "dupload – Debian package upload tool"}
+{"id": 404791, "section": "1", "name": "durdraw", "url": "/docs/linux/man/1-durdraw/", "title": "durdraw(1)", "description": "durdraw – versatile ASCII and ANSI Art text editor for drawing in terminal"}
+{"id": 404792, "section": "1", "name": "durfetch", "url": "/docs/linux/man/1-durfetch/", "title": "durfetch(1)", "description": "durfetch – manual page for durfetch 0.29.0"}
+{"id": 404793, "section": "1", "name": "durview", "url": "/docs/linux/man/1-durview/", "title": "durview(1)", "description": "durview – manual page for durview 0.29.0"}
+{"id": 404794, "section": "1", "name": "dvb-fe-tool", "url": "/docs/linux/man/1-dvb-fe-tool/", "title": "dvb-fe-tool(1)", "description": "dvb-fe-tool – DVBv5 tool for frontend settings inspect/change"}
+{"id": 404795, "section": "1", "name": "dvb-format-convert", "url": "/docs/linux/man/1-dvb-format-convert/", "title": "dvb-format-convert(1)", "description": "dvb-format-convert – DVBv5 tool for file format conversions"}
+{"id": 404796, "section": "1", "name": "dvbstream", "url": "/docs/linux/man/1-dvbstream/", "title": "dvbstream(1)", "description": "dvbstream – Transmit a DVB transport stream via RTP"}
+{"id": 404797, "section": "1", "name": "dvbv5-scan", "url": "/docs/linux/man/1-dvbv5-scan/", "title": "dvbv5-scan(1)", "description": "dvbv5-scan – DVBv5 tool for frequency scanning"}
+{"id": 404798, "section": "1", "name": "dvbv5-zap", "url": "/docs/linux/man/1-dvbv5-zap/", "title": "dvbv5-zap(1)", "description": "dvbv5-zap – DVBv5 tool for service tuning"}
+{"id": 404799, "section": "1", "name": "dvdcpy", "url": "/docs/linux/man/1-dvdcpy/", "title": "dvdcpy(1)", "description": "dvdcpy – copy selected data from dvd"}
+{"id": 404800, "section": "1", "name": "dvi2ps", "url": "/docs/linux/man/1-dvi2ps/", "title": "dvi2ps(1)", "description": "dvi2ps – convert a DVI file to PostScript"}
+{"id": 404801, "section": "1", "name": "dvtm-editor", "url": "/docs/linux/man/1-dvtm-editor/", "title": "dvtm-editor(1)", "description": "dvtm-editor – make a text editor act as a filter"}
+{"id": 404802, "section": "1", "name": "dvtm-pager", "url": "/docs/linux/man/1-dvtm-pager/", "title": "dvtm-pager(1)", "description": "dvtm-pager – select appropriate pager for dvtm"}
+{"id": 404803, "section": "1", "name": "dvtm", "url": "/docs/linux/man/1-dvtm/", "title": "dvtm(1)", "description": "dvtm – dynamic virtual terminal manager"}
+{"id": 404804, "section": "1", "name": "dwm-default", "url": "/docs/linux/man/1-dwm-default/", "title": "dwm.default(1)", "description": "dwm – dynamic window manager"}
+{"id": 404805, "section": "1", "name": "dwm-maintainer", "url": "/docs/linux/man/1-dwm-maintainer/", "title": "dwm.maintainer(1)", "description": "dwm – dynamic window manager"}
+{"id": 404806, "section": "1", "name": "dwm-web", "url": "/docs/linux/man/1-dwm-web/", "title": "dwm.web(1)", "description": "dwm – dynamic window manager"}
+{"id": 404807, "section": "1", "name": "dwm-winkey", "url": "/docs/linux/man/1-dwm-winkey/", "title": "dwm.winkey(1)", "description": "dwm – dynamic window manager"}
+{"id": 404808, "section": "1", "name": "dwm", "url": "/docs/linux/man/1-dwm/", "title": "dwm(1)", "description": "dwm – dynamic window manager"}
+{"id": 404809, "section": "1", "name": "dwww", "url": "/docs/linux/man/1-dwww/", "title": "dwww(1)", "description": "dwww – access documentation via WWW"}
+{"id": 404810, "section": "1", "name": "dx2cube", "url": "/docs/linux/man/1-dx2cube/", "title": "dx2cube(1)", "description": "dx2cube – manual page for dx2cube 3.6.1+dfsg"}
+{"id": 404811, "section": "1", "name": "dynamips", "url": "/docs/linux/man/1-dynamips/", "title": "dynamips(1)", "description": "dynamips – Cisco router simulator"}
+{"id": 404812, "section": "1", "name": "dzegrep", "url": "/docs/linux/man/1-dzegrep/", "title": "dzegrep(1)", "description": "dgrep, degrep, dfgrep, dzgrep – grep through files belonging to an installed Debian package"}
+{"id": 404813, "section": "1", "name": "dzfgrep", "url": "/docs/linux/man/1-dzfgrep/", "title": "dzfgrep(1)", "description": "dgrep, degrep, dfgrep, dzgrep – grep through files belonging to an installed Debian package"}
+{"id": 404814, "section": "1", "name": "dzgrep", "url": "/docs/linux/man/1-dzgrep/", "title": "dzgrep(1)", "description": "dgrep, degrep, dfgrep, dzgrep – grep through files belonging to an installed Debian package"}
+{"id": 404815, "section": "1", "name": "dzil", "url": "/docs/linux/man/1-dzil/", "title": "dzil(1)", "description": "Dist::Zilla::Tutorial – how to use this \"Dist::Zilla\" thing"}
+{"id": 404816, "section": "1", "name": "e-pcr", "url": "/docs/linux/man/1-e-pcr/", "title": "e-PCR(1)", "description": "e-PCR – Find sequence tagged sites (STS) in DNA sequences"}
+{"id": 404817, "section": "1", "name": "e2mtiff", "url": "/docs/linux/man/1-e2mtiff/", "title": "e2mtiff(1)", "description": "e2mtiff – any to multi-page TIFF converter of the ExactImage toolkit"}
+{"id": 404818, "section": "1", "name": "e_axfilter", "url": "/docs/linux/man/1-e_axfilter/", "title": "e_axfilter(1)", "description": "e_axfilter – manual page for e_axfilter 3.5.1 Countess Grey"}
+{"id": 404819, "section": "1", "name": "e_deduction_server", "url": "/docs/linux/man/1-e_deduction_server/", "title": "e_deduction_server(1)", "description": "e_deduction_server – manual page for e_deduction_server 3.5.1 Countess Grey"}
+{"id": 404820, "section": "1", "name": "e_ltb_runner", "url": "/docs/linux/man/1-e_ltb_runner/", "title": "e_ltb_runner(1)", "description": "e_ltb_runner – manual page for e_ltb_runner 3.5.1 Countess Grey"}
+{"id": 404821, "section": "1", "name": "e_stratpar", "url": "/docs/linux/man/1-e_stratpar/", "title": "e_stratpar(1)", "description": "e_stratpar – manual page for e_stratpar 3.5.1 Countess Grey"}
+{"id": 404822, "section": "1", "name": "ea-alc", "url": "/docs/linux/man/1-ea-alc/", "title": "ea-alc(1)", "description": "alc – ea-utils: Approximate line counts for each file."}
+{"id": 404823, "section": "1", "name": "ea_conditioning", "url": "/docs/linux/man/1-ea_conditioning/", "title": "ea_conditioning(1)", "description": "ea_conditioning – Compute the entropy of a conditioning function"}
+{"id": 404824, "section": "1", "name": "ea_iid", "url": "/docs/linux/man/1-ea_iid/", "title": "ea_iid(1)", "description": "ea_iid – Run IID tests for entropy assesment"}
+{"id": 404825, "section": "1", "name": "ea_non_iid", "url": "/docs/linux/man/1-ea_non_iid/", "title": "ea_non_iid(1)", "description": "ea_non_iid – Run Non-IID tests for entropy assesment"}
+{"id": 404826, "section": "1", "name": "ea_restart", "url": "/docs/linux/man/1-ea_restart/", "title": "ea_restart(1)", "description": "ea_restart – Run restart tests for entropy assesment"}
+{"id": 404827, "section": "1", "name": "ea_transpose", "url": "/docs/linux/man/1-ea_transpose/", "title": "ea_transpose(1)", "description": "ea_transpose – Compute the transpose of the restart matrix"}
+{"id": 404828, "section": "1", "name": "easy_eliza", "url": "/docs/linux/man/1-easy_eliza/", "title": "easy_eliza(1)", "description": "easy_eliza – wrapper around tempest_for_eliza"}
+{"id": 404829, "section": "1", "name": "ebappendix", "url": "/docs/linux/man/1-ebappendix/", "title": "ebappendix(1)", "description": "ebappendix – format appendix file for a CD-ROM book"}
+{"id": 404830, "section": "1", "name": "ebfont", "url": "/docs/linux/man/1-ebfont/", "title": "ebfont(1)", "description": "ebfont – get font data of local defined characters in CD-ROM books"}
+{"id": 404831, "section": "1", "name": "ebinfo", "url": "/docs/linux/man/1-ebinfo/", "title": "ebinfo(1)", "description": "ebinfo – list information about a CD-ROM book"}
+{"id": 404832, "section": "1", "name": "ebook", "url": "/docs/linux/man/1-ebook/", "title": "ebook(1)", "description": "ebook – create and manipulate e-books from the command line"}
+{"id": 404833, "section": "1", "name": "ebrefile", "url": "/docs/linux/man/1-ebrefile/", "title": "ebrefile(1)", "description": "ebrefile – refile a catalog file in a CD-ROM book"}
+{"id": 404834, "section": "1", "name": "ebshell", "url": "/docs/linux/man/1-ebshell/", "title": "ebshell(1)", "description": "EekBoek – Bookkeeping software for small and medium-size businesses"}
+{"id": 404835, "section": "1", "name": "ebstopcode", "url": "/docs/linux/man/1-ebstopcode/", "title": "ebstopcode(1)", "description": "ebstopcode – analyze a text stop code of a CD-ROM book"}
+{"id": 404836, "section": "1", "name": "ebunzip", "url": "/docs/linux/man/1-ebunzip/", "title": "ebunzip(1)", "description": "ebzip – compress a CD-ROM book"}
+{"id": 404837, "section": "1", "name": "ebzip", "url": "/docs/linux/man/1-ebzip/", "title": "ebzip(1)", "description": "ebzip – compress a CD-ROM book"}
+{"id": 404838, "section": "1", "name": "ebzipinfo", "url": "/docs/linux/man/1-ebzipinfo/", "title": "ebzipinfo(1)", "description": "ebzip – compress a CD-ROM book"}
+{"id": 404839, "section": "1", "name": "ecaccess-association-delete", "url": "/docs/linux/man/1-ecaccess-association-delete/", "title": "ecaccess-association-delete(1)", "description": "ecaccess-association-delete – Delete Association"}
+{"id": 404840, "section": "1", "name": "ecaccess-association-get", "url": "/docs/linux/man/1-ecaccess-association-get/", "title": "ecaccess-association-get(1)", "description": "ecaccess-association-get – Get the Association Descriptive File"}
+{"id": 404841, "section": "1", "name": "ecaccess-association-list", "url": "/docs/linux/man/1-ecaccess-association-list/", "title": "ecaccess-association-list(1)", "description": "ecaccess-association-list – List your ECtrans Associations"}
+{"id": 404842, "section": "1", "name": "ecaccess-association-protocol", "url": "/docs/linux/man/1-ecaccess-association-protocol/", "title": "ecaccess-association-protocol(1)", "description": "ecaccess-association-protocol – List the supported ECtrans Protocols"}
+{"id": 404843, "section": "1", "name": "ecaccess-association-put", "url": "/docs/linux/man/1-ecaccess-association-put/", "title": "ecaccess-association-put(1)", "description": "ecaccess-association-put – Update/Create an Association"}
+{"id": 404844, "section": "1", "name": "ecaccess-certificate-create", "url": "/docs/linux/man/1-ecaccess-certificate-create/", "title": "ecaccess-certificate-create(1)", "description": "ecaccess-certificate-create – Create Certificate for the ECtools"}
+{"id": 404845, "section": "1", "name": "ecaccess-certificate-list", "url": "/docs/linux/man/1-ecaccess-certificate-list/", "title": "ecaccess-certificate-list(1)", "description": "ecaccess-certificate-list – List Available Operations"}
+{"id": 404846, "section": "1", "name": "ecaccess-cosinfo", "url": "/docs/linux/man/1-ecaccess-cosinfo/", "title": "ecaccess-cosinfo(1)", "description": "ecaccess-cosinfo – Display ConsInfo from ECMWF"}
+{"id": 404847, "section": "1", "name": "ecaccess", "url": "/docs/linux/man/1-ecaccess/", "title": "ecaccess(1)", "description": "ECaccess Tools (ECTools) – The ECaccess Tools gives Member States (in the following \"Member States\" (MS) includes \"Co-operating States\") and other ECMWF users batch access to the ECMWF computing and archiving..."}
