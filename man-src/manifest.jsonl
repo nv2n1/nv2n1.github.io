@@ -114983,3 +114983,208 @@
 {"id": 410175, "section": "1", "name": "phonopy-tdplot", "url": "/docs/linux/man/1-phonopy-tdplot/", "title": "phonopy-tdplot(1)", "description": "phonopy-tdplot – manual page for phonopy-tdplot 2.48.0"}
 {"id": 410176, "section": "1", "name": "phonopy-vasp-born", "url": "/docs/linux/man/1-phonopy-vasp-born/", "title": "phonopy-vasp-born(1)", "description": "phonopy-vasp-born – manual page for phonopy-vasp-born 2.48.0"}
 {"id": 410177, "section": "1", "name": "phonopy", "url": "/docs/linux/man/1-phonopy/", "title": "phonopy(1)", "description": "phonopy – manual page for phonopy 2.48.0"}
+{"id": 410178, "section": "1", "name": "phonopy-vasp-efe", "url": "/docs/linux/man/1-phonopy-vasp-efe/", "title": "phonopy-vasp-efe(1)", "description": "phonopy-vasp-efe – manual page for phonopy-vasp-efe 2.48.0"}
+{"id": 410179, "section": "1", "name": "phosh-session", "url": "/docs/linux/man/1-phosh-session/", "title": "phosh-session(1)", "description": "phosh-session – Session startup script for phosh"}
+{"id": 410180, "section": "1", "name": "phosh", "url": "/docs/linux/man/1-phosh/", "title": "phosh(1)", "description": "phosh – Phosh - A phone shell"}
+{"id": 410181, "section": "1", "name": "php-cgi-default", "url": "/docs/linux/man/1-php-cgi-default/", "title": "php-cgi.default(1)", "description": "php – PHP Command Line Interface 'CLI'"}
+{"id": 410182, "section": "1", "name": "php-config-default", "url": "/docs/linux/man/1-php-config-default/", "title": "php-config.default(1)", "description": "php-config – get information about PHP configuration and compile options"}
+{"id": 410183, "section": "1", "name": "phpabtpl", "url": "/docs/linux/man/1-phpabtpl/", "title": "phpabtpl(1)", "description": "phpabtpl – generate phpab templates with dependency autoloading"}
+{"id": 410184, "section": "1", "name": "phpize-default", "url": "/docs/linux/man/1-phpize-default/", "title": "phpize.default(1)", "description": "phpize – prepare a PHP extension for compiling"}
+{"id": 410185, "section": "1", "name": "phylip", "url": "/docs/linux/man/1-phylip/", "title": "phylip(1)", "description": "phylip – runs various phylogenies programs"}
+{"id": 410186, "section": "1", "name": "phylo_pipeline", "url": "/docs/linux/man/1-phylo_pipeline/", "title": "phylo_pipeline(1)", "description": "phylo_pipeline – Phylo Pipeline of PALEOMIX suite"}
+{"id": 410187, "section": "1", "name": "phyloboot", "url": "/docs/linux/man/1-phyloboot/", "title": "phyloBoot(1)", "description": "phyloBoot – Generate simulated alignment data by parametric or nonparametric"}
+{"id": 410188, "section": "1", "name": "phylofit", "url": "/docs/linux/man/1-phylofit/", "title": "phyloFit(1)", "description": "phyloFit – Fits one or more tree models to a multiple alignment of DNA"}
+{"id": 410189, "section": "1", "name": "phylop", "url": "/docs/linux/man/1-phylop/", "title": "phyloP(1)", "description": "phyloP – Compute conservation or acceleration p-values based on an alignment and The phylogenetic model must be in the .mod format produced by the phyloFit program. The alignment file can be in any of several file..."}
+{"id": 410190, "section": "1", "name": "physicalunits", "url": "/docs/linux/man/1-physicalunits/", "title": "physicalunits(1)", "description": "physicalunits – encodes and de-codes physical units a according to ISO/IEEE 11073-10101:2004 Tables A6.1 and A6.3 physicalunits was formerly also known under \"pu\"."}
+{"id": 410191, "section": "1", "name": "pi500_vfd", "url": "/docs/linux/man/1-pi500_vfd/", "title": "pi500_vfd(1)", "description": "pi500_vfd – Powtran PI500 Modbus driver"}
+{"id": 410192, "section": "1", "name": "pibootctl-diff", "url": "/docs/linux/man/1-pibootctl-diff/", "title": "pibootctl-diff(1)", "description": "pibootctl-diff – pibootctl manual"}
+{"id": 410193, "section": "1", "name": "pibootctl-get", "url": "/docs/linux/man/1-pibootctl-get/", "title": "pibootctl-get(1)", "description": "pibootctl-get – pibootctl manual"}
+{"id": 410194, "section": "1", "name": "pibootctl-help", "url": "/docs/linux/man/1-pibootctl-help/", "title": "pibootctl-help(1)", "description": "pibootctl-help – pibootctl manual"}
+{"id": 410195, "section": "1", "name": "pibootctl-list", "url": "/docs/linux/man/1-pibootctl-list/", "title": "pibootctl-list(1)", "description": "pibootctl-list – pibootctl manual"}
+{"id": 410196, "section": "1", "name": "pibootctl-load", "url": "/docs/linux/man/1-pibootctl-load/", "title": "pibootctl-load(1)", "description": "pibootctl-load – pibootctl manual"}
+{"id": 410197, "section": "1", "name": "pibootctl-remove", "url": "/docs/linux/man/1-pibootctl-remove/", "title": "pibootctl-remove(1)", "description": "pibootctl-remove – pibootctl manual"}
+{"id": 410198, "section": "1", "name": "pibootctl-rename", "url": "/docs/linux/man/1-pibootctl-rename/", "title": "pibootctl-rename(1)", "description": "pibootctl-rename – pibootctl manual"}
+{"id": 410199, "section": "1", "name": "pibootctl-save", "url": "/docs/linux/man/1-pibootctl-save/", "title": "pibootctl-save(1)", "description": "pibootctl-save – pibootctl manual"}
+{"id": 410200, "section": "1", "name": "pibootctl-set", "url": "/docs/linux/man/1-pibootctl-set/", "title": "pibootctl-set(1)", "description": "pibootctl-set – pibootctl manual"}
+{"id": 410201, "section": "1", "name": "pibootctl-show", "url": "/docs/linux/man/1-pibootctl-show/", "title": "pibootctl-show(1)", "description": "pibootctl-show – pibootctl manual"}
+{"id": 410202, "section": "1", "name": "pibootctl-status", "url": "/docs/linux/man/1-pibootctl-status/", "title": "pibootctl-status(1)", "description": "pibootctl-status – pibootctl manual"}
+{"id": 410203, "section": "1", "name": "pibootctl", "url": "/docs/linux/man/1-pibootctl/", "title": "pibootctl(1)", "description": "pibootctl – pibootctl manual"}
+{"id": 410204, "section": "1", "name": "picard-tools", "url": "/docs/linux/man/1-picard-tools/", "title": "picard-tools(1)", "description": "PicardCommandLine – manipulate SAM and BAM files"}
+{"id": 410205, "section": "1", "name": "picardcommandline", "url": "/docs/linux/man/1-picardcommandline/", "title": "PicardCommandLine(1)", "description": "PicardCommandLine – manipulate SAM and BAM files"}
+{"id": 410206, "section": "1", "name": "pickbestpolish", "url": "/docs/linux/man/1-pickbestpolish/", "title": "pickBestPolish(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 410207, "section": "1", "name": "pickuniquepolish", "url": "/docs/linux/man/1-pickuniquepolish/", "title": "pickUniquePolish(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 410208, "section": "1", "name": "picom-inspect", "url": "/docs/linux/man/1-picom-inspect/", "title": "picom-inspect(1)", "description": "picom-inspect – easily test your picom rules"}
+{"id": 410209, "section": "1", "name": "picom-trans", "url": "/docs/linux/man/1-picom-trans/", "title": "picom-trans(1)", "description": "picom-trans – an opacity setter tool"}
+{"id": 410210, "section": "1", "name": "picom", "url": "/docs/linux/man/1-picom/", "title": "picom(1)", "description": "picom – a compositor for X11"}
+{"id": 410211, "section": "1", "name": "picopore-realtime", "url": "/docs/linux/man/1-picopore-realtime/", "title": "picopore-realtime(1)", "description": "picopore-realtime – monitors a directory for new reads and compresses them in real time"}
+{"id": 410212, "section": "1", "name": "picopore-rename", "url": "/docs/linux/man/1-picopore-rename/", "title": "picopore-rename(1)", "description": "picopore-rename – renaming groups and datasets within Oxford Nanopore Technologies FAST5 files"}
+{"id": 410213, "section": "1", "name": "picopore-test", "url": "/docs/linux/man/1-picopore-test/", "title": "picopore-test(1)", "description": "picopore-test – compresses to temporary files and checks that all datasets and attributes are equal"}
+{"id": 410214, "section": "1", "name": "picopore", "url": "/docs/linux/man/1-picopore/", "title": "picopore(1)", "description": "picopore – reducing the size of an Oxford Nanopore Technologies dataset without losing any data"}
+{"id": 410215, "section": "1", "name": "picoproj", "url": "/docs/linux/man/1-picoproj/", "title": "picoproj(1)", "description": "picoproj – test program for libam7xxx"}
+{"id": 410216, "section": "1", "name": "picotool-config", "url": "/docs/linux/man/1-picotool-config/", "title": "picotool-config(1)", "description": "picotool-config – Display or change program configuration settings from the target device(s) or file."}
+{"id": 410217, "section": "1", "name": "picotool-coprodis", "url": "/docs/linux/man/1-picotool-coprodis/", "title": "picotool-coprodis(1)", "description": "picotool-coprodis – Post-process coprocessor instructions in disassembly files."}
+{"id": 410218, "section": "1", "name": "picotool-erase", "url": "/docs/linux/man/1-picotool-erase/", "title": "picotool-erase(1)", "description": "picotool-erase – Erase the program / memory stored in flash on the device."}
+{"id": 410219, "section": "1", "name": "picotool-help", "url": "/docs/linux/man/1-picotool-help/", "title": "picotool-help(1)", "description": "picotool-help – Show general help or help for a specific command"}
+{"id": 410220, "section": "1", "name": "picotool-info", "url": "/docs/linux/man/1-picotool-info/", "title": "picotool-info(1)", "description": "picotool-info – Display information from the target device(s) or file. Without any arguments, this will display basic information for all connected RP-series devices in BOOTSEL mode"}
+{"id": 410221, "section": "1", "name": "picotool-link", "url": "/docs/linux/man/1-picotool-link/", "title": "picotool-link(1)", "description": "picotool-link – Link multiple binaries into one block loop."}
+{"id": 410222, "section": "1", "name": "picotool-load", "url": "/docs/linux/man/1-picotool-load/", "title": "picotool-load(1)", "description": "picotool-load – Load the program / memory range stored in a file onto the device."}
+{"id": 410223, "section": "1", "name": "picotool-otp-dump", "url": "/docs/linux/man/1-picotool-otp-dump/", "title": "picotool-otp-dump(1)", "description": "picotool-otp-dump – Dump entire OTP"}
+{"id": 410224, "section": "1", "name": "picotool-otp-get", "url": "/docs/linux/man/1-picotool-otp-get/", "title": "picotool-otp-get(1)", "description": "picotool-otp-get – Get the value of one or more OTP registers/fields"}
+{"id": 410225, "section": "1", "name": "picotool-otp-list", "url": "/docs/linux/man/1-picotool-otp-list/", "title": "picotool-otp-list(1)", "description": "picotool-otp-list – List matching known registers/fields"}
+{"id": 410226, "section": "1", "name": "picotool-otp-load", "url": "/docs/linux/man/1-picotool-otp-load/", "title": "picotool-otp-load(1)", "description": "picotool-otp-load – Load the row range stored in a file into OTP and verify. Data is 2 bytes/row for ECC, 4 bytes/row for raw (MSB is ignored)."}
+{"id": 410227, "section": "1", "name": "picotool-otp-permissions", "url": "/docs/linux/man/1-picotool-otp-permissions/", "title": "picotool-otp-permissions(1)", "description": "picotool-otp-permissions – Set the OTP access permissions"}
+{"id": 410228, "section": "1", "name": "picotool-otp-set", "url": "/docs/linux/man/1-picotool-otp-set/", "title": "picotool-otp-set(1)", "description": "picotool-otp-set – Set the value of an OTP row/field"}
+{"id": 410229, "section": "1", "name": "picotool-otp-white-label", "url": "/docs/linux/man/1-picotool-otp-white-label/", "title": "picotool-otp-white-label(1)", "description": "picotool-otp-white-label – Set the white labelling values in OTP"}
+{"id": 410230, "section": "1", "name": "picotool-otp", "url": "/docs/linux/man/1-picotool-otp/", "title": "picotool-otp(1)", "description": "picotool-otp – Commands related to the RP2350 OTP (One-Time-Programmable) Memory"}
+{"id": 410231, "section": "1", "name": "picotool-partition-create", "url": "/docs/linux/man/1-picotool-partition-create/", "title": "picotool-partition-create(1)", "description": "picotool-partition-create – Create a partition table from json"}
+{"id": 410232, "section": "1", "name": "picotool-partition-info", "url": "/docs/linux/man/1-picotool-partition-info/", "title": "picotool-partition-info(1)", "description": "picotool-partition-info – Print the device’s partition table."}
+{"id": 410233, "section": "1", "name": "picotool-partition", "url": "/docs/linux/man/1-picotool-partition/", "title": "picotool-partition(1)", "description": "picotool-partition – Commands related to RP2350 Partition Tables"}
+{"id": 410234, "section": "1", "name": "picotool-reboot", "url": "/docs/linux/man/1-picotool-reboot/", "title": "picotool-reboot(1)", "description": "picotool-reboot – Reboot the device"}
+{"id": 410235, "section": "1", "name": "picotool-save", "url": "/docs/linux/man/1-picotool-save/", "title": "picotool-save(1)", "description": "picotool-save – Save the program / memory stored in flash on the device to a file."}
+{"id": 410236, "section": "1", "name": "picotool-uf2-convert", "url": "/docs/linux/man/1-picotool-uf2-convert/", "title": "picotool-uf2-convert(1)", "description": "picotool-uf2-convert – Convert ELF/BIN to UF2."}
+{"id": 410237, "section": "1", "name": "picotool-uf2-info", "url": "/docs/linux/man/1-picotool-uf2-info/", "title": "picotool-uf2-info(1)", "description": "picotool-uf2-info – Print info about UF2 download."}
+{"id": 410238, "section": "1", "name": "picotool-uf2", "url": "/docs/linux/man/1-picotool-uf2/", "title": "picotool-uf2(1)", "description": "picotool-uf2 – Commands related to UF2 creation and status"}
+{"id": 410239, "section": "1", "name": "picotool-verify", "url": "/docs/linux/man/1-picotool-verify/", "title": "picotool-verify(1)", "description": "picotool-verify – Check that the device contents match those in the file."}
+{"id": 410240, "section": "1", "name": "picotool-version", "url": "/docs/linux/man/1-picotool-version/", "title": "picotool-version(1)", "description": "picotool-version – Display picotool version"}
+{"id": 410241, "section": "1", "name": "picotool", "url": "/docs/linux/man/1-picotool/", "title": "picotool(1)", "description": "picotool-picotool – Tool for interacting with RP-series device(s) in BOOTSEL mode, or with an RP-series binary"}
+{"id": 410242, "section": "1", "name": "pingpongclient", "url": "/docs/linux/man/1-pingpongclient/", "title": "pingpongclient(1)", "description": "pingpongclient – RSerPool Client (PU) for the PingPong service"}
+{"id": 410243, "section": "1", "name": "pinot-dbus-daemon", "url": "/docs/linux/man/1-pinot-dbus-daemon/", "title": "pinot-dbus-daemon(1)", "description": "pinot-dbus-daemon – D-Bus search and index daemon"}
+{"id": 410244, "section": "1", "name": "pinot-index", "url": "/docs/linux/man/1-pinot-index/", "title": "pinot-index(1)", "description": "pinot-index – Index documents from the command-line"}
+{"id": 410245, "section": "1", "name": "pinot-label", "url": "/docs/linux/man/1-pinot-label/", "title": "pinot-label(1)", "description": "pinot-label – Label files from the command-line"}
+{"id": 410246, "section": "1", "name": "pinot-prefs", "url": "/docs/linux/man/1-pinot-prefs/", "title": "pinot-prefs(1)", "description": "pinot – A metasearch tool for the Free Desktop"}
+{"id": 410247, "section": "1", "name": "pinot-search", "url": "/docs/linux/man/1-pinot-search/", "title": "pinot-search(1)", "description": "pinot-search – Query search engines from the command-line"}
+{"id": 410248, "section": "1", "name": "pinot", "url": "/docs/linux/man/1-pinot/", "title": "pinot(1)", "description": "pinot – A metasearch tool for the Free Desktop"}
+{"id": 410249, "section": "1", "name": "pinout", "url": "/docs/linux/man/1-pinout/", "title": "pinout(1)", "description": "pinout – GPIO Zero pinout tool"}
+{"id": 410250, "section": "1", "name": "pintest", "url": "/docs/linux/man/1-pintest/", "title": "pintest(1)", "description": "pintest – GPIO Zero pintest tool"}
+{"id": 410251, "section": "1", "name": "pinto", "url": "/docs/linux/man/1-pinto/", "title": "pinto(1)", "description": "pinto – Curate a custom repository of Perl modules"}
+{"id": 410252, "section": "1", "name": "pintod", "url": "/docs/linux/man/1-pintod/", "title": "pintod(1)", "description": "pintod – Web interface to a Pinto repository"}
+{"id": 410253, "section": "1", "name": "pip-extra-reqs", "url": "/docs/linux/man/1-pip-extra-reqs/", "title": "pip-extra-reqs(1)", "description": "pip-extra-reqs – find packages that should not be in requirements"}
+{"id": 410254, "section": "1", "name": "pip-missing-reqs", "url": "/docs/linux/man/1-pip-missing-reqs/", "title": "pip-missing-reqs(1)", "description": "pip-missing-reqs – find packages that should not be in requirements"}
+{"id": 410255, "section": "1", "name": "pipe2tmpfile", "url": "/docs/linux/man/1-pipe2tmpfile/", "title": "pipe2tmpfile(1)", "description": "pipe2tmpfile – simple tool that allows commands that expect files to work with data coming through a pipe"}
+{"id": 410256, "section": "1", "name": "pipetty", "url": "/docs/linux/man/1-pipetty/", "title": "pipetty(1)", "description": "pipetty – a tool to pipe from a pseudoterminal"}
+{"id": 410257, "section": "1", "name": "pipexec", "url": "/docs/linux/man/1-pipexec/", "title": "pipexec(1)", "description": "pipexec – create a directed graph of processes and pipes"}
+{"id": 410258, "section": "1", "name": "pirl", "url": "/docs/linux/man/1-pirl/", "title": "pirl(1)", "description": "pirl – A read-eval-print loop in Perl (see Shell::Perl)"}
+{"id": 410259, "section": "1", "name": "pitchmark", "url": "/docs/linux/man/1-pitchmark/", "title": "pitchmark(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 410260, "section": "1", "name": "piuparts", "url": "/docs/linux/man/1-piuparts/", "title": "piuparts(1)", "description": "piuparts – .deb installation, upgrade, and removal testing suite"}
+{"id": 410261, "section": "1", "name": "pius-keyring-mgr", "url": "/docs/linux/man/1-pius-keyring-mgr/", "title": "pius-keyring-mgr(1)", "description": "pius-keyring-mgr – PIUS (PGP Individual UID Signer) Keyring Manager"}
+{"id": 410262, "section": "1", "name": "pius-party-worksheet", "url": "/docs/linux/man/1-pius-party-worksheet/", "title": "pius-party-worksheet(1)", "description": "pius-party-worksheet – PIUS (PGP Individual UID Signer) Party Worksheet Generator"}
+{"id": 410263, "section": "1", "name": "pius-report", "url": "/docs/linux/man/1-pius-report/", "title": "pius-report(1)", "description": "pius-report – PIUS (PGP Individual UID Signer) Report Tool"}
+{"id": 410264, "section": "1", "name": "pius", "url": "/docs/linux/man/1-pius/", "title": "pius(1)", "description": "pius – PGP Individual UID Signer"}
+{"id": 410265, "section": "1", "name": "pixelcity", "url": "/docs/linux/man/1-pixelcity/", "title": "pixelcity(1)", "description": "pixelcity – Procedural city fly through."}
+{"id": 410266, "section": "1", "name": "pixz", "url": "/docs/linux/man/1-pixz/", "title": "pixz(1)", "description": "pixz – parallel, indexed xz compressor"}
+{"id": 410267, "section": "1", "name": "pj2if", "url": "/docs/linux/man/1-pj2if/", "title": "pj2if(1)", "description": "pj2if – convert a projecttion file into an image (IF) file"}
+{"id": 410268, "section": "1", "name": "pj_dump", "url": "/docs/linux/man/1-pj_dump/", "title": "pj_dump(1)", "description": "pj_dump – dumps a paje trace file in a CSV-like textual format"}
+{"id": 410269, "section": "1", "name": "pj_equals", "url": "/docs/linux/man/1-pj_equals/", "title": "pj_equals(1)", "description": "pj_equals – checks if two files in the Paje file format are equal"}
+{"id": 410270, "section": "1", "name": "pj_gantt", "url": "/docs/linux/man/1-pj_gantt/", "title": "pj_gantt(1)", "description": "pj_gantt – using R+ggplot2, it plots a space/time view and outputs as a PDF file."}
+{"id": 410271, "section": "1", "name": "pjhinterp", "url": "/docs/linux/man/1-pjhinterp/", "title": "pjHinterp(1)", "description": "pjHinterp – interpolate helical data in projection space."}
+{"id": 410272, "section": "1", "name": "pjinfo", "url": "/docs/linux/man/1-pjinfo/", "title": "pjinfo(1)", "description": "pjinfo – projection file information"}
+{"id": 410273, "section": "1", "name": "pjrec", "url": "/docs/linux/man/1-pjrec/", "title": "pjrec(1)", "description": "pjrec – reconstruction from projections"}
+{"id": 410274, "section": "1", "name": "pk11install", "url": "/docs/linux/man/1-pk11install/", "title": "pk11install(1)", "description": "coolkey-pk11install – Add Coolkey to Mozilla NSS"}
+{"id": 410275, "section": "1", "name": "pkcs1-conv", "url": "/docs/linux/man/1-pkcs1-conv/", "title": "pkcs1-conv(1)", "description": "pkcs1-conv – convert keys from PKCS#1 format to s-expression format"}
+{"id": 410276, "section": "1", "name": "pkgjs-audit", "url": "/docs/linux/man/1-pkgjs-audit/", "title": "pkgjs-audit(1)", "description": "pkgjs-audit – pkgjs-audit"}
+{"id": 410277, "section": "1", "name": "pkgjs-depends", "url": "/docs/linux/man/1-pkgjs-depends/", "title": "pkgjs-depends(1)", "description": "pkgjs-depends – pkgjs-depends"}
+{"id": 410278, "section": "1", "name": "pkgjs-easy-to-update", "url": "/docs/linux/man/1-pkgjs-easy-to-update/", "title": "pkgjs-easy-to-update(1)", "description": "pkgjs-easy-to-update – pkgjs-easy-to-update"}
+{"id": 410279, "section": "1", "name": "pkgjs-install-minimal", "url": "/docs/linux/man/1-pkgjs-install-minimal/", "title": "pkgjs-install-minimal(1)", "description": "pkgjs-install-minimal – pkgjs-install-minimal"}
+{"id": 410280, "section": "1", "name": "pkgjs-install", "url": "/docs/linux/man/1-pkgjs-install/", "title": "pkgjs-install(1)", "description": "pkgjs-install – pkgjs-install"}
+{"id": 410281, "section": "1", "name": "pkgjs-lerna", "url": "/docs/linux/man/1-pkgjs-lerna/", "title": "pkgjs-lerna(1)", "description": "pkgjs-lerna – pkgjs-lerna"}
+{"id": 410282, "section": "1", "name": "pkgjs-ln", "url": "/docs/linux/man/1-pkgjs-ln/", "title": "pkgjs-ln(1)", "description": "pkgjs-utils – Nodejs package utilities"}
+{"id": 410283, "section": "1", "name": "pkgjs-ls", "url": "/docs/linux/man/1-pkgjs-ls/", "title": "pkgjs-ls(1)", "description": "pkgjs-ls – pkgjs-ls"}
+{"id": 410284, "section": "1", "name": "pkgjs-main", "url": "/docs/linux/man/1-pkgjs-main/", "title": "pkgjs-main(1)", "description": "pkgjs-utils – Nodejs package utilities"}
+{"id": 410285, "section": "1", "name": "pkgjs-pjson", "url": "/docs/linux/man/1-pkgjs-pjson/", "title": "pkgjs-pjson(1)", "description": "pkgjs-utils – Nodejs package utilities"}
+{"id": 410286, "section": "1", "name": "pkgjs-run", "url": "/docs/linux/man/1-pkgjs-run/", "title": "pkgjs-run(1)", "description": "pkgjs-run – pkgjs-run"}
+{"id": 410287, "section": "1", "name": "pkgjs-utils", "url": "/docs/linux/man/1-pkgjs-utils/", "title": "pkgjs-utils(1)", "description": "pkgjs-utils – Nodejs package utilities"}
+{"id": 410288, "section": "1", "name": "pkgjs", "url": "/docs/linux/man/1-pkgjs/", "title": "pkgjs(1)", "description": "pkgjs – Wrapper to pkgjs-* commands, used to replace yarn during Debian packages build."}
+{"id": 410289, "section": "1", "name": "pkgmaintainermangler", "url": "/docs/linux/man/1-pkgmaintainermangler/", "title": "pkgmaintainermangler(1)", "description": "pkgmaintainermangler – change the Debian Maintainer field in a binary package during the build"}
+{"id": 410290, "section": "1", "name": "pkgsanitychecks", "url": "/docs/linux/man/1-pkgsanitychecks/", "title": "pkgsanitychecks(1)", "description": "pkgsanitychecks – run sanity checks on the package"}
+{"id": 410291, "section": "1", "name": "pkgstriptranslations", "url": "/docs/linux/man/1-pkgstriptranslations/", "title": "pkgstriptranslations(1)", "description": "pkgstriptranslations – extract translation files and remove gettext *.mo files from package build directories"}
+{"id": 410292, "section": "1", "name": "pkwalify", "url": "/docs/linux/man/1-pkwalify/", "title": "pkwalify(1)", "description": "pkwalify – Kwalify schema for data structures"}
+{"id": 410293, "section": "1", "name": "plakativ-gui", "url": "/docs/linux/man/1-plakativ-gui/", "title": "plakativ-gui(1)", "description": "plakativ – create posters and banners"}
+{"id": 410294, "section": "1", "name": "plakativ", "url": "/docs/linux/man/1-plakativ/", "title": "plakativ(1)", "description": "plakativ – create posters and banners"}
+{"id": 410295, "section": "1", "name": "planetsplitter-slim", "url": "/docs/linux/man/1-planetsplitter-slim/", "title": "planetsplitter-slim(1)", "description": "planetsplitter-slim – split OSM XML data into routino database"}
+{"id": 410296, "section": "1", "name": "planetsplitter", "url": "/docs/linux/man/1-planetsplitter/", "title": "planetsplitter(1)", "description": "planetsplitter – split OSM XML data into routino database"}
+{"id": 410297, "section": "1", "name": "plasma", "url": "/docs/linux/man/1-plasma/", "title": "plasma(1)", "description": "plasma – oozing plasma."}
+{"id": 410298, "section": "1", "name": "playbucket", "url": "/docs/linux/man/1-playbucket/", "title": "playbucket(1)", "description": "playbucket – plays the bucket corresponding to the specified file"}
+{"id": 410299, "section": "1", "name": "playwav", "url": "/docs/linux/man/1-playwav/", "title": "playwav(1)", "description": "playwav – Play an audio file to a Voicetronix hardware port"}
+{"id": 410300, "section": "1", "name": "plc", "url": "/docs/linux/man/1-plc/", "title": "plc(1)", "description": "plc – Qualcomm Atheros Powerline Toolkit: tools to manage and control HomePlug 1.0 and HomePlug AV devices"}
+{"id": 410301, "section": "1", "name": "plctool", "url": "/docs/linux/man/1-plctool/", "title": "plctool(1)", "description": "plctool – Qualcomm Atheros Panther/Lynx Powerline Device Manager"}
+{"id": 410302, "section": "1", "name": "please", "url": "/docs/linux/man/1-please/", "title": "please(1)", "description": "please – a tool for access elevation."}
+{"id": 410303, "section": "1", "name": "plookup", "url": "/docs/linux/man/1-plookup/", "title": "plookup(1)", "description": "plookup – lookup the value of keys posted using the PMIx_Publish API"}
+{"id": 410304, "section": "1", "name": "plot-constellations", "url": "/docs/linux/man/1-plot-constellations/", "title": "plot-constellations(1)", "description": "plot-constellations – Annotates images with constellations etc."}
+{"id": 410305, "section": "1", "name": "plot_rsr", "url": "/docs/linux/man/1-plot_rsr/", "title": "plot_rsr(1)", "description": "plot_rsr – plot relative spectral response for a given sensor band"}
+{"id": 410306, "section": "1", "name": "plotcon", "url": "/docs/linux/man/1-plotcon/", "title": "plotcon(1)", "description": "plotcon – Plot conservation of a sequence alignment"}
+{"id": 410307, "section": "1", "name": "plotcoveragevsidentity", "url": "/docs/linux/man/1-plotcoveragevsidentity/", "title": "plotCoverageVsIdentity(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 410308, "section": "1", "name": "plotcpm-erroffsets", "url": "/docs/linux/man/1-plotcpm-erroffsets/", "title": "plotcpm.erroffsets(1)", "description": "plotcpm.erroffsets – plot error offset data from Doris"}
+{"id": 410309, "section": "1", "name": "plotcpm", "url": "/docs/linux/man/1-plotcpm/", "title": "plotcpm(1)", "description": "plotcpm – program to plot data from Doris"}
+{"id": 410310, "section": "1", "name": "plothaps", "url": "/docs/linux/man/1-plothaps/", "title": "plotHaps(1)", "description": "plotHaps"}
+{"id": 410311, "section": "1", "name": "plotoffsets", "url": "/docs/linux/man/1-plotoffsets/", "title": "plotoffsets(1)", "description": "plotoffsets – program to plot offset vectors from Doris"}
+{"id": 410312, "section": "1", "name": "plotorf", "url": "/docs/linux/man/1-plotorf/", "title": "plotorf(1)", "description": "plotorf – Plot potential open reading frames in a nucleotide sequence"}
+{"id": 410313, "section": "1", "name": "plotquad", "url": "/docs/linux/man/1-plotquad/", "title": "plotquad(1)", "description": "plotquad – Draws polygons over images."}
+{"id": 410314, "section": "1", "name": "plotxy", "url": "/docs/linux/man/1-plotxy/", "title": "plotxy(1)", "description": "plotxy – plots circles, crosses, etc over images."}
+{"id": 410315, "section": "1", "name": "plpftp", "url": "/docs/linux/man/1-plpftp/", "title": "plpftp(1)", "description": "plpftp – FTP-like program for manipulating files on the Psion."}
+{"id": 410316, "section": "1", "name": "pm-helper", "url": "/docs/linux/man/1-pm-helper/", "title": "pm-helper(1)", "description": "pm-helper – helper to guide a developer through proposed-migration work"}
+{"id": 410317, "section": "1", "name": "pm-uninstall", "url": "/docs/linux/man/1-pm-uninstall/", "title": "pm-uninstall(1)", "description": "pm-uninstall – pmuninstall is a fast module uninstaller."}
+{"id": 410318, "section": "1", "name": "pmat-diff", "url": "/docs/linux/man/1-pmat-diff/", "title": "pmat-diff(1)", "description": "pmat-diff – print a list of SVs unique to each of two given files"}
+{"id": 410319, "section": "1", "name": "pmat", "url": "/docs/linux/man/1-pmat/", "title": "pmat(1)", "description": "pmat – Perl Memory Analysis Tool"}
+{"id": 410320, "section": "1", "name": "pmccabe", "url": "/docs/linux/man/1-pmccabe/", "title": "pmccabe(1)", "description": "pmccabe – calculate McCabe cyclomatic complexity or non-commented line counts for C and C++ programs"}
+{"id": 410321, "section": "1", "name": "pmg", "url": "/docs/linux/man/1-pmg/", "title": "pmg(1)", "description": "pmg – pymatgen"}
+{"id": 410322, "section": "1", "name": "pmix_info", "url": "/docs/linux/man/1-pmix_info/", "title": "pmix_info(1)", "description": "pmix_info – Display information about the PMIx installation"}
+{"id": 410323, "section": "1", "name": "pmixcc", "url": "/docs/linux/man/1-pmixcc/", "title": "pmixcc(1)", "description": "pmixcc – PMIx wrapper compiler"}
+{"id": 410324, "section": "1", "name": "pmrna", "url": "/docs/linux/man/1-pmrna/", "title": "pmrna(1)", "description": "pmrna – filter out all but the primary isoform from each gene of the input"}
+{"id": 410325, "section": "1", "name": "pmtop", "url": "/docs/linux/man/1-pmtop/", "title": "pmtop(1)", "description": "pcp-htop – interactive process viewer"}
+{"id": 410326, "section": "1", "name": "pmx485-test", "url": "/docs/linux/man/1-pmx485-test/", "title": "pmx485-test(1)", "description": "pmx485-test – Modbus communications testing with a Powermax Plasma Cutter"}
+{"id": 410327, "section": "1", "name": "pmx485", "url": "/docs/linux/man/1-pmx485/", "title": "pmx485(1)", "description": "pmx485 – Modbus communications with a Powermax Plasma Cutter."}
+{"id": 410328, "section": "1", "name": "pn53x-diagnose", "url": "/docs/linux/man/1-pn53x-diagnose/", "title": "pn53x-diagnose(1)", "description": "pn53x-diagnose – PN53x diagnose tool"}
+{"id": 410329, "section": "1", "name": "pn53x-sam", "url": "/docs/linux/man/1-pn53x-sam/", "title": "pn53x-sam(1)", "description": "pn53x-sam – PN53x SAM communication demonstration tool"}
+{"id": 410330, "section": "1", "name": "pn53x-tamashell", "url": "/docs/linux/man/1-pn53x-tamashell/", "title": "pn53x-tamashell(1)", "description": "pn53x-tamashell – PN53x TAMA communication demonstration shell"}
+{"id": 410331, "section": "1", "name": "pncconf", "url": "/docs/linux/man/1-pncconf/", "title": "pncconf(1)", "description": "pncconf – configuration wizard for Mesa cards"}
+{"id": 410332, "section": "1", "name": "pnetcdf_version", "url": "/docs/linux/man/1-pnetcdf_version/", "title": "pnetcdf_version(1)", "description": "pnetcdf_version – print the version information of PnetCDF library"}
+{"id": 410333, "section": "1", "name": "pnews", "url": "/docs/linux/man/1-pnews/", "title": "Pnews(1)", "description": "Pnews – a program for posting news articles"}
+{"id": 410334, "section": "1", "name": "png2ff", "url": "/docs/linux/man/1-png2ff/", "title": "png2ff(1)", "description": "png2ff – convert PNG to farbfeld"}
+{"id": 410335, "section": "1", "name": "png2pat", "url": "/docs/linux/man/1-png2pat/", "title": "png2pat(1)", "description": "png2pat – Converts an image file from PNG to PAT format."}
+{"id": 410336, "section": "1", "name": "pngchunkdesc", "url": "/docs/linux/man/1-pngchunkdesc/", "title": "pngchunkdesc(1)", "description": "pngchunkdesc – decode information embedded into a PNG chunk name"}
+{"id": 410337, "section": "1", "name": "pngchunks", "url": "/docs/linux/man/1-pngchunks/", "title": "pngchunks(1)", "description": "pngchunks – print information embedded into a PNG file"}
+{"id": 410338, "section": "1", "name": "pngcp", "url": "/docs/linux/man/1-pngcp/", "title": "pngcp(1)", "description": "pngcp – create a new PNG file, having changed some attributes"}
+{"id": 410339, "section": "1", "name": "pnginfo", "url": "/docs/linux/man/1-pnginfo/", "title": "pnginfo(1)", "description": "pnginfo – display information on the PNG files named"}
+{"id": 410340, "section": "1", "name": "pnginspect", "url": "/docs/linux/man/1-pnginspect/", "title": "pnginspect(1)", "description": "pnginspect – print contents of PNG files"}
+{"id": 410341, "section": "1", "name": "pngtobogl", "url": "/docs/linux/man/1-pngtobogl/", "title": "pngtobogl(1)", "description": "pngtobogl – Convert PNG image to bogl C file"}
+{"id": 410342, "section": "1", "name": "pngtogd", "url": "/docs/linux/man/1-pngtogd/", "title": "pngtogd(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 410343, "section": "1", "name": "pngtogd2", "url": "/docs/linux/man/1-pngtogd2/", "title": "pngtogd2(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 410344, "section": "1", "name": "pob-2250", "url": "/docs/linux/man/1-pob-2250/", "title": "pob-2250(1)", "description": "pob-2250 – receive RTP RFC 2250 MP3 streams"}
+{"id": 410345, "section": "1", "name": "pob-3119", "url": "/docs/linux/man/1-pob-3119/", "title": "pob-3119(1)", "description": "pob-3119 – receive RTP RFC 3119 MP3 streams"}
+{"id": 410346, "section": "1", "name": "pob-fec", "url": "/docs/linux/man/1-pob-fec/", "title": "pob-fec(1)", "description": "pob-fec – receive FEC MP3 streams"}
+{"id": 410347, "section": "1", "name": "poc-2250", "url": "/docs/linux/man/1-poc-2250/", "title": "poc-2250(1)", "description": "poc-2250 – send RTP RFC 2250 MP3 streams"}
+{"id": 410348, "section": "1", "name": "poc-3119", "url": "/docs/linux/man/1-poc-3119/", "title": "poc-3119(1)", "description": "poc-3119 – send RTP RFC 3119 MP3 streams"}
+{"id": 410349, "section": "1", "name": "poc-fec", "url": "/docs/linux/man/1-poc-fec/", "title": "poc-fec(1)", "description": "poc-fec – send FEC MP3 streams"}
+{"id": 410350, "section": "1", "name": "poc-http", "url": "/docs/linux/man/1-poc-http/", "title": "poc-http(1)", "description": "poc-http – send HTTP MP3 streams"}
+{"id": 410351, "section": "1", "name": "pocketsphinx", "url": "/docs/linux/man/1-pocketsphinx/", "title": "pocketsphinx(1)", "description": "pocketsphinx – Run speech recognition on audio data"}
+{"id": 410352, "section": "1", "name": "pocketsphinx_batch", "url": "/docs/linux/man/1-pocketsphinx_batch/", "title": "pocketsphinx_batch(1)", "description": "pocketsphinx_batch – Run speech recognition in batch mode"}
+{"id": 410353, "section": "1", "name": "pocketsphinx_lm_convert", "url": "/docs/linux/man/1-pocketsphinx_lm_convert/", "title": "pocketsphinx_lm_convert(1)", "description": "sphinx_lm_convert – Convert and manipulate language model files"}
+{"id": 410354, "section": "1", "name": "pocketsphinx_lm_eval", "url": "/docs/linux/man/1-pocketsphinx_lm_eval/", "title": "pocketsphinx_lm_eval(1)", "description": "pocketsphinx_lm_eval – Evaluate perplexity of a transcription"}
+{"id": 410355, "section": "1", "name": "pocketsphinx_mdef_convert", "url": "/docs/linux/man/1-pocketsphinx_mdef_convert/", "title": "pocketsphinx_mdef_convert(1)", "description": "pocketsphinx_mdef_convert – Convert text-format model definition files to and from PocketSphinx format"}
+{"id": 410356, "section": "1", "name": "pocketsphinx_pitch", "url": "/docs/linux/man/1-pocketsphinx_pitch/", "title": "pocketsphinx_pitch(1)", "description": "spocketphinx_pitch – Extract pitch from audio files"}
+{"id": 410357, "section": "1", "name": "pocklington", "url": "/docs/linux/man/1-pocklington/", "title": "pocklington(1)", "description": "pocklington – generate a Pocklington primality certificate for a prime number"}
+{"id": 410358, "section": "1", "name": "pod-minimumversion", "url": "/docs/linux/man/1-pod-minimumversion/", "title": "pod-minimumversion(1)", "description": "pod-minimumversion – report minimum Perl version for given POD"}
+{"id": 410359, "section": "1", "name": "pod2pandoc", "url": "/docs/linux/man/1-pod2pandoc/", "title": "pod2pandoc(1)", "description": "pod2pandoc – convert Pod to Pandoc document model"}
+{"id": 410360, "section": "1", "name": "pod2projdocs", "url": "/docs/linux/man/1-pod2projdocs/", "title": "pod2projdocs(1)", "description": "pod2projdocs – generates CPAN like project documents from pod."}
+{"id": 410361, "section": "1", "name": "pod2rst", "url": "/docs/linux/man/1-pod2rst/", "title": "pod2rst(1)", "description": "pod2rst – convert .pod files to .rst files"}
+{"id": 410362, "section": "1", "name": "pod2sdf", "url": "/docs/linux/man/1-pod2sdf/", "title": "pod2sdf(1)", "description": "pod2sdf – converts POD to SDF markup"}
+{"id": 410363, "section": "1", "name": "pod2thread", "url": "/docs/linux/man/1-pod2thread/", "title": "pod2thread(1)", "description": "pod2thread – Convert POD data to the HTML macro language thread."}
+{"id": 410364, "section": "1", "name": "pod2wiki", "url": "/docs/linux/man/1-pod2wiki/", "title": "pod2wiki(1)", "description": "pod2wiki – A utility to convert Pod documents to Wiki format."}
+{"id": 410365, "section": "1", "name": "pod2xhtml", "url": "/docs/linux/man/1-pod2xhtml/", "title": "pod2xhtml(1)", "description": "pod2xhtml – convert .pod files to .xhtml files"}
+{"id": 410366, "section": "1", "name": "podindex", "url": "/docs/linux/man/1-podindex/", "title": "podindex(1)", "description": "podindex – build index from pods"}
+{"id": 410367, "section": "1", "name": "pods2html", "url": "/docs/linux/man/1-pods2html/", "title": "pods2html(1)", "description": "pods2html – translate a tree of PODs to HTML"}
+{"id": 410368, "section": "1", "name": "podtree2html", "url": "/docs/linux/man/1-podtree2html/", "title": "podtree2html(1)", "description": "podtree2html – translate a POD to HTML"}
+{"id": 410369, "section": "1", "name": "poedit", "url": "/docs/linux/man/1-poedit/", "title": "poedit(1)", "description": "poedit – program to aid editing gettext po files"}
+{"id": 410370, "section": "1", "name": "poet", "url": "/docs/linux/man/1-poet/", "title": "poet(1)", "description": "poet – main Poet command-line interface"}
+{"id": 410371, "section": "1", "name": "poezio", "url": "/docs/linux/man/1-poezio/", "title": "poezio(1)", "description": "Poezio – a ncurses jabber client written in python"}
+{"id": 410372, "section": "1", "name": "poezio_gpg_export", "url": "/docs/linux/man/1-poezio_gpg_export/", "title": "poezio_gpg_export(1)", "description": "poezio_gpg_export – Print a key list for the Poezio GPG plugin"}
+{"id": 410373, "section": "1", "name": "poezio_logs", "url": "/docs/linux/man/1-poezio_logs/", "title": "poezio_logs(1)", "description": "poezio_logs – Display a Poezio log in a human-readable format"}
+{"id": 410374, "section": "1", "name": "pogg-http", "url": "/docs/linux/man/1-pogg-http/", "title": "pogg-http(1)", "description": "pogg-http – send HTTP OGG streams"}
+{"id": 410375, "section": "1", "name": "poke", "url": "/docs/linux/man/1-poke/", "title": "poke(1)", "description": "poke – The GNU extensible binary editor"}
+{"id": 410376, "section": "1", "name": "poked", "url": "/docs/linux/man/1-poked/", "title": "poked(1)", "description": "poked – The poke daemon"}
+{"id": 410377, "section": "1", "name": "pokefmt", "url": "/docs/linux/man/1-pokefmt/", "title": "pokefmt(1)", "description": "pokefmt – The poke templating system"}
+{"id": 410378, "section": "1", "name": "polar_channel_construction", "url": "/docs/linux/man/1-polar_channel_construction/", "title": "polar_channel_construction(1)", "description": "polar_channel_construction – Gnu Radio Polar Configurator"}
+{"id": 410379, "section": "1", "name": "policyd-client", "url": "/docs/linux/man/1-policyd-client/", "title": "policyd-client(1)", "description": "policyd-client – commandline client to query a policyd server"}
+{"id": 410380, "section": "1", "name": "policyd-spf", "url": "/docs/linux/man/1-policyd-spf/", "title": "policyd-spf(1)", "description": "policyd-spf – pure-Python Postfix policy daemon for SPF checking"}
+{"id": 410381, "section": "1", "name": "polish_clusters", "url": "/docs/linux/man/1-polish_clusters/", "title": "polish_clusters(1)", "description": "polish_clusters – Collection of tools to annotate genomes using long read transcriptomics data"}
+{"id": 410382, "section": "1", "name": "poly", "url": "/docs/linux/man/1-poly/", "title": "poly(1)", "description": "poly – the Poly/ML Standard ML implementation"}
