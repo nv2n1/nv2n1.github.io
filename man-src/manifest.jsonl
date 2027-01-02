@@ -115803,3 +115803,208 @@
 {"id": 410995, "section": "1", "name": "ragout-maf2synteny", "url": "/docs/linux/man/1-ragout-maf2synteny/", "title": "ragout-maf2synteny(1)", "description": "ragout-maf2synteny – Reference-Assisted Genome Ordering UTility"}
 {"id": 410996, "section": "1", "name": "ragout-overlap", "url": "/docs/linux/man/1-ragout-overlap/", "title": "ragout-overlap(1)", "description": "ragout-overlap – Reference-Assisted Genome Ordering UTility"}
 {"id": 410997, "section": "1", "name": "ragout", "url": "/docs/linux/man/1-ragout/", "title": "ragout(1)", "description": "ragout – Chromosome assembly with multiple references"}
+{"id": 410998, "section": "1", "name": "rahash2", "url": "/docs/linux/man/1-rahash2/", "title": "rahash2(1)", "description": "rahash2 – Block-Based Hashing, Encoding, and Encryption Utility"}
+{"id": 410999, "section": "1", "name": "randomfq", "url": "/docs/linux/man/1-randomfq/", "title": "randomFQ(1)", "description": "randomFQ – ea-utils: return random entries from the input fastq"}
+{"id": 411000, "section": "1", "name": "randomgenesample", "url": "/docs/linux/man/1-randomgenesample/", "title": "randomGeneSample(1)", "description": "addUnalignedIntervals – part of mauveAligner package alignmentProjector – part of mauveAligner package backbone_global_to_local - part of mauveAligner package bbAnalyze - part of mauveAligner package..."}
+{"id": 411001, "section": "1", "name": "rapatch2", "url": "/docs/linux/man/1-rapatch2/", "title": "rapatch2(1)", "description": "rapatch2 – binary patching utility"}
+{"id": 411002, "section": "1", "name": "rapl-info", "url": "/docs/linux/man/1-rapl-info/", "title": "rapl-info(1)", "description": "rapl-info – get RAPL configurations"}
+{"id": 411003, "section": "1", "name": "rapl-set", "url": "/docs/linux/man/1-rapl-set/", "title": "rapl-set(1)", "description": "rapl-set – set RAPL configurations"}
+{"id": 411004, "section": "1", "name": "raptor-build", "url": "/docs/linux/man/1-raptor-build/", "title": "raptor-build(1)", "description": "Raptor-build – A fast and space-efficient pre-filter for querying very large collections of nucleotide sequences."}
+{"id": 411005, "section": "1", "name": "raptor-layout", "url": "/docs/linux/man/1-raptor-layout/", "title": "raptor-layout(1)", "description": "Raptor-layout – A fast and space-efficient pre-filter for querying very large collections of nucleotide sequences."}
+{"id": 411006, "section": "1", "name": "raptor-prepare", "url": "/docs/linux/man/1-raptor-prepare/", "title": "raptor-prepare(1)", "description": "Raptor-prepare – A fast and space-efficient pre-filter for querying very large collections of nucleotide sequences."}
+{"id": 411007, "section": "1", "name": "raptor-search", "url": "/docs/linux/man/1-raptor-search/", "title": "raptor-search(1)", "description": "Raptor-search – A fast and space-efficient pre-filter for querying very large collections of nucleotide sequences."}
+{"id": 411008, "section": "1", "name": "raptor-upgrade", "url": "/docs/linux/man/1-raptor-upgrade/", "title": "raptor-upgrade(1)", "description": "Raptor-upgrade – A fast and space-efficient pre-filter for querying very large collections of nucleotide sequences."}
+{"id": 411009, "section": "1", "name": "raptor", "url": "/docs/linux/man/1-raptor/", "title": "raptor(1)", "description": "Raptor – A fast and space-efficient pre-filter for querying very large collections of nucleotide sequences."}
+{"id": 411010, "section": "1", "name": "rarun2", "url": "/docs/linux/man/1-rarun2/", "title": "rarun2(1)", "description": "rarun2 – radare2 utility to run programs in exotic environments"}
+{"id": 411011, "section": "1", "name": "rasign2", "url": "/docs/linux/man/1-rasign2/", "title": "rasign2(1)", "description": "rasign2 – radare2 signature management tool"}
+{"id": 411012, "section": "1", "name": "rasm2", "url": "/docs/linux/man/1-rasm2/", "title": "rasm2(1)", "description": "rasm2 – Radare2 Assembler and Disassembler Tool"}
+{"id": 411013, "section": "1", "name": "rasmol-classic", "url": "/docs/linux/man/1-rasmol-classic/", "title": "rasmol-classic(1)", "description": "rasmol – Molecular Graphics Visualisation Tool v2.7.5"}
+{"id": 411014, "section": "1", "name": "rasmol-gtk", "url": "/docs/linux/man/1-rasmol-gtk/", "title": "rasmol-gtk(1)", "description": "rasmol – Molecular Graphics Visualisation Tool v2.7.5"}
+{"id": 411015, "section": "1", "name": "rasmol", "url": "/docs/linux/man/1-rasmol/", "title": "rasmol(1)", "description": "rasmol – Molecular Graphics Visualisation Tool v2.7.5"}
+{"id": 411016, "section": "1", "name": "rastep", "url": "/docs/linux/man/1-rastep/", "title": "rastep(1)", "description": "rastep – (Raster3D Thermal Ellipsoid Program)"}
+{"id": 411017, "section": "1", "name": "raster2pgsql", "url": "/docs/linux/man/1-raster2pgsql/", "title": "raster2pgsql(1)", "description": "raster2pgsql – loads GDAL supported raster formats into a PostGIS raster table"}
+{"id": 411018, "section": "1", "name": "rasterizer", "url": "/docs/linux/man/1-rasterizer/", "title": "rasterizer(1)", "description": "rasterizer – SVG conversion"}
+{"id": 411019, "section": "1", "name": "ravc2", "url": "/docs/linux/man/1-ravc2/", "title": "ravc2(1)", "description": "ravc2 – Radare2 Version Control Interface"}
+{"id": 411020, "section": "1", "name": "raw2psf", "url": "/docs/linux/man/1-raw2psf/", "title": "raw2psf(1)", "description": "raw2psf – adds unicode mapping to given raw console font"}
+{"id": 411021, "section": "1", "name": "raw2wav", "url": "/docs/linux/man/1-raw2wav/", "title": "raw2wav(1)", "description": "raw2wav – Convert a file of raw audio samples to a wav format file"}
+{"id": 411022, "section": "1", "name": "raw_ethernet_burst_lat", "url": "/docs/linux/man/1-raw_ethernet_burst_lat/", "title": "raw_ethernet_burst_lat(1)", "description": "raw_ethernet_burst_lat – benchmarks for various types of infinabnd performance"}
+{"id": 411023, "section": "1", "name": "raw_ethernet_bw", "url": "/docs/linux/man/1-raw_ethernet_bw/", "title": "raw_ethernet_bw(1)", "description": "raw_ethernet_bw – benchmarks for various types of infinabnd performance"}
+{"id": 411024, "section": "1", "name": "raw_ethernet_fs_rate", "url": "/docs/linux/man/1-raw_ethernet_fs_rate/", "title": "raw_ethernet_fs_rate(1)", "description": "raw_ethernet_fs_rate – benchmarks for various types of infinabnd performance"}
+{"id": 411025, "section": "1", "name": "raw_ethernet_lat", "url": "/docs/linux/man/1-raw_ethernet_lat/", "title": "raw_ethernet_lat(1)", "description": "raw_ethernet_lat – benchmarks for various types of infinabnd performance"}
+{"id": 411026, "section": "1", "name": "raw_to_xgraph", "url": "/docs/linux/man/1-raw_to_xgraph/", "title": "raw_to_xgraph(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411027, "section": "1", "name": "rawtominc", "url": "/docs/linux/man/1-rawtominc/", "title": "rawtominc(1)", "description": "rawtominc – converts a stream of binary image data to a minc format file"}
+{"id": 411028, "section": "1", "name": "rax2", "url": "/docs/linux/man/1-rax2/", "title": "rax2(1)", "description": "rax2 – Radare2 Base Converter"}
+{"id": 411029, "section": "1", "name": "raxmlhpc-pthreads-avx", "url": "/docs/linux/man/1-raxmlhpc-pthreads-avx/", "title": "raxmlHPC-PTHREADS-AVX(1)", "description": "raxmlHPC – Randomized Axelerated Maximum Likelihood"}
+{"id": 411030, "section": "1", "name": "raxmlhpc", "url": "/docs/linux/man/1-raxmlhpc/", "title": "raxmlHPC(1)", "description": "raxmlHPC – Randomized Axelerated Maximum Likelihood"}
+{"id": 411031, "section": "1", "name": "razers", "url": "/docs/linux/man/1-razers/", "title": "razers(1)", "description": "razers – Fast Read Mapping with Sensitivity Control"}
+{"id": 411032, "section": "1", "name": "razers3", "url": "/docs/linux/man/1-razers3/", "title": "razers3(1)", "description": "razers3 – Faster, fully sensitive read mapping"}
+{"id": 411033, "section": "1", "name": "rbasm", "url": "/docs/linux/man/1-rbasm/", "title": "rbasm(1)", "description": "rbasm – local assemble fragments around restriction sites"}
+{"id": 411034, "section": "1", "name": "rbeautify", "url": "/docs/linux/man/1-rbeautify/", "title": "rbeautify(1)", "description": "ruby-beautify, rbeautify – CLI binary that will pretty up Ruby code"}
+{"id": 411035, "section": "1", "name": "rbenv-install", "url": "/docs/linux/man/1-rbenv-install/", "title": "rbenv-install(1)", "description": "ruby-build – Download, compile, and install a version of Ruby"}
+{"id": 411036, "section": "1", "name": "rbenv-uninstall", "url": "/docs/linux/man/1-rbenv-uninstall/", "title": "rbenv-uninstall(1)", "description": "ruby-build – Download, compile, and install a version of Ruby"}
+{"id": 411037, "section": "1", "name": "rcdn", "url": "/docs/linux/man/1-rcdn/", "title": "rcdn(1)", "description": "rcdn – remove dotfiles as managed by rcm"}
+{"id": 411038, "section": "1", "name": "rconclt", "url": "/docs/linux/man/1-rconclt/", "title": "rconclt(1)", "description": "rconclt – Client implementation for RCON protocol"}
+{"id": 411039, "section": "1", "name": "rcongui", "url": "/docs/linux/man/1-rcongui/", "title": "rcongui(1)", "description": "rcongui – Client implementation for RCON protocol"}
+{"id": 411040, "section": "1", "name": "rconshell", "url": "/docs/linux/man/1-rconshell/", "title": "rconshell(1)", "description": "rconshell – Client implementation for RCON protocol"}
+{"id": 411041, "section": "1", "name": "rcs-checkin-xemacs21", "url": "/docs/linux/man/1-rcs-checkin-xemacs21/", "title": "rcs-checkin.xemacs21(1)", "description": "rcs-checkin – accepts any number of file arguments and checks them into RCS"}
+{"id": 411042, "section": "1", "name": "rcup", "url": "/docs/linux/man/1-rcup/", "title": "rcup(1)", "description": "rcup – update and install dotfiles managed by rcm"}
+{"id": 411043, "section": "1", "name": "rd6", "url": "/docs/linux/man/1-rd6/", "title": "rd6(1)", "description": "rd6 – A security assessment tool for attack vectors based on ICMPv6 Redirect messages"}
+{"id": 411044, "section": "1", "name": "rdaj", "url": "/docs/linux/man/1-rdaj/", "title": "rdaj(1)", "description": "rdaj – echo the journal entry Athena/Artemis projects to the screen"}
+{"id": 411045, "section": "1", "name": "rdebsums", "url": "/docs/linux/man/1-rdebsums/", "title": "rdebsums(1)", "description": "rdebsums – a recursive debsums"}
+{"id": 411046, "section": "1", "name": "rdf2dot", "url": "/docs/linux/man/1-rdf2dot/", "title": "rdf2dot(1)", "description": "rdf2dot – A commandline tool for drawing RDF graphs in Graphviz DOT format"}
+{"id": 411047, "section": "1", "name": "rdfgraphisomorphism", "url": "/docs/linux/man/1-rdfgraphisomorphism/", "title": "rdfgraphisomorphism(1)", "description": "rdfgraphisomorphism: – A commandline tool for testing if RDF graphs are isomorpic"}
+{"id": 411048, "section": "1", "name": "rdfns", "url": "/docs/linux/man/1-rdfns/", "title": "rdfns(1)", "description": "rdfns"}
+{"id": 411049, "section": "1", "name": "rdfpipe", "url": "/docs/linux/man/1-rdfpipe/", "title": "rdfpipe(1)", "description": "rdfpipe: – parsing RDF in different formats and serializing the resulting graph to a chosen format"}
+{"id": 411050, "section": "1", "name": "rdfs2dot", "url": "/docs/linux/man/1-rdfs2dot/", "title": "rdfs2dot(1)", "description": "rdfs2dot – A commandline tool for drawing RDFS Class diagrams in Graphviz DOT format"}
+{"id": 411051, "section": "1", "name": "rdsquashfs", "url": "/docs/linux/man/1-rdsquashfs/", "title": "rdsquashfs(1)", "description": "rdsquashfs – tool to examine or uncompress SquashFS filesystems"}
+{"id": 411052, "section": "1", "name": "re-pcr", "url": "/docs/linux/man/1-re-pcr/", "title": "re-PCR(1)", "description": "re-PCR – Find sequence tagged sites (STS) in DNA sequences"}
+{"id": 411053, "section": "1", "name": "read_data_file_ccrs", "url": "/docs/linux/man/1-read_data_file_ccrs/", "title": "read_data_file_ccrs(1)", "description": "error – read_data_file_ccrs"}
+{"id": 411054, "section": "1", "name": "read_data_file_dpaf", "url": "/docs/linux/man/1-read_data_file_dpaf/", "title": "read_data_file_dpaf(1)", "description": "error – read_data_file_dpaf"}
+{"id": 411055, "section": "1", "name": "read_sarleader_dpaf", "url": "/docs/linux/man/1-read_sarleader_dpaf/", "title": "read_sarleader_dpaf(1)", "description": "read_sarleader_dpaf – Read DPAF SAR leader file"}
+{"id": 411056, "section": "1", "name": "readbin", "url": "/docs/linux/man/1-readbin/", "title": "readbin(1)", "description": "readbin – ATLC's binary file information provider"}
+{"id": 411057, "section": "1", "name": "readbuffer", "url": "/docs/linux/man/1-readbuffer/", "title": "readbuffer(1)", "description": "readbuffer – read input from devices which don't like constant stopping and starting"}
+{"id": 411058, "section": "1", "name": "readdvd", "url": "/docs/linux/man/1-readdvd/", "title": "readdvd(1)", "description": "readdvd – is creating an image of your source dvd media or medias even if it has / they have corrupted blocks"}
+{"id": 411059, "section": "1", "name": "readms", "url": "/docs/linux/man/1-readms/", "title": "readms(1)", "description": "readms – Read one or more MeasurementSets"}
+{"id": 411060, "section": "1", "name": "readpdf", "url": "/docs/linux/man/1-readpdf/", "title": "readpdf(1)", "description": "readpdf – Read a PDF document"}
+{"id": 411061, "section": "1", "name": "readpe", "url": "/docs/linux/man/1-readpe/", "title": "readpe(1)", "description": "readpe – displays information about PE files"}
+{"id": 411062, "section": "1", "name": "realcsh-c", "url": "/docs/linux/man/1-realcsh-c/", "title": "realcsh.c(1)", "description": "realcsh.c – A shell for running C code"}
+{"id": 411063, "section": "1", "name": "realcxxsh-cc", "url": "/docs/linux/man/1-realcxxsh-cc/", "title": "realcxxsh.cc(1)", "description": "realcxxsh.c – A shell for running C++ code"}
+{"id": 411064, "section": "1", "name": "realignpolishes", "url": "/docs/linux/man/1-realignpolishes/", "title": "realignPolishes(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 411065, "section": "1", "name": "reapr-break", "url": "/docs/linux/man/1-reapr-break/", "title": "reapr-break(1)", "description": "reapr-break – make broken assembly via REAPR"}
+{"id": 411066, "section": "1", "name": "reapr-facheck", "url": "/docs/linux/man/1-reapr-facheck/", "title": "reapr-facheck(1)", "description": "reapr-facheck – checks IDs in fasta file"}
+{"id": 411067, "section": "1", "name": "reapr-gapresize", "url": "/docs/linux/man/1-reapr-gapresize/", "title": "reapr-gapresize(1)", "description": "reapr-gapresize – calculates gap sizes based on read mapping"}
+{"id": 411068, "section": "1", "name": "reapr-perfectfrombam", "url": "/docs/linux/man/1-reapr-perfectfrombam/", "title": "reapr-perfectfrombam(1)", "description": "reapr-perfectfrombam – generate perfect mapping plots from a bam file"}
+{"id": 411069, "section": "1", "name": "reapr-perfectmap", "url": "/docs/linux/man/1-reapr-perfectmap/", "title": "reapr-perfectmap(1)", "description": "reapr-perfectmap – make perfect uniquely mapping plot files"}
+{"id": 411070, "section": "1", "name": "reapr-pipeline", "url": "/docs/linux/man/1-reapr-pipeline/", "title": "reapr-pipeline(1)", "description": "reapr-pipeline – run the REAPR pipeline"}
+{"id": 411071, "section": "1", "name": "reapr-plots", "url": "/docs/linux/man/1-reapr-plots/", "title": "reapr-plots(1)", "description": "reapr-plots – makes Artemis plot files for a given contig"}
+{"id": 411072, "section": "1", "name": "reapr-preprocess", "url": "/docs/linux/man/1-reapr-preprocess/", "title": "reapr-preprocess(1)", "description": "reapr-preprocess – preprocess files for REAPR run"}
+{"id": 411073, "section": "1", "name": "reapr-score", "url": "/docs/linux/man/1-reapr-score/", "title": "reapr-score(1)", "description": "reapr-score – calculate scores and assembly errors"}
+{"id": 411074, "section": "1", "name": "reapr-seqrename", "url": "/docs/linux/man/1-reapr-seqrename/", "title": "reapr-seqrename(1)", "description": "reapr-seqrename – renames all sequences in a BAM file"}
+{"id": 411075, "section": "1", "name": "reapr-smaltmap", "url": "/docs/linux/man/1-reapr-smaltmap/", "title": "reapr-smaltmap(1)", "description": "reapr-smaltmap – map read pairs using SMALT"}
+{"id": 411076, "section": "1", "name": "reapr-stats", "url": "/docs/linux/man/1-reapr-stats/", "title": "reapr-stats(1)", "description": "reapr-stats – generate REAPR stats from a BAM file"}
+{"id": 411077, "section": "1", "name": "reapr-summary", "url": "/docs/linux/man/1-reapr-summary/", "title": "reapr-summary(1)", "description": "reapr-summary – make REAPR summary stats file"}
+{"id": 411078, "section": "1", "name": "reapr", "url": "/docs/linux/man/1-reapr/", "title": "reapr(1)", "description": "reapr – universal tool for genome assembly evaluation"}
+{"id": 411079, "section": "1", "name": "rearrange-pl", "url": "/docs/linux/man/1-rearrange-pl/", "title": "rearrange.pl(1)", "description": "rearrange.pl – rearrange an anchors file according to some rules"}
+{"id": 411080, "section": "1", "name": "rebaseextract", "url": "/docs/linux/man/1-rebaseextract/", "title": "rebaseextract(1)", "description": "rebaseextract – Process the REBASE database for use by restriction enzyme applications"}
+{"id": 411081, "section": "1", "name": "rec2bin", "url": "/docs/linux/man/1-rec2bin/", "title": "rec2bin(1)", "description": "rec2bin – converts biosignal data into a header file in ASCII format, and a binary file for every channel."}
+{"id": 411082, "section": "1", "name": "rec2csv", "url": "/docs/linux/man/1-rec2csv/", "title": "rec2csv(1)", "description": "rec2csv – rec to csv converter"}
+{"id": 411083, "section": "1", "name": "recc", "url": "/docs/linux/man/1-recc/", "title": "recc(1)", "description": "recc – recc"}
+{"id": 411084, "section": "1", "name": "recdel", "url": "/docs/linux/man/1-recdel/", "title": "recdel(1)", "description": "recdel – remove records from a recfile"}
+{"id": 411085, "section": "1", "name": "recfix", "url": "/docs/linux/man/1-recfix/", "title": "recfix(1)", "description": "recfix – check a recfile for errors"}
+{"id": 411086, "section": "1", "name": "recfmt", "url": "/docs/linux/man/1-recfmt/", "title": "recfmt(1)", "description": "recfmt – apply a template to records"}
+{"id": 411087, "section": "1", "name": "recinf", "url": "/docs/linux/man/1-recinf/", "title": "recinf(1)", "description": "recinf – print information about a recfile"}
+{"id": 411088, "section": "1", "name": "recins", "url": "/docs/linux/man/1-recins/", "title": "recins(1)", "description": "recins – insert records in a recfile"}
+{"id": 411089, "section": "1", "name": "recoder", "url": "/docs/linux/man/1-recoder/", "title": "recoder(1)", "description": "recoder – Find restriction sites to remove (mutate) with no translation change"}
+{"id": 411090, "section": "1", "name": "recoll", "url": "/docs/linux/man/1-recoll/", "title": "recoll(1)", "description": "recoll – user interface for the Recoll full text search system"}
+{"id": 411091, "section": "1", "name": "recollindex", "url": "/docs/linux/man/1-recollindex/", "title": "recollindex(1)", "description": "recollindex – indexing command for the Recoll full text search system"}
+{"id": 411092, "section": "1", "name": "recollq", "url": "/docs/linux/man/1-recollq/", "title": "recollq(1)", "description": "recollq – command line / standard output Recoll query command."}
+{"id": 411093, "section": "1", "name": "recon-cli", "url": "/docs/linux/man/1-recon-cli/", "title": "recon-cli(1)", "description": "recon-cli – Allow the use of recon-ng from the command line"}
+{"id": 411094, "section": "1", "name": "recon-ng", "url": "/docs/linux/man/1-recon-ng/", "title": "recon-ng(1)", "description": "recon-ng – Web Reconnaissance framework"}
+{"id": 411095, "section": "1", "name": "recon-web", "url": "/docs/linux/man/1-recon-web/", "title": "recon-web(1)", "description": "recon-web – web-based user interface for Recon-ng."}
+{"id": 411096, "section": "1", "name": "recon", "url": "/docs/linux/man/1-recon/", "title": "recon(1)", "description": "recon – Check if LAM can be started."}
+{"id": 411097, "section": "1", "name": "recoverjpeg", "url": "/docs/linux/man/1-recoverjpeg/", "title": "recoverjpeg(1)", "description": "recoverjpeg – recover jpeg pictures from a filesystem image"}
+{"id": 411098, "section": "1", "name": "recovermov", "url": "/docs/linux/man/1-recovermov/", "title": "recovermov(1)", "description": "recovermov – recover movies from a filesystem image"}
+{"id": 411099, "section": "1", "name": "recsel", "url": "/docs/linux/man/1-recsel/", "title": "recsel(1)", "description": "recsel – print records from a recfile"}
+{"id": 411100, "section": "1", "name": "recset", "url": "/docs/linux/man/1-recset/", "title": "recset(1)", "description": "recset – manipulate fields in a recfile"}
+{"id": 411101, "section": "1", "name": "recwav", "url": "/docs/linux/man/1-recwav/", "title": "recwav(1)", "description": "recwav – Record an audio file from a Voicetronix hardware port"}
+{"id": 411102, "section": "1", "name": "recycler", "url": "/docs/linux/man/1-recycler/", "title": "Recycler(1)", "description": "GWorkspace – GNUstep Workspace Manager"}
+{"id": 411103, "section": "1", "name": "redata", "url": "/docs/linux/man/1-redata/", "title": "redata(1)", "description": "redata – Retrieve information from REBASE restriction enzyme database"}
+{"id": 411104, "section": "1", "name": "redcarpet", "url": "/docs/linux/man/1-redcarpet/", "title": "redcarpet(1)", "description": "redcarpet – Markdown prosessing like butterflies and popcorn"}
+{"id": 411105, "section": "1", "name": "reduce-font", "url": "/docs/linux/man/1-reduce-font/", "title": "reduce-font(1)", "description": "reduce-font – reduce a font to a set of glyphs"}
+{"id": 411106, "section": "1", "name": "redund", "url": "/docs/linux/man/1-redund/", "title": "redund(1)", "description": "redund"}
+{"id": 411107, "section": "1", "name": "refeature", "url": "/docs/linux/man/1-refeature/", "title": "refeature(1)", "description": "refeature – Read a file representing a set of features, optionally"}
+{"id": 411108, "section": "1", "name": "reformat-sh", "url": "/docs/linux/man/1-reformat-sh/", "title": "reformat.sh(1)", "description": "reformat.sh – Reformats reads between fasta/fastq/scarf/fasta+qual/sam, interleaved/paired, and ASCII-33/64"}
+{"id": 411109, "section": "1", "name": "reformat_output", "url": "/docs/linux/man/1-reformat_output/", "title": "reformat_output(1)", "description": "reformat_output – reformats output for easier reading as tsv"}
+{"id": 411110, "section": "1", "name": "regina", "url": "/docs/linux/man/1-regina/", "title": "regina(1)", "description": "regina – The Regina Rexx Interpreter"}
+{"id": 411111, "section": "1", "name": "register-ukui-session-service", "url": "/docs/linux/man/1-register-ukui-session-service/", "title": "register-ukui-session-service(1)", "description": "register-ukui-session-service – Register services for UKUI session management"}
+{"id": 411112, "section": "1", "name": "register-ukui-system-service", "url": "/docs/linux/man/1-register-ukui-system-service/", "title": "register-ukui-system-service(1)", "description": "register-ukui-system-service – UKUI system service registration"}
+{"id": 411113, "section": "1", "name": "reglookup-recover", "url": "/docs/linux/man/1-reglookup-recover/", "title": "reglookup-recover(1)", "description": "reglookup-recover – Windows NT+ registry deleted data recovery tool"}
+{"id": 411114, "section": "1", "name": "reglookup-timeline", "url": "/docs/linux/man/1-reglookup-timeline/", "title": "reglookup-timeline(1)", "description": "reglookup-timeline – Windows NT+ registry MTIME timeline generator"}
+{"id": 411115, "section": "1", "name": "reglookup", "url": "/docs/linux/man/1-reglookup/", "title": "reglookup(1)", "description": "reglookup – Windows NT+ registry reader/lookup tool"}
+{"id": 411116, "section": "1", "name": "regorge", "url": "/docs/linux/man/1-regorge/", "title": "regorge(1)", "description": "spew – measures I/O performance and/or generates I/O load"}
+{"id": 411117, "section": "1", "name": "regtest", "url": "/docs/linux/man/1-regtest/", "title": "regtest(1)", "description": "gcpegg – Global Consciousness Project REG Software"}
+{"id": 411118, "section": "1", "name": "reify", "url": "/docs/linux/man/1-reify/", "title": "reify(1)", "description": "reify – a small utility that reifies logic programs"}
+{"id": 411119, "section": "1", "name": "rem", "url": "/docs/linux/man/1-rem/", "title": "rem(1)", "description": "rem – Invoke Remind with a default filename"}
+{"id": 411120, "section": "1", "name": "rem2html", "url": "/docs/linux/man/1-rem2html/", "title": "rem2html(1)", "description": "rem2html – Convert the output of \"remind -pp\" or \"remind -ppp\" to HTML"}
+{"id": 411121, "section": "1", "name": "rem2pdf", "url": "/docs/linux/man/1-rem2pdf/", "title": "rem2pdf(1)", "description": "rem2pdf – draw a PDF, SVG or PostScript calendar from Remind output"}
+{"id": 411122, "section": "1", "name": "rem2ps", "url": "/docs/linux/man/1-rem2ps/", "title": "rem2ps(1)", "description": "rem2ps – draw a PostScript calendar from Remind output"}
+{"id": 411123, "section": "1", "name": "remap", "url": "/docs/linux/man/1-remap/", "title": "remap(1)", "description": "remap – Display restriction enzyme binding sites in a nucleotide sequence"}
+{"id": 411124, "section": "1", "name": "remaster-compose", "url": "/docs/linux/man/1-remaster-compose/", "title": "remaster-compose(1)", "description": "remaster-compose – iso composition tool of remaster-iso"}
+{"id": 411125, "section": "1", "name": "remaster-extract", "url": "/docs/linux/man/1-remaster-extract/", "title": "remaster-extract(1)", "description": "remaster-extract – iso extraction tool of remaster-iso"}
+{"id": 411126, "section": "1", "name": "remaster-squashfs-editor", "url": "/docs/linux/man/1-remaster-squashfs-editor/", "title": "remaster-squashfs-editor(1)", "description": "remaster-squashfs-editor – iso filesystem.squashfs editor tool of remaster-iso"}
+{"id": 411127, "section": "1", "name": "remind", "url": "/docs/linux/man/1-remind/", "title": "remind(1)", "description": "remind – a sophisticated reminder service"}
+{"id": 411128, "section": "1", "name": "remove-duplicates", "url": "/docs/linux/man/1-remove-duplicates/", "title": "remove-duplicates(1)", "description": "remove-duplicates – remove duplicates of the same file in the current directory"}
+{"id": 411129, "section": "1", "name": "remove_tradis_tags", "url": "/docs/linux/man/1-remove_tradis_tags/", "title": "remove_tradis_tags(1)", "description": "remove_tags – remove user specified tags from start of fastq sequences"}
+{"id": 411130, "section": "1", "name": "removedup", "url": "/docs/linux/man/1-removedup/", "title": "removeDup(1)", "description": "removeDup – toolkit for processing next-gen sequencing data"}
+{"id": 411131, "section": "1", "name": "removeduplicate", "url": "/docs/linux/man/1-removeduplicate/", "title": "removeDuplicate(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 411132, "section": "1", "name": "removepcrfrommipe", "url": "/docs/linux/man/1-removepcrfrommipe/", "title": "removePcrFromMipe(1)", "description": "removePcrFromMipe.pl – Removes PCR data from MIPE file based on MIPE version v0.7 arguments: * mipe_file * STDIN: PCR ID"}
+{"id": 411133, "section": "1", "name": "removesbefrommipe", "url": "/docs/linux/man/1-removesbefrommipe/", "title": "removeSbeFromMipe(1)", "description": "removeSbeFromMipe.pl – Removes SBE data from MIPE file based on MIPE version v0.9 arguments: * mipe_file * STDIN: tab-delimited list of data, in the following order: PCR ID, SNP ID, SBE ID"}
+{"id": 411134, "section": "1", "name": "removesnpfrommipe", "url": "/docs/linux/man/1-removesnpfrommipe/", "title": "removeSnpFromMipe(1)", "description": "removeSnpFromMipe.pl – Removes SNP data from MIPE file based on MIPE version v0.9 arguments: * mipe_file * STDIN: tab-delimited list of data, in the following order: PCR ID, SNP ID"}
+{"id": 411135, "section": "1", "name": "render", "url": "/docs/linux/man/1-render/", "title": "render(1)", "description": "render – Raster3D molecular graphics package rendering program"}
+{"id": 411136, "section": "1", "name": "render_expired", "url": "/docs/linux/man/1-render_expired/", "title": "render_expired(1)", "description": "render_expired – expires a list of map tiles so that they get re-rendered."}
+{"id": 411137, "section": "1", "name": "render_list", "url": "/docs/linux/man/1-render_list/", "title": "render_list(1)", "description": "render_list – renders a list of map tiles by sending requests to a rendering daemon."}
+{"id": 411138, "section": "1", "name": "render_old", "url": "/docs/linux/man/1-render_old/", "title": "render_old(1)", "description": "render_old – renders a list of map tiles by sending requests to a rendering daemon."}
+{"id": 411139, "section": "1", "name": "render_speedtest", "url": "/docs/linux/man/1-render_speedtest/", "title": "render_speedtest(1)", "description": "render_speedtest – Benchmark tile rendering with renderd."}
+{"id": 411140, "section": "1", "name": "renderd", "url": "/docs/linux/man/1-renderd/", "title": "renderd(1)", "description": "renderd – Rendering daemon for rendering OpenStreetMap tiles."}
+{"id": 411141, "section": "1", "name": "renderpdf", "url": "/docs/linux/man/1-renderpdf/", "title": "renderpdf(1)", "description": "renderpdf – Applies a renderer to one or more PDF pages"}
+{"id": 411142, "section": "1", "name": "reordertp", "url": "/docs/linux/man/1-reordertp/", "title": "reordertp(1)", "description": "reordertp – Reorders incoming packets and reconstitutes the original RTP stream."}
+{"id": 411143, "section": "1", "name": "rep-config", "url": "/docs/linux/man/1-rep-config/", "title": "rep-config(1)", "description": "rep-config – script to get information about the installed version of LIBREP"}
+{"id": 411144, "section": "1", "name": "rep-remote", "url": "/docs/linux/man/1-rep-remote/", "title": "rep-remote(1)", "description": "rep-remote – provides a protocol for executing all of librep's file operations on that host"}
+{"id": 411145, "section": "1", "name": "rep-xgettext", "url": "/docs/linux/man/1-rep-xgettext/", "title": "rep-xgettext(1)", "description": "rep-xgettext – extract i18n strings from lisp scripts."}
+{"id": 411146, "section": "1", "name": "rep", "url": "/docs/linux/man/1-rep/", "title": "rep(1)", "description": "rep – Librep Interpreter"}
+{"id": 411147, "section": "1", "name": "repair", "url": "/docs/linux/man/1-repair/", "title": "repair(1)", "description": "repair – toolkit for processing next-gen sequencing data"}
+{"id": 411148, "section": "1", "name": "repcover", "url": "/docs/linux/man/1-repcover/", "title": "REPcover(1)", "description": "dascrubber – alignment-based scrubbing pipeline for DNA sequencing reads"}
+{"id": 411149, "section": "1", "name": "repdoc", "url": "/docs/linux/man/1-repdoc/", "title": "repdoc(1)", "description": "repdoc – strip doc-strings from C source."}
+{"id": 411150, "section": "1", "name": "repeat-match", "url": "/docs/linux/man/1-repeat-match/", "title": "repeat-match(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 411151, "section": "1", "name": "repeatmasker-recon", "url": "/docs/linux/man/1-repeatmasker-recon/", "title": "repeatmasker-recon(1)", "description": "repeatmasker-recon – finds repeat families from biological sequences"}
+{"id": 411152, "section": "1", "name": "repeatoire", "url": "/docs/linux/man/1-repeatoire/", "title": "repeatoire(1)", "description": "repeatoire – part of mauveAligner package"}
+{"id": 411153, "section": "1", "name": "repeats2anchors-pl", "url": "/docs/linux/man/1-repeats2anchors-pl/", "title": "repeats2anchors.pl(1)", "description": "repeats2anchors.pl – generates a phony alignment (suitable for graphing) out of a .repeats file"}
+{"id": 411154, "section": "1", "name": "repeatviz-pl", "url": "/docs/linux/man/1-repeatviz-pl/", "title": "repeatviz.pl(1)", "description": "repeatviz.pl – visualize a bunch of repeats using graphviz"}
+{"id": 411155, "section": "1", "name": "replacekey", "url": "/docs/linux/man/1-replacekey/", "title": "replacekey(1)", "description": "replacekey – replace keywords in a FITS header"}
+{"id": 411156, "section": "1", "name": "replacepdfobj", "url": "/docs/linux/man/1-replacepdfobj/", "title": "replacepdfobj(1)", "description": "replacepdfobj – Copy a metadata object from one PDF to another"}
+{"id": 411157, "section": "1", "name": "replica_exchange", "url": "/docs/linux/man/1-replica_exchange/", "title": "replica_exchange(1)", "description": "replica_exchange – Work Queue application for running replica exchange simulations using ProtoMol"}
+{"id": 411158, "section": "1", "name": "reply", "url": "/docs/linux/man/1-reply/", "title": "reply(1)", "description": "reply – read, eval, print, loop, yay!"}
+{"id": 411159, "section": "1", "name": "repo-abandon", "url": "/docs/linux/man/1-repo-abandon/", "title": "repo-abandon(1)", "description": "repo – repo abandon – manual page for repo abandon"}
+{"id": 411160, "section": "1", "name": "repo-branch", "url": "/docs/linux/man/1-repo-branch/", "title": "repo-branch(1)", "description": "repo – repo branches – manual page for repo branches"}
+{"id": 411161, "section": "1", "name": "repo-branches", "url": "/docs/linux/man/1-repo-branches/", "title": "repo-branches(1)", "description": "repo – repo branches – manual page for repo branches"}
+{"id": 411162, "section": "1", "name": "repo-checkout", "url": "/docs/linux/man/1-repo-checkout/", "title": "repo-checkout(1)", "description": "repo – repo checkout – manual page for repo checkout"}
+{"id": 411163, "section": "1", "name": "repo-cherry-pick", "url": "/docs/linux/man/1-repo-cherry-pick/", "title": "repo-cherry-pick(1)", "description": "repo – repo cherry-pick – manual page for repo cherry-pick"}
+{"id": 411164, "section": "1", "name": "repo-diff", "url": "/docs/linux/man/1-repo-diff/", "title": "repo-diff(1)", "description": "repo – repo diff – manual page for repo diff"}
+{"id": 411165, "section": "1", "name": "repo-diffmanifests", "url": "/docs/linux/man/1-repo-diffmanifests/", "title": "repo-diffmanifests(1)", "description": "repo – repo diffmanifests – manual page for repo diffmanifests"}
+{"id": 411166, "section": "1", "name": "repo-download", "url": "/docs/linux/man/1-repo-download/", "title": "repo-download(1)", "description": "repo – repo download – manual page for repo download"}
+{"id": 411167, "section": "1", "name": "repo-forall", "url": "/docs/linux/man/1-repo-forall/", "title": "repo-forall(1)", "description": "repo – repo forall – manual page for repo forall"}
+{"id": 411168, "section": "1", "name": "repo-gc", "url": "/docs/linux/man/1-repo-gc/", "title": "repo-gc(1)", "description": "repo – repo gc – manual page for repo gc"}
+{"id": 411169, "section": "1", "name": "repo-grep", "url": "/docs/linux/man/1-repo-grep/", "title": "repo-grep(1)", "description": "repo – repo grep – manual page for repo grep"}
+{"id": 411170, "section": "1", "name": "repo-help", "url": "/docs/linux/man/1-repo-help/", "title": "repo-help(1)", "description": "repo – repo help – manual page for repo help"}
+{"id": 411171, "section": "1", "name": "repo-info", "url": "/docs/linux/man/1-repo-info/", "title": "repo-info(1)", "description": "repo – repo info – manual page for repo info"}
+{"id": 411172, "section": "1", "name": "repo-init", "url": "/docs/linux/man/1-repo-init/", "title": "repo-init(1)", "description": "repo – repo init – manual page for repo init"}
+{"id": 411173, "section": "1", "name": "repo-list", "url": "/docs/linux/man/1-repo-list/", "title": "repo-list(1)", "description": "repo – repo list – manual page for repo list"}
+{"id": 411174, "section": "1", "name": "repo-manifest", "url": "/docs/linux/man/1-repo-manifest/", "title": "repo-manifest(1)", "description": "repo – repo manifest – manual page for repo manifest"}
+{"id": 411175, "section": "1", "name": "repo-overview", "url": "/docs/linux/man/1-repo-overview/", "title": "repo-overview(1)", "description": "repo – repo overview – manual page for repo overview"}
+{"id": 411176, "section": "1", "name": "repo-prune", "url": "/docs/linux/man/1-repo-prune/", "title": "repo-prune(1)", "description": "repo – repo prune – manual page for repo prune"}
+{"id": 411177, "section": "1", "name": "repo-rebase", "url": "/docs/linux/man/1-repo-rebase/", "title": "repo-rebase(1)", "description": "repo – repo rebase – manual page for repo rebase"}
+{"id": 411178, "section": "1", "name": "repo-selfupdate", "url": "/docs/linux/man/1-repo-selfupdate/", "title": "repo-selfupdate(1)", "description": "repo – repo selfupdate – manual page for repo selfupdate"}
+{"id": 411179, "section": "1", "name": "repo-smartsync", "url": "/docs/linux/man/1-repo-smartsync/", "title": "repo-smartsync(1)", "description": "repo – repo smartsync – manual page for repo smartsync"}
+{"id": 411180, "section": "1", "name": "repo-stage", "url": "/docs/linux/man/1-repo-stage/", "title": "repo-stage(1)", "description": "repo – repo stage – manual page for repo stage"}
+{"id": 411181, "section": "1", "name": "repo-start", "url": "/docs/linux/man/1-repo-start/", "title": "repo-start(1)", "description": "repo – repo start – manual page for repo start"}
+{"id": 411182, "section": "1", "name": "repo-status", "url": "/docs/linux/man/1-repo-status/", "title": "repo-status(1)", "description": "repo – repo status – manual page for repo status"}
+{"id": 411183, "section": "1", "name": "repo-sync", "url": "/docs/linux/man/1-repo-sync/", "title": "repo-sync(1)", "description": "repo – repo sync – manual page for repo sync"}
+{"id": 411184, "section": "1", "name": "repo-upload", "url": "/docs/linux/man/1-repo-upload/", "title": "repo-upload(1)", "description": "repo – repo upload – manual page for repo upload"}
+{"id": 411185, "section": "1", "name": "repo-version", "url": "/docs/linux/man/1-repo-version/", "title": "repo-version(1)", "description": "repo – repo version – manual page for repo version"}
+{"id": 411186, "section": "1", "name": "report-cgi", "url": "/docs/linux/man/1-report-cgi/", "title": "report.cgi(1)", "description": "report.cgi – CGI front-end to xymongen reporting"}
+{"id": 411187, "section": "1", "name": "reportalignmentdifferences", "url": "/docs/linux/man/1-reportalignmentdifferences/", "title": "reportAlignmentDifferences(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 411188, "section": "1", "name": "reportbug", "url": "/docs/linux/man/1-reportbug/", "title": "reportbug(1)", "description": "reportbug – reports a bug to a debbugs server"}
+{"id": 411189, "section": "1", "name": "reportlog-cgi", "url": "/docs/linux/man/1-reportlog-cgi/", "title": "reportlog.cgi(1)", "description": "reportlog.cgi – CGI program to report service availability log"}
+{"id": 411190, "section": "1", "name": "repqv", "url": "/docs/linux/man/1-repqv/", "title": "REPqv(1)", "description": "dascrubber – alignment-based scrubbing pipeline for DNA sequencing reads"}
+{"id": 411191, "section": "1", "name": "reptrim", "url": "/docs/linux/man/1-reptrim/", "title": "REPtrim(1)", "description": "dascrubber – alignment-based scrubbing pipeline for DNA sequencing reads"}
+{"id": 411192, "section": "1", "name": "requestbackport", "url": "/docs/linux/man/1-requestbackport/", "title": "requestbackport(1)", "description": "requestbackport – File a backport request bug"}
+{"id": 411193, "section": "1", "name": "requestsync", "url": "/docs/linux/man/1-requestsync/", "title": "requestsync(1)", "description": "requestsync – helper to file sync requests for Ubuntu"}
+{"id": 411194, "section": "1", "name": "resamp", "url": "/docs/linux/man/1-resamp/", "title": "resamp(1)", "description": "resamp – resamp"}
+{"id": 411195, "section": "1", "name": "resolvertest", "url": "/docs/linux/man/1-resolvertest/", "title": "resolvertest(1)", "description": "resolvertest – Test Shibboleth SP attribute resolver"}
+{"id": 411196, "section": "1", "name": "resource_monitor", "url": "/docs/linux/man/1-resource_monitor/", "title": "resource_monitor(1)", "description": "resource_monitor – monitors the cpu, memory, io, and disk usage of a tree of processes."}
+{"id": 411197, "section": "1", "name": "restorevol", "url": "/docs/linux/man/1-restorevol/", "title": "restorevol(1)", "description": "restorevol – Restore a volume from vos dump to the local file system"}
+{"id": 411198, "section": "1", "name": "restover", "url": "/docs/linux/man/1-restover/", "title": "restover(1)", "description": "restover – Find restriction enzymes producing a specific overhang"}
+{"id": 411199, "section": "1", "name": "restrict", "url": "/docs/linux/man/1-restrict/", "title": "restrict(1)", "description": "restrict – Report restriction enzyme cleavage sites in a nucleotide sequence"}
+{"id": 411200, "section": "1", "name": "resynth", "url": "/docs/linux/man/1-resynth/", "title": "resynth(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 411201, "section": "1", "name": "retry", "url": "/docs/linux/man/1-retry/", "title": "retry(1)", "description": "retry – Repeat command until a criteria is met, usually success."}
+{"id": 411202, "section": "1", "name": "revcomp", "url": "/docs/linux/man/1-revcomp/", "title": "revcomp(1)", "description": "revcomp – reverse complement a nucleic acid sequence"}
