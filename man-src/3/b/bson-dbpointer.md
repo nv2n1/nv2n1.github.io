@@ -1,0 +1,20 @@
+---
+title: "BSON::DBPointer(3)"
+name: "bson-dbpointer"
+section: "3"
+letter: "b"
+url: "/docs/linux/man/3-bson-dbpointer/"
+description: "BSON::DBPointer – Legacy BSON type wrapper for DBPointer data (DEPRECATED)"
+---
+
+<p>BSON::DBPointer – Legacy BSON type wrapper for DBPointer data (DEPRECATED)</p> <h2>VERSION</h2>
+<p>version v1.12.2</p> <h2>DESCRIPTION</h2>
+<p>This module wraps the deprecated BSON &quot;DBPointer&quot; type.</p>
+<p>You are strongly encouraged to use BSON::DBRef instead.</p> <h2>AUTHORS</h2>
+<ul> <li>David Golden &lt;david@mongodb.com&gt;</li> <li>Stefan G. &lt;minimalist@lavabit.com&gt;</li>
+</ul> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is Copyright (c) 2020 by Stefan G. and MongoDB, Inc.</p>
+<p>This is free software, licensed under:</p>
+
+<pre>  The Apache License, Version 2.0, January 2004
+</pre>
