@@ -1,0 +1,46 @@
+---
+title: "dnsjit.core.object.udp(3)"
+name: "dnsjit-core-object-udp"
+section: "3"
+letter: "d"
+url: "/docs/linux/man/3-dnsjit-core-object-udp/"
+description: "dnsjit.core.object.udp – A UDP datagram header"
+---
+
+<p>dnsjit.core.object.udp – A UDP datagram header</p> <h2>DESCRIPTION</h2>
+<p>A UDP datagram header. The data itself is in the <i>dnsjit.core.object.payload</i> object, which is the next object in the chain after parsing with, for example, <i>dnsjit.filter.layer</i>.</p> <h3>Attributes</h3>
+<dl> 
+<dt>sport</dt> 
+<dd>Source port.</dd> 
+<dt>dport</dt> 
+<dd>Destination port.</dd> 
+<dt>ulen</dt> 
+<dd>UDP length (as described in the UDP header).</dd> 
+<dt>sum</dt> 
+<dd>Checksum.</dd>
+</dl> <h3>Functions</h3>
+<dl> 
+<dt><b>Udp:type</b>()</dt> 
+<dd>Return the textual type of the object.</dd> 
+<dt><b>Udp:prev</b>()</dt> 
+<dd>Return the previous object.</dd> 
+<dt><b>Udp:cast</b>()</dt> 
+<dd>Cast the object to the underlining object module and return it.</dd> 
+<dt><b>Udp:uncast</b>()</dt> 
+<dd>Cast the object to the generic object module and return it.</dd> 
+<dt><b>Udp:copy</b>()</dt> 
+<dd>Make a copy of the object and return it.</dd> 
+<dt><b>Udp:free</b>()</dt> 
+<dd>Free the object, should only be used on copies or otherwise allocated.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>dnsjit.core.object</b>(3), <b>dnsjit.core.object.payload</b>(3), <b>dnsjit.filter.layer</b>(3)</p> <h2>AUTHORS and CONTRIBUTORS</h2>
+<p>Jerry Lundström (DNS-OARC), Tomáš Křížek (CZ.NIC), Petr Špaček (ISC)</p>
+<p>Maintained by DNS-OARC</p>
+
+<p><i>https://www.dns-oarc.net/</i></p> <h2>BUGS</h2>
+<p>For issues and feature requests please use:</p>
+
+<p><i>https://codeberg.org/DNS-OARC/dnsjit/issues</i></p>
+<p>For question and help please use:</p>
+
+<p><i>admin@dns-oarc.net</i></p>
