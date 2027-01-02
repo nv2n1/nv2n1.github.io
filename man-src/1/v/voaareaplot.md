@@ -1,0 +1,59 @@
+---
+title: "voaAreaPlot(1)"
+name: "voaareaplot"
+section: "1"
+letter: "v"
+url: "/docs/linux/man/1-voaareaplot/"
+description: "voaAreaPlot – Plot VOACAP Area Data Files"
+---
+
+<p>voaAreaPlot – Plot VOACAP Area Data Files</p> <h2>SYNOPSIS</h2>
+<pre><code>voaAreaPlot [options] file_name</code></pre><h2>DESCRIPTION</h2>
+<p><b>voaAreaPlot</b> A python script used to graphically display the contents of output files produced by VOACAP 'area' calculations. the 'file_name parameter defines the path to a .voa or .vgz file. If a .voa file is specified, the corresponding output files (e.g. '.vg1') must be located in the same directory.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt>--version</dt> 
+<dd>Display the version number and exit.</dd> 
+<dt>-c, --contours</dt> 
+<dd>Plot contours on the map.</dd> 
+<dt>-d DATATYPE, --datatype=DATATYPE</dt> 
+<dd>An integer number representing the data type (MUF, REL or SNR) to plot. Valid values of DATATYPE are 1 (MUF), 2 (REL), 3 (SNR) 4 (SNRxx), 5 (SDBW) and 6 (SDBW - formatted as S-Meter values). Default value is 1 (MUF)</dd> 
+<dt>--filled-contour</dt> 
+<dd>Creates a filled contour plot.</dd> 
+<dt>-h, --help</dt> 
+<dd>Print a help message and exit.</dd> 
+<dt>-i, --meridian</dt> 
+<dd>Plot meridians (lines of constant latitude) on the map..</dd> 
+<dt>-k, --background</dt> 
+<dd>Specify the colour of the background. Any legal HTML color specification is supported e.g '-k red', '-k #eeefff', (default = white)</dd> 
+<dt>-l, --parallels (lines of constant longitude) on the map.</dt> 
+<dd>Plot parallels.</dd> 
+<dt>-m COLOURMAP, --cmap=COLOURMAP</dt> 
+<dd>COLOURMAP specifies the Colour map used by the plot. Valid values are; 'autumn', 'bone', 'cool','copper', 'gray', 'hot', 'hsv', 'jet', 'pink', 'spring', 'summer', 'winter'. Default value is 'jet'</dd> 
+<dt>-n POI_FILE, --interest=POI_FILE</dt> 
+<dd>POI_FILE is a text file with points of interest to plot on the map. The file is comma (,) delimited with a single point of interest on each line in the form &quot;longitude, latitude, text_name&quot;. The file format is the same as Garmin's POI csv files. A sample file would look like; <br/> 36.599998, 28.366667, Tabuk <br/> 39.183334, 21.700001, Jeddah <br/> 42.799999, 18.299999, Khamis Mushait <br/> 40.549999, 21.483334, Taif <br/> 50.150002, 26.266666, Dahran</dd> 
+<dt>-p PROJECTION, --projection=PROJECTION</dt> 
+<dd>PROJECTION specifies the map projection. Valid values are 'cyl' (Equidistant Cylindrical), 'mill' (Miller Cylindrical), gall' (Gall Stereographic), 'robin' (Robinson), 'vandg' (van der Grinten), 'sinu' (Sinusoidal), 'mbtfpq' (McBryde-Thomas Flat Polar Quartic), 'eck4' (Eckert IV), 'kav7' (Kavrayskiy VII), 'moll' (Mollweide), 'hammer' (Hammer).</dd> 
+<dt>-r RESOLUTION, --resolution=RESOLUTION</dt> 
+<dd>A single character representing resolution of the final plot. RESOLUTION may be one of 'c' (crude), 'l' (low), 'i' (intermediate), 'h' (high), 'f' (full)</dd> 
+<dt>-t, --terminator</dt> 
+<dd>Displays the night/day regions on the map.</dd> 
+<dt>-v VG_FILES, --vg_files=VG_FILES</dt> 
+<dd>VG_FILES specifies which .vg files to plot, e.g. '-v 1,3,5,6' or use '-v a' to print all plots associated with the input file. Default is 1.</dd> 
+<dt>-z TIMEZONE, --timezone=TIMEZONE</dt> 
+<dd>Specify a timezone. This option adjusts the (UTC) time specified in the datafile to the users local time.  </dd>
+</dl> <h2>EXAMPLES</h2>
+<dl> 
+<dt>voaAreaPlot aDataFile.voa</dt> 
+<dd>Plots the contents of the file aDataFile.voa using default settings.</dd> 
+<dt>voaAreaPlot aZipArchive.vgz</dt> 
+<dd>Plots the contents of the .voa file found in the .vgz archive using the default settings.</dd> 
+<dt>voaAreaPlot -r i -p mill aDataFile.voa</dt> 
+<dd>Plots an intermediate resolution miller projection.</dd> 
+<dt>voaAreaPlot -m autumn -p ortho aDataFile.voa</dt> 
+<dd>Plots an orthographic projection using the colour map 'autumn'.  </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>voaAreaPlot does not require or make use of any environmental variables. The program requires the matlibplot library and basemap toolkit to run.</p> <h2>BUGS</h2>
+<p>No major bugs are known. Please submit .voa and .vg* files when submitting bug reports.</p> <h2>AUTHOR</h2>
+<p>The application and and man page was written by James Watson (M0DNS / HZ1JW) &lt;jimwatson at mac dot com&gt;</p>
+ <h2>ACKNOLEDGMENTS</h2>
+<p>I'm indebted to the authors of matplotlib and the basemap toolkit which make plotting complex data sets straight forward and fun :-) Also to Lowell and Alex for beta testing and support.</p>

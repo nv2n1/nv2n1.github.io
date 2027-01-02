@@ -118673,3 +118673,208 @@
 {"id": 413865, "section": "1", "name": "vis-menu", "url": "/docs/linux/man/1-vis-menu/", "title": "vis-menu(1)", "description": "vis-menu – Interactively select an item from a list"}
 {"id": 413866, "section": "1", "name": "vis-open", "url": "/docs/linux/man/1-vis-open/", "title": "vis-open(1)", "description": "vis-open – Interactively select a file to open"}
 {"id": 413867, "section": "1", "name": "vis", "url": "/docs/linux/man/1-vis/", "title": "vis(1)", "description": "vis – a highly efficient text editor"}
+{"id": 413868, "section": "1", "name": "visgrep", "url": "/docs/linux/man/1-visgrep/", "title": "visgrep(1)", "description": "visgrep – Visual grep, greps for images in another image"}
+{"id": 413869, "section": "1", "name": "vislcg3", "url": "/docs/linux/man/1-vislcg3/", "title": "vislcg3(1)", "description": "vislcg3 – This application is part of ( cg3 )"}
+{"id": 413870, "section": "1", "name": "viterbi", "url": "/docs/linux/man/1-viterbi/", "title": "viterbi(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 413871, "section": "1", "name": "viwsl", "url": "/docs/linux/man/1-viwsl/", "title": "viwsl(1)", "description": "wsl – A shell based command line client for WSMAN servers"}
+{"id": 413872, "section": "1", "name": "vldiff", "url": "/docs/linux/man/1-vldiff/", "title": "vldiff(1)", "description": "vldiff – display diffs using VCS::Lite"}
+{"id": 413873, "section": "1", "name": "vllmbench2pcp", "url": "/docs/linux/man/1-vllmbench2pcp/", "title": "vllmbench2pcp(1)", "description": "vllmbench2pcp – vLLM benchmark results importer"}
+{"id": 413874, "section": "1", "name": "vlmerge", "url": "/docs/linux/man/1-vlmerge/", "title": "vlmerge(1)", "description": "vlmerge – merge changes with VCS::Lite"}
+{"id": 413875, "section": "1", "name": "vlpatch", "url": "/docs/linux/man/1-vlpatch/", "title": "vlpatch(1)", "description": "vlpatch – apply a patch with VCS::Lite"}
+{"id": 413876, "section": "1", "name": "vmake", "url": "/docs/linux/man/1-vmake/", "title": "vmake(1)", "description": "vmake – display vdata information about objects in an HDF file"}
+{"id": 413877, "section": "1", "name": "vmatch", "url": "/docs/linux/man/1-vmatch/", "title": "vmatch(1)", "description": "vmatch – solve matching tasks"}
+{"id": 413878, "section": "1", "name": "vmatchselect", "url": "/docs/linux/man/1-vmatchselect/", "title": "vmatchselect(1)", "description": "vmatchselect – sort and select matches"}
+{"id": 413879, "section": "1", "name": "vmdb2", "url": "/docs/linux/man/1-vmdb2/", "title": "vmdb2(1)", "description": "vmdb2 – create a disk image with Debian installed"}
+{"id": 413880, "section": "1", "name": "vmdk-convert", "url": "/docs/linux/man/1-vmdk-convert/", "title": "vmdk-convert(1)", "description": "vmdk-convert – Convert raw disk images or VMFS extents to streamable VMDK images"}
+{"id": 413881, "section": "1", "name": "vmware-checkvm", "url": "/docs/linux/man/1-vmware-checkvm/", "title": "vmware-checkvm(1)", "description": "vmware-checkvm – Check if running in a VM or not"}
+{"id": 413882, "section": "1", "name": "vmware-toolbox-cmd", "url": "/docs/linux/man/1-vmware-toolbox-cmd/", "title": "vmware-toolbox-cmd(1)", "description": "vmware-toolbox-cmd – GUI toolbox (commandline version)"}
+{"id": 413883, "section": "1", "name": "vmware-xferlogs", "url": "/docs/linux/man/1-vmware-xferlogs/", "title": "vmware-xferlogs(1)", "description": "vmware-xferlogs – dump vm-support output to vmx logfile"}
+{"id": 413884, "section": "1", "name": "vnccapture", "url": "/docs/linux/man/1-vnccapture/", "title": "vnccapture(1)", "description": "vnccapture – Capture a screenshot via VNC"}
+{"id": 413885, "section": "1", "name": "vnl-align", "url": "/docs/linux/man/1-vnl-align/", "title": "vnl-align(1)", "description": "vnl-align – aligns vnlog columns for easy interpretation by humans"}
+{"id": 413886, "section": "1", "name": "vnl-filter", "url": "/docs/linux/man/1-vnl-filter/", "title": "vnl-filter(1)", "description": "vnl-filter – filters vnlogs to select particular rows, fields"}
+{"id": 413887, "section": "1", "name": "vnl-join", "url": "/docs/linux/man/1-vnl-join/", "title": "vnl-join(1)", "description": "vnl-join – joins log files on a particular field"}
+{"id": 413888, "section": "1", "name": "vnl-make-matrix", "url": "/docs/linux/man/1-vnl-make-matrix/", "title": "vnl-make-matrix(1)", "description": "vnl-make-matrix – create a matrix from a one-point-per-record vnlog"}
+{"id": 413889, "section": "1", "name": "vnl-paste", "url": "/docs/linux/man/1-vnl-paste/", "title": "vnl-paste(1)", "description": "vnl-paste – combine log files record-by-record"}
+{"id": 413890, "section": "1", "name": "vnl-sort", "url": "/docs/linux/man/1-vnl-sort/", "title": "vnl-sort(1)", "description": "vnl-sort – sorts an vnlog file, preserving the legend"}
+{"id": 413891, "section": "1", "name": "vnl-tac", "url": "/docs/linux/man/1-vnl-tac/", "title": "vnl-tac(1)", "description": "vnl-tac – concatenate and print vnlog data in reverse"}
+{"id": 413892, "section": "1", "name": "vnl-tail", "url": "/docs/linux/man/1-vnl-tail/", "title": "vnl-tail(1)", "description": "vnl-tail – tail a log file, preserving the legend"}
+{"id": 413893, "section": "1", "name": "vnl-ts", "url": "/docs/linux/man/1-vnl-ts/", "title": "vnl-ts(1)", "description": "vnl-ts – add a timestamp to a vnlog stream"}
+{"id": 413894, "section": "1", "name": "vnl-uniq", "url": "/docs/linux/man/1-vnl-uniq/", "title": "vnl-uniq(1)", "description": "vnl-uniq – uniq a log file, preserving the legend"}
+{"id": 413895, "section": "1", "name": "voa3dplot", "url": "/docs/linux/man/1-voa3dplot/", "title": "voa3DPlot(1)", "description": "voa3DPlot – Plot the contents of VOACAP output files in a 3D format"}
+{"id": 413896, "section": "1", "name": "voaareaplot", "url": "/docs/linux/man/1-voaareaplot/", "title": "voaAreaPlot(1)", "description": "voaAreaPlot – Plot VOACAP Area Data Files"}
+{"id": 413897, "section": "1", "name": "voaareaplotgui", "url": "/docs/linux/man/1-voaareaplotgui/", "title": "voaAreaPlotgui(1)", "description": "voaAreaPlotgui – Graphical frontend to the voaAreaPlot application"}
+{"id": 413898, "section": "1", "name": "voacapgui", "url": "/docs/linux/man/1-voacapgui/", "title": "voacapgui(1)", "description": "voacapgui – An input GUI for voacapl"}
+{"id": 413899, "section": "1", "name": "voacapl", "url": "/docs/linux/man/1-voacapl/", "title": "voacapl(1)", "description": "voacapl – HF propagation prediction program"}
+{"id": 413900, "section": "1", "name": "voap2pplot", "url": "/docs/linux/man/1-voap2pplot/", "title": "voaP2PPlot(1)", "description": "voaP2PPlot – Plot VOACAP point-to-point predictions"}
+{"id": 413901, "section": "1", "name": "voap2pplotgui", "url": "/docs/linux/man/1-voap2pplotgui/", "title": "voaP2PPlotgui(1)", "description": "voaP2PPlotgui – Graphical frontend to the voaP2PPlot application"}
+{"id": 413902, "section": "1", "name": "voap2pplotserver", "url": "/docs/linux/man/1-voap2pplotserver/", "title": "voaP2PPlotServer(1)", "description": "voaP2PPlot – Plot VOACAP point-to-point predictions"}
+{"id": 413903, "section": "1", "name": "volint", "url": "/docs/linux/man/1-volint/", "title": "volint(1)", "description": "volint – Check a VOTable file for compliance to the VOTable specification"}
+{"id": 413904, "section": "1", "name": "volk-config-info", "url": "/docs/linux/man/1-volk-config-info/", "title": "volk-config-info(1)", "description": "volk-config-info – pkgconfig-like tool for Vector Optimized Library of Kernels 0.1"}
+{"id": 413905, "section": "1", "name": "volk_gnsssdr-config-info", "url": "/docs/linux/man/1-volk_gnsssdr-config-info/", "title": "volk_gnsssdr-config-info(1)", "description": "volk_gnsssdr-config-info – Prints configuration information of libvolk_gnsssdr functions."}
+{"id": 413906, "section": "1", "name": "volk_gnsssdr_profile", "url": "/docs/linux/man/1-volk_gnsssdr_profile/", "title": "volk_gnsssdr_profile(1)", "description": "volk_gnsssdr_profile – Profiler application for libvolk_gnsssdr functions."}
+{"id": 413907, "section": "1", "name": "volk_modtool", "url": "/docs/linux/man/1-volk_modtool/", "title": "volk_modtool(1)", "description": "volk_modtool – tailor VOLK modules"}
+{"id": 413908, "section": "1", "name": "volk_profile", "url": "/docs/linux/man/1-volk_profile/", "title": "volk_profile(1)", "description": "volk_profile – Quality Assurance application for libvolk functions"}
+{"id": 413909, "section": "1", "name": "voronota-cadscore", "url": "/docs/linux/man/1-voronota-cadscore/", "title": "voronota-cadscore(1)", "description": "voronota-cadscore – manual page for voronota-cadscore 1.29.4781+ds"}
+{"id": 413910, "section": "1", "name": "voronota-contacts", "url": "/docs/linux/man/1-voronota-contacts/", "title": "voronota-contacts(1)", "description": "voronota-contacts – manual page for voronota-contacts 1.29.4781+ds"}
+{"id": 413911, "section": "1", "name": "voronota-membrane", "url": "/docs/linux/man/1-voronota-membrane/", "title": "voronota-membrane(1)", "description": "voronota-membrane – manual page for voronota-membrane 1.29.4781+ds"}
+{"id": 413912, "section": "1", "name": "voronota-pocket", "url": "/docs/linux/man/1-voronota-pocket/", "title": "voronota-pocket(1)", "description": "voronota-pocket – manual page for voronota-pocket 1.29.4781+ds"}
+{"id": 413913, "section": "1", "name": "voronota-volumes", "url": "/docs/linux/man/1-voronota-volumes/", "title": "voronota-volumes(1)", "description": "voronota-volumes – manual page for voronota-volumes 1.29.4781+ds"}
+{"id": 413914, "section": "1", "name": "voronota-voromqa", "url": "/docs/linux/man/1-voronota-voromqa/", "title": "voronota-voromqa(1)", "description": "voronota-voromqa – manual page for voronota-voromqa 1.29.4781+ds"}
+{"id": 413915, "section": "1", "name": "voronota", "url": "/docs/linux/man/1-voronota/", "title": "voronota(1)", "description": "Voronota – software for Voronoi tessellation-based analysis of macromolecular structures"}
+{"id": 413916, "section": "1", "name": "vos", "url": "/docs/linux/man/1-vos/", "title": "vos(1)", "description": "vos – Introduction to the vos command suite"}
+{"id": 413917, "section": "1", "name": "vos_addsite", "url": "/docs/linux/man/1-vos_addsite/", "title": "vos_addsite(1)", "description": "vos_addsite – Adds a read-only site definition to a volume's VLDB entry"}
+{"id": 413918, "section": "1", "name": "vos_apropos", "url": "/docs/linux/man/1-vos_apropos/", "title": "vos_apropos(1)", "description": "vos_apropos – Displays each help entry containing a keyword string"}
+{"id": 413919, "section": "1", "name": "vos_backup", "url": "/docs/linux/man/1-vos_backup/", "title": "vos_backup(1)", "description": "vos_backup – Creates a backup volume for a single read/write volume"}
+{"id": 413920, "section": "1", "name": "vos_backupsys", "url": "/docs/linux/man/1-vos_backupsys/", "title": "vos_backupsys(1)", "description": "vos_backupsys – Creates a backup volume for several read/write volumes"}
+{"id": 413921, "section": "1", "name": "vos_changeaddr", "url": "/docs/linux/man/1-vos_changeaddr/", "title": "vos_changeaddr(1)", "description": "vos_changeaddr – Changes or removes a file server machine's entry in the VLDB"}
+{"id": 413922, "section": "1", "name": "vos_changeloc", "url": "/docs/linux/man/1-vos_changeloc/", "title": "vos_changeloc(1)", "description": "vos_changeloc – Change a volume's entry in the VLDB"}
+{"id": 413923, "section": "1", "name": "vos_clone", "url": "/docs/linux/man/1-vos_clone/", "title": "vos_clone(1)", "description": "vos_clone – Creates a shared-space copy of a volume on a partition"}
+{"id": 413924, "section": "1", "name": "vos_convertrotorw", "url": "/docs/linux/man/1-vos_convertrotorw/", "title": "vos_convertROtoRW(1)", "description": "vos_convertROtoRW – Converts a Read-Only volume into a Read/Write volume"}
+{"id": 413925, "section": "1", "name": "vos_copy", "url": "/docs/linux/man/1-vos_copy/", "title": "vos_copy(1)", "description": "vos_copy – Make a copy of a volume"}
+{"id": 413926, "section": "1", "name": "vos_create", "url": "/docs/linux/man/1-vos_create/", "title": "vos_create(1)", "description": "vos_create – Creates a read/write volume and associated VLDB entry"}
+{"id": 413927, "section": "1", "name": "vos_delentry", "url": "/docs/linux/man/1-vos_delentry/", "title": "vos_delentry(1)", "description": "vos_delentry – Removes a volume entry from the VLDB."}
+{"id": 413928, "section": "1", "name": "vos_dump", "url": "/docs/linux/man/1-vos_dump/", "title": "vos_dump(1)", "description": "vos_dump – Converts a volume into ASCII format and writes it to a file"}
+{"id": 413929, "section": "1", "name": "vos_endtrans", "url": "/docs/linux/man/1-vos_endtrans/", "title": "vos_endtrans(1)", "description": "vos_endtrans – Ends a volserver transaction"}
+{"id": 413930, "section": "1", "name": "vos_examine", "url": "/docs/linux/man/1-vos_examine/", "title": "vos_examine(1)", "description": "vos_examine – Shows volume header and VLDB entry information for a volume"}
+{"id": 413931, "section": "1", "name": "vos_help", "url": "/docs/linux/man/1-vos_help/", "title": "vos_help(1)", "description": "vos_help – Displays help for vos commands"}
+{"id": 413932, "section": "1", "name": "vos_listaddrs", "url": "/docs/linux/man/1-vos_listaddrs/", "title": "vos_listaddrs(1)", "description": "vos_listaddrs – Displays all VLDB server entries"}
+{"id": 413933, "section": "1", "name": "vos_listpart", "url": "/docs/linux/man/1-vos_listpart/", "title": "vos_listpart(1)", "description": "vos_listpart – Displays all AFS partitions on a file server machine"}
+{"id": 413934, "section": "1", "name": "vos_listvldb", "url": "/docs/linux/man/1-vos_listvldb/", "title": "vos_listvldb(1)", "description": "vos_listvldb – Displays a volume's VLDB entry"}
+{"id": 413935, "section": "1", "name": "vos_listvol", "url": "/docs/linux/man/1-vos_listvol/", "title": "vos_listvol(1)", "description": "vos_listvol – Displays information from a volume header"}
+{"id": 413936, "section": "1", "name": "vos_lock", "url": "/docs/linux/man/1-vos_lock/", "title": "vos_lock(1)", "description": "vos_lock – Locks a VLDB volume entry"}
+{"id": 413937, "section": "1", "name": "vos_move", "url": "/docs/linux/man/1-vos_move/", "title": "vos_move(1)", "description": "vos_move – Moves a read/write volume to another site"}
+{"id": 413938, "section": "1", "name": "vos_offline", "url": "/docs/linux/man/1-vos_offline/", "title": "vos_offline(1)", "description": "vos_offline – Takes a volume offline"}
+{"id": 413939, "section": "1", "name": "vos_online", "url": "/docs/linux/man/1-vos_online/", "title": "vos_online(1)", "description": "vos_online – Brings a volume online"}
+{"id": 413940, "section": "1", "name": "vos_partinfo", "url": "/docs/linux/man/1-vos_partinfo/", "title": "vos_partinfo(1)", "description": "vos_partinfo – Reports the available and total space on a partition"}
+{"id": 413941, "section": "1", "name": "vos_release", "url": "/docs/linux/man/1-vos_release/", "title": "vos_release(1)", "description": "vos_release – Updates read-only volumes to match the read/write source volume"}
+{"id": 413942, "section": "1", "name": "vos_remaddrs", "url": "/docs/linux/man/1-vos_remaddrs/", "title": "vos_remaddrs(1)", "description": "vos_remaddrs – removes a file server machine's entry from the VLDB"}
+{"id": 413943, "section": "1", "name": "vos_remove", "url": "/docs/linux/man/1-vos_remove/", "title": "vos_remove(1)", "description": "vos_remove – Removes a volume from a site"}
+{"id": 413944, "section": "1", "name": "vos_remsite", "url": "/docs/linux/man/1-vos_remsite/", "title": "vos_remsite(1)", "description": "vos_remsite – Removes a read-only site definition from a VLDB entry"}
+{"id": 413945, "section": "1", "name": "vos_rename", "url": "/docs/linux/man/1-vos_rename/", "title": "vos_rename(1)", "description": "vos_rename – Renames a volume"}
+{"id": 413946, "section": "1", "name": "vos_restore", "url": "/docs/linux/man/1-vos_restore/", "title": "vos_restore(1)", "description": "vos_restore – Converts an ASCII dump file into an AFS volume"}
+{"id": 413947, "section": "1", "name": "vos_setaddrs", "url": "/docs/linux/man/1-vos_setaddrs/", "title": "vos_setaddrs(1)", "description": "vos_setaddrs – Set new addresses for a file server's entry in the VLDB"}
+{"id": 413948, "section": "1", "name": "vos_setfields", "url": "/docs/linux/man/1-vos_setfields/", "title": "vos_setfields(1)", "description": "vos_setfields – Sets the quota or clear the access counter on a volume."}
+{"id": 413949, "section": "1", "name": "vos_shadow", "url": "/docs/linux/man/1-vos_shadow/", "title": "vos_shadow(1)", "description": "vos_shadow – Creates a shadow copy of a volume on a different server/partition"}
+{"id": 413950, "section": "1", "name": "vos_size", "url": "/docs/linux/man/1-vos_size/", "title": "vos_size(1)", "description": "vos_size – Computes the size of a volume dump"}
+{"id": 413951, "section": "1", "name": "vos_status", "url": "/docs/linux/man/1-vos_status/", "title": "vos_status(1)", "description": "vos_status – Reports a Volume Server's status"}
+{"id": 413952, "section": "1", "name": "vos_syncserv", "url": "/docs/linux/man/1-vos_syncserv/", "title": "vos_syncserv(1)", "description": "vos_syncserv – Verifies VLDB entries that mention a specified site"}
+{"id": 413953, "section": "1", "name": "vos_syncvldb", "url": "/docs/linux/man/1-vos_syncvldb/", "title": "vos_syncvldb(1)", "description": "vos_syncvldb – Verifies VLDB entries for volumes residing at specified site"}
+{"id": 413954, "section": "1", "name": "vos_unlock", "url": "/docs/linux/man/1-vos_unlock/", "title": "vos_unlock(1)", "description": "vos_unlock – Unlocks a single VLDB entry"}
+{"id": 413955, "section": "1", "name": "vos_unlockvldb", "url": "/docs/linux/man/1-vos_unlockvldb/", "title": "vos_unlockvldb(1)", "description": "vos_unlockvldb – Unlocks several locked VLDB entries"}
+{"id": 413956, "section": "1", "name": "vos_zap", "url": "/docs/linux/man/1-vos_zap/", "title": "vos_zap(1)", "description": "vos_zap – Removes a volume from its site without writing to the VLDB"}
+{"id": 413957, "section": "1", "name": "voxeltoworld", "url": "/docs/linux/man/1-voxeltoworld/", "title": "voxeltoworld(1)", "description": "voxeltoworld – convert voxel coordinates to world coordinates"}
+{"id": 413958, "section": "1", "name": "vpassert", "url": "/docs/linux/man/1-vpassert/", "title": "vpassert(1)", "description": "vpassert – Preprocess Verilog code assertions"}
+{"id": 413959, "section": "1", "name": "vpbconf", "url": "/docs/linux/man/1-vpbconf/", "title": "vpbconf(1)", "description": "vpbconf – Describe installed Voicetronix hardware"}
+{"id": 413960, "section": "1", "name": "vpbecho", "url": "/docs/linux/man/1-vpbecho/", "title": "vpbecho(1)", "description": "vpbecho – Perform an echo test on Voicetronix telephony hardware"}
+{"id": 413961, "section": "1", "name": "vpbscan", "url": "/docs/linux/man/1-vpbscan/", "title": "vpbscan(1)", "description": "vpbscan – Scan the PCI bus for Voicetronix hardware"}
+{"id": 413962, "section": "1", "name": "vpl2mod", "url": "/docs/linux/man/1-vpl2mod/", "title": "vpl2mod(1)", "description": "vpl2mod – tool to convert verse per line source to SWORD module"}
+{"id": 413963, "section": "1", "name": "vppreproc", "url": "/docs/linux/man/1-vppreproc/", "title": "vppreproc(1)", "description": "vppreproc – Preprocess Verilog code using verilog-perl"}
+{"id": 413964, "section": "1", "name": "vrename", "url": "/docs/linux/man/1-vrename/", "title": "vrename(1)", "description": "vrename – change signal names across many Verilog files"}
+{"id": 413965, "section": "1", "name": "vrml2oogl", "url": "/docs/linux/man/1-vrml2oogl/", "title": "vrml2oogl(1)", "description": "vrml2oogl – convert VRML to OOGL"}
+{"id": 413966, "section": "1", "name": "vrmlconverter", "url": "/docs/linux/man/1-vrmlconverter/", "title": "VRMLConverter(1)", "description": "VRMLConverter – converts VRML to OGRE .mesh files"}
+{"id": 413967, "section": "1", "name": "vs2osisref", "url": "/docs/linux/man/1-vs2osisref/", "title": "vs2osisref(1)", "description": "vs2osisref – a tool to convert verse references from English to OSIS"}
+{"id": 413968, "section": "1", "name": "vs2osisreftxt", "url": "/docs/linux/man/1-vs2osisreftxt/", "title": "vs2osisreftxt(1)", "description": "vs2osisreftxt – a tool that probably does something with OSIS refs"}
+{"id": 413969, "section": "1", "name": "vsearch", "url": "/docs/linux/man/1-vsearch/", "title": "vsearch(1)", "description": "vsearch – a versatile open-source tool for microbiome analysis, including chimera detection, clustering, dereplication and rereplication, extraction, FASTA/FASTQ/SFF file processing, masking, orienting, pairwise..."}
+{"id": 413970, "section": "1", "name": "vseqinfo", "url": "/docs/linux/man/1-vseqinfo/", "title": "vseqinfo(1)", "description": "vseqinfo – obtain sequence information from index"}
+{"id": 413971, "section": "1", "name": "vseqselect", "url": "/docs/linux/man/1-vseqselect/", "title": "vseqselect(1)", "description": "vseqselect – print selected sequences from index"}
+{"id": 413972, "section": "1", "name": "vshow", "url": "/docs/linux/man/1-vshow/", "title": "vshow(1)", "description": "vshow – dumps HDF vsets info from hdf file"}
+{"id": 413973, "section": "1", "name": "vstree2tex", "url": "/docs/linux/man/1-vstree2tex/", "title": "vstree2tex(1)", "description": "vstree2tex – pretty-print a virtual tree"}
+{"id": 413974, "section": "1", "name": "vsubseqselect", "url": "/docs/linux/man/1-vsubseqselect/", "title": "vsubseqselect(1)", "description": "vsubseqselect – print selected subsequences from index"}
+{"id": 413975, "section": "1", "name": "vtdeviceinfo", "url": "/docs/linux/man/1-vtdeviceinfo/", "title": "vtdeviceinfo(1)", "description": "vtdeviceinfo – Report on installed Voicetronix hardware"}
+{"id": 413976, "section": "1", "name": "vtdriverinfo", "url": "/docs/linux/man/1-vtdriverinfo/", "title": "vtdriverinfo(1)", "description": "vtdriverinfo – Report on installed Voicetronix drivers"}
+{"id": 413977, "section": "1", "name": "vtkprobeopenglversion-9", "url": "/docs/linux/man/1-vtkprobeopenglversion-9/", "title": "vtkProbeOpenGLVersion-9(1)", "description": "vtkProbeOpenGLVersion – Test and report system OpenGL version"}
+{"id": 413978, "section": "1", "name": "vtkwraphierarchy-9", "url": "/docs/linux/man/1-vtkwraphierarchy-9/", "title": "vtkWrapHierarchy-9(1)", "description": "vtkWrapHierarchy-9.6 – Builds a class hierarchy from C++ header files for VTK wrapping"}
+{"id": 413979, "section": "1", "name": "vtkwrapserdes-9", "url": "/docs/linux/man/1-vtkwrapserdes-9/", "title": "vtkWrapSerDes-9(1)", "description": "vtkWrapSerDes-9.6 – Generates serialization and deserialization code for VTK objects"}
+{"id": 413980, "section": "1", "name": "vtprint", "url": "/docs/linux/man/1-vtprint/", "title": "vtprint(1)", "description": "vtprint – print files from UNIX host to printer attached to local terminal"}
+{"id": 413981, "section": "1", "name": "vtprtoff", "url": "/docs/linux/man/1-vtprtoff/", "title": "vtprtoff(1)", "description": "vtprtoff,vtprton – turn off or on printer attached to local terminal"}
+{"id": 413982, "section": "1", "name": "vtprton", "url": "/docs/linux/man/1-vtprton/", "title": "vtprton(1)", "description": "vtprtoff,vtprton – turn off or on printer attached to local terminal"}
+{"id": 413983, "section": "1", "name": "vttdemux", "url": "/docs/linux/man/1-vttdemux/", "title": "vttdemux(1)", "description": "vttdemux – Command-line WebM file demuxer tool"}
+{"id": 413984, "section": "1", "name": "w1find", "url": "/docs/linux/man/1-w1find/", "title": "w1find(1)", "description": "w1find – Find 1-Wire weather sensors"}
+{"id": 413985, "section": "1", "name": "w1retap", "url": "/docs/linux/man/1-w1retap/", "title": "w1retap(1)", "description": "w1retap – Data logger for 1-Wire weather sensors"}
+{"id": 413986, "section": "1", "name": "w1sensors", "url": "/docs/linux/man/1-w1sensors/", "title": "w1sensors(1)", "description": "w1sensors – Convert w1find output to w1retap configuration (text or SQL)"}
+{"id": 413987, "section": "1", "name": "w2do", "url": "/docs/linux/man/1-w2do/", "title": "w2do(1)", "description": "w2do – a simple text-based todo manager"}
+{"id": 413988, "section": "1", "name": "w2html", "url": "/docs/linux/man/1-w2html/", "title": "w2html(1)", "description": "w2html – a HTML exporter for w2do"}
+{"id": 413989, "section": "1", "name": "w2text", "url": "/docs/linux/man/1-w2text/", "title": "w2text(1)", "description": "w2text – a plain text exporter for w2do"}
+{"id": 413990, "section": "1", "name": "w90chk2chk-x", "url": "/docs/linux/man/1-w90chk2chk-x/", "title": "w90chk2chk.x(1)", "description": "w90chk2chk.x – convert wannier90.x checkpoint file between machine-dependent and machine-independent formats"}
+{"id": 413991, "section": "1", "name": "w90pov", "url": "/docs/linux/man/1-w90pov/", "title": "w90pov(1)", "description": "w90pov – create PovRay input files to visualise Wannier functions"}
+{"id": 413992, "section": "1", "name": "w90spn2spn-x", "url": "/docs/linux/man/1-w90spn2spn-x/", "title": "w90spn2spn.x(1)", "description": "w90spn2spn.x – convert wannier90.x spin file between machine-dependent and machine-independent formats"}
+{"id": 413993, "section": "1", "name": "w90vdw-x", "url": "/docs/linux/man/1-w90vdw-x/", "title": "w90vdw.x(1)", "description": "w90vdw.x – calculate van der Waals energies based on the idea of density decomposition via maximally-localised Wannier functions"}
+{"id": 413994, "section": "1", "name": "wagon", "url": "/docs/linux/man/1-wagon/", "title": "wagon(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 413995, "section": "1", "name": "wagon_test", "url": "/docs/linux/man/1-wagon_test/", "title": "wagon_test(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 413996, "section": "1", "name": "wannier90-x", "url": "/docs/linux/man/1-wannier90-x/", "title": "wannier90.x(1)", "description": "wannier90.x – compute maximally-localised Wannier functions"}
+{"id": 413997, "section": "1", "name": "warg", "url": "/docs/linux/man/1-warg/", "title": "warg(1)", "description": "warg – inference of homologous recombination in bacteria using whole genome sequences"}
+{"id": 413998, "section": "1", "name": "wasm-pack-build", "url": "/docs/linux/man/1-wasm-pack-build/", "title": "wasm-pack-build(1)", "description": "wasm-pack build – ??????? build your npm package!"}
+{"id": 413999, "section": "1", "name": "wasm-pack-new", "url": "/docs/linux/man/1-wasm-pack-new/", "title": "wasm-pack-new(1)", "description": "wasm-pack new – ???? create a new project with a template"}
+{"id": 414000, "section": "1", "name": "wasm-pack-pack", "url": "/docs/linux/man/1-wasm-pack-pack/", "title": "wasm-pack-pack(1)", "description": "wasm-pack pack – ???? create a tar of your npm package but don't publish!"}
+{"id": 414001, "section": "1", "name": "wasm-pack-publish", "url": "/docs/linux/man/1-wasm-pack-publish/", "title": "wasm-pack-publish(1)", "description": "wasm-pack publish – ???? pack up your npm package and publish!"}
+{"id": 414002, "section": "1", "name": "wasm-pack", "url": "/docs/linux/man/1-wasm-pack/", "title": "wasm-pack(1)", "description": "wasm-pack – ???? ??? pack and publish your wasm!"}
+{"id": 414003, "section": "1", "name": "wasm-tools-addr2line", "url": "/docs/linux/man/1-wasm-tools-addr2line/", "title": "wasm-tools-addr2line(1)", "description": "wasm-tools addr2line – Translate a WebAssembly address to a filename and line number using DWARF debugging information."}
+{"id": 414004, "section": "1", "name": "wasm-tools-component", "url": "/docs/linux/man/1-wasm-tools-component/", "title": "wasm-tools-component(1)", "description": "wasm-tools component – WebAssembly wit-based component tooling"}
+{"id": 414005, "section": "1", "name": "wasm-tools-compose", "url": "/docs/linux/man/1-wasm-tools-compose/", "title": "wasm-tools-compose(1)", "description": "wasm-tools compose – WebAssembly component composer."}
+{"id": 414006, "section": "1", "name": "wasm-tools-demangle", "url": "/docs/linux/man/1-wasm-tools-demangle/", "title": "wasm-tools-demangle(1)", "description": "wasm-tools demangle – Demangle Rust and C++ symbol names in the `name` section."}
+{"id": 414007, "section": "1", "name": "wasm-tools-dump", "url": "/docs/linux/man/1-wasm-tools-dump/", "title": "wasm-tools-dump(1)", "description": "wasm-tools dump – Debugging utility to dump information about a wasm binary."}
+{"id": 414008, "section": "1", "name": "wasm-tools-json-from-wast", "url": "/docs/linux/man/1-wasm-tools-json-from-wast/", "title": "wasm-tools-json-from-wast(1)", "description": "wasm-tools json-from-wast – Convert a `*.wast` WebAssembly spec test into a `*.json` file and `*.wasm` files."}
+{"id": 414009, "section": "1", "name": "wasm-tools-metadata", "url": "/docs/linux/man/1-wasm-tools-metadata/", "title": "wasm-tools-metadata(1)", "description": "wasm-tools metadata – Manipulate metadata (module name, producers) to a WebAssembly file"}
+{"id": 414010, "section": "1", "name": "wasm-tools-mutate", "url": "/docs/linux/man/1-wasm-tools-mutate/", "title": "wasm-tools-mutate(1)", "description": "wasm-tools mutate – A WebAssembly test case mutator."}
+{"id": 414011, "section": "1", "name": "wasm-tools-objdump", "url": "/docs/linux/man/1-wasm-tools-objdump/", "title": "wasm-tools-objdump(1)", "description": "wasm-tools objdump – Dumps information about sections in a WebAssembly file."}
+{"id": 414012, "section": "1", "name": "wasm-tools-parse", "url": "/docs/linux/man/1-wasm-tools-parse/", "title": "wasm-tools-parse(1)", "description": "wasm-tools parse – Parse the WebAssembly text format."}
+{"id": 414013, "section": "1", "name": "wasm-tools-print", "url": "/docs/linux/man/1-wasm-tools-print/", "title": "wasm-tools-print(1)", "description": "wasm-tools print – Print the textual form of a WebAssembly binary"}
+{"id": 414014, "section": "1", "name": "wasm-tools-shrink", "url": "/docs/linux/man/1-wasm-tools-shrink/", "title": "wasm-tools-shrink(1)", "description": "wasm-tools shrink – Shrink a Wasm file while maintaining a property of interest (such as triggering a compiler bug)."}
+{"id": 414015, "section": "1", "name": "wasm-tools-smith", "url": "/docs/linux/man/1-wasm-tools-smith/", "title": "wasm-tools-smith(1)", "description": "wasm-tools smith – A WebAssembly test case generator."}
+{"id": 414016, "section": "1", "name": "wasm-tools-strip", "url": "/docs/linux/man/1-wasm-tools-strip/", "title": "wasm-tools-strip(1)", "description": "wasm-tools strip – Removes custom sections from an input WebAssembly file."}
+{"id": 414017, "section": "1", "name": "wasm-tools-validate", "url": "/docs/linux/man/1-wasm-tools-validate/", "title": "wasm-tools-validate(1)", "description": "wasm-tools validate – Validate a WebAssembly binary"}
+{"id": 414018, "section": "1", "name": "wasm-tools-wast", "url": "/docs/linux/man/1-wasm-tools-wast/", "title": "wasm-tools-wast(1)", "description": "wasm-tools wast – A subcommand to test `*.wast` files short of executing WebAssembly code."}
+{"id": 414019, "section": "1", "name": "wasm-tools-wit-smith", "url": "/docs/linux/man/1-wasm-tools-wit-smith/", "title": "wasm-tools-wit-smith(1)", "description": "wasm-tools wit-smith – A WIT test case generator."}
+{"id": 414020, "section": "1", "name": "wasm-tools", "url": "/docs/linux/man/1-wasm-tools/", "title": "wasm-tools(1)", "description": "wasm-tools – Usage: wasm-tools <COMMAND>"}
+{"id": 414021, "section": "1", "name": "watchfiles", "url": "/docs/linux/man/1-watchfiles/", "title": "watchfiles(1)", "description": "watchfiles – Simple, modern and high performance file watching"}
+{"id": 414022, "section": "1", "name": "water", "url": "/docs/linux/man/1-water/", "title": "water(1)", "description": "water – Smith-Waterman local alignment of sequences"}
+{"id": 414023, "section": "1", "name": "wav2gig", "url": "/docs/linux/man/1-wav2gig/", "title": "wav2gig(1)", "description": "wav2gig – Create GigaStudio (.gig) file from a set of WAV files."}
+{"id": 414024, "section": "1", "name": "wavefront", "url": "/docs/linux/man/1-wavefront/", "title": "wavefront(1)", "description": "coop-computing-tools – share resources in a heterogeneous, and unreliable computing environment"}
+{"id": 414025, "section": "1", "name": "wavefront_master", "url": "/docs/linux/man/1-wavefront_master/", "title": "wavefront_master(1)", "description": "wavefront_master – executes Wavefront workflow in parallel on distributed systems"}
+{"id": 414026, "section": "1", "name": "wcfst", "url": "/docs/linux/man/1-wcfst/", "title": "wcFst(1)", "description": "wcFst"}
+{"id": 414027, "section": "1", "name": "wcs-grab", "url": "/docs/linux/man/1-wcs-grab/", "title": "wcs-grab(1)", "description": "wcs-grab – Try to interpret an existing WCS header."}
+{"id": 414028, "section": "1", "name": "wcs-match", "url": "/docs/linux/man/1-wcs-match/", "title": "wcs-match(1)", "description": "wcs-match – Prints x and y coordinates of invariant point"}
+{"id": 414029, "section": "1", "name": "wcs-pv2sip", "url": "/docs/linux/man/1-wcs-pv2sip/", "title": "wcs-pv2sip(1)", "description": "wcs-pv2sip – Convert TPV WCS headers to SIP distortion headers"}
+{"id": 414030, "section": "1", "name": "wcs-rd2xy", "url": "/docs/linux/man/1-wcs-rd2xy/", "title": "wcs-rd2xy(1)", "description": "wcs-rd2xy – Convert lists of pixel from (RA,Dec) to (x,y) positions."}
+{"id": 414031, "section": "1", "name": "wcs-resample", "url": "/docs/linux/man/1-wcs-resample/", "title": "wcs-resample(1)", "description": "wcs-resample – Project one FITS image onto another image."}
+{"id": 414032, "section": "1", "name": "wcs-to-tan", "url": "/docs/linux/man/1-wcs-to-tan/", "title": "wcs-to-tan(1)", "description": "wcs-to-tan – Undocumented program of astromatic.net"}
+{"id": 414033, "section": "1", "name": "wcs-xy2rd", "url": "/docs/linux/man/1-wcs-xy2rd/", "title": "wcs-xy2rd(1)", "description": "wcs-xy2rd – Convert lists of pixel from (x,y) to (RA,Dec) positions."}
+{"id": 414034, "section": "1", "name": "wcsinfo", "url": "/docs/linux/man/1-wcsinfo/", "title": "wcsinfo(1)", "description": "wcsinfo – print simple properties of WCS headers (scale, rotation, etc)"}
+{"id": 414035, "section": "1", "name": "wcslint", "url": "/docs/linux/man/1-wcslint/", "title": "wcslint(1)", "description": "wcslint – Check the WCS keywords in a FITS file for compliance against the standards"}
+{"id": 414036, "section": "1", "name": "wdf-cat", "url": "/docs/linux/man/1-wdf-cat/", "title": "wdf-cat(1)", "description": "wit – manipulate Wii and GameCube ISO images and WBFS containers"}
+{"id": 414037, "section": "1", "name": "wdf-dump", "url": "/docs/linux/man/1-wdf-dump/", "title": "wdf-dump(1)", "description": "wit – manipulate Wii and GameCube ISO images and WBFS containers"}
+{"id": 414038, "section": "1", "name": "wdf", "url": "/docs/linux/man/1-wdf/", "title": "wdf(1)", "description": "wit – manipulate Wii and GameCube ISO images and WBFS containers"}
+{"id": 414039, "section": "1", "name": "wdm", "url": "/docs/linux/man/1-wdm/", "title": "wdm(1)", "description": "wdm – WINGs Display Manager"}
+{"id": 414040, "section": "1", "name": "wdmlogin", "url": "/docs/linux/man/1-wdmlogin/", "title": "wdmLogin(1)", "description": "wdmLogin – wdm login panel"}
+{"id": 414041, "section": "1", "name": "wdread", "url": "/docs/linux/man/1-wdread/", "title": "wdread(1)", "description": "wdread – read value from defaults database"}
+{"id": 414042, "section": "1", "name": "wdwrite", "url": "/docs/linux/man/1-wdwrite/", "title": "wdwrite(1)", "description": "wdwrite – writes keys and values to the defaults database"}
+{"id": 414043, "section": "1", "name": "we", "url": "/docs/linux/man/1-we/", "title": "we(1)", "description": "xwpe, xwe, wpe, we – X-Window Programming Environment"}
+{"id": 414044, "section": "1", "name": "weather-util", "url": "/docs/linux/man/1-weather-util/", "title": "weather-util(1)", "description": "weather – command-line tool to obtain weather conditions and forecasts"}
+{"id": 414045, "section": "1", "name": "weather", "url": "/docs/linux/man/1-weather/", "title": "weather(1)", "description": "weather – command-line tool to obtain weather conditions and forecasts"}
+{"id": 414046, "section": "1", "name": "weaver", "url": "/docs/linux/man/1-weaver/", "title": "weaver(1)", "description": "weaver – workflow engine for executing distributed workflows"}
+{"id": 414047, "section": "1", "name": "webcamd-setup", "url": "/docs/linux/man/1-webcamd-setup/", "title": "webcamd-setup(1)", "description": "webcamd-setup – Install webcamd templates and configurations files"}
+{"id": 414048, "section": "1", "name": "webcamd", "url": "/docs/linux/man/1-webcamd/", "title": "webcamd(1)", "description": "webcamd – Take a image from your webcam"}
+{"id": 414049, "section": "1", "name": "webm2pes", "url": "/docs/linux/man/1-webm2pes/", "title": "webm2pes(1)", "description": "webm2pes – Convert WebM file to PES format"}
+{"id": 414050, "section": "1", "name": "webm2ts", "url": "/docs/linux/man/1-webm2ts/", "title": "webm2ts(1)", "description": "webm2pes – Convert WebM file to Transport Stream (TS) format"}
+{"id": 414051, "section": "1", "name": "webm_info", "url": "/docs/linux/man/1-webm_info/", "title": "webm_info(1)", "description": "webm_info – Get information about WebM file"}
+{"id": 414052, "section": "1", "name": "webpng", "url": "/docs/linux/man/1-webpng/", "title": "webpng(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 414053, "section": "1", "name": "websearch", "url": "/docs/linux/man/1-websearch/", "title": "WebSearch(1)", "description": "WebSearch – a web-searching application demonstrating WWW::Search"}
+{"id": 414054, "section": "1", "name": "websphinx", "url": "/docs/linux/man/1-websphinx/", "title": "websphinx(1)", "description": "websphinx – native messaging backend for SPHINX browser webextensions"}
+{"id": 414055, "section": "1", "name": "webtidy", "url": "/docs/linux/man/1-webtidy/", "title": "webtidy(1)", "description": "webtidy – show errors in an (X)HTML document"}
+{"id": 414056, "section": "1", "name": "webtidy5", "url": "/docs/linux/man/1-webtidy5/", "title": "webtidy5(1)", "description": "webtidy5 – HTML validation tool"}
+{"id": 414057, "section": "1", "name": "weight", "url": "/docs/linux/man/1-weight/", "title": "weight(1)", "description": "weight – calculates sequence weights for an alignment"}
+{"id": 414058, "section": "1", "name": "weston-debug", "url": "/docs/linux/man/1-weston-debug/", "title": "weston-debug(1)", "description": "weston-debug – a tool for getting debug messages from compositor."}
+{"id": 414059, "section": "1", "name": "weston", "url": "/docs/linux/man/1-weston/", "title": "weston(1)", "description": "weston – a Wayland compositor"}
+{"id": 414060, "section": "1", "name": "wf_dump_entries", "url": "/docs/linux/man/1-wf_dump_entries/", "title": "wf_dump_entries(1)", "description": "wf_dump_entries – Tool to dump the entries from the wforce stats DBs to stdout or a file"}
+{"id": 414061, "section": "1", "name": "wforce", "url": "/docs/linux/man/1-wforce/", "title": "wforce(1)", "description": "wforce – daemon to detect brute-force login attempts and enforce other policies for logins"}
+{"id": 414062, "section": "1", "name": "wfst_build", "url": "/docs/linux/man/1-wfst_build/", "title": "wfst_build(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 414063, "section": "1", "name": "wfst_run", "url": "/docs/linux/man/1-wfst_run/", "title": "wfst_run(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 414064, "section": "1", "name": "wgoto", "url": "/docs/linux/man/1-wgoto/", "title": "wgoto(1)", "description": "wgoto – Search for and move to an address"}
+{"id": 414065, "section": "1", "name": "what-provides", "url": "/docs/linux/man/1-what-provides/", "title": "what-provides(1)", "description": "what-provides – determine what package provides a binary in your path"}
+{"id": 414066, "section": "1", "name": "what-repo", "url": "/docs/linux/man/1-what-repo/", "title": "what-repo(1)", "description": "what-repo – determine what archive a source package is in"}
+{"id": 414067, "section": "1", "name": "what-source", "url": "/docs/linux/man/1-what-source/", "title": "what-source(1)", "description": "what-source – determine what source package provides some binary package"}
+{"id": 414068, "section": "1", "name": "which-pkg-broke-build", "url": "/docs/linux/man/1-which-pkg-broke-build/", "title": "which-pkg-broke-build(1)", "description": "which-pkg-broke-build – find which package might have broken another package's build"}
+{"id": 414069, "section": "1", "name": "which-pkg-broke", "url": "/docs/linux/man/1-which-pkg-broke/", "title": "which-pkg-broke(1)", "description": "which-pkg-broke – find which package might have broken another"}
+{"id": 414070, "section": "1", "name": "whichdb", "url": "/docs/linux/man/1-whichdb/", "title": "whichdb(1)", "description": "whichdb – Search all sequence databases for an entry and retrieve it"}
+{"id": 414071, "section": "1", "name": "whiff", "url": "/docs/linux/man/1-whiff/", "title": "whiff(1)", "description": "whiff – like which, but finds the first of all the given alternatives"}
+{"id": 414072, "section": "1", "name": "whipper", "url": "/docs/linux/man/1-whipper/", "title": "whipper(1)", "description": "whipper – A CD ripping utility focusing on accuracy over speed"}
