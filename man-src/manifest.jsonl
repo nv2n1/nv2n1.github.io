@@ -111908,3 +111908,208 @@
 {"id": 407100, "section": "1", "name": "j1939acd", "url": "/docs/linux/man/1-j1939acd/", "title": "j1939acd(1)", "description": "j1939acd – manual page for j1939acd 2023.03-1build1"}
 {"id": 407101, "section": "1", "name": "j1939cat", "url": "/docs/linux/man/1-j1939cat/", "title": "j1939cat(1)", "description": "j1939cat – manual page for j1939cat 2023.03-1build1"}
 {"id": 407102, "section": "1", "name": "j1939spy", "url": "/docs/linux/man/1-j1939spy/", "title": "j1939spy(1)", "description": "j1939spy – manual page for j1939spy 2023.03-1build1"}
+{"id": 407103, "section": "1", "name": "j1939sr", "url": "/docs/linux/man/1-j1939sr/", "title": "j1939sr(1)", "description": "j1939sr – manual page for j1939sr 2023.03-1build1"}
+{"id": 407104, "section": "1", "name": "j2amidi_bridge", "url": "/docs/linux/man/1-j2amidi_bridge/", "title": "j2amidi_bridge(1)", "description": "j2amidi_bridge – static bridge with one ALSA input port and one JACK MIDI output port"}
+{"id": 407105, "section": "1", "name": "jack-dl", "url": "/docs/linux/man/1-jack-dl/", "title": "jack-dl(1)", "description": "jack-dl – JACK shared library dsp loader"}
+{"id": 407106, "section": "1", "name": "jack-osc", "url": "/docs/linux/man/1-jack-osc/", "title": "jack-osc(1)", "description": "jack-osc – JACK Transport Publication Daemon"}
+{"id": 407107, "section": "1", "name": "jack-play", "url": "/docs/linux/man/1-jack-play/", "title": "jack-play(1)", "description": "jack-play – JACK Sound File Player"}
+{"id": 407108, "section": "1", "name": "jack-plumbing", "url": "/docs/linux/man/1-jack-plumbing/", "title": "jack-plumbing(1)", "description": "jack-plumbing – JACK Plumbing Daemon"}
+{"id": 407109, "section": "1", "name": "jack-record", "url": "/docs/linux/man/1-jack-record/", "title": "jack-record(1)", "description": "jack-record – JACK Capture Client"}
+{"id": 407110, "section": "1", "name": "jack-scope", "url": "/docs/linux/man/1-jack-scope/", "title": "jack-scope(1)", "description": "jack-scope – JACK Oscilloscope"}
+{"id": 407111, "section": "1", "name": "jack-transport", "url": "/docs/linux/man/1-jack-transport/", "title": "jack-transport(1)", "description": "jack-transport – Minimalist Jack Transport Interface"}
+{"id": 407112, "section": "1", "name": "jack-udp", "url": "/docs/linux/man/1-jack-udp/", "title": "jack-udp(1)", "description": "jack-udp – JACK UDP Transport Client"}
+{"id": 407113, "section": "1", "name": "jackdaemon", "url": "/docs/linux/man/1-jackdaemon/", "title": "jackdaemon(1)", "description": "django_extensions – autoradio jack daemon"}
+{"id": 407114, "section": "1", "name": "jackhmmer", "url": "/docs/linux/man/1-jackhmmer/", "title": "jackhmmer(1)", "description": "jackhmmer – iteratively search sequence(s) against a sequence database"}
+{"id": 407115, "section": "1", "name": "jackpatch", "url": "/docs/linux/man/1-jackpatch/", "title": "jackpatch(1)", "description": "jackpatch – manual page for jackpatch Version 1.6.1"}
+{"id": 407116, "section": "1", "name": "jailcheck", "url": "/docs/linux/man/1-jailcheck/", "title": "jailcheck(1)", "description": "jailcheck – Simple utility program to test running sandboxes"}
+{"id": 407117, "section": "1", "name": "jalv-gtk3", "url": "/docs/linux/man/1-jalv-gtk3/", "title": "jalv.gtk3(1)", "description": "jalv.gtk3 – run an LV2 plugin with a GTK3 interface"}
+{"id": 407118, "section": "1", "name": "jalv-qt5", "url": "/docs/linux/man/1-jalv-qt5/", "title": "jalv.qt5(1)", "description": "jalv.qt5 – run an LV2 plugin with a Qt5 interface"}
+{"id": 407119, "section": "1", "name": "jalv-qt6", "url": "/docs/linux/man/1-jalv-qt6/", "title": "jalv.qt6(1)", "description": "jalv.qt6 – run an LV2 plugin with a Qt6 interface"}
+{"id": 407120, "section": "1", "name": "jalv", "url": "/docs/linux/man/1-jalv/", "title": "jalv(1)", "description": "jalv – run an LV2 plugin with a command-line interface"}
+{"id": 407121, "section": "1", "name": "janus-pp-rec", "url": "/docs/linux/man/1-janus-pp-rec/", "title": "janus-pp-rec(1)", "description": "janus-pp-rec – Janus recordings post-processing utility."}
+{"id": 407122, "section": "1", "name": "japicompat", "url": "/docs/linux/man/1-japicompat/", "title": "japicompat(1)", "description": "japicompat – Test Java APIs for binary backwards compatibility."}
+{"id": 407123, "section": "1", "name": "japilist", "url": "/docs/linux/man/1-japilist/", "title": "japilist(1)", "description": "japilist – List the contents of japi files."}
+{"id": 407124, "section": "1", "name": "japiohtml", "url": "/docs/linux/man/1-japiohtml/", "title": "japiohtml(1)", "description": "japiohtml – Convert japicompat output to pretty html format."}
+{"id": 407125, "section": "1", "name": "japiotext", "url": "/docs/linux/man/1-japiotext/", "title": "japiotext(1)", "description": "japiotext – Convert japicompat output to readable plain text format."}
+{"id": 407126, "section": "1", "name": "japize", "url": "/docs/linux/man/1-japize/", "title": "japize(1)", "description": "japize – Produce a listing of an API in a machine-readable format."}
+{"id": 407127, "section": "1", "name": "jardetector", "url": "/docs/linux/man/1-jardetector/", "title": "jardetector(1)", "description": "jardetector – binfmt helper to check if a zip/jar file contains a MANIFEST."}
+{"id": 407128, "section": "1", "name": "jarwrapper", "url": "/docs/linux/man/1-jarwrapper/", "title": "jarwrapper(1)", "description": "jarwrapper – wrapper script to run jar files via binfmt."}
+{"id": 407129, "section": "1", "name": "jaspextract", "url": "/docs/linux/man/1-jaspextract/", "title": "jaspextract(1)", "description": "jaspextract – Extract data from JASPAR"}
+{"id": 407130, "section": "1", "name": "jaspscan", "url": "/docs/linux/man/1-jaspscan/", "title": "jaspscan(1)", "description": "jaspscan – Scans DNA sequences for transcription factors"}
+{"id": 407131, "section": "1", "name": "java-event-log-tags", "url": "/docs/linux/man/1-java-event-log-tags/", "title": "java-event-log-tags(1)", "description": "java-event-log-tags – event-logs-tags to Java source translator"}
+{"id": 407132, "section": "1", "name": "javacc", "url": "/docs/linux/man/1-javacc/", "title": "javacc(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407133, "section": "1", "name": "javacc4", "url": "/docs/linux/man/1-javacc4/", "title": "javacc4(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407134, "section": "1", "name": "javacc5", "url": "/docs/linux/man/1-javacc5/", "title": "javacc5(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407135, "section": "1", "name": "jboverdrive", "url": "/docs/linux/man/1-jboverdrive/", "title": "jboverdrive(1)", "description": "jboverdrive – The B Preamp/Overdrive Emulator"}
+{"id": 407136, "section": "1", "name": "jcache", "url": "/docs/linux/man/1-jcache/", "title": "jcache(1)", "description": "jcache – jcache"}
+{"id": 407137, "section": "1", "name": "jcal", "url": "/docs/linux/man/1-jcal/", "title": "jcal(1)", "description": "jcal – displays a calendar"}
+{"id": 407138, "section": "1", "name": "jcasgen", "url": "/docs/linux/man/1-jcasgen/", "title": "jcasgen(1)", "description": "jcasgen – create Java source files for classes that enable JCas access to the CAS"}
+{"id": 407139, "section": "1", "name": "jclic-libmanager", "url": "/docs/linux/man/1-jclic-libmanager/", "title": "jclic-libmanager(1)", "description": "jclic-libmanager – Utility to manage JClic libraries at system level"}
+{"id": 407140, "section": "1", "name": "jclic", "url": "/docs/linux/man/1-jclic/", "title": "jclic(1)", "description": "jclic – Standalone player of multimedia educational activities"}
+{"id": 407141, "section": "1", "name": "jclicauthor", "url": "/docs/linux/man/1-jclicauthor/", "title": "jclicauthor(1)", "description": "jclicauthor – Editor of multimedia educational activities"}
+{"id": 407142, "section": "1", "name": "jclicreports", "url": "/docs/linux/man/1-jclicreports/", "title": "jclicreports(1)", "description": "jclicreports – Management of a database to track students work and results on JClic activities."}
+{"id": 407143, "section": "1", "name": "jclient", "url": "/docs/linux/man/1-jclient/", "title": "jclient(1)", "description": "jclient – sample client for module mode (perl version)"}
+{"id": 407144, "section": "1", "name": "jcontrol", "url": "/docs/linux/man/1-jcontrol/", "title": "jcontrol(1)", "description": "jcontrol – a sample module client written in C"}
+{"id": 407145, "section": "1", "name": "jconvolver", "url": "/docs/linux/man/1-jconvolver/", "title": "jconvolver(1)", "description": "jconvolver – is a Convolution Engine for JACK using FFT-based partitioned convolution with multiple partition sizes."}
+{"id": 407146, "section": "1", "name": "jdate", "url": "/docs/linux/man/1-jdate/", "title": "jdate(1)", "description": "jdate – Show Jalai date"}
+{"id": 407147, "section": "1", "name": "jdeprscan", "url": "/docs/linux/man/1-jdeprscan/", "title": "jdeprscan(1)", "description": "jdeprscan – static analysis tool that scans a jar file (or some other aggregation of class files) for uses of deprecated API elements"}
+{"id": 407148, "section": "1", "name": "jdresolve", "url": "/docs/linux/man/1-jdresolve/", "title": "jdresolve(1)", "description": "jdresolve – resolves IP addresses into hostnames"}
+{"id": 407149, "section": "1", "name": "jekyll-b", "url": "/docs/linux/man/1-jekyll-b/", "title": "jekyll-b(1)", "description": "jekyll_build – build a website from its sources"}
+{"id": 407150, "section": "1", "name": "jekyll-build", "url": "/docs/linux/man/1-jekyll-build/", "title": "jekyll-build(1)", "description": "jekyll_build – build a website from its sources"}
+{"id": 407151, "section": "1", "name": "jekyll-clean", "url": "/docs/linux/man/1-jekyll-clean/", "title": "jekyll-clean(1)", "description": "jekyll_clean – remove site output and metadata file(s)"}
+{"id": 407152, "section": "1", "name": "jekyll-doctor", "url": "/docs/linux/man/1-jekyll-doctor/", "title": "jekyll-doctor(1)", "description": "jekyll_doctor – search site and print specific deprecation warnings"}
+{"id": 407153, "section": "1", "name": "jekyll-help", "url": "/docs/linux/man/1-jekyll-help/", "title": "jekyll-help(1)", "description": "jekyll_help – show the help message for jekyll or a given subcommand"}
+{"id": 407154, "section": "1", "name": "jekyll-hyde", "url": "/docs/linux/man/1-jekyll-hyde/", "title": "jekyll-hyde(1)", "description": "jekyll_doctor – search site and print specific deprecation warnings"}
+{"id": 407155, "section": "1", "name": "jekyll-new-theme", "url": "/docs/linux/man/1-jekyll-new-theme/", "title": "jekyll-new-theme(1)", "description": "jekyll_new-theme – blog-aware, static site generator"}
+{"id": 407156, "section": "1", "name": "jekyll-new", "url": "/docs/linux/man/1-jekyll-new/", "title": "jekyll-new(1)", "description": "jekyll_new – create a new site scaffold"}
+{"id": 407157, "section": "1", "name": "jekyll-s", "url": "/docs/linux/man/1-jekyll-s/", "title": "jekyll-s(1)", "description": "jekyll_serve- blog-aware, static site generator"}
+{"id": 407158, "section": "1", "name": "jekyll-serve", "url": "/docs/linux/man/1-jekyll-serve/", "title": "jekyll-serve(1)", "description": "jekyll_serve- blog-aware, static site generator"}
+{"id": 407159, "section": "1", "name": "jekyll-server", "url": "/docs/linux/man/1-jekyll-server/", "title": "jekyll-server(1)", "description": "jekyll_serve- blog-aware, static site generator"}
+{"id": 407160, "section": "1", "name": "jekyll", "url": "/docs/linux/man/1-jekyll/", "title": "jekyll(1)", "description": "jekyll – blog-aware, static site generator"}
+{"id": 407161, "section": "1", "name": "jellyfish", "url": "/docs/linux/man/1-jellyfish/", "title": "jellyfish(1)", "description": "jellyfish – software to count k-mers in DNA sequences"}
+{"id": 407162, "section": "1", "name": "jellyfish1", "url": "/docs/linux/man/1-jellyfish1/", "title": "jellyfish1(1)", "description": "jellyfish1 – count k-mers in DNA sequences"}
+{"id": 407163, "section": "1", "name": "jest-repl", "url": "/docs/linux/man/1-jest-repl/", "title": "jest-repl(1)", "description": "jest-repl.js – Jest cli usable in a sandboxed Jest environment"}
+{"id": 407164, "section": "1", "name": "jest-runtime-cli", "url": "/docs/linux/man/1-jest-runtime-cli/", "title": "jest-runtime-cli(1)", "description": "jest-runtime-cli.js – Jest cli usable in a sandboxed Jest environment"}
+{"id": 407165, "section": "1", "name": "jest-runtime", "url": "/docs/linux/man/1-jest-runtime/", "title": "jest-runtime(1)", "description": "jest-runtime-cli.js – Jest cli usable in a sandboxed Jest environment"}
+{"id": 407166, "section": "1", "name": "jest", "url": "/docs/linux/man/1-jest/", "title": "jest(1)", "description": "jest.js – Delightful JavaScript Testing"}
+{"id": 407167, "section": "1", "name": "jetring-accept", "url": "/docs/linux/man/1-jetring-accept/", "title": "jetring-accept(1)", "description": "jetring-accept – accept a changeset"}
+{"id": 407168, "section": "1", "name": "jetring-apply", "url": "/docs/linux/man/1-jetring-apply/", "title": "jetring-apply(1)", "description": "jetring-apply – apply a changeset to a keyring"}
+{"id": 407169, "section": "1", "name": "jetring-build", "url": "/docs/linux/man/1-jetring-build/", "title": "jetring-build(1)", "description": "jetring-build – applies changesets to produce a keyring"}
+{"id": 407170, "section": "1", "name": "jetring-checksum", "url": "/docs/linux/man/1-jetring-checksum/", "title": "jetring-checksum(1)", "description": "jetring-checksum – manage checksums in jetring index file"}
+{"id": 407171, "section": "1", "name": "jetring-diff", "url": "/docs/linux/man/1-jetring-diff/", "title": "jetring-diff(1)", "description": "jetring-diff – shows the differences between two keyrings"}
+{"id": 407172, "section": "1", "name": "jetring-explode", "url": "/docs/linux/man/1-jetring-explode/", "title": "jetring-explode(1)", "description": "jetring-explode – import a keyring into a list of changesets"}
+{"id": 407173, "section": "1", "name": "jetring-gen", "url": "/docs/linux/man/1-jetring-gen/", "title": "jetring-gen(1)", "description": "jetring-gen – generates changesets for changes between two keyrings"}
+{"id": 407174, "section": "1", "name": "jetring-review", "url": "/docs/linux/man/1-jetring-review/", "title": "jetring-review(1)", "description": "jetring-review – review a changeset to a keyring"}
+{"id": 407175, "section": "1", "name": "jetring-signindex", "url": "/docs/linux/man/1-jetring-signindex/", "title": "jetring-signindex(1)", "description": "jetring-signindex – gpg sign an index file"}
+{"id": 407176, "section": "1", "name": "jets3t-cockpit", "url": "/docs/linux/man/1-jets3t-cockpit/", "title": "jets3t-cockpit(1)", "description": "jets3t-cockpit – transfer files, view and manage the contents of an Amazon S3 account"}
+{"id": 407177, "section": "1", "name": "jets3t-cockpitlite", "url": "/docs/linux/man/1-jets3t-cockpitlite/", "title": "jets3t-cockpitlite(1)", "description": "jets3t-cockpitlite – provide access to clients without Amazon S3 accounts"}
+{"id": 407178, "section": "1", "name": "jets3t-synchronize", "url": "/docs/linux/man/1-jets3t-synchronize/", "title": "jets3t-synchronize(1)", "description": "jets3t-synchronize – synchronize local directories with an Amazon S3 account"}
+{"id": 407179, "section": "1", "name": "jets3t-uploader", "url": "/docs/linux/man/1-jets3t-uploader/", "title": "jets3t-uploader(1)", "description": "jets3t-uploader – provide upload access to clients without Amazon S3 accounts"}
+{"id": 407180, "section": "1", "name": "jfr", "url": "/docs/linux/man/1-jfr/", "title": "jfr(1)", "description": "jfr – print and manipulate Flight Recorder files"}
+{"id": 407181, "section": "1", "name": "jgmenu-apps", "url": "/docs/linux/man/1-jgmenu-apps/", "title": "jgmenu-apps(1)", "description": "jgmenu-apps – generate jgmenu flavoured CSV menu data"}
+{"id": 407182, "section": "1", "name": "jgmenu-i18n", "url": "/docs/linux/man/1-jgmenu-i18n/", "title": "jgmenu-i18n(1)", "description": "jgmenu-i18n – support translation of jgmenu flavoured CSV menu data"}
+{"id": 407183, "section": "1", "name": "jgmenu-lx", "url": "/docs/linux/man/1-jgmenu-lx/", "title": "jgmenu-lx(1)", "description": "jgmenu-lx – generate jgmenu flavoured CSV menu data"}
+{"id": 407184, "section": "1", "name": "jgmenu-ob", "url": "/docs/linux/man/1-jgmenu-ob/", "title": "jgmenu-ob(1)", "description": "jgmenu-ob – convert openbox menu data to jgmenu flavoured CSV"}
+{"id": 407185, "section": "1", "name": "jgmenu-pmenu", "url": "/docs/linux/man/1-jgmenu-pmenu/", "title": "jgmenu-pmenu(1)", "description": "jgmenu-pmenu – generate jgmenu flavoured CSV menu data"}
+{"id": 407186, "section": "1", "name": "jgmenu", "url": "/docs/linux/man/1-jgmenu/", "title": "jgmenu(1)", "description": "jgmenu – A simple X11 menu"}
+{"id": 407187, "section": "1", "name": "jgmenu_run", "url": "/docs/linux/man/1-jgmenu_run/", "title": "jgmenu_run(1)", "description": "jgmenu_run – A wrapper for jgmenu"}
+{"id": 407188, "section": "1", "name": "jh_build", "url": "/docs/linux/man/1-jh_build/", "title": "jh_build(1)", "description": "jh_build – compile java sources in the absence of a (useful) upstream build system"}
+{"id": 407189, "section": "1", "name": "jh_classpath", "url": "/docs/linux/man/1-jh_classpath/", "title": "jh_classpath(1)", "description": "jh_classpath – sets classpaths in jar files"}
+{"id": 407190, "section": "1", "name": "jh_clean", "url": "/docs/linux/man/1-jh_clean/", "title": "jh_clean(1)", "description": "jh_clean – Cleans up after javahelper commands."}
+{"id": 407191, "section": "1", "name": "jh_compilefeatures", "url": "/docs/linux/man/1-jh_compilefeatures/", "title": "jh_compilefeatures(1)", "description": "jh_compilefeatures – Compiles eclipse features using pde-build."}
+{"id": 407192, "section": "1", "name": "jh_depends", "url": "/docs/linux/man/1-jh_depends/", "title": "jh_depends(1)", "description": "Javahelper – Part of the Java Helper packaging tools Refer to the tutorials in /usr/share/doc/javahelper for more detail"}
+{"id": 407193, "section": "1", "name": "jh_exec", "url": "/docs/linux/man/1-jh_exec/", "title": "jh_exec(1)", "description": "jh_exec – make jar files in PATH executable"}
+{"id": 407194, "section": "1", "name": "jh_generateorbitdir", "url": "/docs/linux/man/1-jh_generateorbitdir/", "title": "jh_generateorbitdir(1)", "description": "jh_generateorbitdir – Creates and populates an orbit dir used by pde-build for third-party jar files."}
+{"id": 407195, "section": "1", "name": "jh_installeclipse", "url": "/docs/linux/man/1-jh_installeclipse/", "title": "jh_installeclipse(1)", "description": "jh_installeclipse – Installs eclipse features built by pde-build into package build directories"}
+{"id": 407196, "section": "1", "name": "jh_installjavadoc", "url": "/docs/linux/man/1-jh_installjavadoc/", "title": "jh_installjavadoc(1)", "description": "jh_installjavadoc – install javadoc into packages"}
+{"id": 407197, "section": "1", "name": "jh_installlibs", "url": "/docs/linux/man/1-jh_installlibs/", "title": "jh_installlibs(1)", "description": "jh_installlibs – installs jar files in usr/share/java of a package"}
+{"id": 407198, "section": "1", "name": "jh_linkjars", "url": "/docs/linux/man/1-jh_linkjars/", "title": "jh_linkjars(1)", "description": "jh_linkjars – populate folders with symlinks to jar files"}
+{"id": 407199, "section": "1", "name": "jh_makepkg", "url": "/docs/linux/man/1-jh_makepkg/", "title": "jh_makepkg(1)", "description": "Javahelper – Part of the Java Helper packaging tools Refer to the tutorials in /usr/share/doc/javahelper for more detail"}
+{"id": 407200, "section": "1", "name": "jh_manifest", "url": "/docs/linux/man/1-jh_manifest/", "title": "jh_manifest(1)", "description": "jh_manifest – Adds or/and modifies manifests for jars"}
+{"id": 407201, "section": "1", "name": "jh_repack", "url": "/docs/linux/man/1-jh_repack/", "title": "jh_repack(1)", "description": "Javahelper – Part of the Java Helper packaging tools Refer to the tutorials in /usr/share/doc/javahelper for more detail"}
+{"id": 407202, "section": "1", "name": "jh_setupenvironment", "url": "/docs/linux/man/1-jh_setupenvironment/", "title": "jh_setupenvironment(1)", "description": "jh_setupenvironment – Prepares a build environment to compile an eclipse feature."}
+{"id": 407203, "section": "1", "name": "jhindexer", "url": "/docs/linux/man/1-jhindexer/", "title": "jhindexer(1)", "description": "jhindexer – JavaHelp command line utility"}
+{"id": 407204, "section": "1", "name": "jhsdb", "url": "/docs/linux/man/1-jhsdb/", "title": "jhsdb(1)", "description": "jhsdb – attach to a Java process or launch a postmortem debugger to analyze the content of a core dump from a crashed Java Virtual Machine (JVM)"}
+{"id": 407205, "section": "1", "name": "jhsearch", "url": "/docs/linux/man/1-jhsearch/", "title": "jhsearch(1)", "description": "jhsearch – JavaHelp command line utility"}
+{"id": 407206, "section": "1", "name": "jigdump", "url": "/docs/linux/man/1-jigdump/", "title": "jigdump(1)", "description": "jigdump – Dump the contents of a template file"}
+{"id": 407207, "section": "1", "name": "jigit-mkimage", "url": "/docs/linux/man/1-jigit-mkimage/", "title": "jigit-mkimage(1)", "description": "jigit-mkimage – Create an ISO image from jigdo files"}
+{"id": 407208, "section": "1", "name": "jigit", "url": "/docs/linux/man/1-jigit/", "title": "jigit(1)", "description": "jigit – Easy CD download tool"}
+{"id": 407209, "section": "1", "name": "jigsum-sha256", "url": "/docs/linux/man/1-jigsum-sha256/", "title": "jigsum-sha256(1)", "description": "jigsum-sha256 – List SHA256 sums of files in jigdo's base64-like format"}
+{"id": 407210, "section": "1", "name": "jigsum", "url": "/docs/linux/man/1-jigsum/", "title": "jigsum(1)", "description": "jigsum – List MD5 sums of files in jigdo's bas64-alike format"}
+{"id": 407211, "section": "1", "name": "jing", "url": "/docs/linux/man/1-jing/", "title": "jing(1)", "description": "jing – validate an XML document using a RELAX NG schema"}
+{"id": 407212, "section": "1", "name": "jjdoc", "url": "/docs/linux/man/1-jjdoc/", "title": "jjdoc(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407213, "section": "1", "name": "jjdoc4", "url": "/docs/linux/man/1-jjdoc4/", "title": "jjdoc4(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407214, "section": "1", "name": "jjdoc5", "url": "/docs/linux/man/1-jjdoc5/", "title": "jjdoc5(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407215, "section": "1", "name": "jjtree", "url": "/docs/linux/man/1-jjtree/", "title": "jjtree(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407216, "section": "1", "name": "jjtree4", "url": "/docs/linux/man/1-jjtree4/", "title": "jjtree4(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407217, "section": "1", "name": "jjtree5", "url": "/docs/linux/man/1-jjtree5/", "title": "jjtree5(1)", "description": "javacc – a java compiler compiler"}
+{"id": 407218, "section": "1", "name": "jlink", "url": "/docs/linux/man/1-jlink/", "title": "jlink(1)", "description": "jlink – assemble and optimize a set of modules and their dependencies into a custom runtime image"}
+{"id": 407219, "section": "1", "name": "jmake", "url": "/docs/linux/man/1-jmake/", "title": "jmake(1)", "description": "jmake – a generic makefile builder"}
+{"id": 407220, "section": "1", "name": "jmkmf", "url": "/docs/linux/man/1-jmkmf/", "title": "jmkmf(1)", "description": "jmkmf – runs jmake with the correct options"}
+{"id": 407221, "section": "1", "name": "jmod", "url": "/docs/linux/man/1-jmod/", "title": "jmod(1)", "description": "jmod – create JMOD files and list the content of existing JMOD files"}
+{"id": 407222, "section": "1", "name": "jnativescan", "url": "/docs/linux/man/1-jnativescan/", "title": "jnativescan(1)", "description": "jnativescan – static analysis tool that scans one or more jar files for uses of native functionalities, such as restricted method calls or native method declarations."}
+{"id": 407223, "section": "1", "name": "johab2syllables", "url": "/docs/linux/man/1-johab2syllables/", "title": "johab2syllables(1)", "description": "johab2syllables – Convert Unifont Johab 6/3/1 file to Hangul Syllables"}
+{"id": 407224, "section": "1", "name": "johab2ucs2", "url": "/docs/linux/man/1-johab2ucs2/", "title": "johab2ucs2(1)", "description": "johab2ucs2 – Convert a Johab BDF font into GNU Unifont Hangul Syllables"}
+{"id": 407225, "section": "1", "name": "joingenes", "url": "/docs/linux/man/1-joingenes/", "title": "joingenes(1)", "description": "joingenes – merge several gene sets into one"}
+{"id": 407226, "section": "1", "name": "jp2dump", "url": "/docs/linux/man/1-jp2dump/", "title": "jp2dump(1)", "description": "jp2dump – Print JPEG2000 metadata."}
+{"id": 407227, "section": "1", "name": "jpeg2hdf", "url": "/docs/linux/man/1-jpeg2hdf/", "title": "jpeg2hdf(1)", "description": "jpeg2hdf – convert JPEG images to HDF"}
+{"id": 407228, "section": "1", "name": "jpeg2hdrgen", "url": "/docs/linux/man/1-jpeg2hdrgen/", "title": "jpeg2hdrgen(1)", "description": "jpeg2hdrgen – Parse EXIF information in given JPEG files and output a hdrgen script for generation of HDR images."}
+{"id": 407229, "section": "1", "name": "jpeg2jp2", "url": "/docs/linux/man/1-jpeg2jp2/", "title": "jpeg2jp2(1)", "description": "jpeg2jp2 – Convert JPEG to JPEG 2000."}
+{"id": 407230, "section": "1", "name": "jpg2ff", "url": "/docs/linux/man/1-jpg2ff/", "title": "jpg2ff(1)", "description": "jpg2ff – convert JPG to farbfeld"}
+{"id": 407231, "section": "1", "name": "js-beautify-js", "url": "/docs/linux/man/1-js-beautify-js/", "title": "js-beautify-js(1)", "description": "js-beautify – beautify, unpack or deobfuscate JavaScript"}
+{"id": 407232, "section": "1", "name": "js-beautify", "url": "/docs/linux/man/1-js-beautify/", "title": "js-beautify(1)", "description": "js-beautify – beautify, unpack or deobfuscate JavaScript"}
+{"id": 407233, "section": "1", "name": "js_beautify", "url": "/docs/linux/man/1-js_beautify/", "title": "js_beautify(1)", "description": "js_beautify – command tool to beautify your javascript files"}
+{"id": 407234, "section": "1", "name": "jshell", "url": "/docs/linux/man/1-jshell/", "title": "jshell(1)", "description": "jshell – interactively evaluate declarations, statements, and expressions of the Java programming language in a read-eval-print loop (REPL)"}
+{"id": 407235, "section": "1", "name": "json-schema-eval", "url": "/docs/linux/man/1-json-schema-eval/", "title": "json-schema-eval(1)", "description": "json-schema-eval – A command-line interface to JSON::Schema::Modern::evaluate()"}
+{"id": 407236, "section": "1", "name": "json2cif", "url": "/docs/linux/man/1-json2cif/", "title": "json2cif(1)", "description": "json2cif – parse JSON CIF and print out CIF."}
+{"id": 407237, "section": "1", "name": "jsvn", "url": "/docs/linux/man/1-jsvn/", "title": "jsvn(1)", "description": "jsvn – Subversion command line client tool"}
+{"id": 407238, "section": "1", "name": "jsvnadmin", "url": "/docs/linux/man/1-jsvnadmin/", "title": "jsvnadmin(1)", "description": "jsvnadmin – Subversion repository administration tool"}
+{"id": 407239, "section": "1", "name": "jsvndumpfilter", "url": "/docs/linux/man/1-jsvndumpfilter/", "title": "jsvndumpfilter(1)", "description": "jsvndumpfilter – Filter a subversion repository 'dumpfile'."}
+{"id": 407240, "section": "1", "name": "jsvnlook", "url": "/docs/linux/man/1-jsvnlook/", "title": "jsvnlook(1)", "description": "jsvnlook – Subversion repository examination tool"}
+{"id": 407241, "section": "1", "name": "jsvnsync", "url": "/docs/linux/man/1-jsvnsync/", "title": "jsvnsync(1)", "description": "jsvnsync – Subversion repository synchronization tool"}
+{"id": 407242, "section": "1", "name": "jsvnversion", "url": "/docs/linux/man/1-jsvnversion/", "title": "jsvnversion(1)", "description": "jsvnversion – Produce a compact version number for a working copy."}
+{"id": 407243, "section": "1", "name": "jtb", "url": "/docs/linux/man/1-jtb/", "title": "jtb(1)", "description": "jtb – syntax tree builder for JavaCC"}
+{"id": 407244, "section": "1", "name": "jtdx", "url": "/docs/linux/man/1-jtdx/", "title": "jtdx(1)", "description": "jtdx – Weak signal communications program."}
+{"id": 407245, "section": "1", "name": "julius-generate-ngram", "url": "/docs/linux/man/1-julius-generate-ngram/", "title": "julius-generate-ngram(1)", "description": "generate-ngram – random sentence generator from N-gram"}
+{"id": 407246, "section": "1", "name": "julius-generate", "url": "/docs/linux/man/1-julius-generate/", "title": "julius-generate(1)", "description": "julius-generate – random sentence generator for Julius"}
+{"id": 407247, "section": "1", "name": "julius", "url": "/docs/linux/man/1-julius/", "title": "julius(1)", "description": "julius – open source multi-purpose LVCSR engine"}
+{"id": 407248, "section": "1", "name": "juman", "url": "/docs/linux/man/1-juman/", "title": "juman(1)", "description": "juman – a morphological analysys system"}
+{"id": 407249, "section": "1", "name": "jumbo6", "url": "/docs/linux/man/1-jumbo6/", "title": "jumbo6(1)", "description": "jumbo6 – A security assessment tool for attack vectors based on IPv6 jumbograms"}
+{"id": 407250, "section": "1", "name": "junit", "url": "/docs/linux/man/1-junit/", "title": "junit(1)", "description": "junit – automated testing framework for Java"}
+{"id": 407251, "section": "1", "name": "jupyter-bundlerextension", "url": "/docs/linux/man/1-jupyter-bundlerextension/", "title": "jupyter-bundlerextension(1)", "description": "jupyter-bundlerextension – Manage Jupyter Notebook bundler extensions"}
+{"id": 407252, "section": "1", "name": "jupyter-kernel", "url": "/docs/linux/man/1-jupyter-kernel/", "title": "jupyter-kernel(1)", "description": "jupyter-kernel – Run a kernel locally in a subprocess"}
+{"id": 407253, "section": "1", "name": "jupyter-kernelspec", "url": "/docs/linux/man/1-jupyter-kernelspec/", "title": "jupyter-kernelspec(1)", "description": "jupyter-kernelspec – Manage Jupyter kernelspec specifications"}
+{"id": 407254, "section": "1", "name": "jupyter-migrate", "url": "/docs/linux/man/1-jupyter-migrate/", "title": "jupyter-migrate(1)", "description": "jupyter-migrate – Migrate configuration and data from IPython prior to 4.0 to Jupyter locations."}
+{"id": 407255, "section": "1", "name": "jupyter-nbextension", "url": "/docs/linux/man/1-jupyter-nbextension/", "title": "jupyter-nbextension(1)", "description": "jupyter-nbextension – Manage Jupyter Notebook extensions"}
+{"id": 407256, "section": "1", "name": "jupyter-notebook", "url": "/docs/linux/man/1-jupyter-notebook/", "title": "jupyter-notebook(1)", "description": "jupyter-notebook – The Jupyter HTML notebook"}
+{"id": 407257, "section": "1", "name": "jupyter-run", "url": "/docs/linux/man/1-jupyter-run/", "title": "jupyter-run(1)", "description": "jupyter-run – Helper to run jupyter apps from the command line"}
+{"id": 407258, "section": "1", "name": "jupyter-serverextension", "url": "/docs/linux/man/1-jupyter-serverextension/", "title": "jupyter-serverextension(1)", "description": "jupyter-serverextension – Manage Jupyter Notebook server-side extensions"}
+{"id": 407259, "section": "1", "name": "jupyter-troubleshoot", "url": "/docs/linux/man/1-jupyter-troubleshoot/", "title": "jupyter-troubleshoot(1)", "description": "jupyter-troubleshoot – dump Jupyter environment"}
+{"id": 407260, "section": "1", "name": "jupyter", "url": "/docs/linux/man/1-jupyter/", "title": "jupyter(1)", "description": "jupyter – obtain user-related paths for Jupyter"}
+{"id": 407261, "section": "1", "name": "just-deduplicate-repos", "url": "/docs/linux/man/1-just-deduplicate-repos/", "title": "just-deduplicate-repos(1)", "description": "just-deduplicate-repos – remove duplicate repositories from a multi-repository configuration"}
+{"id": 407262, "section": "1", "name": "just-import-git", "url": "/docs/linux/man/1-just-import-git/", "title": "just-import-git(1)", "description": "just-import-git – import one Git repository to a multi-repository configuration"}
+{"id": 407263, "section": "1", "name": "just-lock", "url": "/docs/linux/man/1-just-lock/", "title": "just-lock(1)", "description": "just-lock – generate and maintain a multi-repository configuration file"}
+{"id": 407264, "section": "1", "name": "just-mr", "url": "/docs/linux/man/1-just-mr/", "title": "just-mr(1)", "description": "just-mr – multi-repository configuration tool and launcher for the build tool"}
+{"id": 407265, "section": "1", "name": "justbuild", "url": "/docs/linux/man/1-justbuild/", "title": "justbuild(1)", "description": "justbuild – a generic build tool"}
+{"id": 407266, "section": "1", "name": "jwebserver", "url": "/docs/linux/man/1-jwebserver/", "title": "jwebserver(1)", "description": "jwebserver – launch the Java Simple Web Server"}
+{"id": 407267, "section": "1", "name": "jwk2key", "url": "/docs/linux/man/1-jwk2key/", "title": "jwk2key(1)", "description": "jwk2key – Export JSON Web Keys to PKCS8"}
+{"id": 407268, "section": "1", "name": "jwt-generate", "url": "/docs/linux/man/1-jwt-generate/", "title": "jwt-generate(1)", "description": "jwt-generate – Generate a JSON Web Token"}
+{"id": 407269, "section": "1", "name": "jwt-verify", "url": "/docs/linux/man/1-jwt-verify/", "title": "jwt-verify(1)", "description": "jwt-verify – Verify a JSON Web Token"}
+{"id": 407270, "section": "1", "name": "jx_repl", "url": "/docs/linux/man/1-jx_repl/", "title": "jx_repl(1)", "description": "jx_repl – interactive command line tool to explore the JX expression language."}
+{"id": 407271, "section": "1", "name": "kaem", "url": "/docs/linux/man/1-kaem/", "title": "kaem(1)", "description": "kaem – Like running with scissors but shell scripts without a shell"}
+{"id": 407272, "section": "1", "name": "kaget", "url": "/docs/linux/man/1-kaget/", "title": "kaget(1)", "description": "kanif – a TakTuk wrapper for cluster management"}
+{"id": 407273, "section": "1", "name": "kanif", "url": "/docs/linux/man/1-kanif/", "title": "kanif(1)", "description": "kanif – a TakTuk wrapper for cluster management"}
+{"id": 407274, "section": "1", "name": "kaput", "url": "/docs/linux/man/1-kaput/", "title": "kaput(1)", "description": "kanif – a TakTuk wrapper for cluster management"}
+{"id": 407275, "section": "1", "name": "kas-build-attestation", "url": "/docs/linux/man/1-kas-build-attestation/", "title": "kas-build-attestation(1)", "description": "kas-build-attestation – working with SLSA / in-toto attestations"}
+{"id": 407276, "section": "1", "name": "kas-build", "url": "/docs/linux/man/1-kas-build/", "title": "kas-build(1)", "description": "kas-build – kas build plugin"}
+{"id": 407277, "section": "1", "name": "kas-checkout", "url": "/docs/linux/man/1-kas-checkout/", "title": "kas-checkout(1)", "description": "kas-checkout – kas checkout plugin"}
+{"id": 407278, "section": "1", "name": "kas-clean", "url": "/docs/linux/man/1-kas-clean/", "title": "kas-clean(1)", "description": "kas-clean – kas clean command"}
+{"id": 407279, "section": "1", "name": "kas-cleanall", "url": "/docs/linux/man/1-kas-cleanall/", "title": "kas-cleanall(1)", "description": "kas-cleanall – kas cleanall command"}
+{"id": 407280, "section": "1", "name": "kas-cleansstate", "url": "/docs/linux/man/1-kas-cleansstate/", "title": "kas-cleansstate(1)", "description": "kas-cleansstate – kas cleansstate command"}
+{"id": 407281, "section": "1", "name": "kas-container", "url": "/docs/linux/man/1-kas-container/", "title": "kas-container(1)", "description": "kas-container – a setup tool for bitbake based projects"}
+{"id": 407282, "section": "1", "name": "kas-credentials", "url": "/docs/linux/man/1-kas-credentials/", "title": "kas-credentials(1)", "description": "kas-credentials – kas credential handling"}
+{"id": 407283, "section": "1", "name": "kas-diff", "url": "/docs/linux/man/1-kas-diff/", "title": "kas-diff(1)", "description": "kas-diff – kas diff plugin"}
+{"id": 407284, "section": "1", "name": "kas-dump", "url": "/docs/linux/man/1-kas-dump/", "title": "kas-dump(1)", "description": "kas-dump – kas dump plugin"}
+{"id": 407285, "section": "1", "name": "kas-for-all-repos", "url": "/docs/linux/man/1-kas-for-all-repos/", "title": "kas-for-all-repos(1)", "description": "kas-for-all-repos – kas for-all-repos plugin"}
+{"id": 407286, "section": "1", "name": "kas-format-changelog", "url": "/docs/linux/man/1-kas-format-changelog/", "title": "kas-format-changelog(1)", "description": "kas-format-changelog – project configuration changelog"}
+{"id": 407287, "section": "1", "name": "kas-lock", "url": "/docs/linux/man/1-kas-lock/", "title": "kas-lock(1)", "description": "kas-lock – kas lock plugin"}
+{"id": 407288, "section": "1", "name": "kas-menu", "url": "/docs/linux/man/1-kas-menu/", "title": "kas-menu(1)", "description": "kas-menu – kas menu plugin"}
+{"id": 407289, "section": "1", "name": "kas-project-config", "url": "/docs/linux/man/1-kas-project-config/", "title": "kas-project-config(1)", "description": "kas-project-config – kas project configuration"}
+{"id": 407290, "section": "1", "name": "kas-purge", "url": "/docs/linux/man/1-kas-purge/", "title": "kas-purge(1)", "description": "kas-purge – kas purge command"}
+{"id": 407291, "section": "1", "name": "kas-shell", "url": "/docs/linux/man/1-kas-shell/", "title": "kas-shell(1)", "description": "kas-shell – kas shell plugin"}
+{"id": 407292, "section": "1", "name": "kas", "url": "/docs/linux/man/1-kas/", "title": "kas(1)", "description": "kas – a setup tool for bitbake based projects"}
+{"id": 407293, "section": "1", "name": "kash", "url": "/docs/linux/man/1-kash/", "title": "kash(1)", "description": "kanif – a TakTuk wrapper for cluster management"}
+{"id": 407294, "section": "1", "name": "kc2img", "url": "/docs/linux/man/1-kc2img/", "title": "kc2img(1)", "description": "kc2img – convert KC files to raw KC tape images"}
+{"id": 407295, "section": "1", "name": "kc2raw", "url": "/docs/linux/man/1-kc2raw/", "title": "kc2raw(1)", "description": "kc2raw – convert KC files to KC memory dumps"}
+{"id": 407296, "section": "1", "name": "kc2tap", "url": "/docs/linux/man/1-kc2tap/", "title": "kc2tap(1)", "description": "kc2tap – convert KC files to raw KC tape images"}
+{"id": 407297, "section": "1", "name": "kc2wav", "url": "/docs/linux/man/1-kc2wav/", "title": "kc2wav(1)", "description": "kc2wav – convert KC files audio files (.WAV format)"}
+{"id": 407298, "section": "1", "name": "kcapi-dgst", "url": "/docs/linux/man/1-kcapi-dgst/", "title": "kcapi-dgst(1)", "description": "kcapi-dgst – Kernel Crypto API Message Digest Crypto Helper"}
+{"id": 407299, "section": "1", "name": "kcapi-enc", "url": "/docs/linux/man/1-kcapi-enc/", "title": "kcapi-enc(1)", "description": "kcapi-enc – Kernel Crypto API Symmetric Cipher Crypto Helper"}
+{"id": 407300, "section": "1", "name": "kcapi-hasher", "url": "/docs/linux/man/1-kcapi-hasher/", "title": "kcapi-hasher(1)", "description": "kcapi-hasher – Kernel Crypto API Message Digest Check Helper"}
+{"id": 407301, "section": "1", "name": "kcapi-rng", "url": "/docs/linux/man/1-kcapi-rng/", "title": "kcapi-rng(1)", "description": "kcapi-rng – Kernel Crypto API Random Number Gatherer"}
+{"id": 407302, "section": "1", "name": "kcemu-remote", "url": "/docs/linux/man/1-kcemu-remote/", "title": "kcemu-remote(1)", "description": "kcemu-remote – A remote controller for the KC 85/4 Emulator"}
+{"id": 407303, "section": "1", "name": "kcemu", "url": "/docs/linux/man/1-kcemu/", "title": "kcemu(1)", "description": "kcemu – The KC 85/4 Emulator"}
+{"id": 407304, "section": "1", "name": "kconfig-conf", "url": "/docs/linux/man/1-kconfig-conf/", "title": "kconfig-conf(1)", "description": "kconfig-conf – Standalone implementation of the Linux Kconfig parser"}
+{"id": 407305, "section": "1", "name": "kconfig-diff", "url": "/docs/linux/man/1-kconfig-diff/", "title": "kconfig-diff(1)", "description": "kconfig-diff – Standalone implementation of the Linux Kconfig parser"}
+{"id": 407306, "section": "1", "name": "kconfig-gettext", "url": "/docs/linux/man/1-kconfig-gettext/", "title": "kconfig-gettext(1)", "description": "kconfig-gettext – Standalone implementation of the Linux Kconfig parser"}
+{"id": 407307, "section": "1", "name": "kconfig", "url": "/docs/linux/man/1-kconfig/", "title": "kconfig(1)", "description": "kconfig – Standalone implementation of the Linux Kconfig parser"}
