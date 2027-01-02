@@ -116418,3 +116418,251 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "1", "name": "overlaplaciandymfoam", "url": "/docs/linux/man/1-overlaplaciandymfoam/", "title": "overLaplacianDyMFoam(1)", "description": "overLaplacianDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411614, "section": "1", "name": "overpimpledymfoam", "url": "/docs/linux/man/1-overpimpledymfoam/", "title": "overPimpleDyMFoam(1)", "description": "overPimpleDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411615, "section": "1", "name": "overpotentialfoam", "url": "/docs/linux/man/1-overpotentialfoam/", "title": "overPotentialFoam(1)", "description": "overPotentialFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411616, "section": "1", "name": "overrhopimpledymfoam", "url": "/docs/linux/man/1-overrhopimpledymfoam/", "title": "overRhoPimpleDyMFoam(1)", "description": "overRhoPimpleDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411617, "section": "1", "name": "overrhosimplefoam", "url": "/docs/linux/man/1-overrhosimplefoam/", "title": "overRhoSimpleFoam(1)", "description": "overRhoSimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411618, "section": "1", "name": "oversimplefoam", "url": "/docs/linux/man/1-oversimplefoam/", "title": "overSimpleFoam(1)", "description": "overSimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411619, "section": "1", "name": "owish", "url": "/docs/linux/man/1-owish/", "title": "owish(1)", "description": "owish – Graphical shell containing object-oriented scripting language OTcl"}
+{"id": 411620, "section": "1", "name": "owmon", "url": "/docs/linux/man/1-owmon/", "title": "owmon(1)", "description": "owmon – Monitor for owserver settings and statistics"}
+{"id": 411621, "section": "1", "name": "owtap", "url": "/docs/linux/man/1-owtap/", "title": "owtap(1)", "description": "owtap – Packet sniffer for the owserver protocol"}
+{"id": 411622, "section": "1", "name": "p2wgui", "url": "/docs/linux/man/1-p2wgui/", "title": "p2wgui(1)", "description": "pgn2web – program to convert PGN chess files to webpages"}
+{"id": 411623, "section": "1", "name": "package-update-indicator", "url": "/docs/linux/man/1-package-update-indicator/", "title": "package-update-indicator(1)", "description": "package-update-indicator – notify about available software updates"}
+{"id": 411624, "section": "1", "name": "package-update-indicator-prefs", "url": "/docs/linux/man/1-package-update-indicator-prefs/", "title": "package-update-indicator-prefs(1)", "description": "package-update-indicator-prefs – edit preferences for package-update-indicator"}
+{"id": 411625, "section": "1", "name": "packeth", "url": "/docs/linux/man/1-packeth/", "title": "packeth(1)", "description": "packeth – ethernet packet generator"}
+{"id": 411626, "section": "1", "name": "packethcli", "url": "/docs/linux/man/1-packethcli/", "title": "packETHcli(1)", "description": "packeth – ethernet packet generator"}
+{"id": 411627, "section": "1", "name": "pacman4consoleedit", "url": "/docs/linux/man/1-pacman4consoleedit/", "title": "pacman4consoleedit(1)", "description": "pacman4consoleedit – editor to make pacman4console mazes"}
+{"id": 411628, "section": "1", "name": "pacs_layout", "url": "/docs/linux/man/1-pacs_layout/", "title": "pacs_layout(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411629, "section": "1", "name": "pagekite", "url": "/docs/linux/man/1-pagekite/", "title": "pagekite(1)", "description": "pagekite – Make localhost servers publicly visible"}
+{"id": 411630, "section": "1", "name": "pal", "url": "/docs/linux/man/1-pal/", "title": "pal(1)", "description": "pal – calendar with events"}
+{"id": 411631, "section": "1", "name": "pandora_agent", "url": "/docs/linux/man/1-pandora_agent/", "title": "pandora_agent(1)", "description": "pandora_agent – Pandora FMS software agent"}
+{"id": 411632, "section": "1", "name": "paperwork-cli", "url": "/docs/linux/man/1-paperwork-cli/", "title": "paperwork-cli(1)", "description": "paperwork-cli – cli interface to paperwork"}
+{"id": 411633, "section": "1", "name": "paperwork-json", "url": "/docs/linux/man/1-paperwork-json/", "title": "paperwork-json(1)", "description": "paperwork-json – cli interface to paperwork with json output"}
+{"id": 411634, "section": "1", "name": "parasail_aligner", "url": "/docs/linux/man/1-parasail_aligner/", "title": "parasail_aligner(1)", "description": "parasail_aligner – Development heaaders and static libraries for parasail"}
+{"id": 411635, "section": "1", "name": "parasail_stats", "url": "/docs/linux/man/1-parasail_stats/", "title": "parasail_stats(1)", "description": "parasail_stats – Development heaaders and static libraries for parasail"}
+{"id": 411636, "section": "1", "name": "parse-edid", "url": "/docs/linux/man/1-parse-edid/", "title": "parse-edid(1)", "description": "get-edid, parse-edid – read-edid tools to retrieve and interpret monitor specifications using the VESA VBE DDC protocol"}
+{"id": 411637, "section": "1", "name": "particletracks", "url": "/docs/linux/man/1-particletracks/", "title": "particleTracks(1)", "description": "particleTracks – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411638, "section": "1", "name": "passwd-in-image", "url": "/docs/linux/man/1-passwd-in-image/", "title": "passwd-in-image(1)", "description": "passwd-in-image – change password of a user inside a disk image file"}
+{"id": 411639, "section": "1", "name": "patchsummary", "url": "/docs/linux/man/1-patchsummary/", "title": "patchSummary(1)", "description": "patchSummary – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411640, "section": "1", "name": "pbm_findskew", "url": "/docs/linux/man/1-pbm_findskew/", "title": "pbm_findskew(1)", "description": "pbm_findskew – determine text skew angle"}
+{"id": 411641, "section": "1", "name": "pd-gui", "url": "/docs/linux/man/1-pd-gui/", "title": "pd-gui(1)", "description": "pd-gui – User Interface for Pure Data"}
+{"id": 411642, "section": "1", "name": "pd-gui-plugin", "url": "/docs/linux/man/1-pd-gui-plugin/", "title": "pd-gui-plugin(1)", "description": "pd-gui-plugin – enable or disable a Pd GUI plugin"}
+{"id": 411643, "section": "1", "name": "pddet", "url": "/docs/linux/man/1-pddet/", "title": "pddet(1)", "description": "pddet – tool to survey of procedure and descriptor usage"}
+{"id": 411644, "section": "1", "name": "pdf2baresvg", "url": "/docs/linux/man/1-pdf2baresvg/", "title": "pdf2baresvg(1)", "description": "pdf2baresvg – PDF to bare SVG convertor"}
+{"id": 411645, "section": "1", "name": "pdf2svg", "url": "/docs/linux/man/1-pdf2svg/", "title": "pdf2svg(1)", "description": "pdf2svg – PDF to SVG convertor"}
+{"id": 411646, "section": "1", "name": "pdf2txt", "url": "/docs/linux/man/1-pdf2txt/", "title": "pdf2txt(1)", "description": "pdf2txt – extracts text contents of PDF files"}
+{"id": 411647, "section": "1", "name": "pdfembedfonts", "url": "/docs/linux/man/1-pdfembedfonts/", "title": "pdfembedfonts(1)", "description": "pdfembedfonts – PDF Metadata Updater"}
+{"id": 411648, "section": "1", "name": "pdfplot", "url": "/docs/linux/man/1-pdfplot/", "title": "pdfPlot(1)", "description": "pdfPlot – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411649, "section": "1", "name": "pdlzip", "url": "/docs/linux/man/1-pdlzip/", "title": "pdlzip(1)", "description": "pdlzip – reduces the size of files"}
+{"id": 411650, "section": "1", "name": "pdrblockmesh", "url": "/docs/linux/man/1-pdrblockmesh/", "title": "PDRblockMesh(1)", "description": "PDRblockMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411651, "section": "1", "name": "pdreceive", "url": "/docs/linux/man/1-pdreceive/", "title": "pdreceive(1)", "description": "pdreceive – receive messages from pd on this or a remote machine"}
+{"id": 411652, "section": "1", "name": "pdrfoam", "url": "/docs/linux/man/1-pdrfoam/", "title": "PDRFoam(1)", "description": "PDRFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411653, "section": "1", "name": "pdrmesh", "url": "/docs/linux/man/1-pdrmesh/", "title": "PDRMesh(1)", "description": "PDRMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411654, "section": "1", "name": "pdrsetfields", "url": "/docs/linux/man/1-pdrsetfields/", "title": "PDRsetFields(1)", "description": "PDRsetFields – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411655, "section": "1", "name": "pdsend", "url": "/docs/linux/man/1-pdsend/", "title": "pdsend(1)", "description": "pdsend – send messages to pd on this or a remote machine"}
+{"id": 411656, "section": "1", "name": "peaks2amp", "url": "/docs/linux/man/1-peaks2amp/", "title": "peaks2amp(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411657, "section": "1", "name": "peaks2fixel", "url": "/docs/linux/man/1-peaks2fixel/", "title": "peaks2fixel(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411658, "section": "1", "name": "peewee", "url": "/docs/linux/man/1-peewee/", "title": "peewee(1)", "description": "peewee – peewee Documentation [image]"}
+{"id": 411659, "section": "1", "name": "peg", "url": "/docs/linux/man/1-peg/", "title": "peg(1)", "description": "peg, leg – parser generators"}
+{"id": 411660, "section": "1", "name": "perl-stacktrace", "url": "/docs/linux/man/1-perl-stacktrace/", "title": "perl-stacktrace(1)", "description": "perl-stacktrace – Stack trace"}
+{"id": 411661, "section": "1", "name": "perlbrew", "url": "/docs/linux/man/1-perlbrew/", "title": "perlbrew(1)", "description": "perlbrew – Perl environment manager."}
+{"id": 411662, "section": "1", "name": "perlrdf", "url": "/docs/linux/man/1-perlrdf/", "title": "perlrdf(1)", "description": "perlrdf – perlrdf command line utils"}
+{"id": 411663, "section": "1", "name": "pescetti", "url": "/docs/linux/man/1-pescetti/", "title": "pescetti(1)", "description": "pescetti – Pseudo-Duplimate Generator"}
+{"id": 411664, "section": "1", "name": "pev", "url": "/docs/linux/man/1-pev/", "title": "pev(1)", "description": "pev – Qualcomm Atheros Plug-in Electric Vehicle Emulator"}
+{"id": 411665, "section": "1", "name": "pffexport", "url": "/docs/linux/man/1-pffexport/", "title": "pffexport(1)", "description": "pffexport – exports items stored in a Personal Folder File (OST, PAB and PST)"}
+{"id": 411666, "section": "1", "name": "pffinfo", "url": "/docs/linux/man/1-pffinfo/", "title": "pffinfo(1)", "description": "pffinfo – determines information about a Personal Folder File (OST, PAB and PST)"}
+{"id": 411667, "section": "1", "name": "pgn2web", "url": "/docs/linux/man/1-pgn2web/", "title": "pgn2web(1)", "description": "pgn2web – program to convert PGN chess files to webpages"}
+{"id": 411668, "section": "1", "name": "pgxn", "url": "/docs/linux/man/1-pgxn/", "title": "pgxn(1)", "description": "pgxnclient – Interact with the PostgreSQL Extension Network"}
+{"id": 411669, "section": "1", "name": "pgxnclient", "url": "/docs/linux/man/1-pgxnclient/", "title": "pgxnclient(1)", "description": "pgxnclient – Interact with the PostgreSQL Extension Network"}
+{"id": 411670, "section": "1", "name": "phd1994", "url": "/docs/linux/man/1-phd1994/", "title": "phd1994(1)", "description": "profnet_* – neural network implementations in Fortran"}
+{"id": 411671, "section": "1", "name": "photopc", "url": "/docs/linux/man/1-photopc/", "title": "photopc(1)", "description": "photopc – utility to control digital cameras based on Sierra Imaging firmware"}
+{"id": 411672, "section": "1", "name": "pib2xml", "url": "/docs/linux/man/1-pib2xml/", "title": "pib2xml(1)", "description": "pib2xml – print object driven xml editior intructions"}
+{"id": 411673, "section": "1", "name": "pibcomp", "url": "/docs/linux/man/1-pibcomp/", "title": "pibcomp(1)", "description": "pibcomp – Qualcomm Atheros Parameter Block Compare Utility"}
+{"id": 411674, "section": "1", "name": "pibdump", "url": "/docs/linux/man/1-pibdump/", "title": "pibdump(1)", "description": "pibdump – Qualcomm Atheros Parameter Information Block Dump Utility"}
+{"id": 411675, "section": "1", "name": "pibruin", "url": "/docs/linux/man/1-pibruin/", "title": "pibruin(1)", "description": "pibruin – Classification Rule Insert Utility"}
+{"id": 411676, "section": "1", "name": "pibrump", "url": "/docs/linux/man/1-pibrump/", "title": "pibrump(1)", "description": "pibrump – Classification Rule Dump Utility"}
+{"id": 411677, "section": "1", "name": "pickout", "url": "/docs/linux/man/1-pickout/", "title": "pickout(1)", "description": "pickout – Generate table from key = value lines in file."}
+{"id": 411678, "section": "1", "name": "pig2vcd", "url": "/docs/linux/man/1-pig2vcd/", "title": "pig2vcd(1)", "description": "pig2vd – A utility to convert pigpio notifications to VCD."}
+{"id": 411679, "section": "1", "name": "pigs", "url": "/docs/linux/man/1-pigs/", "title": "pigs(1)", "description": "pigs – command line socket access to the pigpio daemon."}
+{"id": 411680, "section": "1", "name": "pimplefoam", "url": "/docs/linux/man/1-pimplefoam/", "title": "pimpleFoam(1)", "description": "pimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411681, "section": "1", "name": "pipemixer", "url": "/docs/linux/man/1-pipemixer/", "title": "pipemixer(1)", "description": "pipemixer – audio mixer for pipewire"}
+{"id": 411682, "section": "1", "name": "pique-input", "url": "/docs/linux/man/1-pique-input/", "title": "pique-input(1)", "description": "pique-input – software pipeline for performing genome wide association studies"}
+{"id": 411683, "section": "1", "name": "pique-run", "url": "/docs/linux/man/1-pique-run/", "title": "pique-run(1)", "description": "pique-run – software pipeline for performing genome wide association studies"}
+{"id": 411684, "section": "1", "name": "pisofoam", "url": "/docs/linux/man/1-pisofoam/", "title": "pisoFoam(1)", "description": "pisoFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411685, "section": "1", "name": "pixelize", "url": "/docs/linux/man/1-pixelize/", "title": "pixelize(1)", "description": "pixelize – Create an image consisting of many small images"}
+{"id": 411686, "section": "1", "name": "plait", "url": "/docs/linux/man/1-plait/", "title": "plait(1)", "description": "Plait – Command-line Jukebox."}
+{"id": 411687, "section": "1", "name": "plaiter", "url": "/docs/linux/man/1-plaiter/", "title": "plaiter(1)", "description": "Plaiter – Command-line front-end to command-line music players."}
+{"id": 411688, "section": "1", "name": "play_cell", "url": "/docs/linux/man/1-play_cell/", "title": "play_cell(1)", "description": "play_cell – DVD cell player for vamps"}
+{"id": 411689, "section": "1", "name": "playerctl", "url": "/docs/linux/man/1-playerctl/", "title": "playerctl(1)", "description": "playerctl – control media players via MPRIS"}
+{"id": 411690, "section": "1", "name": "playerctld", "url": "/docs/linux/man/1-playerctld/", "title": "playerctld(1)", "description": "playerctld – maintain an ordered list of controllable media players for playerctl"}
+{"id": 411691, "section": "1", "name": "playmidi", "url": "/docs/linux/man/1-playmidi/", "title": "playmidi(1)", "description": "playmidi, xplaymidi, splaymidi – MIDI file player"}
+{"id": 411692, "section": "1", "name": "plcboot", "url": "/docs/linux/man/1-plcboot/", "title": "plcboot(1)", "description": "plcboot – Qualcomm Atheros Panther/Lynx Powerline Device Bootstrapper"}
+{"id": 411693, "section": "1", "name": "plcdevs", "url": "/docs/linux/man/1-plcdevs/", "title": "plcdevs(1)", "description": "plcdevs – Qualcomm Atheros Powerline Device Enumerator"}
+{"id": 411694, "section": "1", "name": "plcfwd", "url": "/docs/linux/man/1-plcfwd/", "title": "plcfwd(1)", "description": "plcfwd – Qualcomm Atheros Forward Configuration"}
+{"id": 411695, "section": "1", "name": "plcget", "url": "/docs/linux/man/1-plcget/", "title": "plcget(1)", "description": "plcget – Qualcomm Atheros PLC Get Propery"}
+{"id": 411696, "section": "1", "name": "plchost", "url": "/docs/linux/man/1-plchost/", "title": "plchost(1)", "description": "plchost – Qualcomm Atheros Powerline Device Host Emulator"}
+{"id": 411697, "section": "1", "name": "plchostd", "url": "/docs/linux/man/1-plchostd/", "title": "plchostd(1)", "description": "plchostd – Qualcomm Atheros PLC Host Daemon"}
+{"id": 411698, "section": "1", "name": "plchostd2", "url": "/docs/linux/man/1-plchostd2/", "title": "plchostd2(1)", "description": "plchostd2 – Qualcomm Atheros Panther/Lynx PLC Host Daemon"}
+{"id": 411699, "section": "1", "name": "plcid", "url": "/docs/linux/man/1-plcid/", "title": "plcID(1)", "description": "plcID – Echo Device Key"}
+{"id": 411700, "section": "1", "name": "plclist", "url": "/docs/linux/man/1-plclist/", "title": "plclist(1)", "description": "plclist – List Atheros Device Addresses"}
+{"id": 411701, "section": "1", "name": "plclog", "url": "/docs/linux/man/1-plclog/", "title": "plclog(1)", "description": "plclog – Qualcomm Atheros Log Retrieval Utility"}
+{"id": 411702, "section": "1", "name": "plcmdio16", "url": "/docs/linux/man/1-plcmdio16/", "title": "plcmdio16(1)", "description": "plcmdio16 – Qualcomm Atheros 16-bit MDIO Register Editor"}
+{"id": 411703, "section": "1", "name": "plcmdio32", "url": "/docs/linux/man/1-plcmdio32/", "title": "plcmdio32(1)", "description": "plcmdio32 – Qualcomm Atheros 32-bit MDIO Register Editor"}
+{"id": 411704, "section": "1", "name": "plcotst", "url": "/docs/linux/man/1-plcotst/", "title": "plcotst(1)", "description": "plcotst – PLC One-Time Self-Test Manager"}
+{"id": 411705, "section": "1", "name": "plcrate", "url": "/docs/linux/man/1-plcrate/", "title": "plcrate(1)", "description": "plcrate – Qualcomm Atheros AR7x00 PHY Rate Monitor"}
+{"id": 411706, "section": "1", "name": "plcrule", "url": "/docs/linux/man/1-plcrule/", "title": "plcrule(1)", "description": "plcrule – Stream Classification Utility"}
+{"id": 411707, "section": "1", "name": "plcset", "url": "/docs/linux/man/1-plcset/", "title": "plcset(1)", "description": "plcset – Qualcomm Atheros PLC Set Property"}
+{"id": 411708, "section": "1", "name": "plcstat", "url": "/docs/linux/man/1-plcstat/", "title": "plcstat(1)", "description": "plcstat – Qualcomm Atheros AR7x00 Link Statistics"}
+{"id": 411709, "section": "1", "name": "plctest", "url": "/docs/linux/man/1-plctest/", "title": "plctest(1)", "description": "plctest – Qualcomm Atheros PLC Test Applet Loader"}
+{"id": 411710, "section": "1", "name": "plctone", "url": "/docs/linux/man/1-plctone/", "title": "plctone(1)", "description": "plctone – Qualcomm Atheros Panther/Lynx Tone Map Dump Utility"}
+{"id": 411711, "section": "1", "name": "plcwait", "url": "/docs/linux/man/1-plcwait/", "title": "plcwait(1)", "description": "ampwait – Qualcomm Atheros Powerline Procrastinator"}
+{"id": 411712, "section": "1", "name": "plfit", "url": "/docs/linux/man/1-plfit/", "title": "plfit(1)", "description": "plfit – fits power-law distributions to empirical data"}
+{"id": 411713, "section": "1", "name": "plgen", "url": "/docs/linux/man/1-plgen/", "title": "plgen(1)", "description": "plgen – generate samples from a power-law distribution"}
+{"id": 411714, "section": "1", "name": "plot3dtofoam", "url": "/docs/linux/man/1-plot3dtofoam/", "title": "plot3dToFoam(1)", "description": "plot3dToFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411715, "section": "1", "name": "poc-console", "url": "/docs/linux/man/1-poc-console/", "title": "poc-console(1)", "description": "poc-console – console mode of pocsuite3."}
+{"id": 411716, "section": "1", "name": "pocsuite", "url": "/docs/linux/man/1-pocsuite/", "title": "pocsuite(1)", "description": "pocsuite3 – open-sourced remote vulnerability testing framework."}
+{"id": 411717, "section": "1", "name": "pod2docbook", "url": "/docs/linux/man/1-pod2docbook/", "title": "pod2docbook(1)", "description": "pod2docbook – Convert POD data to DocBook SGML"}
+{"id": 411718, "section": "1", "name": "poison", "url": "/docs/linux/man/1-poison/", "title": "poison(1)", "description": "poison – the main cgi script for sugarplum"}
+{"id": 411719, "section": "1", "name": "polydualmesh", "url": "/docs/linux/man/1-polydualmesh/", "title": "polyDualMesh(1)", "description": "polyDualMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411720, "section": "1", "name": "population_template", "url": "/docs/linux/man/1-population_template/", "title": "population_template(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411721, "section": "1", "name": "poroussimplefoam", "url": "/docs/linux/man/1-poroussimplefoam/", "title": "porousSimpleFoam(1)", "description": "porousSimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411722, "section": "1", "name": "pospell", "url": "/docs/linux/man/1-pospell/", "title": "pospell(1)", "description": "pospell – Run a program on the translation strings of a .po-file"}
+{"id": 411723, "section": "1", "name": "postchannel", "url": "/docs/linux/man/1-postchannel/", "title": "postChannel(1)", "description": "postChannel – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411724, "section": "1", "name": "postprocess", "url": "/docs/linux/man/1-postprocess/", "title": "postProcess(1)", "description": "postProcess – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411725, "section": "1", "name": "potentialfoam", "url": "/docs/linux/man/1-potentialfoam/", "title": "potentialFoam(1)", "description": "potentialFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411726, "section": "1", "name": "potentialfreesurfacedymfoam", "url": "/docs/linux/man/1-potentialfreesurfacedymfoam/", "title": "potentialFreeSurfaceDyMFoam(1)", "description": "potentialFreeSurfaceDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411727, "section": "1", "name": "potentialfreesurfacefoam", "url": "/docs/linux/man/1-potentialfreesurfacefoam/", "title": "potentialFreeSurfaceFoam(1)", "description": "potentialFreeSurfaceFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411728, "section": "1", "name": "ppmtoinfo", "url": "/docs/linux/man/1-ppmtoinfo/", "title": "ppmtoinfo(1)", "description": "ppmtoinfo – convert a portable pixmap into an Amiga .info file"}
+{"id": 411729, "section": "1", "name": "ppmtoxvmini", "url": "/docs/linux/man/1-ppmtoxvmini/", "title": "ppmtoxvmini(1)", "description": "ppmtoxvmini – convert a raw PPM file to .xvpics format"}
+{"id": 411730, "section": "1", "name": "pq_ctndisp", "url": "/docs/linux/man/1-pq_ctndisp/", "title": "pq_ctndisp(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411731, "section": "1", "name": "pq_ctnnetwork", "url": "/docs/linux/man/1-pq_ctnnetwork/", "title": "pq_ctnnetwork(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411732, "section": "1", "name": "print_client", "url": "/docs/linux/man/1-print_client/", "title": "print_client(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411733, "section": "1", "name": "print_layout", "url": "/docs/linux/man/1-print_layout/", "title": "print_layout(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411734, "section": "1", "name": "print_mgr", "url": "/docs/linux/man/1-print_mgr/", "title": "print_mgr(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411735, "section": "1", "name": "print_server", "url": "/docs/linux/man/1-print_server/", "title": "print_server(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411736, "section": "1", "name": "print_server_display", "url": "/docs/linux/man/1-print_server_display/", "title": "print_server_display(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411737, "section": "1", "name": "profile-sync-daemon", "url": "/docs/linux/man/1-profile-sync-daemon/", "title": "profile-sync-daemon(1)", "description": "Profile-sync-daemon – Symlinks and syncs browser profiles to RAM (tmpfs) thus reducing HDD/SSD calls and speeding up browsers."}
+{"id": 411738, "section": "1", "name": "profilingsummary", "url": "/docs/linux/man/1-profilingsummary/", "title": "profilingSummary(1)", "description": "profilingSummary – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411739, "section": "1", "name": "profphd_net", "url": "/docs/linux/man/1-profphd_net/", "title": "profphd_net(1)", "description": "profnet_* – neural network implementations in Fortran"}
+{"id": 411740, "section": "1", "name": "prok-geneseek", "url": "/docs/linux/man/1-prok-geneseek/", "title": "prok-geneseek(1)", "description": "prok-geneseek – <optional description of the program>"}
+{"id": 411741, "section": "1", "name": "proteinortho", "url": "/docs/linux/man/1-proteinortho/", "title": "proteinortho(1)", "description": "proteinortho6 – orthology detection tool"}
+{"id": 411742, "section": "1", "name": "proteinortho6", "url": "/docs/linux/man/1-proteinortho6/", "title": "proteinortho6(1)", "description": "proteinortho6 – orthology detection tool"}
+{"id": 411743, "section": "1", "name": "ps2lexmark", "url": "/docs/linux/man/1-ps2lexmark/", "title": "ps2lexmark(1)", "description": "ps2lexmark – Postscript to Lexmark 2050 Series protocol translator"}
+{"id": 411744, "section": "1", "name": "pscan_chip", "url": "/docs/linux/man/1-pscan_chip/", "title": "pscan_chip(1)", "description": "pscan_chip – ChIP-based identifcation of TF binding sites"}
+{"id": 411745, "section": "1", "name": "psd", "url": "/docs/linux/man/1-psd/", "title": "psd(1)", "description": "Profile-sync-daemon – Symlinks and syncs browser profiles to RAM (tmpfs) thus reducing HDD/SSD calls and speeding up browsers."}
+{"id": 411746, "section": "1", "name": "psf2ams", "url": "/docs/linux/man/1-psf2ams/", "title": "psf2ams(1)", "description": "psf2ams – convert a PC Screen Font file to an Amstrad CP/M font"}
+{"id": 411747, "section": "1", "name": "psf2bdf", "url": "/docs/linux/man/1-psf2bdf/", "title": "psf2bdf(1)", "description": "psf2bdf – convert part or all of a PSF Font file to an X11 BDF."}
+{"id": 411748, "section": "1", "name": "psf2bsd", "url": "/docs/linux/man/1-psf2bsd/", "title": "psf2bsd(1)", "description": "psf2bsd – convert a PC Screen Font file to a BSD soft-font kernel header"}
+{"id": 411749, "section": "1", "name": "psf2fnt", "url": "/docs/linux/man/1-psf2fnt/", "title": "psf2fnt(1)", "description": "psf2fnt – Convert a PC Screen Font file to a Windows font-resource file"}
+{"id": 411750, "section": "1", "name": "psf2inc", "url": "/docs/linux/man/1-psf2inc/", "title": "psf2inc(1)", "description": "psf2inc – convert a PC Screen Font file to text"}
+{"id": 411751, "section": "1", "name": "psf2pbms", "url": "/docs/linux/man/1-psf2pbms/", "title": "psf2pbms(1)", "description": "psf2pbms – convert a PC Screen Font file to many bitmap files"}
+{"id": 411752, "section": "1", "name": "psf2raw", "url": "/docs/linux/man/1-psf2raw/", "title": "psf2raw(1)", "description": "psf2raw – convert part or all of a PC Screen Font file to a raw font"}
+{"id": 411753, "section": "1", "name": "psf2txt", "url": "/docs/linux/man/1-psf2txt/", "title": "psf2txt(1)", "description": "psf2txt – convert a PC Screen Font file to text"}
+{"id": 411754, "section": "1", "name": "psf2vfont", "url": "/docs/linux/man/1-psf2vfont/", "title": "psf2vfont(1)", "description": "psf2vfont – convert a PC Screen Font file to a BSD vfont"}
+{"id": 411755, "section": "1", "name": "psf2wof", "url": "/docs/linux/man/1-psf2wof/", "title": "psf2wof(1)", "description": "psf2wof – convert part or all of a PSF font to Hercules WriteOn format"}
+{"id": 411756, "section": "1", "name": "psf2wyse", "url": "/docs/linux/man/1-psf2wyse/", "title": "psf2wyse(1)", "description": "psf2wyse – convert a PC Screen Font file to a Wyse-60 soft font"}
+{"id": 411757, "section": "1", "name": "psf2xbm", "url": "/docs/linux/man/1-psf2xbm/", "title": "psf2xbm(1)", "description": "psf2xbm – convert a PC Screen Font file to an X-Window bitmap"}
+{"id": 411758, "section": "1", "name": "psf2zx", "url": "/docs/linux/man/1-psf2zx/", "title": "psf2zx(1)", "description": "psf2zx – convert a PSF font to Spectrum format"}
+{"id": 411759, "section": "1", "name": "psfdiff", "url": "/docs/linux/man/1-psfdiff/", "title": "psfdiff(1)", "description": "psfdiff – visually compare two PC Screen Font files"}
+{"id": 411760, "section": "1", "name": "psfjoin", "url": "/docs/linux/man/1-psfjoin/", "title": "psfjoin(1)", "description": "psfjoin – Concatenate multiple PC Screen Font files"}
+{"id": 411761, "section": "1", "name": "psfmerge", "url": "/docs/linux/man/1-psfmerge/", "title": "psfmerge(1)", "description": "psfmerge – Merge multiple Unicode PSFs"}
+{"id": 411762, "section": "1", "name": "psfpages", "url": "/docs/linux/man/1-psfpages/", "title": "psfpages(1)", "description": "psfpages – list codepages known to the PSF Tools"}
+{"id": 411763, "section": "1", "name": "psfs2cpi", "url": "/docs/linux/man/1-psfs2cpi/", "title": "psfs2cpi(1)", "description": "psfs2cpi – Construct a .CPI codepage from one or more PSF files"}
+{"id": 411764, "section": "1", "name": "psfs2mda", "url": "/docs/linux/man/1-psfs2mda/", "title": "psfs2mda(1)", "description": "psfs2mda – extract the font from a dump of the IBM PC MDA ROM"}
+{"id": 411765, "section": "1", "name": "psfxform", "url": "/docs/linux/man/1-psfxform/", "title": "psfxform(1)", "description": "psfxform – Apply various transformations to a PC Screen Font file"}
+{"id": 411766, "section": "1", "name": "psfxsaa", "url": "/docs/linux/man/1-psfxsaa/", "title": "psfxsaa(1)", "description": "psfxsaa – Double character height and width in a PC Screen Font file"}
+{"id": 411767, "section": "1", "name": "psgraph", "url": "/docs/linux/man/1-psgraph/", "title": "psgraph(1)", "description": "psgraph – Display PIB File Prescalers"}
+{"id": 411768, "section": "1", "name": "psin", "url": "/docs/linux/man/1-psin/", "title": "psin(1)", "description": "psin – Import PIB Prescalers"}
+{"id": 411769, "section": "1", "name": "pskey", "url": "/docs/linux/man/1-pskey/", "title": "pskey(1)", "description": "pskey – Print prescaler key"}
+{"id": 411770, "section": "1", "name": "psnotch", "url": "/docs/linux/man/1-psnotch/", "title": "psnotch(1)", "description": "psnotch – Qualcomm Atheros PIB Notch Utility"}
+{"id": 411771, "section": "1", "name": "psout", "url": "/docs/linux/man/1-psout/", "title": "psout(1)", "description": "psout – Export PIB Prescalers"}
+{"id": 411772, "section": "1", "name": "ptsctl", "url": "/docs/linux/man/1-ptsctl/", "title": "ptsctl(1)", "description": "ptsctl – PTS Module Controller"}
+{"id": 411773, "section": "1", "name": "pudb", "url": "/docs/linux/man/1-pudb/", "title": "pudb(1)", "description": "pudb – full-screen, console-based Python3 debugger"}
+{"id": 411774, "section": "1", "name": "pudb3", "url": "/docs/linux/man/1-pudb3/", "title": "pudb3(1)", "description": "pudb – full-screen, console-based Python3 debugger"}
+{"id": 411775, "section": "1", "name": "pullseq", "url": "/docs/linux/man/1-pullseq/", "title": "pullseq(1)", "description": "pullseq – <short_description>"}
+{"id": 411776, "section": "1", "name": "pwait", "url": "/docs/linux/man/1-pwait/", "title": "pwait(1)", "description": "pwait – wait for processes to terminate"}
+{"id": 411777, "section": "1", "name": "pwiz", "url": "/docs/linux/man/1-pwiz/", "title": "pwiz(1)", "description": "pwiz – peewee model generator"}
+{"id": 411778, "section": "1", "name": "pyside6-balsam", "url": "/docs/linux/man/1-pyside6-balsam/", "title": "pyside6-balsam(1)", "description": "pyside6-balsam – balsam"}
+{"id": 411779, "section": "1", "name": "pyside6-deploy", "url": "/docs/linux/man/1-pyside6-deploy/", "title": "pyside6-deploy(1)", "description": "pyside6-deploy – deploy"}
+{"id": 411780, "section": "1", "name": "pyside6-genpyi", "url": "/docs/linux/man/1-pyside6-genpyi/", "title": "pyside6-genpyi(1)", "description": "pyside6-genpyi – genpyi"}
+{"id": 411781, "section": "1", "name": "pyside6-lrelease", "url": "/docs/linux/man/1-pyside6-lrelease/", "title": "pyside6-lrelease(1)", "description": "pyside6-lrelease – lrelease"}
+{"id": 411782, "section": "1", "name": "pyside6-lupdate", "url": "/docs/linux/man/1-pyside6-lupdate/", "title": "pyside6-lupdate(1)", "description": "pyside6-lupdate – lupdate"}
+{"id": 411783, "section": "1", "name": "pyside6-metaobjectdump", "url": "/docs/linux/man/1-pyside6-metaobjectdump/", "title": "pyside6-metaobjectdump(1)", "description": "pyside6-metaobjectdump – metaobjectdump"}
+{"id": 411784, "section": "1", "name": "pyside6-project", "url": "/docs/linux/man/1-pyside6-project/", "title": "pyside6-project(1)", "description": "pyside6-project – project"}
+{"id": 411785, "section": "1", "name": "pyside6-qml", "url": "/docs/linux/man/1-pyside6-qml/", "title": "pyside6-qml(1)", "description": "pyside6-qml – qml"}
+{"id": 411786, "section": "1", "name": "pyside6-qmlcachegen", "url": "/docs/linux/man/1-pyside6-qmlcachegen/", "title": "pyside6-qmlcachegen(1)", "description": "pyside6-qmlcachegen – qmlcachegen"}
+{"id": 411787, "section": "1", "name": "pyside6-qmlformat", "url": "/docs/linux/man/1-pyside6-qmlformat/", "title": "pyside6-qmlformat(1)", "description": "pyside6-qmlformat – qmlformat"}
+{"id": 411788, "section": "1", "name": "pyside6-qmllint", "url": "/docs/linux/man/1-pyside6-qmllint/", "title": "pyside6-qmllint(1)", "description": "pyside6-qmllint – qmllint"}
+{"id": 411789, "section": "1", "name": "pyside6-qmlls", "url": "/docs/linux/man/1-pyside6-qmlls/", "title": "pyside6-qmlls(1)", "description": "pyside6-qmlls – qmlls"}
+{"id": 411790, "section": "1", "name": "pyside6-qmltyperegistrar", "url": "/docs/linux/man/1-pyside6-qmltyperegistrar/", "title": "pyside6-qmltyperegistrar(1)", "description": "pyside6-qmltyperegistrar – qmltyperegistrar"}
+{"id": 411791, "section": "1", "name": "pyside6-qsb", "url": "/docs/linux/man/1-pyside6-qsb/", "title": "pyside6-qsb(1)", "description": "pyside6-qsb – qsb"}
+{"id": 411792, "section": "1", "name": "pyside6-qtpy2cpp", "url": "/docs/linux/man/1-pyside6-qtpy2cpp/", "title": "pyside6-qtpy2cpp(1)", "description": "pyside6-qtpy2cpp – qtpy2cpp"}
+{"id": 411793, "section": "1", "name": "pyside6-rcc", "url": "/docs/linux/man/1-pyside6-rcc/", "title": "pyside6-rcc(1)", "description": "pyside6-rcc – rcc"}
+{"id": 411794, "section": "1", "name": "pyside6-svgtoqml", "url": "/docs/linux/man/1-pyside6-svgtoqml/", "title": "pyside6-svgtoqml(1)", "description": "pyside6-svgtoqml – svgtoqml"}
+{"id": 411795, "section": "1", "name": "pyside6-uic", "url": "/docs/linux/man/1-pyside6-uic/", "title": "pyside6-uic(1)", "description": "pyside6-uic – uic"}
+{"id": 411796, "section": "1", "name": "q80_model_4_0_commandline", "url": "/docs/linux/man/1-q80_model_4_0_commandline/", "title": "Q80_model_4_0_commandLine(1)", "description": "Q80_model_4_0_commandLine – female version of 2015 risk analysis"}
+{"id": 411797, "section": "1", "name": "q80_model_4_1_commandline", "url": "/docs/linux/man/1-q80_model_4_1_commandline/", "title": "Q80_model_4_1_commandLine(1)", "description": "Q80_model_4_0_commandLine – female version of 2015 risk analysis"}
+{"id": 411798, "section": "1", "name": "qmc", "url": "/docs/linux/man/1-qmc/", "title": "qmc(1)", "description": "QMC: – simplification tool (by using the Quine – McClusky process)"}
+{"id": 411799, "section": "1", "name": "qmc-gui", "url": "/docs/linux/man/1-qmc-gui/", "title": "qmc-gui(1)", "description": "QMC: – simplification tool (by using the Quine – McClusky process)"}
+{"id": 411800, "section": "1", "name": "qmp-shell", "url": "/docs/linux/man/1-qmp-shell/", "title": "qmp-shell(1)", "description": "qmp-shell – An interactive QEMU shell powered by QMP"}
+{"id": 411801, "section": "1", "name": "qmp-shell-wrap", "url": "/docs/linux/man/1-qmp-shell-wrap/", "title": "qmp-shell-wrap(1)", "description": "qmp-shell-wrap – QEMU + qmp-shell launcher utility"}
+{"id": 411802, "section": "1", "name": "qrq", "url": "/docs/linux/man/1-qrq/", "title": "qrq(1)", "description": "qrq – High speed Morse telegraphy trainer"}
+{"id": 411803, "section": "1", "name": "qrqscore", "url": "/docs/linux/man/1-qrqscore/", "title": "qrqscore(1)", "description": "qrq – High speed Morse telegraphy trainer"}
+{"id": 411804, "section": "1", "name": "qtbeads", "url": "/docs/linux/man/1-qtbeads/", "title": "qtbeads(1)", "description": "beads – 2D gel electrophoresis spot detection"}
+{"id": 411805, "section": "1", "name": "quickcal", "url": "/docs/linux/man/1-quickcal/", "title": "quickcal(1)", "description": "quickcal – It is a Fast and Easy to use Calculator with support for filing."}
+{"id": 411806, "section": "1", "name": "quickplot", "url": "/docs/linux/man/1-quickplot/", "title": "quickplot(1)", "description": "quickplot – a fast interactive 2D plotter"}
+{"id": 411807, "section": "1", "name": "quickplot_shell", "url": "/docs/linux/man/1-quickplot_shell/", "title": "quickplot_shell(1)", "description": "quickplot_shell – a remote command line shell for quickplot"}
+{"id": 411808, "section": "1", "name": "raddebug-radlib", "url": "/docs/linux/man/1-raddebug-radlib/", "title": "raddebug.radlib(1)", "description": "raddebug.radlib – radlib debug utility"}
+{"id": 411809, "section": "1", "name": "radmrouted", "url": "/docs/linux/man/1-radmrouted/", "title": "radmrouted(1)", "description": "radmrouted – radlib message router daemon"}
+{"id": 411810, "section": "1", "name": "randverse", "url": "/docs/linux/man/1-randverse/", "title": "randverse(1)", "description": "randverse – Displays a randomly selected verse from scripture"}
+{"id": 411811, "section": "1", "name": "ratpoison", "url": "/docs/linux/man/1-ratpoison/", "title": "ratpoison(1)", "description": "ratpoison – window manager without mouse dependency"}
+{"id": 411812, "section": "1", "name": "rd2", "url": "/docs/linux/man/1-rd2/", "title": "rd2(1)", "description": "rd2 – converter from RD to other mark-up language."}
+{"id": 411813, "section": "1", "name": "rdiff-backup-fs", "url": "/docs/linux/man/1-rdiff-backup-fs/", "title": "rdiff-backup-fs(1)", "description": "rdiff-backup-fs – Filesystem for accessing rdiff-backup archives."}
+{"id": 411814, "section": "1", "name": "rdswap", "url": "/docs/linux/man/1-rdswap/", "title": "rdswap(1)", "description": "rdswap – a multi-language RD documents support tool"}
+{"id": 411815, "section": "1", "name": "reactingfoam", "url": "/docs/linux/man/1-reactingfoam/", "title": "reactingFoam(1)", "description": "reactingFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411816, "section": "1", "name": "reactingheterogenousparcelfoam", "url": "/docs/linux/man/1-reactingheterogenousparcelfoam/", "title": "reactingHeterogenousParcelFoam(1)", "description": "reactingHeterogenousParcelFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411817, "section": "1", "name": "reactingmultiphaseeulerfoam", "url": "/docs/linux/man/1-reactingmultiphaseeulerfoam/", "title": "reactingMultiphaseEulerFoam(1)", "description": "reactingMultiphaseEulerFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411818, "section": "1", "name": "reactingparcelfoam", "url": "/docs/linux/man/1-reactingparcelfoam/", "title": "reactingParcelFoam(1)", "description": "reactingParcelFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411819, "section": "1", "name": "reactingtwophaseeulerfoam", "url": "/docs/linux/man/1-reactingtwophaseeulerfoam/", "title": "reactingTwoPhaseEulerFoam(1)", "description": "reactingTwoPhaseEulerFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411820, "section": "1", "name": "read_datamatrix", "url": "/docs/linux/man/1-read_datamatrix/", "title": "read_datamatrix(1)", "description": "read_datamatrix – datamatrix barcode reader"}
+{"id": 411821, "section": "1", "name": "readsb", "url": "/docs/linux/man/1-readsb/", "title": "readsb(1)", "description": "readsb – manual page for readsb version: 3.16 compiled on 260209"}
+{"id": 411822, "section": "1", "name": "readstat", "url": "/docs/linux/man/1-readstat/", "title": "readstat(1)", "description": "readstat – read and write data set files from SAS, SPSS, and Stata"}
+{"id": 411823, "section": "1", "name": "reconstructpar", "url": "/docs/linux/man/1-reconstructpar/", "title": "reconstructPar(1)", "description": "reconstructPar – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411824, "section": "1", "name": "reconstructparmesh", "url": "/docs/linux/man/1-reconstructparmesh/", "title": "reconstructParMesh(1)", "description": "reconstructParMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411825, "section": "1", "name": "recoverdm", "url": "/docs/linux/man/1-recoverdm/", "title": "recoverdm(1)", "description": "recoverdm – recover files on disks with damaged sectors"}
+{"id": 411826, "section": "1", "name": "redistributepar", "url": "/docs/linux/man/1-redistributepar/", "title": "redistributePar(1)", "description": "redistributePar – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411827, "section": "1", "name": "redshift-gtk", "url": "/docs/linux/man/1-redshift-gtk/", "title": "redshift-gtk(1)", "description": "redshift – set color temperature of display according to time of day"}
+{"id": 411828, "section": "1", "name": "refinehexmesh", "url": "/docs/linux/man/1-refinehexmesh/", "title": "refineHexMesh(1)", "description": "refineHexMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411829, "section": "1", "name": "refinementlevel", "url": "/docs/linux/man/1-refinementlevel/", "title": "refinementLevel(1)", "description": "refinementLevel – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411830, "section": "1", "name": "refinemesh", "url": "/docs/linux/man/1-refinemesh/", "title": "refineMesh(1)", "description": "refineMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411831, "section": "1", "name": "refinewalllayer", "url": "/docs/linux/man/1-refinewalllayer/", "title": "refineWallLayer(1)", "description": "refineWallLayer – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411832, "section": "1", "name": "remotetrx", "url": "/docs/linux/man/1-remotetrx/", "title": "remotetrx(1)", "description": "remotetrx – The SvxLink remote transceiver application"}
+{"id": 411833, "section": "1", "name": "removefaces", "url": "/docs/linux/man/1-removefaces/", "title": "removeFaces(1)", "description": "removeFaces – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411834, "section": "1", "name": "renumbermesh", "url": "/docs/linux/man/1-renumbermesh/", "title": "renumberMesh(1)", "description": "renumberMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411835, "section": "1", "name": "requestchoice", "url": "/docs/linux/man/1-requestchoice/", "title": "requestchoice(1)", "description": "requestchoice – request a user choice"}
+{"id": 411836, "section": "1", "name": "responsemean", "url": "/docs/linux/man/1-responsemean/", "title": "responsemean(1)", "description": "MRtrix3 – diffusion-weighted MRI white matter tractography"}
+{"id": 411837, "section": "1", "name": "rgbpm", "url": "/docs/linux/man/1-rgbpm/", "title": "rgbpm(1)", "description": "rgbpm – Folder-based loudness and beats per minute scanning"}
+{"id": 411838, "section": "1", "name": "rhocentraldymfoam", "url": "/docs/linux/man/1-rhocentraldymfoam/", "title": "rhoCentralDyMFoam(1)", "description": "rhoCentralDyMFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411839, "section": "1", "name": "rhocentralfoam", "url": "/docs/linux/man/1-rhocentralfoam/", "title": "rhoCentralFoam(1)", "description": "rhoCentralFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411840, "section": "1", "name": "rhopimpleadiabaticfoam", "url": "/docs/linux/man/1-rhopimpleadiabaticfoam/", "title": "rhoPimpleAdiabaticFoam(1)", "description": "rhoPimpleAdiabaticFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411841, "section": "1", "name": "rhopimplefoam", "url": "/docs/linux/man/1-rhopimplefoam/", "title": "rhoPimpleFoam(1)", "description": "rhoPimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411842, "section": "1", "name": "rhoporoussimplefoam", "url": "/docs/linux/man/1-rhoporoussimplefoam/", "title": "rhoPorousSimpleFoam(1)", "description": "rhoPorousSimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411843, "section": "1", "name": "rhoreactingbuoyantfoam", "url": "/docs/linux/man/1-rhoreactingbuoyantfoam/", "title": "rhoReactingBuoyantFoam(1)", "description": "rhoReactingBuoyantFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411844, "section": "1", "name": "rhoreactingfoam", "url": "/docs/linux/man/1-rhoreactingfoam/", "title": "rhoReactingFoam(1)", "description": "rhoReactingFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411845, "section": "1", "name": "rhosimplefoam", "url": "/docs/linux/man/1-rhosimplefoam/", "title": "rhoSimpleFoam(1)", "description": "rhoSimpleFoam – part of OpenFOAM (The Open Source CFD Toolbox)."}
+{"id": 411846, "section": "1", "name": "rifiuti-vista", "url": "/docs/linux/man/1-rifiuti-vista/", "title": "rifiuti-vista(1)", "description": "rifiuti2 – Windows recycle bin analysis tool"}
+{"id": 411847, "section": "1", "name": "rifiuti2", "url": "/docs/linux/man/1-rifiuti2/", "title": "rifiuti2(1)", "description": "rifiuti2 – Windows recycle bin analysis tool"}
+{"id": 411848, "section": "1", "name": "ripser", "url": "/docs/linux/man/1-ripser/", "title": "ripser(1)", "description": "ripser – fast computation of persistent homology of flag complexes"}
+{"id": 411849, "section": "1", "name": "ripser-coeff", "url": "/docs/linux/man/1-ripser-coeff/", "title": "ripser-coeff(1)", "description": "ripser-coeff – fast computation of persistent homology of flag complexes, with coefficients in chosen field"}
+{"id": 411850, "section": "1", "name": "ris_gateway", "url": "/docs/linux/man/1-ris_gateway/", "title": "ris_gateway(1)", "description": "ctn_manpage – Generic CTN manual page"}
+{"id": 411851, "section": "1", "name": "rkey", "url": "/docs/linux/man/1-rkey/", "title": "rkey(1)", "description": "rkey – HomePlug AV Random Key Generator"}
+{"id": 411852, "section": "1", "name": "rocket_launcher", "url": "/docs/linux/man/1-rocket_launcher/", "title": "rocket_launcher(1)", "description": "rocket_launcher – graphical front end for bottlerocket"}
+{"id": 411853, "section": "1", "name": "rockhopper", "url": "/docs/linux/man/1-rockhopper/", "title": "rockhopper(1)", "description": "rockhopper – system for analyzing bacterial RNA-seq data (command line tool)"}
+{"id": 411854, "section": "1", "name": "rockhoppergui", "url": "/docs/linux/man/1-rockhoppergui/", "title": "rockhoppergui(1)", "description": "rockhoppergui – system for analyzing bacterial RNA-seq data (GUI)"}
+{"id": 411855, "section": "1", "name": "rocm_agent_enumerator", "url": "/docs/linux/man/1-rocm_agent_enumerator/", "title": "rocm_agent_enumerator(1)", "description": "rocm_agent_enumerator – list all available AMD GCN ISA"}
+{"id": 411856, "section": "1", "name": "rocminfo", "url": "/docs/linux/man/1-rocminfo/", "title": "rocminfo(1)", "description": "rocminfo – ROCm Application for Reporting System Info"}
+{"id": 411857, "section": "1", "name": "roodi", "url": "/docs/linux/man/1-roodi/", "title": "roodi(1)", "description": "roodi – Roodi stands for Ruby Object Oriented Design Inferometer."}
+{"id": 411858, "section": "1", "name": "roodi-describe", "url": "/docs/linux/man/1-roodi-describe/", "title": "roodi-describe(1)", "description": "roodi-describe – Roodi stands for Ruby Object Oriented Design Inferometer."}
+{"id": 411859, "section": "1", "name": "rotate", "url": "/docs/linux/man/1-rotate/", "title": "rotate(1)", "description": "rotate – Rotate, mirror, and transpose JPEG images (losslessly whenever possible)"}
+{"id": 411860, "section": "1", "name": "rotatemesh", "url": "/docs/linux/man/1-rotatemesh/", "title": "rotateMesh(1)", "description": "rotateMesh – part of OpenFOAM (The Open Source CFD Toolbox)."}
