@@ -106578,3 +106578,207 @@
 {"id": 401770, "section": "3", "name": "soseparatorkit", "url": "/docs/linux/man/3-soseparatorkit/", "title": "SoSeparatorKit(3)", "description": "SoSeparatorKit – separator nodekit class"}
 {"id": 401771, "section": "3", "name": "sosfbitmask", "url": "/docs/linux/man/3-sosfbitmask/", "title": "SoSFBitMask(3)", "description": "SoSFBitMask – single-value field containing a set of bit flags"}
 {"id": 401772, "section": "3", "name": "sosfbool", "url": "/docs/linux/man/3-sosfbool/", "title": "SoSFBool(3)", "description": "SoSFBool – field containing a single boolean value"}
+{"id": 401773, "section": "5", "name": "sfsgoals-cfg", "url": "/docs/linux/man/5-sfsgoals-cfg/", "title": "sfsgoals.cfg(5)", "description": "sfsgoals.cfg – replication goals configuration file"}
+{"id": 401774, "section": "5", "name": "sfshdd-cfg", "url": "/docs/linux/man/5-sfshdd-cfg/", "title": "sfshdd.cfg(5)", "description": "sfshdd.cfg – list of SaunaFS storage directories for sfschunkserver"}
+{"id": 401775, "section": "5", "name": "sfsiolimits-cfg", "url": "/docs/linux/man/5-sfsiolimits-cfg/", "title": "sfsiolimits.cfg(5)", "description": "sfsiolimits.cfg – local I/O limiting configuration"}
+{"id": 401776, "section": "5", "name": "sfsmaster-cfg", "url": "/docs/linux/man/5-sfsmaster-cfg/", "title": "sfsmaster.cfg(5)", "description": "sfsmaster.cfg – main configuration file for sfsmaster"}
+{"id": 401777, "section": "5", "name": "sfsmount-cfg", "url": "/docs/linux/man/5-sfsmount-cfg/", "title": "sfsmount.cfg(5)", "description": "sfsmount.cfg – configuration file for the sfsmount command"}
+{"id": 401778, "section": "5", "name": "sfstopology-cfg", "url": "/docs/linux/man/5-sfstopology-cfg/", "title": "sfstopology.cfg(5)", "description": "sfstopology.cfg – SaunaFS network topology definitions"}
+{"id": 401779, "section": "5", "name": "sha", "url": "/docs/linux/man/5-sha/", "title": "SHA(5)", "description": "SHA – Secure Hash Algorithm"}
+{"id": 401780, "section": "5", "name": "simplebackup-conf", "url": "/docs/linux/man/5-simplebackup-conf/", "title": "simplebackup.conf(5)", "description": "simplebackup.conf – configuration file for simplebackup(1)"}
+{"id": 401781, "section": "5", "name": "slack-conf", "url": "/docs/linux/man/5-slack-conf/", "title": "slack.conf(5)", "description": "slack.conf – configuration file for slack"}
+{"id": 401782, "section": "5", "name": "slapd-pw-pbkdf2", "url": "/docs/linux/man/5-slapd-pw-pbkdf2/", "title": "slapd-pw-pbkdf2(5)", "description": "slapd-pw-pbkdf2 – PBKDF2 password module to slapd"}
+{"id": 401783, "section": "5", "name": "slapm-ppm", "url": "/docs/linux/man/5-slapm-ppm/", "title": "slapm-ppm(5)", "description": "ppm (Password Policy Module) – extension of the password policy overlay"}
+{"id": 401784, "section": "5", "name": "slapo-smbk5pwd", "url": "/docs/linux/man/5-slapo-smbk5pwd/", "title": "slapo-smbk5pwd(5)", "description": "slapo-smbk5pwd – Samba & Kerberos password sync overlay to slapd"}
+{"id": 401785, "section": "5", "name": "slurm-conf", "url": "/docs/linux/man/5-slurm-conf/", "title": "slurm.conf(5)", "description": "slurm.conf – Slurm configuration file"}
+{"id": 401786, "section": "5", "name": "smcroute-conf", "url": "/docs/linux/man/5-smcroute-conf/", "title": "smcroute.conf(5)", "description": "smcroute.conf – smcrouted configuration file format"}
+{"id": 401787, "section": "5", "name": "snac", "url": "/docs/linux/man/5-snac/", "title": "snac(5)", "description": "snac – message formatting and file format documentation"}
+{"id": 401788, "section": "5", "name": "sopwith-mission", "url": "/docs/linux/man/5-sopwith-mission/", "title": "sopwith-mission(5)", "description": ".sop – Sopwith mission format"}
+{"id": 401789, "section": "5", "name": "sopwith-cfg", "url": "/docs/linux/man/5-sopwith-cfg/", "title": "sopwith.cfg(5)", "description": "sopwith.cfg – configuration file for SDL Sopwith"}
+{"id": 401790, "section": "5", "name": "spark", "url": "/docs/linux/man/5-spark/", "title": "spark(5)", "description": "spark – Archive file format for RISC OS version of the PC archiver Arc"}
+{"id": 401791, "section": "5", "name": "spki", "url": "/docs/linux/man/5-spki/", "title": "SPKI(5)", "description": "SPKI – Simple Public Key Infrastructure formats"}
+{"id": 401792, "section": "5", "name": "srec_aomf", "url": "/docs/linux/man/5-srec_aomf/", "title": "srec_aomf(5)", "description": "srec_aomf – Intel Absolute Object Module Format"}
+{"id": 401793, "section": "5", "name": "srec_ascii_hex", "url": "/docs/linux/man/5-srec_ascii_hex/", "title": "srec_ascii_hex(5)", "description": "srec_ascii_hex – Ascii‐Hex file format"}
+{"id": 401794, "section": "5", "name": "srec_atmel_generic", "url": "/docs/linux/man/5-srec_atmel_generic/", "title": "srec_atmel_generic(5)", "description": "srec_atmel_generic – Atmel Generic file format"}
+{"id": 401795, "section": "5", "name": "srec_binary", "url": "/docs/linux/man/5-srec_binary/", "title": "srec_binary(5)", "description": "srec_binary – binary file format"}
+{"id": 401796, "section": "5", "name": "srec_brecord", "url": "/docs/linux/man/5-srec_brecord/", "title": "srec_brecord(5)", "description": "srec_brecord – Freescale MC68EZ328 Dragonball bootstrap record format"}
+{"id": 401797, "section": "5", "name": "srec_coe", "url": "/docs/linux/man/5-srec_coe/", "title": "srec_coe(5)", "description": "srec_coe – Xilinx Coefficient File Format"}
+{"id": 401798, "section": "5", "name": "srec_cosmac", "url": "/docs/linux/man/5-srec_cosmac/", "title": "srec_cosmac(5)", "description": "srec_cosmac – RCA Cosmac Elf file format"}
+{"id": 401799, "section": "5", "name": "srec_dec_binary", "url": "/docs/linux/man/5-srec_dec_binary/", "title": "srec_dec_binary(5)", "description": "srec_dec_binary – DEC Binary (XXDP) file format"}
+{"id": 401800, "section": "5", "name": "srec_emon52", "url": "/docs/linux/man/5-srec_emon52/", "title": "srec_emon52(5)", "description": "srec_emon52 – Elektor Monitor (EMON52) file format"}
+{"id": 401801, "section": "5", "name": "srec_fairchild", "url": "/docs/linux/man/5-srec_fairchild/", "title": "srec_fairchild(5)", "description": "srec_fairchild – Fairchild Fairbug file format"}
+{"id": 401802, "section": "5", "name": "srec_fastload", "url": "/docs/linux/man/5-srec_fastload/", "title": "srec_fastload(5)", "description": "srec_fastload – LSI Logic Fast Load file format"}
+{"id": 401803, "section": "5", "name": "srec_formatted_binary", "url": "/docs/linux/man/5-srec_formatted_binary/", "title": "srec_formatted_binary(5)", "description": "srec_formatted_binary – Formatted Binary file format"}
+{"id": 401804, "section": "5", "name": "srec_forth", "url": "/docs/linux/man/5-srec_forth/", "title": "srec_forth(5)", "description": "srec_forth – FORTH file format"}
+{"id": 401805, "section": "5", "name": "srec_fpc", "url": "/docs/linux/man/5-srec_fpc/", "title": "srec_fpc(5)", "description": "srec_fpc – four packed code file format"}
+{"id": 401806, "section": "5", "name": "srec_idt", "url": "/docs/linux/man/5-srec_idt/", "title": "srec_idt(5)", "description": "srec_idt – IDT/sim binary file format"}
+{"id": 401807, "section": "5", "name": "srec_intel", "url": "/docs/linux/man/5-srec_intel/", "title": "srec_intel(5)", "description": "srec_intel – Intel Hexadecimal object file format specification"}
+{"id": 401808, "section": "5", "name": "srec_intel16", "url": "/docs/linux/man/5-srec_intel16/", "title": "srec_intel16(5)", "description": "srec_intel16 – Intel Hexadecimal 16‐bit file format specification"}
+{"id": 401809, "section": "5", "name": "srec_logisim", "url": "/docs/linux/man/5-srec_logisim/", "title": "srec_logisim(5)", "description": "srec_logisim – format Logisim EPROM load files"}
+{"id": 401810, "section": "5", "name": "srec_mem", "url": "/docs/linux/man/5-srec_mem/", "title": "srec_mem(5)", "description": "srec_mem – Lattice Memory Initialization format"}
+{"id": 401811, "section": "5", "name": "srec_mif", "url": "/docs/linux/man/5-srec_mif/", "title": "srec_mif(5)", "description": "srec_mif – Memory Initialization File (MIF) format"}
+{"id": 401812, "section": "5", "name": "srec_mips_flash", "url": "/docs/linux/man/5-srec_mips_flash/", "title": "srec_mips_flash(5)", "description": "srec_mips_flash – MIPS‐Flash file format"}
+{"id": 401813, "section": "5", "name": "srec_mos_tech", "url": "/docs/linux/man/5-srec_mos_tech/", "title": "srec_mos_tech(5)", "description": "srec_mos_tech – MOS Technology file format"}
+{"id": 401814, "section": "5", "name": "srec_motorola", "url": "/docs/linux/man/5-srec_motorola/", "title": "srec_motorola(5)", "description": "srec_motorola – Motorola S‐Record hexadecimal file format"}
+{"id": 401815, "section": "5", "name": "srec_msbin", "url": "/docs/linux/man/5-srec_msbin/", "title": "srec_msbin(5)", "description": "srec_msbin – Windows CE Binary Image Data Format"}
+{"id": 401816, "section": "5", "name": "srec_needham", "url": "/docs/linux/man/5-srec_needham/", "title": "srec_needham(5)", "description": "srec_needham – Needham EMP‐series programmer ASCII file format"}
+{"id": 401817, "section": "5", "name": "srec_os65v", "url": "/docs/linux/man/5-srec_os65v/", "title": "srec_os65v(5)", "description": "srec_os65v – OS65V Loader file format"}
+{"id": 401818, "section": "5", "name": "srec_ppb", "url": "/docs/linux/man/5-srec_ppb/", "title": "srec_ppb(5)", "description": "srec_ppb – Stag Prom Programmer binary format"}
+{"id": 401819, "section": "5", "name": "srec_ppx", "url": "/docs/linux/man/5-srec_ppx/", "title": "srec_ppx(5)", "description": "srec_ppx – Stag Prom Programmer hexadecimal format"}
+{"id": 401820, "section": "5", "name": "srec_signetics", "url": "/docs/linux/man/5-srec_signetics/", "title": "srec_signetics(5)", "description": "srec_signetics – Signetics file format"}
+{"id": 401821, "section": "5", "name": "srec_spasm", "url": "/docs/linux/man/5-srec_spasm/", "title": "srec_spasm(5)", "description": "srec_spasm – SPASM file format"}
+{"id": 401822, "section": "5", "name": "srec_spectrum", "url": "/docs/linux/man/5-srec_spectrum/", "title": "srec_spectrum(5)", "description": "srec_spectrum – Spectrum file format"}
+{"id": 401823, "section": "5", "name": "srec_stewie", "url": "/docs/linux/man/5-srec_stewie/", "title": "srec_stewie(5)", "description": "srec_stewie – Stewie's binary file format"}
+{"id": 401824, "section": "5", "name": "srec_tektronix", "url": "/docs/linux/man/5-srec_tektronix/", "title": "srec_tektronix(5)", "description": "srec_tektronix – Tektronix hexadecimal file format"}
+{"id": 401825, "section": "5", "name": "srec_tektronix_extended", "url": "/docs/linux/man/5-srec_tektronix_extended/", "title": "srec_tektronix_extended(5)", "description": "srec_tektronix_extended – Tektronix Extended hexadecimal file format"}
+{"id": 401826, "section": "5", "name": "srec_ti_tagged", "url": "/docs/linux/man/5-srec_ti_tagged/", "title": "srec_ti_tagged(5)", "description": "srec_ti_tagged – Texas Instruments Tagged (SDSMAC) file format"}
+{"id": 401827, "section": "5", "name": "srec_ti_tagged_16", "url": "/docs/linux/man/5-srec_ti_tagged_16/", "title": "srec_ti_tagged_16(5)", "description": "srec_ti_tagged_16 – Texas Instruments Tagged (SDSMAC 320) file format"}
+{"id": 401828, "section": "5", "name": "srec_ti_txt", "url": "/docs/linux/man/5-srec_ti_txt/", "title": "srec_ti_txt(5)", "description": "srec_ti_txt – Texas Instruments ti‐txt (MSP430) file format"}
+{"id": 401829, "section": "5", "name": "srec_trs80", "url": "/docs/linux/man/5-srec_trs80/", "title": "srec_trs80(5)", "description": "srec_trs80 – Radio Shack TRS‐80 object file format specification"}
+{"id": 401830, "section": "5", "name": "srec_vmem", "url": "/docs/linux/man/5-srec_vmem/", "title": "srec_vmem(5)", "description": "srec_vmem – vmem file format"}
+{"id": 401831, "section": "5", "name": "srec_wilson", "url": "/docs/linux/man/5-srec_wilson/", "title": "srec_wilson(5)", "description": "srec_wilson – wilson file format"}
+{"id": 401832, "section": "5", "name": "srp_daemon-service", "url": "/docs/linux/man/5-srp_daemon-service/", "title": "srp_daemon.service(5)", "description": "srp_daemon.service – srp_daemon systemd service that controls all ports"}
+{"id": 401833, "section": "5", "name": "srp_daemon_port-service", "url": "/docs/linux/man/5-srp_daemon_port-service/", "title": "srp_daemon_port@.service(5)", "description": "srp_daemon_port@.service – srp_daemon_port@ systemd service that controls a single port"}
+{"id": 401834, "section": "5", "name": "stacd-conf", "url": "/docs/linux/man/5-stacd-conf/", "title": "stacd.conf(5)", "description": "stacd.conf – stacd(8) configuration file"}
+{"id": 401835, "section": "5", "name": "stafd-conf", "url": "/docs/linux/man/5-stafd-conf/", "title": "stafd.conf(5)", "description": "stafd.conf – stafd(8) configuration file"}
+{"id": 401836, "section": "5", "name": "startup-config", "url": "/docs/linux/man/5-startup-config/", "title": "startup-config(5)", "description": "startup-config – configuration file for l2tpns"}
+{"id": 401837, "section": "5", "name": "stationlist-xml", "url": "/docs/linux/man/5-stationlist-xml/", "title": "stationlist.xml(5)", "description": "stationlist.xml – tvtime station configuration file"}
+{"id": 401838, "section": "5", "name": "strife-cfg", "url": "/docs/linux/man/5-strife-cfg/", "title": "strife.cfg(5)", "description": "strife.cfg – Chocolate Strife configuration file"}
+{"id": 401839, "section": "5", "name": "super-tab", "url": "/docs/linux/man/5-super-tab/", "title": "super.tab(5)", "description": "super.tab – database of restricted commands for super(1)"}
+{"id": 401840, "section": "5", "name": "svxlink-conf", "url": "/docs/linux/man/5-svxlink-conf/", "title": "svxlink.conf(5)", "description": "svxlink.conf – Configuration file for the SvxLink server"}
+{"id": 401841, "section": "5", "name": "sway", "url": "/docs/linux/man/5-sway/", "title": "sway(5)", "description": "sway – configuration file and commands"}
+{"id": 401842, "section": "5", "name": "sway-bar", "url": "/docs/linux/man/5-sway-bar/", "title": "sway-bar(5)", "description": "sway-bar – bar configuration file and commands"}
+{"id": 401843, "section": "5", "name": "sway-input", "url": "/docs/linux/man/5-sway-input/", "title": "sway-input(5)", "description": "sway-input – input configuration file and commands"}
+{"id": 401844, "section": "5", "name": "sway-output", "url": "/docs/linux/man/5-sway-output/", "title": "sway-output(5)", "description": "sway-output – output configuration commands for sway"}
+{"id": 401845, "section": "5", "name": "swaynag", "url": "/docs/linux/man/5-swaynag/", "title": "swaynag(5)", "description": "swaynag – swaynag configuration file"}
+{"id": 401846, "section": "5", "name": "swaync", "url": "/docs/linux/man/5-swaync/", "title": "swaync(5)", "description": "swaync – Configuration file"}
+{"id": 401847, "section": "5", "name": "swirc-conf", "url": "/docs/linux/man/5-swirc-conf/", "title": "swirc.conf(5)", "description": "swirc.conf – swirc configuration file"}
+{"id": 401848, "section": "5", "name": "swirc-theme", "url": "/docs/linux/man/5-swirc-theme/", "title": "swirc.theme(5)", "description": "swirc.theme – how to write themes for swirc"}
+{"id": 401849, "section": "5", "name": "swish-conf", "url": "/docs/linux/man/5-swish-conf/", "title": "swish++.conf(5)", "description": "swish++.conf – SWISH++ configuration file format"}
+{"id": 401850, "section": "5", "name": "swish-index", "url": "/docs/linux/man/5-swish-index/", "title": "swish++.index(5)", "description": "swish++.index – SWISH++ index file format"}
+{"id": 401851, "section": "5", "name": "swtpm-localca-conf", "url": "/docs/linux/man/5-swtpm-localca-conf/", "title": "swtpm-localca.conf(5)", "description": "swtpm-localca.conf – Configuration file for swtpm_localca"}
+{"id": 401852, "section": "5", "name": "swtpm-localca-options", "url": "/docs/linux/man/5-swtpm-localca-options/", "title": "swtpm-localca.options(5)", "description": "swtpm-localca.options – Options file for swtpm_localca"}
+{"id": 401853, "section": "5", "name": "swtpm_setup-conf", "url": "/docs/linux/man/5-swtpm_setup-conf/", "title": "swtpm_setup.conf(5)", "description": "swtpm_setup.conf – Configuration file for swtpm_setup"}
+{"id": 401854, "section": "5", "name": "sync-accounts", "url": "/docs/linux/man/5-sync-accounts/", "title": "sync-accounts(5)", "description": "/etc/sync-accounts – configuration file for sync-accounts"}
+{"id": 401855, "section": "5", "name": "sys-conf", "url": "/docs/linux/man/5-sys-conf/", "title": "sys.conf(5)", "description": "sys.conf – nvme-stas(7) configuration file"}
+{"id": 401856, "section": "5", "name": "sysid", "url": "/docs/linux/man/5-sysid/", "title": "sysid(5)", "description": "sysid – Lists file server machine interface addresses registered in VLDB"}
+{"id": 401857, "section": "5", "name": "tag2upload", "url": "/docs/linux/man/5-tag2upload/", "title": "tag2upload(5)", "description": "tag2upload – protocol for uploading to Debian via signed git tag"}
+{"id": 401858, "section": "5", "name": "tapeconfig", "url": "/docs/linux/man/5-tapeconfig/", "title": "tapeconfig(5)", "description": "tapeconfig – Defines parameters for tape devices and backup data files"}
+{"id": 401859, "section": "5", "name": "targets-conf", "url": "/docs/linux/man/5-targets-conf/", "title": "targets.conf(5)", "description": "targets.conf – Linux SCSI Target Configuration File"}
+{"id": 401860, "section": "5", "name": "tart-custom", "url": "/docs/linux/man/5-tart-custom/", "title": "tart-custom(5)", "description": "tart-custom – Template format for LinuxTaRT"}
+{"id": 401861, "section": "5", "name": "tartdates", "url": "/docs/linux/man/5-tartdates/", "title": "tartdates(5)", "description": "tartdates – Special date configuration for LinuxTaRT"}
+{"id": 401862, "section": "5", "name": "tartrc", "url": "/docs/linux/man/5-tartrc/", "title": "tartrc(5)", "description": ".tartrc – Configuration file for LinuxTaRT"}
+{"id": 401863, "section": "5", "name": "tasks-cfg", "url": "/docs/linux/man/5-tasks-cfg/", "title": "tasks.cfg(5)", "description": "tasks.cfg – Task definitions for the xymonlaunch utility"}
+{"id": 401864, "section": "5", "name": "teclarc", "url": "/docs/linux/man/5-teclarc/", "title": "teclarc(5)", "description": "tecla, teclarc – The user interface provided by the Tecla library."}
+{"id": 401865, "section": "5", "name": "thiscell", "url": "/docs/linux/man/5-thiscell/", "title": "ThisCell(5)", "description": "ThisCell – Defines the local cell name"}
+{"id": 401866, "section": "5", "name": "thumbnailer-settings", "url": "/docs/linux/man/5-thumbnailer-settings/", "title": "thumbnailer-settings(5)", "description": "thumbnailer-settings – Configuration settings for thumbnailer-service(1)."}
+{"id": 401867, "section": "5", "name": "tigervnc-conf", "url": "/docs/linux/man/5-tigervnc-conf/", "title": "tigervnc.conf(5)", "description": "tigervnc.conf – configuration files for Virtual Network Computing"}
+{"id": 401868, "section": "5", "name": "timersdone-conf", "url": "/docs/linux/man/5-timersdone-conf/", "title": "timersdone.conf(5)", "description": "timersdone.conf – pending timers created by search timers"}
+{"id": 401869, "section": "5", "name": "tin", "url": "/docs/linux/man/5-tin/", "title": "tin(5)", "description": "tin, rtin – related files"}
+{"id": 401870, "section": "5", "name": "tkconrc", "url": "/docs/linux/man/5-tkconrc/", "title": "tkconrc(5)", "description": "tkconrc – TkCon resource file"}
+{"id": 401871, "section": "5", "name": "tlog-play-conf", "url": "/docs/linux/man/5-tlog-play-conf/", "title": "tlog-play.conf(5)", "description": "tlog-play.conf – tlog-play configuration file"}
+{"id": 401872, "section": "5", "name": "tlog-rec-session-conf", "url": "/docs/linux/man/5-tlog-rec-session-conf/", "title": "tlog-rec-session.conf(5)", "description": "tlog-rec-session.conf – tlog-rec-session configuration file"}
+{"id": 401873, "section": "5", "name": "tlog-rec-conf", "url": "/docs/linux/man/5-tlog-rec-conf/", "title": "tlog-rec.conf(5)", "description": "tlog-rec.conf – tlog-rec configuration file"}
+{"id": 401874, "section": "5", "name": "tnat64-conf", "url": "/docs/linux/man/5-tnat64-conf/", "title": "tnat64.conf(5)", "description": "tnat64.conf – configuration file for tnat64(8)"}
+{"id": 401875, "section": "5", "name": "tofi", "url": "/docs/linux/man/5-tofi/", "title": "tofi(5)", "description": "tofi – configuration file"}
+{"id": 401876, "section": "5", "name": "topology-conf", "url": "/docs/linux/man/5-topology-conf/", "title": "topology.conf(5)", "description": "topology.conf – Slurm configuration file for the topology plugins"}
+{"id": 401877, "section": "5", "name": "topology-yaml", "url": "/docs/linux/man/5-topology-yaml/", "title": "topology.yaml(5)", "description": "topology.yaml – Slurm configuration file for the topology plugins"}
+{"id": 401878, "section": "5", "name": "torus-2qos-conf", "url": "/docs/linux/man/5-torus-2qos-conf/", "title": "torus-2QoS.conf(5)", "description": "torus-2QoS.conf – Torus-2QoS configuration for OpenSM subnet manager"}
+{"id": 401879, "section": "5", "name": "turnstiled-conf", "url": "/docs/linux/man/5-turnstiled-conf/", "title": "turnstiled.conf(5)", "description": "turnstiled.conf – the turnstiled(8) configuration file"}
+{"id": 401880, "section": "5", "name": "tvtime-xml", "url": "/docs/linux/man/5-tvtime-xml/", "title": "tvtime.xml(5)", "description": "tvtime.xml – tvtime configuration file"}
+{"id": 401881, "section": "5", "name": "ubuntu-dev-tools", "url": "/docs/linux/man/5-ubuntu-dev-tools/", "title": "ubuntu-dev-tools(5)", "description": "ubuntu-dev-tools – Configuration for the ubuntu-dev-tools package."}
+{"id": 401882, "section": "5", "name": "ucimf-conf", "url": "/docs/linux/man/5-ucimf-conf/", "title": "ucimf.conf(5)", "description": "ucimf.conf – ucimf configuration files"}
+{"id": 401883, "section": "5", "name": "udhcpd-conf", "url": "/docs/linux/man/5-udhcpd-conf/", "title": "udhcpd.conf(5)", "description": "udhcpd.conf – udhcp server configuration file"}
+{"id": 401884, "section": "5", "name": "unibetacode", "url": "/docs/linux/man/5-unibetacode/", "title": "unibetacode(5)", "description": "unibetacode – Format for polytonic Beta Code files"}
+{"id": 401885, "section": "5", "name": "unifont", "url": "/docs/linux/man/5-unifont/", "title": "unifont(5)", "description": "Unifont – a bitmapped font with full Unicode Plane 0 (BMP) coverage"}
+{"id": 401886, "section": "5", "name": "unifont-johab631", "url": "/docs/linux/man/5-unifont-johab631/", "title": "unifont-johab631(5)", "description": "unifont-johab631 – Unifont Johab 6/3/1 file format"}
+{"id": 401887, "section": "5", "name": "upgrade-system-conf", "url": "/docs/linux/man/5-upgrade-system-conf/", "title": "upgrade-system.conf(5)", "description": "upgrade-system.conf – Configuration file for upgrade-system(8)"}
+{"id": 401888, "section": "5", "name": "uptimed-conf", "url": "/docs/linux/man/5-uptimed-conf/", "title": "uptimed.conf(5)", "description": "uptimed.conf – The configuration file for uptimed(8)"}
+{"id": 401889, "section": "5", "name": "urlwatch-config", "url": "/docs/linux/man/5-urlwatch-config/", "title": "urlwatch-config(5)", "description": "urlwatch-config – Configuration of urlwatch behavior"}
+{"id": 401890, "section": "5", "name": "urlwatch-filters", "url": "/docs/linux/man/5-urlwatch-filters/", "title": "urlwatch-filters(5)", "description": "urlwatch-filters – Filtering output and diff data of urlwatch jobs"}
+{"id": 401891, "section": "5", "name": "urlwatch-jobs", "url": "/docs/linux/man/5-urlwatch-jobs/", "title": "urlwatch-jobs(5)", "description": "urlwatch-jobs – Job types and configuration for urlwatch"}
+{"id": 401892, "section": "5", "name": "urlwatch-reporters", "url": "/docs/linux/man/5-urlwatch-reporters/", "title": "urlwatch-reporters(5)", "description": "urlwatch-reporters – Reporters for change notifications"}
+{"id": 401893, "section": "5", "name": "userlist", "url": "/docs/linux/man/5-userlist/", "title": "UserList(5)", "description": "UserList – Defines privileged administrators"}
+{"id": 401894, "section": "5", "name": "vblade-persistence", "url": "/docs/linux/man/5-vblade-persistence/", "title": "vblade-persistence(5)", "description": "vblade-persistence – description of the vblade persistence"}
+{"id": 401895, "section": "5", "name": "vim-registry", "url": "/docs/linux/man/5-vim-registry/", "title": "vim-registry(5)", "description": "vim-registry – syntax for vim-addons registry files"}
+{"id": 401896, "section": "5", "name": "vldb-db0", "url": "/docs/linux/man/5-vldb-db0/", "title": "vldb.DB0(5)", "description": "vldb.DB0, vldb.DBSYS1 – Contain the Volume Location Database and associated log"}
+{"id": 401897, "section": "5", "name": "vllog", "url": "/docs/linux/man/5-vllog/", "title": "VLLog(5)", "description": "VLLog – Traces Volume Location Server operations"}
+{"id": 401898, "section": "5", "name": "vncserver-config-defaults", "url": "/docs/linux/man/5-vncserver-config-defaults/", "title": "vncserver-config-defaults(5)", "description": "tigervnc.conf – configuration files for Virtual Network Computing"}
+{"id": 401899, "section": "5", "name": "vncserver-config-mandatory", "url": "/docs/linux/man/5-vncserver-config-mandatory/", "title": "vncserver-config-mandatory(5)", "description": "tigervnc.conf – configuration files for Virtual Network Computing"}
+{"id": 401900, "section": "5", "name": "vnetbuild-bridgedev", "url": "/docs/linux/man/5-vnetbuild-bridgedev/", "title": "vnetbuild-bridgedev(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401901, "section": "5", "name": "vnetbuild-conf", "url": "/docs/linux/man/5-vnetbuild-conf/", "title": "vnetbuild-conf(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401902, "section": "5", "name": "vnetbuild-dev", "url": "/docs/linux/man/5-vnetbuild-dev/", "title": "vnetbuild-dev(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401903, "section": "5", "name": "vnetbuild-exec", "url": "/docs/linux/man/5-vnetbuild-exec/", "title": "vnetbuild-exec(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401904, "section": "5", "name": "vnetbuild-host", "url": "/docs/linux/man/5-vnetbuild-host/", "title": "vnetbuild-host(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401905, "section": "5", "name": "vnetbuild-pre_up", "url": "/docs/linux/man/5-vnetbuild-pre_up/", "title": "vnetbuild-pre_up(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401906, "section": "5", "name": "vnetbuild-route", "url": "/docs/linux/man/5-vnetbuild-route/", "title": "vnetbuild-route(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401907, "section": "5", "name": "vnetbuild-switch", "url": "/docs/linux/man/5-vnetbuild-switch/", "title": "vnetbuild-switch(5)", "description": "vnetbuild.conf – VNetBuild configuration file"}
+{"id": 401908, "section": "5", "name": "volserlog", "url": "/docs/linux/man/5-volserlog/", "title": "VolserLog(5)", "description": "VolserLog – Traces Volume Server operations"}
+{"id": 401909, "section": "5", "name": "vtprintcap", "url": "/docs/linux/man/5-vtprintcap/", "title": "vtprintcap(5)", "description": "vtprintcap – database of terminal printer control codes"}
+{"id": 401910, "section": "5", "name": "waybar", "url": "/docs/linux/man/5-waybar/", "title": "waybar(5)", "description": "waybar – configuration file"}
+{"id": 401911, "section": "5", "name": "waybar-backlight", "url": "/docs/linux/man/5-waybar-backlight/", "title": "waybar-backlight(5)", "description": "waybar – backlight module"}
+{"id": 401912, "section": "5", "name": "waybar-backlight-slider", "url": "/docs/linux/man/5-waybar-backlight-slider/", "title": "waybar-backlight-slider(5)", "description": "waybar – backlight slider module"}
+{"id": 401913, "section": "5", "name": "waybar-battery", "url": "/docs/linux/man/5-waybar-battery/", "title": "waybar-battery(5)", "description": "waybar – battery module"}
+{"id": 401914, "section": "5", "name": "waybar-bluetooth", "url": "/docs/linux/man/5-waybar-bluetooth/", "title": "waybar-bluetooth(5)", "description": "waybar – bluetooth module"}
+{"id": 401915, "section": "5", "name": "waybar-cffi", "url": "/docs/linux/man/5-waybar-cffi/", "title": "waybar-cffi(5)", "description": "waybar – cffi module"}
+{"id": 401916, "section": "5", "name": "waybar-clock", "url": "/docs/linux/man/5-waybar-clock/", "title": "waybar-clock(5)", "description": "waybar – clock module"}
+{"id": 401917, "section": "5", "name": "waybar-cpu", "url": "/docs/linux/man/5-waybar-cpu/", "title": "waybar-cpu(5)", "description": "waybar – cpu module"}
+{"id": 401918, "section": "5", "name": "waybar-custom", "url": "/docs/linux/man/5-waybar-custom/", "title": "waybar-custom(5)", "description": "waybar – custom module"}
+{"id": 401919, "section": "5", "name": "waybar-disk", "url": "/docs/linux/man/5-waybar-disk/", "title": "waybar-disk(5)", "description": "waybar – disk module"}
+{"id": 401920, "section": "5", "name": "waybar-dwl-tags", "url": "/docs/linux/man/5-waybar-dwl-tags/", "title": "waybar-dwl-tags(5)", "description": "waybar – dwl tags module"}
+{"id": 401921, "section": "5", "name": "waybar-dwl-window", "url": "/docs/linux/man/5-waybar-dwl-window/", "title": "waybar-dwl-window(5)", "description": "waybar – dwl window module"}
+{"id": 401922, "section": "5", "name": "waybar-ext-workspaces", "url": "/docs/linux/man/5-waybar-ext-workspaces/", "title": "waybar-ext-workspaces(5)", "description": "waybar – wlr workspaces module"}
+{"id": 401923, "section": "5", "name": "waybar-gamemode", "url": "/docs/linux/man/5-waybar-gamemode/", "title": "waybar-gamemode(5)", "description": "waybar – gamemode module"}
+{"id": 401924, "section": "5", "name": "waybar-gps", "url": "/docs/linux/man/5-waybar-gps/", "title": "waybar-gps(5)", "description": "waybar – gps module"}
+{"id": 401925, "section": "5", "name": "waybar-hyprland-language", "url": "/docs/linux/man/5-waybar-hyprland-language/", "title": "waybar-hyprland-language(5)", "description": "waybar – hyprland language module"}
+{"id": 401926, "section": "5", "name": "waybar-hyprland-submap", "url": "/docs/linux/man/5-waybar-hyprland-submap/", "title": "waybar-hyprland-submap(5)", "description": "waybar – hyprland submap module"}
+{"id": 401927, "section": "5", "name": "waybar-hyprland-window", "url": "/docs/linux/man/5-waybar-hyprland-window/", "title": "waybar-hyprland-window(5)", "description": "waybar – hyprland window module"}
+{"id": 401928, "section": "5", "name": "waybar-hyprland-workspaces", "url": "/docs/linux/man/5-waybar-hyprland-workspaces/", "title": "waybar-hyprland-workspaces(5)", "description": "waybar – hyprland workspaces module"}
+{"id": 401929, "section": "5", "name": "waybar-idle-inhibitor", "url": "/docs/linux/man/5-waybar-idle-inhibitor/", "title": "waybar-idle-inhibitor(5)", "description": "waybar – idle_inhibitor module"}
+{"id": 401930, "section": "5", "name": "waybar-image", "url": "/docs/linux/man/5-waybar-image/", "title": "waybar-image(5)", "description": "waybar – image module"}
+{"id": 401931, "section": "5", "name": "waybar-inhibitor", "url": "/docs/linux/man/5-waybar-inhibitor/", "title": "waybar-inhibitor(5)", "description": "waybar – inhibitor module"}
+{"id": 401932, "section": "5", "name": "waybar-jack", "url": "/docs/linux/man/5-waybar-jack/", "title": "waybar-jack(5)", "description": "waybar – JACK module"}
+{"id": 401933, "section": "5", "name": "waybar-keyboard-state", "url": "/docs/linux/man/5-waybar-keyboard-state/", "title": "waybar-keyboard-state(5)", "description": "waybar – keyboard-state module"}
+{"id": 401934, "section": "5", "name": "waybar-memory", "url": "/docs/linux/man/5-waybar-memory/", "title": "waybar-memory(5)", "description": "waybar – memory module"}
+{"id": 401935, "section": "5", "name": "waybar-menu", "url": "/docs/linux/man/5-waybar-menu/", "title": "waybar-menu(5)", "description": "waybar – menu property"}
+{"id": 401936, "section": "5", "name": "waybar-mpd", "url": "/docs/linux/man/5-waybar-mpd/", "title": "waybar-mpd(5)", "description": "waybar – mpd module"}
+{"id": 401937, "section": "5", "name": "waybar-mpris", "url": "/docs/linux/man/5-waybar-mpris/", "title": "waybar-mpris(5)", "description": "waybar – MPRIS module"}
+{"id": 401938, "section": "5", "name": "waybar-network", "url": "/docs/linux/man/5-waybar-network/", "title": "waybar-network(5)", "description": "waybar – network module"}
+{"id": 401939, "section": "5", "name": "waybar-niri-language", "url": "/docs/linux/man/5-waybar-niri-language/", "title": "waybar-niri-language(5)", "description": "waybar – niri language module"}
+{"id": 401940, "section": "5", "name": "waybar-niri-window", "url": "/docs/linux/man/5-waybar-niri-window/", "title": "waybar-niri-window(5)", "description": "waybar – niri window module"}
+{"id": 401941, "section": "5", "name": "waybar-niri-workspaces", "url": "/docs/linux/man/5-waybar-niri-workspaces/", "title": "waybar-niri-workspaces(5)", "description": "waybar – niri workspaces module"}
+{"id": 401942, "section": "5", "name": "waybar-power-profiles-daemon", "url": "/docs/linux/man/5-waybar-power-profiles-daemon/", "title": "waybar-power-profiles-daemon(5)", "description": "waybar – power-profiles-daemon module"}
+{"id": 401943, "section": "5", "name": "waybar-privacy", "url": "/docs/linux/man/5-waybar-privacy/", "title": "waybar-privacy(5)", "description": "waybar – privacy module"}
+{"id": 401944, "section": "5", "name": "waybar-pulseaudio", "url": "/docs/linux/man/5-waybar-pulseaudio/", "title": "waybar-pulseaudio(5)", "description": "waybar – pulseaudio module"}
+{"id": 401945, "section": "5", "name": "waybar-pulseaudio-slider", "url": "/docs/linux/man/5-waybar-pulseaudio-slider/", "title": "waybar-pulseaudio-slider(5)", "description": "waybar – pulseaudio slider module"}
+{"id": 401946, "section": "5", "name": "waybar-river-layout", "url": "/docs/linux/man/5-waybar-river-layout/", "title": "waybar-river-layout(5)", "description": "waybar – river layout module"}
+{"id": 401947, "section": "5", "name": "waybar-river-mode", "url": "/docs/linux/man/5-waybar-river-mode/", "title": "waybar-river-mode(5)", "description": "waybar – river mode module"}
+{"id": 401948, "section": "5", "name": "waybar-river-tags", "url": "/docs/linux/man/5-waybar-river-tags/", "title": "waybar-river-tags(5)", "description": "waybar – river tags module"}
+{"id": 401949, "section": "5", "name": "waybar-river-window", "url": "/docs/linux/man/5-waybar-river-window/", "title": "waybar-river-window(5)", "description": "waybar – river window module"}
+{"id": 401950, "section": "5", "name": "waybar-sndio", "url": "/docs/linux/man/5-waybar-sndio/", "title": "waybar-sndio(5)", "description": "waybar – sndio module"}
+{"id": 401951, "section": "5", "name": "waybar-states", "url": "/docs/linux/man/5-waybar-states/", "title": "waybar-states(5)", "description": "waybar – states property"}
+{"id": 401952, "section": "5", "name": "waybar-styles", "url": "/docs/linux/man/5-waybar-styles/", "title": "waybar-styles(5)", "description": "waybar-styles – using stylesheets for waybar"}
+{"id": 401953, "section": "5", "name": "waybar-sway-language", "url": "/docs/linux/man/5-waybar-sway-language/", "title": "waybar-sway-language(5)", "description": "waybar – sway language module"}
+{"id": 401954, "section": "5", "name": "waybar-sway-mode", "url": "/docs/linux/man/5-waybar-sway-mode/", "title": "waybar-sway-mode(5)", "description": "waybar – sway mode module"}
+{"id": 401955, "section": "5", "name": "waybar-sway-scratchpad", "url": "/docs/linux/man/5-waybar-sway-scratchpad/", "title": "waybar-sway-scratchpad(5)", "description": "waybar – sway scratchpad module"}
+{"id": 401956, "section": "5", "name": "waybar-sway-window", "url": "/docs/linux/man/5-waybar-sway-window/", "title": "waybar-sway-window(5)", "description": "waybar – sway window module"}
+{"id": 401957, "section": "5", "name": "waybar-sway-workspaces", "url": "/docs/linux/man/5-waybar-sway-workspaces/", "title": "waybar-sway-workspaces(5)", "description": "waybar – sway workspaces module"}
+{"id": 401958, "section": "5", "name": "waybar-systemd-failed-units", "url": "/docs/linux/man/5-waybar-systemd-failed-units/", "title": "waybar-systemd-failed-units(5)", "description": "waybar – systemd failed units monitor module"}
+{"id": 401959, "section": "5", "name": "waybar-temperature", "url": "/docs/linux/man/5-waybar-temperature/", "title": "waybar-temperature(5)", "description": "waybar – temperature module"}
+{"id": 401960, "section": "5", "name": "waybar-tray", "url": "/docs/linux/man/5-waybar-tray/", "title": "waybar-tray(5)", "description": "waybar – tray module"}
+{"id": 401961, "section": "5", "name": "waybar-upower", "url": "/docs/linux/man/5-waybar-upower/", "title": "waybar-upower(5)", "description": "waybar – upower module"}
+{"id": 401962, "section": "5", "name": "waybar-wireplumber", "url": "/docs/linux/man/5-waybar-wireplumber/", "title": "waybar-wireplumber(5)", "description": "waybar – WirePlumber module"}
+{"id": 401963, "section": "5", "name": "waybar-wlr-taskbar", "url": "/docs/linux/man/5-waybar-wlr-taskbar/", "title": "waybar-wlr-taskbar(5)", "description": "waybar – wlr taskbar module"}
+{"id": 401964, "section": "5", "name": "wdm-options", "url": "/docs/linux/man/5-wdm-options/", "title": "wdm.options(5)", "description": "wdm.options – configuration options for WINGs display manager"}
+{"id": 401965, "section": "5", "name": "wdmlogin-conf", "url": "/docs/linux/man/5-wdmlogin-conf/", "title": "wdmlogin.conf(5)", "description": "wdmlogin.conf – configuration options for wdmLogin"}
+{"id": 401966, "section": "5", "name": "weatherrc", "url": "/docs/linux/man/5-weatherrc/", "title": "weatherrc(5)", "description": "weatherrc – configuration file format for the weather(1) utility"}
+{"id": 401967, "section": "5", "name": "weston-ini", "url": "/docs/linux/man/5-weston-ini/", "title": "weston.ini(5)", "description": "weston.ini – configuration file for Weston - a Wayland compositor"}
+{"id": 401968, "section": "5", "name": "wforce-conf", "url": "/docs/linux/man/5-wforce-conf/", "title": "wforce.conf(5)", "description": "wforce.conf – configuration file for wforce daemon"}
+{"id": 401969, "section": "5", "name": "wforce_webhook", "url": "/docs/linux/man/5-wforce_webhook/", "title": "wforce_webhook(5)", "description": "wforce_webhook – Documentation for wforce webhook functionality"}
+{"id": 401970, "section": "5", "name": "whereami-conf", "url": "/docs/linux/man/5-whereami-conf/", "title": "whereami.conf(5)", "description": "whereami.conf – configuration file for whereami"}
+{"id": 401971, "section": "5", "name": "wofi", "url": "/docs/linux/man/5-wofi/", "title": "wofi(5)", "description": "wofi – configuration file and styling"}
+{"id": 401972, "section": "5", "name": "wyrdrc", "url": "/docs/linux/man/5-wyrdrc/", "title": "wyrdrc(5)", "description": "wyrdrc – the configuration textfile for the wyrd(1) console calendar application."}
+{"id": 401973, "section": "5", "name": "x2goserver-conf", "url": "/docs/linux/man/5-x2goserver-conf/", "title": "x2goserver.conf(5)", "description": "x2goserver.conf – X2Go Server Main Configuration File"}
+{"id": 401974, "section": "5", "name": "xstow-ini", "url": "/docs/linux/man/5-xstow-ini/", "title": "xstow.ini(5)", "description": "xstow.ini, config file for XStow"}
+{"id": 401975, "section": "5", "name": "xymon-xmh", "url": "/docs/linux/man/5-xymon-xmh/", "title": "xymon-xmh(5)", "description": "Xymon-XMH-variables – Configuration items available online"}
+{"id": 401976, "section": "5", "name": "xymonclient-cfg", "url": "/docs/linux/man/5-xymonclient-cfg/", "title": "xymonclient.cfg(5)", "description": "xymonclient.cfg – Xymon client environment variables"}
