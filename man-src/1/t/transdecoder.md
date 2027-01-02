@@ -1,0 +1,11 @@
+---
+title: "TransDecoder(1)"
+name: "transdecoder"
+section: "1"
+letter: "t"
+url: "/docs/linux/man/1-transdecoder/"
+description: "TransDecoder – full pipeline wrapper"
+---
+
+<p>TransDecoder – full pipeline wrapper</p> <h2>DESCRIPTION</h2>
+<p>############################################################################################## # # TransDecoder - full pipeline wrapper # # Runs: LongOrfs -&gt; [optional homology search] -&gt; Predict -&gt; [optional genome propagation] # # Input (choose one): # # <b>-t</b>|--transcripts &lt;string&gt; Transcripts FASTA file # # <b>--genome</b> &lt;string&gt; Genome FASTA file \ use together to extract # <b>--gtf</b> &lt;string&gt; Annotation GTF file / cDNA sequences via # gtf_genome_to_cdna_fasta.pl, then propagate # final ORFs back to genome coordinates. # # LongOrfs options: # # <b>-m</b> &lt;int&gt; Minimum protein length (default: 100) # <b>-S</b> Strand-specific (top strand only) # <b>-G</b>|--genetic_code &lt;string&gt; Genetic code (default: universal) # <b>--gene_trans_map</b> &lt;string&gt; Gene-to-transcript map (tab-delimited) # <b>--complete_orfs_only</b> Only report complete ORFs # # Homology search options: # # <b>--blast_search_pep</b> &lt;string&gt; Protein FASTA to search against; triggers # homology search (DB built automatically) # <b>--blast_tool</b> &lt;string&gt; 'diamond' or 'blastp' (default: diamond) # <b>--blast_evalue</b> &lt;float&gt; E-value cutoff (default: 1e-5) # <b>--blast_threads</b> &lt;int&gt; Threads for homology search (default: 1) # # Predict options: # # <b>-T</b> &lt;int&gt; Top ORFs for Markov model training (default: 500) # <b>--retain_long_orfs_mode</b> &lt;string&gt; 'dynamic' or 'strict' (default: dynamic) # <b>--retain_long_orfs_length</b> &lt;int&gt; Min length to auto-retain under strict mode # <b>--pfam-search-db</b> &lt;string&gt; Pfam HMM database to search with hmmsearch; # hmmpress is run automatically if needed # <b>--single_best_only</b> Retain only single best ORF per transcript # <b>--no_refine_starts</b> Skip start codon refinement # # Other: # # <b>-O</b>|--output_dir &lt;string&gt; Output directory (default: current directory) # <b>-v</b>|--verbose Verbose output # <b>--version</b> Show version and exit # ##############################################################################################</p>
