@@ -1,0 +1,414 @@
+---
+title: "llama-diffusion-cli(1)"
+name: "llama-diffusion-cli"
+section: "1"
+letter: "l"
+url: "/docs/linux/man/1-llama-diffusion-cli/"
+description: "llama-diffusion-cli – llama-diffusion-cli"
+---
+
+<p>llama-diffusion-cli – llama-diffusion-cli</p> <h2>DESCRIPTION</h2>
+<p><b>-----</b> common params <b>-----</b></p>
+<p><b>-h</b>, <b>--help</b>, <b>--usage</b> print usage and exit</p>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>show version and build info</dd>
+</dl>
+<p><b>-cl</b>, <b>--cache-list</b> show list of models in cache</p>
+<dl> 
+<dt><b>--completion-bash</b></dt> 
+<dd>print source-able bash completion script for llama.cpp</dd>
+</dl>
+<p><b>-t</b>, <b>--threads</b> N number of CPU threads to use during generation (default: &lt;num_cpus&gt;)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_THREADS)</dd>
+</dl> <h3>-tb, --threads-batch N number of threads to use during batch and prompt processing (default:</h3>
+<dl> 
+ 
+<dd>same as <b>--threads</b>)</dd>
+</dl>
+<p><b>-C</b>, <b>--cpu-mask</b> M CPU affinity mask: arbitrarily long hex. Complements cpu-range</p>
+<dl> 
+ 
+<dd>(default: &quot;&quot;)</dd>
+</dl>
+<p><b>-Cr</b>, <b>--cpu-range</b> lo-hi range of CPUs for affinity. Complements <b>--cpu-mask</b></p>
+<dl> 
+<dt><b>--cpu-strict</b> &lt;0|1&gt;</dt> 
+<dd>use strict CPU placement (default: 0)</dd> 
+<dt><b>--prio</b> N</dt> 
+<dd>set process/thread priority : low(<b>-1</b>), normal(0), medium(1), high(2), realtime(3) (default: 0)</dd> 
+<dt><b>--poll</b> &lt;0...100&gt;</dt> 
+<dd>use polling level to wait for work (0 - no polling, default: 50)</dd>
+</dl>
+<p><b>-Cb</b>, <b>--cpu-mask-batch</b> M CPU affinity mask: arbitrarily long hex. Complements cpu-range-batch</p>
+<dl> 
+ 
+<dd>(default: same as <b>--cpu-mask</b>)</dd>
+</dl>
+<p><b>-Crb</b>, <b>--cpu-range-batch</b> lo-hi ranges of CPUs for affinity. Complements <b>--cpu-mask-batch</b></p>
+<dl> 
+<dt><b>--cpu-strict-batch</b> &lt;0|1&gt;</dt> 
+<dd>use strict CPU placement (default: same as <b>--cpu-strict</b>)</dd> 
+<dt><b>--prio-batch</b> N</dt> 
+<dd>set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)</dd> 
+<dt><b>--poll-batch</b> &lt;0|1&gt;</dt> 
+<dd>use polling to wait for work (default: same as <b>--poll</b>)</dd>
+</dl>
+<p><b>-c</b>, <b>--ctx-size</b> N size of the prompt context (default: 0, 0 = loaded from model)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_CTX_SIZE)</dd>
+</dl>
+<p><b>-n</b>, <b>--predict</b>, <b>--n-predict</b> N number of tokens to predict (default: <b>-1</b>, <b>-1</b> = infinity)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_N_PREDICT)</dd>
+</dl>
+<p><b>-b</b>, <b>--batch-size</b> N logical maximum batch size (default: 2048)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_BATCH)</dd>
+</dl>
+<p><b>-ub</b>, <b>--ubatch-size</b> N physical maximum batch size (default: 512)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_UBATCH)</dd>
+</dl>
+<dl> 
+<dt><b>--keep</b> N</dt> 
+<dd>number of tokens to keep from the initial prompt (default: 0, <b>-1</b> = all)</dd> 
+<dt><b>--swa-full</b></dt> 
+<dd>use full-size SWA cache (default: false) [(more info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055) (env: LLAMA_ARG_SWA_FULL)</dd>
+</dl>
+<p><b>-fa</b>, <b>--flash-attn</b> [on|off|auto] set Flash Attention use ('on', 'off', or 'auto', default: 'auto')</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_FLASH_ATTN)</dd>
+</dl>
+<p><b>-p</b>, <b>--prompt</b> PROMPT prompt to start generation with; for system message, use <b>-sys</b></p>
+<dl> 
+<dt><b>--perf</b>, <b>--no-perf</b></dt> 
+<dd>whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)</dd>
+</dl>
+<p><b>-f</b>, <b>--file</b> FNAME a file containing the prompt (default: none) <b>-bf</b>, <b>--binary-file</b> FNAME binary file containing the prompt (default: none) <b>-e</b>, <b>--escape</b>, <b>--no-escape</b> whether to process escapes sequences (\n, \r, \t, \', \&quot;, \\)</p>
+<dl> 
+ 
+<dd>(default: true)</dd>
+</dl>
+<dl> 
+<dt><b>--rope-scaling</b> {none,linear,yarn}</dt> 
+<dd>RoPE frequency scaling method, defaults to linear unless specified by the model (env: LLAMA_ARG_ROPE_SCALING_TYPE)</dd> 
+<dt><b>--rope-scale</b> N</dt> 
+<dd>RoPE context scaling factor, expands context by a factor of N (env: LLAMA_ARG_ROPE_SCALE)</dd> 
+<dt><b>--rope-freq-base</b> N</dt> 
+<dd>RoPE base frequency, used by NTK-aware scaling (default: loaded from model) (env: LLAMA_ARG_ROPE_FREQ_BASE)</dd> 
+<dt><b>--rope-freq-scale</b> N</dt> 
+<dd>RoPE frequency scaling factor, expands context by a factor of 1/N (env: LLAMA_ARG_ROPE_FREQ_SCALE)</dd> 
+<dt><b>--yarn-orig-ctx</b> N</dt> 
+<dd>YaRN: original context size of model (default: 0 = model training context size) (env: LLAMA_ARG_YARN_ORIG_CTX)</dd> 
+<dt><b>--yarn-ext-factor</b> N</dt> 
+<dd>YaRN: extrapolation mix factor (default: <b>-1</b>.00, 0.0 = full interpolation) (env: LLAMA_ARG_YARN_EXT_FACTOR)</dd> 
+<dt><b>--yarn-attn-factor</b> N</dt> 
+<dd>YaRN: scale sqrt(t) or attention magnitude (default: <b>-1</b>.00) (env: LLAMA_ARG_YARN_ATTN_FACTOR)</dd> 
+<dt><b>--yarn-beta-slow</b> N</dt> 
+<dd>YaRN: high correction dim or alpha (default: <b>-1</b>.00) (env: LLAMA_ARG_YARN_BETA_SLOW)</dd> 
+<dt><b>--yarn-beta-fast</b> N</dt> 
+<dd>YaRN: low correction dim or beta (default: <b>-1</b>.00) (env: LLAMA_ARG_YARN_BETA_FAST)</dd>
+</dl>
+<p><b>-kvo</b>, <b>--kv-offload</b>, <b>-nkvo</b>, <b>--no-kv-offload</b></p>
+<dl> 
+<dt>whether to enable KV cache offloading (default: enabled)</dt> 
+<dd>(env: LLAMA_ARG_KV_OFFLOAD)</dd> 
+<dt><b>--repack</b>, <b>-nr</b>, <b>--no-repack</b></dt> 
+<dd>whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)</dd> 
+<dt><b>--no-host</b></dt> 
+<dd>bypass host buffer allowing extra buffers to be used (env: LLAMA_ARG_NO_HOST)</dd>
+</dl>
+<p><b>-ctk</b>, <b>--cache-type-k</b> TYPE KV cache data type for K</p>
+<dl> 
+<dt>allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1</dt> 
+<dd>(default: f16) (env: LLAMA_ARG_CACHE_TYPE_K)</dd>
+</dl>
+<p><b>-ctv</b>, <b>--cache-type-v</b> TYPE KV cache data type for V</p>
+<dl> 
+<dt>allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1</dt> 
+<dd>(default: f16) (env: LLAMA_ARG_CACHE_TYPE_V)</dd>
+</dl>
+<p><b>-dt</b>, <b>--defrag-thold</b> N KV cache defragmentation threshold (DEPRECATED)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_DEFRAG_THOLD)</dd>
+</dl>
+<p><b>-np</b>, <b>--parallel</b> N number of parallel sequences to decode (default: 1)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_N_PARALLEL)</dd>
+</dl>
+<dl> 
+<dt><b>--mlock</b></dt> 
+<dd>DEPRECATED in favor of `--load-mode`: force system to keep model in RAM rather than swapping or compressing (env: LLAMA_ARG_MLOCK)</dd> 
+<dt><b>--mmap</b>, <b>--no-mmap</b></dt> 
+<dd>DEPRECATED in favor of `--load-mode`: whether to memory-map model. (if mmap disabled, slower load but may reduce pageouts if not using mlock) (env: LLAMA_ARG_MMAP)</dd>
+</dl>
+<p><b>-dio</b>, <b>--direct-io</b>, <b>-ndio</b>, <b>--no-direct-io</b></p>
+<dl> 
+<dt>DEPRECATED in favor of `--load-mode`: use DirectIO if available</dt> 
+<dd>(env: LLAMA_ARG_DIO)</dd>
+</dl>
+<p><b>-lm</b>, <b>--load-mode</b> MODE model loading mode (default: auto)</p>
+<dl> 
+<dt>- auto: mmap, unless a device does not support it</dt> 
+<dd>- none: no special loading mode - mmap: memory-map model (if mmap disabled, slower load but may reduce pageouts if not using mlock) - mlock: force system to keep model in RAM rather than swapping or compressing - mmap+mlock: mmap + force system to keep model in RAM rather than swapping or compressing - dio: use DirectIO if available</dd>
+<dd>(env: LLAMA_ARG_LOAD_MODE)</dd></dl>
+<dl> 
+<dt><b>--numa</b> TYPE</dt> 
+<dd>attempt optimizations that help on some NUMA systems - distribute: spread execution evenly over all nodes - isolate: only spawn threads on CPUs on the node that execution started on - numactl: use the CPU map provided by numactl if run without this previously, it is recommended to drop the system page cache before using this see https://github.com/ggml-org/llama.cpp/issues/1437 (env: LLAMA_ARG_NUMA)</dd>
+</dl>
+<p><b>-dev</b>, <b>--device</b> &lt;dev1,dev2,..&gt; comma-separated list of devices to use for offloading (none = don't</p>
+<dl> 
+<dt>offload)</dt> 
+<dd>use <b>--list-devices</b> to see a list of available devices (env: LLAMA_ARG_DEVICE)</dd> 
+<dt><b>--list-devices</b></dt> 
+<dd>print list of available devices and exit</dd>
+</dl>
+<p><b>-ot</b>, <b>--override-tensor</b> &lt;tensor name pattern&gt;=&lt;buffer type&gt;,...</p>
+<dl> 
+<dt>override tensor buffer type</dt> 
+<dd>(env: LLAMA_ARG_OVERRIDE_TENSOR)</dd>
+</dl>
+<p><b>-cmoe</b>, <b>--cpu-moe</b> keep all Mixture of Experts (MoE) weights in the CPU</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_CPU_MOE)</dd>
+</dl>
+<p><b>-ncmoe</b>, <b>--n-cpu-moe</b> N keep the Mixture of Experts (MoE) weights of the first N layers in the</p>
+<dl> 
+<dt>CPU</dt> 
+<dd>(env: LLAMA_ARG_N_CPU_MOE)</dd>
+</dl>
+<p><b>-ngl</b>, <b>--gpu-layers</b>, <b>--n-gpu-layers</b> N max. number of layers to store in VRAM, either an exact number,</p>
+<dl> 
+<dt>'auto', or 'all' (default: auto)</dt> 
+<dd>(env: LLAMA_ARG_N_GPU_LAYERS)</dd>
+</dl>
+<p><b>-sm</b>, <b>--split-mode</b> {none,layer,row,tensor}</p>
+<dl> 
+<dt>how to split the model across multiple GPUs, one of:</dt> 
+<dd>- none: use one GPU only - layer (default): split layers and KV across GPUs (pipelined) - row: split weight across GPUs by rows (parallelized) - tensor: split weights and KV across GPUs (parallelized, EXPERIMENTAL) (env: LLAMA_ARG_SPLIT_MODE)</dd>
+</dl>
+<p><b>-ts</b>, <b>--tensor-split</b> N0,N1,N2,... fraction of the model to offload to each GPU, comma-separated list of</p>
+<dl> 
+<dt>proportions, e.g. 3,1</dt> 
+<dd>(env: LLAMA_ARG_TENSOR_SPLIT)</dd>
+</dl>
+<p><b>-mg</b>, <b>--main-gpu</b> INDEX the GPU to use for the model (with split-mode = none), or for</p>
+<dl> 
+<dt>intermediate results and KV (with split-mode = row) (default: 0)</dt> 
+<dd>(env: LLAMA_ARG_MAIN_GPU)</dd>
+</dl>
+<p><b>-fit</b>, <b>--fit</b> [on|off] whether to adjust unset arguments to fit in device memory ('on' or</p>
+<dl> 
+<dt>'off', default: 'on')</dt> 
+<dd>(env: LLAMA_ARG_FIT)</dd>
+</dl>
+<p><b>-fitt</b>, <b>--fit-target</b> MiB0,MiB1,MiB2,...</p>
+<dl> 
+<dt>target margin per device for <b>--fit</b>, comma-separated list of values,</dt> 
+<dd>single value is broadcast across all devices, default: 1024 (env: LLAMA_ARG_FIT_TARGET)</dd>
+</dl>
+<p><b>-fitc</b>, <b>--fit-ctx</b> N minimum ctx size that can be set by <b>--fit</b> option, default: 4096</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_FIT_CTX)</dd>
+</dl>
+<dl> 
+<dt><b>--check-tensors</b></dt> 
+<dd>check model tensor data for invalid values (default: false)</dd> 
+<dt><b>--override-kv</b> KEY=TYPE:VALUE,...</dt> 
+<dd>advanced option to override model metadata by key. to specify multiple overrides, either use comma-separated values. types: int, float, bool, str. example: <b>--override-kv</b> tokenizer.ggml.add_bos_token=bool:false,tokenizer.ggml.add_eos_token=bool:false</dd> 
+<dt><b>--op-offload</b>, <b>--no-op-offload</b></dt> 
+<dd>whether to offload host tensor operations to device (default: true)</dd> 
+<dt><b>--lora</b> FNAME</dt> 
+<dd>path to LoRA adapter (use comma-separated values to load multiple adapters)</dd> 
+<dt><b>--lora-scaled</b> FNAME:SCALE,...</dt> 
+<dd>path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values</dd> 
+<dt><b>--control-vector</b> FNAME</dt> 
+<dd>add a control vector note: use comma-separated values to add multiple control vectors</dd> 
+<dt><b>--control-vector-scaled</b> FNAME:SCALE,...</dt> 
+<dd>add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)</dd> 
+<dt><b>--control-vector-layer-range</b> START END</dt> 
+<dd>layer range to apply the control vector(s) to, start and end inclusive</dd>
+</dl>
+<p><b>-m</b>, <b>--model</b> FNAME model path to load</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_MODEL)</dd>
+</dl>
+<p><b>-mu</b>, <b>--model-url</b> MODEL_URL model download url (default: unused)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_MODEL_URL)</dd>
+</dl>
+<p><b>-dr</b>, <b>--docker-repo</b> [&lt;repo&gt;/]&lt;model&gt;[:quant]</p>
+<dl> 
+<dt>Docker Hub model repository. repo is optional, default to ai/. quant</dt> 
+<dd>is optional, default to :latest. example: gemma3 (default: unused) (env: LLAMA_ARG_DOCKER_REPO)</dd>
+</dl>
+<p><b>-hf</b>, <b>-hfr</b>, <b>--hf-repo</b> &lt;user&gt;/&lt;model&gt;[:quant]</p>
+<dl> 
+<dt>Hugging Face model repository; quant is optional, case-insensitive,</dt> 
+<dd>default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist. mmproj is also downloaded automatically if available. to disable, add <b>--no-mmproj</b> example: ggml-org/GLM-4.7-Flash-GGUF:Q4_K_M (default: unused) (env: LLAMA_ARG_HF_REPO)</dd>
+</dl>
+<p><b>-hff</b>, <b>--hf-file</b> FILE Hugging Face model file. If specified, it will override the quant in</p>
+<dl> 
+<dt><b>--hf-repo</b> (default: unused)</dt> 
+<dd>(env: LLAMA_ARG_HF_FILE)</dd>
+</dl>
+<p><b>-hft</b>, <b>--hf-token</b> TOKEN Hugging Face access token (default: value from HF_TOKEN environment</p>
+<dl> 
+<dt>variable)</dt> 
+<dd>(env: HF_TOKEN)</dd> 
+<dt><b>--log-disable</b></dt> 
+<dd>Log disable</dd> 
+<dt><b>--log-file</b> FNAME</dt> 
+<dd>Log to file (env: LLAMA_ARG_LOG_FILE)</dd> 
+<dt><b>--log-colors</b> [on|off|auto]</dt> 
+<dd>Set colored logging ('on', 'off', or 'auto', default: 'auto') 'auto' enables colors when output is to a terminal (env: LLAMA_ARG_LOG_COLORS)</dd>
+</dl>
+<p><b>-v</b>, <b>--verbose</b>, <b>--log-verbose</b> Set verbosity level to infinity (i.e. log all messages, useful for</p>
+<dl> 
+ 
+<dd>debugging)</dd>
+</dl>
+<dl> 
+<dt><b>--offline</b></dt> 
+<dd>Offline mode: forces use of cache, prevents network access (env: LLAMA_ARG_OFFLINE)</dd>
+</dl>
+<p><b>-lv</b>, <b>--verbosity</b>, <b>--log-verbosity</b> N Set the verbosity threshold. Messages with a higher verbosity will be</p>
+<dl> 
+<dt>ignored. Values:</dt> 
+<dd>- 0: generic output - 1: error - 2: warning - 3: info - 4: trace (more info) - 5: debug</dd>
+<dd>(default: 3)</dd> 
+ 
+<dd>(env: LLAMA_ARG_LOG_VERBOSITY)</dd></dl>
+<dl> 
+<dt><b>--log-prefix</b>, <b>--no-log-prefix</b></dt> 
+<dd>Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)</dd> 
+<dt><b>--log-timestamps</b>, <b>--no-log-timestamps</b></dt> 
+<dd>Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)</dd> 
+<dt><b>--spec-draft-type-k</b>, <b>-ctkd</b>, <b>--cache-type-k-draft</b> TYPE</dt> 
+<dd>KV cache data type for K for the draft model allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)</dd> 
+<dt><b>--spec-draft-type-v</b>, <b>-ctvd</b>, <b>--cache-type-v-draft</b> TYPE</dt> 
+<dd>KV cache data type for V for the draft model allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)</dd>
+</dl>
+<p><b>-----</b> sampling params <b>-----</b></p>
+<dl> 
+<dt><b>--samplers</b> SAMPLERS</dt> 
+<dd>samplers that will be used for generation in the order, separated by ';' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)</dd>
+</dl>
+<p><b>-s</b>, <b>--seed</b> SEED RNG seed (default: <b>-1</b>, use random seed for <b>-1</b>)</p>
+<dl> 
+<dt><b>--sampler-seq</b>, <b>--sampling-seq</b> SEQUENCE</dt> 
+<dd>simplified sequence for samplers that will be used (default: edskypmxt)</dd> 
+<dt><b>--ignore-eos</b></dt> 
+<dd>ignore end of stream token and continue generating (implies <b>--logit-bias</b> EOS-inf)</dd> 
+<dt><b>--temp</b>, <b>--temperature</b> N</dt> 
+<dd>temperature (default: 0.80)</dd> 
+<dt><b>--top-k</b> N</dt> 
+<dd>top-k sampling (default: 40, 0 = disabled) (env: LLAMA_ARG_TOP_K)</dd> 
+<dt><b>--top-p</b> N</dt> 
+<dd>top-p sampling (default: 0.95, 1.0 = disabled)</dd> 
+<dt><b>--min-p</b> N</dt> 
+<dd>min-p sampling (default: 0.05, 0.0 = disabled)</dd> 
+<dt><b>--top-nsigma</b>, <b>--top-n-sigma</b> N</dt> 
+<dd>top-n-sigma sampling (default: <b>-1</b>.00, <b>-1</b>.0 = disabled)</dd> 
+<dt><b>--xtc-probability</b> N</dt> 
+<dd>xtc probability (default: 0.00, 0.0 = disabled)</dd> 
+<dt><b>--xtc-threshold</b> N</dt> 
+<dd>xtc threshold (default: 0.10, 1.0 = disabled)</dd> 
+<dt><b>--typical</b>, <b>--typical-p</b> N</dt> 
+<dd>locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)</dd> 
+<dt><b>--repeat-last-n</b> N</dt> 
+<dd>last n tokens to consider for penalize (default: 64, 0 = disabled)</dd> 
+<dt><b>--repeat-penalty</b> N</dt> 
+<dd>penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled)</dd> 
+<dt><b>--presence-penalty</b> N</dt> 
+<dd>repeat alpha presence penalty (default: 0.00, 0.0 = disabled)</dd> 
+<dt><b>--frequency-penalty</b> N</dt> 
+<dd>repeat alpha frequency penalty (default: 0.00, 0.0 = disabled)</dd> 
+<dt><b>--dry-multiplier</b> N</dt> 
+<dd>set DRY sampling multiplier (default: 0.00, 0.0 = disabled)</dd> 
+<dt><b>--dry-base</b> N</dt> 
+<dd>set DRY sampling base value (default: 1.75)</dd> 
+<dt><b>--dry-allowed-length</b> N</dt> 
+<dd>set allowed length for DRY sampling (default: 2)</dd> 
+<dt><b>--dry-penalty-last-n</b> N</dt> 
+<dd>set DRY penalty for the last n tokens (default: 64, 0 = disable)</dd> 
+<dt><b>--dry-sequence-breaker</b> STRING</dt> 
+<dd>add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '&quot;', '*') in the process; use &quot;none&quot; to not use any sequence breakers</dd> 
+<dt><b>--adaptive-target</b> N</dt> 
+<dd>adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: <b>-1</b>.00) [(more info)](https://github.com/ggml-org/llama.cpp/pull/17927)</dd> 
+<dt><b>--adaptive-decay</b> N</dt> 
+<dd>adaptive-p: decay rate for target adaptation over time. lower values are more reactive, higher values are more stable. (valid range 0.0 to 0.99) (default: 0.90)</dd> 
+<dt><b>--dynatemp-range</b> N</dt> 
+<dd>dynamic temperature range (default: 0.00, 0.0 = disabled)</dd> 
+<dt><b>--dynatemp-exp</b> N</dt> 
+<dd>dynamic temperature exponent (default: 1.00)</dd> 
+<dt><b>--mirostat</b> N</dt> 
+<dd>use Mirostat sampling. Top K, Nucleus and Locally Typical samplers are ignored if used. (default: 0, 0 = disabled, 1 = Mirostat, 2 = Mirostat 2.0)</dd> 
+<dt><b>--mirostat-lr</b> N</dt> 
+<dd>Mirostat learning rate, parameter eta (default: 0.10)</dd> 
+<dt><b>--mirostat-ent</b> N</dt> 
+<dd>Mirostat target entropy, parameter tau (default: 5.00)</dd>
+</dl>
+<p><b>-l</b>, <b>--logit-bias</b> TOKEN_ID(+/-)BIAS modifies the likelihood of token appearing in the completion,</p>
+<dl> 
+<dt>i.e. `--logit-bias 15043+1` to increase likelihood of token ' Hello',</dt> 
+<dd>or `--logit-bias 15043-1` to decrease likelihood of token ' Hello'</dd> 
+<dt><b>--grammar</b> GRAMMAR</dt> 
+<dd>BNF-like grammar to constrain generations (see samples in grammars/ dir)</dd> 
+<dt><b>--grammar-file</b> FNAME</dt> 
+<dd>file to read grammar from</dd>
+</dl>
+<p><b>-j</b>, <b>--json-schema</b> SCHEMA JSON schema to constrain generations (https://json-schema.org/), e.g.</p>
+<dl> 
+<dt>`{}` for any JSON object</dt> 
+<dd>For schemas w/ external $refs, use <b>--grammar</b> + example/json_schema_to_grammar.py instead</dd>
+</dl>
+<p><b>-jf</b>, <b>--json-schema-file</b> FILE File containing a JSON schema to constrain generations</p>
+<dl> 
+<dt>(https://json-schema.org/), e.g. `{}` for any JSON object</dt> 
+<dd>For schemas w/ external $refs, use <b>--grammar</b> + example/json_schema_to_grammar.py instead</dd>
+</dl>
+<p><b>-bs</b>, <b>--backend-sampling</b> enable backend sampling (experimental) (default: disabled)</p>
+<dl> 
+ 
+<dd>(env: LLAMA_ARG_BACKEND_SAMPLING)</dd>
+</dl>
+<p><b>-----</b> example-specific params <b>-----</b></p>
+<p><b>-sys</b>, <b>--system-prompt</b> PROMPT system prompt to use with model (if applicable, depending on chat</p>
+<dl> 
+ 
+<dd>template)</dd>
+</dl>
+<p><b>-sysf</b>, <b>--system-prompt-file</b> FNAME a file containing the system prompt (default: none)</p>
+<dl> 
+<dt><b>--diffusion-steps</b> N</dt> 
+<dd>number of diffusion steps (default: 128)</dd> 
+<dt><b>--diffusion-visual</b></dt> 
+<dd>enable visual diffusion mode (show progressive generation) (default: false)</dd> 
+<dt><b>--diffusion-eps</b> F</dt> 
+<dd>epsilon for timesteps (default: 0.000000)</dd> 
+<dt><b>--diffusion-algorithm</b> N</dt> 
+<dd>diffusion algorithm: 0=DIFFUSION_ALGORITHM_ORIGIN, 1=DIFFUSION_ALGORITHM_ENTROPY_BASED, 2=DIFFUSION_ALGORITHM_MARGIN_BASED, 3=DIFFUSION_ALGORITHM_RANDOM, 4=DIFFUSION_ALGORITHM_CONFIDENCE_BASED (default: 4)</dd> 
+<dt><b>--diffusion-alg-temp</b> F</dt> 
+<dd>dream algorithm temperature (default: 0.000)</dd> 
+<dt><b>--diffusion-block-length</b> N</dt> 
+<dd>llada block length for generation (default: 0)</dd> 
+<dt><b>--diffusion-cfg-scale</b> F</dt> 
+<dd>llada classifier-free guidance scale (default: 0.000)</dd> 
+<dt><b>--diffusion-add-gumbel-noise</b> F</dt> 
+<dd>add gumbel noise to the logits if temp &gt; 0.0 (default: false)</dd>
+</dl>
