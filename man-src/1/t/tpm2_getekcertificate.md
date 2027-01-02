@@ -1,0 +1,139 @@
+---
+title: "tpm2_getekcertificate(1)"
+name: "tpm2_getekcertificate"
+section: "1"
+letter: "t"
+url: "/docs/linux/man/1-tpm2_getekcertificate/"
+description: "tpm2_getekcertificate(1) – Retrieve the Endorsement key Certificate."
+---
+
+<p><b>tpm2_getekcertificate</b>(1) - Retrieve the Endorsement key Certificate.</p> <h2>SYNOPSIS</h2>
+<pre><code>tpm2_getekcertificate [OPTIONS] [ARGUMENT]</code></pre><h2>DESCRIPTION</h2>
+<p><b>tpm2_getekcertificate</b>(1) - Retrieve the endorsement key certificate. The certificate is present either on the TCG specified TPM NV indices OR on the TPM manufacturer’s endorsement certificate hosting server. Following are the conditions dictating the certificate location lookup.</p>
+<dl> 
+<dt>1.</dt> 
+<dd>NV-Index:</dd>
+</dl> <p>Default search location when <b>ARGUMENT</b> is not specified.</p> <dl> 
+<dt>2.</dt> 
+<dd>Intel-EK-certificate-server:</dd>
+</dl> <p>Search location when EK certificate could not be found in the NV index AND tpmEPSgenerated bit is CLEAR AND manufacturer is INTC.</p> <dl> 
+<dt>3.</dt> 
+<dd>Intel-EK-Re-certification-server:</dd>
+</dl> <p>Search location when EK certificate could not be found in the NV index AND tpmEPSgenerated bit is SET AND manufacturer is INTC.</p>
+<p>Note:</p>
+<p>In this operation information is provided regarding additional software to be run as part of the re-provisioning/ re-certification service.</p>
+<p>After re-provisioning/ recertification process is complete, EK certificates can be read from the NV indexes by running another instance of <b>tpm2_getekcertificate</b>.</p> <dl> 
+<dt>4.</dt> 
+<dd>Generic or other EK-certificate-server:</dd>
+</dl> <p>Search location when <b>ARGUMENT</b> specifies the EK certificate web hosting address.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt>•</dt> 
+<dd><b>-o</b>, <b>--ek-certificate</b>=<i>FILE</i> or <i>STDOUT</i>:</dd>
+</dl> <p>The file to save the Endorsement key certificate. When EK certificates are found in the TPM NV indices, this option can be specified additional times to save the RSA and ECC EK certificates in order. The tool will warn if additional EK certificates are found on the TPM NV indices and only a single output file is specified. If the option isn’t specified all the EK certificates retrieved either from the manufacturer web hosting or from the TPM NV indices, are output to stdout.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-X</b>, <b>--allow-unverified</b>:</dd>
+</dl> <p>Specifies to attempt connecting with the TPM manufacturer provisioning server without verifying server certificate. This option is irrelevant when EK certificates are found on the TPM NV indices.</p>
+<p><b>WARNING</b>: This option should be used only on platforms with older CA certificates.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-u</b>, <b>--ek-public</b>=<i>FILE</i>:</dd>
+</dl> <p>Specifies the file path for the endorsement key public portion in tss format.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-x</b>, <b>--offline</b>:</dd>
+</dl> <p>This flags the tool to operate in an offline mode. In that the certificates can be retrieved for supplied EK public that do not belong to the platform the tool is run on. Useful in factory provisioning of multiple platforms that are not individually connected to the Internet. In such a scenario a single Internet facing provisioning server can utilize this tool in this mode. This forces the tool to not look for the EK certificates on the NV indices.</p> <dl> 
+<dt>•</dt> 
+<dd><b>–raw</b>:</dd>
+</dl> <p>This flags the tool to output the EK certificate as is received from the source: NV/ Web-Hosting.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-E</b>, <b>--encoding</b>=<i>ENCODING</i>:</dd>
+</dl> <p>Specifies the encoding format to use explicitly. Normally, the default method is the one used by Intel unless an AMD fTPM is detected, in which case the AMD-specific encoding is used. Use `a' for AMD and `i' for Intel.</p> <dl> 
+<dt>•</dt> 
+<dd><b>ARGUMENT</b> the command line argument specifies the URL address for the EK certificate portal. This forces the tool to not look for the EK certificates on the NV indices.</dd>
+</dl> <h3>References</h3> <h2>COMMON OPTIONS</h2>
+<p>This collection of options are common to many programs and provide information that many users may expect.</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>-h</b>, <b>--help=[man|no-man]</b>: Display the tools manpage. By default, it attempts to invoke the manpager for the tool, however, on failure will output a short tool summary. This is the same behavior if the “man” option argument is specified, however if explicit “man” is requested, the tool will provide errors from man on stderr. If the “no-man” option if specified, or the manpager fails, the short options will be output to stdout.</dd>
+</dl> <p>To successfully use the manpages feature requires the manpages to be installed or on <i>MANPATH</i>, See <a href="/docs/linux/man/1-man/">man</a>(1) for more details.</p> <ul> <li><b>-v</b>, <b>--version</b>: Display version information for this tool, supported tctis and exit.</li> <li><b>-V</b>, <b>--verbose</b>: Increase the information that the tool prints to the console during its execution. When using this option the file and line number are printed.</li> <li><b>-Q</b>, <b>--quiet</b>: Silence normal tool output to stdout.</li> <li><b>-Z</b>, <b>--enable-errata</b>: Enable the application of errata fixups. Useful if an errata fixup needs to be applied to commands sent to the TPM. Defining the environment TPM2TOOLS_ENABLE_ERRATA is equivalent.</li> <li><b>-R</b>, <b>--autoflush</b>: Enable autoflush for transient objects created by the command. If a parent object is loaded from a context file also the transient parent object will be flushed. Autoflush can also be activated if the environment variable TPM2TOOLS_AUTOFLUSH is is set to yes or true. information many users may expect.</li>
+</ul> <h2>TCTI Configuration</h2>
+<p>The TCTI or “Transmission Interface” is the communication mechanism with the TPM. TCTIs can be changed for communication with TPMs across different mediums.</p>
+<p>To control the TCTI, the tools respect:</p>
+<dl> 
+<dt>1.</dt> 
+<dd>The command line option <b>-T</b> or <b>--tcti</b></dd> 
+<dt>2.</dt> 
+<dd>The environment variable: <i>TPM2TOOLS_TCTI</i>.</dd>
+</dl>
+<p><b>Note:</b> The command line option always overrides the environment variable.</p>
+<p>The current known TCTIs are:</p>
+<ul> <li>tabrmd - The resource manager, called <a href="https://github.com/tpm2-software/tpm2-abrmd">tabrmd</a>. Note that tabrmd and abrmd as a tcti name are synonymous.</li> <li>mssim - Typically used for communicating to the TPM software simulator.</li> <li>device - Used when talking directly to a TPM device file.</li> <li>none - Do not initalize a connection with the TPM. Some tools allow for off-tpm options and thus support not using a TCTI. Tools that do not support it will error when attempted to be used without a TCTI connection. Does not support <i>ANY</i> options and <i>MUST BE</i> presented as the exact text of “none”.</li>
+</ul>
+<p>The arguments to either the command line option or the environment variable are in the form:</p>
+<p>&lt;tcti-name&gt;:&lt;tcti-option-config&gt;</p>
+<p>Specifying an empty string for either the &lt;tcti-name&gt; or &lt;tcti-option-config&gt; results in the default being used for that portion respectively.</p> <h3>TCTI Defaults</h3>
+<p>When a TCTI is not specified, the default TCTI is searched for using <i><a href="/docs/linux/man/3-dlopen/">dlopen</a>(3)</i> semantics. The tools will search for <i>tabrmd</i>, <i>device</i> and <i>mssim</i> TCTIs <b>IN THAT ORDER</b> and <b>USE THE FIRST ONE</b> <b>FOUND</b>. You can query what TCTI will be chosen as the default by using the <b>-v</b> option to print the version information. The “default-tcti” key-value pair will indicate which of the aforementioned TCTIs is the default.</p> <h3>Custom TCTIs</h3>
+<p>Any TCTI that implements the dynamic TCTI interface can be loaded. The tools internally use <i><a href="/docs/linux/man/3-dlopen/">dlopen</a>(3)</i>, and the raw <i>tcti-name</i> value is used for the lookup. Thus, this could be a path to the shared library, or a library name as understood by <i><a href="/docs/linux/man/3-dlopen/">dlopen</a>(3)</i> semantics.</p> <h2>TCTI OPTIONS</h2>
+<p>This collection of options are used to configure the various known TCTI modules available:</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>device</b>: For the device TCTI, the TPM character device file for use by the device TCTI can be specified. The default is <i>/dev/tpm0</i>.</dd>
+</dl> <p>Example: <b>-T device:/dev/tpm0</b> or <b>export</b> <b></b><b><i>TPM2TOOLS_TCTI</i></b><b>=“device:/dev/tpm0”</b></p> <dl> 
+<dt>•</dt> 
+<dd><b>mssim</b>: For the mssim TCTI, the domain name or IP address and port number used by the simulator can be specified. The default are 127.0.0.1 and 2321.</dd>
+</dl> <p>Example: <b>-T mssim:host=localhost,port=2321</b> or <b>export</b> <b></b><b><i>TPM2TOOLS_TCTI</i></b><b>=“mssim:host=localhost,port=2321”</b></p> <dl> 
+<dt>•</dt> 
+<dd><b>abrmd</b>: For the abrmd TCTI, the configuration string format is a series of simple key value pairs separated by a `,' character. Each key and value string are separated by a `=' character.</dd>
+</dl> <dl> 
+<dt>•</dt> 
+<dd>TCTI abrmd supports two keys:</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd>`bus_name' : The name of the tabrmd service on the bus (a string).</dd> 
+<dt>2.</dt> 
+<dd>`bus_type' : The type of the dbus instance (a string) limited to `session' and `system'.</dd>
+</dl> <p>Specify the tabrmd tcti name and a config string of bus_name=com.example.FooBar:</p>
+<dl> 
+ 
+<dd> <pre>\--tcti=tabrmd:bus_name=com.example.FooBar
+    </pre> </dd>
+</dl>
+<p>Specify the default (abrmd) tcti and a config string of bus_type=session:</p>
+<dl> 
+ 
+<dd> <pre>\--tcti:bus_type=session
+    </pre> </dd>
+</dl>
+<p><b>NOTE</b>: abrmd and tabrmd are synonymous. the various known TCTI modules.</p> <h2>NOTES</h2>
+<p>When the verbose option is specified, additional curl debugging information is provided by setting the curl mode verbose, see <a href="https://curl.haxx.se/libcurl/c/CURLOPT_VERBOSE.html">https://curl.haxx.se/libcurl/c/CURLOPT_VERBOSE.html</a> for more information.</p> <h2>EXAMPLES</h2> <h3>Retrieve EK certificate from TPM manufacturer backend by supplying EK public.</h3>
+<dl> 
+ 
+<dd> <pre>tpm2_createek -G rsa -u ek.pub -c key.ctx
+tpm2_getekcertificate -X -o ECcert.bin -u ek.pub \
+https://tpm.manufacturer.com/ekcertserver/
+    </pre> </dd>
+</dl> <h3>Retrieve EK certificate from Intel backend if certificate not found on NV.</h3>
+<dl> 
+ 
+<dd> <pre>tpm2_createek -G rsa -u ek.pub -c key.ctx
+tpm2_getekcertificate -X -o ECcert.bin -u ek.pub
+    </pre> </dd>
+</dl> <h3>Retrieve EK certificate from Intel backend for an offline platform.</h3>
+<dl> 
+ 
+<dd> <pre>tpm2_getekcertificate -X -x -o ECcert.bin -u ek.pub
+    </pre> </dd>
+</dl> <h3>Retrieve EK certificate from TPM NV indices only, fail otherwise.</h3>
+<dl> 
+ 
+<dd> <pre>tpm2_getekcertificate -o ECcert.bin
+    </pre> </dd>
+</dl> <h3>Retrieve multiple EK certificates from TPM NV indices only, fail otherwise.</h3>
+<dl> 
+ 
+<dd> <pre>tpm2_getekcertificate -o RSA_EK_cert.bin -o ECC_EK_cert.bin
+    </pre> </dd>
+</dl> <h2>Returns</h2>
+<p>Tools can return any of the following codes:</p>
+<ul> <li>0 - Success.</li> <li>1 - General non-specific error.</li> <li>2 - Options handling error.</li> <li>3 - Authentication error.</li> <li>4 - TCTI related error.</li> <li>5 - Non supported scheme. Applicable to tpm2_testparams.</li>
+</ul> <h2>BUGS</h2>
+<p><a href="https://github.com/tpm2-software/tpm2-tools/issues">Github Issues</a></p> <h2>HELP</h2>
+<p>See the <a href="https://lists.linuxfoundation.org/mailman/listinfo/tpm2">Mailing List</a></p>
