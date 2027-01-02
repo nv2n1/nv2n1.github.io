@@ -1,0 +1,27 @@
+---
+title: "PerlIO::Layers(3)"
+name: "perlio-layers"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-perlio-layers/"
+description: "PerlIO::Layers – Querying your filehandle's capabilities"
+---
+
+<p>PerlIO::Layers – Querying your filehandle's capabilities</p> <h2>VERSION</h2>
+<p>version 0.012</p> <h2>SYNOPSIS</h2>
+<pre><code> use PerlIO::Layers qw/query_handle/;
+ if (!query_handle(\*STDOUT, 'binary')) {
+     ...
+ }</code></pre><h2>DESCRIPTION</h2>
+<p>Perl's filehandles are implemented as a stack of layers, with the bottom-most usually doing the actual IO and the higher ones doing buffering, encoding/decoding or transformations. PerlIO::Layers allows you to query the filehandle's properties concerning these layers.</p> <h2>FUNCTIONS</h2> <h3>query_handle($fh, $query_name [, $argument])</h3>
+<p>This query a filehandle for some information. All queries can take an optional argument, that will test for that layer's properties instead of all layers of the handle. Currently supported queries include:</p>
+<ul> <li>layer <p>Check the presence of a certain layer. Unlike most other properties $argument is mandatory for this query.</p> </li> <li>utf8 <p>Check whether the filehandle/layer handles unicode</p> </li> <li>crlf <p>Check whether the filehandle/layer does crlf translation</p> </li> <li>binary <p>Check whether the filehandle/layer is binary. This test is pessimistic (for unknown layers it will assume it's not binary).</p> </li> <li>mappable <p>Checks whether the filehandle/layer is memory mappable. It is the same as binary, except that the &quot;utf8&quot; layer is accepted.</p> </li> <li>buffered <p>Check whether the filehandle/layer is buffered.</p> </li> <li>readable <p>Check whether the filehandle/layer is readable.</p> </li> <li>writeable <p>Check whether the filehandle/layer is writeable.</p> </li> <li>open <p>Check whether the filehandle/layer is open.</p> </li> <li>temp <p>Check whether the filehandle/layer refers to a temporary file.</p> </li> <li>can_crlf <p>Checks whether layer $argument (or any layer if $argument it not given) can do crlf translation.</p> </li> <li>line_buffered <p>Check whether the filehandle is in line-buffering mode.</p> </li> <li>autoflush <p>Checks whether the filehandle is in unbuffering mode. Note that this is not the opposite of buffering, but more similar to autoflush, hence the name of this test.</p> </li> <li>buffer_size <p>Check whether the buffer size is equal to $argument.</p> </li>
+</ul> <h3>get_layers($fh)</h3>
+<p>Gets information on the layers of a filehandle. It's a list with whose entries have 3 elements: the name of the layer, the arguments of the layer (may be undef) and an arrayref with the flags of the layer as strings. The flags array can contain any of these values:</p>
+<ul> <li>EOF <p>End of file has been reached.</p> </li> <li>CANWRITE <p>Writes are permitted, i.e. opened as &quot;&gt;&quot; or &quot;+&lt;&quot; or &quot;&gt;&gt;&quot;, etc.</p> </li> <li>CANREAD <p>Reads are permitted i.e. opened &quot;&lt;&quot; or &quot;+&gt;&quot;.</p> </li> <li>ERROR <p>An error has occurred.</p> </li> <li>TRUNCATE <p>Truncate file suggested by open mode.</p> </li> <li>APPEND <p>All writes should be appends.</p> </li> <li>CRLF <p>Layer is performing Win32-like &quot;\n&quot; mapped to CR,LF for output and CR,LF mapped to &quot;\n&quot; for input. Normally the provided &quot;crlf&quot; layer is the only layer that need bother about this. &quot;binmode&quot; will mess with this flag rather than add/remove layers if the PERLIO_K_CANCRLF bit is set for the layers class.</p> </li> <li>UTF8 <p>Data written to this layer should be UTF-8 encoded; data provided by this layer should be considered UTF-8 encoded. Can be set on any layer by &quot;:utf8&quot; dummy layer. Also set on &quot;:encoding&quot; layer.</p> </li> <li>UNBUF <p>Layer is unbuffered - i.e. write to next layer down should occur for each write to this layer.</p> </li> <li>WRBUF <p>The buffer for this layer currently holds data written to it but not sent to next layer.</p> </li> <li>RDBUF <p>The buffer for this layer currently holds unconsumed data read from layer below.</p> </li> <li>LINEBUF <p>Layer is line buffered. Write data should be passed to next layer down whenever a &quot;\n&quot; is seen. Any data beyond the &quot;\n&quot; should then be processed.</p> </li> <li>TEMP <p>File has been <b>unlink()</b>ed, or should be deleted on <b>close()</b>.</p> </li> <li>OPEN <p>Handle is open.</p> </li> <li>FASTGETS <p>This instance of this layer supports the &quot;fast gets&quot; interface. Normally set based on PERLIO_K_FASTGETS for the class and by the existence of the function(s) in the table. However a class that normally provides that interface may need to avoid it on a particular instance. The &quot;pending&quot; layer needs to do this when it is pushed above a layer which does not support the interface.</p> </li>
+</ul>
+<p>&quot;query_handle&quot; provides a more high level interface to this, you should probably use that when you can.</p> <h3>get_buffer_sizes($fh)</h3>
+<p>Returns a list of buffer sizes for all buffered layers. Unbuffered layers are skipped.</p> <h2>AUTHOR</h2>
+<p>Leon Timmermans &lt;fawaka@gmail.com&gt;</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is copyright (c) 2010 by Leon Timmermans.</p>
+<p>This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.</p>
