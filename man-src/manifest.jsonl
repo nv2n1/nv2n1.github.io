@@ -108218,3 +108218,208 @@
 {"id": 403410, "section": "1", "name": "cif_validate", "url": "/docs/linux/man/1-cif_validate/", "title": "cif_validate(1)", "description": "cif_validate – validate CIF files against CIF dictionaries (DDL1 or DDLm)."}
 {"id": 403411, "section": "1", "name": "cif_values", "url": "/docs/linux/man/1-cif_values/", "title": "cif_values(1)", "description": "cif_values – read CIFs and print out requested tag values in a tabular form."}
 {"id": 403412, "section": "1", "name": "cifparse", "url": "/docs/linux/man/1-cifparse/", "title": "cifparse(1)", "description": "cifparse – parse CIF file(s), check syntax, and optionally output pretty-printed data."}
+{"id": 403413, "section": "1", "name": "cifvalues", "url": "/docs/linux/man/1-cifvalues/", "title": "cifvalues(1)", "description": "cifvalues – get specified data values from a CIF file(s)."}
+{"id": 403414, "section": "1", "name": "cindex", "url": "/docs/linux/man/1-cindex/", "title": "cindex(1)", "description": "cindex – prepares the trigram index for csearch(1)"}
+{"id": 403415, "section": "1", "name": "circle-fe-term", "url": "/docs/linux/man/1-circle-fe-term/", "title": "circle-fe-term(1)", "description": "circle-fe-term – circle-fe-term"}
+{"id": 403416, "section": "1", "name": "cirdna", "url": "/docs/linux/man/1-cirdna/", "title": "cirdna(1)", "description": "cirdna – Draws circular maps of DNA constructs"}
+{"id": 403417, "section": "1", "name": "ckb-next-dev-detect", "url": "/docs/linux/man/1-ckb-next-dev-detect/", "title": "ckb-next-dev-detect(1)", "description": "ckb-next-dev-detect – generate a ckb device summary for bug reports"}
+{"id": 403418, "section": "1", "name": "ckb-next", "url": "/docs/linux/man/1-ckb-next/", "title": "ckb-next(1)", "description": "ckb-next – Open source Corsair input device driver for linux and OSX"}
+{"id": 403419, "section": "1", "name": "clasp", "url": "/docs/linux/man/1-clasp/", "title": "clasp(1)", "description": "clasp – a conflict-driven nogood learning answer set solver"}
+{"id": 403420, "section": "1", "name": "class-11d-x", "url": "/docs/linux/man/1-class-11d-x/", "title": "class-11d.x(1)", "description": "class.x, class-<num>d.x – classify reflexive polytopes"}
+{"id": 403421, "section": "1", "name": "class-4d-x", "url": "/docs/linux/man/1-class-4d-x/", "title": "class-4d.x(1)", "description": "class.x, class-<num>d.x – classify reflexive polytopes"}
+{"id": 403422, "section": "1", "name": "class-5d-x", "url": "/docs/linux/man/1-class-5d-x/", "title": "class-5d.x(1)", "description": "class.x, class-<num>d.x – classify reflexive polytopes"}
+{"id": 403423, "section": "1", "name": "class-6d-x", "url": "/docs/linux/man/1-class-6d-x/", "title": "class-6d.x(1)", "description": "class.x, class-<num>d.x – classify reflexive polytopes"}
+{"id": 403424, "section": "1", "name": "class-x", "url": "/docs/linux/man/1-class-x/", "title": "class.x(1)", "description": "class.x, class-<num>d.x – classify reflexive polytopes"}
+{"id": 403425, "section": "1", "name": "clean_genes", "url": "/docs/linux/man/1-clean_genes/", "title": "clean_genes(1)", "description": "clean_genes – Given a GFF describing a set of genes and a corresponding"}
+{"id": 403426, "section": "1", "name": "cleanasn", "url": "/docs/linux/man/1-cleanasn/", "title": "cleanasn(1)", "description": "cleanasn – clean up irregularities in NCBI ASN.1 objects"}
+{"id": 403427, "section": "1", "name": "cleanpolishes", "url": "/docs/linux/man/1-cleanpolishes/", "title": "cleanPolishes(1)", "description": "sim4dbutils – utilities to work with sim4db-generated alignment files"}
+{"id": 403428, "section": "1", "name": "cleartrans-cli", "url": "/docs/linux/man/1-cleartrans-cli/", "title": "cleartrans-cli(1)", "description": "cleartrans-cli – interactively clear transactions in a ledger file"}
+{"id": 403429, "section": "1", "name": "cleo", "url": "/docs/linux/man/1-cleo/", "title": "cleo(1)", "description": "cleo – Play back shell commands for live demonstrations"}
+{"id": 403430, "section": "1", "name": "clevercsv-code", "url": "/docs/linux/man/1-clevercsv-code/", "title": "clevercsv-code(1)", "description": "clevercsv-code – Generate Python code to import a CSV file"}
+{"id": 403431, "section": "1", "name": "clevercsv-detect", "url": "/docs/linux/man/1-clevercsv-detect/", "title": "clevercsv-detect(1)", "description": "clevercsv-detect – Detect the dialect of a CSV file"}
+{"id": 403432, "section": "1", "name": "clevercsv-explore", "url": "/docs/linux/man/1-clevercsv-explore/", "title": "clevercsv-explore(1)", "description": "clevercsv-explore – Explore the CSV file in an interactive Python shell"}
+{"id": 403433, "section": "1", "name": "clevercsv-help", "url": "/docs/linux/man/1-clevercsv-help/", "title": "clevercsv-help(1)", "description": "clevercsv-help – Display help information"}
+{"id": 403434, "section": "1", "name": "clevercsv-standardize", "url": "/docs/linux/man/1-clevercsv-standardize/", "title": "clevercsv-standardize(1)", "description": "clevercsv-standardize – Convert a CSV file to one that conforms to RFC-4180"}
+{"id": 403435, "section": "1", "name": "clevercsv-view", "url": "/docs/linux/man/1-clevercsv-view/", "title": "clevercsv-view(1)", "description": "clevercsv-view – View the CSV file on the command line using TabView"}
+{"id": 403436, "section": "1", "name": "clevercsv", "url": "/docs/linux/man/1-clevercsv/", "title": "clevercsv(1)", "description": "clevercsv – CleverCSV command line tool"}
+{"id": 403437, "section": "1", "name": "clfdomainsplit", "url": "/docs/linux/man/1-clfdomainsplit/", "title": "clfdomainsplit(1)", "description": "clfdomainsplit – split Common-Log Format web logs based on domain name"}
+{"id": 403438, "section": "1", "name": "clfmerge", "url": "/docs/linux/man/1-clfmerge/", "title": "clfmerge(1)", "description": "clfmerge – merge Common-Log Format web logs based on time-stamps"}
+{"id": 403439, "section": "1", "name": "clfsplit", "url": "/docs/linux/man/1-clfsplit/", "title": "clfsplit(1)", "description": "clfsplit – split Common-Log Format web logs based on IP address"}
+{"id": 403440, "section": "1", "name": "cli-simple", "url": "/docs/linux/man/1-cli-simple/", "title": "cli-simple(1)", "description": "cli-simple – Scaffold a new project from a .yml file"}
+{"id": 403441, "section": "1", "name": "clientupdate", "url": "/docs/linux/man/1-clientupdate/", "title": "clientupdate(1)", "description": "clientupdate – Xymon client update utility"}
+{"id": 403442, "section": "1", "name": "clingo", "url": "/docs/linux/man/1-clingo/", "title": "clingo(1)", "description": "clingo – a combination of clasp and gringo"}
+{"id": 403443, "section": "1", "name": "clip", "url": "/docs/linux/man/1-clip/", "title": "clip(1)", "description": "clip – Clip an OOGL object against planes or other surfaces"}
+{"id": 403444, "section": "1", "name": "clm", "url": "/docs/linux/man/1-clm/", "title": "clm(1)", "description": "clm – perform various computations on graphs and clusterings"}
+{"id": 403445, "section": "1", "name": "clmake-short", "url": "/docs/linux/man/1-clmake-short/", "title": "clmake-short(1)", "description": "clmake – color wrapper for make(1) and less(1)"}
+{"id": 403446, "section": "1", "name": "clmake", "url": "/docs/linux/man/1-clmake/", "title": "clmake(1)", "description": "clmake – color wrapper for make(1) and less(1)"}
+{"id": 403447, "section": "1", "name": "clmclose", "url": "/docs/linux/man/1-clmclose/", "title": "clmclose(1)", "description": "clm_close – Fetch connected components from graphs or subgraphs"}
+{"id": 403448, "section": "1", "name": "clmdist", "url": "/docs/linux/man/1-clmdist/", "title": "clmdist(1)", "description": "clm_dist – compute the distance between two or more partitions (clusterings)."}
+{"id": 403449, "section": "1", "name": "clmimac", "url": "/docs/linux/man/1-clmimac/", "title": "clmimac(1)", "description": "clm_imac – Interpret Matrices (c.q. MCL iterands output by mcl) As Clusterings."}
+{"id": 403450, "section": "1", "name": "clminfo", "url": "/docs/linux/man/1-clminfo/", "title": "clminfo(1)", "description": "clm_info – compute performance measures for graphs and clusterings."}
+{"id": 403451, "section": "1", "name": "clminfo2", "url": "/docs/linux/man/1-clminfo2/", "title": "clminfo2(1)", "description": "clm_info2 – compute performance measures for graphs and clusterings."}
+{"id": 403452, "section": "1", "name": "clmmate", "url": "/docs/linux/man/1-clmmate/", "title": "clmmate(1)", "description": "clm_mate – compute best matches between two clusterings"}
+{"id": 403453, "section": "1", "name": "clmmeet", "url": "/docs/linux/man/1-clmmeet/", "title": "clmmeet(1)", "description": "clm_meet – compute the intersection of a set of clusterings."}
+{"id": 403454, "section": "1", "name": "clmoptics", "url": "/docs/linux/man/1-clmoptics/", "title": "clmoptics(1)", "description": "clm_optics – implementation of the OPTICS reachability ordering"}
+{"id": 403455, "section": "1", "name": "clmorder", "url": "/docs/linux/man/1-clmorder/", "title": "clmorder(1)", "description": "clm_order – reorder clusterings conformal to inclusion structure"}
+{"id": 403456, "section": "1", "name": "clmresidue", "url": "/docs/linux/man/1-clmresidue/", "title": "clmresidue(1)", "description": "clm_residue – extend clustering of subgraph to clustering of graph."}
+{"id": 403457, "section": "1", "name": "clmvol", "url": "/docs/linux/man/1-clmvol/", "title": "clmvol(1)", "description": "clm_vol – compute volatile nodes from a set of clusterings"}
+{"id": 403458, "section": "1", "name": "clonalorigin", "url": "/docs/linux/man/1-clonalorigin/", "title": "clonalorigin(1)", "description": "warg – inference of homologous recombination in bacteria using whole genome sequences"}
+{"id": 403459, "section": "1", "name": "closest-features", "url": "/docs/linux/man/1-closest-features/", "title": "closest-features(1)", "description": "closest-features – manual page for closest-features 2.4.42+dfsg"}
+{"id": 403460, "section": "1", "name": "cloud-id", "url": "/docs/linux/man/1-cloud-id/", "title": "cloud-id(1)", "description": "cloud-id – Report the canonical cloud-id for this instance"}
+{"id": 403461, "section": "1", "name": "cloud-init-per", "url": "/docs/linux/man/1-cloud-init-per/", "title": "cloud-init-per(1)", "description": "cloud-init-per – Run a command with arguments at a specific frequency"}
+{"id": 403462, "section": "1", "name": "cloud-init", "url": "/docs/linux/man/1-cloud-init/", "title": "cloud-init(1)", "description": "cloud-init – Cloud instance initialization"}
+{"id": 403463, "section": "1", "name": "cluster_gff", "url": "/docs/linux/man/1-cluster_gff/", "title": "cluster_gff(1)", "description": "cluster_gff – Collection of tools to annotate genomes using long read transcriptomics data"}
+{"id": 403464, "section": "1", "name": "clustersets-py", "url": "/docs/linux/man/1-clustersets-py/", "title": "ClusterSets.py(1)", "description": "ClusterSets.py – Cluster sequences by group"}
+{"id": 403465, "section": "1", "name": "cm2html", "url": "/docs/linux/man/1-cm2html/", "title": "cm2html(1)", "description": "cm2html – convert CommonMark file to HTML document"}
+{"id": 403466, "section": "1", "name": "cm2latex", "url": "/docs/linux/man/1-cm2latex/", "title": "cm2latex(1)", "description": "cm2latex – convert CommonMark file to LaTeX source"}
+{"id": 403467, "section": "1", "name": "cm2man", "url": "/docs/linux/man/1-cm2man/", "title": "cm2man(1)", "description": "cm2man – convert CommonMark file to man page"}
+{"id": 403468, "section": "1", "name": "cm2pseudoxml", "url": "/docs/linux/man/1-cm2pseudoxml/", "title": "cm2pseudoxml(1)", "description": "cm2pseudoxml – convert CommonMark file to pseudo-XML document"}
+{"id": 403469, "section": "1", "name": "cm2xetex", "url": "/docs/linux/man/1-cm2xetex/", "title": "cm2xetex(1)", "description": "cm2xetex – convert CommonMark file to XeTeX source"}
+{"id": 403470, "section": "1", "name": "cm2xml", "url": "/docs/linux/man/1-cm2xml/", "title": "cm2xml(1)", "description": "cm2xml – convert CommonMark file to XML document"}
+{"id": 403471, "section": "1", "name": "cm_to_wigeon", "url": "/docs/linux/man/1-cm_to_wigeon/", "title": "cm_to_wigeon(1)", "description": "cm_to_wigeon – helper for wigeon (Pintail 16S DNA anomaly detection)"}
+{"id": 403472, "section": "1", "name": "cmake-annotate", "url": "/docs/linux/man/1-cmake-annotate/", "title": "cmake-annotate(1)", "description": "cmake-annotate – Parse cmake listfiles and re-emit them with semantic annotations in HTML."}
+{"id": 403473, "section": "1", "name": "cmake-format", "url": "/docs/linux/man/1-cmake-format/", "title": "cmake-format(1)", "description": "cmake-format – Parse cmake listfiles and format them nicely."}
+{"id": 403474, "section": "1", "name": "cmake-genparsers", "url": "/docs/linux/man/1-cmake-genparsers/", "title": "cmake-genparsers(1)", "description": "cmake-genparsers – Parse cmake listfiles, find function and macro declarations, and generate parsers for them."}
+{"id": 403475, "section": "1", "name": "cmake-lint", "url": "/docs/linux/man/1-cmake-lint/", "title": "cmake-lint(1)", "description": "cmake-lint – Check cmake listfile for lint"}
+{"id": 403476, "section": "1", "name": "cmalign", "url": "/docs/linux/man/1-cmalign/", "title": "cmalign(1)", "description": "cmalign – align sequences to a covariance model"}
+{"id": 403477, "section": "1", "name": "cmbuild", "url": "/docs/linux/man/1-cmbuild/", "title": "cmbuild(1)", "description": "cmbuild – construct covariance model(s) from structurally annotated RNA multiple sequence alignment(s)"}
+{"id": 403478, "section": "1", "name": "cmcalibrate", "url": "/docs/linux/man/1-cmcalibrate/", "title": "cmcalibrate(1)", "description": "cmcalibrate – fit exponential tails for covariance model E-value determination"}
+{"id": 403479, "section": "1", "name": "cmconvert", "url": "/docs/linux/man/1-cmconvert/", "title": "cmconvert(1)", "description": "cmconvert – convert Infernal covariance model files"}
+{"id": 403480, "section": "1", "name": "cmddump", "url": "/docs/linux/man/1-cmddump/", "title": "cmddump(1)", "description": "cmddump – simulated TRS-80 CMD file loader"}
+{"id": 403481, "section": "1", "name": "cmdebug", "url": "/docs/linux/man/1-cmdebug/", "title": "cmdebug(1)", "description": "cmdebug – Reports the status of a host Cache Manager"}
+{"id": 403482, "section": "1", "name": "cme", "url": "/docs/linux/man/1-cme/", "title": "cme(1)", "description": "cme – Check or edit configuration data with Config::Model"}
+{"id": 403483, "section": "1", "name": "cmemit", "url": "/docs/linux/man/1-cmemit/", "title": "cmemit(1)", "description": "cmemit – sample sequences from a covariance model"}
+{"id": 403484, "section": "1", "name": "cmfetch", "url": "/docs/linux/man/1-cmfetch/", "title": "cmfetch(1)", "description": "cmfetch – retrieve covariance model(s) from a file"}
+{"id": 403485, "section": "1", "name": "cmgen", "url": "/docs/linux/man/1-cmgen/", "title": "cmgen(1)", "description": "cmgen – filament material tools"}
+{"id": 403486, "section": "1", "name": "cml-to-smi", "url": "/docs/linux/man/1-cml-to-smi/", "title": "cml-to-smi(1)", "description": "cml-to-smi – convert CML to SMILES"}
+{"id": 403487, "section": "1", "name": "cmpress", "url": "/docs/linux/man/1-cmpress/", "title": "cmpress(1)", "description": "cmpress – prepare a covariance model database for cmscan"}
+{"id": 403488, "section": "1", "name": "cmscan", "url": "/docs/linux/man/1-cmscan/", "title": "cmscan(1)", "description": "cmscan – search sequence(s) against a covariance model database"}
+{"id": 403489, "section": "1", "name": "cmsearch", "url": "/docs/linux/man/1-cmsearch/", "title": "cmsearch(1)", "description": "cmsearch – search covariance model(s) against a sequence database"}
+{"id": 403490, "section": "1", "name": "cmstat", "url": "/docs/linux/man/1-cmstat/", "title": "cmstat(1)", "description": "cmstat – summary statistics for a covariance model file"}
+{"id": 403491, "section": "1", "name": "cmtk-asegment", "url": "/docs/linux/man/1-cmtk-asegment/", "title": "cmtk-asegment(1)", "description": "asegment – Atlas-based segmentation"}
+{"id": 403492, "section": "1", "name": "cmtk-asegment_sri24", "url": "/docs/linux/man/1-cmtk-asegment_sri24/", "title": "cmtk-asegment_sri24(1)", "description": "asegment_sri24 – Segmentation using SRI24 atlas"}
+{"id": 403493, "section": "1", "name": "cmtk-average_affine", "url": "/docs/linux/man/1-cmtk-average_affine/", "title": "cmtk-average_affine(1)", "description": "average_affine – Average affine transformations"}
+{"id": 403494, "section": "1", "name": "cmtk-average_images", "url": "/docs/linux/man/1-cmtk-average_images/", "title": "cmtk-average_images(1)", "description": "average_images – Average images"}
+{"id": 403495, "section": "1", "name": "cmtk-average_labels", "url": "/docs/linux/man/1-cmtk-average_labels/", "title": "cmtk-average_labels(1)", "description": "average_labels – Label image averaging"}
+{"id": 403496, "section": "1", "name": "cmtk-avg_adm", "url": "/docs/linux/man/1-cmtk-avg_adm/", "title": "cmtk-avg_adm(1)", "description": "avg_adm – Average using ADM"}
+{"id": 403497, "section": "1", "name": "cmtk-concat_affine", "url": "/docs/linux/man/1-cmtk-concat_affine/", "title": "cmtk-concat_affine(1)", "description": "concat_affine – Concatenate affine transformations"}
+{"id": 403498, "section": "1", "name": "cmtk-convert_warp", "url": "/docs/linux/man/1-cmtk-convert_warp/", "title": "cmtk-convert_warp(1)", "description": "convert_warp – Convert nonrigd transformations."}
+{"id": 403499, "section": "1", "name": "cmtk-convertx", "url": "/docs/linux/man/1-cmtk-convertx/", "title": "cmtk-convertx(1)", "description": "convertx – Convert between image file formats and data types."}
+{"id": 403500, "section": "1", "name": "cmtk-dbtool", "url": "/docs/linux/man/1-cmtk-dbtool/", "title": "cmtk-dbtool(1)", "description": "dbtool – Image/transformation database maintenance and query tool"}
+{"id": 403501, "section": "1", "name": "cmtk-dcm2image", "url": "/docs/linux/man/1-cmtk-dcm2image/", "title": "cmtk-dcm2image(1)", "description": "dcm2image – DICOM to Image"}
+{"id": 403502, "section": "1", "name": "cmtk-describe", "url": "/docs/linux/man/1-cmtk-describe/", "title": "cmtk-describe(1)", "description": "describe – Describe image and transformation file formats and parameters"}
+{"id": 403503, "section": "1", "name": "cmtk-destripe", "url": "/docs/linux/man/1-cmtk-destripe/", "title": "cmtk-destripe(1)", "description": "destripe – Destripe volume image data."}
+{"id": 403504, "section": "1", "name": "cmtk-detect_adni_phantom", "url": "/docs/linux/man/1-cmtk-detect_adni_phantom/", "title": "cmtk-detect_adni_phantom(1)", "description": "detect_adni_phantom – Detect ADNI phantom landmarks in phantom image"}
+{"id": 403505, "section": "1", "name": "cmtk-detect_spheres_matched_filter", "url": "/docs/linux/man/1-cmtk-detect_spheres_matched_filter/", "title": "cmtk-detect_spheres_matched_filter(1)", "description": "detect_spheres_matched_filter – Detect spheres"}
+{"id": 403506, "section": "1", "name": "cmtk-dof2mat", "url": "/docs/linux/man/1-cmtk-dof2mat/", "title": "cmtk-dof2mat(1)", "description": "dof2mat – Degrees of freedom to matrix"}
+{"id": 403507, "section": "1", "name": "cmtk-dwi_mask_bad_slices", "url": "/docs/linux/man/1-cmtk-dwi_mask_bad_slices/", "title": "cmtk-dwi_mask_bad_slices(1)", "description": "dwi_mask_bad_slices – Find bad slices in set of diffusion-weighted images."}
+{"id": 403508, "section": "1", "name": "cmtk-epiunwarp", "url": "/docs/linux/man/1-cmtk-epiunwarp/", "title": "cmtk-epiunwarp(1)", "description": "epiunwarp – Unwarp Echo Planar Images"}
+{"id": 403509, "section": "1", "name": "cmtk-fib2image", "url": "/docs/linux/man/1-cmtk-fib2image/", "title": "cmtk-fib2image(1)", "description": "fib2image – Draw image from point coordinates of fiber tracks from .fib file."}
+{"id": 403510, "section": "1", "name": "cmtk-fibxform", "url": "/docs/linux/man/1-cmtk-fibxform/", "title": "cmtk-fibxform(1)", "description": "fibxform – Apply coordinate transformations to point coordinates in .fib file."}
+{"id": 403511, "section": "1", "name": "cmtk-film", "url": "/docs/linux/man/1-cmtk-film/", "title": "cmtk-film(1)", "description": "film – Fix interleaved motion using inverse interpolation"}
+{"id": 403512, "section": "1", "name": "cmtk-filter", "url": "/docs/linux/man/1-cmtk-filter/", "title": "cmtk-filter(1)", "description": "filter – Filter a volume image"}
+{"id": 403513, "section": "1", "name": "cmtk-fit_affine_dfield", "url": "/docs/linux/man/1-cmtk-fit_affine_dfield/", "title": "cmtk-fit_affine_dfield(1)", "description": "fit_affine_dfield – Fit Affine Transformation to Nonrigid Transformation"}
+{"id": 403514, "section": "1", "name": "cmtk-fit_affine_xform", "url": "/docs/linux/man/1-cmtk-fit_affine_xform/", "title": "cmtk-fit_affine_xform(1)", "description": "fit_affine_xform – Fit Single Affine Transformation to Concatenated List"}
+{"id": 403515, "section": "1", "name": "cmtk-fit_affine_xform_landmarks", "url": "/docs/linux/man/1-cmtk-fit_affine_xform_landmarks/", "title": "cmtk-fit_affine_xform_landmarks(1)", "description": "fit_affine_xform_landmarks – Fit Affine Transformation to Landmarks"}
+{"id": 403516, "section": "1", "name": "cmtk-fit_spline_dfield", "url": "/docs/linux/man/1-cmtk-fit_spline_dfield/", "title": "cmtk-fit_spline_dfield(1)", "description": "fit_spline_dfield – Deformation Field to Transformation"}
+{"id": 403517, "section": "1", "name": "cmtk-fit_spline_xform", "url": "/docs/linux/man/1-cmtk-fit_spline_xform/", "title": "cmtk-fit_spline_xform(1)", "description": "fit_spline_xform – Fit Single B-Spline Transformation to Concatenated Transformation List"}
+{"id": 403518, "section": "1", "name": "cmtk-geomatch", "url": "/docs/linux/man/1-cmtk-geomatch/", "title": "cmtk-geomatch(1)", "description": "geomatch – Check whether the geometries (e.g., grid dimensions, pixel sizes, spatial coordinates) or two or more images match."}
+{"id": 403519, "section": "1", "name": "cmtk-glm", "url": "/docs/linux/man/1-cmtk-glm/", "title": "cmtk-glm(1)", "description": "glm – General Linear Model"}
+{"id": 403520, "section": "1", "name": "cmtk-gmm", "url": "/docs/linux/man/1-cmtk-gmm/", "title": "cmtk-gmm(1)", "description": "gmm – Gaussian mixture model segmentation"}
+{"id": 403521, "section": "1", "name": "cmtk-gregxform", "url": "/docs/linux/man/1-cmtk-gregxform/", "title": "cmtk-gregxform(1)", "description": "gregxform – Apply coordinate transformations to lists of point coordinates"}
+{"id": 403522, "section": "1", "name": "cmtk-groupwise_affine", "url": "/docs/linux/man/1-cmtk-groupwise_affine/", "title": "cmtk-groupwise_affine(1)", "description": "groupwise_affine – Affine population registration"}
+{"id": 403523, "section": "1", "name": "cmtk-groupwise_init", "url": "/docs/linux/man/1-cmtk-groupwise_init/", "title": "cmtk-groupwise_init(1)", "description": "groupwise_init – Affine initialization for groupwise registration"}
+{"id": 403524, "section": "1", "name": "cmtk-groupwise_warp", "url": "/docs/linux/man/1-cmtk-groupwise_warp/", "title": "cmtk-groupwise_warp(1)", "description": "groupwise_warp – Nonrigid population registration"}
+{"id": 403525, "section": "1", "name": "cmtk-hausdorff", "url": "/docs/linux/man/1-cmtk-hausdorff/", "title": "cmtk-hausdorff(1)", "description": "hausdorff – Hausdorff Distance."}
+{"id": 403526, "section": "1", "name": "cmtk-histogram", "url": "/docs/linux/man/1-cmtk-histogram/", "title": "cmtk-histogram(1)", "description": "histogram – Image histogram"}
+{"id": 403527, "section": "1", "name": "cmtk-imagemath", "url": "/docs/linux/man/1-cmtk-imagemath/", "title": "cmtk-imagemath(1)", "description": "imagemath – Image operations"}
+{"id": 403528, "section": "1", "name": "cmtk-interleaved_bad_slices", "url": "/docs/linux/man/1-cmtk-interleaved_bad_slices/", "title": "cmtk-interleaved_bad_slices(1)", "description": "interleaved_bad_slices – Find bad slices in a time series of interleaved images (e.g., a resting-state fMRI series)."}
+{"id": 403529, "section": "1", "name": "cmtk-iterative_shape_averaging", "url": "/docs/linux/man/1-cmtk-iterative_shape_averaging/", "title": "cmtk-iterative_shape_averaging(1)", "description": "Iterative Shape Averging USAGE: /build/cmtk-f180uV/cmtk-3.3.1p2+dfsg/debian/cmtk/usr/lib/cmtk/bin/iterative_shape_averaging referenceImagePath imagePath1 imagePath2 ... where the first argument is the path of the..."}
+{"id": 403530, "section": "1", "name": "cmtk-jidb", "url": "/docs/linux/man/1-cmtk-jidb/", "title": "cmtk-jidb(1)", "description": "jidb – Fix interleaved motion using joint iterative deblurring"}
+{"id": 403531, "section": "1", "name": "cmtk-levelset", "url": "/docs/linux/man/1-cmtk-levelset/", "title": "cmtk-levelset(1)", "description": "levelset – Levelset segmentation"}
+{"id": 403532, "section": "1", "name": "cmtk-lmsba", "url": "/docs/linux/man/1-cmtk-lmsba/", "title": "cmtk-lmsba(1)", "description": "lmsba – Local voting."}
+{"id": 403533, "section": "1", "name": "cmtk-lsba", "url": "/docs/linux/man/1-cmtk-lsba/", "title": "cmtk-lsba(1)", "description": "lsba – Local voting."}
+{"id": 403534, "section": "1", "name": "cmtk-lvote", "url": "/docs/linux/man/1-cmtk-lvote/", "title": "cmtk-lvote(1)", "description": "lvote – Local voting."}
+{"id": 403535, "section": "1", "name": "cmtk-make_initial_affine", "url": "/docs/linux/man/1-cmtk-make_initial_affine/", "title": "cmtk-make_initial_affine(1)", "description": "make_initial_affine – Initialize affine transformation"}
+{"id": 403536, "section": "1", "name": "cmtk-mat2dof", "url": "/docs/linux/man/1-cmtk-mat2dof/", "title": "cmtk-mat2dof(1)", "description": "mat2dof – Matrix to degrees of freedom"}
+{"id": 403537, "section": "1", "name": "cmtk-mcaffine", "url": "/docs/linux/man/1-cmtk-mcaffine/", "title": "cmtk-mcaffine(1)", "description": "mcaffine – Multi-channel affine registration"}
+{"id": 403538, "section": "1", "name": "cmtk-mcwarp", "url": "/docs/linux/man/1-cmtk-mcwarp/", "title": "cmtk-mcwarp(1)", "description": "mcwarp – Multi-channel nonrigid registration"}
+{"id": 403539, "section": "1", "name": "cmtk-mk_adni_phantom", "url": "/docs/linux/man/1-cmtk-mk_adni_phantom/", "title": "cmtk-mk_adni_phantom(1)", "description": "mk_adni_phantom – Generate ADNI phantom image"}
+{"id": 403540, "section": "1", "name": "cmtk-mk_analyze_hdr", "url": "/docs/linux/man/1-cmtk-mk_analyze_hdr/", "title": "cmtk-mk_analyze_hdr(1)", "description": "mk_analyze_hdr – Make Analyze header file"}
+{"id": 403541, "section": "1", "name": "cmtk-mk_nifti_hdr", "url": "/docs/linux/man/1-cmtk-mk_nifti_hdr/", "title": "cmtk-mk_nifti_hdr(1)", "description": "mk_nifti_hdr – Make NIFTI header file"}
+{"id": 403542, "section": "1", "name": "cmtk-mk_phantom_3d", "url": "/docs/linux/man/1-cmtk-mk_phantom_3d/", "title": "cmtk-mk_phantom_3d(1)", "description": "mk_phantom_3d – Generate phantom image"}
+{"id": 403543, "section": "1", "name": "cmtk-mrbias", "url": "/docs/linux/man/1-cmtk-mrbias/", "title": "cmtk-mrbias(1)", "description": "mrbias – MR Image Intensity Bias Field Correction"}
+{"id": 403544, "section": "1", "name": "cmtk-overlap", "url": "/docs/linux/man/1-cmtk-overlap/", "title": "cmtk-overlap(1)", "description": "overlap – Overlap computation"}
+{"id": 403545, "section": "1", "name": "cmtk-probe", "url": "/docs/linux/man/1-cmtk-probe/", "title": "cmtk-probe(1)", "description": "probe – Probe image data."}
+{"id": 403546, "section": "1", "name": "cmtk-pxsearch", "url": "/docs/linux/man/1-cmtk-pxsearch/", "title": "cmtk-pxsearch(1)", "description": "pxsearch – Search image neighborhoods for pixels."}
+{"id": 403547, "section": "1", "name": "cmtk-reformatx", "url": "/docs/linux/man/1-cmtk-reformatx/", "title": "cmtk-reformatx(1)", "description": "reformatx – Volume reformatter"}
+{"id": 403548, "section": "1", "name": "cmtk-registration", "url": "/docs/linux/man/1-cmtk-registration/", "title": "cmtk-registration(1)", "description": "registration – Rigid and affine registration"}
+{"id": 403549, "section": "1", "name": "cmtk-registrationx", "url": "/docs/linux/man/1-cmtk-registrationx/", "title": "cmtk-registrationx(1)", "description": "registrationx – Rigid and affine registration"}
+{"id": 403550, "section": "1", "name": "cmtk-regress", "url": "/docs/linux/man/1-cmtk-regress/", "title": "cmtk-regress(1)", "description": "regress – Regression"}
+{"id": 403551, "section": "1", "name": "cmtk-reorient", "url": "/docs/linux/man/1-cmtk-reorient/", "title": "cmtk-reorient(1)", "description": "reorient – Reorientation"}
+{"id": 403552, "section": "1", "name": "cmtk-sba", "url": "/docs/linux/man/1-cmtk-sba/", "title": "cmtk-sba(1)", "description": "sba – Shape-based Averaging of label images"}
+{"id": 403553, "section": "1", "name": "cmtk-sbai", "url": "/docs/linux/man/1-cmtk-sbai/", "title": "cmtk-sbai(1)", "description": "sbai – Shape-Based Averaging and interpolation of label images"}
+{"id": 403554, "section": "1", "name": "cmtk-sequence", "url": "/docs/linux/man/1-cmtk-sequence/", "title": "cmtk-sequence(1)", "description": "sequence – Value sequence"}
+{"id": 403555, "section": "1", "name": "cmtk-similarity", "url": "/docs/linux/man/1-cmtk-similarity/", "title": "cmtk-similarity(1)", "description": "similarity – Image similarity"}
+{"id": 403556, "section": "1", "name": "cmtk-split", "url": "/docs/linux/man/1-cmtk-split/", "title": "cmtk-split(1)", "description": "split – Split images"}
+{"id": 403557, "section": "1", "name": "cmtk-statistics", "url": "/docs/linux/man/1-cmtk-statistics/", "title": "cmtk-statistics(1)", "description": "statistics – Image statistics"}
+{"id": 403558, "section": "1", "name": "cmtk-stream_pixels", "url": "/docs/linux/man/1-cmtk-stream_pixels/", "title": "cmtk-stream_pixels(1)", "description": "stream_pixels – Stream pixel data from one or more images to Standard Output."}
+{"id": 403559, "section": "1", "name": "cmtk-streamxform", "url": "/docs/linux/man/1-cmtk-streamxform/", "title": "cmtk-streamxform(1)", "description": "streamxform – Apply coordinate transformation to point coordinates from text stream."}
+{"id": 403560, "section": "1", "name": "cmtk-sympl", "url": "/docs/linux/man/1-cmtk-sympl/", "title": "cmtk-sympl(1)", "description": "sympl – Symmetry plane computation"}
+{"id": 403561, "section": "1", "name": "cmtk-symplx", "url": "/docs/linux/man/1-cmtk-symplx/", "title": "cmtk-symplx(1)", "description": "symplx – Symmetry plane computation"}
+{"id": 403562, "section": "1", "name": "cmtk-ttest", "url": "/docs/linux/man/1-cmtk-ttest/", "title": "cmtk-ttest(1)", "description": "ttest – T-tests"}
+{"id": 403563, "section": "1", "name": "cmtk-unsplit", "url": "/docs/linux/man/1-cmtk-unsplit/", "title": "cmtk-unsplit(1)", "description": "unsplit – Unsplit images"}
+{"id": 403564, "section": "1", "name": "cmtk-unwarp_image_phantom", "url": "/docs/linux/man/1-cmtk-unwarp_image_phantom/", "title": "cmtk-unwarp_image_phantom(1)", "description": "unwarp_image_phantom – Create transformation to unwarp an image based on a phantom description"}
+{"id": 403565, "section": "1", "name": "cmtk-vol2csv", "url": "/docs/linux/man/1-cmtk-vol2csv/", "title": "cmtk-vol2csv(1)", "description": "vol2csv – Compute regional volumes and write to CSV file."}
+{"id": 403566, "section": "1", "name": "cmtk-volume_injection", "url": "/docs/linux/man/1-cmtk-volume_injection/", "title": "cmtk-volume_injection(1)", "description": "volume_injection – Volume injection"}
+{"id": 403567, "section": "1", "name": "cmtk-volume_reconstruction", "url": "/docs/linux/man/1-cmtk-volume_reconstruction/", "title": "cmtk-volume_reconstruction(1)", "description": "volume_reconstruction – Volume reconstruction"}
+{"id": 403568, "section": "1", "name": "cmtk-vtkxform", "url": "/docs/linux/man/1-cmtk-vtkxform/", "title": "cmtk-vtkxform(1)", "description": "vtkxform – Apply coordinate transformation to point coordinates in VTK file."}
+{"id": 403569, "section": "1", "name": "cmtk-warp", "url": "/docs/linux/man/1-cmtk-warp/", "title": "cmtk-warp(1)", "description": "warp – B-spline nonrigid registration"}
+{"id": 403570, "section": "1", "name": "cmtk-warp2ps", "url": "/docs/linux/man/1-cmtk-warp2ps/", "title": "cmtk-warp2ps(1)", "description": "warp2ps – Deformation to PostScript"}
+{"id": 403571, "section": "1", "name": "cmtk-warpx", "url": "/docs/linux/man/1-cmtk-warpx/", "title": "cmtk-warpx(1)", "description": "warpx – B-spline nonrigid registration"}
+{"id": 403572, "section": "1", "name": "cmtk-xform2dfield", "url": "/docs/linux/man/1-cmtk-xform2dfield/", "title": "cmtk-xform2dfield(1)", "description": "xform2dfield – Transformation to Deformation Field"}
+{"id": 403573, "section": "1", "name": "cmtk-xform2itk", "url": "/docs/linux/man/1-cmtk-xform2itk/", "title": "cmtk-xform2itk(1)", "description": "xform2itk – Convert affine transformations to ITK format."}
+{"id": 403574, "section": "1", "name": "cmtk-xform2scalar", "url": "/docs/linux/man/1-cmtk-xform2scalar/", "title": "cmtk-xform2scalar(1)", "description": "xform2scalar – Extract scalar measures from transformations and deformation fields"}
+{"id": 403575, "section": "1", "name": "cmtk", "url": "/docs/linux/man/1-cmtk/", "title": "cmtk(1)", "description": "cmtk – the Computational Morphometry Toolkit"}
+{"id": 403576, "section": "1", "name": "cmus-remote", "url": "/docs/linux/man/1-cmus-remote/", "title": "cmus-remote(1)", "description": "cmus-remote – control cmus"}
+{"id": 403577, "section": "1", "name": "cmus", "url": "/docs/linux/man/1-cmus/", "title": "cmus(1)", "description": "cmus – C* Music Player"}
+{"id": 403578, "section": "1", "name": "cn3d", "url": "/docs/linux/man/1-cn3d/", "title": "Cn3D(1)", "description": "Cn3D – a 3-dimensional viewer for biological molecules"}
+{"id": 403579, "section": "1", "name": "cnvgrib1to2", "url": "/docs/linux/man/1-cnvgrib1to2/", "title": "cnvgrib1to2(1)", "description": "cnvgrib1to2 – Convert a GRIB1 file to GRIB2 format"}
+{"id": 403580, "section": "1", "name": "cnvgrib2to1", "url": "/docs/linux/man/1-cnvgrib2to1/", "title": "cnvgrib2to1(1)", "description": "cnvgrib2to1 – Convert a GRIB2 file to GRIB1 format"}
+{"id": 403581, "section": "1", "name": "co2brinepvt", "url": "/docs/linux/man/1-co2brinepvt/", "title": "co2brinepvt(1)", "description": "co2brinepvt – compute and print pvt properties for co2 with brine"}
+{"id": 403582, "section": "1", "name": "coadd", "url": "/docs/linux/man/1-coadd/", "title": "coadd(1)", "description": "coadd – Co-add images for astrometry.net"}
+{"id": 403583, "section": "1", "name": "coax", "url": "/docs/linux/man/1-coax/", "title": "coax(1)", "description": "coax – determine impedance of a coaxial structure, where the inner may be offset from the centre if necessary."}
+{"id": 403584, "section": "1", "name": "cob-config", "url": "/docs/linux/man/1-cob-config/", "title": "cob-config(1)", "description": "cob-config – helper script for libcob (GnuCOBOL)"}
+{"id": 403585, "section": "1", "name": "cobc", "url": "/docs/linux/man/1-cobc/", "title": "cobc(1)", "description": "cobc – GnuCOBOL compiler"}
+{"id": 403586, "section": "1", "name": "cobcrun", "url": "/docs/linux/man/1-cobcrun/", "title": "cobcrun(1)", "description": "cobcrun – GnuCOBOL module loader"}
+{"id": 403587, "section": "1", "name": "cobertura-check", "url": "/docs/linux/man/1-cobertura-check/", "title": "cobertura-check(1)", "description": "cobertura-check – show which classes do not have adequate test coverage"}
+{"id": 403588, "section": "1", "name": "cobertura-instrument", "url": "/docs/linux/man/1-cobertura-instrument/", "title": "cobertura-instrument(1)", "description": "cobertura-instrument – add coverage instrumentation to existing classes"}
+{"id": 403589, "section": "1", "name": "cobertura-merge", "url": "/docs/linux/man/1-cobertura-merge/", "title": "cobertura-merge(1)", "description": "cobertura-merge – merge multiple data files into a single data file"}
+{"id": 403590, "section": "1", "name": "cobertura-report", "url": "/docs/linux/man/1-cobertura-report/", "title": "cobertura-report(1)", "description": "cobertura-report – generate coverage reports"}
+{"id": 403591, "section": "1", "name": "cobfusc", "url": "/docs/linux/man/1-cobfusc/", "title": "cobfusc(1)", "description": "cobfusc – make a C source file unreadable but compilable"}
+{"id": 403592, "section": "1", "name": "cobra-cli-add", "url": "/docs/linux/man/1-cobra-cli-add/", "title": "cobra-cli-add(1)", "description": "cobra-cli-add – Add a command to a Cobra Application"}
+{"id": 403593, "section": "1", "name": "cobra-cli-init", "url": "/docs/linux/man/1-cobra-cli-init/", "title": "cobra-cli-init(1)", "description": "cobra-cli-init – Initialize a Cobra Application"}
+{"id": 403594, "section": "1", "name": "cobra-cli", "url": "/docs/linux/man/1-cobra-cli/", "title": "cobra-cli(1)", "description": "cobra-cli – A generator for Cobra-based Go Applications"}
+{"id": 403595, "section": "1", "name": "cod-tools-version", "url": "/docs/linux/man/1-cod-tools-version/", "title": "cod-tools-version(1)", "description": "cod-tools-version – print the version of cod-tools package."}
+{"id": 403596, "section": "1", "name": "cod2rdf", "url": "/docs/linux/man/1-cod2rdf/", "title": "cod2rdf(1)", "description": "cod2rdf – describe (in RDF format) properties of COD structures."}
+{"id": 403597, "section": "1", "name": "cod_fetch", "url": "/docs/linux/man/1-cod_fetch/", "title": "cod_fetch(1)", "description": "cod_fetch – query COD server using the Perl DBD::mysql interface."}
+{"id": 403598, "section": "1", "name": "cod_manage_related", "url": "/docs/linux/man/1-cod_manage_related/", "title": "cod_manage_related(1)", "description": "cod_manage_related – embed provided relationships between databases into a CIF file using the COD notation described in the 'cod_cif.dic' dictionary."}
+{"id": 403599, "section": "1", "name": "codcif2sdf", "url": "/docs/linux/man/1-codcif2sdf/", "title": "codcif2sdf(1)", "description": "codcif2sdf – convert CIFs with crystal description (similar to those obtained from the COD) to an SDF file with a molecule description. Intended to be suitable for upload to PubChem."}
+{"id": 403600, "section": "1", "name": "codcmp", "url": "/docs/linux/man/1-codcmp/", "title": "codcmp(1)", "description": "codcmp – Codon usage table comparison"}
+{"id": 403601, "section": "1", "name": "codcopy", "url": "/docs/linux/man/1-codcopy/", "title": "codcopy(1)", "description": "codcopy – Copy and reformat a codon usage table"}
+{"id": 403602, "section": "1", "name": "codechanges", "url": "/docs/linux/man/1-codechanges/", "title": "codechanges(1)", "description": "codechanges – computes the amount of code changes between two code trees or single files"}
+{"id": 403603, "section": "1", "name": "codequery", "url": "/docs/linux/man/1-codequery/", "title": "codequery(1)", "description": "codequery – create codequery database"}
+{"id": 403604, "section": "1", "name": "coderay", "url": "/docs/linux/man/1-coderay/", "title": "coderay(1)", "description": "coderay – scans a file and generates syntax-highlighted html output"}
+{"id": 403605, "section": "1", "name": "coderay_stylesheet", "url": "/docs/linux/man/1-coderay_stylesheet/", "title": "coderay_stylesheet(1)", "description": "coderay_stylesheet – output the default cascading stylesheet used by CodeRay."}
+{"id": 403606, "section": "1", "name": "coderet", "url": "/docs/linux/man/1-coderet/", "title": "coderet(1)", "description": "coderet – Extract CDS, mRNA and translations from feature tables"}
+{"id": 403607, "section": "1", "name": "codonw-aau", "url": "/docs/linux/man/1-codonw-aau/", "title": "codonw-aau(1)", "description": "codonw-aau – calculate Amino Acid Usage (AAU)"}
+{"id": 403608, "section": "1", "name": "codonw-base3s", "url": "/docs/linux/man/1-codonw-base3s/", "title": "codonw-base3s(1)", "description": "codonw-base3s – silent base G+C+A+T calculating program"}
+{"id": 403609, "section": "1", "name": "codonw-bases", "url": "/docs/linux/man/1-codonw-bases/", "title": "codonw-bases(1)", "description": "codonw-bases – detailed report of base composition"}
+{"id": 403610, "section": "1", "name": "codonw-cai", "url": "/docs/linux/man/1-codonw-cai/", "title": "codonw-cai(1)", "description": "codonw-cai – calculate Codon Adaptation Index (CAI)"}
+{"id": 403611, "section": "1", "name": "codonw-cbi", "url": "/docs/linux/man/1-codonw-cbi/", "title": "codonw-cbi(1)", "description": "codonw-cbi – calculate Codon Bias Index (CBI)"}
+{"id": 403612, "section": "1", "name": "codonw-cu", "url": "/docs/linux/man/1-codonw-cu/", "title": "codonw-cu(1)", "description": "codonw-cu – calculate codon usage"}
+{"id": 403613, "section": "1", "name": "codonw-cutab", "url": "/docs/linux/man/1-codonw-cutab/", "title": "codonw-cutab(1)", "description": "codonw-cutab – tabulation of codon usage"}
+{"id": 403614, "section": "1", "name": "codonw-cutot", "url": "/docs/linux/man/1-codonw-cutot/", "title": "codonw-cutot(1)", "description": "codonw-cutot – tabulation of datasets codon usage"}
+{"id": 403615, "section": "1", "name": "codonw-dinuc", "url": "/docs/linux/man/1-codonw-dinuc/", "title": "codonw-dinuc(1)", "description": "codonw-dinuc – dinucleotide usage of the three codon positions"}
+{"id": 403616, "section": "1", "name": "codonw-enc", "url": "/docs/linux/man/1-codonw-enc/", "title": "codonw-enc(1)", "description": "codonw-enc – calculate Effective Number of Codons (ENc)"}
+{"id": 403617, "section": "1", "name": "codonw", "url": "/docs/linux/man/1-codonw/", "title": "codonw(1)", "description": "codonw – Correspondence Analysis of Codon Usage"}
