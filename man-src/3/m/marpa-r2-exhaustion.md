@@ -1,0 +1,53 @@
+---
+title: "Marpa::R2::Exhaustion(3)"
+name: "marpa-r2-exhaustion"
+section: "3"
+letter: "m"
+url: "/docs/linux/man/3-marpa-r2-exhaustion/"
+description: "Marpa::R2::Exhaustion – Parse exhaustion in the SLIF"
+---
+
+<p>Marpa::R2::Exhaustion - Parse exhaustion in the SLIF</p> <h2>About this document</h2>
+<p>This page is part of the reference documents for the recognizer objects of Marpa's SLIF (Scanless interface). It contains a detailed discussion of parse exhaustion.</p> <h2>Exhaustion</h2>
+<p>At bottom, <b>parse exhaustion</b> is a simple concept. The recognizer may reach a point where there is simply no way to continue successfully. Regardless of what it reads next, the parse will fail. When this happens, the parse is said to be <b>exhausted</b>.</p>
+<p>Some users have confused parse exhaustion with parse failure. But other users have confused parse exhaustion with parse success. That is because, for a particular grammar, there can be a strong association between parse exhaustion and parse success, but the strong association can go either way. Grammars can be either exhaustion-loving or exhaustion-hating. <b>Both</b> kinds of grammar are very common in practical application.</p> <h2>Hate and love</h2>
+<p>In an <b>exhaustion-hating</b> application, parse exhaustion is typically parse failure. C programs, Perl scripts and most programming languages are exhaustion-hating applications. If a C program is well-formed, it is always possible to read more input. The same is true of a Perl program that does not have a &quot;__DATA__&quot; section.</p>
+<p>In an <b>exhaustion-loving</b> applications parse exhaustion means parse success. A toy example of an exhaustion-loving application is the language consisting of balanced parentheses. When the parentheses come into perfect balance the parse is exhausted, because any further input would unbalance the brackets. And the parse succeeds when the parentheses come into perfect balance. Exhaustion means success.</p>
+<p>Any language which balances start and end indicators will tend to be exhaustion-loving. HTML and XML, with their start and end tags, can be seen as exhaustion-loving languages.</p>
+<p>For many languages, it's not strictly love or hate. I mentioned Perl's &quot;__DATA__&quot; as a complication in a basically exhaustion-hating language. It is possible for a language to be exhaustion-loving at some points and exhaustion-hating at others. We can call those languages <b>exhaustion-conflicted</b>.</p> <h2>Reading methods</h2>
+<p>The methods that may encounter parse exhaustion are those that read input: <b>read()</b>, <b>resume()</b>, <b>lexeme_complete()</b>, and <b>lexeme_read()</b>. These are also, and not by coincidence, the event-triggering methods. In this document, we will call them the <b>reading methods</b>.</p> <h2>Synchronous and asynchronous parse exhaustion</h2>
+<p>Intuitively, parse exhaustion is <b>synchonous</b> if it occurs at a location where control would return to the user anyway, and asynchronous otherwise. More precisely, we say that parse exhaustion is <b>synchronous</b> if it occurs at a point when control would normally return from SLIF to the application, due to either</p>
+<ul> <li>the parse reaching end of string (EOS), or</li> <li>the occurrence of a parse event other than an exhaustion event.</li>
+</ul>
+<p>Marpa can be set up so that an event occurs on asynchronous exhaustion. Note that in The definition above the occurrence of an exhaustion event does not makes the parse exhaustion synchronous. This wording is chosen to avoid a paradox. If a parse exhaustion event could made exhaustion synchronous, then it <b>should not</b> occur, because parse exhaustion events only occur on asynchronous parse exhaustion. But if the parse exhaustion event did not occur, then the parse exhaustion would be asynchronous, so that then a parse exhaustion event <b>should</b> occur.</p>
+<p>In this document, an <b>exhaustion location</b> is a location at which parse exhaustion occurs.</p> <h2>Handling parse exhaustion</h2>
+<p>How parse exhaustion is handled depends on the setting of the SLIF's &quot;exhaustion&quot; recognizer setting. The value of this may be &quot;&quot;fatal&quot;&quot; or &quot;&quot;event&quot;&quot;. (&quot;&quot;fatal&quot;&quot; is the default.)</p>
+<p>Synchronous parse exhaustion is always ignored, regardless of the recognizer setting. No exhaustion event is triggered by synchronous parse exhaustion.</p>
+<p>If the &quot;exhaustion&quot; setting is &quot;&quot;fatal&quot;&quot;, asynchronous parse exhaustion is thrown as a fatal error. If the &quot;exhaustion&quot; setting is &quot;&quot;event&quot;&quot;, then an exhaustion event is triggered, returning control to the application. This is treated by the triggering method as a successful return.</p>
+<p>Note that the <b>lexeme_complete()</b>, and <b>lexeme_read()</b>, always ignore parse exhaustion, regardless of the &quot;exhaustion&quot; recognizer setting. This is because these methods read input only at a single location, so that every parse exhaustion is synchronous.</p> <h2>Detecting parse exhaustion</h2>
+<p>The return value of a reading method does not indicate whether exhaustion occurred or not. In most cases, you will either know from the the context whether the parse is exhausted, or you will not care. But what if you do not know and do care?</p>
+<p>Those applications that want to know whether a parse is exhausted or not can directly query parse exhaustion status with the exhausted() method. Even when parse exhaustion events are enabled, using the exhausted() method is the preferred method for detecting exhaustion, because it reports both asynchronous and synchronous parse exhaustion. Exhaustion events only trigger in cases of asynchronous parse exhaustion.</p> <h2>Exhaustion-conflicted</h2>
+<p>Exhaustion-conflicted applications are those which cannot be called exhaustion-loving or exhaustion-hating. This may be because their behavior is a combination of the two. But it may also be because the application's behavior is not known -- for example, while developing an application, it's convenient to assume that it is exhaustion-conflicted.</p>
+<p>The SLIF's behavior for exhaustion-conflicted applications has to be aimed at a &quot;lowest common denominator&quot;. It is also a good idea for a default to be a lowest common denominator and, by default, the SLIF assumes that an application is exhausted-conflicted. In fact, the default behavior on parse exhaustion usually works well enough that it does not need customizing.</p>
+<p>For a typical application without events, end of parse (EOP) is end of string (EOS). In this case exhaustion before EOS is a fatal error, which is usually what is desired. On return due to EOS, unless the application checks, it will not know whether exhaustion occurred, but usually it does not care. If the application does care, it can check for exhaustion explicitly.</p>
+<p>If the application uses events to signal EOP, the case is much the same. On return due to an event, the application will not know if exhaustion occurred, but usually it will not care. If the application does care, it can check for exhaustion explicitly.</p>
+<p>If the application uses events for other purposes, an event may &quot;hide&quot; exhaustion, so that it is not thrown as an error. Typically, an application will soon attempt to continue the reading of input, and when it does there will be a fatal error. An application which wants to know about exhaustion immediately, either to &quot;fast fail&quot; or for other reasons, can check for exhaustion explicitly every time an event triggers.</p> <h3>Exhaustion-loving</h3>
+<p>For an exhaustion-loving application, what was said for exhaustion-conflicted applications applies without change. Applications that consider it important to confirm that exhaustion did occur at EOP can check for exhaustion explicitly</p>
+<p>Some applications go beyond being exhaustion-loving, and want to use exhaustion to signal the EOP. These exhaustion-sensing applications are discussed below.</p> <h3>Exhaustion-hating</h3>
+<p>Exhaustion-hating applications are handled reasonably by the default behavior. Asynchronous exhaustion will be a fatal error. Synchronous exhaustion will cause failure at the next read, unless it happens at EOP. By default, exhaustion at EOP will go unreported but if an application really is exhaustion-hating, the parse will fail, and parse failure will certainly show up when the application tries to evaluate the parse.</p>
+<p>Exhaustion-hating applications, if they want to be stricter than this, can check for exhaustion explicitly whenever a reading method returns. A possible annoyance is that, depending where it happens, exhaustion may also cause the reading method to throw an exception. Applications which want more orthogonality in their exhaustion handling can enable exhaustion events, which will prevent exceptions being thrown due to parse exhaustion.</p> <h2>Exhaustion-sensing</h2>
+<p>Sometimes an application, rather than read an entire input, wants to find the longest occurrence starting at some location. (Lexers are typically applications of this kind.) Looking for exhaustion is one way to try to implement this kind of &quot;longest acceptable input stream&quot; search. But exhaustion-sensing is not necessarily the best way, or even a good way, to find the &quot;longest parse&quot;. Exhaustion may not happen until after last successful parse -- sometimes not until long after it. Completion parse events may be a cleaner way to deal with this.</p>
+<p>Applications which do want to use parse exhaustion as part of a strategy for finding the EOP can set the SLIF's &quot;exhaustion&quot; recognizer setting to &quot;&quot;event&quot;&quot;, so that a parse event occurs at parse exhaustion. When the event-triggering method returns, the application can then check for exhaustion explicitly.</p> <h2>Copyright and License</h2>
+<pre>  Copyright 2022 Jeffrey Kegler
+  This file is part of Marpa::R2.  Marpa::R2 is free software: you can
+  redistribute it and/or modify it under the terms of the GNU Lesser
+  General Public License as published by the Free Software Foundation,
+  either version 3 of the License, or (at your option) any later version.
+  Marpa::R2 is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+  Lesser General Public License for more details.
+  You should have received a copy of the GNU Lesser
+  General Public License along with Marpa::R2.  If not, see
+  http://www.gnu.org/licenses/.
+</pre>
