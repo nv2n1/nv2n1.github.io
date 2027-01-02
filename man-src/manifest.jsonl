@@ -116418,3 +116418,251 @@
 {"id": 411610, "section": "1", "name": "scc-osd-dialog", "url": "/docs/linux/man/1-scc-osd-dialog/", "title": "scc-osd-dialog(1)", "description": "scc-osd-dialog – on-screen dialog for sc-controller"}
 {"id": 411611, "section": "1", "name": "scc-osd-keyboard", "url": "/docs/linux/man/1-scc-osd-keyboard/", "title": "scc-osd-keyboard(1)", "description": "scc-osd-keyboard – on-screen keyboard for sc-controller"}
 {"id": 411612, "section": "1", "name": "scc", "url": "/docs/linux/man/1-scc/", "title": "scc(1)", "description": "scc – command-line interface for sc-controller"}
+{"id": 411613, "section": "5", "name": "firehol-accept", "url": "/docs/linux/man/5-firehol-accept/", "title": "firehol-accept(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411614, "section": "5", "name": "firehol-action", "url": "/docs/linux/man/5-firehol-action/", "title": "firehol-action(5)", "description": "firehol-action – set up custom filtering actions"}
+{"id": 411615, "section": "5", "name": "firehol-action4", "url": "/docs/linux/man/5-firehol-action4/", "title": "firehol-action4(5)", "description": "firehol-action – set up custom filtering actions"}
+{"id": 411616, "section": "5", "name": "firehol-action46", "url": "/docs/linux/man/5-firehol-action46/", "title": "firehol-action46(5)", "description": "firehol-action – set up custom filtering actions"}
+{"id": 411617, "section": "5", "name": "firehol-action6", "url": "/docs/linux/man/5-firehol-action6/", "title": "firehol-action6(5)", "description": "firehol-action – set up custom filtering actions"}
+{"id": 411618, "section": "5", "name": "firehol-actions", "url": "/docs/linux/man/5-firehol-actions/", "title": "firehol-actions(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411619, "section": "5", "name": "firehol-blacklist", "url": "/docs/linux/man/5-firehol-blacklist/", "title": "firehol-blacklist(5)", "description": "firehol-blacklist – set up a unidirectional or bidirectional blacklist"}
+{"id": 411620, "section": "5", "name": "firehol-both", "url": "/docs/linux/man/5-firehol-both/", "title": "firehol-both(5)", "description": "firehol-modifiers – select IPv4 or IPv6 mode"}
+{"id": 411621, "section": "5", "name": "firehol-classify", "url": "/docs/linux/man/5-firehol-classify/", "title": "firehol-classify(5)", "description": "firehol-classify – classify traffic for traffic shaping tools"}
+{"id": 411622, "section": "5", "name": "firehol-client", "url": "/docs/linux/man/5-firehol-client/", "title": "firehol-client(5)", "description": "firehol-client – client command"}
+{"id": 411623, "section": "5", "name": "firehol-client4", "url": "/docs/linux/man/5-firehol-client4/", "title": "firehol-client4(5)", "description": "firehol-client – client command"}
+{"id": 411624, "section": "5", "name": "firehol-client46", "url": "/docs/linux/man/5-firehol-client46/", "title": "firehol-client46(5)", "description": "firehol-client – client command"}
+{"id": 411625, "section": "5", "name": "firehol-client6", "url": "/docs/linux/man/5-firehol-client6/", "title": "firehol-client6(5)", "description": "firehol-client – client command"}
+{"id": 411626, "section": "5", "name": "firehol-conf", "url": "/docs/linux/man/5-firehol-conf/", "title": "firehol-conf(5)", "description": "firehol.conf – FireHOL configuration"}
+{"id": 411627, "section": "5", "name": "firehol-connmark", "url": "/docs/linux/man/5-firehol-connmark/", "title": "firehol-connmark(5)", "description": "firehol-connmark – set a stateful mark from the connmark group"}
+{"id": 411628, "section": "5", "name": "firehol-connmark4", "url": "/docs/linux/man/5-firehol-connmark4/", "title": "firehol-connmark4(5)", "description": "firehol-connmark – set a stateful mark from the connmark group"}
+{"id": 411629, "section": "5", "name": "firehol-connmark46", "url": "/docs/linux/man/5-firehol-connmark46/", "title": "firehol-connmark46(5)", "description": "firehol-connmark – set a stateful mark from the connmark group"}
+{"id": 411630, "section": "5", "name": "firehol-connmark6", "url": "/docs/linux/man/5-firehol-connmark6/", "title": "firehol-connmark6(5)", "description": "firehol-connmark – set a stateful mark from the connmark group"}
+{"id": 411631, "section": "5", "name": "firehol-cthelper", "url": "/docs/linux/man/5-firehol-cthelper/", "title": "firehol-cthelper(5)", "description": "firehol-cthelper – control connection tracking helpers"}
+{"id": 411632, "section": "5", "name": "firehol-cthelper4", "url": "/docs/linux/man/5-firehol-cthelper4/", "title": "firehol-cthelper4(5)", "description": "firehol-cthelper – control connection tracking helpers"}
+{"id": 411633, "section": "5", "name": "firehol-cthelper46", "url": "/docs/linux/man/5-firehol-cthelper46/", "title": "firehol-cthelper46(5)", "description": "firehol-cthelper – control connection tracking helpers"}
+{"id": 411634, "section": "5", "name": "firehol-cthelper6", "url": "/docs/linux/man/5-firehol-cthelper6/", "title": "firehol-cthelper6(5)", "description": "firehol-cthelper – control connection tracking helpers"}
+{"id": 411635, "section": "5", "name": "firehol-custom", "url": "/docs/linux/man/5-firehol-custom/", "title": "firehol-custom(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411636, "section": "5", "name": "firehol-defaults-conf", "url": "/docs/linux/man/5-firehol-defaults-conf/", "title": "firehol-defaults-conf(5)", "description": "firehol-defaults.conf – control variables for FireHOL"}
+{"id": 411637, "section": "5", "name": "firehol-deny", "url": "/docs/linux/man/5-firehol-deny/", "title": "firehol-deny(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411638, "section": "5", "name": "firehol-dnat", "url": "/docs/linux/man/5-firehol-dnat/", "title": "firehol-dnat(5)", "description": "firehol-nat – set up NAT and port redirections"}
+{"id": 411639, "section": "5", "name": "firehol-dport", "url": "/docs/linux/man/5-firehol-dport/", "title": "firehol-dport(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411640, "section": "5", "name": "firehol-drop", "url": "/docs/linux/man/5-firehol-drop/", "title": "firehol-drop(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411641, "section": "5", "name": "firehol-dscp", "url": "/docs/linux/man/5-firehol-dscp/", "title": "firehol-dscp(5)", "description": "firehol-dscp – set the DSCP field in the packet header"}
+{"id": 411642, "section": "5", "name": "firehol-dscp-param", "url": "/docs/linux/man/5-firehol-dscp-param/", "title": "firehol-dscp-param(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411643, "section": "5", "name": "firehol-dst", "url": "/docs/linux/man/5-firehol-dst/", "title": "firehol-dst(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411644, "section": "5", "name": "firehol-dst4", "url": "/docs/linux/man/5-firehol-dst4/", "title": "firehol-dst4(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411645, "section": "5", "name": "firehol-dst6", "url": "/docs/linux/man/5-firehol-dst6/", "title": "firehol-dst6(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411646, "section": "5", "name": "firehol-dsttype", "url": "/docs/linux/man/5-firehol-dsttype/", "title": "firehol-dsttype(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411647, "section": "5", "name": "firehol-gid", "url": "/docs/linux/man/5-firehol-gid/", "title": "firehol-gid(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411648, "section": "5", "name": "firehol-group", "url": "/docs/linux/man/5-firehol-group/", "title": "firehol-group(5)", "description": "firehol-group – group commands with common options"}
+{"id": 411649, "section": "5", "name": "firehol-inface", "url": "/docs/linux/man/5-firehol-inface/", "title": "firehol-inface(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411650, "section": "5", "name": "firehol-interface", "url": "/docs/linux/man/5-firehol-interface/", "title": "firehol-interface(5)", "description": "firehol-interface – interface definition"}
+{"id": 411651, "section": "5", "name": "firehol-interface4", "url": "/docs/linux/man/5-firehol-interface4/", "title": "firehol-interface4(5)", "description": "firehol-interface – interface definition"}
+{"id": 411652, "section": "5", "name": "firehol-interface46", "url": "/docs/linux/man/5-firehol-interface46/", "title": "firehol-interface46(5)", "description": "firehol-interface – interface definition"}
+{"id": 411653, "section": "5", "name": "firehol-interface6", "url": "/docs/linux/man/5-firehol-interface6/", "title": "firehol-interface6(5)", "description": "firehol-interface – interface definition"}
+{"id": 411654, "section": "5", "name": "firehol-ip6tables", "url": "/docs/linux/man/5-firehol-ip6tables/", "title": "firehol-ip6tables(5)", "description": "firehol-iptables – include custom iptables commands"}
+{"id": 411655, "section": "5", "name": "firehol-ipset", "url": "/docs/linux/man/5-firehol-ipset/", "title": "firehol-ipset(5)", "description": "firehol-ipset – configure ipsets"}
+{"id": 411656, "section": "5", "name": "firehol-iptables", "url": "/docs/linux/man/5-firehol-iptables/", "title": "firehol-iptables(5)", "description": "firehol-iptables – include custom iptables commands"}
+{"id": 411657, "section": "5", "name": "firehol-iptrap", "url": "/docs/linux/man/5-firehol-iptrap/", "title": "firehol-iptrap(5)", "description": "firehol-iptrap – dynamically put IP addresses in an ipset"}
+{"id": 411658, "section": "5", "name": "firehol-iptrap4", "url": "/docs/linux/man/5-firehol-iptrap4/", "title": "firehol-iptrap4(5)", "description": "firehol-iptrap – dynamically put IP addresses in an ipset"}
+{"id": 411659, "section": "5", "name": "firehol-iptrap6", "url": "/docs/linux/man/5-firehol-iptrap6/", "title": "firehol-iptrap6(5)", "description": "firehol-iptrap – dynamically put IP addresses in an ipset"}
+{"id": 411660, "section": "5", "name": "firehol-ipuntrap", "url": "/docs/linux/man/5-firehol-ipuntrap/", "title": "firehol-ipuntrap(5)", "description": "firehol-iptrap – dynamically put IP addresses in an ipset"}
+{"id": 411661, "section": "5", "name": "firehol-ipuntrap4", "url": "/docs/linux/man/5-firehol-ipuntrap4/", "title": "firehol-ipuntrap4(5)", "description": "firehol-iptrap – dynamically put IP addresses in an ipset"}
+{"id": 411662, "section": "5", "name": "firehol-ipuntrap6", "url": "/docs/linux/man/5-firehol-ipuntrap6/", "title": "firehol-ipuntrap6(5)", "description": "firehol-iptrap – dynamically put IP addresses in an ipset"}
+{"id": 411663, "section": "5", "name": "firehol-ipv4", "url": "/docs/linux/man/5-firehol-ipv4/", "title": "firehol-ipv4(5)", "description": "firehol-modifiers – select IPv4 or IPv6 mode"}
+{"id": 411664, "section": "5", "name": "firehol-ipv6", "url": "/docs/linux/man/5-firehol-ipv6/", "title": "firehol-ipv6(5)", "description": "firehol-modifiers – select IPv4 or IPv6 mode"}
+{"id": 411665, "section": "5", "name": "firehol-log", "url": "/docs/linux/man/5-firehol-log/", "title": "firehol-log(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411666, "section": "5", "name": "firehol-loglimit", "url": "/docs/linux/man/5-firehol-loglimit/", "title": "firehol-loglimit(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411667, "section": "5", "name": "firehol-mac", "url": "/docs/linux/man/5-firehol-mac/", "title": "firehol-mac(5)", "description": "firehol-mac – ensure source IP and source MAC address match"}
+{"id": 411668, "section": "5", "name": "firehol-mac-param", "url": "/docs/linux/man/5-firehol-mac-param/", "title": "firehol-mac-param(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411669, "section": "5", "name": "firehol-mark", "url": "/docs/linux/man/5-firehol-mark/", "title": "firehol-mark(5)", "description": "firehol-mark – set a stateful mark from the usermark group"}
+{"id": 411670, "section": "5", "name": "firehol-mark-param", "url": "/docs/linux/man/5-firehol-mark-param/", "title": "firehol-mark-param(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411671, "section": "5", "name": "firehol-mark4", "url": "/docs/linux/man/5-firehol-mark4/", "title": "firehol-mark4(5)", "description": "firehol-mark – set a stateful mark from the usermark group"}
+{"id": 411672, "section": "5", "name": "firehol-mark46", "url": "/docs/linux/man/5-firehol-mark46/", "title": "firehol-mark46(5)", "description": "firehol-mark – set a stateful mark from the usermark group"}
+{"id": 411673, "section": "5", "name": "firehol-mark6", "url": "/docs/linux/man/5-firehol-mark6/", "title": "firehol-mark6(5)", "description": "firehol-mark – set a stateful mark from the usermark group"}
+{"id": 411674, "section": "5", "name": "firehol-masquerade", "url": "/docs/linux/man/5-firehol-masquerade/", "title": "firehol-masquerade(5)", "description": "firehol-masquerade – set up masquerading (NAT) on an interface"}
+{"id": 411675, "section": "5", "name": "firehol-modifiers", "url": "/docs/linux/man/5-firehol-modifiers/", "title": "firehol-modifiers(5)", "description": "firehol-modifiers – select IPv4 or IPv6 mode"}
+{"id": 411676, "section": "5", "name": "firehol-nat", "url": "/docs/linux/man/5-firehol-nat/", "title": "firehol-nat(5)", "description": "firehol-nat – set up NAT and port redirections"}
+{"id": 411677, "section": "5", "name": "firehol-outface", "url": "/docs/linux/man/5-firehol-outface/", "title": "firehol-outface(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411678, "section": "5", "name": "firehol-params", "url": "/docs/linux/man/5-firehol-params/", "title": "firehol-params(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411679, "section": "5", "name": "firehol-physin", "url": "/docs/linux/man/5-firehol-physin/", "title": "firehol-physin(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411680, "section": "5", "name": "firehol-physout", "url": "/docs/linux/man/5-firehol-physout/", "title": "firehol-physout(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411681, "section": "5", "name": "firehol-policy", "url": "/docs/linux/man/5-firehol-policy/", "title": "firehol-policy(5)", "description": "firehol-policy – set default action for an interface or router"}
+{"id": 411682, "section": "5", "name": "firehol-protection", "url": "/docs/linux/man/5-firehol-protection/", "title": "firehol-protection(5)", "description": "firehol-protection – add extra protections to a definition"}
+{"id": 411683, "section": "5", "name": "firehol-proto", "url": "/docs/linux/man/5-firehol-proto/", "title": "firehol-proto(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411684, "section": "5", "name": "firehol-proxy", "url": "/docs/linux/man/5-firehol-proxy/", "title": "firehol-proxy(5)", "description": "firehol-proxy – set up a transparent TCP, HTTP or squid proxy"}
+{"id": 411685, "section": "5", "name": "firehol-redirect", "url": "/docs/linux/man/5-firehol-redirect/", "title": "firehol-redirect(5)", "description": "firehol-nat – set up NAT and port redirections"}
+{"id": 411686, "section": "5", "name": "firehol-reject", "url": "/docs/linux/man/5-firehol-reject/", "title": "firehol-reject(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411687, "section": "5", "name": "firehol-return", "url": "/docs/linux/man/5-firehol-return/", "title": "firehol-return(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411688, "section": "5", "name": "firehol-route4", "url": "/docs/linux/man/5-firehol-route4/", "title": "firehol-route4(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411689, "section": "5", "name": "firehol-route46", "url": "/docs/linux/man/5-firehol-route46/", "title": "firehol-route46(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411690, "section": "5", "name": "firehol-route6", "url": "/docs/linux/man/5-firehol-route6/", "title": "firehol-route6(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411691, "section": "5", "name": "firehol-router", "url": "/docs/linux/man/5-firehol-router/", "title": "firehol-router(5)", "description": "firehol-router – create a router definition"}
+{"id": 411692, "section": "5", "name": "firehol-router4", "url": "/docs/linux/man/5-firehol-router4/", "title": "firehol-router4(5)", "description": "firehol-router – create a router definition"}
+{"id": 411693, "section": "5", "name": "firehol-router46", "url": "/docs/linux/man/5-firehol-router46/", "title": "firehol-router46(5)", "description": "firehol-router – create a router definition"}
+{"id": 411694, "section": "5", "name": "firehol-router6", "url": "/docs/linux/man/5-firehol-router6/", "title": "firehol-router6(5)", "description": "firehol-router – create a router definition"}
+{"id": 411695, "section": "5", "name": "firehol-server", "url": "/docs/linux/man/5-firehol-server/", "title": "firehol-server(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411696, "section": "5", "name": "firehol-server4", "url": "/docs/linux/man/5-firehol-server4/", "title": "firehol-server4(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411697, "section": "5", "name": "firehol-server46", "url": "/docs/linux/man/5-firehol-server46/", "title": "firehol-server46(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411698, "section": "5", "name": "firehol-server6", "url": "/docs/linux/man/5-firehol-server6/", "title": "firehol-server6(5)", "description": "firehol-server – server, route commands: accept requests to a service"}
+{"id": 411699, "section": "5", "name": "firehol-services", "url": "/docs/linux/man/5-firehol-services/", "title": "firehol-services(5)", "description": "firehol-services – FireHOL services list"}
+{"id": 411700, "section": "5", "name": "firehol-snat", "url": "/docs/linux/man/5-firehol-snat/", "title": "firehol-snat(5)", "description": "firehol-nat – set up NAT and port redirections"}
+{"id": 411701, "section": "5", "name": "firehol-sport", "url": "/docs/linux/man/5-firehol-sport/", "title": "firehol-sport(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411702, "section": "5", "name": "firehol-src", "url": "/docs/linux/man/5-firehol-src/", "title": "firehol-src(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411703, "section": "5", "name": "firehol-src4", "url": "/docs/linux/man/5-firehol-src4/", "title": "firehol-src4(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411704, "section": "5", "name": "firehol-src6", "url": "/docs/linux/man/5-firehol-src6/", "title": "firehol-src6(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411705, "section": "5", "name": "firehol-srctype", "url": "/docs/linux/man/5-firehol-srctype/", "title": "firehol-srctype(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411706, "section": "5", "name": "firehol-synproxy", "url": "/docs/linux/man/5-firehol-synproxy/", "title": "firehol-synproxy(5)", "description": "firehol-synproxy – configure synproxy"}
+{"id": 411707, "section": "5", "name": "firehol-synproxy4", "url": "/docs/linux/man/5-firehol-synproxy4/", "title": "firehol-synproxy4(5)", "description": "firehol-synproxy – configure synproxy"}
+{"id": 411708, "section": "5", "name": "firehol-synproxy6", "url": "/docs/linux/man/5-firehol-synproxy6/", "title": "firehol-synproxy6(5)", "description": "firehol-synproxy – configure synproxy"}
+{"id": 411709, "section": "5", "name": "firehol-tarpit", "url": "/docs/linux/man/5-firehol-tarpit/", "title": "firehol-tarpit(5)", "description": "firehol-actions – actions for rules"}
+{"id": 411710, "section": "5", "name": "firehol-tcpmss", "url": "/docs/linux/man/5-firehol-tcpmss/", "title": "firehol-tcpmss(5)", "description": "firehol-tcpmss – set the MSS of TCP SYN packets for routers"}
+{"id": 411711, "section": "5", "name": "firehol-tos", "url": "/docs/linux/man/5-firehol-tos/", "title": "firehol-tos(5)", "description": "firehol-tos – set the Type of Service (TOS) of packets"}
+{"id": 411712, "section": "5", "name": "firehol-tos-param", "url": "/docs/linux/man/5-firehol-tos-param/", "title": "firehol-tos-param(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411713, "section": "5", "name": "firehol-tosfix", "url": "/docs/linux/man/5-firehol-tosfix/", "title": "firehol-tosfix(5)", "description": "firehol-tosfix – apply suggested TOS values to packets"}
+{"id": 411714, "section": "5", "name": "firehol-transparent_proxy", "url": "/docs/linux/man/5-firehol-transparent_proxy/", "title": "firehol-transparent_proxy(5)", "description": "firehol-proxy – set up a transparent TCP, HTTP or squid proxy"}
+{"id": 411715, "section": "5", "name": "firehol-transparent_squid", "url": "/docs/linux/man/5-firehol-transparent_squid/", "title": "firehol-transparent_squid(5)", "description": "firehol-proxy – set up a transparent TCP, HTTP or squid proxy"}
+{"id": 411716, "section": "5", "name": "firehol-uid", "url": "/docs/linux/man/5-firehol-uid/", "title": "firehol-uid(5)", "description": "firehol-params – optional rule parameters"}
+{"id": 411717, "section": "5", "name": "firehol-variables", "url": "/docs/linux/man/5-firehol-variables/", "title": "firehol-variables(5)", "description": "firehol-defaults.conf – control variables for FireHOL"}
+{"id": 411718, "section": "5", "name": "firehol-version", "url": "/docs/linux/man/5-firehol-version/", "title": "firehol-version(5)", "description": "firehol-version – set version number of configuration file"}
+{"id": 411719, "section": "5", "name": "forktracer-conf", "url": "/docs/linux/man/5-forktracer-conf/", "title": "forktracer.conf(5)", "description": "forktracer.conf – apt-forktracer configuration file"}
+{"id": 411720, "section": "5", "name": "ftp-proxy-conf", "url": "/docs/linux/man/5-ftp-proxy-conf/", "title": "ftp-proxy.conf(5)", "description": "ftp-proxy.conf – configuration file for FTP-Proxy"}
+{"id": 411721, "section": "5", "name": "fuzzel-ini", "url": "/docs/linux/man/5-fuzzel-ini/", "title": "fuzzel.ini(5)", "description": "fuzzel.ini – configuration file for fuzzel(1)"}
+{"id": 411722, "section": "5", "name": "galileorc", "url": "/docs/linux/man/5-galileorc/", "title": "galileorc(5)", "description": "galileorc – configuration files for the galileo Fitbit synchronization utility"}
+{"id": 411723, "section": "5", "name": "git-debrebase", "url": "/docs/linux/man/5-git-debrebase/", "title": "git-debrebase(5)", "description": "git-debrebase – git data model for Debian packaging"}
+{"id": 411724, "section": "5", "name": "gnunet-conf", "url": "/docs/linux/man/5-gnunet-conf/", "title": "gnunet.conf(5)", "description": "gnunet.conf – GNUnet configuration file"}
+{"id": 411725, "section": "5", "name": "grossd-conf", "url": "/docs/linux/man/5-grossd-conf/", "title": "grossd.conf(5)", "description": "grossd.conf – Greylisting of Suspicious Sources daemon configuration file"}
+{"id": 411726, "section": "5", "name": "hdup-conf", "url": "/docs/linux/man/5-hdup-conf/", "title": "hdup.conf(5)", "description": "hdup.conf – the hdup configuration file"}
+{"id": 411727, "section": "5", "name": "horst-conf", "url": "/docs/linux/man/5-horst-conf/", "title": "horst.conf(5)", "description": "horst.conf – configuration file for horst(8)"}
+{"id": 411728, "section": "5", "name": "ibm_hosts", "url": "/docs/linux/man/5-ibm_hosts/", "title": "ibm_hosts(5)", "description": "ibm_hosts – host database for x3270 and c3270"}
+{"id": 411729, "section": "5", "name": "iked-conf", "url": "/docs/linux/man/5-iked-conf/", "title": "iked.conf(5)", "description": "iked.conf – IKEv2 configuration file"}
+{"id": 411730, "section": "5", "name": "inetsim-conf", "url": "/docs/linux/man/5-inetsim-conf/", "title": "inetsim.conf(5)", "description": "inetsim.conf – Configuration file for INetSim"}
+{"id": 411731, "section": "5", "name": "inetutils-netrc", "url": "/docs/linux/man/5-inetutils-netrc/", "title": "inetutils-netrc(5)", "description": "netrc – user configuration for ftp"}
+{"id": 411732, "section": "5", "name": "ipahealthcheck-conf", "url": "/docs/linux/man/5-ipahealthcheck-conf/", "title": "ipahealthcheck.conf(5)", "description": "ipahealthcheck.conf – ipa-healthcheck configuration file"}
+{"id": 411733, "section": "5", "name": "ippl-conf", "url": "/docs/linux/man/5-ippl-conf/", "title": "ippl.conf(5)", "description": "ippl.conf – IP Protocols Logger configuration file"}
+{"id": 411734, "section": "5", "name": "iwgtk", "url": "/docs/linux/man/5-iwgtk/", "title": "iwgtk(5)", "description": "iwgtk – Configuration file"}
+{"id": 411735, "section": "5", "name": "ixfrdist-yml", "url": "/docs/linux/man/5-ixfrdist-yml/", "title": "ixfrdist.yml(5)", "description": "ixfrdist.yml – The ixfrdist configuration file"}
+{"id": 411736, "section": "5", "name": "kanshi", "url": "/docs/linux/man/5-kanshi/", "title": "kanshi(5)", "description": "kanshi – configuration file"}
+{"id": 411737, "section": "5", "name": "kdump-tools", "url": "/docs/linux/man/5-kdump-tools/", "title": "kdump-tools(5)", "description": "kdump-tools.conf – configuration file for the kdump-tools init script"}
+{"id": 411738, "section": "5", "name": "khard-conf", "url": "/docs/linux/man/5-khard-conf/", "title": "khard.conf(5)", "description": "khard.conf – configuration file for khard"}
+{"id": 411739, "section": "5", "name": "kitty-conf", "url": "/docs/linux/man/5-kitty-conf/", "title": "kitty.conf(5)", "description": "kitty.conf – Configuration file for kitty"}
+{"id": 411740, "section": "5", "name": "lcagentrc", "url": "/docs/linux/man/5-lcagentrc/", "title": "lcagentrc(5)", "description": "lcagentrc – lcagent rcfile"}
+{"id": 411741, "section": "5", "name": "lgrindef", "url": "/docs/linux/man/5-lgrindef/", "title": "lgrindef(5)", "description": "lgrindef – LGrind's language definition data base"}
+{"id": 411742, "section": "5", "name": "llgalrc", "url": "/docs/linux/man/5-llgalrc/", "title": "llgalrc(5)", "description": "llgalrc – Configuration file for llgal"}
+{"id": 411743, "section": "5", "name": "lsmboxrc", "url": "/docs/linux/man/5-lsmboxrc/", "title": "lsmboxrc(5)", "description": "lsmboxrc – configuration file for lsmbox"}
+{"id": 411744, "section": "5", "name": "macipgw-conf", "url": "/docs/linux/man/5-macipgw-conf/", "title": "macipgw.conf(5)", "description": "macipgw – MacIP Gateway Daemon"}
+{"id": 411745, "section": "5", "name": "manderlbot-conf", "url": "/docs/linux/man/5-manderlbot-conf/", "title": "manderlbot.conf(5)", "description": "manderlbot.conf – Configuring the manderlbot IRC robot."}
+{"id": 411746, "section": "5", "name": "matrix-conf", "url": "/docs/linux/man/5-matrix-conf/", "title": "matrix.conf(5)", "description": "matrix.conf – matrix.pl configuration file"}
+{"id": 411747, "section": "5", "name": "mdnsd-service", "url": "/docs/linux/man/5-mdnsd-service/", "title": "mdnsd.service(5)", "description": "mdnsd.service – mdnsd service configuration file"}
+{"id": 411748, "section": "5", "name": "mfsgui-cfg", "url": "/docs/linux/man/5-mfsgui-cfg/", "title": "mfsgui.cfg(5)", "description": "mfsgui.cfg – main configuration file for mfsgui"}
+{"id": 411749, "section": "5", "name": "mfsmetalogger-cfg", "url": "/docs/linux/man/5-mfsmetalogger-cfg/", "title": "mfsmetalogger.cfg(5)", "description": "mfsmetalogger.cfg – configuration file for mfsmetalogger"}
+{"id": 411750, "section": "5", "name": "mpd_sima-cfg", "url": "/docs/linux/man/5-mpd_sima-cfg/", "title": "mpd_sima.cfg(5)", "description": "mpd_sima.cfg – mpd-sima configuration."}
+{"id": 411751, "section": "5", "name": "mustache", "url": "/docs/linux/man/5-mustache/", "title": "mustache(5)", "description": "mustache – Logic-less templates."}
+{"id": 411752, "section": "5", "name": "netrc-ssl", "url": "/docs/linux/man/5-netrc-ssl/", "title": "netrc-ssl(5)", "description": "netrc – user configuration for ftp"}
+{"id": 411753, "section": "5", "name": "netrikrc", "url": "/docs/linux/man/5-netrikrc/", "title": "netrikrc(5)", "description": "netrikrc – netrik configuration file"}
+{"id": 411754, "section": "5", "name": "npd6-conf", "url": "/docs/linux/man/5-npd6-conf/", "title": "npd6.conf(5)", "description": "npd6.conf – configuration file for neighbor proxy daemon ipv6 npd6"}
+{"id": 411755, "section": "5", "name": "nsca-ng-cfg", "url": "/docs/linux/man/5-nsca-ng-cfg/", "title": "nsca-ng.cfg(5)", "description": "nsca-ng.cfg – NSCA-ng server configuration file"}
+{"id": 411756, "section": "5", "name": "pipemixer-ini", "url": "/docs/linux/man/5-pipemixer-ini/", "title": "pipemixer.ini(5)", "description": "pipemixer.ini – configuration file for pipemixer(1)"}
+{"id": 411757, "section": "5", "name": "pkcs11sign-cnf", "url": "/docs/linux/man/5-pkcs11sign-cnf/", "title": "pkcs11sign.cnf(5)", "description": "pkcs11sign.cnf – Configuration for OpenSSL PKCS#11 sign provider module"}
+{"id": 411758, "section": "5", "name": "policyd-rate-limit-yaml", "url": "/docs/linux/man/5-policyd-rate-limit-yaml/", "title": "policyd-rate-limit.yaml(5)", "description": "policyd-rate-limit.yaml – policyd-rate-limit configuration parameters"}
+{"id": 411759, "section": "5", "name": "proxsmtpd-conf", "url": "/docs/linux/man/5-proxsmtpd-conf/", "title": "proxsmtpd.conf(5)", "description": "proxsmtpd.conf – the configuration file for proxsmtpd(8)"}
+{"id": 411760, "section": "5", "name": "pybugz-d", "url": "/docs/linux/man/5-pybugz-d/", "title": "pybugz.d(5)", "description": "pybugz.d – configuration files for pybugz"}
+{"id": 411761, "section": "5", "name": "r2test-conf", "url": "/docs/linux/man/5-r2test-conf/", "title": "r2test.conf(5)", "description": "r2test.conf – OpenR2 r2test program configuration file"}
+{"id": 411762, "section": "5", "name": "rc_keymap", "url": "/docs/linux/man/5-rc_keymap/", "title": "rc_keymap(5)", "description": "rc_keymap – toml file describing remote control keymap"}
+{"id": 411763, "section": "5", "name": "remotetrx-conf", "url": "/docs/linux/man/5-remotetrx-conf/", "title": "remotetrx.conf(5)", "description": "remotetrx.conf – Configuration file for the SvxLink remote transceiver server"}
+{"id": 411764, "section": "5", "name": "saunafs-uraft-cfg", "url": "/docs/linux/man/5-saunafs-uraft-cfg/", "title": "saunafs-uraft.cfg(5)", "description": "saunafs-uraft.cfg – main configuration file for saunafs-uraft"}
+{"id": 411765, "section": "5", "name": "sbws-ini", "url": "/docs/linux/man/5-sbws-ini/", "title": "sbws.ini(5)", "description": "sbws.ini – Simple Bandwidth Scanner configuration"}
+{"id": 411766, "section": "5", "name": "scdoc", "url": "/docs/linux/man/5-scdoc/", "title": "scdoc(5)", "description": "scdoc – document format for writing manual pages"}
+{"id": 411767, "section": "5", "name": "send_nsca-cfg", "url": "/docs/linux/man/5-send_nsca-cfg/", "title": "send_nsca.cfg(5)", "description": "send_nsca.cfg – NSCA-ng client configuration file"}
+{"id": 411768, "section": "5", "name": "sidplayfp-ini", "url": "/docs/linux/man/5-sidplayfp-ini/", "title": "sidplayfp.ini(5)", "description": "sidplayfp.ini – Configuration file for sidplayfp(1)."}
+{"id": 411769, "section": "5", "name": "slurmdbd-conf", "url": "/docs/linux/man/5-slurmdbd-conf/", "title": "slurmdbd.conf(5)", "description": "slurmdbd.conf – Slurm Database Daemon (SlurmDBD) configuration file"}
+{"id": 411770, "section": "5", "name": "sniffit", "url": "/docs/linux/man/5-sniffit/", "title": "sniffit(5)", "description": "sniffit – configuration file for sniffit (name arbitrary)"}
+{"id": 411771, "section": "5", "name": "svxreflector-conf", "url": "/docs/linux/man/5-svxreflector-conf/", "title": "svxreflector.conf(5)", "description": "svxreflector.conf – Configuration file for the SvxReflector conference server audio reflector"}
+{"id": 411772, "section": "5", "name": "sxid-conf", "url": "/docs/linux/man/5-sxid-conf/", "title": "sxid.conf(5)", "description": "sxid.conf – configuration settings for sXid"}
+{"id": 411773, "section": "5", "name": "tcpspy-rules", "url": "/docs/linux/man/5-tcpspy-rules/", "title": "tcpspy.rules(5)", "description": "tcpspy.rules – configuration file for tcpspy"}
+{"id": 411774, "section": "5", "name": "terms", "url": "/docs/linux/man/5-terms/", "title": "terms(5)", "description": "terms – database of blessed terminals for xtermset."}
+{"id": 411775, "section": "5", "name": "thinkfan-conf", "url": "/docs/linux/man/5-thinkfan-conf/", "title": "thinkfan.conf(5)", "description": "thinkfan.conf – YAML-formatted config for thinkfan(1)"}
+{"id": 411776, "section": "5", "name": "thinkfan-conf-legacy", "url": "/docs/linux/man/5-thinkfan-conf-legacy/", "title": "thinkfan.conf.legacy(5)", "description": "thinkfan.conf.legacy – the old, backwards-compatible config syntax for thinkfan thinkfan(1)"}
+{"id": 411777, "section": "5", "name": "tlshd-conf", "url": "/docs/linux/man/5-tlshd-conf/", "title": "tlshd.conf(5)", "description": "tlshd.conf – tlshd configuration file"}
+{"id": 411778, "section": "5", "name": "tmispell-conf", "url": "/docs/linux/man/5-tmispell-conf/", "title": "tmispell.conf(5)", "description": "tmispell.conf – configuration file for tmispell"}
+{"id": 411779, "section": "5", "name": "tmpreaper-conf", "url": "/docs/linux/man/5-tmpreaper-conf/", "title": "tmpreaper.conf(5)", "description": "tmpreaper.conf – defines parameters for daily run of tmpreaper"}
+{"id": 411780, "section": "5", "name": "toolbox-conf", "url": "/docs/linux/man/5-toolbox-conf/", "title": "toolbox.conf(5)", "description": "toolbox.conf – Toolbox configuration file"}
+{"id": 411781, "section": "5", "name": "trackalert-conf", "url": "/docs/linux/man/5-trackalert-conf/", "title": "trackalert.conf(5)", "description": "trackalert.conf – configuration file for trackalert daemon"}
+{"id": 411782, "section": "5", "name": "unl0kr-conf", "url": "/docs/linux/man/5-unl0kr-conf/", "title": "unl0kr.conf(5)", "description": "UNL0KR – configuration file"}
+{"id": 411783, "section": "5", "name": "vfont2", "url": "/docs/linux/man/5-vfont2/", "title": "vfont2(5)", "description": "vfont2 – variable-size font format"}
+{"id": 411784, "section": "5", "name": "vgrabbj-conf", "url": "/docs/linux/man/5-vgrabbj-conf/", "title": "vgrabbj.conf(5)", "description": "vgrabbj.conf – configuration file for vgrabbj"}
+{"id": 411785, "section": "5", "name": "vmm-cfg", "url": "/docs/linux/man/5-vmm-cfg/", "title": "vmm.cfg(5)", "description": "vmm.cfg – configuration file for vmm"}
+{"id": 411786, "section": "5", "name": "vrfydmn_ldap", "url": "/docs/linux/man/5-vrfydmn_ldap/", "title": "vrfydmn_ldap(5)", "description": "vrfydmn_ldap – lookup RFC5322 From:-addresses in an LDAP database."}
+{"id": 411787, "section": "5", "name": "wlogout", "url": "/docs/linux/man/5-wlogout/", "title": "wlogout(5)", "description": "wlogout – layout file and options"}
+{"id": 411788, "section": "5", "name": "wmbiffrc", "url": "/docs/linux/man/5-wmbiffrc/", "title": "wmbiffrc(5)", "description": "wmbiffrc – configuration file for wmbiff(1)"}
+{"id": 411789, "section": "5", "name": "wmfrc", "url": "/docs/linux/man/5-wmfrc/", "title": "wmfrc(5)", "description": "wmfrc – Configuration file for wmf."}
+{"id": 411790, "section": "5", "name": "wob-ini", "url": "/docs/linux/man/5-wob-ini/", "title": "wob.ini(5)", "description": "wob.ini – wob configuration file"}
+{"id": 411791, "section": "5", "name": "ytfzf", "url": "/docs/linux/man/5-ytfzf/", "title": "ytfzf(5)", "description": "ytfzf – the configuration file for ytfzf."}
+{"id": 411792, "section": "6", "name": "amph", "url": "/docs/linux/man/6-amph/", "title": "amph(6)", "description": "amph – Exciting Jump'n run game that offers some unique visual effects"}
+{"id": 411793, "section": "6", "name": "amphetamine", "url": "/docs/linux/man/6-amphetamine/", "title": "amphetamine(6)", "description": "amph – Exciting Jump'n run game that offers some unique visual effects"}
+{"id": 411794, "section": "6", "name": "armagetronad-dedicated", "url": "/docs/linux/man/6-armagetronad-dedicated/", "title": "armagetronad-dedicated(6)", "description": "armagetronad-dedicated – an Armagetron Advanced dedicated game server"}
+{"id": 411795, "section": "6", "name": "armagetronad-dedicated-real", "url": "/docs/linux/man/6-armagetronad-dedicated-real/", "title": "armagetronad-dedicated.real(6)", "description": "armagetronad-dedicated – an Armagetron Advanced dedicated game server"}
+{"id": 411796, "section": "6", "name": "ascii-patrol", "url": "/docs/linux/man/6-ascii-patrol/", "title": "ascii-patrol(6)", "description": "asciipat – A retro ASCII art game inspired by Moon Patrol."}
+{"id": 411797, "section": "6", "name": "asciipat", "url": "/docs/linux/man/6-asciipat/", "title": "asciipat(6)", "description": "asciipat – A retro ASCII art game inspired by Moon Patrol."}
+{"id": 411798, "section": "6", "name": "biloba", "url": "/docs/linux/man/6-biloba/", "title": "biloba(6)", "description": "biloba – multiplayer strategy board game"}
+{"id": 411799, "section": "6", "name": "biloba-server", "url": "/docs/linux/man/6-biloba-server/", "title": "biloba-server(6)", "description": "biloba-server – multiplayer strategy board game server tool"}
+{"id": 411800, "section": "6", "name": "blocks-of-the-undead", "url": "/docs/linux/man/6-blocks-of-the-undead/", "title": "blocks-of-the-undead(6)", "description": "BlocksOfTheUndead – Tetris Attack clone with spooky undertones"}
+{"id": 411801, "section": "6", "name": "blocksoftheundead", "url": "/docs/linux/man/6-blocksoftheundead/", "title": "BlocksOfTheUndead(6)", "description": "BlocksOfTheUndead – Tetris Attack clone with spooky undertones"}
+{"id": 411802, "section": "6", "name": "caveexpress", "url": "/docs/linux/man/6-caveexpress/", "title": "caveexpress(6)", "description": "caveexpress – 2D platformer with physics-based gameplay"}
+{"id": 411803, "section": "6", "name": "caveexpress-editor", "url": "/docs/linux/man/6-caveexpress-editor/", "title": "caveexpress-editor(6)", "description": "caveexpress – 2D platformer with physics-based gameplay"}
+{"id": 411804, "section": "6", "name": "cavepacker", "url": "/docs/linux/man/6-cavepacker/", "title": "cavepacker(6)", "description": "cavepacker – Sokoban game"}
+{"id": 411805, "section": "6", "name": "cavepacker-editor", "url": "/docs/linux/man/6-cavepacker-editor/", "title": "cavepacker-editor(6)", "description": "cavepacker – Sokoban game"}
+{"id": 411806, "section": "6", "name": "cgoban", "url": "/docs/linux/man/6-cgoban/", "title": "cgoban(6)", "description": "cgoban – X11 Go Toolset"}
+{"id": 411807, "section": "6", "name": "cowsay", "url": "/docs/linux/man/6-cowsay/", "title": "cowsay(6)", "description": "cowsay/cowthink – configurable speaking/thinking cow (and a bit more)"}
+{"id": 411808, "section": "6", "name": "cowthink", "url": "/docs/linux/man/6-cowthink/", "title": "cowthink(6)", "description": "cowsay/cowthink – configurable speaking/thinking cow (and a bit more)"}
+{"id": 411809, "section": "6", "name": "crafty", "url": "/docs/linux/man/6-crafty/", "title": "crafty(6)", "description": "crafty – chess engine"}
+{"id": 411810, "section": "6", "name": "dealer", "url": "/docs/linux/man/6-dealer/", "title": "dealer(6)", "description": "dealer – bridge hand generator"}
+{"id": 411811, "section": "6", "name": "dealer-dpp", "url": "/docs/linux/man/6-dealer-dpp/", "title": "dealer.dpp(6)", "description": "dealer.dpp – preprocessor for dealer scripts"}
+{"id": 411812, "section": "6", "name": "dfrotz", "url": "/docs/linux/man/6-dfrotz/", "title": "dfrotz(6)", "description": "dfrotz – interpreter for Infocom and other Z-Machine games (dumb interface)"}
+{"id": 411813, "section": "6", "name": "dizzy", "url": "/docs/linux/man/6-dizzy/", "title": "dizzy(6)", "description": "dizzy – a graphics demo that makes you dizzy using rotating textures"}
+{"id": 411814, "section": "6", "name": "dmagnetic", "url": "/docs/linux/man/6-dmagnetic/", "title": "dMagnetic(6)", "description": "dMagnetic – A Magnetic Scrolls Interpreter"}
+{"id": 411815, "section": "6", "name": "dreamchess", "url": "/docs/linux/man/6-dreamchess/", "title": "dreamchess(6)", "description": "dreamchess – User interface for XBoard-compatible chess engines"}
+{"id": 411816, "section": "6", "name": "dreamer", "url": "/docs/linux/man/6-dreamer/", "title": "dreamer(6)", "description": "dreamer – An XBoard-compatible chess engine"}
+{"id": 411817, "section": "6", "name": "fizmo-console", "url": "/docs/linux/man/6-fizmo-console/", "title": "fizmo-console(6)", "description": "fizmo-console – bare-bone console implementation of the fizmo Z-Maschine Interpreter."}
+{"id": 411818, "section": "6", "name": "fizmo-console-launcher", "url": "/docs/linux/man/6-fizmo-console-launcher/", "title": "fizmo-console-launcher(6)", "description": "fizmo-console-launcher – helper script for launching fizmo-console as zcode-interpreter."}
+{"id": 411819, "section": "6", "name": "fizmo-ncursesw", "url": "/docs/linux/man/6-fizmo-ncursesw/", "title": "fizmo-ncursesw(6)", "description": "fizmo-ncursesw – wide-character-ncurses implementation of the fizmo Z-Machine Interpreter."}
+{"id": 411820, "section": "6", "name": "fizmo-ncursesw-launcher", "url": "/docs/linux/man/6-fizmo-ncursesw-launcher/", "title": "fizmo-ncursesw-launcher(6)", "description": "fizmo-ncursesw-launcher – helper script for launching fizmo-ncursesw as zcode-interpreter."}
+{"id": 411821, "section": "6", "name": "fizmo-sdl2", "url": "/docs/linux/man/6-fizmo-sdl2/", "title": "fizmo-sdl2(6)", "description": "fizmo-sdl2 – SDL2-based implementation of the fizmo Z-Machine Interpreter."}
+{"id": 411822, "section": "6", "name": "fizmo-sdl2-launcher", "url": "/docs/linux/man/6-fizmo-sdl2-launcher/", "title": "fizmo-sdl2-launcher(6)", "description": "fizmo-sdl2-launcher – helper script for launching fizmo-sdl2 as zcode-interpreter."}
+{"id": 411823, "section": "6", "name": "freespace2-launcher", "url": "/docs/linux/man/6-freespace2-launcher/", "title": "freespace2-launcher(6)", "description": "wxlauncher – launcher for the Freespace 2 Source Code Project"}
+{"id": 411824, "section": "6", "name": "frotz", "url": "/docs/linux/man/6-frotz/", "title": "frotz(6)", "description": "frotz – interpreter for Infocom and other Z-Machine games"}
+{"id": 411825, "section": "6", "name": "gbnclient", "url": "/docs/linux/man/6-gbnclient/", "title": "gbnclient(6)", "description": "gbnclient – GNOME client for Batalla Naval"}
+{"id": 411826, "section": "6", "name": "gbnrobot", "url": "/docs/linux/man/6-gbnrobot/", "title": "gbnrobot(6)", "description": "gbnrobot – GNOME AI client for Batalla Naval"}
+{"id": 411827, "section": "6", "name": "gbnserver", "url": "/docs/linux/man/6-gbnserver/", "title": "gbnserver(6)", "description": "gbnserver – GNOME server for Batalla Naval"}
+{"id": 411828, "section": "6", "name": "grab_cgoban", "url": "/docs/linux/man/6-grab_cgoban/", "title": "grab_cgoban(6)", "description": "grab_cgoban – take a snapshot of a cgoban board"}
+{"id": 411829, "section": "6", "name": "grhino", "url": "/docs/linux/man/6-grhino/", "title": "grhino(6)", "description": "grhino – othello/reversi boardgame"}
+{"id": 411830, "section": "6", "name": "gtp-rhino", "url": "/docs/linux/man/6-gtp-rhino/", "title": "gtp-rhino(6)", "description": "gtp-rhino – GTP Frontend for Rhino"}
+{"id": 411831, "section": "6", "name": "heroes", "url": "/docs/linux/man/6-heroes/", "title": "heroes(6)", "description": "Heroes – a game like Nibbles or Tron, just better"}
+{"id": 411832, "section": "6", "name": "heroeslvl", "url": "/docs/linux/man/6-heroeslvl/", "title": "heroeslvl(6)", "description": "heroeslvl – inspect Heroes' level files"}
+{"id": 411833, "section": "6", "name": "lincity", "url": "/docs/linux/man/6-lincity/", "title": "lincity(6)", "description": "lincity, xlincity – a city/country simulation game."}
+{"id": 411834, "section": "6", "name": "liquidwar", "url": "/docs/linux/man/6-liquidwar/", "title": "liquidwar(6)", "description": "liquidwar – a unique multiplayer wargame"}
+{"id": 411835, "section": "6", "name": "liquidwar-mapgen", "url": "/docs/linux/man/6-liquidwar-mapgen/", "title": "liquidwar-mapgen(6)", "description": "liquidwar – a unique multiplayer wargame"}
+{"id": 411836, "section": "6", "name": "liquidwar-server", "url": "/docs/linux/man/6-liquidwar-server/", "title": "liquidwar-server(6)", "description": "liquidwar – a unique multiplayer wargame"}
+{"id": 411837, "section": "6", "name": "ls", "url": "/docs/linux/man/6-ls/", "title": "LS(6)", "description": "LS – display animations aimed to correct users who accidentally enter LS instead of ls."}
+{"id": 411838, "section": "6", "name": "matanza", "url": "/docs/linux/man/6-matanza/", "title": "matanza(6)", "description": "matanza – space war multiuser ascii game"}
+{"id": 411839, "section": "6", "name": "matanza-ai", "url": "/docs/linux/man/6-matanza-ai/", "title": "matanza-ai(6)", "description": "matanza-ai – Execute a Matanza Artificial Inteligence from FILE"}
+{"id": 411840, "section": "6", "name": "netris", "url": "/docs/linux/man/6-netris/", "title": "netris(6)", "description": "netris – networked version of tetris"}
+{"id": 411841, "section": "6", "name": "netris-sample-robot", "url": "/docs/linux/man/6-netris-sample-robot/", "title": "netris-sample-robot(6)", "description": "netris-sample-robot – sample robot for netris"}
+{"id": 411842, "section": "6", "name": "pacman4console", "url": "/docs/linux/man/6-pacman4console/", "title": "pacman4console(6)", "description": "pacman4console – console based pacman game"}
+{"id": 411843, "section": "6", "name": "reminiscence", "url": "/docs/linux/man/6-reminiscence/", "title": "reminiscence(6)", "description": "reminiscence – a wrapper around rs with changed defaults"}
+{"id": 411844, "section": "6", "name": "ricochet", "url": "/docs/linux/man/6-ricochet/", "title": "ricochet(6)", "description": "ricochet – client application for multi-player ricochet robots game"}
+{"id": 411845, "section": "6", "name": "rrserve", "url": "/docs/linux/man/6-rrserve/", "title": "rrserve(6)", "description": "rrserve – server application for multi-player ricochet robots game"}
+{"id": 411846, "section": "6", "name": "rs", "url": "/docs/linux/man/6-rs/", "title": "rs(6)", "description": "REminiscence – A free port of Flashback engine"}
+{"id": 411847, "section": "6", "name": "sgt-blackbox", "url": "/docs/linux/man/6-sgt-blackbox/", "title": "sgt-blackbox(6)", "description": "sgt-blackbox – Ball-finding puzzle"}
+{"id": 411848, "section": "6", "name": "sgt-bridges", "url": "/docs/linux/man/6-sgt-bridges/", "title": "sgt-bridges(6)", "description": "sgt-bridges – Bridge-placing puzzle"}
+{"id": 411849, "section": "6", "name": "sgt-cube", "url": "/docs/linux/man/6-sgt-cube/", "title": "sgt-cube(6)", "description": "sgt-cube – Rolling cube puzzle"}
+{"id": 411850, "section": "6", "name": "sgt-dominosa", "url": "/docs/linux/man/6-sgt-dominosa/", "title": "sgt-dominosa(6)", "description": "sgt-dominosa – Domino tiling puzzle"}
+{"id": 411851, "section": "6", "name": "sgt-fifteen", "url": "/docs/linux/man/6-sgt-fifteen/", "title": "sgt-fifteen(6)", "description": "sgt-fifteen – Sliding block puzzle"}
+{"id": 411852, "section": "6", "name": "sgt-filling", "url": "/docs/linux/man/6-sgt-filling/", "title": "sgt-filling(6)", "description": "sgt-filling – Polyomino puzzle"}
+{"id": 411853, "section": "6", "name": "sgt-flip", "url": "/docs/linux/man/6-sgt-flip/", "title": "sgt-flip(6)", "description": "sgt-flip – Tile inversion puzzle"}
+{"id": 411854, "section": "6", "name": "sgt-flood", "url": "/docs/linux/man/6-sgt-flood/", "title": "sgt-flood(6)", "description": "sgt-flood – Flood-filling puzzle"}
+{"id": 411855, "section": "6", "name": "sgt-galaxies", "url": "/docs/linux/man/6-sgt-galaxies/", "title": "sgt-galaxies(6)", "description": "sgt-galaxies – Symmetric polyomino puzzle"}
+{"id": 411856, "section": "6", "name": "sgt-guess", "url": "/docs/linux/man/6-sgt-guess/", "title": "sgt-guess(6)", "description": "sgt-guess – Combination-guessing puzzle"}
+{"id": 411857, "section": "6", "name": "sgt-inertia", "url": "/docs/linux/man/6-sgt-inertia/", "title": "sgt-inertia(6)", "description": "sgt-inertia – Gem-collecting puzzle"}
+{"id": 411858, "section": "6", "name": "sgt-keen", "url": "/docs/linux/man/6-sgt-keen/", "title": "sgt-keen(6)", "description": "sgt-keen – Arithmetic Latin square puzzle"}
+{"id": 411859, "section": "6", "name": "sgt-lightup", "url": "/docs/linux/man/6-sgt-lightup/", "title": "sgt-lightup(6)", "description": "sgt-lightup – Light-bulb placing puzzle"}
+{"id": 411860, "section": "6", "name": "sgt-loopy", "url": "/docs/linux/man/6-sgt-loopy/", "title": "sgt-loopy(6)", "description": "sgt-loopy – Loop-drawing puzzle"}
