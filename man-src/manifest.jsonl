@@ -106578,3 +106578,207 @@
 {"id": 401770, "section": "3", "name": "soseparatorkit", "url": "/docs/linux/man/3-soseparatorkit/", "title": "SoSeparatorKit(3)", "description": "SoSeparatorKit – separator nodekit class"}
 {"id": 401771, "section": "3", "name": "sosfbitmask", "url": "/docs/linux/man/3-sosfbitmask/", "title": "SoSFBitMask(3)", "description": "SoSFBitMask – single-value field containing a set of bit flags"}
 {"id": 401772, "section": "3", "name": "sosfbool", "url": "/docs/linux/man/3-sosfbool/", "title": "SoSFBool(3)", "description": "SoSFBool – field containing a single boolean value"}
+{"id": 401773, "section": "5", "name": "lei-mail-formats", "url": "/docs/linux/man/5-lei-mail-formats/", "title": "lei-mail-formats(5)", "description": "lei-mail-formats – description of mail formats supported by lei"}
+{"id": 401774, "section": "5", "name": "lei-store-format", "url": "/docs/linux/man/5-lei-store-format/", "title": "lei-store-format(5)", "description": "lei-store-format – lei/store format description"}
+{"id": 401775, "section": "5", "name": "lltag_config", "url": "/docs/linux/man/5-lltag_config/", "title": "lltag_config(5)", "description": "config – Configuration file for lltag"}
+{"id": 401776, "section": "5", "name": "lltag_formats", "url": "/docs/linux/man/5-lltag_formats/", "title": "lltag_formats(5)", "description": "formats – Internal formats database file for lltag"}
+{"id": 401777, "section": "5", "name": "locatedb", "url": "/docs/linux/man/5-locatedb/", "title": "locatedb(5)", "description": "locatedb – front-compressed file name database"}
+{"id": 401778, "section": "5", "name": "lowdown", "url": "/docs/linux/man/5-lowdown/", "title": "lowdown(5)", "description": "lowdown – Markdown reference for lowdown"}
+{"id": 401779, "section": "5", "name": "lprint-conf", "url": "/docs/linux/man/5-lprint-conf/", "title": "lprint.conf(5)", "description": "lprint.conf – printer configuration file."}
+{"id": 401780, "section": "5", "name": "ltsp-conf", "url": "/docs/linux/man/5-ltsp-conf/", "title": "ltsp.conf(5)", "description": "ltsp.conf – client configuration file for LTSP"}
+{"id": 401781, "section": "5", "name": "lyskom", "url": "/docs/linux/man/5-lyskom/", "title": "lyskom(5)", "description": "lyskom – LysKOM database format"}
+{"id": 401782, "section": "5", "name": "maildir-courier", "url": "/docs/linux/man/5-maildir-courier/", "title": "maildir.courier(5)", "description": "maildir – E-mail directory"}
+{"id": 401783, "section": "5", "name": "mailfilterex", "url": "/docs/linux/man/5-mailfilterex/", "title": "mailfilterex(5)", "description": "mailfilterex – Mailfilter configuration file examples"}
+{"id": 401784, "section": "5", "name": "mailfilterrc", "url": "/docs/linux/man/5-mailfilterrc/", "title": "mailfilterrc(5)", "description": "mailfilterrc – Mailfilter configuration file"}
+{"id": 401785, "section": "5", "name": "makepkg-conf", "url": "/docs/linux/man/5-makepkg-conf/", "title": "makepkg.conf(5)", "description": "makepkg.conf – makepkg configuration file"}
+{"id": 401786, "section": "5", "name": "mako", "url": "/docs/linux/man/5-mako/", "title": "mako(5)", "description": "mako – configuration file"}
+{"id": 401787, "section": "5", "name": "mandos-clients-conf", "url": "/docs/linux/man/5-mandos-clients-conf/", "title": "mandos-clients.conf(5)", "description": "mandos-clients.conf – Configuration file for the Mandos server"}
+{"id": 401788, "section": "5", "name": "mandos-conf", "url": "/docs/linux/man/5-mandos-conf/", "title": "mandos.conf(5)", "description": "mandos.conf – Configuration file for the Mandos server"}
+{"id": 401789, "section": "5", "name": "mblaze-profile", "url": "/docs/linux/man/5-mblaze-profile/", "title": "mblaze-profile(5)", "description": "mblaze-profile – configuration of the mblaze message system"}
+{"id": 401790, "section": "5", "name": "mcxio", "url": "/docs/linux/man/5-mcxio/", "title": "mcxio(5)", "description": "mcxio – the format specifications for input and output in mcl-edge"}
+{"id": 401791, "section": "5", "name": "mdbcharsetlist", "url": "/docs/linux/man/5-mdbcharsetlist/", "title": "mdbCharsetList(5)", "description": "mdbCharsetList – List of character set definitions"}
+{"id": 401792, "section": "5", "name": "mdbcodinglist", "url": "/docs/linux/man/5-mdbcodinglist/", "title": "mdbCodingList(5)", "description": "mdbCodingList – List of coding system definitions"}
+{"id": 401793, "section": "5", "name": "mdbdir", "url": "/docs/linux/man/5-mdbdir/", "title": "mdbDir(5)", "description": "mdbDir – List of data in a database directory."}
+{"id": 401794, "section": "5", "name": "mdbflt", "url": "/docs/linux/man/5-mdbflt/", "title": "mdbFLT(5)", "description": "mdbFLT – Font Layout Table"}
+{"id": 401795, "section": "5", "name": "mdbfontencoding", "url": "/docs/linux/man/5-mdbfontencoding/", "title": "mdbFontEncoding(5)", "description": "mdbFontEncoding – Font Encoding"}
+{"id": 401796, "section": "5", "name": "mdbfontset", "url": "/docs/linux/man/5-mdbfontset/", "title": "mdbFontset(5)", "description": "mdbFontset – Fontset"}
+{"id": 401797, "section": "5", "name": "mdbfontsize", "url": "/docs/linux/man/5-mdbfontsize/", "title": "mdbFontSize(5)", "description": "mdbFontSize – Font Size"}
+{"id": 401798, "section": "5", "name": "mdbgeneral", "url": "/docs/linux/man/5-mdbgeneral/", "title": "mdbGeneral(5)", "description": "mdbGeneral – General Format"}
+{"id": 401799, "section": "5", "name": "mdbim", "url": "/docs/linux/man/5-mdbim/", "title": "mdbIM(5)", "description": "mdbIM – Input Method"}
+{"id": 401800, "section": "5", "name": "mdbtutorialim", "url": "/docs/linux/man/5-mdbtutorialim/", "title": "mdbTutorialIM(5)", "description": "mdbTutorialIM – Tutorial of input method"}
+{"id": 401801, "section": "5", "name": "merecat-conf", "url": "/docs/linux/man/5-merecat-conf/", "title": "merecat.conf(5)", "description": "merecat.conf – merecat httpd configuration file"}
+{"id": 401802, "section": "5", "name": "meson-build", "url": "/docs/linux/man/5-meson-build/", "title": "meson.build(5)", "description": "meson.build – a build system dsl"}
+{"id": 401803, "section": "5", "name": "mfsbdev-cfg", "url": "/docs/linux/man/5-mfsbdev-cfg/", "title": "mfsbdev.cfg(5)", "description": "mfsbdev.cfg – MooseFS block device daemon config file"}
+{"id": 401804, "section": "5", "name": "mfschunkserver-cfg", "url": "/docs/linux/man/5-mfschunkserver-cfg/", "title": "mfschunkserver.cfg(5)", "description": "mfschunkserver.cfg – main configuration file for mfschunkserver"}
+{"id": 401805, "section": "5", "name": "mfsexports-cfg", "url": "/docs/linux/man/5-mfsexports-cfg/", "title": "mfsexports.cfg(5)", "description": "mfsexports.cfg – MooseFS access control for mfsmounts"}
+{"id": 401806, "section": "5", "name": "mfshdd-cfg", "url": "/docs/linux/man/5-mfshdd-cfg/", "title": "mfshdd.cfg(5)", "description": "mfshdd.cfg – list of MooseFS storage directories for mfschunkserver"}
+{"id": 401807, "section": "5", "name": "mfsipmap-cfg", "url": "/docs/linux/man/5-mfsipmap-cfg/", "title": "mfsipmap.cfg(5)", "description": "mfsipmap.cfg – MooseFS chunkserver IP mappings"}
+{"id": 401808, "section": "5", "name": "mfsmaster-cfg", "url": "/docs/linux/man/5-mfsmaster-cfg/", "title": "mfsmaster.cfg(5)", "description": "mfsmaster.cfg – main configuration file for mfsmaster"}
+{"id": 401809, "section": "5", "name": "mfsmount-cfg", "url": "/docs/linux/man/5-mfsmount-cfg/", "title": "mfsmount.cfg(5)", "description": "mfsmount.cfg – MooseFS mount daemon config file"}
+{"id": 401810, "section": "5", "name": "mfstopology-cfg", "url": "/docs/linux/man/5-mfstopology-cfg/", "title": "mfstopology.cfg(5)", "description": "mfstopology.cfg – MooseFS network topology definitions"}
+{"id": 401811, "section": "5", "name": "midicsv", "url": "/docs/linux/man/5-midicsv/", "title": "midicsv(5)", "description": "midicsv – MIDI Comma-Separated Value (CSV) file format"}
+{"id": 401812, "section": "5", "name": "moduledtmfrepeater-conf", "url": "/docs/linux/man/5-moduledtmfrepeater-conf/", "title": "ModuleDtmfRepeater.conf(5)", "description": "ModuleDtmfRepeater.conf – Configuration file for the SvxLink server DTMF Repeater module"}
+{"id": 401813, "section": "5", "name": "moduleecholink-conf", "url": "/docs/linux/man/5-moduleecholink-conf/", "title": "ModuleEchoLink.conf(5)", "description": "ModuleEchoLink.conf – Configuration file for the SvxLink server EchoLink module"}
+{"id": 401814, "section": "5", "name": "modulefrn-conf", "url": "/docs/linux/man/5-modulefrn-conf/", "title": "ModuleFrn.conf(5)", "description": "ModuleFrn.conf – Configuration file for the SvxLink server Free Radio Network (FRN) module"}
+{"id": 401815, "section": "5", "name": "modulehelp-conf", "url": "/docs/linux/man/5-modulehelp-conf/", "title": "ModuleHelp.conf(5)", "description": "ModuleHelp.conf – Configuration file for the SvxLink server Help module"}
+{"id": 401816, "section": "5", "name": "moduleparrot-conf", "url": "/docs/linux/man/5-moduleparrot-conf/", "title": "ModuleParrot.conf(5)", "description": "ModuleParrot.conf – Configuration file for the SvxLink server Parrot module"}
+{"id": 401817, "section": "5", "name": "modulepropagationmonitor-conf", "url": "/docs/linux/man/5-modulepropagationmonitor-conf/", "title": "ModulePropagationMonitor.conf(5)", "description": "ModulePropagationMonitor.conf – Configuration file for the SvxLink server PropagationMonitor module"}
+{"id": 401818, "section": "5", "name": "moduleselcallenc-conf", "url": "/docs/linux/man/5-moduleselcallenc-conf/", "title": "ModuleSelCallEnc.conf(5)", "description": "ModuleSelCallEnc.conf – Configuration file for the SvxLink server SelCallEnc module"}
+{"id": 401819, "section": "5", "name": "modulesitestatus-conf", "url": "/docs/linux/man/5-modulesitestatus-conf/", "title": "ModuleSiteStatus.conf(5)", "description": "ModuleSiteStatus.conf – Configuration file for the SvxLink server Site status module"}
+{"id": 401820, "section": "5", "name": "moduletclvoicemail-conf", "url": "/docs/linux/man/5-moduletclvoicemail-conf/", "title": "ModuleTclVoiceMail.conf(5)", "description": "ModuleTclVoiceMail.conf – Configuration file for the SvxLink server TclVoiceMail module"}
+{"id": 401821, "section": "5", "name": "moduletrx-conf", "url": "/docs/linux/man/5-moduletrx-conf/", "title": "ModuleTrx.conf(5)", "description": "ModuleTrx.conf – Configuration file for the SvxLink transceiver control module"}
+{"id": 401822, "section": "5", "name": "moduletxfan-conf", "url": "/docs/linux/man/5-moduletxfan-conf/", "title": "ModuleTxFan.conf(5)", "description": "ModuleTxFan.conf – Configuration file for the SvxLink server Transmitter Fan module"}
+{"id": 401823, "section": "5", "name": "mpi-conf", "url": "/docs/linux/man/5-mpi-conf/", "title": "mpi.conf(5)", "description": "mpi.conf – Slurm configuration file to allow the configuration of MPI plugins."}
+{"id": 401824, "section": "5", "name": "mstpctl-utils-interfaces", "url": "/docs/linux/man/5-mstpctl-utils-interfaces/", "title": "mstpctl-utils-interfaces(5)", "description": "mstpctl-utils-interfaces – mstpctl-utils extensions for the interfaces(5) file format"}
+{"id": 401825, "section": "5", "name": "mta-sts-daemon-yml", "url": "/docs/linux/man/5-mta-sts-daemon-yml/", "title": "mta-sts-daemon.yml(5)", "description": "mta-sts-daemon.yml – configuration file for mta-sts-daemon"}
+{"id": 401826, "section": "5", "name": "mu-bookmarks", "url": "/docs/linux/man/5-mu-bookmarks/", "title": "mu-bookmarks(5)", "description": "mu-bookmarks – file with bookmarks (shortcuts) for mu search expressions"}
+{"id": 401827, "section": "5", "name": "namespace-yaml", "url": "/docs/linux/man/5-namespace-yaml/", "title": "namespace.yaml(5)", "description": "namespace.yaml – Slurm configuration file for the namespace/linux plugin"}
+{"id": 401828, "section": "5", "name": "nasd-conf", "url": "/docs/linux/man/5-nasd-conf/", "title": "nasd.conf(5)", "description": "nasd.conf – Configuration file for NAS servers."}
+{"id": 401829, "section": "5", "name": "netctl-profile", "url": "/docs/linux/man/5-netctl-profile/", "title": "netctl.profile(5)", "description": "netctl.profile – Profile options"}
+{"id": 401830, "section": "5", "name": "netinfo", "url": "/docs/linux/man/5-netinfo/", "title": "NetInfo(5)", "description": "NetInfo – Defines machine interfaces to register with AFS servers"}
+{"id": 401831, "section": "5", "name": "netrestrict", "url": "/docs/linux/man/5-netrestrict/", "title": "NetRestrict(5)", "description": "NetRestrict – Defines interfaces not to register with AFS servers"}
+{"id": 401832, "section": "5", "name": "nfsroot-conf", "url": "/docs/linux/man/5-nfsroot-conf/", "title": "nfsroot.conf(5)", "description": "nfsroot.conf – nfsroot configuration for FAI"}
+{"id": 401833, "section": "5", "name": "nids", "url": "/docs/linux/man/5-nids/", "title": "nids(5)", "description": "/etc/nids – The static lookup table for Lustre NIDs"}
+{"id": 401834, "section": "5", "name": "nix-profiles", "url": "/docs/linux/man/5-nix-profiles/", "title": "nix-profiles(5)", "description": "nix-profiles – Each of these symlinks is a root for the Nix garbage collector."}
+{"id": 401835, "section": "5", "name": "nix-conf", "url": "/docs/linux/man/5-nix-conf/", "title": "nix.conf(5)", "description": "nix.conf – Nix configuration file"}
+{"id": 401836, "section": "5", "name": "nng_aio", "url": "/docs/linux/man/5-nng_aio/", "title": "nng_aio(5)", "description": "nng_aio – asynchronous I/O handle"}
+{"id": 401837, "section": "5", "name": "nng_ctx", "url": "/docs/linux/man/5-nng_ctx/", "title": "nng_ctx(5)", "description": "nng_ctx – protocol context"}
+{"id": 401838, "section": "5", "name": "nng_dialer", "url": "/docs/linux/man/5-nng_dialer/", "title": "nng_dialer(5)", "description": "nng_dialer – dialer"}
+{"id": 401839, "section": "5", "name": "nng_duration", "url": "/docs/linux/man/5-nng_duration/", "title": "nng_duration(5)", "description": "nng_duration – relative time in milliseconds"}
+{"id": 401840, "section": "5", "name": "nng_iov", "url": "/docs/linux/man/5-nng_iov/", "title": "nng_iov(5)", "description": "nng_iov – scatter/gather element"}
+{"id": 401841, "section": "5", "name": "nng_ipc_options", "url": "/docs/linux/man/5-nng_ipc_options/", "title": "nng_ipc_options(5)", "description": "nng_ipc_options – IPC-specific options"}
+{"id": 401842, "section": "5", "name": "nng_listener", "url": "/docs/linux/man/5-nng_listener/", "title": "nng_listener(5)", "description": "nng_listener – listener"}
+{"id": 401843, "section": "5", "name": "nng_msg", "url": "/docs/linux/man/5-nng_msg/", "title": "nng_msg(5)", "description": "nng_msg – message"}
+{"id": 401844, "section": "5", "name": "nng_options", "url": "/docs/linux/man/5-nng_options/", "title": "nng_options(5)", "description": "nng_options – socket, dialer, listener, and pipe options"}
+{"id": 401845, "section": "5", "name": "nng_pipe", "url": "/docs/linux/man/5-nng_pipe/", "title": "nng_pipe(5)", "description": "nng_pipe – communications pipe"}
+{"id": 401846, "section": "5", "name": "nng_sockaddr", "url": "/docs/linux/man/5-nng_sockaddr/", "title": "nng_sockaddr(5)", "description": "nng_sockaddr – socket address"}
+{"id": 401847, "section": "5", "name": "nng_sockaddr_abstract", "url": "/docs/linux/man/5-nng_sockaddr_abstract/", "title": "nng_sockaddr_abstract(5)", "description": "nng_sockaddr_abstract – abstract IPC socket address"}
+{"id": 401848, "section": "5", "name": "nng_sockaddr_in", "url": "/docs/linux/man/5-nng_sockaddr_in/", "title": "nng_sockaddr_in(5)", "description": "nng_sockaddr_in – IPv4 socket address"}
+{"id": 401849, "section": "5", "name": "nng_sockaddr_in6", "url": "/docs/linux/man/5-nng_sockaddr_in6/", "title": "nng_sockaddr_in6(5)", "description": "nng_sockaddr_in6 – IPv6 socket address"}
+{"id": 401850, "section": "5", "name": "nng_sockaddr_inproc", "url": "/docs/linux/man/5-nng_sockaddr_inproc/", "title": "nng_sockaddr_inproc(5)", "description": "nng_sockaddr_inproc – inproc socket address"}
+{"id": 401851, "section": "5", "name": "nng_sockaddr_ipc", "url": "/docs/linux/man/5-nng_sockaddr_ipc/", "title": "nng_sockaddr_ipc(5)", "description": "nng_sockaddr_ipc – IPC socket address"}
+{"id": 401852, "section": "5", "name": "nng_sockaddr_zt", "url": "/docs/linux/man/5-nng_sockaddr_zt/", "title": "nng_sockaddr_zt(5)", "description": "nng_sockaddr_zt – ZeroTier socket address"}
+{"id": 401853, "section": "5", "name": "nng_socket", "url": "/docs/linux/man/5-nng_socket/", "title": "nng_socket(5)", "description": "nng_socket – socket handle"}
+{"id": 401854, "section": "5", "name": "nng_stat", "url": "/docs/linux/man/5-nng_stat/", "title": "nng_stat(5)", "description": "nng_stat – statistic"}
+{"id": 401855, "section": "5", "name": "nng_stream", "url": "/docs/linux/man/5-nng_stream/", "title": "nng_stream(5)", "description": "nng_stream – byte stream"}
+{"id": 401856, "section": "5", "name": "nng_stream_dialer", "url": "/docs/linux/man/5-nng_stream_dialer/", "title": "nng_stream_dialer(5)", "description": "nng_stream_dialer – byte stream dialer"}
+{"id": 401857, "section": "5", "name": "nng_stream_listener", "url": "/docs/linux/man/5-nng_stream_listener/", "title": "nng_stream_listener(5)", "description": "nng_stream_listener – byte stream listener"}
+{"id": 401858, "section": "5", "name": "nng_tcp_options", "url": "/docs/linux/man/5-nng_tcp_options/", "title": "nng_tcp_options(5)", "description": "nng_tcp_options – TCP-specific options"}
+{"id": 401859, "section": "5", "name": "nng_tls_config", "url": "/docs/linux/man/5-nng_tls_config/", "title": "nng_tls_config(5)", "description": "nng_tls_config – TLS configuration object"}
+{"id": 401860, "section": "5", "name": "nng_tls_engine", "url": "/docs/linux/man/5-nng_tls_engine/", "title": "nng_tls_engine(5)", "description": "nng_tls_engine – TLS engine implementation"}
+{"id": 401861, "section": "5", "name": "nng_tls_options", "url": "/docs/linux/man/5-nng_tls_options/", "title": "nng_tls_options(5)", "description": "nng_tls_options – TLS-specific options"}
+{"id": 401862, "section": "5", "name": "nng_url", "url": "/docs/linux/man/5-nng_url/", "title": "nng_url(5)", "description": "nng_url – Universal Resource Locator object"}
+{"id": 401863, "section": "5", "name": "noannounce-conf", "url": "/docs/linux/man/5-noannounce-conf/", "title": "noannounce.conf(5)", "description": "noannounce.conf – events not to be announced by OSD"}
+{"id": 401864, "section": "5", "name": "noauth", "url": "/docs/linux/man/5-noauth/", "title": "NoAuth(5)", "description": "NoAuth – Disables authorization checking"}
+{"id": 401865, "section": "5", "name": "notmuch-hooks", "url": "/docs/linux/man/5-notmuch-hooks/", "title": "notmuch-hooks(5)", "description": "notmuch-hooks – hooks for notmuch"}
+{"id": 401866, "section": "5", "name": "npm-shrinkwrap-json", "url": "/docs/linux/man/5-npm-shrinkwrap-json/", "title": "npm-shrinkwrap-json(5)", "description": "npm-shrinkwrap.json"}
+{"id": 401867, "section": "5", "name": "nxt-python-conf", "url": "/docs/linux/man/5-nxt-python-conf/", "title": "nxt-python.conf(5)", "description": "nxt-python.conf – NXT-Python configuration file"}
+{"id": 401868, "section": "5", "name": "oci-conf", "url": "/docs/linux/man/5-oci-conf/", "title": "oci.conf(5)", "description": "oci.conf – Slurm configuration file for containers."}
+{"id": 401869, "section": "5", "name": "oogl", "url": "/docs/linux/man/5-oogl/", "title": "oogl(5)", "description": "OOGL(5gv) OOGL(5gv)"}
+{"id": 401870, "section": "5", "name": "oomd-conf", "url": "/docs/linux/man/5-oomd-conf/", "title": "oomd.conf(5)", "description": "oomd.conf, oomd.conf.d – Global systemd-oomd configuration files"}
+{"id": 401871, "section": "5", "name": "oomd-conf-d", "url": "/docs/linux/man/5-oomd-conf-d/", "title": "oomd.conf.d(5)", "description": "oomd.conf, oomd.conf.d – Global systemd-oomd configuration files"}
+{"id": 401872, "section": "5", "name": "opendkim-conf", "url": "/docs/linux/man/5-opendkim-conf/", "title": "opendkim.conf(5)", "description": "opendkim.conf – Configuration file for opendkim"}
+{"id": 401873, "section": "5", "name": "opendmarc-conf", "url": "/docs/linux/man/5-opendmarc-conf/", "title": "opendmarc.conf(5)", "description": "opendmarc.conf – Configuration file for opendmarc"}
+{"id": 401874, "section": "5", "name": "optimise", "url": "/docs/linux/man/5-optimise/", "title": "optimise(5)", "description": "optimise – output data file formats"}
+{"id": 401875, "section": "5", "name": "org-freedesktop-home1", "url": "/docs/linux/man/5-org-freedesktop-home1/", "title": "org.freedesktop.home1(5)", "description": "org.freedesktop.home1 – The D-Bus interface of systemd-homed"}
+{"id": 401876, "section": "5", "name": "org-freedesktop-oom1", "url": "/docs/linux/man/5-org-freedesktop-oom1/", "title": "org.freedesktop.oom1(5)", "description": "org.freedesktop.oom1 – The D-Bus interface of systemd-oomd"}
+{"id": 401877, "section": "5", "name": "org-nvmexpress-stac", "url": "/docs/linux/man/5-org-nvmexpress-stac/", "title": "org.nvmexpress.stac(5)", "description": "org.nvmexpress.stac – DBus interface"}
+{"id": 401878, "section": "5", "name": "org-nvmexpress-stac-debug", "url": "/docs/linux/man/5-org-nvmexpress-stac-debug/", "title": "org.nvmexpress.stac.debug(5)", "description": "org.nvmexpress.stac.debug – DBus interface"}
+{"id": 401879, "section": "5", "name": "org-nvmexpress-staf", "url": "/docs/linux/man/5-org-nvmexpress-staf/", "title": "org.nvmexpress.staf(5)", "description": "org.nvmexpress.staf – DBus interface"}
+{"id": 401880, "section": "5", "name": "org-nvmexpress-staf-debug", "url": "/docs/linux/man/5-org-nvmexpress-staf-debug/", "title": "org.nvmexpress.staf.debug(5)", "description": "org.nvmexpress.staf.debug – DBus interface"}
+{"id": 401881, "section": "5", "name": "orpierc", "url": "/docs/linux/man/5-orpierc/", "title": "orpierc(5)", "description": "orpierc – is the configuration textfile for the orpie(1) console calculator."}
+{"id": 401882, "section": "5", "name": "osmium-file-formats", "url": "/docs/linux/man/5-osmium-file-formats/", "title": "osmium-file-formats(5)", "description": "osmium-file-formats – OSM file formats known to Osmium"}
+{"id": 401883, "section": "5", "name": "osmium-index-types", "url": "/docs/linux/man/5-osmium-index-types/", "title": "osmium-index-types(5)", "description": "osmium-index-types – Index types used to store node locations"}
+{"id": 401884, "section": "5", "name": "osmium-output-headers", "url": "/docs/linux/man/5-osmium-output-headers/", "title": "osmium-output-headers(5)", "description": "osmium-output-headers – Header options that can be set on output files"}
+{"id": 401885, "section": "5", "name": "ostree-repo", "url": "/docs/linux/man/5-ostree-repo/", "title": "ostree.repo(5)", "description": "ostree.repo – OSTree repository configuration and layout"}
+{"id": 401886, "section": "5", "name": "ostree-repo-config", "url": "/docs/linux/man/5-ostree-repo-config/", "title": "ostree.repo-config(5)", "description": "ostree.repo-config – OSTree repository configuration"}
+{"id": 401887, "section": "5", "name": "output", "url": "/docs/linux/man/5-output/", "title": "output(5)", "description": "output – output data file formats"}
+{"id": 401888, "section": "5", "name": "ovn-br", "url": "/docs/linux/man/5-ovn-br/", "title": "ovn-br(5)", "description": "ovn-bridge-controller – OVN_Bridge_Controller database schema"}
+{"id": 401889, "section": "5", "name": "ovn-ic-nb", "url": "/docs/linux/man/5-ovn-ic-nb/", "title": "ovn-ic-nb(5)", "description": "ovn-ic-nb – OVN_IC_Northbound database schema"}
+{"id": 401890, "section": "5", "name": "ovn-ic-sb", "url": "/docs/linux/man/5-ovn-ic-sb/", "title": "ovn-ic-sb(5)", "description": "ovn-ic-sb – OVN_IC_Southbound database schema"}
+{"id": 401891, "section": "5", "name": "ovn-nb", "url": "/docs/linux/man/5-ovn-nb/", "title": "ovn-nb(5)", "description": "ovn-nb – OVN_Northbound database schema"}
+{"id": 401892, "section": "5", "name": "ovn-sb", "url": "/docs/linux/man/5-ovn-sb/", "title": "ovn-sb(5)", "description": "ovn-sb – OVN_Southbound database schema"}
+{"id": 401893, "section": "5", "name": "owfs", "url": "/docs/linux/man/5-owfs/", "title": "owfs(5)", "description": "owfs.conf – owfs programs configuration file"}
+{"id": 401894, "section": "5", "name": "owfs-conf", "url": "/docs/linux/man/5-owfs-conf/", "title": "owfs.conf(5)", "description": "owfs.conf – owfs programs configuration file"}
+{"id": 401895, "section": "5", "name": "pacman-hooks", "url": "/docs/linux/man/5-pacman-hooks/", "title": "pacman-hooks(5)", "description": "alpm-hooks – alpm hook file format"}
+{"id": 401896, "section": "5", "name": "pacman-conf", "url": "/docs/linux/man/5-pacman-conf/", "title": "pacman.conf(5)", "description": "pacman.conf – pacman package manager configuration file"}
+{"id": 401897, "section": "5", "name": "pam_abl-conf", "url": "/docs/linux/man/5-pam_abl-conf/", "title": "pam_abl.conf(5)", "description": "pam_abl.conf – Configuration file for pam_abl PAM module."}
+{"id": 401898, "section": "5", "name": "partimagedusers", "url": "/docs/linux/man/5-partimagedusers/", "title": "partimagedusers(5)", "description": "partimagedusers – list of allowed users."}
+{"id": 401899, "section": "5", "name": "pbuilderrc", "url": "/docs/linux/man/5-pbuilderrc/", "title": "pbuilderrc(5)", "description": "pbuilderrc – configuration files for personal package builder"}
+{"id": 401900, "section": "5", "name": "pcp-htop", "url": "/docs/linux/man/5-pcp-htop/", "title": "pcp-htop(5)", "description": "pcp-htop – pcp-htop configuration file"}
+{"id": 401901, "section": "5", "name": "pdfpcrc", "url": "/docs/linux/man/5-pdfpcrc/", "title": "pdfpcrc(5)", "description": "pdfpcrc – pdfpc configuration file"}
+{"id": 401902, "section": "5", "name": "perditiondb", "url": "/docs/linux/man/5-perditiondb/", "title": "perditiondb(5)", "description": "perditiondb – perdition modular popmap support"}
+{"id": 401903, "section": "5", "name": "persistence-conf", "url": "/docs/linux/man/5-persistence-conf/", "title": "persistence.conf(5)", "description": "persistence.conf – Configuration file for persistence media in live-boot"}
+{"id": 401904, "section": "5", "name": "pg_autoctl", "url": "/docs/linux/man/5-pg_autoctl/", "title": "pg_autoctl(5)", "description": "pg_autoctl – pg_auto_failover Configuration"}
+{"id": 401905, "section": "5", "name": "pgagroal-conf", "url": "/docs/linux/man/5-pgagroal-conf/", "title": "pgagroal.conf(5)", "description": "pgagroal.conf – Main configuration file for pgagroal"}
+{"id": 401906, "section": "5", "name": "pgagroal_databases-conf", "url": "/docs/linux/man/5-pgagroal_databases-conf/", "title": "pgagroal_databases.conf(5)", "description": "pgagroal_databases.conf – Limits for databases, users or both for pgagroal"}
+{"id": 401907, "section": "5", "name": "pgagroal_hba-conf", "url": "/docs/linux/man/5-pgagroal_hba-conf/", "title": "pgagroal_hba.conf(5)", "description": "pgagroal_hba.conf – Host based access configuration file for pgagroal"}
+{"id": 401908, "section": "5", "name": "pgagroal_vault-conf", "url": "/docs/linux/man/5-pgagroal_vault-conf/", "title": "pgagroal_vault.conf(5)", "description": "pgagroal_vault.conf – Main configuration file for pgagroal-vault"}
+{"id": 401909, "section": "5", "name": "pgcopydb", "url": "/docs/linux/man/5-pgcopydb/", "title": "pgcopydb(5)", "description": "pgcopydb – pgcopydb"}
+{"id": 401910, "section": "5", "name": "phoc-gsettings", "url": "/docs/linux/man/5-phoc-gsettings/", "title": "phoc.gsettings(5)", "description": "phoc.gsettings – Gsettings used by phoc"}
+{"id": 401911, "section": "5", "name": "phoc-ini", "url": "/docs/linux/man/5-phoc-ini/", "title": "phoc.ini(5)", "description": "phoc.ini – Configuration file for phoc"}
+{"id": 401912, "section": "5", "name": "phosh-gsettings", "url": "/docs/linux/man/5-phosh-gsettings/", "title": "phosh.gsettings(5)", "description": "phosh.gsettings – GSettings used by phosh"}
+{"id": 401913, "section": "5", "name": "pkgbuild", "url": "/docs/linux/man/5-pkgbuild/", "title": "PKGBUILD(5)", "description": "PKGBUILD – Package build description file"}
+{"id": 401914, "section": "5", "name": "please-ini", "url": "/docs/linux/man/5-please-ini/", "title": "please.ini(5)", "description": "please.ini – configuration file for access"}
+{"id": 401915, "section": "5", "name": "plugin-runner-conf", "url": "/docs/linux/man/5-plugin-runner-conf/", "title": "plugin-runner.conf(5)", "description": "plugin-runner – Run Mandos plugins, pass data from first to succeed."}
+{"id": 401916, "section": "5", "name": "pmem_ctl", "url": "/docs/linux/man/5-pmem_ctl/", "title": "pmem_ctl(5)", "description": "ctl – interface for examination and modification of the library’s internal state."}
+{"id": 401917, "section": "5", "name": "policyd-spf-conf", "url": "/docs/linux/man/5-policyd-spf-conf/", "title": "policyd-spf.conf(5)", "description": "policyd-spf – policyd-spf python configuration parameters"}
+{"id": 401918, "section": "5", "name": "policyd-spf-peruser", "url": "/docs/linux/man/5-policyd-spf-peruser/", "title": "policyd-spf.peruser(5)", "description": "policyd-spf – policyd-spf python per-user configuration"}
+{"id": 401919, "section": "5", "name": "polybar", "url": "/docs/linux/man/5-polybar/", "title": "polybar(5)", "description": "polybar – configuration file for polybar(1)"}
+{"id": 401920, "section": "5", "name": "prdb-db0", "url": "/docs/linux/man/5-prdb-db0/", "title": "prdb.DB0(5)", "description": "prdb.DB0, prdb.DBSYS1 – Contain the Protection Database and associated log"}
+{"id": 401921, "section": "5", "name": "privatebin-conf", "url": "/docs/linux/man/5-privatebin-conf/", "title": "privatebin.conf(5)", "description": "privatebin.conf – privatebin CLI configuration file."}
+{"id": 401922, "section": "5", "name": "procmeterrc", "url": "/docs/linux/man/5-procmeterrc/", "title": "procmeterrc(5)", "description": "procmetetrc – The procmeterrc configuration file for procmeter3, procmeter3-xaw, gprocmeter3, procmeter3-gtk1, procmeter3-gtk2, procmeter3-gtk3, procmeter3-log and procmeter3-lcd programs."}
+{"id": 401923, "section": "5", "name": "procschema", "url": "/docs/linux/man/5-procschema/", "title": "procschema(5)", "description": "procschema – LAM process schema format"}
+{"id": 401924, "section": "5", "name": "protocols-cfg", "url": "/docs/linux/man/5-protocols-cfg/", "title": "protocols.cfg(5)", "description": "protocols.cfg – Configuration of TCP network services"}
+{"id": 401925, "section": "5", "name": "ptlog", "url": "/docs/linux/man/5-ptlog/", "title": "PtLog(5)", "description": "PtLog – Traces Protection Server operations"}
+{"id": 401926, "section": "5", "name": "public-inbox-config", "url": "/docs/linux/man/5-public-inbox-config/", "title": "public-inbox-config(5)", "description": "public-inbox-config – public-inbox config file description"}
+{"id": 401927, "section": "5", "name": "public-inbox-extindex-format", "url": "/docs/linux/man/5-public-inbox-extindex-format/", "title": "public-inbox-extindex-format(5)", "description": "public-inbox-extindex-format – external index format description"}
+{"id": 401928, "section": "5", "name": "public-inbox-v1-format", "url": "/docs/linux/man/5-public-inbox-v1-format/", "title": "public-inbox-v1-format(5)", "description": "public-inbox-v1-format – git repository and tree description (aka \"ssoma\")"}
+{"id": 401929, "section": "5", "name": "public-inbox-v2-format", "url": "/docs/linux/man/5-public-inbox-v2-format/", "title": "public-inbox-v2-format(5)", "description": "public-inbox-v2-format – structure of public inbox v2 archives"}
+{"id": 401930, "section": "5", "name": "pwaccessd-conf", "url": "/docs/linux/man/5-pwaccessd-conf/", "title": "pwaccessd.conf(5)", "description": "pwaccessd.conf – configuration file for pwaccessd"}
+{"id": 401931, "section": "5", "name": "ql2tpd-toml", "url": "/docs/linux/man/5-ql2tpd-toml/", "title": "ql2tpd.toml(5)", "description": "ql2tpd.toml – configuration file for ql2tpd"}
+{"id": 401932, "section": "5", "name": "quickemu_conf", "url": "/docs/linux/man/5-quickemu_conf/", "title": "quickemu_conf(5)", "description": "quickemu_conf – Options and parameters in the quickemu <vm>.conf"}
+{"id": 401933, "section": "5", "name": "radsecproxy-conf", "url": "/docs/linux/man/5-radsecproxy-conf/", "title": "radsecproxy.conf(5)", "description": "radsecproxy.conf – Radsec proxy configuration file"}
+{"id": 401934, "section": "5", "name": "raidfile-conf", "url": "/docs/linux/man/5-raidfile-conf/", "title": "raidfile.conf(5)", "description": "raidfile.conf – Userland RAID for Box Backup"}
+{"id": 401935, "section": "5", "name": "rcrc", "url": "/docs/linux/man/5-rcrc/", "title": "rcrc(5)", "description": "rcrc – configuration for rcm"}
+{"id": 401936, "section": "5", "name": "recap-conf", "url": "/docs/linux/man/5-recap-conf/", "title": "recap.conf(5)", "description": "recap.conf – recap configuration file"}
+{"id": 401937, "section": "5", "name": "recoll-conf", "url": "/docs/linux/man/5-recoll-conf/", "title": "recoll.conf(5)", "description": "recoll.conf – main personal configuration file for Recoll"}
+{"id": 401938, "section": "5", "name": "renderd-conf", "url": "/docs/linux/man/5-renderd-conf/", "title": "renderd.conf(5)", "description": "renderd.conf – Configuration file of rendering daemon for rendering OpenStreetMap tiles."}
+{"id": 401939, "section": "5", "name": "repart-d", "url": "/docs/linux/man/5-repart-d/", "title": "repart.d(5)", "description": "repart.d – Partition Definition Files for Automatic Boot-Time Repartitioning"}
+{"id": 401940, "section": "5", "name": "reportbug-conf", "url": "/docs/linux/man/5-reportbug-conf/", "title": "reportbug.conf(5)", "description": "reportbug.conf – The configuration file for reportbug"}
+{"id": 401941, "section": "5", "name": "resources-yaml", "url": "/docs/linux/man/5-resources-yaml/", "title": "resources.yaml(5)", "description": "resources.yaml – Slurm configuration file for the Hierarchical Resources (HRES)."}
+{"id": 401942, "section": "5", "name": "rgbasm", "url": "/docs/linux/man/5-rgbasm/", "title": "rgbasm(5)", "description": "rgbasm – language documentation"}
+{"id": 401943, "section": "5", "name": "rgbasm-old", "url": "/docs/linux/man/5-rgbasm-old/", "title": "rgbasm-old(5)", "description": "rgbasm-old – obsolete language documentation"}
+{"id": 401944, "section": "5", "name": "rgbds", "url": "/docs/linux/man/5-rgbds/", "title": "rgbds(5)", "description": "rgbds – object file format documentation"}
+{"id": 401945, "section": "5", "name": "rgblink", "url": "/docs/linux/man/5-rgblink/", "title": "rgblink(5)", "description": "rgblink – linker script file format"}
+{"id": 401946, "section": "5", "name": "rlprrc", "url": "/docs/linux/man/5-rlprrc/", "title": "rlprrc(5)", "description": "rlprrc – remote printing resource file"}
+{"id": 401947, "section": "5", "name": "rofi-actions", "url": "/docs/linux/man/5-rofi-actions/", "title": "rofi-actions(5)", "description": "rofi-actions – Custom commands following interaction with rofi menus"}
+{"id": 401948, "section": "5", "name": "rofi-debugging", "url": "/docs/linux/man/5-rofi-debugging/", "title": "rofi-debugging(5)", "description": "Debugging rofi."}
+{"id": 401949, "section": "5", "name": "rofi-dmenu", "url": "/docs/linux/man/5-rofi-dmenu/", "title": "rofi-dmenu(5)", "description": "rofi dmenu mode – Rofi dmenu emulation"}
+{"id": 401950, "section": "5", "name": "rofi-keys", "url": "/docs/linux/man/5-rofi-keys/", "title": "rofi-keys(5)", "description": "rofi keys – Rofi Key and Mouse bindings"}
+{"id": 401951, "section": "5", "name": "rofi-script", "url": "/docs/linux/man/5-rofi-script/", "title": "rofi-script(5)", "description": "rofi script mode – Rofi format for scriptable mode."}
+{"id": 401952, "section": "5", "name": "rofi-theme", "url": "/docs/linux/man/5-rofi-theme/", "title": "rofi-theme(5)", "description": "rofi-theme – Rofi theme format files"}
+{"id": 401953, "section": "5", "name": "rofi-thumbnails", "url": "/docs/linux/man/5-rofi-thumbnails/", "title": "rofi-thumbnails(5)", "description": "rofi-thumbnails – Rofi thumbnails system"}
+{"id": 401954, "section": "5", "name": "rplay-conf", "url": "/docs/linux/man/5-rplay-conf/", "title": "rplay.conf(5)", "description": "rplay.conf – rplay sound database"}
+{"id": 401955, "section": "5", "name": "rplay-helpers", "url": "/docs/linux/man/5-rplay-helpers/", "title": "rplay.helpers(5)", "description": "rplay.helpers – rplay helper applications"}
+{"id": 401956, "section": "5", "name": "rplay-hosts", "url": "/docs/linux/man/5-rplay-hosts/", "title": "rplay.hosts(5)", "description": "rplay.hosts – rplay host authentication database"}
+{"id": 401957, "section": "5", "name": "rplay-servers", "url": "/docs/linux/man/5-rplay-servers/", "title": "rplay.servers(5)", "description": "rplay.servers – rplay servers database"}
+{"id": 401958, "section": "5", "name": "rpm-filter-conf", "url": "/docs/linux/man/5-rpm-filter-conf/", "title": "rpm-filter.conf(5)", "description": "fapolicyd-filter.conf – fapolicyd filter configuration file"}
+{"id": 401959, "section": "5", "name": "rsbackup", "url": "/docs/linux/man/5-rsbackup/", "title": "rsbackup(5)", "description": "/etc/rsbackup/config – configuration for rsync-based backup utility"}
+{"id": 401960, "section": "5", "name": "runmirrors-conf", "url": "/docs/linux/man/5-runmirrors-conf/", "title": "runmirrors.conf(5)", "description": "runmirrors.conf – Configuration for runmirrors"}
+{"id": 401961, "section": "5", "name": "runmirrors-mirror", "url": "/docs/linux/man/5-runmirrors-mirror/", "title": "runmirrors.mirror(5)", "description": "runmirrors.mirror – Downstream mirror list for runmirrors"}
+{"id": 401962, "section": "5", "name": "rush-rc", "url": "/docs/linux/man/5-rush-rc/", "title": "rush.rc(5)", "description": "rush.rc – configuration rules for remote user shell"}
+{"id": 401963, "section": "5", "name": "salvage-fs", "url": "/docs/linux/man/5-salvage-fs/", "title": "SALVAGE.fs(5)", "description": "SALVAGE.fs – Triggers salvaging of AFS server partitions"}
+{"id": 401964, "section": "5", "name": "salvage-lock", "url": "/docs/linux/man/5-salvage-lock/", "title": "salvage.lock(5)", "description": "salvage.lock – Prevents multiple simultaneous salvage operations on a partition"}
+{"id": 401965, "section": "5", "name": "salvagelog", "url": "/docs/linux/man/5-salvagelog/", "title": "SalvageLog(5)", "description": "SalvageLog – Traces Salvager operations"}
+{"id": 401966, "section": "5", "name": "sbuild-conf", "url": "/docs/linux/man/5-sbuild-conf/", "title": "sbuild.conf(5)", "description": "sbuild.conf – configuration file for sbuild"}
+{"id": 401967, "section": "5", "name": "schroot-script-config", "url": "/docs/linux/man/5-schroot-script-config/", "title": "schroot-script-config(5)", "description": "schroot-script-config – schroot chroot setup script configuration"}
+{"id": 401968, "section": "5", "name": "schroot-setup", "url": "/docs/linux/man/5-schroot-setup/", "title": "schroot-setup(5)", "description": "schroot-setup – schroot chroot setup scripts"}
+{"id": 401969, "section": "5", "name": "schroot-conf", "url": "/docs/linux/man/5-schroot-conf/", "title": "schroot.conf(5)", "description": "schroot.conf – chroot definition file for schroot"}
+{"id": 401970, "section": "5", "name": "secsh", "url": "/docs/linux/man/5-secsh/", "title": "secsh(5)", "description": "secsh – the Secure Shell protocol"}
+{"id": 401971, "section": "5", "name": "service-policy-d", "url": "/docs/linux/man/5-service-policy-d/", "title": "service-policy.d(5)", "description": "/etc/service-policy.d/*.pol – configuration for policy-rc.d-declarative"}
+{"id": 401972, "section": "5", "name": "sfeed", "url": "/docs/linux/man/5-sfeed/", "title": "sfeed(5)", "description": "sfeed – feed format"}
+{"id": 401973, "section": "5", "name": "sfeedrc", "url": "/docs/linux/man/5-sfeedrc/", "title": "sfeedrc(5)", "description": "sfeedrc – sfeed_update(1) configuration file"}
+{"id": 401974, "section": "5", "name": "sfschunkserver-cfg", "url": "/docs/linux/man/5-sfschunkserver-cfg/", "title": "sfschunkserver.cfg(5)", "description": "sfschunkserver.cfg – main configuration file for *sfschunkserver*"}
+{"id": 401975, "section": "5", "name": "sfsexports-cfg", "url": "/docs/linux/man/5-sfsexports-cfg/", "title": "sfsexports.cfg(5)", "description": "sfsexports.cfg – SaunaFS access control for sfsmounts"}
+{"id": 401976, "section": "5", "name": "sfsglobaliolimits-cfg", "url": "/docs/linux/man/5-sfsglobaliolimits-cfg/", "title": "sfsglobaliolimits.cfg(5)", "description": "sfsglobaliolimits.cfg – global I/O limiting configuration"}
