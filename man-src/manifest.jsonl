@@ -110473,3 +110473,208 @@
 {"id": 405665, "section": "1", "name": "fvwm2-config", "url": "/docs/linux/man/1-fvwm2-config/", "title": "fvwm2-config(1)", "description": "fvwm-config – query an existing fvwm installation"}
 {"id": 405666, "section": "1", "name": "fvwm2-convert-2-6", "url": "/docs/linux/man/1-fvwm2-convert-2-6/", "title": "fvwm2-convert-2.6(1)", "description": "fvwm-convert-2.6 – convert fvwm 2.4.x configuration file to fvwm 2.6 style"}
 {"id": 405667, "section": "1", "name": "fvwm2", "url": "/docs/linux/man/1-fvwm2/", "title": "fvwm2(1)", "description": "Fvwm – F? Virtual Window Manager for X11"}
+{"id": 405668, "section": "1", "name": "fvwm2-menu-desktop", "url": "/docs/linux/man/1-fvwm2-menu-desktop/", "title": "fvwm2-menu-desktop(1)", "description": "fvwm2-menu-desktop – Reads XDG menu files and creates Fvwm menus"}
+{"id": 405669, "section": "1", "name": "fvwm2-menu-directory", "url": "/docs/linux/man/1-fvwm2-menu-directory/", "title": "fvwm2-menu-directory(1)", "description": "fvwm-menu-directory – builds a directory browsing menu for fvwm"}
+{"id": 405670, "section": "1", "name": "fvwm2-menu-headlines", "url": "/docs/linux/man/1-fvwm2-menu-headlines/", "title": "fvwm2-menu-headlines(1)", "description": "fvwm-menu-headlines – builds headlines menu definition for fvwm"}
+{"id": 405671, "section": "1", "name": "fvwm2-menu-xlock", "url": "/docs/linux/man/1-fvwm2-menu-xlock/", "title": "fvwm2-menu-xlock(1)", "description": "fvwm-menu-xlock – builds xlock menu definition for fvwm"}
+{"id": 405672, "section": "1", "name": "fvwm2-perllib", "url": "/docs/linux/man/1-fvwm2-perllib/", "title": "fvwm2-perllib(1)", "description": "fvwm-perllib – shows the documentation of the Fvwm Perl library"}
+{"id": 405673, "section": "1", "name": "fvwm2-root", "url": "/docs/linux/man/1-fvwm2-root/", "title": "fvwm2-root(1)", "description": "fvwm-root – Sets the root window of the current X display to image"}
+{"id": 405674, "section": "1", "name": "fvwm2animate", "url": "/docs/linux/man/1-fvwm2animate/", "title": "Fvwm2Animate(1)", "description": "FvwmAnimate – the fvwm animate module"}
+{"id": 405675, "section": "1", "name": "fvwm2auto", "url": "/docs/linux/man/1-fvwm2auto/", "title": "Fvwm2Auto(1)", "description": "FvwmAuto – the fvwm auto-raise module"}
+{"id": 405676, "section": "1", "name": "fvwm2backer", "url": "/docs/linux/man/1-fvwm2backer/", "title": "Fvwm2Backer(1)", "description": "FvwmBacker – the fvwm background changer module"}
+{"id": 405677, "section": "1", "name": "fvwm2banner", "url": "/docs/linux/man/1-fvwm2banner/", "title": "Fvwm2Banner(1)", "description": "FvwmBanner – the Fvwm Banner module"}
+{"id": 405678, "section": "1", "name": "fvwm2buttons", "url": "/docs/linux/man/1-fvwm2buttons/", "title": "Fvwm2Buttons(1)", "description": "FvwmButtons – the fvwm buttonbox module"}
+{"id": 405679, "section": "1", "name": "fvwm2command", "url": "/docs/linux/man/1-fvwm2command/", "title": "Fvwm2Command(1)", "description": "FvwmCommand – fvwm command external interface"}
+{"id": 405680, "section": "1", "name": "fvwm2console", "url": "/docs/linux/man/1-fvwm2console/", "title": "Fvwm2Console(1)", "description": "FvwmConsole – an fvwm command input interface"}
+{"id": 405681, "section": "1", "name": "fvwm2consolec-pl", "url": "/docs/linux/man/1-fvwm2consolec-pl/", "title": "Fvwm2ConsoleC.pl(1)", "description": "FvwmConsoleC.pl – Command editor for fvwm command input interface"}
+{"id": 405682, "section": "1", "name": "fvwm2cpp", "url": "/docs/linux/man/1-fvwm2cpp/", "title": "Fvwm2Cpp(1)", "description": "FvwmCpp – the Fvwm Cpp pre-processor"}
+{"id": 405683, "section": "1", "name": "fvwm2event", "url": "/docs/linux/man/1-fvwm2event/", "title": "Fvwm2Event(1)", "description": "FvwmEvent – the fvwm event module"}
+{"id": 405684, "section": "1", "name": "fvwm2form", "url": "/docs/linux/man/1-fvwm2form/", "title": "Fvwm2Form(1)", "description": "FvwmForm – input form module for Fvwm"}
+{"id": 405685, "section": "1", "name": "fvwm2iconman", "url": "/docs/linux/man/1-fvwm2iconman/", "title": "Fvwm2IconMan(1)", "description": "FvwmIconMan – an fvwm icon manager"}
+{"id": 405686, "section": "1", "name": "fvwm2ident", "url": "/docs/linux/man/1-fvwm2ident/", "title": "Fvwm2Ident(1)", "description": "FvwmIdent – the Fvwm identify-window module"}
+{"id": 405687, "section": "1", "name": "fvwm2m4", "url": "/docs/linux/man/1-fvwm2m4/", "title": "Fvwm2M4(1)", "description": "FvwmM4 – the fvwm M4 pre-processor"}
+{"id": 405688, "section": "1", "name": "fvwm2pager", "url": "/docs/linux/man/1-fvwm2pager/", "title": "Fvwm2Pager(1)", "description": "FvwmPager – the Fvwm Pager module"}
+{"id": 405689, "section": "1", "name": "fvwm2perl", "url": "/docs/linux/man/1-fvwm2perl/", "title": "Fvwm2Perl(1)", "description": "FvwmPerl – the fvwm perl manipulator and preprocessor"}
+{"id": 405690, "section": "1", "name": "fvwm2proxy", "url": "/docs/linux/man/1-fvwm2proxy/", "title": "Fvwm2Proxy(1)", "description": "FvwmProxy – the fvwm proxy module"}
+{"id": 405691, "section": "1", "name": "fvwm2rearrange", "url": "/docs/linux/man/1-fvwm2rearrange/", "title": "Fvwm2Rearrange(1)", "description": "FvwmRearrange – rearrange fvwm windows"}
+{"id": 405692, "section": "1", "name": "fvwm2script", "url": "/docs/linux/man/1-fvwm2script/", "title": "Fvwm2Script(1)", "description": "FvwmScript – module to build graphic user interface"}
+{"id": 405693, "section": "1", "name": "fvwm3-convert-2-6", "url": "/docs/linux/man/1-fvwm3-convert-2-6/", "title": "fvwm3-convert-2.6(1)", "description": "fvwm-convert-2.6 – convert fvwm 2.4.x configuration file to fvwm 2.6 style"}
+{"id": 405694, "section": "1", "name": "fvwm3-menu-desktop", "url": "/docs/linux/man/1-fvwm3-menu-desktop/", "title": "fvwm3-menu-desktop(1)", "description": "fvwm3-menu-desktop – Reads XDG menu files and creates Fvwm menus"}
+{"id": 405695, "section": "1", "name": "fvwm3-menu-directory", "url": "/docs/linux/man/1-fvwm3-menu-directory/", "title": "fvwm3-menu-directory(1)", "description": "fvwm-menu-directory – builds a directory browsing menu for fvwm"}
+{"id": 405696, "section": "1", "name": "fvwm3-menu-xlock", "url": "/docs/linux/man/1-fvwm3-menu-xlock/", "title": "fvwm3-menu-xlock(1)", "description": "fvwm-menu-xlock – builds xlock menu definition for fvwm"}
+{"id": 405697, "section": "1", "name": "fvwm3-perllib", "url": "/docs/linux/man/1-fvwm3-perllib/", "title": "fvwm3-perllib(1)", "description": "fvwm-perllib – shows the documentation of the Fvwm Perl library"}
+{"id": 405698, "section": "1", "name": "fvwm3-root", "url": "/docs/linux/man/1-fvwm3-root/", "title": "fvwm3-root(1)", "description": "fvwm-root – Sets the root window of the current X display to image"}
+{"id": 405699, "section": "1", "name": "fvwm3", "url": "/docs/linux/man/1-fvwm3/", "title": "fvwm3(1)", "description": "fvwm3 – F? Virtual Window Manager for X11"}
+{"id": 405700, "section": "1", "name": "fvwm3all", "url": "/docs/linux/man/1-fvwm3all/", "title": "fvwm3all(1)", "description": "fvwm3all – F? Virtual Window Manager for X11 - meta-man page"}
+{"id": 405701, "section": "1", "name": "fvwm3animate", "url": "/docs/linux/man/1-fvwm3animate/", "title": "Fvwm3Animate(1)", "description": "FvwmAnimate – the fvwm animate module"}
+{"id": 405702, "section": "1", "name": "fvwm3auto", "url": "/docs/linux/man/1-fvwm3auto/", "title": "Fvwm3Auto(1)", "description": "FvwmAuto – the fvwm auto-raise module"}
+{"id": 405703, "section": "1", "name": "fvwm3backer", "url": "/docs/linux/man/1-fvwm3backer/", "title": "Fvwm3Backer(1)", "description": "FvwmBacker – the fvwm background changer module"}
+{"id": 405704, "section": "1", "name": "fvwm3buttons", "url": "/docs/linux/man/1-fvwm3buttons/", "title": "Fvwm3Buttons(1)", "description": "FvwmButtons – the fvwm buttonbox module"}
+{"id": 405705, "section": "1", "name": "fvwm3command", "url": "/docs/linux/man/1-fvwm3command/", "title": "Fvwm3Command(1)", "description": "FvwmCommand – send commands to fvwm3."}
+{"id": 405706, "section": "1", "name": "fvwm3commands", "url": "/docs/linux/man/1-fvwm3commands/", "title": "fvwm3commands(1)", "description": "fvwm3commands – fvwm built-in commands"}
+{"id": 405707, "section": "1", "name": "fvwm3event", "url": "/docs/linux/man/1-fvwm3event/", "title": "Fvwm3Event(1)", "description": "FvwmEvent – the fvwm event module"}
+{"id": 405708, "section": "1", "name": "fvwm3form", "url": "/docs/linux/man/1-fvwm3form/", "title": "Fvwm3Form(1)", "description": "FvwmForm – input form module for Fvwm"}
+{"id": 405709, "section": "1", "name": "fvwm3iconman", "url": "/docs/linux/man/1-fvwm3iconman/", "title": "Fvwm3IconMan(1)", "description": "FvwmIconMan – an fvwm icon manager"}
+{"id": 405710, "section": "1", "name": "fvwm3ident", "url": "/docs/linux/man/1-fvwm3ident/", "title": "Fvwm3Ident(1)", "description": "FvwmIdent – the Fvwm identify-window module"}
+{"id": 405711, "section": "1", "name": "fvwm3menus", "url": "/docs/linux/man/1-fvwm3menus/", "title": "fvwm3menus(1)", "description": "fvwm3menus – fvwm menus"}
+{"id": 405712, "section": "1", "name": "fvwm3mfl", "url": "/docs/linux/man/1-fvwm3mfl/", "title": "Fvwm3MFL(1)", "description": "FvwmMFL – the Fvwm3 front-loader module"}
+{"id": 405713, "section": "1", "name": "fvwm3pager", "url": "/docs/linux/man/1-fvwm3pager/", "title": "Fvwm3Pager(1)", "description": "FvwmPager – The fvwm pager module"}
+{"id": 405714, "section": "1", "name": "fvwm3perl", "url": "/docs/linux/man/1-fvwm3perl/", "title": "Fvwm3Perl(1)", "description": "FvwmPerl – the fvwm perl manipulator and preprocessor"}
+{"id": 405715, "section": "1", "name": "fvwm3rearrange", "url": "/docs/linux/man/1-fvwm3rearrange/", "title": "Fvwm3Rearrange(1)", "description": "FvwmRearrange – rearrange fvwm windows"}
+{"id": 405716, "section": "1", "name": "fvwm3script", "url": "/docs/linux/man/1-fvwm3script/", "title": "Fvwm3Script(1)", "description": "FvwmScript – module to build graphic user interface"}
+{"id": 405717, "section": "1", "name": "fvwm3styles", "url": "/docs/linux/man/1-fvwm3styles/", "title": "fvwm3styles(1)", "description": "fvwm3styles – fvwm styles"}
+{"id": 405718, "section": "1", "name": "fvwmaudio1", "url": "/docs/linux/man/1-fvwmaudio1/", "title": "FvwmAudio1(1)", "description": "FvwmAudio – the FVWM Audio module"}
+{"id": 405719, "section": "1", "name": "fvwmauto1", "url": "/docs/linux/man/1-fvwmauto1/", "title": "FvwmAuto1(1)", "description": "FvwmAuto – the FVWM auto-raise module"}
+{"id": 405720, "section": "1", "name": "fvwmbacker1", "url": "/docs/linux/man/1-fvwmbacker1/", "title": "FvwmBacker1(1)", "description": "FvwmBacker – the FVWM background changer module"}
+{"id": 405721, "section": "1", "name": "fvwmbanner1", "url": "/docs/linux/man/1-fvwmbanner1/", "title": "FvwmBanner1(1)", "description": "FvwmBanner – the FVWM Banner"}
+{"id": 405722, "section": "1", "name": "fvwmclean1", "url": "/docs/linux/man/1-fvwmclean1/", "title": "FvwmClean1(1)", "description": "FvwmClean – the FVWM desktop clutter reduction module"}
+{"id": 405723, "section": "1", "name": "fvwmdebug1", "url": "/docs/linux/man/1-fvwmdebug1/", "title": "FvwmDebug1(1)", "description": "FvwmDebug – the FVWM module debugger"}
+{"id": 405724, "section": "1", "name": "fvwmiconbox1", "url": "/docs/linux/man/1-fvwmiconbox1/", "title": "FvwmIconBox1(1)", "description": "FvwmIconBox – the FVWM iconbox module"}
+{"id": 405725, "section": "1", "name": "fvwmident1", "url": "/docs/linux/man/1-fvwmident1/", "title": "FvwmIdent1(1)", "description": "FvwmIdent – the FVWM identify-window module"}
+{"id": 405726, "section": "1", "name": "fvwmpager1", "url": "/docs/linux/man/1-fvwmpager1/", "title": "FvwmPager1(1)", "description": "FvwmPager – the FVWM Pager module"}
+{"id": 405727, "section": "1", "name": "fvwmprompt", "url": "/docs/linux/man/1-fvwmprompt/", "title": "FvwmPrompt(1)", "description": "FvwmPrompt – a command-shell for fvwm3"}
+{"id": 405728, "section": "1", "name": "fvwmsave1", "url": "/docs/linux/man/1-fvwmsave1/", "title": "FvwmSave1(1)", "description": "FvwmSave – the FVWM desktop-layout saving module"}
+{"id": 405729, "section": "1", "name": "fvwmsavedesk1", "url": "/docs/linux/man/1-fvwmsavedesk1/", "title": "FvwmSaveDesk1(1)", "description": "FvwmSaveDesk – another FVWM desktop-layout saving module"}
+{"id": 405730, "section": "1", "name": "fvwmscroll1", "url": "/docs/linux/man/1-fvwmscroll1/", "title": "FvwmScroll1(1)", "description": "FvwmScroll – the FVWM scroll-bar module"}
+{"id": 405731, "section": "1", "name": "fvwmwinlist1", "url": "/docs/linux/man/1-fvwmwinlist1/", "title": "FvwmWinList1(1)", "description": "FvwmWinList – the FVWM window list module"}
+{"id": 405732, "section": "1", "name": "fweave", "url": "/docs/linux/man/1-fweave/", "title": "fweave(1)", "description": "ftangle,fweave – WEB processors for C, C++, Fortran, Ratfor, and TeX"}
+{"id": 405733, "section": "1", "name": "fweb", "url": "/docs/linux/man/1-fweb/", "title": "fweb(1)", "description": "ftangle,fweave – WEB processors for C, C++, Fortran, Ratfor, and TeX"}
+{"id": 405734, "section": "1", "name": "fy-compose", "url": "/docs/linux/man/1-fy-compose/", "title": "fy-compose(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405735, "section": "1", "name": "fy-dump", "url": "/docs/linux/man/1-fy-dump/", "title": "fy-dump(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405736, "section": "1", "name": "fy-filter", "url": "/docs/linux/man/1-fy-filter/", "title": "fy-filter(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405737, "section": "1", "name": "fy-join", "url": "/docs/linux/man/1-fy-join/", "title": "fy-join(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405738, "section": "1", "name": "fy-testsuite", "url": "/docs/linux/man/1-fy-testsuite/", "title": "fy-testsuite(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405739, "section": "1", "name": "fy-tool", "url": "/docs/linux/man/1-fy-tool/", "title": "fy-tool(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405740, "section": "1", "name": "fy-ypath", "url": "/docs/linux/man/1-fy-ypath/", "title": "fy-ypath(1)", "description": "fy-tool – fy-tool documentation"}
+{"id": 405741, "section": "1", "name": "g-lensfun-update-data", "url": "/docs/linux/man/1-g-lensfun-update-data/", "title": "g-lensfun-update-data(1)", "description": "g-lensfun-update-data – update Lensfun's database"}
+{"id": 405742, "section": "1", "name": "gaeval", "url": "/docs/linux/man/1-gaeval/", "title": "gaeval(1)", "description": "gaeval – calculate coverage and intergrity scores for gene models based on transcript alignments"}
+{"id": 405743, "section": "1", "name": "gainloss", "url": "/docs/linux/man/1-gainloss/", "title": "gainLoss(1)", "description": "gainLoss – Analysis of Phyletic Patterns in a Likelihood Framework"}
+{"id": 405744, "section": "1", "name": "gammareadfiles-csh", "url": "/docs/linux/man/1-gammareadfiles-csh/", "title": "gammaReadfiles.csh(1)", "description": "gammaReadfiles.csh – import form Gamma format"}
+{"id": 405745, "section": "1", "name": "gammastep-indicator", "url": "/docs/linux/man/1-gammastep-indicator/", "title": "gammastep-indicator(1)", "description": "gammastep – set color temperature of display according to time of day"}
+{"id": 405746, "section": "1", "name": "gammastep", "url": "/docs/linux/man/1-gammastep/", "title": "gammastep(1)", "description": "gammastep – set color temperature of display according to time of day"}
+{"id": 405747, "section": "1", "name": "gap-real", "url": "/docs/linux/man/1-gap-real/", "title": "gap.real(1)", "description": "GAP – Groups, Algorithms and Programming"}
+{"id": 405748, "section": "1", "name": "gap-tester", "url": "/docs/linux/man/1-gap-tester/", "title": "gap-tester(1)", "description": "gap-tester – Daemon D-Bus API test tool"}
+{"id": 405749, "section": "1", "name": "gap", "url": "/docs/linux/man/1-gap/", "title": "gap(1)", "description": "GAP – Groups, Algorithms and Programming"}
+{"id": 405750, "section": "1", "name": "gap2deb", "url": "/docs/linux/man/1-gap2deb/", "title": "gap2deb(1)", "description": "GAP2DEB – GAP package to Debian source package converter"}
+{"id": 405751, "section": "1", "name": "gap4", "url": "/docs/linux/man/1-gap4/", "title": "gap4(1)", "description": "gap4 – Genome Assembly Program (part of staden package)"}
+{"id": 405752, "section": "1", "name": "gap5", "url": "/docs/linux/man/1-gap5/", "title": "gap5(1)", "description": "gap5 – Genome Assembly Program (part of staden package)"}
+{"id": 405753, "section": "1", "name": "gapcleaner", "url": "/docs/linux/man/1-gapcleaner/", "title": "gapcleaner(1)", "description": "gapcleaner – Find the most-parsimonious ordering of indels"}
+{"id": 405754, "section": "1", "name": "gaps", "url": "/docs/linux/man/1-gaps/", "title": "gaps(1)", "description": "mummer – package for sequence alignment of multiple genomes"}
+{"id": 405755, "section": "1", "name": "garnier", "url": "/docs/linux/man/1-garnier/", "title": "garnier(1)", "description": "garnier – Predicts protein secondary structure using GOR method"}
+{"id": 405756, "section": "1", "name": "gatherstats-pl", "url": "/docs/linux/man/1-gatherstats-pl/", "title": "gatherstats.pl(1)", "description": "gatherstats.pl – gathers stats from all sorts of sources"}
+{"id": 405757, "section": "1", "name": "gaussian_analyzer", "url": "/docs/linux/man/1-gaussian_analyzer/", "title": "gaussian_analyzer(1)", "description": "gaussian_analyzer – pymatgen"}
+{"id": 405758, "section": "1", "name": "gb-backup-generator", "url": "/docs/linux/man/1-gb-backup-generator/", "title": "gb-backup-generator(1)", "description": "gb-backup-generator – Program to generate backups or archives using configured generator units according to given schedule."}
+{"id": 405759, "section": "1", "name": "gb-storage-tool", "url": "/docs/linux/man/1-gb-storage-tool/", "title": "gb-storage-tool(1)", "description": "gb-storage-tool – Manage guerillabackup backup data storages"}
+{"id": 405760, "section": "1", "name": "gb-transfer-service", "url": "/docs/linux/man/1-gb-transfer-service/", "title": "gb-transfer-service(1)", "description": "gb-transfer-service – Synchronise guerillabackup backup data storages"}
+{"id": 405761, "section": "1", "name": "gba3", "url": "/docs/linux/man/1-gba3/", "title": "gba3(1)", "description": "gba3 – GAMBAS Archiver"}
+{"id": 405762, "section": "1", "name": "gbacorr", "url": "/docs/linux/man/1-gbacorr/", "title": "gbacorr(1)", "description": "gbacorr – Compute auto/cross-correlation coefficients"}
+{"id": 405763, "section": "1", "name": "gbaepfit", "url": "/docs/linux/man/1-gbaepfit/", "title": "gbaepfit(1)", "description": "gbaepfit – Fit an asymmetric power exponential density"}
+{"id": 405764, "section": "1", "name": "gbalafit", "url": "/docs/linux/man/1-gbalafit/", "title": "gbalafit(1)", "description": "gbalafit – Fit an asymmetric Laplace density"}
+{"id": 405765, "section": "1", "name": "gbase", "url": "/docs/linux/man/1-gbase/", "title": "gbase(1)", "description": "gbase – sets the base value of a source graph"}
+{"id": 405766, "section": "1", "name": "gbbin", "url": "/docs/linux/man/1-gbbin/", "title": "gbbin(1)", "description": "gbbin – A program to bin data"}
+{"id": 405767, "section": "1", "name": "gbboot", "url": "/docs/linux/man/1-gbboot/", "title": "gbboot(1)", "description": "gbboot – Bootstrap user provided data"}
+{"id": 405768, "section": "1", "name": "gbc3", "url": "/docs/linux/man/1-gbc3/", "title": "gbc3(1)", "description": "gbc3 – GAMBAS Compiler"}
+{"id": 405769, "section": "1", "name": "gbconvtable", "url": "/docs/linux/man/1-gbconvtable/", "title": "gbconvtable(1)", "description": "gbconvtable – Replace keys with values"}
+{"id": 405770, "section": "1", "name": "gbdist", "url": "/docs/linux/man/1-gbdist/", "title": "gbdist(1)", "description": "gbdist – Produce cumulative distribution from data"}
+{"id": 405771, "section": "1", "name": "gbdummyfy", "url": "/docs/linux/man/1-gbdummyfy/", "title": "gbdummyfy(1)", "description": "gbdummyfy – Produce dummies from labels"}
+{"id": 405772, "section": "1", "name": "gbenv", "url": "/docs/linux/man/1-gbenv/", "title": "gbenv(1)", "description": "gbenv – Floating point locale, and gbutils settings"}
+{"id": 405773, "section": "1", "name": "gbepfit", "url": "/docs/linux/man/1-gbepfit/", "title": "gbepfit(1)", "description": "gbepfit – Fit a symmetric power exponential density"}
+{"id": 405774, "section": "1", "name": "gbfilternear", "url": "/docs/linux/man/1-gbfilternear/", "title": "gbfilternear(1)", "description": "gbfilternear – Filter too near data point in Euclidean metric"}
+{"id": 405775, "section": "1", "name": "gbfun", "url": "/docs/linux/man/1-gbfun/", "title": "gbfun(1)", "description": "gbfun – Apply functions to table of data"}
+{"id": 405776, "section": "1", "name": "gbgcorr", "url": "/docs/linux/man/1-gbgcorr/", "title": "gbgcorr(1)", "description": "gbgcorr – Gaussian kernel correlation dimension"}
+{"id": 405777, "section": "1", "name": "gbget", "url": "/docs/linux/man/1-gbget/", "title": "gbget(1)", "description": "gbget – Basic data extraction and manipulation tool"}
+{"id": 405778, "section": "1", "name": "gbglreg", "url": "/docs/linux/man/1-gbglreg/", "title": "gbglreg(1)", "description": "gbglreg – Estimate general linear regression model"}
+{"id": 405779, "section": "1", "name": "gbgrid", "url": "/docs/linux/man/1-gbgrid/", "title": "gbgrid(1)", "description": "gbgrid – Produce grid of data"}
+{"id": 405780, "section": "1", "name": "gbh3-gambas", "url": "/docs/linux/man/1-gbh3-gambas/", "title": "gbh3.gambas(1)", "description": "gbh3 – GAMBAS Help Extractor"}
+{"id": 405781, "section": "1", "name": "gbh3", "url": "/docs/linux/man/1-gbh3/", "title": "gbh3(1)", "description": "gbh3 – GAMBAS Help Extractor"}
+{"id": 405782, "section": "1", "name": "gbhill", "url": "/docs/linux/man/1-gbhill/", "title": "gbhill(1)", "description": "gbhill – Hill Maximum Likelihhod estimation"}
+{"id": 405783, "section": "1", "name": "gbhisto", "url": "/docs/linux/man/1-gbhisto/", "title": "gbhisto(1)", "description": "gbhisto – Produce histogram from data"}
+{"id": 405784, "section": "1", "name": "gbhisto2d", "url": "/docs/linux/man/1-gbhisto2d/", "title": "gbhisto2d(1)", "description": "gbhisto2d – Produce 2D histogram from data"}
+{"id": 405785, "section": "1", "name": "gbi3", "url": "/docs/linux/man/1-gbi3/", "title": "gbi3(1)", "description": "gbi3 – GAMBAS Component Informer"}
+{"id": 405786, "section": "1", "name": "gbinterp", "url": "/docs/linux/man/1-gbinterp/", "title": "gbinterp(1)", "description": "gbinterp – Compute equispaced curve from interpolated"}
+{"id": 405787, "section": "1", "name": "gbker", "url": "/docs/linux/man/1-gbker/", "title": "gbker(1)", "description": "gbker – Produce kernel density estimation"}
+{"id": 405788, "section": "1", "name": "gbker2d", "url": "/docs/linux/man/1-gbker2d/", "title": "gbker2d(1)", "description": "gbker2d – Kernel density estimate for bivariate data"}
+{"id": 405789, "section": "1", "name": "gbkreg", "url": "/docs/linux/man/1-gbkreg/", "title": "gbkreg(1)", "description": "gbkreg – Kernel non linear regression function"}
+{"id": 405790, "section": "1", "name": "gbkreg2d", "url": "/docs/linux/man/1-gbkreg2d/", "title": "gbkreg2d(1)", "description": "gbkreg2d – Kernel non linear regression for bivariate data"}
+{"id": 405791, "section": "1", "name": "gblaepfit", "url": "/docs/linux/man/1-gblaepfit/", "title": "gblaepfit(1)", "description": "gblaepfit – Fit a less asymmetric power exponential density"}
+{"id": 405792, "section": "1", "name": "gblafit", "url": "/docs/linux/man/1-gblafit/", "title": "gblafit(1)", "description": "gblafit – Fit a Laplace density"}
+{"id": 405793, "section": "1", "name": "gblreg", "url": "/docs/linux/man/1-gblreg/", "title": "gblreg(1)", "description": "gblreg – Estimate linear regression model"}
+{"id": 405794, "section": "1", "name": "gbmave", "url": "/docs/linux/man/1-gbmave/", "title": "gbmave(1)", "description": "gbmave – Produce moving average from data"}
+{"id": 405795, "section": "1", "name": "gbmodes", "url": "/docs/linux/man/1-gbmodes/", "title": "gbmodes(1)", "description": "gbmodes – Analyze multimodality in univariate data"}
+{"id": 405796, "section": "1", "name": "gbmstat", "url": "/docs/linux/man/1-gbmstat/", "title": "gbmstat(1)", "description": "gbmstat – Computing statistics in a moving windows"}
+{"id": 405797, "section": "1", "name": "gbnear", "url": "/docs/linux/man/1-gbnear/", "title": "gbnear(1)", "description": "gbnear – Produce nearest neighborhood density estimate"}
+{"id": 405798, "section": "1", "name": "gbnlmult", "url": "/docs/linux/man/1-gbnlmult/", "title": "gbnlmult(1)", "description": "gbnlmult – Solve systems of non linear simultaneous equations"}
+{"id": 405799, "section": "1", "name": "gbnlpanel", "url": "/docs/linux/man/1-gbnlpanel/", "title": "gbnlpanel(1)", "description": "gbnlpanel – Non-linear panel regression"}
+{"id": 405800, "section": "1", "name": "gbnlpolyit", "url": "/docs/linux/man/1-gbnlpolyit/", "title": "gbnlpolyit(1)", "description": "gbnlpolyit – Non linear polyit regression"}
+{"id": 405801, "section": "1", "name": "gbnlprobit", "url": "/docs/linux/man/1-gbnlprobit/", "title": "gbnlprobit(1)", "description": "gbnlprobit – Non linear probit regression"}
+{"id": 405802, "section": "1", "name": "gbnlqreg", "url": "/docs/linux/man/1-gbnlqreg/", "title": "gbnlqreg(1)", "description": "gbnlqreg – Non linear quantile regression"}
+{"id": 405803, "section": "1", "name": "gbnlreg", "url": "/docs/linux/man/1-gbnlreg/", "title": "gbnlreg(1)", "description": "gbnlreg – Non linear regression"}
+{"id": 405804, "section": "1", "name": "gbp-buildpackage-rpm", "url": "/docs/linux/man/1-gbp-buildpackage-rpm/", "title": "gbp-buildpackage-rpm(1)", "description": "gbp-buildpackage-rpm – Build RPM packages from a Git repository"}
+{"id": 405805, "section": "1", "name": "gbp-buildpackage", "url": "/docs/linux/man/1-gbp-buildpackage/", "title": "gbp-buildpackage(1)", "description": "gbp-buildpackage – Build Debian source and binary packages from a Git repository"}
+{"id": 405806, "section": "1", "name": "gbp-clone", "url": "/docs/linux/man/1-gbp-clone/", "title": "gbp-clone(1)", "description": "gbp-clone – Clone a Git repository from a remote and set up the necessary branch tracking"}
+{"id": 405807, "section": "1", "name": "gbp-config", "url": "/docs/linux/man/1-gbp-config/", "title": "gbp-config(1)", "description": "gbp-config – Query configuration values"}
+{"id": 405808, "section": "1", "name": "gbp-create-remote-repo", "url": "/docs/linux/man/1-gbp-create-remote-repo/", "title": "gbp-create-remote-repo(1)", "description": "gbp-create-remote-repo – Create a remote Git repository"}
+{"id": 405809, "section": "1", "name": "gbp-dch", "url": "/docs/linux/man/1-gbp-dch/", "title": "gbp-dch(1)", "description": "gbp-dch – Generate the debian/changelog from Git commit history"}
+{"id": 405810, "section": "1", "name": "gbp-export-orig", "url": "/docs/linux/man/1-gbp-export-orig/", "title": "gbp-export-orig(1)", "description": "gbp-export-orig – Recreate upstream tarballs from a Git repository"}
+{"id": 405811, "section": "1", "name": "gbp-import-dsc", "url": "/docs/linux/man/1-gbp-import-dsc/", "title": "gbp-import-dsc(1)", "description": "gbp-import-dsc – Import a Debian source package into a Git repository"}
+{"id": 405812, "section": "1", "name": "gbp-import-dscs", "url": "/docs/linux/man/1-gbp-import-dscs/", "title": "gbp-import-dscs(1)", "description": "gbp-import-dscs – Import several versions of a Debian source package into a Git repository, sorted by version number"}
+{"id": 405813, "section": "1", "name": "gbp-import-orig", "url": "/docs/linux/man/1-gbp-import-orig/", "title": "gbp-import-orig(1)", "description": "gbp-import-orig – Import an upstream source from tarball, or git tag and tarball, into a git repository"}
+{"id": 405814, "section": "1", "name": "gbp-import-ref", "url": "/docs/linux/man/1-gbp-import-ref/", "title": "gbp-import-ref(1)", "description": "gbp-import-ref – Update upstream sources in a git only workflow"}
+{"id": 405815, "section": "1", "name": "gbp-import-srpm", "url": "/docs/linux/man/1-gbp-import-srpm/", "title": "gbp-import-srpm(1)", "description": "gbp-import-srpm – Import source RPM packages into a Git repository"}
+{"id": 405816, "section": "1", "name": "gbp-pq-rpm", "url": "/docs/linux/man/1-gbp-pq-rpm/", "title": "gbp-pq-rpm(1)", "description": "gbp-pq-rpm – Manage patches and development branches in Git"}
+{"id": 405817, "section": "1", "name": "gbp-pq", "url": "/docs/linux/man/1-gbp-pq/", "title": "gbp-pq(1)", "description": "gbp-pq – Manage debian/patches in Git without any need for GNU Quilt"}
+{"id": 405818, "section": "1", "name": "gbp-pristine-tar", "url": "/docs/linux/man/1-gbp-pristine-tar/", "title": "gbp-pristine-tar(1)", "description": "gbp-pristine-tar – Manage pristine-tar commits in a git repository"}
+{"id": 405819, "section": "1", "name": "gbp-pull", "url": "/docs/linux/man/1-gbp-pull/", "title": "gbp-pull(1)", "description": "gbp-pull – Update a Git repository from a remote, aware of necessary packaging branch tracking"}
+{"id": 405820, "section": "1", "name": "gbp-push", "url": "/docs/linux/man/1-gbp-push/", "title": "gbp-push(1)", "description": "gbp-push – Push to a remote Git repository, aware of necessary packaging branch tracking"}
+{"id": 405821, "section": "1", "name": "gbp-rpm-ch", "url": "/docs/linux/man/1-gbp-rpm-ch/", "title": "gbp-rpm-ch(1)", "description": "gbp-rpm-ch; – Generate the RPM changelog from git commit messages"}
+{"id": 405822, "section": "1", "name": "gbp-setup-gitattributes", "url": "/docs/linux/man/1-gbp-setup-gitattributes/", "title": "gbp-setup-gitattributes(1)", "description": "gbp-setup-gitattributes – Set up Git attributes for packaging"}
+{"id": 405823, "section": "1", "name": "gbp-tag", "url": "/docs/linux/man/1-gbp-tag/", "title": "gbp-tag(1)", "description": "gbp-tag – Tag a Debian release in a Git repository"}
+{"id": 405824, "section": "1", "name": "gbp", "url": "/docs/linux/man/1-gbp/", "title": "gbp(1)", "description": "gbp – Maintain Debian packages in Git"}
+{"id": 405825, "section": "1", "name": "gbplot", "url": "/docs/linux/man/1-gbplot/", "title": "gbplot(1)", "description": "gbplot – gnuplot command line interface"}
+{"id": 405826, "section": "1", "name": "gbquant", "url": "/docs/linux/man/1-gbquant/", "title": "gbquant(1)", "description": "gbquant – Print quantiles of data distribution"}
+{"id": 405827, "section": "1", "name": "gbr3", "url": "/docs/linux/man/1-gbr3/", "title": "gbr3(1)", "description": "gbr3 – GAMBAS Interpreter"}
+{"id": 405828, "section": "1", "name": "gbrand", "url": "/docs/linux/man/1-gbrand/", "title": "gbrand(1)", "description": "gbrand – Sampling from random distributions"}
+{"id": 405829, "section": "1", "name": "gbs2gb", "url": "/docs/linux/man/1-gbs2gb/", "title": "gbs2gb(1)", "description": "gbs2gb – convert module dumps from GBS to GB format"}
+{"id": 405830, "section": "1", "name": "gbs3-gambas", "url": "/docs/linux/man/1-gbs3-gambas/", "title": "gbs3.gambas(1)", "description": "gbs3 – GAMBAS Scripter."}
+{"id": 405831, "section": "1", "name": "gbs3", "url": "/docs/linux/man/1-gbs3/", "title": "gbs3(1)", "description": "gbs3 – GAMBAS Scripter."}
+{"id": 405832, "section": "1", "name": "gbseqget", "url": "/docs/linux/man/1-gbseqget/", "title": "gbseqget(1)", "description": "gbseqget – format sequences from GenBank as an XML GBSet"}
+{"id": 405833, "section": "1", "name": "gbsinfo", "url": "/docs/linux/man/1-gbsinfo/", "title": "gbsinfo(1)", "description": "gbsinfo – display Gameboy sound file information"}
+{"id": 405834, "section": "1", "name": "gbsplay", "url": "/docs/linux/man/1-gbsplay/", "title": "gbsplay(1)", "description": "gbsplay – Gameboy sound player"}
+{"id": 405835, "section": "1", "name": "gbstat", "url": "/docs/linux/man/1-gbstat/", "title": "gbstat(1)", "description": "gbstat – Basic descriptive statistics of data"}
+{"id": 405836, "section": "1", "name": "gbtest", "url": "/docs/linux/man/1-gbtest/", "title": "gbtest(1)", "description": "gbtest – Compute statistical tests on data"}
+{"id": 405837, "section": "1", "name": "gbw3", "url": "/docs/linux/man/1-gbw3/", "title": "gbw3(1)", "description": "gbs3 – GAMBAS Scripter"}
+{"id": 405838, "section": "1", "name": "gbx3", "url": "/docs/linux/man/1-gbx3/", "title": "gbx3(1)", "description": "gbx3 – GAMBAS Interpreter"}
+{"id": 405839, "section": "1", "name": "gbxcorr", "url": "/docs/linux/man/1-gbxcorr/", "title": "gbxcorr(1)", "description": "gbxcorr – Compute cross correlation matrix"}
+{"id": 405840, "section": "1", "name": "gcal", "url": "/docs/linux/man/1-gcal/", "title": "gcal(1)", "description": "Gcal – a program for calculating and printing calendars."}
+{"id": 405841, "section": "1", "name": "gcal2txt", "url": "/docs/linux/man/1-gcal2txt/", "title": "gcal2txt(1)", "description": "Gcal2txt – creates a verbatim text file from a Gcal resource file."}
+{"id": 405842, "section": "1", "name": "gcli-api", "url": "/docs/linux/man/1-gcli-api/", "title": "gcli-api(1)", "description": "gcli api – Perform API Calls to Git Forges and retrieve results"}
+{"id": 405843, "section": "1", "name": "gcli-attachments", "url": "/docs/linux/man/1-gcli-attachments/", "title": "gcli-attachments(1)", "description": "gcli attachments – Create, view or update Bugzilla attachments"}
+{"id": 405844, "section": "1", "name": "gcli-comment", "url": "/docs/linux/man/1-gcli-comment/", "title": "gcli-comment(1)", "description": "gcli comment – Comment on tickets in git forges"}
+{"id": 405845, "section": "1", "name": "gcli-config", "url": "/docs/linux/man/1-gcli-config/", "title": "gcli-config(1)", "description": "gcli config – Git Forge Configuration"}
+{"id": 405846, "section": "1", "name": "gcli-forks", "url": "/docs/linux/man/1-gcli-forks/", "title": "gcli-forks(1)", "description": "gcli forks – Manage repository forks in git forges"}
+{"id": 405847, "section": "1", "name": "gcli-gists", "url": "/docs/linux/man/1-gcli-gists/", "title": "gcli-gists(1)", "description": "gcli gists – manage GitHub Gists"}
+{"id": 405848, "section": "1", "name": "gcli-issues", "url": "/docs/linux/man/1-gcli-issues/", "title": "gcli-issues(1)", "description": "gcli issues – Manage issues in various git forges"}
+{"id": 405849, "section": "1", "name": "gcli-labels", "url": "/docs/linux/man/1-gcli-labels/", "title": "gcli-labels(1)", "description": "gcli labels – Manage ticket labels in git forges"}
+{"id": 405850, "section": "1", "name": "gcli-milestones", "url": "/docs/linux/man/1-gcli-milestones/", "title": "gcli-milestones(1)", "description": "gcli milestones – List and manage milestones in various Git Forges"}
+{"id": 405851, "section": "1", "name": "gcli-pipelines", "url": "/docs/linux/man/1-gcli-pipelines/", "title": "gcli-pipelines(1)", "description": "gcli pipelines – Inspect and manage CI Services"}
+{"id": 405852, "section": "1", "name": "gcli-pulls-review", "url": "/docs/linux/man/1-gcli-pulls-review/", "title": "gcli-pulls-review(1)", "description": "gcli pulls review – GCLI Integrated Code Review Tool"}
+{"id": 405853, "section": "1", "name": "gcli-pulls", "url": "/docs/linux/man/1-gcli-pulls/", "title": "gcli-pulls(1)", "description": "gcli pulls – Manage Pull Requests on Git Forges"}
+{"id": 405854, "section": "1", "name": "gcli-releases", "url": "/docs/linux/man/1-gcli-releases/", "title": "gcli-releases(1)", "description": "gcli releases – manage releases on git forges"}
+{"id": 405855, "section": "1", "name": "gcli-repos", "url": "/docs/linux/man/1-gcli-repos/", "title": "gcli-repos(1)", "description": "gcli repos – Manage remote repositories on various git forges"}
+{"id": 405856, "section": "1", "name": "gcli-snippets", "url": "/docs/linux/man/1-gcli-snippets/", "title": "gcli-snippets(1)", "description": "gcli snippets – manage GitLab snippets"}
+{"id": 405857, "section": "1", "name": "gcli-status", "url": "/docs/linux/man/1-gcli-status/", "title": "gcli-status(1)", "description": "gcli status – Work with TODO lists"}
+{"id": 405858, "section": "1", "name": "gcli-tutorial", "url": "/docs/linux/man/1-gcli-tutorial/", "title": "gcli-tutorial(1)", "description": "Tutorial of GCLI – Generated Offline Version of https://herrhotzenplotz.de/gcli/tutorial"}
+{"id": 405859, "section": "1", "name": "gcli", "url": "/docs/linux/man/1-gcli/", "title": "gcli(1)", "description": "gcli – interact with git forges without using a web-browser"}
+{"id": 405860, "section": "1", "name": "gcpbasket", "url": "/docs/linux/man/1-gcpbasket/", "title": "gcpbasket(1)", "description": "gcpegg – Global Consciousness Project REG Software"}
+{"id": 405861, "section": "1", "name": "gcpegg", "url": "/docs/linux/man/1-gcpegg/", "title": "gcpegg(1)", "description": "gcpegg – Global Consciousness Project REG Software"}
+{"id": 405862, "section": "1", "name": "gct-tool", "url": "/docs/linux/man/1-gct-tool/", "title": "gct-tool(1)", "description": "gct-tool – Command line tool for manipulation of Gwenhywfar CryptTokens."}
+{"id": 405863, "section": "1", "name": "gcv", "url": "/docs/linux/man/1-gcv/", "title": "gcv(1)", "description": "gcv – graph file converter"}
+{"id": 405864, "section": "1", "name": "gd2copypal", "url": "/docs/linux/man/1-gd2copypal/", "title": "gd2copypal(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 405865, "section": "1", "name": "gd2topng", "url": "/docs/linux/man/1-gd2topng/", "title": "gd2topng(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 405866, "section": "1", "name": "gdlgsdoc", "url": "/docs/linux/man/1-gdlgsdoc/", "title": "gdlgsdoc(1)", "description": "gdlgsdoc – produce .gsdoc files from .eomodel files"}
+{"id": 405867, "section": "1", "name": "gdnsd_geoip_test", "url": "/docs/linux/man/1-gdnsd_geoip_test/", "title": "gdnsd_geoip_test(1)", "description": "gdnsd_geoip_test – Commandline test program for gdnsd-plugin-geoip maps"}
+{"id": 405868, "section": "1", "name": "gdparttopng", "url": "/docs/linux/man/1-gdparttopng/", "title": "gdparttopng(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 405869, "section": "1", "name": "gdtopng", "url": "/docs/linux/man/1-gdtopng/", "title": "gdtopng(1)", "description": "libgd-tools – programs to convert between gd and other graphics formats"}
+{"id": 405870, "section": "1", "name": "gdump", "url": "/docs/linux/man/1-gdump/", "title": "gdump(1)", "description": "gdump – dumps the contents of a source graph as a source code"}
+{"id": 405871, "section": "1", "name": "gearmand-perl", "url": "/docs/linux/man/1-gearmand-perl/", "title": "gearmand-perl(1)", "description": "gearmand-perl – Gearman client/worker connector."}
+{"id": 405872, "section": "1", "name": "geecee", "url": "/docs/linux/man/1-geecee/", "title": "geecee(1)", "description": "geecee – Calculate fractional GC content of nucleic acid sequences"}

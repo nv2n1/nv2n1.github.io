@@ -1,0 +1,126 @@
+---
+title: "Fvwm3Rearrange(1)"
+name: "fvwm3rearrange"
+section: "1"
+letter: "f"
+url: "/docs/linux/man/1-fvwm3rearrange/"
+description: "FvwmRearrange – rearrange fvwm windows"
+---
+
+<p>FvwmRearrange – rearrange fvwm windows</p> <h2>SYNOPSIS</h2>
+<p>FvwmRearrange [options] [bounding box] [options]</p><p>FvwmRearrange is spawned by fvwm, so no command line invocation will work.</p><h2>DESCRIPTION</h2>
+<p>This module can be called to tile or cascade windows.</p>
+<p>When tiling the module will tile the windows into a grid (table or matrix) inside the bounding box (the current monitor’s working area by default). Tiling is performed so that windows will not overlap. When moving and resizing windows to fit into the grid, windows are resized to their nearest increment size, specified by the window’s size hints (this is why sometimes space might appear between tiled windows, common with terminals). Use the <i>ResizeHintOverride</i> style on widows with increment size hints to override this behavior (which removes the gaps).</p>
+<p>When cascading the module will cascade the windows inside the bounding box from the top left of the bounding box. Windows will be resized to fit the bounding box and layering is performed so that consecutive windows all have their titles visible underneath the previous window.</p>
+<p>The behavior of both tiling and cascading can be configured by the options listed below. This can control the size of the bounding box, if windows are resized, and which windows are affected, and so on.</p> <h2>INVOCATION</h2>
+<p>FvwmRearrange is best invoked from a menu, keybinding, or button. There are a number of command line options which can be used to control how windows will be cascaded/tiled, described below. Invoking FvwmRearrange with no options will auto tile (see _-auto_tile) windows on the current monitor:</p>
+ <pre>FvwmRearrange</pre> <p>This tiles all windows in the working area of the current monitor into a grid. This size of the grid will be computed using the number of windows trying to make the grid as square as possible. Windows on the top row will be resized to take up any extra space filling the full working area. Adding additional arguments can change the behavior, for example:</p>
+ <pre>FvwmRearrange -tile -swap 10 10 90 90</pre> <p>This invocation will tile windows in a single column with a bounding box which starts at 10 by 10 percent into and down the monitor’s working area and ends at 90 by 90 percent into and down the working area. Another example:</p>
+ <pre>FvwmRearrange -cascade 10 2 80 70</pre> <p>This invocation will cascade windows starting 10 by 2 percent into and down the monitor’s working area. Windows will be resized so their height and width are 75 percent of the bounding box, which ends at 80 by 70 percent of the working area.</p>
+<p>FvwmRearrange can also be run multiple times on the same monitor with different bounding boxes. This way you can better control how windows are tiled. Consider the following example:</p>
+ <pre>FvwmRearrange -tile -swap 0 0 35 100
+FvwmRearrange 35 0 100 100</pre> <p>The first command will create a single column of windows located on the left 35% of the monitor, and the second will auto tile the windows on the right 65% of the monitor. This way you can control how windows are tiled in different parts of the monitor independent of each other.</p>
+<p>If you want to run FvwmRearrange automatically when new windows are added, use FvwmEvent to trigger FvwmRearrange with an <i>add_window</i> event. If using multiple bounding boxes (like the above example), a ManualPlacement Style would allow you to place a window in the portion of the screen you wanted it to be tiled in.</p> <h2>OPTIONS</h2>
+<p>FvwmRearrange is only configured using command line options. These options can come before or after the <i>bounding box</i>, and all start with a '-'. Below the options are split into categories, <b>TILING OPTIONS</b>, <b>CASCADING OPTIONS</b>, <b>GENERAL OPTIONS</b>, <b>RESIZING OPTIONS</b>, <b>FILTERING OPTIONS</b>, and <b>ORDERING OPTIONS</b>.</p> <h3>TILING OPTIONS</h3>
+<p>Tiling takes the windows inside the bounding box, creates a grid of equal sized cells based on the number of windows, then resizes and moves the windows to fill the cells, starting at the top left. The cells are then filled one row at a time (from left to right) working downward.</p>
+<p>Windows may have minimum size or size increment EMWH hints, so there could be gaps between windows or some windows minimum size might be bigger than the cell. The <i>ResizeHintOverride</i> fvwm <i>Style</i> will override this behavior and make windows fit in their cells better.</p>
+<p>-auto_tile</p>
+<p>This is the default behavior which tiles all windows into as close to a square grid as possible. There can be up to one more column than row (or one more row than column with <i>-swap</i>), depending on number of windows. If the option <i>-max_n N</i> is also provided, then the grid will have <i>N</i> more columns than rows (or <i>N</i> more rows than columns if <i>-swap</i> is included). This option implies <i>-fill_start</i> so all space will be used. If <i>-fill_end</i> option is provided, the free space is used at the end instead.</p>
+<p>-tile</p>
+<p>This will tile the windows into a single row (or column if with <i>-swap</i>). If <i>-max_n N</i> is also provided, there will be at most <i>N</i> columns per row (or <i>N</i> rows per column with <i>-sawp</i>) in the resulting grid. If the grid has more cells than the number of windows, then the additional cells at the end will be left open, unless the <i>-fill_start</i> or <i>-fill_end</i> options are included.</p>
+<p>-max_n <i>N</i></p>
+<p>This option alters how the grid is computed. When using <i>-auto_tile</i> this gives the number of more columns than rows (or more rows than columns with <i>-swap</i>). When using <i>-tile</i> this gives the max number of columns, before a new row is created (or max number of rows with <i>-swap</i>). Default is 0.</p>
+<p>-swap</p>
+<p>Swaps the rows and columns, and swaps the direction the cells are filled, by starting at the top left cell and filling each column downward (from top to bottom) while working to the right. This use to be called horizontal sort (with the default being vertical sort), and the old option <i>-h</i> is an alias for <i>-swap</i>, due to this history.</p>
+<p>-fill_start</p>
+<p>This will use any unused space in the grid by filling the first row (or first column with <i>-swap</i>) left open in the grid. This is done by growing the windows in the row (or column) to fill the unused space. The rest of the windows will then fill up the rest of the grid.</p>
+<p>-fill_end</p>
+<p>This will use any unused space in the grid by filling the last row (or last column with <i>-swap</i>) left open in the grid.</p>
+<p>-gap_x <i>N</i>, -gap_y <i>N</i>, -gap <i>N</i></p>
+<p>This will set the gap between the cells the windows are placed in. <i>-gap_x</i> sets the size of the horizontal gap, <i>-gap_y</i> sets the size of the vertical gap, and <i>-gap</i> sets both the size of the horizontal and vertical gap to be the same. The value <i>N</i> is the number of pixels between cells, or the width of the line between cells. Default: 0.</p> <h3>CASCADING OPTIONS</h3>
+<p>Cascading takes all windows in the bounding box, places the first window in the upper left corer of the bounding box, then stacks the second window just below the first shifted slightly down and to the right, so the previous window can be seen behind it. This process is repeated placing each window slightly down and to the right of the previous window.</p>
+<p>By default the windows are resized such that their height and width are 75% of the bounding box’s height and width. Though as the windows are cascaded, windows will shrunk so they will stay inside the bounding box. The <i>-nostretch</i> and <i>-noresize</i> options will prevent windows from being stretched or resized.</p>
+<p>-cascade</p>
+<p>Cascade windows inside the bounding box.</p>
+<p>-cascadew <i>arg</i></p>
+<p>Specifies the width of the cascade windows. <i>arg</i> is a percentage of the bounding box’s width, or a pixel value if a <i>p</i> is suffixed. Windows are shrunk if the width pushes them outside the bounding box. Default is 75.</p>
+<p>-cascadeh <i>arg</i></p>
+<p>Specifies the height of the cascade windows. <i>arg</i> is a percentage of the bounding box’s height, or a pixel value if a <i>p</i> is suffixed. Windows are shrunk if the height pushes them outside the bounding box. Default is 75.</p>
+<p>-inc_equal</p>
+<p>Make the x and y increment equal to the maximum of the two values. This is useful to get the offset to be equal to the size of the border and title bar in both directions. This can be combined with <i>-incx, _-incy</i>, <i>-flatx</i>, and <i>-flaty</i>.</p>
+<p>-incx <i>arg</i></p>
+<p>Specifies an additional horizontal increment which is successively added to cascaded windows. <i>arg</i> is a percentage of bounding box’s width, or a pixel value if a <i>p</i> is suffixed. Default is zero.</p>
+<p>-incy <i>arg</i></p>
+<p>Specifies an additional vertical increment which is successively added to cascaded windows. <i>arg</i> is a percentage of bounding box’s height, or a pixel value if a <i>p</i> is suffixed. Default is zero.</p>
+<p>-flatx</p>
+<p>Inhibits incrementing the horizontal position by a windows border width (and title width if titles are on the right or left). Useful with <i>-incx</i> to better control the horizontal increment.</p>
+<p>-flaty</p>
+<p>Inhibits incrementing the vertical position by a windows border width (and title width if titles are on the top or bottom). Useful with <i>-incy</i> to better control the vertical increment.</p> <h3>GENERAL OPTIONS</h3>
+<p>-screen <i>name</i></p>
+<p>By default the current monitor is used to determine what windows to cascade/tile, and is used as the base bounding box. This will use the monitor specified by the RandR <i>name</i> instead. If <i>name</i> is equal to &quot;g&quot; the global monitor (bounding box containing all monitors is used). Since this may cause windows to span across multiple monitors, the working area is ignored (see <i>ewmhiwa</i>).</p>
+<p>-noraise</p>
+<p>Inhibits window raising, leaving the depth ordering intact.</p>
+<p>-maximize</p>
+<p>When moving/resizing a window, put them into a maximized state. This makes so <i>Maximize</i> can be used to restore the previous size and position.</p>
+<p>-animate</p>
+<p>When only moving windows (<i>-noresize</i> is used), use <i>AnimateMove</i> instead of <i>Move</i> to move windows.</p>
+<p>-ewmhiwa</p>
+<p>When rearranging windows, make the calculation ignore the working area, such as <i>EwmhBaseStruts</i>; by default, FvwmRearrange will honour the working area. This option may place windows outside of the current monitor.</p>
+<p>-win_cmd <i>COMMAND</i></p>
+<p>Runs the fvwm <i>COMMAND</i> in the context of every window that is rearranged. This can be used to set the state of all affected windows with the <i>COMMAND</i> &quot;State n&quot; so they can be matched using the &quot;State n&quot; conditional. The <i>COMMAND</i> is sent after the window is moved/resized, so any change in window’s size, adding removing title bars, etc, will not be used in computing the new position/size of the window.</p> <h3>RESIZING OPTIONS</h3>
+<p>By default both tiling and cascading will resize windows based on the provided options. These options will limit this behavior.</p>
+<p>-noresize</p>
+<p>Inhibits window resizing, leaving window sizes intact.</p>
+<p>-nostretch</p>
+<p>Inhibits windows from growing to fit the grid cell (when tiling) or bounding box (when cascading). Windows are still shrunk to fit but not expanded. This implies both <i>-nostretchx</i> and <i>-nostretchy</i>.</p>
+<p>-nostretchx</p>
+<p>Inhibits windows from growing horizontally to fit, but they will still be shrunk.</p>
+<p>-nostretchy</p>
+<p>Inhibits windows from growing vertically to fit, but they will still be shrunk.</p> <h3>FILTERING OPTIONS</h3>
+<p>These options affect which windows inside the bounding box will be tiled or cascaded.</p>
+<p>-all</p>
+<p>Cause skipped, sticky, and transient windows to also be cascaded/tiled (ignored by default). This is a shortcut for <i>-skiplist</i>, <i>-sticky</i> and <i>-transient</i>.</p>
+<p>-some</p>
+<p>Don’t include maximized windows and windows without title bars (useful when cascading) when cascading/tiling. This is a shortcut for <i>-no_maximized</i> and <i>-no_titled</i>.</p>
+<p>-skiplist</p>
+<p>Causes windows on the windows skip list (see <i>WindowListSkip</i> style) to also be affected.</p>
+<p>-sticky</p>
+<p>Causes sticky windows to also be affected. This is a shortcut for <i>-sticky_page</i> and <i>-sticky_desk</i>.</p>
+<p>-sticky_page</p>
+<p>Causes windows sticky across pages to also be affected.</p>
+<p>-sticky_desk</p>
+<p>Causes windows sticky across desks to also be affected.</p>
+<p>-transient</p>
+<p>Causes transient windows to also be affected.</p>
+<p>-no_maximized</p>
+<p>Don’t include windows in the maximized state to be cascaded/tiled.</p>
+<p>-no_titled</p>
+<p>Don’t include windows with title bars to be cascaded/tiled.</p>
+<p>-desk</p>
+<p>Causes all windows on the desk to be cascaded/tiled instead of only windows that intersect the bounding box.</p>
+<p>-on_screen</p>
+<p>Causes all windows on the monitor to be cascaded/tiled instead of only windows that intersect the bounding box. Has no effect when used together with <i>-desk</i>.</p> <h3>ORDERING OPTIONS</h3>
+<p>Windows are tiled or cascaded based on their order. By default the order is based off fvwm’s <i>WindowList</i> order (usually based off the order the windows were last focused). These options control the window order.</p>
+<p>-order_name</p>
+<p>Order the windows by their name.</p>
+<p>-order_icon</p>
+<p>Order the windows by their icon name.</p>
+<p>-order_class</p>
+<p>Order the windows by their class.</p>
+<p>-order_resource</p>
+<p>Order the windows by their resource.</p>
+<p>-order_xy</p>
+<p>Order the windows based on their (x, y) coordinate position. This is a lexicographic ordering, by comparing x-coordinates first, then if the x-coordinates are equal compare the y-coordinates. This ordering matches the ordering of the <i>-swap</i> tiling option.</p>
+<p>-order_yx</p>
+<p>Order the windows based on their (x, y) coordinate position. This is a lexicographic ordering, by comparing y-coordinates first, then if the y-coordinates are equal compare the x-coordinates. This ordering matches the default positing of tiling windows.</p>
+<p>-order_hw</p>
+<p>Order the windows based on their height, and if their heights are the same compare windows based on their width. This can be useful with <i>-cascade</i> and <i>-noresize</i> to stack windows based on their size.</p>
+<p>-order_wh</p>
+<p>Order the windows based on their width, and if their widths are the same compare windows based on their height. This can be useful with <i>-cascade</i> and <i>-noresize</i> to stack windows based on their size.</p>
+<p>-reverse</p>
+<p>Reverses the window ordering.</p> <h2>BOUNDING BOX</h2>
+<p>The bounding box is the area in which FvwmRearrange will both find and place windows when cascading/tiling. The base bounding box is the working area of the current or specified monitor via the <i>-screen name</i> option. If the option <i>-ewmhiwa</i> is provided the base bounding box will ignore the working area and use the full monitor.</p>
+<p>Up to four numbers can be placed on the command line to specify a bounding box relative to the base bounding box of the given monitor. The numbers give the position of the corners of the bounding box in the following order (default is &quot;0 0 100 100&quot;):</p>
+ <pre>Left Top Right Bottom</pre> <p>These numbers are treated as a percentage of the base bounding box. For instance the bounding box &quot;10 5 85 80&quot; would use a bounding starting 10% across the working area from the left and ending 85% across the working area, while starting 5% down the working area from the top and ending 80% down the working area. If any number is suffixed with the letter <i>p</i>, then it is taken to be a pixel value instead of a percentage. Specifying zero for any parameter is equivalent to not specifying it (for example &quot;0 0 0 0&quot; is the same as &quot;0 0 100 100&quot;).</p> <h2>BUGS</h2>
+<p>It is probably not a good idea to delete windows while windows are being rearranged.</p> <h2>AUTHORS</h2>
+<p>Andrew Veliath (original FvwmTile and FvwmCascade modules), Dominik Vogt (merged FvwmTile and FvwmCascade to FvwmRearrange), Jaimos Skriletz (updated for fvwm3 including adding the auto_tile option).</p>

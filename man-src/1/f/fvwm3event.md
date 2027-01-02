@@ -1,0 +1,61 @@
+---
+title: "Fvwm3Event(1)"
+name: "fvwm3event"
+section: "1"
+letter: "f"
+url: "/docs/linux/man/1-fvwm3event/"
+description: "FvwmEvent – the fvwm event module"
+---
+
+<p>FvwmEvent – the fvwm event module</p> <h2>DESCRIPTION</h2>
+<p><i>FvwmEvent</i> is a module that triggers actions on <i>fvwm</i> events. It can be used to hook any <i>fvwm</i> function or program to any window manager event. <i>FvwmEvent</i> can trigger actions when windows are added, deleted, iconified, shaded, or when <i>fvwm</i> changes which virtual page or desk is being shown, or when RandR monitors are changed, enabled, disabled, or gain focus. Be creative, you’ll find a use for it.</p> <h2>INVOCATION</h2>
+<p><i>FvwmEvent</i> is spawned by <i>fvwm</i>, so no command line invocation will work. <i>FvwmEvent</i> can be spawned from within the <i>config</i> file with or without an <i>Alias</i> as follows:</p>
+ <pre>Module FvwmEvent Alias</pre> <p>You can add this to the <i>StartFunction</i> to ensure <i>FvwmEvent</i> is running and listening for events when <i>fvwm</i> starts. Alternatively you can add this to a menu, key binding, etc. You can kill stop a running instance of <i>FvwmEvent</i> with:</p>
+ <pre>KillModule FvwmEvent Alias</pre> <h2>CONFIGURATION OPTIONS</h2>
+<p><i>FvwmEvent</i> gets config info from <b>fvwm</b>'s module configuration database (see <i><a href="/docs/linux/man/1-fvwm/">fvwm</a></i>(1), section <b>MODULE COMMANDS</b>), and looks for certain configuration options:</p>
+<p>*FvwmEvent: Cmd command</p>
+<p>This determines the <i>fvwm</i> function that is to be called with the event parameters. You might want to do one of the following (details below):</p> <pre>        # execute distinct fvwm functions
+        *FvwmEvent: Cmd
+        # execute distinct external programs
+        *FvwmEvent: Cmd exec</pre> <p><i>FvwmEvent</i> has support for any other external program. e.g: the rsynth 'say' command:</p>
+ <pre>        *FvwmEvent: Cmd &quot;Exec /rsynth/say&quot;
+        *FvwmEvent: destroy_window &quot;window closed&quot;</pre> <p>You can also use <i>fvwm</i>'s builtin <i>Echo</i> command as <i>FvwmEvent: Cmd</i> to obtain debug output for <i>fvwm</i> events quietly. I used this setup to debug FvwmAuto:</p>
+ <pre>        *FvwmEvent: Cmd Echo
+        *FvwmEvent: focus_change &quot;focus change&quot;
+        *FvwmEvent: raise_window &quot;raise window&quot;</pre> <p>You can even call different shell commands for each event just by setting</p>
+ <pre>        *FvwmEvent: Cmd exec
+        *FvwmEvent: add_window 'killname &quot;APPL ERROR&quot;'</pre> <p>*FvwmEvent: PassId</p>
+<p>Specifies that the event action will have an ID parameter added to the end of the command line. Most events will have the windowID of the window that the event refers to. The new_desk event will have the new desk number. Monitor events will have the RandR monitor name. The windowID is a hexadecimal string preceded by 0x, desk numbers are decimal, and monitor name’s are strings.</p>
+<p>*FvwmEvent: window-manager-event action</p>
+<p>Binds particular actions to window manager events. The action is appended to the <i>Cmd</i> which is then sent to <i>fvwm</i> for execution.</p><p>The following events are valid:</p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><i>Event</i></td> <td style="vertical-align: top;"><i>Description</i></td> </tr> <tr> <td style="vertical-align: top;">add_window</td> <td style="vertical-align: top;">Occurs when a new window is mapped and visible</td> </tr> <tr> <td style="vertical-align: top;">config_info</td> <td style="vertical-align: top;">Occurs when a module asks for configuration</td> </tr> <tr> <td style="vertical-align: top;">configure_window</td> <td style="vertical-align: top;">Occurs when a ConfigureNotify event happens</td> </tr> <tr> <td style="vertical-align: top;">default_icon</td> <td style="vertical-align: top;">Occurs when a window’s DefaultIcon changes</td> </tr> <tr> <td style="vertical-align: top;">deiconify</td> <td style="vertical-align: top;">Occurs when a window id deiconified</td> </tr> <tr> <td style="vertical-align: top;">destroy_window</td> <td style="vertical-align: top;">Occurs when a window is destroyed</td> </tr> <tr> <td style="vertical-align: top;">dewindowshade</td> <td style="vertical-align: top;">Occurs when a window is unshaded</td> </tr> <tr> <td style="vertical-align: top;">echo</td> <td style="vertical-align: top;">Occurs when an Echo command is run</td> </tr> <tr> <td style="vertical-align: top;">end_config_info</td> <td style="vertical-align: top;">Occurs when there’s no more module config to send</td> </tr> <tr> <td style="vertical-align: top;">end_windowlist</td> <td style="vertical-align: top;">Occurs when the windowlist has finished sending</td> </tr> <tr> <td style="vertical-align: top;">enter_window</td> <td style="vertical-align: top;">Occurs when a window receives a EnterNotify event</td> </tr> <tr> <td style="vertical-align: top;">error</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">focus_change</td> <td style="vertical-align: top;">Occurs when a window gains or loses focus</td> </tr> <tr> <td style="vertical-align: top;">icon_file</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">icon_location</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">icon_name</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">iconify</td> <td style="vertical-align: top;">Occurs when a window is iconified</td> </tr> <tr> <td style="vertical-align: top;">leave_window</td> <td style="vertical-align: top;">Occurs when a window receives a LeaveNotify event</td> </tr> <tr> <td style="vertical-align: top;">lower_window</td> <td style="vertical-align: top;">Occurs when a window is lowered</td> </tr> <tr> <td style="vertical-align: top;">map</td> <td style="vertical-align: top;">Occurs when a window is Mapped</td> </tr> <tr> <td style="vertical-align: top;">mini_icon</td> <td style="vertical-align: top;">Occurs when a window’s mini icon changes</td> </tr> <tr> <td style="vertical-align: top;">monitor_changed</td> <td style="vertical-align: top;">Occurs when a monitor’s resolution changes</td> </tr> <tr> <td style="vertical-align: top;">monitor_disabled</td> <td style="vertical-align: top;">Occurs when a monitor is disabled (via RandR)</td> </tr> <tr> <td style="vertical-align: top;">monitor_enabled</td> <td style="vertical-align: top;">Occurs when a monitor is enabled (via RandR)</td> </tr> <tr> <td style="vertical-align: top;">monitor_focus</td> <td style="vertical-align: top;">Occurs when a monitor gains focus</td> </tr> <tr> <td style="vertical-align: top;">new_desk</td> <td style="vertical-align: top;">Occurs when a new desk is switched to</td> </tr> <tr> <td style="vertical-align: top;">new_page</td> <td style="vertical-align: top;">Occurs when a new page is switched to</td> </tr> <tr> <td style="vertical-align: top;">old_add_window</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">old_configure_window</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">property_change</td> <td style="vertical-align: top;">Occurs when a window receives a PropertNotify event</td> </tr> <tr> <td style="vertical-align: top;">raise_window</td> <td style="vertical-align: top;">Occurs when a window is raised</td> </tr> <tr> <td style="vertical-align: top;">res_class</td> <td style="vertical-align: top;">Occurs when a window’s Class is set</td> </tr> <tr> <td style="vertical-align: top;">res_name</td> <td style="vertical-align: top;">Occurs when a window’s Resource is set</td> </tr> <tr> <td style="vertical-align: top;">restack</td> <td style="vertical-align: top;">Occurs when windows are restacked</td> </tr> <tr> <td style="vertical-align: top;">sendconfig</td> <td style="vertical-align: top;">Occurs when FvwmEvent asks for its config</td> </tr> <tr> <td style="vertical-align: top;">shutdown</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">startup</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Occurs when the SendToModule command is used</td> </tr> <tr> <td style="vertical-align: top;">unknown</td> <td style="vertical-align: top;">DEPRECATED</td> </tr> <tr> <td style="vertical-align: top;">visible_icon_name</td> <td style="vertical-align: top;">Occurs when a window’s visible icon name changes</td> </tr> <tr> <td style="vertical-align: top;">visible_name</td> <td style="vertical-align: top;">Occurs when a window’s visible name changes</td> </tr> <tr> <td style="vertical-align: top;">window_name</td> <td style="vertical-align: top;">Occurs when a window’s name (WM_NAME) is set</td> </tr> <tr> <td style="vertical-align: top;">windowshade</td> <td style="vertical-align: top;">Occurs when a window is shaded</td> </tr>
+</table>
+
+<p>The window related event handlers are executed within a window context. Previously PassId was used for this purpose, but now using PassId is not needed.</p>
+<p>The monitor_* events do not operate in a window context (as there isn’t one).</p>
+<p>The given event command is also passed the following values:</p>
+ <pre>$0: monitor_event_name (for example: monitor_changed)
+$1: monitor_name (the RandR name of the monitor)</pre> <p>For example, consider the following:</p>
+ <pre>    DestroyFunc RandRFunc
+    AddToFunc   RandRFunc
+    + I Exec exec xmessage &quot;Monitor $1 had this event: $0&quot;
+    DestroyModuleConfig FE-Monitor: *
+    *FE-Monitor: monitor_changed RandRFunc
+    *FE-Monitor: monitor_enabled RandRFunc
+    KillModule FvwmEvent FE-Monitor
+    Module FvwmEvent FE-Monitor</pre> <p>When, say, the monitor_changed event is triggered, RandRFunc is run, with the monitor name passed in as the first argument, and the monitor event as the second argument. In this way it is possible to do further matching if required.</p>
+<p><b>NOTE</b>: Using PassID with a configuration which includes monitor_ lines won’t work since there is no ID to pass back. If PassID is still required, separate out monitor events into their own FvwmEvent configuration.</p>
+<p>The echo event is generated whenever Fvwm receives an Echo command.</p>
+<p>Note: The enter_window event is generated when the pointer enters a window. With the -passid option, that window’s id is passed to fvwm. An enter_window event is generated too when the pointer leaves a window and moves into the root window. In this case, the id passed is 0.</p>
+<p>Note: When the shutdown event arrives, FvwmEvent may be killed before it can trigger the associated action.</p> <p>*FvwmEvent: Delay 5</p>
+<p>Specifies that an event-action will only be executed if it occurs at least 5 seconds after the previous event. Events that occur during the delay period are ignored. The default delay is 0 which disables the Event.</p>
+<p>*FvwmEvent: StartDelay delay</p>
+<p>Specifies that an event-action will only be executed if it occurs at least <i>delay</i> seconds after the startup event. Events that occur during the delay period are ignored. This option is useful when <i>fvwm</i> starts and restarts using an audio player. The default delay is 0.</p> <h2>HISTORY</h2>
+<p>This module has evolved of <i>FvwmAudio</i>, which in term is heavily based on a similar Fvwm module called <i>FvwmSound</i> by Mark Boyns. <i>FvwmAudio</i> simply took Mark’s original program and extended it to make it generic enough to work with any audio player. Due to different requests to do specific things on specific events, <i>FvwmEvent</i> took this one step further and now calls any <i>fvwm</i> function. If <i>fvwm</i>'s Exec function is used, any external program can be called with any parameter.</p> <h2>AUTHORS</h2>
+<p>•1994 FvwmSound Mark Boyns (<i></i> &lt;boyns@sdsu.edu&gt;)</p>
+
+<p>•1994 FvwmAudio Mark Scott (<i></i> &lt;mscott@mcd.mot.com&gt;)</p>
+
+<p>•1996 FvwmAudio Albrecht Kadlec</p>
+
+<p>•1998 FvwmEvent Albrecht Kadlec (<i></i> &lt;albrecht@auto.tuwien.ac.at&gt;)</p>
