@@ -1,0 +1,42 @@
+---
+title: "GD::Barcode::ITF(3)"
+name: "gd-barcode-itf"
+section: "3"
+letter: "g"
+url: "/docs/linux/man/3-gd-barcode-itf/"
+description: "GD::Barcode::ITF – Create ITF(Interleaved2of5) barcode image with GD"
+---
+
+<p>GD::Barcode::ITF – Create ITF(Interleaved2of5) barcode image with GD</p> <h2>SYNOPSIS</h2>
+<p>ex. CGI</p><pre><code>  use GD::Barcode::ITF;
+  binmode(STDOUT);
+  print "Content-Type: image/png\n\n";
+  print GD::Barcode::ITF-&gt;new('1234567890')-&gt;plot-&gt;png;</code></pre><p>with Error Check</p><pre><code>  my $oGdBar = GD::Barcode::ITF-&gt;new('A12345678');
+  die $GD::Barcode::ITF::errStr unless($oGdBar);        #Invalid Characters
+  $oGdBar-&gt;plot-&gt;png;</code></pre><h2>DESCRIPTION</h2>
+<p>GD::Barcode::ITF is a subclass of GD::Barcode and allows you to create ITF barcode image with GD.</p> <h3>new</h3>
+<p><i>$oGdBar</i><i></i> = GD::Barcode::ITF-&gt;new(<i></i><i>$sTxt</i><i></i>);</p>
+<p>Constructor. Creates a GD::Barcode::ITF object for <i>$sTxt</i><i></i>. <i></i><i>$sTxt</i><i></i> has numeric characters([0-9]).</p> <h3><b>plot()</b></h3>
+<p><i>$oGd</i><i></i> = $oGdBar-&gt;plot([Height =&gt; <i></i><i>$iHeight</i><i></i>, NoText =&gt; <i>0 | 1</i>]);</p>
+<p>creates GD object with barcode image for the <i>$sTxt</i><i></i> specified at new method. <i></i><i>$iHeight</i><i></i> is height of the image. If <i>NoText</i> is 1, the image has no text image of <i></i><i>$sTxt</i><i></i>.</p>
+
+<pre> ex.
+  my $oGdB = GD::Barcode::ITF-&gt;new('12345678');
+  my $oGD = $oGdB-&gt;plot(NoText=&gt;1, Height =&gt; 20);
+  # $sGD is a GD image with Height=&gt;20 pixels, with no text.
+</pre> <h3><b>barcode()</b></h3>
+<p><i>$sPtn</i><i></i> = $oGdBar-&gt;<b>barcode()</b>;</p>
+<p>returns a barcode pattern in string with '1' and '0'. '1' means black, '0' means white.</p>
+
+<pre> ex.
+  my $oGdB = GD::Barcode::ITF-&gt;new('12345678');
+  my $sPtn = $oGdB-&gt;barcode();
+</pre> <h3>$errStr</h3>
+<p>$GD::Barcode::ITF::errStr</p>
+<p>has error message.</p> <h3>$text</h3>
+<p>$oGdBar-&gt;{$text}</p>
+<p>has barcode text based on <i>$sTxt</i><i></i> specified in new method.</p> <h2>AUTHOR</h2>
+<p>Kawai Takanori GCD00051@nifty.ne.jp</p> <h2>COPYRIGHT</h2>
+<p>The GD::Barocde::ITF module is Copyright (c) 2000 Kawai Takanori. Japan. All rights reserved.</p>
+<p>You may distribute under the terms of either the GNU General Public License or the Artistic License, as specified in the Perl README file.</p> <h2>SEE ALSO</h2>
+<p>GD::Barcode</p>
