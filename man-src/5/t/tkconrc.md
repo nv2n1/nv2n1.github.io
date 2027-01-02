@@ -1,0 +1,110 @@
+---
+title: "tkconrc(5)"
+name: "tkconrc"
+section: "5"
+letter: "t"
+url: "/docs/linux/man/5-tkconrc/"
+description: "tkconrc – TkCon resource file"
+---
+
+<p>tkconrc – TkCon resource file</p> <h2>DESCRIPTION</h2>
+<p>TkCon will search for a resource file in &quot;<i>~/.tkconrc</i>&quot;. TkCon never sources the &quot;<i>~/.wishrc</i>&quot; file. The resource file is sourced by each new instance of the console. An example resource file is provided below.</p>
+<p>The file itself is a Tcl script, so it is required that the file conforms to Tcl script conventions.</p> <h2>VARIABLES</h2>
+<p>Certain variables in TkCon can be modified to suit your needs. It's easiest to do this in the resource file, but you can do it when time the program is running (and some can be changed via the <i>Prefs</i> menu). All these are part of the master interpreter's <b>::tkcon</b> namespace. The modifiable array variables are <b>::tkcon::COLOR</b> and <b>::tkcon::OPT</b>. You can call</p> <pre>tkcon set ::tkcon::COLOR
+</pre><p>when the program is running to check its state. Here is an explanation of certain variables you might change or use:</p><dl> 
+<dt><b>::tkcon::COLOR(bg)</b></dt> 
+<dd>The background color for tkcon text widgets. Defaults to the operating system default (determined at startup).</dd> 
+<dt><b>::tkcon::COLOR(blink)</b></dt> 
+<dd>The background color of the electric brace highlighting, if on. Defaults to yellow.</dd> 
+<dt><b>::tkcon::COLOR(cursor)</b></dt> 
+<dd>The background color for the insertion cursor in tkcon. Defaults to black.</dd> 
+<dt><b>::tkcon::COLOR(disabled)</b></dt> 
+<dd>The foreground color for disabled menu items. Defaults to dark grey.</dd> 
+<dt><b>::tkcon::COLOR(proc)</b></dt> 
+<dd>The foreground color of a recognized proc, if command highlighting is on. Defaults to dark green.</dd> 
+<dt><b>::tkcon::COLOR(var)</b></dt> 
+<dd>The background color of a recognized var, if command highlighting is on. Defaults to pink.</dd> 
+<dt><b>::tkcon::COLOR(prompt)</b></dt> 
+<dd>The foreground color of the prompt as output in the console. Defaults to brown.</dd> 
+<dt><b>::tkcon::COLOR(stdin)</b></dt> 
+<dd>The foreground color of the stdin for the console. Defaults to black.</dd> 
+<dt><b>::tkcon::COLOR(stdout)</b></dt> 
+<dd>The foreground color of the stdout as output in the console. Defaults to blue.</dd> 
+<dt><b>::tkcon::COLOR(stderr)</b></dt> 
+<dd>The foreground color of stderr as output in the console. Defaults to red.</dd> 
+<dt><b>::tkcon::OPT(autoload)</b></dt> 
+<dd>Packages to automatically load into the slave interpreter (i.e. 'Tk'). This is a list. Defaults to {} (none).</dd> 
+<dt><b>::tkcon::OPT(blinktime)</b></dt> 
+<dd>The amount of time (in millisecs) that braced sections should blink for. Defaults to 500 (0.5 secs), must be at least 100.</dd> 
+<dt><b>::tkcon::OPT(blinkrange)</b></dt> 
+<dd>Whether to blink the entire range for electric brace matching or to just blink the actual matching braces (respectively 1 or 0, defaults to 1).</dd> 
+<dt><b>::tkcon::OPT(buffer)</b></dt> 
+<dd>The size of the console scroll buffer (in lines). Defaults to 512.</dd> 
+<dt><b>::tkcon::OPT(calcmode)</b></dt> 
+<dd>Whether to allow expr commands to be run at the command line without prefixing them with expr (just a convenience).</dd> 
+<dt><b>::tkcon::OPT(cols)</b></dt> 
+<dd>Number of columns for the console to start out with. Defaults to 80.</dd> 
+<dt><b>::tkcon::OPT(dead)</b></dt> 
+<dd>What to do with dead connected interpreters. If dead is leave, TkCon automatically exits the dead interpreter. If dead is ignore then it remains attached waiting for the interpreter to reappear. Otherwise TkCon will prompt you.</dd> 
+<dt><b>::tkcon::OPT(exec)</b></dt> 
+<dd>This corresponds to the <b>-exec</b> tkcon option (see <b>tkcon</b>(1)).</dd> 
+<dt><b>::tkcon::OPT(font)</b></dt> 
+<dd>Font to use for tkcon text widgets (also specified with <b>-font</b> option). Defaults to the system default, or a fixed width equivalent.</dd> 
+<dt><b>::tkcon::OPT(gets)</b></dt> 
+<dd>Controls whether tkcon will overload the gets command to work with tkcon. The valid values are: congets (the default), which will redirect stdin requests to the tkcon window; gets, which will pop up a dialog to get input; and {} (empty string) which tells tkcon not to overload gets. This value must be set at startup to alter tkcon's behavior.</dd> 
+<dt><b>::tkcon::OPT(history)</b></dt> 
+<dd>The size of the history list to keep. Defaults to 48.</dd> 
+<dt><b>::tkcon::OPT(hoterrors)</b></dt> 
+<dd>Whether hot errors are enabled or not. When enabled, errors that are returned to the console are marked with a link to the error info that will pop up in an minimal editor. This requires more memory because each error that occurs will maintain bindings for this feature, as long as the error is in the text widget. Defaults to on.</dd> 
+<dt><b>::tkcon::OPT(library)</b></dt> 
+<dd>The path to any tcl library directories (these are appended to the <b>auto_path</b> when the after the resource file is loaded in).</dd> 
+<dt><b>::tkcon::OPT(lightbrace)</b></dt> 
+<dd>Whether to use the brace highlighting feature or not (respectively 1 or 0, defaults to 1).</dd> 
+<dt><b>::tkcon::OPT(lightcmd)</b></dt> 
+<dd>Whether to use the command highlighting feature or not (respectively 1 or 0, defaults to 1).</dd> 
+<dt><b>::tkcon::OPT(maineval)</b></dt> 
+<dd>A tcl script to execute in the main interpreter after the slave interpreter is created and the user interface is initialized.</dd> 
+<dt><b>::tkcon::OPT(maxlinelen)</b></dt> 
+<dd>A number that specifies the limit of long result lines. True result is still captured in $_ (and 'puts $_' works). Defaults to 0 (unlimited).</dd> 
+<dt><b>::tkcon::OPT(maxmenu)</b></dt> 
+<dd>A number that specifies the maximum number of packages to show vertically in the <i>Interp-&gt;Packages</i> menu before breaking into another column. Defaults to 15.</dd> 
+<dt><b>::tkcon::OPT(nontcl)</b></dt> 
+<dd>For those who might be using non-Tcl based Tk attachments, set this to 1. It prevents TkCon from trying to evaluate its own Tcl code in an attached interpreter. Also see my notes for non-Tcl based Tk interpreters.</dd> 
+<dt><b>::tkcon::OPT(prompt1)</b></dt> 
+<dd>Like <b>tcl_prompt1</b>, except it doesn't require you use <b>puts</b>. No equivalent for <b>tcl_prompt2</b> is available (it's unnecessary IMHO). Defaults to {([file tail [pwd]]) [history nextid] % }.</dd> 
+<dt><b>::tkcon::OPT(rows)</b></dt> 
+<dd>Number of rows for the console to start out with. Defaults to 20.</dd> 
+<dt><b>::tkcon::OPT(scollypos)</b></dt> 
+<dd>Y scrollbar position. Valid values are left or right. Defaults to right.</dd> 
+<dt><b>::tkcon::OPT(showmenu)</b></dt> 
+<dd>Show the menubar on startup (1 or 0, defaults to 1).</dd> 
+<dt><b>::tkcon::OPT(showmultiple)</b></dt> 
+<dd>Show multiple matches for path/proc/var name expansion (1 or 0, defaults to 1).</dd> 
+<dt><b>::tkcon::OPT(slaveeval)</b></dt> 
+<dd>A tcl script to execute in each slave interpreter right after it's created. This allows the user to have user defined info always available in a slave. <p>Example:</p> </dd>
+</dl> <pre>set ::tkcon::OPT(slaveeval) {
+    proc foo args { puts $args }
+    lappend auto_path .
+}
+</pre> <dl> 
+<dt><b>::tkcon::OPT(slaveexit)</b></dt> 
+<dd>Allows the prevention of exit in slaves from exitting the entire application. If it is equal to exit, exit will exit as usual, otherwise it will just close down that interpreter (and any children). Defaults to close.</dd> 
+<dt><b>::tkcon::OPT(subhistory)</b></dt> 
+<dd>Allow history substitution to occur (0 or 1, defaults to 1). The history list is maintained in a single interpreter per TkCon console instance. Thus you have history which can range over a series of attached interpreters.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>An example TkCon resource file might look like:</p> <pre>######################################################
+## My TkCon Resource File
+# Use a fixed default font
+#tkcon font fixed; # valid on unix
+#tkcon font systemfixed; # valid on win
+tkcon font Courier 12; # valid everywhere
+# Keep 50 commands in history
+set ::tkcon::OPT(history) 50
+# Use a pink prompt
+set ::tkcon::COLOR(prompt) pink
+######################################################
+</pre> <h2>SEE ALSO</h2>
+<p><b>dump</b>(3tk), <b>idebug</b>(3tk), <b>observe</b>(3tk), <b>tkcon</b>(1), <b>tkcon</b>(3tk)</p> <h2>KEYWORDS</h2>
+<p>Tk, console</p> <h2>COPYRIGHT</h2>
+<pre>Copyright (c) Jeffrey Hobbs &lt;jeff at hobbs.org&gt;
+</pre>
