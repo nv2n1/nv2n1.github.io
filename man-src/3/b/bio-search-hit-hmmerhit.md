@@ -1,0 +1,159 @@
+---
+title: "Bio::Search::Hit::HMMERHit(3)"
+name: "bio-search-hit-hmmerhit"
+section: "3"
+letter: "b"
+url: "/docs/linux/man/3-bio-search-hit-hmmerhit/"
+description: "Bio::Search::Hit::HMMERHit – A Hit module for HMMER hits"
+---
+
+<p>Bio::Search::Hit::HMMERHit – A Hit module for HMMER hits</p> <h2>SYNOPSIS</h2>
+<pre><code>    use Bio::Search::Hit::HMMERHit;
+    my $hit = Bio::Search::Hit::HMMERHit-&gt;new();
+    # use it in the same way as Bio::Search::Hit::GenericHit</code></pre><h2>DESCRIPTION</h2>
+<p>This is a specialization of Bio::Search::Hit::GenericHit. There are a few news methods next_domain and domains. Note that bits and iteration make no sense for this object and will return 0.</p> <h2>FEEDBACK</h2> <h3>Mailing Lists</h3>
+<p>User feedback is an integral part of the evolution of this and other Bioperl modules. Send your comments and suggestions preferably to the Bioperl mailing list. Your participation is much appreciated.</p>
+
+<pre>  bioperl-l@bioperl.org                  - General discussion
+  http://bioperl.org/wiki/Mailing_lists  - About the mailing lists
+</pre> <h3>Support</h3>
+<p>Please direct usage questions or support issues to the mailing list:</p>
+<p><i>bioperl-l@bioperl.org</i></p>
+<p>rather than to the module maintainer directly. Many experienced and reponsive experts will be able look at the problem and quickly address it. Please include a thorough description of the problem with code and data examples if at all possible.</p> <h3>Reporting Bugs</h3>
+<p>Report bugs to the Bioperl bug tracking system to help us keep track of the bugs and their resolution. Bug reports can be submitted via the web:</p>
+
+<pre>  https://github.com/bioperl/bioperl-live/issues
+</pre> <h2>AUTHOR - Jason Stajich</h2>
+<p>Email jason@bioperl.org</p> <h2>APPENDIX</h2>
+<p>The rest of the documentation details each of the object methods. Internal methods are usually preceded with a _</p> <h3>new</h3>
+<pre> Title   : new
+ Usage   : my $obj = Bio::Search::Hit::HMMERHit-&gt;new();
+ Function: Builds a new Bio::Search::Hit::HMMERHit object
+ Returns : Bio::Search::Hit::HMMERHit
+ Args    :
+ Plus the Bio::Search::Hit::GenericHit inherited params
+           -name         =&gt; Name of Hit (required)
+           -description  =&gt; Description (optional)
+           -accession    =&gt; Accession number (optional)
+           -length       =&gt; Length of the Hit (optional)
+           -score        =&gt; Raw Score for the Hit (optional)
+           -significance =&gt; Significance value for the Hit (optional)
+           -algorithm    =&gt; Algorithm used (BLASTP, FASTX, etc...)
+           -hsps         =&gt; Array ref of HSPs for this Hit.
+</pre> <h3>next_domain</h3>
+<pre> Title   : next_domain
+ Usage   : my $domain = $hit-&gt;next_domain();
+ Function: An alias for L&lt;next_hsp()&gt;, this will return the next HSP
+ Returns : L&lt;Bio::Search::HSP::HSPI&gt; object
+ Args    : none
+</pre> <h3>domains</h3>
+<pre> Title   : domains
+ Usage   : my @domains = $hit-&gt;domains();
+ Function: An alias for L&lt;hsps()&gt;, this will return the full list of hsps
+ Returns : array of L&lt;Bio::Search::HSP::HSPI&gt; objects
+ Args    : none
+</pre> <h3>inherited Bio::Search::Hit::GenericHit methods</h3> <h3>add_hsp</h3>
+<pre> Title   : add_hsp
+ Usage   : $hit-&gt;add_hsp($hsp)
+ Function: Add a HSP to the collection of HSPs for a Hit
+ Returns : number of HSPs in the Hit
+ Args    : Bio::Search::HSP::HSPI object
+</pre> <h3>Bio::Search::Hit::HitI methods</h3> <h3>name</h3>
+<pre> Title   : name
+ Usage   : $hit_name = $hit-&gt;name();
+ Function: returns the name of the Hit sequence
+ Returns : a scalar string
+ Args    : [optional] scalar string to set the name
+</pre> <h3>accession</h3>
+<pre> Title   : accession
+ Usage   : $acc = $hit-&gt;accession();
+ Function: Retrieve the accession (if available) for the hit
+ Returns : a scalar string (empty string if not set)
+ Args    : none
+</pre> <h3>description</h3>
+<pre> Title   : description
+ Usage   : $desc = $hit-&gt;description();
+ Function: Retrieve the description for the hit
+ Returns : a scalar string
+ Args    : [optional] scalar string to set the description
+</pre> <h3>length</h3>
+<pre> Title   : length
+ Usage   : my $len = $hit-&gt;length
+ Function: Returns the length of the hit
+ Returns : integer
+ Args    : [optional] integer to set the length
+</pre> <h3>algorithm</h3>
+<pre> Title   : algorithm
+ Usage   : $alg = $hit-&gt;algorithm();
+ Function: Gets the algorithm specification that was used to obtain the hit
+           For BLAST, the algorithm denotes what type of sequence was aligned
+           against what (BLASTN: dna-dna, BLASTP prt-prt, BLASTX translated
+           dna-prt, TBLASTN prt-translated dna, TBLASTX translated
+           dna-translated dna).
+ Returns : a scalar string
+ Args    : [optional] scalar string to set the algorithm
+</pre> <h3>raw_score</h3>
+<pre> Title   : raw_score
+ Usage   : $score = $hit-&gt;raw_score();
+ Function: Gets the &quot;raw score&quot; generated by the algorithm.  What
+           this score is exactly will vary from algorithm to algorithm,
+           returning undef if unavailable.
+ Returns : a scalar value
+ Args    : [optional] scalar value to set the raw score
+</pre> <h3>significance</h3>
+<pre> Title   : significance
+ Usage   : $significance = $hit-&gt;significance();
+ Function: Used to obtain the E or P value of a hit, i.e. the probability that
+           this particular hit was obtained purely by random chance.  If
+           information is not available (nor calculatable from other
+           information sources), return undef.
+ Returns : a scalar value or undef if unavailable
+ Args    : [optional] scalar value to set the significance
+</pre> <h3>bits</h3>
+<pre> Usage     : $hit_object-&gt;bits();
+ Purpose   : Gets the bit score of the best HSP for the current hit.
+ Example   : $bits = $hit_object-&gt;bits();
+ Returns   : Integer or undef if bit score is not set
+ Argument  : n/a
+</pre>
+<p>See Also : <b>score()</b></p> <h3>next_hsp</h3>
+<pre> Title    : next_hsp
+ Usage    : while( $hsp = $obj-&gt;next_hsp()) { ... }
+ Function : Returns the next available High Scoring Pair
+ Example  :
+ Returns  : Bio::Search::HSP::HSPI object or null if finished
+ Args     : none
+</pre> <h3>hsps</h3>
+<pre> Usage     : $hit_object-&gt;hsps();
+ Purpose   : Get a list containing all HSP objects.
+           : Get the numbers of HSPs for the current hit.
+ Example   : @hsps = $hit_object-&gt;hsps();
+           : $num  = $hit_object-&gt;hsps();  # alternatively, use num_hsps()
+ Returns   : Array context : list of Bio::Search::HSP::BlastHSP.pm objects.
+           : Scalar context: integer (number of HSPs).
+           :                 (Equivalent to num_hsps()).
+ Argument  : n/a. Relies on wantarray
+ Throws    : Exception if the HSPs have not been collected.
+</pre>
+<p>See Also : <b>hsp()</b>, <b>num_hsps()</b></p> <h3>num_hsps</h3>
+<pre> Usage     : $hit_object-&gt;num_hsps();
+ Purpose   : Get the number of HSPs for the present Blast hit.
+ Example   : $nhsps = $hit_object-&gt;num_hsps();
+ Returns   : Integer
+ Argument  : n/a
+ Throws    : Exception if the HSPs have not been collected.
+</pre>
+<p>See Also : <b>hsps()</b></p> <h3>rewind</h3>
+<pre> Title   : rewind
+ Usage   : $hit-&gt;rewind;
+ Function: Allow one to reset the HSP iteration to the beginning
+           Since this is an in-memory implementation
+ Returns : none
+ Args    : none
+</pre> <h3>iteration</h3>
+<pre> Title   : iteration
+ Usage   : $obj-&gt;iteration($newval)
+ Function: PSI-BLAST iteration
+ Returns : value of iteration
+ Args    : newvalue (optional)
+</pre>
