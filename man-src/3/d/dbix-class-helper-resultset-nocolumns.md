@@ -1,0 +1,27 @@
+---
+title: "DBIx::Class::Helper::ResultSet::NoColumns(3)"
+name: "dbix-class-helper-resultset-nocolumns"
+section: "3"
+letter: "d"
+url: "/docs/linux/man/3-dbix-class-helper-resultset-nocolumns/"
+description: "DBIx::Class::Helper::ResultSet::NoColumns – Look ma, no columns!"
+---
+
+<p>DBIx::Class::Helper::ResultSet::NoColumns – Look ma, no columns!</p> <h2>SYNOPSIS</h2>
+<pre><code> package MySchema::ResultSet::Bar;
+ use strict;
+ use warnings;
+ use parent 'DBIx::Class::ResultSet';
+ __PACKAGE__-&gt;load_components('Helper::ResultSet::NoColumns');
+ # in code using resultset:
+ my $rs = $schema-&gt;resultset('Bar')-&gt;no_columns-&gt;search(undef, {
+    '+columns' =&gt; { 'foo' =&gt; 'me.foo' },
+ });</code></pre><h2>DESCRIPTION</h2>
+<p>This component simply gives you a method to clear the set of columns to be selected. It's just handy sugar.</p>
+<p>See &quot;NOTE&quot; in DBIx::Class::Helper::ResultSet for a nice way to apply this to your entire schema.</p> <h2>METHODS</h2> <h3>no_columns</h3>
+<pre> $rs-&gt;no_columns
+</pre>
+<p>Returns resultset with zero columns configured, fresh for the addition of new columns.</p> <h2>AUTHOR</h2>
+<p>Arthur Axel &quot;fREW&quot; Schmidt &lt;frioux+cpan@gmail.com&gt;</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is copyright (c) 2024 by Arthur Axel &quot;fREW&quot; Schmidt.</p>
+<p>This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.</p>
