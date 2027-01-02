@@ -113753,3 +113753,208 @@
 {"id": 408945, "section": "1", "name": "music_tests", "url": "/docs/linux/man/1-music_tests/", "title": "music_tests(1)", "description": "music_tests – run MUSIC tests"}
 {"id": 408946, "section": "1", "name": "musicrun", "url": "/docs/linux/man/1-musicrun/", "title": "musicrun(1)", "description": "musicrun – launch a MUSIC co-simulation"}
 {"id": 408947, "section": "1", "name": "musl-gcc", "url": "/docs/linux/man/1-musl-gcc/", "title": "musl-gcc(1)", "description": "musl-gcc – musl wrapper for gcc"}
+{"id": 408948, "section": "1", "name": "musl-ldd", "url": "/docs/linux/man/1-musl-ldd/", "title": "musl-ldd(1)", "description": "musl-ldd – print musl shared library dependencies"}
+{"id": 408949, "section": "1", "name": "mutt_ldap_query", "url": "/docs/linux/man/1-mutt_ldap_query/", "title": "mutt_ldap_query(1)", "description": "mutt_ldap_query – Query LDAP server for Mutt mail-reader"}
+{"id": 408950, "section": "1", "name": "mvs", "url": "/docs/linux/man/1-mvs/", "title": "mvs(1)", "description": "mvs – A command line Mediawiki client"}
+{"id": 408951, "section": "1", "name": "mw-mailsync", "url": "/docs/linux/man/1-mw-mailsync/", "title": "mw-mailsync(1)", "description": "mw-mailsync – sync mail accounts set up with mw."}
+{"id": 408952, "section": "1", "name": "mw", "url": "/docs/linux/man/1-mw/", "title": "mw(1)", "description": "mw – mutt-wizard - autoconfigure email accounts for neomutt and isync"}
+{"id": 408953, "section": "1", "name": "mwc", "url": "/docs/linux/man/1-mwc/", "title": "mwc(1)", "description": "mwc, mwcfeedserver – program for monitoring changes of Websites"}
+{"id": 408954, "section": "1", "name": "mwcfeedserver", "url": "/docs/linux/man/1-mwcfeedserver/", "title": "mwcfeedserver(1)", "description": "mwc, mwcfeedserver – program for monitoring changes of Websites"}
+{"id": 408955, "section": "1", "name": "mwcontam", "url": "/docs/linux/man/1-mwcontam/", "title": "mwcontam(1)", "description": "mwcontam – Find weights common to multiple molecular weights files"}
+{"id": 408956, "section": "1", "name": "mwfilter", "url": "/docs/linux/man/1-mwfilter/", "title": "mwfilter(1)", "description": "mwfilter – Filter noisy data from molecular weights file"}
+{"id": 408957, "section": "1", "name": "mx-run", "url": "/docs/linux/man/1-mx-run/", "title": "mx-run(1)", "description": "mx-run – script to run MooseX::Runnable classes"}
+{"id": 408958, "section": "1", "name": "myatscc", "url": "/docs/linux/man/1-myatscc/", "title": "myatscc(1)", "description": "myatscc – Simple ATS2 compiler frontend"}
+{"id": 408959, "section": "1", "name": "mygl", "url": "/docs/linux/man/1-mygl/", "title": "MyGL(1)", "description": "gnustep-examples – various example GNUstep tools/applications"}
+{"id": 408960, "section": "1", "name": "mypy", "url": "/docs/linux/man/1-mypy/", "title": "mypy(1)", "description": "mypy – Optional static typing for Python"}
+{"id": 408961, "section": "1", "name": "myrocks_hotbackup", "url": "/docs/linux/man/1-myrocks_hotbackup/", "title": "myrocks_hotbackup(1)", "description": "myrocks_hotbackup – streaming backup for MariaDB MyRocks"}
+{"id": 408962, "section": "1", "name": "mysql_ldb", "url": "/docs/linux/man/1-mysql_ldb/", "title": "mysql_ldb(1)", "description": "mariadb-ldb – RocksDB tool (mysql_ldb is now a symlink to mariadb-ldb)"}
+{"id": 408963, "section": "1", "name": "mystnb-docutils-html", "url": "/docs/linux/man/1-mystnb-docutils-html/", "title": "mystnb-docutils-html(1)", "description": "mystnb-docutils-html – mystnb-docutils-html"}
+{"id": 408964, "section": "1", "name": "mystnb-docutils-html5", "url": "/docs/linux/man/1-mystnb-docutils-html5/", "title": "mystnb-docutils-html5(1)", "description": "mystnb-docutils-html5 – mystnb-docutils-html5"}
+{"id": 408965, "section": "1", "name": "mystnb-docutils-latex", "url": "/docs/linux/man/1-mystnb-docutils-latex/", "title": "mystnb-docutils-latex(1)", "description": "mystnb-docutils-latex – mystnb-docutils-latex"}
+{"id": 408966, "section": "1", "name": "mystnb-docutils-pseudoxml", "url": "/docs/linux/man/1-mystnb-docutils-pseudoxml/", "title": "mystnb-docutils-pseudoxml(1)", "description": "mystnb-docutils-pseudoxml – mystnb-docutils-pseudoxml"}
+{"id": 408967, "section": "1", "name": "mystnb-docutils-xml", "url": "/docs/linux/man/1-mystnb-docutils-xml/", "title": "mystnb-docutils-xml(1)", "description": "mystnb-docutils-xml – mystnb-docutils-xml"}
+{"id": 408968, "section": "1", "name": "mystnb-quickstart", "url": "/docs/linux/man/1-mystnb-quickstart/", "title": "mystnb-quickstart(1)", "description": "mystnb-quickstart – mystnb-quickstart"}
+{"id": 408969, "section": "1", "name": "mystnb-to-jupyter", "url": "/docs/linux/man/1-mystnb-to-jupyter/", "title": "mystnb-to-jupyter(1)", "description": "mystnb-to-jupyter – mystnb-to-jupyter"}
+{"id": 408970, "section": "1", "name": "mzcbor-spectrum2json", "url": "/docs/linux/man/1-mzcbor-spectrum2json/", "title": "mzcbor-spectrum2json(1)", "description": "mzcbor-spectrum2json – extract spectrum element from mzCBOR and converts it to JSON"}
+{"id": 408971, "section": "1", "name": "mzcbor2mzml", "url": "/docs/linux/man/1-mzcbor2mzml/", "title": "mzcbor2mzml(1)", "description": "mzcbor2mzml – Convert files in mzCBOR format to files in a mzML standard"}
+{"id": 408972, "section": "1", "name": "mzml2mzcbor", "url": "/docs/linux/man/1-mzml2mzcbor/", "title": "mzml2mzcbor(1)", "description": "mzml2mzcbor – Convert files in mzML format to files in a CBOR-derived format (mzCBOR)"}
+{"id": 408973, "section": "1", "name": "na6", "url": "/docs/linux/man/1-na6/", "title": "na6(1)", "description": "na6 – A security assessment tool for attack vectors based on ICMPv6 Neighbor Advertisement messages"}
+{"id": 408974, "section": "1", "name": "na_play", "url": "/docs/linux/man/1-na_play/", "title": "na_play(1)", "description": "na_record – play waveform files on audio device"}
+{"id": 408975, "section": "1", "name": "na_record", "url": "/docs/linux/man/1-na_record/", "title": "na_record(1)", "description": "na_record – record waveform from audio device"}
+{"id": 408976, "section": "1", "name": "nad", "url": "/docs/linux/man/1-nad/", "title": "nad(1)", "description": "nad – download genome files from NCBI by accession"}
+{"id": 408977, "section": "1", "name": "nama", "url": "/docs/linux/man/1-nama/", "title": "nama(1)", "description": "Nama – multitrack recorder and digital audio workstation"}
+{"id": 408978, "section": "1", "name": "names2kog-pl", "url": "/docs/linux/man/1-names2kog-pl/", "title": "names2kog.pl(1)", "description": "names2kog.pl – builds a kog-set based only on gene \"names\""}
+{"id": 408979, "section": "1", "name": "nanovdb_convert", "url": "/docs/linux/man/1-nanovdb_convert/", "title": "nanovdb_convert(1)", "description": "nanovdb_convert – converts one or more OpenVDB files to a single NanoVDB file"}
+{"id": 408980, "section": "1", "name": "nanovdb_print", "url": "/docs/linux/man/1-nanovdb_print/", "title": "nanovdb_print(1)", "description": "nanovdb_print – Prints grid information from one or more NanoVDB files"}
+{"id": 408981, "section": "1", "name": "nanovdb_validate", "url": "/docs/linux/man/1-nanovdb_validate/", "title": "nanovdb_validate(1)", "description": "nanovdb_validate – Validates grids in one or more NanoVDB files"}
+{"id": 408982, "section": "1", "name": "nas", "url": "/docs/linux/man/1-nas/", "title": "nas(1)", "description": "Network Audio System – a portable, network-transparent audio system"}
+{"id": 408983, "section": "1", "name": "nasd", "url": "/docs/linux/man/1-nasd/", "title": "nasd(1)", "description": "nasd – Network Audio System server"}
+{"id": 408984, "section": "1", "name": "nast-ier", "url": "/docs/linux/man/1-nast-ier/", "title": "NAST-iEr(1)", "description": "nast-ier – NAST-based DNA alignment tool"}
+{"id": 408985, "section": "1", "name": "natsort", "url": "/docs/linux/man/1-natsort/", "title": "natsort(1)", "description": "natsort – Natural sorting for shell"}
+{"id": 408986, "section": "1", "name": "nauty-addedgeg", "url": "/docs/linux/man/1-nauty-addedgeg/", "title": "nauty-addedgeg(1)", "description": "nauty-addedgeg – graph-processing utility from the nauty suite"}
+{"id": 408987, "section": "1", "name": "nauty-addptg", "url": "/docs/linux/man/1-nauty-addptg/", "title": "nauty-addptg(1)", "description": "nauty-addptg – graph-processing utility from the nauty suite"}
+{"id": 408988, "section": "1", "name": "nauty-amtog", "url": "/docs/linux/man/1-nauty-amtog/", "title": "nauty-amtog(1)", "description": "nauty-amtog – graph-processing utility from the nauty suite"}
+{"id": 408989, "section": "1", "name": "nauty-ancestorg", "url": "/docs/linux/man/1-nauty-ancestorg/", "title": "nauty-ancestorg(1)", "description": "nauty-ancestorg – graph-processing utility from the nauty suite"}
+{"id": 408990, "section": "1", "name": "nauty-assembleg", "url": "/docs/linux/man/1-nauty-assembleg/", "title": "nauty-assembleg(1)", "description": "nauty-assembleg – graph-processing utility from the nauty suite"}
+{"id": 408991, "section": "1", "name": "nauty-biplabg", "url": "/docs/linux/man/1-nauty-biplabg/", "title": "nauty-biplabg(1)", "description": "nauty-biplabg – graph-processing utility from the nauty suite"}
+{"id": 408992, "section": "1", "name": "nauty-catg", "url": "/docs/linux/man/1-nauty-catg/", "title": "nauty-catg(1)", "description": "nauty-catg – graph-processing utility from the nauty suite"}
+{"id": 408993, "section": "1", "name": "nauty-complg", "url": "/docs/linux/man/1-nauty-complg/", "title": "nauty-complg(1)", "description": "nauty-complg – graph-processing utility from the nauty suite"}
+{"id": 408994, "section": "1", "name": "nauty-converseg", "url": "/docs/linux/man/1-nauty-converseg/", "title": "nauty-converseg(1)", "description": "nauty-converseg – graph-processing utility from the nauty suite"}
+{"id": 408995, "section": "1", "name": "nauty-copyg", "url": "/docs/linux/man/1-nauty-copyg/", "title": "nauty-copyg(1)", "description": "nauty-copyg – graph-processing utility from the nauty suite"}
+{"id": 408996, "section": "1", "name": "nauty-countg", "url": "/docs/linux/man/1-nauty-countg/", "title": "nauty-countg(1)", "description": "nauty-countg – graph-processing utility from the nauty suite"}
+{"id": 408997, "section": "1", "name": "nauty-countneg", "url": "/docs/linux/man/1-nauty-countneg/", "title": "nauty-countneg(1)", "description": "nauty-countneg – graph-processing utility from the nauty suite"}
+{"id": 408998, "section": "1", "name": "nauty-cubhamg", "url": "/docs/linux/man/1-nauty-cubhamg/", "title": "nauty-cubhamg(1)", "description": "nauty-cubhamg – graph-processing utility from the nauty suite"}
+{"id": 408999, "section": "1", "name": "nauty-deledgeg", "url": "/docs/linux/man/1-nauty-deledgeg/", "title": "nauty-deledgeg(1)", "description": "nauty-deledgeg – graph-processing utility from the nauty suite"}
+{"id": 409000, "section": "1", "name": "nauty-delptg", "url": "/docs/linux/man/1-nauty-delptg/", "title": "nauty-delptg(1)", "description": "nauty-delptg – graph-processing utility from the nauty suite"}
+{"id": 409001, "section": "1", "name": "nauty-dimacs2g", "url": "/docs/linux/man/1-nauty-dimacs2g/", "title": "nauty-dimacs2g(1)", "description": "nauty-dimacs2g – graph-processing utility from the nauty suite"}
+{"id": 409002, "section": "1", "name": "nauty-directg", "url": "/docs/linux/man/1-nauty-directg/", "title": "nauty-directg(1)", "description": "nauty-directg – graph-processing utility from the nauty suite"}
+{"id": 409003, "section": "1", "name": "nauty-distgraphg", "url": "/docs/linux/man/1-nauty-distgraphg/", "title": "nauty-distgraphg(1)", "description": "nauty-distgraphg – graph-processing utility from the nauty suite"}
+{"id": 409004, "section": "1", "name": "nauty-dretodot", "url": "/docs/linux/man/1-nauty-dretodot/", "title": "nauty-dretodot(1)", "description": "nauty-dretodot – graph-processing utility from the nauty suite"}
+{"id": 409005, "section": "1", "name": "nauty-dretog", "url": "/docs/linux/man/1-nauty-dretog/", "title": "nauty-dretog(1)", "description": "nauty-dretog – graph-processing utility from the nauty suite"}
+{"id": 409006, "section": "1", "name": "nauty-edgetransg", "url": "/docs/linux/man/1-nauty-edgetransg/", "title": "nauty-edgetransg(1)", "description": "nauty-edgetransg – graph-processing utility from the nauty suite"}
+{"id": 409007, "section": "1", "name": "nauty-genbg", "url": "/docs/linux/man/1-nauty-genbg/", "title": "nauty-genbg(1)", "description": "nauty-genbg – graph-processing utility from the nauty suite"}
+{"id": 409008, "section": "1", "name": "nauty-genbgl", "url": "/docs/linux/man/1-nauty-genbgl/", "title": "nauty-genbgL(1)", "description": "nauty-genbgL – graph-processing utility from the nauty suite"}
+{"id": 409009, "section": "1", "name": "nauty-geng", "url": "/docs/linux/man/1-nauty-geng/", "title": "nauty-geng(1)", "description": "nauty-geng – graph-processing utility from the nauty suite"}
+{"id": 409010, "section": "1", "name": "nauty-gengl", "url": "/docs/linux/man/1-nauty-gengl/", "title": "nauty-gengL(1)", "description": "nauty-gengL – graph-processing utility from the nauty suite"}
+{"id": 409011, "section": "1", "name": "nauty-genktreeg", "url": "/docs/linux/man/1-nauty-genktreeg/", "title": "nauty-genktreeg(1)", "description": "nauty-genktreeg – graph-processing utility from the nauty suite"}
+{"id": 409012, "section": "1", "name": "nauty-genposetg", "url": "/docs/linux/man/1-nauty-genposetg/", "title": "nauty-genposetg(1)", "description": "nauty-genposetg – graph-processing utility from the nauty suite"}
+{"id": 409013, "section": "1", "name": "nauty-genquarticg", "url": "/docs/linux/man/1-nauty-genquarticg/", "title": "nauty-genquarticg(1)", "description": "nauty-genquarticg – graph-processing utility from the nauty suite"}
+{"id": 409014, "section": "1", "name": "nauty-genrang", "url": "/docs/linux/man/1-nauty-genrang/", "title": "nauty-genrang(1)", "description": "nauty-genrang – graph-processing utility from the nauty suite"}
+{"id": 409015, "section": "1", "name": "nauty-genspecialg", "url": "/docs/linux/man/1-nauty-genspecialg/", "title": "nauty-genspecialg(1)", "description": "nauty-genspecialg – graph-processing utility from the nauty suite"}
+{"id": 409016, "section": "1", "name": "nauty-gentourng", "url": "/docs/linux/man/1-nauty-gentourng/", "title": "nauty-gentourng(1)", "description": "nauty-gentourng – graph-processing utility from the nauty suite"}
+{"id": 409017, "section": "1", "name": "nauty-gentreeg", "url": "/docs/linux/man/1-nauty-gentreeg/", "title": "nauty-gentreeg(1)", "description": "nauty-gentreeg – graph-processing utility from the nauty suite"}
+{"id": 409018, "section": "1", "name": "nauty-hamheuristic", "url": "/docs/linux/man/1-nauty-hamheuristic/", "title": "nauty-hamheuristic(1)", "description": "nauty-hamheuristic – graph-processing utility from the nauty suite"}
+{"id": 409019, "section": "1", "name": "nauty-labelg", "url": "/docs/linux/man/1-nauty-labelg/", "title": "nauty-labelg(1)", "description": "nauty-labelg – graph-processing utility from the nauty suite"}
+{"id": 409020, "section": "1", "name": "nauty-linegraphg", "url": "/docs/linux/man/1-nauty-linegraphg/", "title": "nauty-linegraphg(1)", "description": "nauty-linegraphg – graph-processing utility from the nauty suite"}
+{"id": 409021, "section": "1", "name": "nauty-listg", "url": "/docs/linux/man/1-nauty-listg/", "title": "nauty-listg(1)", "description": "nauty-listg – graph-processing utility from the nauty suite"}
+{"id": 409022, "section": "1", "name": "nauty-multig", "url": "/docs/linux/man/1-nauty-multig/", "title": "nauty-multig(1)", "description": "nauty-multig – graph-processing utility from the nauty suite"}
+{"id": 409023, "section": "1", "name": "nauty-nbrhoodg", "url": "/docs/linux/man/1-nauty-nbrhoodg/", "title": "nauty-nbrhoodg(1)", "description": "nauty-nbrhoodg – graph-processing utility from the nauty suite"}
+{"id": 409024, "section": "1", "name": "nauty-newedgeg", "url": "/docs/linux/man/1-nauty-newedgeg/", "title": "nauty-newedgeg(1)", "description": "nauty-newedgeg – graph-processing utility from the nauty suite"}
+{"id": 409025, "section": "1", "name": "nauty-nrswitchg", "url": "/docs/linux/man/1-nauty-nrswitchg/", "title": "nauty-NRswitchg(1)", "description": "nauty-NRswitchg – graph-processing utility from the nauty suite"}
+{"id": 409026, "section": "1", "name": "nauty-pickg", "url": "/docs/linux/man/1-nauty-pickg/", "title": "nauty-pickg(1)", "description": "nauty-pickg – graph-processing utility from the nauty suite"}
+{"id": 409027, "section": "1", "name": "nauty-planarg", "url": "/docs/linux/man/1-nauty-planarg/", "title": "nauty-planarg(1)", "description": "nauty-planarg – graph-processing utility from the nauty suite"}
+{"id": 409028, "section": "1", "name": "nauty-productg", "url": "/docs/linux/man/1-nauty-productg/", "title": "nauty-productg(1)", "description": "nauty-productg – graph-processing utility from the nauty suite"}
+{"id": 409029, "section": "1", "name": "nauty-ranlabg", "url": "/docs/linux/man/1-nauty-ranlabg/", "title": "nauty-ranlabg(1)", "description": "nauty-ranlabg – graph-processing utility from the nauty suite"}
+{"id": 409030, "section": "1", "name": "nauty-ransubg", "url": "/docs/linux/man/1-nauty-ransubg/", "title": "nauty-ransubg(1)", "description": "nauty-ransubg – graph-processing utility from the nauty suite"}
+{"id": 409031, "section": "1", "name": "nauty-shortg", "url": "/docs/linux/man/1-nauty-shortg/", "title": "nauty-shortg(1)", "description": "nauty-shortg – graph-processing utility from the nauty suite"}
+{"id": 409032, "section": "1", "name": "nauty-showg", "url": "/docs/linux/man/1-nauty-showg/", "title": "nauty-showg(1)", "description": "nauty-showg – graph-processing utility from the nauty suite"}
+{"id": 409033, "section": "1", "name": "nauty-subdivideg", "url": "/docs/linux/man/1-nauty-subdivideg/", "title": "nauty-subdivideg(1)", "description": "nauty-subdivideg – graph-processing utility from the nauty suite"}
+{"id": 409034, "section": "1", "name": "nauty-twohamg", "url": "/docs/linux/man/1-nauty-twohamg/", "title": "nauty-twohamg(1)", "description": "nauty-twohamg – graph-processing utility from the nauty suite"}
+{"id": 409035, "section": "1", "name": "nauty-underlyingg", "url": "/docs/linux/man/1-nauty-underlyingg/", "title": "nauty-underlyingg(1)", "description": "nauty-underlyingg – graph-processing utility from the nauty suite"}
+{"id": 409036, "section": "1", "name": "nauty-uniqg", "url": "/docs/linux/man/1-nauty-uniqg/", "title": "nauty-uniqg(1)", "description": "nauty-uniqg – graph-processing utility from the nauty suite"}
+{"id": 409037, "section": "1", "name": "nauty-vcolg", "url": "/docs/linux/man/1-nauty-vcolg/", "title": "nauty-vcolg(1)", "description": "nauty-vcolg – graph-processing utility from the nauty suite"}
+{"id": 409038, "section": "1", "name": "nauty-watercluster2", "url": "/docs/linux/man/1-nauty-watercluster2/", "title": "nauty-watercluster2(1)", "description": "nauty-watercluster2 – graph-processing utility from the nauty suite"}
+{"id": 409039, "section": "1", "name": "nbdkit-example1-plugin", "url": "/docs/linux/man/1-nbdkit-example1-plugin/", "title": "nbdkit-example1-plugin(1)", "description": "nbdkit-example1-plugin – minimal nbdkit plugin"}
+{"id": 409040, "section": "1", "name": "nbdkit-example2-plugin", "url": "/docs/linux/man/1-nbdkit-example2-plugin/", "title": "nbdkit-example2-plugin(1)", "description": "nbdkit-example2-plugin – example nbdkit plugin"}
+{"id": 409041, "section": "1", "name": "nbdkit-example3-plugin", "url": "/docs/linux/man/1-nbdkit-example3-plugin/", "title": "nbdkit-example3-plugin(1)", "description": "nbdkit-example3-plugin – example nbdkit plugin"}
+{"id": 409042, "section": "1", "name": "nbdkit-example4-plugin", "url": "/docs/linux/man/1-nbdkit-example4-plugin/", "title": "nbdkit-example4-plugin(1)", "description": "nbdkit-example4-plugin – example nbdkit plugin written in Perl"}
+{"id": 409043, "section": "1", "name": "nbdsh", "url": "/docs/linux/man/1-nbdsh/", "title": "nbdsh(1)", "description": "nbdsh – network block device (NBD) shell"}
+{"id": 409044, "section": "1", "name": "nc3tonc4", "url": "/docs/linux/man/1-nc3tonc4/", "title": "nc3tonc4(1)", "description": "nc3tonc4 – a program to convert netCDF 3 files to netCDF 4 format files"}
+{"id": 409045, "section": "1", "name": "nc4tonc3", "url": "/docs/linux/man/1-nc4tonc3/", "title": "nc4tonc3(1)", "description": "nc4tonc3 – a program to convert a classic netCDF 4 file to netCDF 3 format"}
+{"id": 409046, "section": "1", "name": "ncbi-acc-download", "url": "/docs/linux/man/1-ncbi-acc-download/", "title": "ncbi-acc-download(1)", "description": "ncbi-acc-download – download genome files from NCBI by accession"}
+{"id": 409047, "section": "1", "name": "ncbi-blast", "url": "/docs/linux/man/1-ncbi-blast/", "title": "ncbi-blast+(1)", "description": "ncbi-blast+ – NCBI command tools for BLAST+"}
+{"id": 409048, "section": "1", "name": "ncdump-hdf", "url": "/docs/linux/man/1-ncdump-hdf/", "title": "ncdump-hdf(1)", "description": "ncdump-hdf – Convert netCDF files to ASCII form (CDL)"}
+{"id": 409049, "section": "1", "name": "ncgen-hdf", "url": "/docs/linux/man/1-ncgen-hdf/", "title": "ncgen-hdf(1)", "description": "ncgen-hdf – From a CDL file generate a netCDF file, a C program, or a Fortran program"}
+{"id": 409050, "section": "1", "name": "ncinfo", "url": "/docs/linux/man/1-ncinfo/", "title": "ncinfo(1)", "description": "ncinfo – a program to print summary information about a netCDF file"}
+{"id": 409051, "section": "1", "name": "nclconverter", "url": "/docs/linux/man/1-nclconverter/", "title": "NCLconverter(1)", "description": "NCLconverter – report of content of NEXUS file"}
+{"id": 409052, "section": "1", "name": "ncls", "url": "/docs/linux/man/1-ncls/", "title": "ncls(1)", "description": "ncls – List paths with rendering of multimedia"}
+{"id": 409053, "section": "1", "name": "ncmpidiff", "url": "/docs/linux/man/1-ncmpidiff/", "title": "ncmpidiff(1)", "description": "ncmpidiff – compares two netCDF files in parallel"}
+{"id": 409054, "section": "1", "name": "ncmpidump", "url": "/docs/linux/man/1-ncmpidump/", "title": "ncmpidump(1)", "description": "ncmpidump – Convert netCDF files to ASCII form (CDL)"}
+{"id": 409055, "section": "1", "name": "ncmpigen", "url": "/docs/linux/man/1-ncmpigen/", "title": "ncmpigen(1)", "description": "ncmpigen – From a CDL file generate a netCDF file, a C program, or a Fortran program"}
+{"id": 409056, "section": "1", "name": "ncneofetch", "url": "/docs/linux/man/1-ncneofetch/", "title": "ncneofetch(1)", "description": "ncneofetch – Generate low-effort posts for r/unixporn"}
+{"id": 409057, "section": "1", "name": "ncoffsets", "url": "/docs/linux/man/1-ncoffsets/", "title": "ncoffsets(1)", "description": "ncoffsets – print the starting/ending file offsets for netCDF variables"}
+{"id": 409058, "section": "1", "name": "ncplayer", "url": "/docs/linux/man/1-ncplayer/", "title": "ncplayer(1)", "description": "ncplayer – Render images and video to a terminal"}
+{"id": 409059, "section": "1", "name": "ncpus", "url": "/docs/linux/man/1-ncpus/", "title": "ncpus(1)", "description": "ncpus – print the number of virtual CPUs"}
+{"id": 409060, "section": "1", "name": "nctetris", "url": "/docs/linux/man/1-nctetris/", "title": "nctetris(1)", "description": "nctetris – Тетрис in the terminal"}
+{"id": 409061, "section": "1", "name": "ncvalidator", "url": "/docs/linux/man/1-ncvalidator/", "title": "ncvalidator(1)", "description": "ncvalidator – validates a classic netCDF file against CDF file formats"}
+{"id": 409062, "section": "1", "name": "ndist", "url": "/docs/linux/man/1-ndist/", "title": "NDist(1)", "description": "AmpliconNoise – remove noise from high throughput nucleotide sequence data"}
+{"id": 409063, "section": "1", "name": "nearest_grid", "url": "/docs/linux/man/1-nearest_grid/", "title": "nearest_grid(1)", "description": "nearest_grid – nearest_grid"}
+{"id": 409064, "section": "1", "name": "needle-count", "url": "/docs/linux/man/1-needle-count/", "title": "needle-count(1)", "description": "needle-count – Get expression value depending on minimizers. This function is an alternative to pseudoaligners like kallisto. It estimates the expression value for all sequences in the genome file based on the exact..."}
+{"id": 409065, "section": "1", "name": "needle-estimate", "url": "/docs/linux/man/1-needle-estimate/", "title": "needle-estimate(1)", "description": "needle-estimate – Estimate expression value of transcript based on the Needle index."}
+{"id": 409066, "section": "1", "name": "needle-ibf", "url": "/docs/linux/man/1-needle-ibf/", "title": "needle-ibf(1)", "description": "needle-ibf – Constructs the Needle index."}
+{"id": 409067, "section": "1", "name": "needle-minimiser", "url": "/docs/linux/man/1-needle-minimiser/", "title": "needle-minimiser(1)", "description": "needle-minimiser – Calculates minimiser for given experiments."}
+{"id": 409068, "section": "1", "name": "needle", "url": "/docs/linux/man/1-needle/", "title": "needle(1)", "description": "needle –"}
+{"id": 409069, "section": "1", "name": "needleall", "url": "/docs/linux/man/1-needleall/", "title": "needleall(1)", "description": "needleall – Many-to-many pairwise alignments of two sequence sets"}
+{"id": 409070, "section": "1", "name": "nef-11d-x", "url": "/docs/linux/man/1-nef-11d-x/", "title": "nef-11d.x(1)", "description": "nef.x, nef-<num>d.x – compute Hodge numbers of nef-partitions"}
+{"id": 409071, "section": "1", "name": "nef-4d-x", "url": "/docs/linux/man/1-nef-4d-x/", "title": "nef-4d.x(1)", "description": "nef.x, nef-<num>d.x – compute Hodge numbers of nef-partitions"}
+{"id": 409072, "section": "1", "name": "nef-5d-x", "url": "/docs/linux/man/1-nef-5d-x/", "title": "nef-5d.x(1)", "description": "nef.x, nef-<num>d.x – compute Hodge numbers of nef-partitions"}
+{"id": 409073, "section": "1", "name": "nef-6d-x", "url": "/docs/linux/man/1-nef-6d-x/", "title": "nef-6d.x(1)", "description": "nef.x, nef-<num>d.x – compute Hodge numbers of nef-partitions"}
+{"id": 409074, "section": "1", "name": "nef-x", "url": "/docs/linux/man/1-nef-x/", "title": "nef.x(1)", "description": "nef.x, nef-<num>d.x – compute Hodge numbers of nef-partitions"}
+{"id": 409075, "section": "1", "name": "nefte", "url": "/docs/linux/man/1-nefte/", "title": "nefte(1)", "description": "efte – Text editor"}
+{"id": 409076, "section": "1", "name": "neko", "url": "/docs/linux/man/1-neko/", "title": "neko(1)", "description": "neko – Neko virtual machine."}
+{"id": 409077, "section": "1", "name": "nekoc", "url": "/docs/linux/man/1-nekoc/", "title": "nekoc(1)", "description": "nekoc – compile Neko programs to Neko bytecode."}
+{"id": 409078, "section": "1", "name": "nekoml", "url": "/docs/linux/man/1-nekoml/", "title": "nekoml(1)", "description": "nekoml – compile NekoML programs to Neko bytecode."}
+{"id": 409079, "section": "1", "name": "nekotools", "url": "/docs/linux/man/1-nekotools/", "title": "nekotools(1)", "description": "nekotools – tools for running Neko programs."}
+{"id": 409080, "section": "1", "name": "ner", "url": "/docs/linux/man/1-ner/", "title": "ner(1)", "description": "ner – a simple Named Entity Recognizer"}
+{"id": 409081, "section": "1", "name": "netcache", "url": "/docs/linux/man/1-netcache/", "title": "netcache(1)", "description": "netcache – local Internet cache handler for offpunk"}
+{"id": 409082, "section": "1", "name": "netctl-auto", "url": "/docs/linux/man/1-netctl-auto/", "title": "netctl-auto(1)", "description": "netctl-auto – Control automatic selection of wireless netctl profiles"}
+{"id": 409083, "section": "1", "name": "netctl", "url": "/docs/linux/man/1-netctl/", "title": "netctl(1)", "description": "netctl – Control the netctl network profile manager"}
+{"id": 409084, "section": "1", "name": "netgen", "url": "/docs/linux/man/1-netgen/", "title": "netgen(1)", "description": "netgen – Automatic 3d tetrahedral mesh generator"}
+{"id": 409085, "section": "1", "name": "netperfmeter", "url": "/docs/linux/man/1-netperfmeter/", "title": "netperfmeter(1)", "description": "netperfmeter – Network Performance Meter"}
+{"id": 409086, "section": "1", "name": "netpipes", "url": "/docs/linux/man/1-netpipes/", "title": "netpipes(1)", "description": "netpipes – a package to manipulate BSD TCP/IP stream sockets"}
+{"id": 409087, "section": "1", "name": "netread", "url": "/docs/linux/man/1-netread/", "title": "netread(1)", "description": "netread – read data transported over network using netwrite"}
+{"id": 409088, "section": "1", "name": "nettle-hash", "url": "/docs/linux/man/1-nettle-hash/", "title": "nettle-hash(1)", "description": "nettle-hash – compute message digests"}
+{"id": 409089, "section": "1", "name": "nettle-lfib-stream", "url": "/docs/linux/man/1-nettle-lfib-stream/", "title": "nettle-lfib-stream(1)", "description": "nettle-lfib-stream – pseudorandom generator"}
+{"id": 409090, "section": "1", "name": "nettle-pbkdf2", "url": "/docs/linux/man/1-nettle-pbkdf2/", "title": "nettle-pbkdf2(1)", "description": "nettle-pbkdf2 – Command-line password-based key derivation tool."}
+{"id": 409091, "section": "1", "name": "netwrite", "url": "/docs/linux/man/1-netwrite/", "title": "netwrite(1)", "description": "netwrite – write data transported over network for reading using netread"}
+{"id": 409092, "section": "1", "name": "new-wcs", "url": "/docs/linux/man/1-new-wcs/", "title": "new-wcs(1)", "description": "new-wcs – Merge a WCS solution with existing FITS header cards"}
+{"id": 409093, "section": "1", "name": "newcoils", "url": "/docs/linux/man/1-newcoils/", "title": "newcoils(1)", "description": "newcoils – Predicts coils protein secondary structure"}
+{"id": 409094, "section": "1", "name": "newcpgreport", "url": "/docs/linux/man/1-newcpgreport/", "title": "newcpgreport(1)", "description": "newcpgreport – Identify CpG islands in nucleotide sequence(s)"}
+{"id": 409095, "section": "1", "name": "newcpgseek", "url": "/docs/linux/man/1-newcpgseek/", "title": "newcpgseek(1)", "description": "newcpgseek – Identify and report CpG-rich regions in nucleotide sequence(s)"}
+{"id": 409096, "section": "1", "name": "newicktops", "url": "/docs/linux/man/1-newicktops/", "title": "newicktops(1)", "description": "njplot – A phylogenetic tree drawing program for biologists newicktops – draw phylogenetic trees into PostScript file"}
+{"id": 409097, "section": "1", "name": "newicktotxt", "url": "/docs/linux/man/1-newicktotxt/", "title": "newicktotxt(1)", "description": "njplot – A phylogenetic tree drawing program for biologists newicktops – draw phylogenetic trees into PostScript file"}
+{"id": 409098, "section": "1", "name": "newinclude", "url": "/docs/linux/man/1-newinclude/", "title": "newinclude(1)", "description": "newinclude – create a binary mailing list from an :include: file"}
+{"id": 409099, "section": "1", "name": "newseq", "url": "/docs/linux/man/1-newseq/", "title": "newseq(1)", "description": "newseq – Create a sequence file from a typed-in sequence"}
+{"id": 409100, "section": "1", "name": "nextword", "url": "/docs/linux/man/1-nextword/", "title": "nextword(1)", "description": "nextword – display next predicted words (in reverse order)"}
+{"id": 409101, "section": "1", "name": "nexusnormalizer", "url": "/docs/linux/man/1-nexusnormalizer/", "title": "NEXUSnormalizer(1)", "description": "NEXUSnormalizer – rewrites NEXUS file to standard out with consistent indentation and syntax"}
+{"id": 409102, "section": "1", "name": "nexusvalidator", "url": "/docs/linux/man/1-nexusvalidator/", "title": "NEXUSvalidator(1)", "description": "NEXUSvalidator – validate NEXUS file"}
+{"id": 409103, "section": "1", "name": "nf2csv", "url": "/docs/linux/man/1-nf2csv/", "title": "nf2csv(1)", "description": "nf2csv – iptables to CSV data"}
+{"id": 409104, "section": "1", "name": "nfc-anticol", "url": "/docs/linux/man/1-nfc-anticol/", "title": "nfc-anticol(1)", "description": "nfc-anticol – Demonstration of NFC anti-collision command line tool based on libnfc"}
+{"id": 409105, "section": "1", "name": "nfc-barcode", "url": "/docs/linux/man/1-nfc-barcode/", "title": "nfc-barcode(1)", "description": "nfc-barcode – NFC Barcode (Tag-Talks-First) reader"}
+{"id": 409106, "section": "1", "name": "nfc-dep-initiator", "url": "/docs/linux/man/1-nfc-dep-initiator/", "title": "nfc-dep-initiator(1)", "description": "nfc-dep-initiator – Demonstration tool to send/received data as D.E.P. initiator"}
+{"id": 409107, "section": "1", "name": "nfc-dep-target", "url": "/docs/linux/man/1-nfc-dep-target/", "title": "nfc-dep-target(1)", "description": "nfc-dep-target – Demonstration tool to send/received data as D.E.P. target"}
+{"id": 409108, "section": "1", "name": "nfc-emulate-forum-tag2", "url": "/docs/linux/man/1-nfc-emulate-forum-tag2/", "title": "nfc-emulate-forum-tag2(1)", "description": "nfc-emulate-forum-tag2 – NFC Forum tag type 2 emulation command line demonstration tool"}
+{"id": 409109, "section": "1", "name": "nfc-emulate-forum-tag4", "url": "/docs/linux/man/1-nfc-emulate-forum-tag4/", "title": "nfc-emulate-forum-tag4(1)", "description": "nfc-emulate-forum-tag4 – NFC Forum tag type 4 emulation command line demonstration tool"}
+{"id": 409110, "section": "1", "name": "nfc-emulate-tag", "url": "/docs/linux/man/1-nfc-emulate-tag/", "title": "nfc-emulate-tag(1)", "description": "nfc-emulate-tag – Simple tag emulation command line demonstration tool"}
+{"id": 409111, "section": "1", "name": "nfc-emulate-uid", "url": "/docs/linux/man/1-nfc-emulate-uid/", "title": "nfc-emulate-uid(1)", "description": "nfc-emulate-uid – NFC target emulation command line tool based on libnfc"}
+{"id": 409112, "section": "1", "name": "nfc-jewel", "url": "/docs/linux/man/1-nfc-jewel/", "title": "nfc-jewel(1)", "description": "nfc-jewel – Jewel command line tool"}
+{"id": 409113, "section": "1", "name": "nfc-list", "url": "/docs/linux/man/1-nfc-list/", "title": "nfc-list(1)", "description": "nfc-list – list NFC targets"}
+{"id": 409114, "section": "1", "name": "nfc-mfclassic", "url": "/docs/linux/man/1-nfc-mfclassic/", "title": "nfc-mfclassic(1)", "description": "nfc-mfclassic – MIFARE Classic command line tool"}
+{"id": 409115, "section": "1", "name": "nfc-mfsetuid", "url": "/docs/linux/man/1-nfc-mfsetuid/", "title": "nfc-mfsetuid(1)", "description": "nfc-mfsetuid – MIFARE 1K special card UID setting and recovery tool"}
+{"id": 409116, "section": "1", "name": "nfc-mfultralight", "url": "/docs/linux/man/1-nfc-mfultralight/", "title": "nfc-mfultralight(1)", "description": "nfc-mfultralight – MIFARE Ultralight command line tool"}
+{"id": 409117, "section": "1", "name": "nfc-poll", "url": "/docs/linux/man/1-nfc-poll/", "title": "nfc-poll(1)", "description": "nfc-poll – poll first available NFC target"}
+{"id": 409118, "section": "1", "name": "nfc-read-forum-tag3", "url": "/docs/linux/man/1-nfc-read-forum-tag3/", "title": "nfc-read-forum-tag3(1)", "description": "nfc-read-forum-tag3 – Extract NDEF Message from a NFC Forum Tag Type 3"}
+{"id": 409119, "section": "1", "name": "nfc-relay-picc", "url": "/docs/linux/man/1-nfc-relay-picc/", "title": "nfc-relay-picc(1)", "description": "nfc-relay-picc – Relay demonstration tool for ISO14443-4"}
+{"id": 409120, "section": "1", "name": "nfc-relay", "url": "/docs/linux/man/1-nfc-relay/", "title": "nfc-relay(1)", "description": "nfc-relay – Relay attack command line tool based on libnfc"}
+{"id": 409121, "section": "1", "name": "nfc-scan-device", "url": "/docs/linux/man/1-nfc-scan-device/", "title": "nfc-scan-device(1)", "description": "nfc-scan-device – Scan NFC devices"}
+{"id": 409122, "section": "1", "name": "nfs-cat", "url": "/docs/linux/man/1-nfs-cat/", "title": "nfs-cat(1)", "description": "nfs-cat – Utility to read a file off NFS"}
+{"id": 409123, "section": "1", "name": "nfs-cp", "url": "/docs/linux/man/1-nfs-cp/", "title": "nfs-cp(1)", "description": "nfs-cp – Utility to copy files to/from and NFS server"}
+{"id": 409124, "section": "1", "name": "nfs-ls", "url": "/docs/linux/man/1-nfs-ls/", "title": "nfs-ls(1)", "description": "nfs-ls – Utility to list NFS servers, exports and directories"}
+{"id": 409125, "section": "1", "name": "ng_stl", "url": "/docs/linux/man/1-ng_stl/", "title": "ng_stl(1)", "description": "ng_stl – Netgen (nglib) STL Testing"}
+{"id": 409126, "section": "1", "name": "ng_vol", "url": "/docs/linux/man/1-ng_vol/", "title": "ng_vol(1)", "description": "ng_vol – Netgen (nglib) Testing"}
+{"id": 409127, "section": "1", "name": "ngcgui", "url": "/docs/linux/man/1-ngcgui/", "title": "ngcgui(1)", "description": "ngcgui – a framework for conversational G-code generation on the controller"}
+{"id": 409128, "section": "1", "name": "ngram_build", "url": "/docs/linux/man/1-ngram_build/", "title": "ngram_build(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 409129, "section": "1", "name": "ngram_test", "url": "/docs/linux/man/1-ngram_test/", "title": "ngram_test(1)", "description": "speech-tools – Programs for audio and speech manipulation"}
+{"id": 409130, "section": "1", "name": "ngrams", "url": "/docs/linux/man/1-ngrams/", "title": "ngrams(1)", "description": "ngrams – Compute the ngram frequencies and produce tables to the stdout."}
+{"id": 409131, "section": "1", "name": "nhmmer", "url": "/docs/linux/man/1-nhmmer/", "title": "nhmmer(1)", "description": "nhmmer – search DNA queries against a DNA sequence database"}
+{"id": 409132, "section": "1", "name": "nhmmscan", "url": "/docs/linux/man/1-nhmmscan/", "title": "nhmmscan(1)", "description": "nhmmscan – search DNA sequence(s) against a DNA profile database"}
+{"id": 409133, "section": "1", "name": "ni6", "url": "/docs/linux/man/1-ni6/", "title": "ni6(1)", "description": "nI6 – A security assessment tool for attack vectors based on ICMPv6 Node Information messages"}
+{"id": 409134, "section": "1", "name": "nib-conform", "url": "/docs/linux/man/1-nib-conform/", "title": "nib-conform(1)", "description": "nib-conform – Python3 bindings to various neuroimaging data formats"}
+{"id": 409135, "section": "1", "name": "nib-dicomfs", "url": "/docs/linux/man/1-nib-dicomfs/", "title": "nib-dicomfs(1)", "description": "nib-dicomfs – FUSE filesystem on top of a directory with DICOMs"}
+{"id": 409136, "section": "1", "name": "nib-diff", "url": "/docs/linux/man/1-nib-diff/", "title": "nib-diff(1)", "description": "nib-diff – Python3 bindings to various neuroimaging data formats"}
+{"id": 409137, "section": "1", "name": "nib-ls", "url": "/docs/linux/man/1-nib-ls/", "title": "nib-ls(1)", "description": "nib-ls – 'ls' for neuroimaging files"}
+{"id": 409138, "section": "1", "name": "nib-nifti-dx", "url": "/docs/linux/man/1-nib-nifti-dx/", "title": "nib-nifti-dx(1)", "description": "nib-nifti-dx – header diagnostic tool"}
+{"id": 409139, "section": "1", "name": "nib-tck2trk", "url": "/docs/linux/man/1-nib-tck2trk/", "title": "nib-tck2trk(1)", "description": "nib-tck2trk – Python3 bindings to various neuroimaging data formats"}
+{"id": 409140, "section": "1", "name": "nib-trk2tck", "url": "/docs/linux/man/1-nib-trk2tck/", "title": "nib-trk2tck(1)", "description": "nib-trk2tck – Python3 bindings to various neuroimaging data formats"}
+{"id": 409141, "section": "1", "name": "nicinfo", "url": "/docs/linux/man/1-nicinfo/", "title": "nicinfo(1)", "description": "nicinfo – print information about network interfaces"}
+{"id": 409142, "section": "1", "name": "nifti1_test", "url": "/docs/linux/man/1-nifti1_test/", "title": "nifti1_test(1)", "description": "nifti1_test – NIfTI file conversion"}
+{"id": 409143, "section": "1", "name": "nifti1todicom", "url": "/docs/linux/man/1-nifti1todicom/", "title": "NIfTI1ToDicom(1)", "description": "NIfTI1ToDicom – Read a NIfTI-1 image input format files and create an image of a specified or appropriate SOP Class."}
+{"id": 409144, "section": "1", "name": "nifti_stats", "url": "/docs/linux/man/1-nifti_stats/", "title": "nifti_stats(1)", "description": "nifti_stats – compute NIfTI statistical functions"}
+{"id": 409145, "section": "1", "name": "nifti_tool", "url": "/docs/linux/man/1-nifti_tool/", "title": "nifti_tool(1)", "description": "nifti_tool – multipurpose manipulation tool for NIfTI files"}
+{"id": 409146, "section": "1", "name": "niftidump", "url": "/docs/linux/man/1-niftidump/", "title": "niftidump(1)", "description": "niftidump – vtk-dicom CLI"}
+{"id": 409147, "section": "1", "name": "niftitodicom", "url": "/docs/linux/man/1-niftitodicom/", "title": "niftitodicom(1)", "description": "niftitodicom – vtk-dicom CLI"}
+{"id": 409148, "section": "1", "name": "nii2mnc", "url": "/docs/linux/man/1-nii2mnc/", "title": "nii2mnc(1)", "description": "nii2mnc – convert a NIfTI-1 or Analyze 7.5 format file to a MINC format file."}
+{"id": 409149, "section": "1", "name": "niri-genconfig", "url": "/docs/linux/man/1-niri-genconfig/", "title": "niri-genconfig(1)", "description": "niri-genconfig – niri-companion config generation tool"}
+{"id": 409150, "section": "1", "name": "niri-ipcext", "url": "/docs/linux/man/1-niri-ipcext/", "title": "niri-ipcext(1)", "description": "niri-ipcext – niri-companion IPC-like configuration tool"}
+{"id": 409151, "section": "1", "name": "niri-workspaces", "url": "/docs/linux/man/1-niri-workspaces/", "title": "niri-workspaces(1)", "description": "niri-workspaces – niri-companion workspace management tool"}
+{"id": 409152, "section": "1", "name": "nix", "url": "/docs/linux/man/1-nix/", "title": "nix(1)", "description": "nix – a tool for reproducible and declarative configuration management"}
